@@ -14,13 +14,6 @@ project, commits and pull requests carry the history of changes and checks.
 The [OKF v0.3 specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md)
 defines the bundle format. Here, `docs/` means the project's documentation root.
 
-When migrating a populated collection, start at the project's published entry
-point. Follow [Assess the collection](./references/bootstrapping.md#assess-the-collection)
-to edit and verify one reader question at a time, from its original caller to
-the owning passage and the evidence that travels with it. Consult a worked
-example when a specific placement or recovery decision needs one. Run the
-whole-root checks on the integrated checkout and export after the reader checks.
-
 The requirement keywords used in this skill and its references follow
 [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
@@ -41,7 +34,7 @@ See [conventions-and-operations.md](./references/conventions-and-operations.md) 
 See [bootstrapping.md](./references/bootstrapping.md) for:
 
 - starting with a single reader question in a new project
-- migrating an existing collection to OKF, including a tree that already passes validation, or carrying out an explicitly format-only request
+- [assessing and migrating a populated collection](./references/bootstrapping.md#assess-the-collection), including a tree that already passes validation, or carrying out an explicitly format-only request
 - designing the layout from questions in handoffs and callers, checking each answer and its limits at the destination, and reporting the questions and checks still open
 
 See [cross-references.md](./references/cross-references.md) for:
