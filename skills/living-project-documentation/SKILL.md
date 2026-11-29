@@ -9,8 +9,9 @@ user-invocable: true
 Use this capability to find the document that settles a reader's engineering
 question and keep its answer true as the project changes. A plan records
 intent. Living documentation describes the behavior, constraints and
-procedures that actually hold. Update their owning pages in place. In a Git
-project, commits and pull requests carry the history of changes and checks.
+procedures that actually hold. A reader should be able to find the current
+answer and the exception that changes it. In a Git project, commits and pull
+requests carry the history of changes and checks.
 The [OKF v0.3 specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md)
 defines the bundle format. Here, `docs/` means the project's documentation root.
 
@@ -52,6 +53,7 @@ shows which steps stay together.
 See [consulting-and-upkeep.md](./references/consulting-and-upkeep.md) for:
 
 - consulting relevant owners before a plan and tracing dependent readers
+- [choosing where an edit belongs](./references/consulting-and-upkeep.md#choose-the-home-for-an-edit), including when to split a page, consolidate repeated guidance or add a missing answer
 - following a question from real entry points before and after a move, including the exception that changes the answer
 
 See [validators.md](./references/validators.md) for:

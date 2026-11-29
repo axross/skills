@@ -7,12 +7,12 @@ collection as it stands at checkout. Valid frontmatter can coexist with two
 answers to the same question or a release command separated from its stop
 condition.
 
-| Request                                          | Work and completion claim                                                                                                  |
-| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| Start a new or empty bundle                      | Answer the [first reader question](#start-with-a-reader).                                                                  |
-| Migrate a populated root or package              | [Assess the collection](#assess-the-collection), design its subject layout, then migrate and verify the covered subjects.  |
-| Add frontmatter only                             | Make the requested format changes and report the format checks. Leave the editorial outcome open.                          |
-| Fix one page or keep docs current after a change | [Update affected claims and callers](./consulting-and-upkeep.md#find-the-affected-claim). Bound the result to that change. |
+| Request                                          | Work and completion claim                                                                                                 |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| Start a new or empty bundle                      | Answer the [first reader question](#start-with-a-reader).                                                                 |
+| Migrate a populated root or package              | [Assess the collection](#assess-the-collection), design its subject layout, then migrate and verify the covered subjects. |
+| Add frontmatter only                             | Make the requested format changes and report the format checks. Leave the editorial outcome open.                         |
+| Fix one page or keep docs current after a change | [Choose where the changed answer belongs](./consulting-and-upkeep.md#choose-the-home-for-an-edit) and update its callers. |
 
 **Guidelines:**
 
