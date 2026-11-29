@@ -1,0 +1,356 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 4d9edba..71a1c34 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -63,7 +63,7 @@ site's deploy hook lives on somebody else's infrastructure, and a slow or
+ briefly-down webhook shouldn't cost the author their published content. The
+ API reports whether the deploy actually fired (`deployTriggered`) and the
+ editor tells the author which case they're in, rather than pretending publish
+-either fully succeeded or fully failed. `docs/deploy-hooks.md` has the retry
++either fully succeeded or fully failed. `docs/publishing/deploy-hook.md` has the retry
+ policy and the reasoning behind it; read it before changing
+ `server/deploy-hook.ts` or the publish route that calls it.
+ 
+diff --git a/docs/deploy-hooks.md b/docs/deploy-hooks.md
+deleted file mode 100644
+index 0f02d24..0000000
+--- a/docs/deploy-hooks.md
++++ /dev/null
+@@ -1,48 +0,0 @@
+-# Deploy hooks
+-
+-Operational notes on what happens after a post is published — the part that
+-doesn't belong in a code comment because it spans two files (`server/app.ts`
+-and `server/deploy-hook.ts`) and one decision worth explaining once rather
+-than re-deriving at either call site.
+-
+-## What publishing actually does
+-
+-Publishing a post is three steps, in order:
+-
+-1. Write a `revisions` row — a snapshot of the post's title and body at the
+-   moment of publish.
+-2. Flip the post's `status` to `published`.
+-3. Call the site's `deployHookUrl`.
+-
+-The first two are a single logical write and either both happen or neither
+-does. The third is best-effort: a site's deploy hook is usually a webhook on
+-someone else's static host (Vercel, Netlify, and similar all expose one), and
+-those are occasionally slow or briefly unavailable — worth a retry, not worth
+-losing the author's published content over.
+-
+-## Why a failed deploy hook doesn't fail the publish
+-
+-By the time `triggerDeployHook` runs, the post and its revision are already
+-committed. Rolling that back because a webhook timed out would throw away
+-real work over a problem that's usually transient and, worse, outside this
+-app's control entirely. Instead, the publish response carries
+-`deployTriggered: boolean`, and the editor shows the author which case they're
+-in — see `PostEditorPage.tsx`'s toast copy.
+-
+-## The retry policy
+-
+-Three attempts, with a linear backoff between them. That's tuned for "a cold
+-serverless function taking a moment to wake up," not for a target that's
+-genuinely down — three attempts a few hundred milliseconds apart won't save a
+-publish from a deploy hook that's been deleted or misconfigured. When every
+-attempt fails, `deploy-hook.ts` logs the exhaustion at `error` (there's no
+-error tracker on the API side to hand it to instead — see `shared/logger.ts`)
+-and returns `{ ok: false }` rather than throwing, so the route above always
+-gets a definite answer either way.
+-
+-## Rolling back a bad publish
+-
+-There's no unpublish button in this cut of the product. The revision a
+-publish writes is a record of what went out, not an undo mechanism —
+-reverting live content means editing the post back to the previous
+-revision's text and publishing again.
+diff --git a/docs/guides/desk.md b/docs/guides/desk.md
+index 24a7261..1ae1f03 100644
+--- a/docs/guides/desk.md
++++ b/docs/guides/desk.md
+@@ -1,18 +1,23 @@
+-# Desk reference
++---
++type: Procedure
++title: Recovering from a missed build
++description: What to do when a publish reports that the deploy hook didn't fire, or a build never happened.
++---
+ 
+-## Reading history
++# Recovering from a missed build
+ 
+-Revisions are listed newest first within a post. Draft saves update the post
+-without adding a snapshot.
++A failed deploy hook does not undo the publish: the post stays published and
++its revision stays recorded. See
++[what the author sees](../publishing/publish.md#what-the-author-sees) for why
++a missed build and a failed publish are different things.
+ 
+ ## Missed build
+ 
+-A failed hook undoes the publish. The author should publish the post again.
+-
+ Open the site's hosting dashboard and check its queue for this publication.
+-If a build for it is queued or running, stop and follow that build. Otherwise
+-trigger one rebuild from the host dashboard. Publishing again creates another
+-revision.
++If a build for it is queued or running, stop and follow that build.
++Otherwise trigger one rebuild from the host dashboard. Publishing again also
++creates another revision, so prefer the host's own rebuild when the content
++hasn't changed.
+ 
+ The [receipt from Acme's release](../receipts/hook-17.txt) is the record used
+ when support reviews that release.
+diff --git a/docs/guides/index.md b/docs/guides/index.md
+deleted file mode 100644
+index 3c4745d..0000000
+--- a/docs/guides/index.md
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# Guides
+-
+-- [Deploy hooks](../deploy-hooks.md)
+-- [Desk reference](./desk.md)
+diff --git a/docs/index.md b/docs/index.md
+index 6f56328..a276374 100644
+--- a/docs/index.md
++++ b/docs/index.md
+@@ -1,4 +1,12 @@
+-# Engineering manual
++---
++okf_version: "0.3"
++title: inkwell engineering manual
++description: Publishing, deploy hooks and revision history for inkwell contributors.
++---
+ 
+-- [Specifications](./specs/index.md)
+-- [Guides](./guides/index.md)
++# inkwell engineering manual
++
++- [Publishing](./publishing/index.md) — what publishing does, how the deploy hook
++  retries, and how to recover when a publish or a build goes wrong.
++- [Revisions](./revisions.md) — how the revision history is grouped, titled and
++  ordered.
+diff --git a/docs/publishing/deploy-hook.md b/docs/publishing/deploy-hook.md
+new file mode 100644
+index 0000000..57b92f3
+--- /dev/null
++++ b/docs/publishing/deploy-hook.md
+@@ -0,0 +1,30 @@
++---
++type: Specification
++title: Deploy hook retries
++description: How many attempts a deploy hook call gets, the backoff between them, and what happens when every attempt fails.
++---
++
++# Deploy hook retries
++
++A deploy hook call gets three attempts, with a linear backoff between them:
++250ms before the second attempt, 500ms before the third. That's tuned for a
++cold serverless function taking a moment to wake up, not for a target that's
++genuinely down — three attempts a few hundred milliseconds apart won't save a
++publish from a deploy hook that's been deleted or misconfigured.
++
++Any HTTP response in the 2xx range counts as a successful call;
++[a receipt recording one accepted call](../receipts/hook-17.txt) shows a site
++that answered with `202`.
++
++When every attempt fails, the call logs the exhaustion at `error` and
++resolves to `{ ok: false }` rather than throwing, so
++[the publish step that calls it](./publish.md) always gets a definite answer
++either way.
++
++## What "accepted" does not promise
++
++A successful call confirms the site's host accepted the request to rebuild —
++it is not a promise that the rebuild has finished, or of how long that takes.
++This app has no visibility into the host's build queue once the call returns
++`ok: true`; [recovering from a missed build](../guides/desk.md#missed-build)
++covers how to check a host's own dashboard for that.
+diff --git a/docs/publishing/index.md b/docs/publishing/index.md
+new file mode 100644
+index 0000000..ff7df4b
+--- /dev/null
++++ b/docs/publishing/index.md
+@@ -0,0 +1,6 @@
++# Publishing
++
++- [What happens when a post is published](./publish.md)
++- [How the deploy hook retries, and when it gives up](./deploy-hook.md)
++- [Rolling back a bad publish](./rollback.md)
++- [Recovering from a missed build](../guides/desk.md#missed-build)
+diff --git a/docs/publishing/publish.md b/docs/publishing/publish.md
+new file mode 100644
+index 0000000..1e11d74
+--- /dev/null
++++ b/docs/publishing/publish.md
+@@ -0,0 +1,45 @@
++---
++type: Specification
++title: Publishing a post
++description: The steps publish takes, which ones are atomic, and what an author sees when the deploy hook doesn't fire.
++---
++
++# Publishing a post
++
++Publishing a post does three things, in order:
++
++1. Write a `revisions` row — a snapshot of the post's title and body at the
++   moment of publish.
++2. Flip the post's `status` to `published`.
++3. Call the site's `deployHookUrl`.
++
++The first two happen in one transaction: either both happen or neither does.
++A revision for a post that never flipped to `published` would be a snapshot
++of something the site never served.
++
++The third step is best-effort. By the time it runs, the post and its revision
++are already committed, so a slow or briefly-down deploy hook — the common
++case for a webhook on someone else's static host — doesn't cost the author
++their published content. See [deploy hook retries](./deploy-hook.md) for
++exactly how many attempts that step gets and when it gives up.
++
++Draft saves never reach this path: saving a draft updates the post's title
++and body in place and writes no revision. Only a publish does. See
++[revision history](../revisions.md) for what a revision is used for once it
++exists.
++
++## What the author sees
++
++The publish response carries `deployTriggered: boolean`. The editor shows
++one of two outcomes:
++
++- `deployTriggered: true` — "Published. The site will rebuild shortly."
++- `deployTriggered: false` — "Published, but the deploy didn't fire — you may
++  need to trigger it yourself."
++
++Either way the post is published and the revision is written; `deployTriggered`
++only reports whether the third step fired, never whether the first two did.
++There's no case where publishing reports success while leaving the post a
++draft, and no case where a failed deploy hook undoes a publish that already
++happened — see [recovering from a missed build](../guides/desk.md#missed-build)
++for what to do when it reports `false`.
+diff --git a/docs/publishing/rollback.md b/docs/publishing/rollback.md
+new file mode 100644
+index 0000000..6464243
+--- /dev/null
++++ b/docs/publishing/rollback.md
+@@ -0,0 +1,19 @@
++---
++type: Procedure
++title: Rolling back a bad publish
++description: How to revert live content to an earlier revision when there's no unpublish action.
++---
++
++# Rolling back a bad publish
++
++There's no unpublish action in this cut of the product. A revision is a
++record of what went out, not an undo mechanism.
++
++To revert live content to an earlier revision:
++
++1. Open [revision history](../revisions.md) for the post and find the
++   revision to restore.
++2. Copy its title and body into the post editor, replacing the current
++   draft.
++3. Publish. This writes a new revision — a copy of the restored content —
++   rather than resurrecting the old one.
+diff --git a/docs/revisions.md b/docs/revisions.md
+new file mode 100644
+index 0000000..4e80f0e
+--- /dev/null
++++ b/docs/revisions.md
+@@ -0,0 +1,27 @@
++---
++type: Specification
++title: Revision history
++description: How the revisions list groups, titles and orders a post's snapshots, including a same-second tie.
++---
++
++# Revision history
++
++The revisions list groups snapshots by post, newest post first by whichever
++post was published most recently. Within a post, snapshots are also newest
++first.
++
++Each post's heading uses the post's **current** title. Each snapshot row
++uses the title that was saved **at that publication** — so renaming a post
++afterwards changes the heading but not any row underneath it.
++
++## Ordering a tie
++
++Timestamps are second-resolution, so two publishes of the same post within
++the same second get the same `createdAt`. The tie is broken by revision id,
++descending: the revision written later — the one with the higher id — sorts
++first, even though its timestamp reads identical to the one before it.
++
++A post becomes published together with its snapshot; see
++[publishing a post](./publishing/publish.md) for the transaction that writes
++both. Only a publish writes a revision — saving a draft updates the post in
++place and adds nothing here.
+diff --git a/docs/specs/index.md b/docs/specs/index.md
+deleted file mode 100644
+index 1e3ce6d..0000000
+--- a/docs/specs/index.md
++++ /dev/null
+@@ -1,3 +0,0 @@
+-# Specifications
+-
+-- [Post records](./post-records.md)
+diff --git a/docs/specs/post-records.md b/docs/specs/post-records.md
+deleted file mode 100644
+index 4b2b0ea..0000000
+--- a/docs/specs/post-records.md
++++ /dev/null
+@@ -1,7 +0,0 @@
+-# Post records
+-
+-The revisions list groups snapshots by post. Each heading uses the post's
+-current title. Each row uses the title saved at publication.
+-
+-A post becomes published with its snapshot. A failed deploy hook leaves
+-the published post and its revision in place.
+diff --git a/server/app.ts b/server/app.ts
+index 809a401..fe97c1a 100644
+--- a/server/app.ts
++++ b/server/app.ts
+@@ -115,8 +115,8 @@ export function createApp(db: Db) {
+   });
+ 
+   // Publishing writes a revision snapshot, flips the post to "published",
+-  // and calls the site's deploy hook — see docs/deploy-hooks.md for what
+-  // happens when that last step fails.
++  // and calls the site's deploy hook — see docs/publishing/publish.md for
++  // what happens when that last step fails.
+   app.post("/sites/:siteSlug/posts/:postId/publish", async (c) => {
+     const site = await findSiteBySlug(db, c.req.param("siteSlug"));
+     if (!site) return c.json({ error: "Site not found." }, 404);
+diff --git a/server/db/queries.test.ts b/server/db/queries.test.ts
+index a8eed8f..7404832 100644
+--- a/server/db/queries.test.ts
++++ b/server/db/queries.test.ts
+@@ -72,8 +72,8 @@ describe("the sites/posts/revisions schema", () => {
+   });
+ 
+   // The publish route depends on this: it writes the snapshot and flips the
+-  // post's status inside one transaction, and docs/deploy-hooks.md promises
+-  // either both happen or neither does.
++  // post's status inside one transaction, and docs/publishing/publish.md
++  // promises either both happen or neither does.
+   it("leaves no revision behind when the write it belongs to fails part-way", async () => {
+     const [site] = await db
+       .insert(sites)
+diff --git a/vite.config.ts b/vite.config.ts
+index 7ed6bbd..d19cece 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
+ // The Sentry plugin only runs when a build-time auth token is present, the
+ // same way most CI pipelines gate it: a local build with no token still
+ // produces working output, it just doesn't upload anything. See
+-// docs/deploy-hooks.md for the pattern this mirrors on the API side.
++// docs/publishing/publish.md for the pattern this mirrors on the API side.
+ const sentryPlugin = process.env.SENTRY_AUTH_TOKEN
+   ? sentryVitePlugin({
+       org: process.env.SENTRY_ORG ?? "inkwell",
