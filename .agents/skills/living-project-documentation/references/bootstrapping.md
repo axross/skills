@@ -24,10 +24,10 @@ condition.
 Before moving files, scan the requested tree, its entry points, and the
 questions in support handoffs and caller comments. Try the published root,
 an actual caller and a contributor placing a neighboring claim. Sketch the
-subjects that would let those readers choose. Keep the original wording
-and starting address of each question in working notes. “Can a cancelled job
-retry while an attempt is running?” loses its limiting case if recorded as
-“job lifecycle.”
+subjects that would let those readers choose. Keep each question beside its
+original starting address. Include questions in handoffs that have no link
+yet. “Can a cancelled job retry while an attempt is running?” loses its
+limiting case if recorded as “job lifecycle.”
 
 Work through one question at a time. Close related questions together when
 they share an owner.
@@ -36,25 +36,27 @@ they share an owner.
    put the decision and its limiting case at the owner. If one component
    produces a result and another transforms or displays it, inspect both ends
    or a test that exercises the whole path. Attach the evidence to the claim
-   in the same edit. For a docs-only export, use a verified link pinned to
-   the source revision or ship a permitted excerpt with its source path and
-   revision where available. If the sources only support part of the answer, state the
-   supported part and the open question at that passage.
-2. **Replay the original question from its caller.** Find inbound references
-   to retained addresses as well as retired ones. Open each affected caller’s
-   link and read the first passage it reaches. If a procedure answers the
-   question in passing while a specification owns the decision, point that
-   caller directly to the owning section. Keep the procedure's own entry for
-   the operator. For an operation, walk the numbered steps and the prose
+   in the same edit using a [target the published bundle can carry](./cross-references.md#portable-targets).
+   When a reader asks about a later outcome and the evidence stops at an
+   earlier event, write the partial answer at the owner now. Say what was
+   observed, which later outcome or deadline is unknown, and what evidence
+   would settle it. Link the record from that answer.
+2. **Edit the original caller alongside the owner.** Open the README, runbook
+   or other entry where you found the question, even if its target survived
+   the move. Read the first passage the link selects. Point a question about
+   a guarantee straight to the governing specification. Keep the existing
+   runbook bookmark for readers seeking the recovery action. For a
+   question found only in a handoff, give the answer a route from its subject
+   index. For an operation, walk the numbered steps and the prose
    after them. Identify what has already happened, each action still offered
    and its side effects. Check a deliberate change separately from recovery.
 3. **Verify the route before starting the next question.** Read the owner as
    an export recipient and open its cited material without relying on the
-   checkout. In working notes, record the actual first landing, the passage
-   that answers the limiting case, and what the recipient can verify there.
-   Repair a detour, missing citation or unsafe branch while the evidence is
-   still at hand. A genuinely unresolved question can be recorded with the
-   decision it leaves open.
+   checkout. In the working notes, finish the original question with the
+   first landing and the passage containing its answer or evidence limit.
+   If the recipient needs a source file left in the checkout, repair the
+   citation and [check the export independently](./validators.md#check-the-export-independently).
+   Repair an unsafe recovery branch before marking its question answered.
 
 For example, follow the link in [Notification rules](../assets/docs-example/notifications.md#rules)
 to [Job outcomes](../assets/docs-example/scheduling/outcomes.md#states).

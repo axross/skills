@@ -74,6 +74,20 @@ Run the whole-root command on the exported directory outside the checkout.
 Leave out `--source-root` so the check sees only the files a recipient gets.
 Pass the same evidence paths used for the checkout.
 
+When the project distributes a copy of `docs/`, the following checks that
+delivery from the repository root using the variables from setup:
+
+```bash
+export_dir=$(mktemp -d)
+cp -R docs "$export_dir/docs" &&
+  node "$skill_dir/scripts/check-docs.mjs" --validator "$validator" "$export_dir/docs"
+```
+
+If the project builds its manual, use its build output instead. For each
+link reported as leaving the bundle, repair the [citation at its owner](./cross-references.md#portable-targets),
+produce a fresh export, and rerun the same command. Adding the checkout as
+a source root would hide the missing file from this check.
+
 **Guidelines:**
 
 - MUST run project gates in the checkout and the whole-root check on both source and export.

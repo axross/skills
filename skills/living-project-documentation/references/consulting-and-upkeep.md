@@ -43,7 +43,8 @@ directly, the section edit is enough.
 **Guidelines:**
 
 - MUST use the affected reader’s question to choose the owner. Update a passage or add a section when that page already serves the decision. When it mixes independently changing decisions, move the affected material to its existing owner or create a typed page if the question needs an independent entry.
-- MUST act on gaps and overlaps exposed by the edit. Verify a missing answer against implementation, tests, configuration or an adopted decision. State the limit where the evidence ends. Merge competing accounts of the same rule at one owner, retaining unique cases and rationale. Retire an obsolete page or section once its supported decisions and routes are accounted for.
+- MUST act on gaps and overlaps exposed by the edit. For a missing answer, verify what the implementation, tests, configuration or an adopted decision establishes. Put the [supporting evidence](./cross-references.md#portable-targets) at the answering passage. If it covers only part of the question, state the remaining uncertainty there and identify what would settle it.
+- MUST consolidate competing accounts at one owner, retaining unique cases and rationale. Retire an obsolete page or section once its supported decisions and routes are accounted for.
 - MUST make the structural changes needed to answer the in-scope question in the same edit. Update affected [indexes](./documentation-structure.md#the-index), [glossary entries](./documentation-structure.md#the-glossary) and editable callers. [Preserve supported bookmarks](./cross-references.md#preserve-the-reading-route). Stop when the affected readers can reach and apply the supported answer, including the case that changes their decision.
 
 ## Record what became true
@@ -77,5 +78,5 @@ Linking to a valid “Releasing” heading instead would lose that answer.
 
 - SHOULD sample real tasks before and after a substantial move. Record the question, starting path and fragment, pages and sections opened, owning answer, limiting condition and stopping point for each route.
 - MUST exercise the root, the relevant subject index and representative callers such as a README, runbook or dependent concept. Follow the routes the export actually ships. A shortcut at the root can hide a missing choice at a subject index.
-- MUST compare the link's promise to the actual passage, including exceptions. Repair a misleading label or heading, a missing local route or a detour through unrelated material. Keep a longer route when the reader genuinely needs both owners.
+- MUST open the link from the original caller, including a caller whose target path still exists. Check whether the first passage it selects owns the answer to the original question, including its exceptions. Repair misleading link text, a missing heading or a detour in that caller, keeping any separate supported bookmark. Follow a second link when the reader needs another owner's evidence or decision.
 - MAY compare hops, distinct files or bytes opened to diagnose a detour. Count a file once per question and starting point when measuring whole-file exposure. Use the decision and its limits to judge the change.

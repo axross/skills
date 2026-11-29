@@ -23,6 +23,10 @@ again if it still has retries?” had to guess the document type.
 Its retry section said “A failed job may be retried three times.” Neither
 section answered the cancellation question.
 
+The repository README sent a client asking “Can cancellation trigger a
+retry?” to `index.md#specifications`. That bookmark also appeared in a
+published contributor guide.
+
 The handbook mixed three decisions.
 
 - **Notifications.** “A rule fires on a terminal state. Check the job states
@@ -109,7 +113,12 @@ points route contributors to that [placement rule](./docs-example/contributing/d
 
 In this example the published bookmark `index.md#specifications` is
 supported. The [retained heading](./docs-example/index.md#specifications)
-links to the subject owners. The project approved retiring the two internal
+still works for the contributor guide. Change the README's cancellation
+link to `docs/scheduling/outcomes.md#states`. Open its
+[first landing](./docs-example/scheduling/outcomes.md#states): it answers
+whether retries remain possible and links the evidence shipped with the
+manual. Someone with just the docs can also see why the worker test leaves
+the external process's shutdown time unknown. The project approved retiring the two internal
 legacy page paths after switching their editable callers. Record those path
 decisions alongside the change. The work record marks job outcomes,
 notifications and release operations covered, with the shutdown-time
