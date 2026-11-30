@@ -42,9 +42,12 @@ prevents a complete check. Use the diagnostics to locate each finding:
 - **Editorial review.** The report lists typed pages on both passing and failing runs. For each page, use its reader's question and the claim it owns to [review the declared type](./documentation-structure.md#review-the-declared-type). Root reachability and fragment resolution can pass even when a subject index omits a decision, a valid heading answers another question or a runbook sends a reader through an unrelated guide. [Trace each affected reader's route](./consulting-and-upkeep.md#verify-a-readers-route) to judge the answer and its limits.
 
 For checkout links to neighboring files, add `--source-root .` from the
-repository root. For immutable Markdown evidence, name each original by its
-exact bundle-relative path. A reachable companion can cite the source in its
-body or a local `sources[].resource` field.
+repository root. Use `--evidence` for immutable **untyped Markdown** and give
+its exact bundle-relative path. A reachable companion can cite the source
+in its body or a local `sources[].resource` field. For a text receipt such
+as `evidence/receipt.txt`, link it from the owning page, open the link in the
+export and compare its bytes with the original. Omit that file from the
+`--evidence` arguments.
 
 ```bash
 node "$skill_dir/scripts/check-docs.mjs" --validator "$validator" --source-root . \
@@ -73,6 +76,20 @@ detection for callers using them during a targeted edit.
 Run the whole-root command on the exported directory outside the checkout.
 Leave out `--source-root` so the check sees only the files a recipient gets.
 Pass the same evidence paths used for the checkout.
+
+When the project distributes a copy of `docs/`, the following checks that
+delivery from the repository root using the variables from setup:
+
+```bash
+export_dir=$(mktemp -d)
+cp -R docs "$export_dir/docs" &&
+  node "$skill_dir/scripts/check-docs.mjs" --validator "$validator" "$export_dir/docs"
+```
+
+If the project builds its manual, use its build output instead. For each
+link reported as leaving the bundle, repair the [citation at its owner](./cross-references.md#portable-targets),
+produce a fresh export, and rerun the same command. Adding the checkout as
+a source root would hide the missing file from this check.
 
 **Guidelines:**
 
