@@ -129,7 +129,7 @@
     "unit-testing": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "2ada68fef524103c56b369946f5603a773deefdbdf163670464f633894c7e46f"
+      "computedHash": "ac60a2ce516741b07d4f728f6a03202ca95d7f7ada1b6b61ccc0ff0f8cb924cd"
     },
     "vitest-testing": {
       "source": "./skills",

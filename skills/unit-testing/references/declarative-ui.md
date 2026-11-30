@@ -20,7 +20,7 @@ If the Retry button emits Dismiss or uses a stale order ID, the observed result 
 
 **Guidelines:**
 
-- MUST exercise the actual view or mounted component when the contract includes which control appears, which action an event emits, or how the next state is displayed. Trigger the event through the control selected from that output.
+- MUST exercise the actual view or mounted component when the contract includes which control appears, which action an event emits, or how the next state is displayed. For an event-mapping contract, trigger the event through the control selected from that output. For a display-only contract, inspect the output for the given state.
 - MAY test a transition directly for state and effect decisions that start with an already-delivered action. A separate test for every step adds little when a component test already detects and identifies the same fault.
 - SHOULD choose an inspectable composed view or a component interaction when it covers the full contract simply. Use a component or integration check when mounting, a provider, a subscription, or the real event binding supplies behavior the view alone cannot expose.
 - MUST distinguish an effect request such as `LoadOrder(42)` from successful execution. To claim the adapter loads that order or handles a service error, exercise the adapter at the service boundary and observe its result.
