@@ -30,12 +30,11 @@ expect(decode(TagResponse, response)).toMatchSnapshot();
 
 ## Distinguishing Observable Output
 
-Reaching a branch is necessary but not sufficient. An assertion that only checks something renders or exists proves reachability, not behavior — it keeps passing even after the branch itself is deleted.
+A render that checks for the always-present screen root still passes if the failure branch disappears. Finding the Retry button by its accessible name can distinguish that branch when the contract calls for a retry control only after failure.
 
 **Guidelines:**
 
-- MUST assert the branch's **distinguishing observable output**, not merely that something renders or exists — a test that exercises a conditional state but only makes an element-merely-renders assertion would still pass if the branch were deleted.
-- MUST assert the difference the branch produces: the toggled attribute or state, the changed text, the emitted call.
+- MUST assert the observable difference the branch promises, such as the presence of a specific control, a toggled attribute, changed text, or an emitted request.
 - SHOULD add a negative case proving the distinguishing output is absent when the branch is not taken, where practical.
 
 ## Snapshot Discipline
@@ -57,6 +56,8 @@ expect(parsedTree).toMatchInlineSnapshot(`
 	}
 `);
 ```
+
+A short snapshot of the actual view's accessible output can also be the contract. For a failed order, a snapshot containing only the promised alert text and named Retry button would catch a missing recovery control. Keep it if a reviewer can recognize those promises in the diff. Drop a render of the same screen that merely asserts its always-present root exists if it adds no other evidence. An event mapping needs [an interaction with the control](./declarative-ui.md#a-retry-interaction).
 
 **Bad Snapshot Situation:**
 

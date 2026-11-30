@@ -1,6 +1,6 @@
 ---
 name: unit-testing
-description: Writing, refactoring, reviewing, or running unit tests — fast, isolated checks that exercise one small exported contract from the caller's point of view. Triggers on mocks and fakes, fixtures, schema and codec tests, snapshot choices, coverage questions, assertion design, spec naming, or whether a behavior belongs in a unit test at all. For runner configuration and mocking APIs, use that runner's own capability — Jest, Vitest; for browser or device journeys, an end-to-end-testing one; for verification-evidence adequacy, a quality-assurance one. Covers refactor-surviving design, boundary fakes, and async assertions.
+description: Writing, auditing, refactoring, reviewing, or running unit tests from the caller's point of view. Use for redundant cases or assertions, coverage gaps, declarative UI test boundaries, and guarantees a type checker can enforce. Runner capabilities such as Jest or Vitest own configuration and mocking APIs, end-to-end testing owns browser or device journeys, and quality assurance owns verification-evidence adequacy. Covers fixtures, boundary fakes, spec naming, schemas, async assertions, and focused snapshots.
 user-invocable: false
 ---
 
@@ -12,7 +12,7 @@ The conventions are framework-agnostic — they hold whether the project runs Je
 
 Where a project ships a capability for its specific runner, that capability owns the **mechanism** — the config file, pools and isolation, coverage providers, reporters, and the runner's own mocking and fake-timer API — and this skill owns what to assert, how a spec is shaped, and whether the behavior belongs in a unit test at all. Reach for the runner's capability when the question is which option or which call; reach for this one when the question is what the test should verify.
 
-A unit test earns its place when it exercises a small exported contract quickly, independently, and from the outside. It becomes a liability when it overfits implementation details or stands in for higher-confidence integration or e2e coverage — so part of this capability is knowing when _not_ to write one, and routing that behavior to a broader test instead.
+Choose the references that answer the current question. A suite audit starts with the cases being considered for removal. A question about one assertion, a type guarantee, or a declarative view can go directly to its own reference.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
@@ -20,11 +20,26 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 See [testing-scope.md](./references/testing-scope.md) for:
 
-- deciding whether a behavior belongs in unit, integration, or e2e coverage, with a decision diagram
+- deciding whether a behavior belongs in unit, component, integration, or e2e coverage, with a decision diagram
 - keeping pure helper tests small while routing browser, data-layer, and framework behavior to broader tests
 - recognizing when a unit test would be lower confidence than an integration or e2e check
 - preserving relevant intermediate states and completion ordering in frame-dependent test doubles, without native-evidence claims
 - public geometry/configuration checks when a renderer is unavailable, without replacement production UI or pixel-evidence claims
+
+## Auditing Test Cases
+
+See [auditing-test-cases.md](./references/auditing-test-cases.md) for:
+
+- deciding which cases or assertions to keep, consolidate, trim, move, or delete
+- comparing equivalent inputs, threshold values, known regressions, and the failures a retained test can diagnose
+- checking which tests still detect a fault after a group of removals, including when to try a targeted mutation
+
+## Declarative UI
+
+See [declarative-ui.md](./references/declarative-ui.md) for:
+
+- choosing among a view, transition, component, and platform check for a declarative UI contract
+- exercising a control's real event mapping, following its state transition, and distinguishing an effect request from execution
 
 ## Spec Structure and Naming
 
@@ -57,7 +72,7 @@ See [fixtures-fakes-and-aha.md](./references/fixtures-fakes-and-aha.md) for:
 See [assertions-snapshots-and-side-effects.md](./references/assertions-snapshots-and-side-effects.md) for:
 
 - choosing assertions for values, async errors, side effects, and mock calls
-- asserting a branch's distinguishing observable output plus a negative case, not merely that something renders
+- choosing an assertion that distinguishes a branch, including a negative case where it adds evidence
 - deciding when snapshots are appropriate and how to keep them focused
 - verifying observable outcomes without relying on incidental implementation details
 
@@ -67,7 +82,7 @@ See [schemas-and-types.md](./references/schemas-and-types.md) for:
 
 - testing schemas, codecs, decoded response shapes, and collection/list response decoding
 - handling type-only modules and compile-time contracts
-- balancing runtime schema checks with compile-time type expectations
+- deciding whether a representation and the configured checker rule out a specific error, and which runtime checks still matter
 
 ## Review Checklist
 
@@ -75,7 +90,7 @@ See [review-checklist.md](./references/review-checklist.md) for:
 
 - implementation self-review or code review for unit tests
 - checking structure, naming, fixtures, mocks, assertions, and scope
-- the optional coverage gate: the project's coverage command, configured thresholds, and ignore-pragma discipline
+- interpreting line and branch coverage, missing files, exclusions, and project-specific coverage gates
 - reporting residual risk when unit tests cannot cover the behavior with enough confidence
 
 ## Project Defaults
@@ -89,4 +104,3 @@ These defaults are intentionally short. Follow the linked references for example
 - MUST use the project's chosen test-case function (`it` or `test`) consistently and not mix it with an alternative spelling within the same project.
 - MUST run unit tests through the project's unit-test command (such as `npm run test:unit`) unless investigating a targeted failure.
 - MUST run the project's format and lint commands after adding or changing unit tests, plus the type-check command when the project has one.
-- SHOULD prefer integration or e2e tests when confidence depends on framework runtime wiring, the data layer, browser behavior, rendering, routing, or user-facing UI.
