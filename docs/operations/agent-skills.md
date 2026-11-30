@@ -229,11 +229,11 @@ In Claude Code the plan approval and the answers to open questions arrive as an
 `AskUserQuestion` answer in the session. The answer leaves no human-authored
 record on the tracking issue, and the operator login is shared, so the answer is
 provenance only. Each entry's adoption evidence is the maintainer's merge of
-the pull request that resolves
-[#770](https://github.com/axross/skills/issues/770), whose body lists each
-departure with its rule, counterexample and scope. Where the maintainer posts a
-comment on #770 naming the accepted departures, that comment becomes the primary
-locator.
+the pull request that resolves the issue the entry names:
+[#770](https://github.com/axross/skills/issues/770) unless the entry names
+another. That pull request's body lists each departure with its rule,
+counterexample and scope. Where the maintainer posts a comment on the issue
+naming the accepted departures, that comment becomes the primary locator.
 
 Each entry's status and the index follow the
 [register format](../../skills/agent-skill-management/references/installed-rule-changes.md#deviation-register).
@@ -339,35 +339,51 @@ Each entry's status and the index follow the
 ### Deviation — the CI reviewer runs with the Claude App token
 
 - **Rule:** `code-review` › Posted and CI Reviews › Running a Reviewer Safely in
-  CI, checked at 6d01295, which requires scoping the reviewer's credentials to
+  CI, re-checked at b59906a, which requires scoping the reviewer's credentials to
   read code and write review comments, and never granting it write access to
   repository contents.
-- **Counterexample:** the reviewer's shell holds a token that can push.
-  [`claude-review.yaml`](../../.github/workflows/claude-review.yaml) sets
-  `contents: read`, which bounds only the workflow token. The action exchanges
-  OIDC for a Claude GitHub App installation token, and the action documents that
-  token's permissions as including contents read and write.
-- **What this repository does instead:** the workflow keeps `contents: read`
-  and the base-ref checkout. The reviewer's prompt forbids pushing, committing
-  and changing repository contents, which is an instruction, not a technical
-  restriction. [Code Review](./code-review.md#run-the-claude-reviewer) states the
-  remaining gap. The follow-up
-  [#773](https://github.com/axross/skills/issues/773) evaluates the action's
-  `github_token` input, which skips the App-token exchange; its documentation
-  does not say which identity then posts, whether the code-review plugin's inline
-  comments still work, or whether `id-token: write` stays needed.
-- **Why:** passing the workflow token is unverified and changes the identity the
-  review posts under, so it needs its own evaluation before it replaces the App
-  token. It is not a skill change because the skill's rule is right; the
+- **Counterexample:** the Claude GitHub App installation token carries the
+  App's own write grant: contents, pull requests and issues, among others
+  (`docs/security.md` in the action's v1 source, as read on 2026-11-30; `@v1`
+  floats). The action exports it as the reviewer's `GITHUB_TOKEN` and
+  `GH_TOKEN` and writes it into the checkout's `origin` URL, and revokes it at
+  job end. The job's scopes do not bound it. It stays reachable inside the
+  strict tool list: the unscoped `Read` can read `.git/config`, and any comment
+  can publish what was read. It is also reachable through any path that
+  bypasses the list.
+- **What this repository does instead:**
+  [`claude-review.yaml`](../../.github/workflows/claude-review.yaml) grants the
+  job `contents: read` and `id-token: write` only, persists no checkout
+  credential of its own, runs the reviewer under a strict tool list with the
+  `git` command denied, reads head files through a fixed, root-owned reader
+  command, and is guarded by a check that fails when those drift. Those controls
+  hold as far as the host enforces the tool list, which has not yet been
+  observed in a run here. [Claude CI Reviewer Controls](./review-automation.md)
+  records the [residual risks](./review-automation.md#residual-risks) that stay
+  open. The follow-up [#773](https://github.com/axross/skills/issues/773)
+  evaluates the action's `github_token` input, which skips the App-token
+  exchange; its documentation does not say which identity then posts, whether
+  the code-review plugin's inline comments still work, or whether
+  `id-token: write` stays needed.
+- **Why:** switching tokens stacks a second unverifiable change on top of the
+  strict tool list, and an issue-comment workflow cannot be tested before it
+  merges, so the token choice needs its own evaluation before it replaces the
+  App token. It is not a skill change because the skill's rule is right; the
   workflow is the part that falls short of it.
 - **Scope:** [`claude-review.yaml`](../../.github/workflows/claude-review.yaml)
-  only, and only the contents-write exposure. The rule's other requirements stay
+  only, and only the App token's write grant. The rule's other requirements stay
   binding on the workflow.
 - **Adoption evidence:** the maintainer's approval at #770's plan gate
   (provenance), confirmed by the maintainer's merge of the pull request that
-  resolves #770.
+  resolves #770; and the maintainer's approval, on 2026-11-30, at
+  [#788](https://github.com/axross/skills/issues/788)'s plan gate to keep the
+  App token (provenance), confirmed by the maintainer's merge of the pull
+  request that resolves #788.
 - **Reassess when:** #773 concludes, the action changes its token exchange, the
-  App installation's grant changes, or the workflow's token inputs change.
+  App installation's grant changes, or the workflow's token inputs change;
+  also when the workflow adopts `github_token`, which brings back
+  `pull-requests: write` and `issues: write` on the job; and when the first
+  review after the #788 merge shows that the strict tool list blocks the plugin.
 - **Status:** Active.
 
 ### Deviation — Claude Code host mechanics restated in CLAUDE.md
