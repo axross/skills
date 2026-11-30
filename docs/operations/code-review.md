@@ -9,7 +9,9 @@ description: How to invoke a reviewer on each host and verify that the reviewer 
 [AGENTS.md](../../AGENTS.md#code-review-rules) states which post-push review
 route each session host uses. [`REVIEW.md`](../../REVIEW.md) owns the review
 policy and the output contract; this document owns each provider's invocation, setup, and failure
-handling.
+handling. For the Claude reviewer, its setup requirements, the runner
+controls, the read limits and the diagnosis of a missing review are in
+[Claude CI Reviewer Controls](./review-automation.md).
 
 | Session host | Answers as                                                            | Runs from                                                               |
 | ------------ | --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
@@ -55,43 +57,26 @@ outside contributor's request is a no-op. The trigger uses phrase containment,
 so a comment carrying the phrase alongside other text still fires it — which is
 why the request is posted as a comment of its own.
 
-The job checks out the default-branch ref (the base for a pull request into it)
-and never the pull request's head, so the workspace holds the base tree. Keeping
-head material out of it is an instruction, not a control: `Bash` is allowed, so
-nothing in the tool list stops the reviewer fetching, checking out or running the
-head. The workflow's prompt tells it to read head files only by read-only
-retrieval at the head commit taken from `gh pr view`, never to check out, fetch
-or add a worktree for the head into the workspace, and never to execute fetched
-content. `REVIEW.md` instructs head retrieval without checkout or execution too,
-and allows fetching the head's objects into the object store, which the prompt
-does not. Both are instruction-level. A reviewer run against a default branch
-whose workflow or `REVIEW.md` predates these rules is not bound by them. The two
-web tools are denied, but `Bash` can still reach the network.
-
-The workflow's `contents: read` bounds only the workflow token. The action
-exchanges the job's OIDC token (`id-token: write`) for a Claude GitHub App
-installation token that carries the App's own grant (the action documents
-contents as read and write), and the reviewer's `gh` calls use that token. The
-workflow therefore does not by itself prevent a push, and the prompt's rule
-against pushing, committing or changing repository contents is an instruction as
-well. This falls short of Code Review's
-posted-review policy rule against granting the reviewer contents write access.
-The [register](./agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token)
-records the maintainer's bounded exception, and
-[#773](https://github.com/axross/skills/issues/773) evaluates the action's
-`github_token` input, which would skip the App-token exchange.
-
-The Claude route is inert until an operator installs the
-[Claude GitHub App](https://github.com/apps/claude) and adds the
-`CLAUDE_CODE_OAUTH_TOKEN` repository secret. Generate that token with
-`claude setup-token`. Pay-as-you-go operation instead requires an
-`ANTHROPIC_API_KEY` secret and the corresponding workflow input change.
-
 Optional telemetry requires both the
 `CLAUDE_OTEL_EXPORTER_OTLP_ENDPOINT` repository variable and the
 `CLAUDE_OTEL_EXPORTER_OTLP_HEADERS` repository secret. If the endpoint is
 unset, the workflow disables telemetry. Scope the ingestion token to writing
-metrics and logs only because the reviewer has broad `Bash` access.
+metrics and logs only, because the commands the reviewer may run inherit the
+job's environment, and the telemetry headers are in it.
+
+The workflow's job scopes, its fixed head reader and its strict tool list, its
+setup requirements, its advisory check and the diagnosis of a review that never
+arrives are in [Claude CI Reviewer Controls](./review-automation.md). A review
+that does not arrive starts at its
+[missing-review diagnosis](./review-automation.md#diagnose-a-missing-review).
+The check is not a required status and a pull request can edit it; see
+[what it establishes](./review-automation.md#check-the-review-workflow).
+The reviewer's `gh` calls run under a Claude App token that the job's scopes do
+not bound, which falls short of Code Review's posted-review policy rule against
+granting the reviewer contents write access. The runbook's
+[residual risks](./review-automation.md#residual-risks) and the
+[register](./agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token)
+record that bounded exception and what stays open.
 
 ## Run the Codex reviewer
 
@@ -193,8 +178,10 @@ or live report-conformance checks.
 
 ## Review a change to the review arrangement through the session's own route
 
-A change to this document, to [`REVIEW.md`](../../REVIEW.md), to
-[`claude-review.yaml`](../../.github/workflows/claude-review.yaml), or to the
+A change to this document, to [Claude CI Reviewer Controls](./review-automation.md),
+to [`REVIEW.md`](../../REVIEW.md), to
+[`claude-review.yaml`](../../.github/workflows/claude-review.yaml), to the
+scripts under [`.github/scripts/`](../../.github/scripts), or to the
 skills a selected route reads is reviewed the same way anything else is: through
 whichever route the session's host selects. A proposed change to the review
 arrangement still needs review outside the author's context; selecting a route
