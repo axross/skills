@@ -12,7 +12,8 @@ review has produced no result, or when judging what the reviewer can reach.
 completion contract, the association gate and the telemetry setting. This
 runbook owns the head reader, the workflow check, the read limits, the diagnosis
 and the risks that stay open. [`claude-review.yaml`](../../.github/workflows/claude-review.yaml)
-is the one place that quotes the tool lists, so read them there.
+is the one document that quotes the tool lists, so read them there. The guard
+and the tests also hold them, as the exact lists they enforce.
 
 The change that introduced these controls is least privilege and a fixed-command
 head read: the job holds fewer scopes, the checkout persists no credential of its
@@ -103,7 +104,8 @@ fixed command. When you change the workflow, keep these in place:
   - writes it into the checkout's `origin` URL when neither `allowed_bots` nor
     `ALLOWED_NON_WRITE_USERS` is set (`replaceCheckoutCredentials` in
     `src/github/operations/git-config.ts`), which is the case here;
-  - revokes it at job end;
+  - asks GitHub to revoke it at job end, best effort (the revoke step
+    tolerates failure), so the token otherwise expires on its own;
   - documents that the token is still in Claude's environment (`docs/security.md`).
 
   Because `@v1` floats, a later release can change any of this. The
@@ -143,9 +145,11 @@ The test runs `node .github/scripts/check-review-workflow.mjs`, the guard. The
 guard fails when any of these change:
 
 - the workflow-level permissions, the number of jobs, the job's two scopes, a
-  checkout step's `persist-credentials` setting, or a `ref`, `repository` or
-  `token` on a checkout step, because the workspace must stay the default
-  branch;
+  checkout step's `persist-credentials` setting, or any input on a checkout
+  step other than `persist-credentials` (`ref`, `repository` and `token`
+  among them), because the workspace must stay the default branch. A step
+  counts as a checkout when its `uses` names `actions/checkout@` in any letter
+  case;
 - the `claude_args` flags, the two tool lists, the permission mode and the
   quoting rules above;
 - the single credential input and the other action inputs;
@@ -157,9 +161,17 @@ guard fails when any of these change:
 
 The test then checks that the guard rejects altered copies of the workflow,
 runs the workflow's own install step and exercises the installed reader against
-a stand-in `gh`. The guard does not read the content of the settings file that
-`--settings` names, and it does not read the reader's body: only the root-run
-test covers the reader.
+a stand-in `gh`. The guard does not check:
+
+- the content of the settings file that `--settings` names;
+- the reader's body, or the install step's script body, which only the root-run
+  test covers;
+- the trigger, the association gate, the action version or the runner;
+- that `--settings` and `--max-turns` are present;
+- the telemetry steps;
+- any other `run:` step that could fetch the head.
+
+Running the test:
 
 - It needs Linux and the tools under [Requirements](#requirements).
 - Its root-only cases need root or passwordless `sudo`. Locally they skip with a
@@ -174,7 +186,7 @@ test covers the reader.
   maintainer reviews such a change as CI and secret-handling infrastructure.
 - The guard's checks of job scopes, the single job and the checkout setting
   extend the design that `axross/claude-loop-template#92` adapted from
-  `axross/runners`. The extension is offered back to the template.
+  `axross/runners`. The extension can be offered back to the template.
 
 ## Diagnose a missing review
 
@@ -206,7 +218,9 @@ result:
 An issue-comment workflow runs from the default branch, so a fault in the merged
 workflow affects every post-push review until a fix merges. The first review
 after the merge is the first real run of this combination: no git, the default
-permission mode and this plugin. The recovery is to revert the merge commit, or
+permission mode and this plugin. A clean first run is the trigger to update the
+"not observed in a run" hedges in this runbook, in the workflow's comments and
+in the register entry. The recovery is to revert the merge commit, or
 to fix forward by adding the one blocked command to the allow list together with
 the guard's expected list. The maintainer reviews the recovery pull request,
 because the Claude CI route is the one that is down.
@@ -224,15 +238,20 @@ These stay open after the strict tool list. Later work, starting with
   requests and issues read and write as the action uses them, and further scopes
   as the action requests them (`docs/security.md` in the action's v1 source, as
   read on 2026-11-30). It is in the reviewer's environment, passed to the action's MCP
-  servers, and in `.git/config` until the action revokes it at job end. The
-  job's scopes do not bound it, and `@v1` floats.
+  servers, and in `.git/config` until the job ends. The action asks GitHub to
+  revoke it then, best effort (the revoke step tolerates failure); otherwise it
+  expires on its own. The job's scopes do not bound it, and `@v1` floats. The
+  [register entry](./agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token)
+  holds the decision and its conditions.
 - **Unscoped `Read`, `Grep` and `Glob`, and unrestricted comment text.**
   Unscoped file reads, which reach `.git/config` and any other file the runner
   can read, together with unrestricted comment text can disclose values the
   runner can read, including the App token and the telemetry secret, and no
   pull-request rule on the default branch bounds the token's contents write
   grant. The `--body-file` option of `gh pr comment` can post a file, and `-R`
-  can target another repository the App reaches. None of the allowed commands
+  can target another repository the App reaches. `gh pr view` and `gh pr diff`
+  also accept `-R` or a pull request URL, so reads can reach other repositories
+  the App can read. None of the allowed commands
   writes repository contents by itself.
 - **Shell syntax and wrappers around the denied `git` command.** The deny rule
   is a prefix match on a command. This repository has not tested which wrapper
@@ -248,9 +267,13 @@ These stay open after the strict tool list. Later work, starting with
 - **The plugin chain.** The marketplace points at another repository's plugin on
   its moving default branch. `axross/runners` records that the plugin's command
   frontmatter allows further `gh` read commands (`gh issue view`, `gh search`,
-  `gh issue list` and `gh pr list`) and launches subagents. This repository did
-  not re-read that frontmatter, and the public file path was not found at
-  `main`. Whether the action honours the frontmatter is unverified.
+  `gh issue list` and `gh pr list`) and launches subagents. The claude-code
+  marketplace lists the `code-review` plugin as the subdirectory
+  `plugins/code-review` of `anthropics/claude-plugins-official`, at its moving
+  `main`. Its command frontmatter, read on 2026-11-30, allows `gh issue view`,
+  `gh search`, `gh issue list` and `gh pr list` beyond this workflow's list, and
+  the command launches subagents, which this workflow denies. Whether the action
+  honours that frontmatter is unverified.
 - **The default-branch ruleset.** It protects the default branch against
   deletion and non-fast-forward pushes only, with no pull-request or
   required-check rule.

@@ -228,10 +228,10 @@ Adoption evidence follows management's
 In Claude Code the plan approval and the answers to open questions arrive as an
 `AskUserQuestion` answer in the session. The answer leaves no human-authored
 record on the tracking issue, and the operator login is shared, so the answer is
-provenance only. Each entry's adoption evidence is the maintainer's merge of
-the pull request that resolves the issue the entry names:
+provenance only. Each entry's adoption evidence is the maintainer's merge of the pull request
+resolving each issue the entry names:
 [#770](https://github.com/axross/skills/issues/770) unless the entry names
-another. That pull request's body lists each departure with its rule,
+others. That pull request's body lists each departure with its rule,
 counterexample and scope. Where the maintainer posts a comment on the issue
 naming the accepted departures, that comment becomes the primary locator.
 
@@ -346,11 +346,13 @@ Each entry's status and the index follow the
   App's own write grant: contents, pull requests and issues, among others
   (`docs/security.md` in the action's v1 source, as read on 2026-11-30; `@v1`
   floats). The action exports it as the reviewer's `GITHUB_TOKEN` and
-  `GH_TOKEN` and writes it into the checkout's `origin` URL, and revokes it at
-  job end. The job's scopes do not bound it. It is exposed inside the strict
-  tool list too: unscoped file reads, which reach `.git/config`, together with
-  unrestricted comment text can disclose values the runner can read, the token
-  among them. It is also reachable through any path that bypasses the list.
+  `GH_TOKEN` and, when `allowed_bots` and `ALLOWED_NON_WRITE_USERS` are unset, as
+  here, writes it into the checkout's `origin` URL. It asks GitHub to revoke it
+  at job end, best effort (the revoke step tolerates failure), and it expires on
+  its own otherwise. The job's scopes do not bound it. It is exposed inside the
+  strict tool list too: unscoped file reads, which reach `.git/config`, together
+  with unrestricted comment text can disclose values the runner can read, the
+  token among them. It is also reachable through any path that bypasses the list.
 - **What this repository does instead:**
   [`claude-review.yaml`](../../.github/workflows/claude-review.yaml) grants the
   job `contents: read` and `id-token: write` only, persists no checkout

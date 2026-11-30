@@ -9,8 +9,9 @@ description: How to invoke a reviewer on each host and verify that the reviewer 
 [AGENTS.md](../../AGENTS.md#code-review-rules) states which post-push review
 route each session host uses. [`REVIEW.md`](../../REVIEW.md) owns the review
 policy and the output contract; this document owns each provider's invocation, setup, and failure
-handling. For the Claude reviewer, the runner controls, the read limits and the
-diagnosis of a missing review are in [Claude CI Reviewer Controls](./review-automation.md).
+handling. For the Claude reviewer, its setup requirements, the runner
+controls, the read limits and the diagnosis of a missing review are in
+[Claude CI Reviewer Controls](./review-automation.md).
 
 | Session host | Answers as                                                            | Runs from                                                               |
 | ------------ | --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
@@ -63,8 +64,8 @@ unset, the workflow disables telemetry. Scope the ingestion token to writing
 metrics and logs only, because the commands the reviewer may run inherit the
 job's environment, and the telemetry headers are in it.
 
-The workflow's job scopes, its fixed head reader and its strict tool list, the
-check that guards them, and the diagnosis of a review that never arrives are in
+The workflow's job scopes, its fixed head reader and its strict tool list, its
+setup requirements, the check that guards them, and the diagnosis of a review that never arrives are in
 [Claude CI Reviewer Controls](./review-automation.md); a review that does not
 arrive starts at its
 [missing-review diagnosis](./review-automation.md#diagnose-a-missing-review).
