@@ -228,10 +228,10 @@ Adoption evidence follows management's
 In Claude Code the plan approval and the answers to open questions arrive as an
 `AskUserQuestion` answer in the session. The answer leaves no human-authored
 record on the tracking issue, and the operator login is shared, so the answer is
-provenance only. Each entry's adoption evidence is the maintainer's merge of the pull request
-resolving each issue the entry names:
-[#770](https://github.com/axross/skills/issues/770) unless the entry names
-others. That pull request's body lists each departure with its rule,
+provenance only. Each entry's adoption evidence is the maintainer's merge of
+the pull request resolving the issue its adoption evidence names:
+[#770](https://github.com/axross/skills/issues/770) unless the entry says
+otherwise. That pull request's body lists each departure with its rule,
 counterexample and scope. Where the maintainer posts a comment on the issue
 naming the accepted departures, that comment becomes the primary locator.
 

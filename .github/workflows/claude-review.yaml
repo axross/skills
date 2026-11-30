@@ -270,9 +270,9 @@ jobs:
           # repository. the allow list is the inline-comment tool, Read, Grep and
           # Glob (none scoped to the workspace), the gh subcommands that read the
           # pull request and post the summary, and the one read-head copy. there
-          # is no general Bash, and git is denied. the code-review plugin's own
-          # command file is not read here, so whether the action honors any
-          # allowed-tools frontmatter in it is unverified.
+          # is no general Bash, and git is denied. the code-review plugin
+          # command's allowed-tools frontmatter lists further gh read commands
+          # (see the runbook); whether the action honors it is unverified.
           # .github/scripts/check-review-workflow.mjs checks this list and the
           # flags around it. the action splits the block below like a shell
           # would. a # is allowed only inside the quoted prompt: elsewhere it

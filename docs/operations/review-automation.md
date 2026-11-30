@@ -23,10 +23,11 @@ run. See [Residual risks](#residual-risks) for what they do not close.
 
 ## Requirements
 
-- A GitHub-hosted Ubuntu runner. The Install Head Reader step needs
-  passwordless `sudo`, `jq`, `setpriv`, `namei`, GNU `stat`, `readlink -f` and
-  `base64 --wrap`, which `ubuntu-latest` provides. On a runner without them the
-  job fails at that step.
+- A GitHub-hosted Ubuntu runner, which provides these tools. The Install Head
+  Reader step needs passwordless `sudo`, `gh`, `jq`, `base64`, `sed`, `wc`,
+  `bash`, `namei`, GNU `stat` and `readlink -f`; on a runner without them the
+  job fails at that step. The reader also needs `base64 --wrap` when it runs,
+  and the test needs `setpriv`.
 - Node 26, pinned in `package.json`, for the [check](#check-the-review-workflow).
   The check workflow reads the version from there.
 - The Claude GitHub App, the `CLAUDE_CODE_OAUTH_TOKEN` secret (generated with
@@ -262,9 +263,12 @@ These stay open after the strict tool list. Later work, starting with
   also accept `-R` or a pull request URL, so reads can reach other repositories
   the App can read. None of the allowed commands writes repository contents by
   itself.
-- **Shell syntax and wrappers around the denied `git` command.** The deny rule
-  is a prefix match on a command. This repository has not tested which wrapper
-  forms the host's matcher resolves, so the denial is not claimed to cover them.
+- **Shell syntax and wrappers around allowed and denied commands.** Each allow
+  and deny entry is a prefix match on a command. This repository has not tested
+  how the host's matcher treats wrapper forms, compound commands or
+  substitution, so neither the denial of `git` nor the bounds of the allowed
+  prefixes are claimed to cover them. The reader's own validation bounds the
+  arguments it accepts.
 - **Passwordless `sudo` on the runner.** The job user can use `sudo`, so the
   copy's root ownership is defense in depth, not a barrier. Reaching `sudo`
   takes a command outside the allow list, so this matters when the list is

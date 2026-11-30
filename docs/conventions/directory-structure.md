@@ -32,7 +32,7 @@ under `tools/evaluation/` is laid out.
 │   ├── judgments/<name>.mjs     # a judgment script more than one scenario names, referenced as ../../judgments/<name>.mjs
 │   ├── scenarios/<id>/          # one scenario.json, its patch, and any judgment script that scenario alone names
 │   └── measurements/            # what probe.mjs, evaluate.mjs, and derive.mjs wrote, judged, and derived
-└── tests/                       # the suite that gates all of the above
+└── tests/                       # the suite that gates the skills, docs and tools above
 ```
 
 ## The Two Skill Tiers

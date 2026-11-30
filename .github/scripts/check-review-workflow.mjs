@@ -131,7 +131,9 @@ function isCheckout(step) {
 }
 
 function describe(value) {
-  return value === undefined ? "none" : JSON.stringify(value);
+  if (value === undefined) return "none";
+  const text = JSON.stringify(value) ?? String(value);
+  return text.length > 200 ? `${text.slice(0, 200)}...` : text;
 }
 
 // the workflow's token scopes, its job count and its checkout steps. nothing here throws:
