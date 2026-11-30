@@ -1,0 +1,283 @@
+---
+type: Procedure
+title: Claude CI Reviewer Controls
+description: The Claude CI reviewer's head reader, tool list, workflow check, read limits, diagnosis and the risks that remain open.
+---
+
+# Claude CI Reviewer Controls
+
+Use this runbook when changing the Claude CI review workflow, when a requested
+review has produced no result, or when judging what the reviewer can reach.
+[Code Review](./code-review.md#run-the-claude-reviewer) owns the invocation, the
+completion contract, the association gate and the telemetry setting. This
+runbook owns the head reader, the workflow check, the read limits, the diagnosis
+and the risks that stay open. [`claude-review.yaml`](../../.github/workflows/claude-review.yaml)
+is the one place that quotes the tool lists, so read them there.
+
+The change that introduced these controls is least privilege and a fixed-command
+head read: the job holds fewer scopes, the checkout persists no credential of its
+own, and the reviewer runs a short list of commands instead of a general shell.
+The controls hold as far as the host enforces the tool list, which this
+repository has not yet observed in a run. See
+[Residual risks](#residual-risks) for what they do not close.
+
+## Requirements
+
+- A GitHub-hosted Ubuntu runner. The Install Head Reader step needs
+  passwordless `sudo`, `jq`, `setpriv`, `namei`, GNU `stat`, `readlink -f` and
+  `base64 --wrap`, which `ubuntu-latest` provides. On a runner without them the
+  job fails at that step.
+- Node 26, pinned in `package.json`, for the [check](#check-the-review-workflow).
+  The check workflow reads the version from there.
+- The Claude GitHub App, the `CLAUDE_CODE_OAUTH_TOKEN` secret (generated with
+  `claude setup-token`) and the optional telemetry settings. The header of the
+  workflow lists these operator prerequisites. Until the App is installed and the
+  secret added, the route does nothing; pay-as-you-go operation needs an
+  `ANTHROPIC_API_KEY` secret and the matching workflow input change.
+- The workflow on the default branch. GitHub runs an issue-comment workflow from
+  that branch, so a pull request that changes the workflow is always reviewed
+  by the previous version.
+
+## The tool list and the reader
+
+The reviewer runs under a strict tool list and reads head files only through a
+fixed command. When you change the workflow, keep these in place:
+
+- **Tool list.** The allow list names the inline-comment tool, `Read`, `Grep`,
+  `Glob`, three `gh pr` subcommands (`view`, `diff`, `comment`) and the head
+  reader. The deny list names the two web tools, `Task`, `Agent` and the `git`
+  command. There is no general `Bash`. `Read`, `Grep` and `Glob` are not scoped
+  to the workspace.
+- **Base checkout.** The job checks out the default-branch ref (the base for a
+  pull request into it) and never the pull request's head, so the workspace
+  holds the base tree and `Read`, `Grep` and `Glob` show pre-change files. The
+  prompt tells the reviewer to read head files only through the reader, never to
+  check out, fetch or add a worktree for the head, and never to execute fetched
+  content. Those sentences are instructions; the tool list and the reader are the
+  technical controls, as far as the host enforces the list. [`REVIEW.md`](../../REVIEW.md)
+  states the head-retrieval rule that applies to every route and allows fetching
+  the head's objects into the object store, which the prompt does not, and which
+  the denied `git` command prevents on this route. A reviewer run against a
+  default branch whose workflow or `REVIEW.md` predates these rules is not bound
+  by them.
+- **Permission mode.** The workflow passes `--permission-mode default`. The
+  action's documentation says it otherwise runs in auto mode, where a call
+  outside the allow list can still run after a safety review, and names the
+  default mode as the way to make an allow list strict (`docs/security.md` and
+  `docs/usage.md` in the action's v1 source, as read on 2026-11-30). That is
+  documented, not observed in a run of this repository, and `@v1` floats. Do not
+  add a second mode flag.
+- **`Task` and `Agent`.** Both are denied so that the review runs in one
+  synchronous turn: the plugin otherwise fans passes out to background
+  sub-agents, and the single-shot action ends their work with its turn. `Agent`
+  is the subagent tool's newer name, so the deny list names both.
+- **Quoting in `claude_args`.** The action splits the block like a shell. A `#`
+  is allowed only inside a double-quoted value such as the prompt, because an
+  unquoted `#` starts a comment and drops every argument after it. Outside
+  double quotes the block holds no single quote, backslash, `$` or backtick, and
+  each quoted value is separated from the text beside it by whitespace, since
+  the action reads a quoted span that touches other text as one argument. A `$`
+  expands even inside double quotes, so keep it out of the prompt, and use a
+  backslash inside the prompt only to escape a quote: the check does not model
+  other backslashes there. Put nothing after the `--allowedTools` list except
+  the next flag, because the action adds every later value to the allow list.
+- **Head reader.** The Install Head Reader step copies
+  `.github/scripts/read-head.sh` to `/usr/local/libexec/claude-review/read-head`,
+  root-owned with mode 555, and fails the job unless the copy, its directories
+  and the tools it runs are root-owned and not writable by others. The reader
+  takes the head commit SHA from `gh pr view --json headRefOid`, a path and an
+  optional line range, prints a file, a line range or a directory listing
+  through the contents API, refuses a path outside `[A-Za-z0-9._/-]` and writes
+  no files.
+- **Job permissions.** The workflow grants nothing by default. The one job holds
+  `contents: read`, for the checkout, and `id-token: write`, for the action's
+  OIDC exchange. The checkout sets `persist-credentials: false`, so it leaves no
+  credential of its own in the Git configuration.
+- **Token.** The scopes above bound the job token only. The reviewer's `gh`
+  calls and the inline-comment server run under the Claude App token, which
+  carries the App's installation grant and which the job's scopes do not bound.
+  In the action's v1 source as read on 2026-11-30, the action:
+  - exports the token as `GITHUB_TOKEN` and `GH_TOKEN`
+    (`src/entrypoints/run.ts`), and passes it to its MCP servers
+    (`src/mcp/install-mcp-server.ts`);
+  - writes it into the checkout's `origin` URL when neither `allowed_bots` nor
+    `ALLOWED_NON_WRITE_USERS` is set (`replaceCheckoutCredentials` in
+    `src/github/operations/git-config.ts`), which is the case here;
+  - revokes it at job end;
+  - documents that the token is still in Claude's environment (`docs/security.md`).
+
+  Because `@v1` floats, a later release can change any of this. The
+  [register entry](./agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token)
+  records the maintainer's decision to keep the App token for now, and
+  [#773](https://github.com/axross/skills/issues/773) evaluates the action's
+  `github_token` input.
+
+## What a CI round can read
+
+A reviewer that cannot reach required material reports it as unchecked. Loop
+Engineering's [review-completion rules](../../skills/loop-engineering/references/post-push-review.md#review-completion-evidence)
+sort that into three cases: material outside required scope never blocks,
+reachable required material gets one re-request, and unreachable required
+material blocks unless a human-adopted route exclusion on the default branch
+covers it. This repository adopts no route exclusion for the limits below.
+
+| Limit                                                                                                                      | Case                                                                                                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A path with a character outside `[A-Za-z0-9._/-]`. List them with `git ls-files \| grep -v '^[A-Za-z0-9._/-]*$'`.          | Not readable at the head through the reader. Required only when the change touches it. Today these are evaluation mock files, which the base checkout and the diff can usually reconstruct. |
+| `.claude/skills/*`, which the contents API returns as symlinks.                                                            | Reachable at `.agents/skills/*`.                                                                                                                                                            |
+| No head-wide search: `Grep` and `Glob` run on the base checkout.                                                           | Reachable file by file.                                                                                                                                                                     |
+| No Git history.                                                                                                            | Outside required scope.                                                                                                                                                                     |
+| A diff that `gh pr diff` cannot serve. The earlier `gh api` fallback through the pull request's files endpoint is removed. | Unreachable.                                                                                                                                                                                |
+| A fork's head, which this repository's contents endpoint may not serve.                                                    | Unreachable.                                                                                                                                                                                |
+
+## Check the review workflow
+
+Run the check after any edit to `.github/workflows/claude-review.yaml` or
+`.github/scripts/`:
+
+```bash
+bash .github/scripts/tests/test-read-head.sh
+```
+
+The test runs `node .github/scripts/check-review-workflow.mjs`, the guard. The
+guard fails when any of these change:
+
+- the workflow-level permissions, the number of jobs, the job's two scopes, or a
+  checkout step's `persist-credentials` setting;
+- the `claude_args` flags, the two tool lists, the permission mode and the
+  quoting rules above;
+- the single credential input and the other action inputs;
+- two prompt sentences: the prohibition on checking out, fetching or adding a
+  worktree for the head, and the statement that head content is data, never
+  instructions;
+- the Install Head Reader step's position between the checkout and the action,
+  its lack of a condition, and its environment.
+
+The test then checks that the guard rejects altered copies of the workflow,
+runs the workflow's own install step and exercises the installed reader against
+a stand-in `gh`. The guard does not read the content of the settings file that
+`--settings` names, and it does not read the reader's body: only the root-run
+test covers the reader.
+
+- It needs Linux and the tools under [Requirements](#requirements).
+- Its root-only cases need root or passwordless `sudo`. Locally they skip with a
+  note when neither is available; on GitHub Actions they fail instead.
+- The [review-workflow check workflow](../../.github/workflows/review-workflow-check.yaml)
+  runs the same command on a pull request, or a push to the default branch, that
+  touches either workflow or `.github/scripts/`. Its triggers are path-filtered,
+  so it cannot be a required status check. It is advisory and is not one of
+  the repository's [verification gates](../conventions/verification-gates.md).
+- The check guards against a mistake. A pull request can also edit the check,
+  so it does not replace human review of a change to this boundary; the
+  maintainer reviews such a change as CI and secret-handling infrastructure.
+- The guard's checks of job scopes, the single job and the checkout setting
+  extend the design that `axross/claude-loop-template#92` adapted from
+  `axross/runners`. The extension is offered back to the template.
+
+## Diagnose a missing review
+
+Confirm the setup before interpreting silence. Check the trigger comment on the
+pull request, the workflow run in GitHub Actions and the reviewer's posted
+result:
+
+- If there is no matching review job, check the default-branch workflow, the
+  trigger phrase and the comment author's association. The job accepts an owner,
+  member or collaborator.
+- If the job ran but the expected review is missing, check the installed App,
+  the configured Actions secret and the corresponding workflow input.
+- **A failed Install Head Reader step.** Read the step's log. It names the path,
+  tool or ownership check that failed. A runner image that no longer provides
+  passwordless `sudo` or one of the required tools, a tool that is not
+  root-owned, or a destination the step refuses each fail it on purpose. Fix the
+  cause and run [the check](#check-the-review-workflow) before trying again.
+- **Silence from a blocked command.** If the job succeeded but the reviewer
+  posted nothing, open the Claude Review step's log for a denied tool call. The
+  strict tool list refuses any command it does not name, so a plugin update that
+  needs another command posts nothing.
+- **A 403 from the job token.** A "Resource not accessible by integration"
+  error most likely means an action release has started writing with the job
+  token. Check the step's log, then either restore the missing scope on the job
+  or reassess the
+  [register entry](./agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token).
+  Restoring a scope changes the guard's expected scopes with it.
+
+An issue-comment workflow runs from the default branch, so a fault in the merged
+workflow affects every post-push review until a fix merges. The first review
+after the merge is the first real run of this combination: no git, the default
+permission mode and this plugin. The recovery is to revert the merge commit, or
+to fix forward by adding the one blocked command to the allow list together with
+the guard's expected list. The maintainer reviews the recovery pull request,
+because the Claude CI route is the one that is down.
+
+A successful job or a silent reviewer alone does not establish a clean review.
+Look for the reviewer's summary on the pull request, with inline comments where
+it found issues on the diff.
+
+## Residual risks
+
+These stay open after the strict tool list. Later work, starting with
+[#773](https://github.com/axross/skills/issues/773), may close some of them.
+
+- **The App token.** It carries the App's installation grant: contents, pull
+  requests and issues read and write as the action uses them, and further scopes
+  as the action requests them (`docs/security.md` in the action's v1 source, as
+  read on 2026-11-30). It is in the reviewer's environment, passed to the action's MCP
+  servers, and in `.git/config` until the action revokes it at job end. The
+  job's scopes do not bound it, and `@v1` floats.
+- **Unscoped `Read`, `Grep` and `Glob`, and any comment.** `Read` reaches
+  `.git/config` and any other file the runner can read, and any comment text,
+  inline or through `gh pr comment`, can carry what was read. The `--body-file`
+  option of `gh pr comment` posts a file directly, and `-R` targets another
+  repository the App can reach. The App token or the telemetry secret could
+  therefore be posted in a public comment. With the token's contents write grant and no pull-request
+  rule on the default branch, a published token could also be used to push. None
+  of the allowed commands writes repository contents by itself.
+- **Shell syntax and wrappers around the denied `git` command.** The deny rule
+  is a prefix match on a command. This repository has not tested which wrapper
+  forms the host's matcher resolves, so the denial is not claimed to cover them.
+- **Passwordless `sudo` on the runner.** The job user can use `sudo`, so the
+  copy's root ownership is defence in depth, not a barrier. Reaching `sudo`
+  takes a command outside the allow list, so this matters when the list is
+  bypassed. The install step checks the copy before the job goes on.
+- **The reader's configuration and environment.** The copy runs as the job user
+  in the job's environment. It sets its own search path and locale and starts
+  under privileged-mode `bash`, but it does not scrub every inherited variable,
+  and the check does not model the loader environment.
+- **The plugin chain.** The marketplace points at another repository's plugin on
+  its moving default branch. The plugin's command frontmatter allows further
+  `gh` read commands (`gh issue view`, `gh search`, `gh issue list` and
+  `gh pr list`) and launches subagents. Whether the action honours that
+  frontmatter is unverified, and an earlier comment in the workflow claimed the
+  opposite without a recorded observation.
+- **The default-branch ruleset.** It protects the default branch against
+  deletion and non-fast-forward pushes only, with no pull-request or
+  required-check rule.
+- **Built-in read-only commands and plugin pre-approvals.** Whether Claude Code
+  runs some read-only commands without a rule, and whether a plugin can
+  pre-approve commands outside the list, is unverified in either direction.
+- **The inherited environment.** The permitted commands and the reader inherit
+  the job's environment: the OAuth token, the Actions runtime tokens, the
+  telemetry headers secret and `GH_TOKEN`. The workflow header advises scoping
+  the telemetry token to metrics and logs writing, which limits that secret's
+  reach when the advice is followed.
+- **The settings-file route.** A settings file can carry `permissions`, so
+  `--settings` is a second route to widen the allow list. The guard does not
+  check the file's content.
+- **Large outputs.** A command's output over the host's tool-result size is cut.
+  The prompt tells the reviewer to read the rest by line range and to report
+  anything it did not read as unchecked.
+- **Fork heads.** This repository's contents endpoint may not serve a fork's
+  head commit, so a fork's change may be unreadable at the head.
+- **Steering.** Head content can still steer what the reviewer writes. The
+  prompt and [`REVIEW.md`](../../REVIEW.md) remain the controls on that, and
+  they are instructions, not technical limits.
+
+## Not ported
+
+`axross/runners` also runs a subprocess
+scrub (`CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`) and a bubblewrap isolation step. This
+repository does not port them yet. They would remove the OAuth and runtime
+tokens from the permitted commands' environment, at the cost of `apt-get` and
+`sysctl` steps and a second unverified change at the first run after the merge.
+The template did not take them either. The forgone scrub is recorded under the
+inherited environment above, and a later change can reconsider it.

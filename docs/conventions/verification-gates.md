@@ -11,7 +11,8 @@ that blocks a pull request, a **reporting tool** that never blocks anything, or
 a **scheduled audit** that can fail but runs only against already-merged text.
 `docs/glossary.md` defines all three; this document states which is which here,
 why the boundary sits where it does, and the traps a change to any of them can
-fall into.
+fall into. One check sits outside the three, and
+[The Review-Workflow Check](#the-review-workflow-check) says why.
 
 ## The Enforced-Gate Set Lives in Four Places
 
@@ -202,9 +203,9 @@ its own — a consuming project inherits the argument, not just the code.
 `link-freshness.yaml` MUST NOT gain a `pull_request` trigger, and MUST NOT have
 its token broadened beyond read-only. It dereferences every URL in the tree —
 triggered by a pull request, it would dereference URLs an outside contributor
-just wrote, which is the mirror of `@claude review`'s
-`--disallowedTools "WebFetch,WebSearch,Task"` denial (see
-[Code Review](../operations/code-review.md)). Scheduled, it only ever probes
+just wrote, which is the mirror of the web-tool denial in the deny list of the workflow that
+`@claude review` runs, [`claude-review.yaml`](../../.github/workflows/claude-review.yaml)
+(see also [Code Review](../operations/code-review.md)). Scheduled, it only ever probes
 text already merged. `tests/repository/scheduled-audit-tools.test.mjs` holds
 all of that mechanically — the trigger shape, the read-only token, and its
 absence from every gate, npm script, and hook.
@@ -222,6 +223,27 @@ Because scheduled workflows run only from the default branch, the audit does
 not run on the pull request that changes it. `--dry-run` is the offline
 preview, and it is what `npm test` exercises — no test in this repository
 probes a live URL.
+
+## The Review-Workflow Check
+
+`bash .github/scripts/tests/test-read-head.sh` guards the Claude CI reviewer's
+workflow and its head reader. It is none of the three kinds: it is not in
+`merge-checks.yaml`, so it blocks nothing; it is not in the four-place enforced
+set above, so no document enumerates it as a gate; and its workflow,
+[`review-workflow-check.yaml`](../../.github/workflows/review-workflow-check.yaml),
+is path-filtered, so it cannot be a required status check. A skipped workflow
+reports no status, so requiring it would block every pull request that does not
+touch those paths. It is also not an npm script and not part of `npm test`: a
+root-only case that skips locally would read as a pass inside the suite. It runs
+on GitHub Actions, where its root-only cases fail instead of skipping, and
+[Development Setup](../operations/development-setup.md#commands) lists it as a
+non-gate command.
+
+`REVIEW.md`'s do-not-report list does not cover it, so a reviewer reports a
+change that breaks it. A pull request can edit the check, so a change to the
+review workflow or its scripts gets human review as CI and secret-handling
+infrastructure. [Claude CI Reviewer Controls](../operations/review-automation.md#check-the-review-workflow)
+says what the check does and does not establish.
 
 ## The Naive-Directory-Walk Trap
 
