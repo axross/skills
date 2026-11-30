@@ -63,18 +63,24 @@ with it. Work on related questions together when they share an owner.
    path. Link the [evidence the recipient can inspect](./cross-references.md#portable-targets)
    in that edit. When only an earlier event is observed, say which later
    outcome is unknown and what evidence would settle it.
-2. **Connect the reader in the same edit.** Open the original caller, even
-   when its link still resolves. Keep the question intact and point it to
-   the owning passage. A supported bookmark can keep serving other readers.
-   For a question from a handoff with no existing link, add a descriptive
-   entry to the subject index.
-3. **Try the result before opening another subject.** Start at that caller
-   and read the first passage it selects. Follow its citation from the
-   exported manual. For a procedure, trace each step using the inputs the
-   named operator can actually obtain from the stated screen, command or
-   record. If an input is missing, give the supported way to obtain it or
-   tell the reader where to stop. Record the actual landing, answer and
-   evidence limit in the working notes.
+2. **Find the entries for the decision you just edited.** Use the reader's
+   question and action to [find the affected claims](./consulting-and-upkeep.md#find-the-affected-claim).
+   When a specification and a runbook both suggest the action, read each
+   from the state its reader is in. Could a reader repeat an operation
+   that has already succeeded? Correct the advice at each affected entry.
+   Point each editable
+   entry at the passage that answers its own question. Preserve a supported
+   bookmark for the readers who still use it. A question from a handoff
+   may need its first link from the subject index.
+3. **Try the result from the original entry.** Read its first landing and
+   follow the citation in the exported manual. For a procedure, walk the
+   branches using inputs the named operator can obtain from the stated
+   screen, command or record. When an input is missing, give its supported
+   source or tell the operator where to stop. As you finish the subject,
+   update the original question in your working notes with the old and new
+   landings, the answer or exception you found, and where you verified it.
+   If a route is still open, record what the reader lacks and what would
+   resolve it. These observations form the handoff as work progresses.
 
 A metric's formula, its result-buffer contract and its presentation can change
 independently. A sampled stage can compute values for several participants
@@ -89,7 +95,7 @@ together.
 - MUST trace the slice's claims to their owners, callers, paths and fragments, exported assets, metadata and supporting evidence before editing.
 - SHOULD split claims when they serve different decisions and can change independently. Keep facts that a reader must apply together on one page; page length and heading count alone do not justify a split.
 - MUST carry the claim's limits and rationale into its typed owner. Carry the supporting source or permitted, attributed excerpt with the claim when it moves.
-- MUST preserve established type names and metadata. Correct generated material at its producer. Search the affected pages for another full statement of the verified rule. Replace editable duplicates with the local decision and a direct link to the owner. Retire obsolete material within the agreed scope.
+- MUST preserve established type names and metadata. Correct generated material at its producer. Replace editable duplicates with the local decision and a direct link to the owner. Retire obsolete material within the agreed scope.
 - MUST compare the published paths and fragments from before the edit with the [supported entries](./cross-references.md#preserve-the-reading-route) in the new bundle. Include old heading fragments on pages whose paths survive. Exercise each affected supported entry or identify the explicit retirement that covers it. Update indexes, glossary entries and [editable callers](./consulting-and-upkeep.md#verify-a-readers-route) for their own readers.
 - MUST keep the action, authority, cost and stop or recovery condition together. Walk every branch a reader could take, including fallbacks after the numbered steps. Starting from the observed state, name the effect of each action. Remove alternatives that would create an unintended second effect during recovery. If the same action is valid for a deliberate new change, keep that decision under its own entry condition.
 
@@ -102,7 +108,7 @@ with only that destination would give the reader another step.
 
 **Guidelines:**
 
-- MUST reconcile the edited tree and working questions with the initial inventory. Open each recorded answer passage and answer the original question from that passage alone or its necessary links. Correct missing cases or record the gap. In the handoff identify covered subjects, remaining owners, unresolved questions and cross-package callers as applicable. Limit the completion claim to routes actually exercised.
+- MUST reconcile the edited tree and working questions with the initial inventory. Use the observations made while editing to identify covered subjects, unresolved questions, remaining owners and cross-package callers. Exercise any remaining in-scope routes or name them as pending. Limit the completion claim to routes actually exercised.
 - MUST fix each required finding from [the checkout and export checks](./validators.md) and rerun affected checks on the delivered tree. This includes retained compatibility pages. If either check still fails or cannot run, report that scope as incomplete, with the finding or blocker.
 - MUST report editorial results separately. Replay representative questions from the root and callers. For a repaired defect, show the original failure, the edited owner and the route to the complete answer. For a retained layout, identify a working owner, its boundary case and the detour an extra split or directory would introduce.
 

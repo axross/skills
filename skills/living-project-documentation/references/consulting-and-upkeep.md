@@ -25,7 +25,7 @@ initial owners. Their preconditions and authority links reveal other readers.
 
 **Guidelines:**
 
-- MUST correct an invalidated claim in the same change and update the routes that depend on it.
+- MUST trace the changed decision through the terms readers use for the question and the action it permits. A link to a surviving page or a sentence in another runbook can still direct readers to the old behavior. Correct invalidated claims and their entry points in the same change.
 - SHOULD leave a page alone when the change preserves its claims and reading routes.
 
 ## Choose the home for an edit

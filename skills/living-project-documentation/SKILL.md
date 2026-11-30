@@ -18,45 +18,41 @@ defines the bundle format. Here, `docs/` means the project's documentation root.
 The requirement keywords used in this skill and its references follow
 [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
-## Organizing a bundle
-
-See [documentation-structure.md](./references/documentation-structure.md) for:
-
-- authoring an OKF v0.3 concept and distinguishing format requirements from this skill's discovery defaults
-- choosing the subject that owns a decision, reviewing its page type, and routing readers from a subject index or glossary
-
-See [conventions-and-operations.md](./references/conventions-and-operations.md) for:
-
-- placing a team's engineering choice, an implementation guarantee or an architectural boundary
-- tracing permission, activation, verification and recovery when several procedures share an authority
-
 ## Adopting or migrating documentation
 
 See [bootstrapping.md](./references/bootstrapping.md) for:
 
-- starting with a single reader question in a new project
-- [assessing and migrating a populated collection](./references/bootstrapping.md#assess-the-collection), including a tree that already passes validation, or carrying out an explicitly format-only request
-- designing the layout from questions in handoffs and callers, checking each answer and its limits at the destination, and reporting the questions and checks still open
+- the migration workflow for a populated collection, including one that already passes OKF checks
+- the first reader question in an empty bundle, or a request limited to formatting
 
-See [cross-references.md](./references/cross-references.md) for:
-
-- settling support for published paths and fragments, updating callers and checking record identifiers
-- making navigation work both inside the checkout and in an exported bundle
-
-The [Scheduler migration](./assets/scheduler-migration.md#target-and-evidence)
-compares a heading repair and a subject split. Its
-[rollback procedure](./assets/docs-example/operating/deployment.md#rolling-back)
-shows which steps stay together.
+The migration guide links the worked example and supporting references at
+the decisions they illustrate.
 
 ## Consulting and maintaining docs
 
 See [consulting-and-upkeep.md](./references/consulting-and-upkeep.md) for:
 
-- consulting relevant owners before a plan and tracing dependent readers
-- [choosing where an edit belongs](./references/consulting-and-upkeep.md#choose-the-home-for-an-edit), including when to split a page, consolidate repeated guidance or add a missing answer
-- following a question from real entry points before and after a move, including the exception that changes the answer
+- finding which documented decisions a proposed change affects
+- choosing between a section edit, split, merger or new page and checking the reader's route after the edit
+
+## Organizing a bundle
+
+See [documentation-structure.md](./references/documentation-structure.md) for:
+
+- choosing or reviewing a concept's type and OKF metadata
+- deciding what a subject index or glossary should lead readers to
+
+See [conventions-and-operations.md](./references/conventions-and-operations.md) for:
+
+- distinguishing a team choice from a product guarantee or architectural boundary
+- placing shared authority, verification and recovery steps across procedures
+
+See [cross-references.md](./references/cross-references.md) for:
+
+- deciding which published paths, fragments and record identities need to survive a move
+- choosing a citation or link that works in a standalone export
 
 See [validators.md](./references/validators.md) for:
 
-- running one whole-root check for OKF conformance and engineering rules from the first day of migration
-- interpreting evidence warnings and the editorial type list, using focused checks and qualifying a standalone export
+- checking the whole documentation root on adoption or after an edit
+- interpreting evidence warnings and type findings, diagnosing a single check or testing an export

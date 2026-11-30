@@ -42,9 +42,12 @@ prevents a complete check. Use the diagnostics to locate each finding:
 - **Editorial review.** The report lists typed pages on both passing and failing runs. For each page, use its reader's question and the claim it owns to [review the declared type](./documentation-structure.md#review-the-declared-type). Root reachability and fragment resolution can pass even when a subject index omits a decision, a valid heading answers another question or a runbook sends a reader through an unrelated guide. [Trace each affected reader's route](./consulting-and-upkeep.md#verify-a-readers-route) to judge the answer and its limits.
 
 For checkout links to neighboring files, add `--source-root .` from the
-repository root. For immutable Markdown evidence, name each original by its
-exact bundle-relative path. A reachable companion can cite the source in its
-body or a local `sources[].resource` field.
+repository root. Use `--evidence` for immutable **untyped Markdown** and give
+its exact bundle-relative path. A reachable companion can cite the source
+in its body or a local `sources[].resource` field. For a text receipt such
+as `evidence/receipt.txt`, link it from the owning page, open the link in the
+export and compare its bytes with the original. Omit that file from the
+`--evidence` arguments.
 
 ```bash
 node "$skill_dir/scripts/check-docs.mjs" --validator "$validator" --source-root . \
