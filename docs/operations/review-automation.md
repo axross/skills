@@ -142,8 +142,10 @@ bash .github/scripts/tests/test-read-head.sh
 The test runs `node .github/scripts/check-review-workflow.mjs`, the guard. The
 guard fails when any of these change:
 
-- the workflow-level permissions, the number of jobs, the job's two scopes, or a
-  checkout step's `persist-credentials` setting;
+- the workflow-level permissions, the number of jobs, the job's two scopes, a
+  checkout step's `persist-credentials` setting, or a `ref`, `repository` or
+  `token` on a checkout step, because the workspace must stay the default
+  branch;
 - the `claude_args` flags, the two tool lists, the permission mode and the
   quoting rules above;
 - the single credential input and the other action inputs;
@@ -224,14 +226,14 @@ These stay open after the strict tool list. Later work, starting with
   read on 2026-11-30). It is in the reviewer's environment, passed to the action's MCP
   servers, and in `.git/config` until the action revokes it at job end. The
   job's scopes do not bound it, and `@v1` floats.
-- **Unscoped `Read`, `Grep` and `Glob`, and any comment.** `Read` reaches
-  `.git/config` and any other file the runner can read, and any comment text,
-  inline or through `gh pr comment`, can carry what was read. The `--body-file`
-  option of `gh pr comment` posts a file directly, and `-R` targets another
-  repository the App can reach. The App token or the telemetry secret could
-  therefore be posted in a public comment. With the token's contents write grant and no pull-request
-  rule on the default branch, a published token could also be used to push. None
-  of the allowed commands writes repository contents by itself.
+- **Unscoped `Read`, `Grep` and `Glob`, and unrestricted comment text.**
+  Unscoped file reads, which reach `.git/config` and any other file the runner
+  can read, together with unrestricted comment text can disclose values the
+  runner can read, including the App token and the telemetry secret, and no
+  pull-request rule on the default branch bounds the token's contents write
+  grant. The `--body-file` option of `gh pr comment` can post a file, and `-R`
+  can target another repository the App reaches. None of the allowed commands
+  writes repository contents by itself.
 - **Shell syntax and wrappers around the denied `git` command.** The deny rule
   is a prefix match on a command. This repository has not tested which wrapper
   forms the host's matcher resolves, so the denial is not claimed to cover them.
@@ -244,11 +246,11 @@ These stay open after the strict tool list. Later work, starting with
   under privileged-mode `bash`, but it does not scrub every inherited variable,
   and the check does not model the loader environment.
 - **The plugin chain.** The marketplace points at another repository's plugin on
-  its moving default branch. The plugin's command frontmatter allows further
-  `gh` read commands (`gh issue view`, `gh search`, `gh issue list` and
-  `gh pr list`) and launches subagents. Whether the action honours that
-  frontmatter is unverified, and an earlier comment in the workflow claimed the
-  opposite without a recorded observation.
+  its moving default branch. `axross/runners` records that the plugin's command
+  frontmatter allows further `gh` read commands (`gh issue view`, `gh search`,
+  `gh issue list` and `gh pr list`) and launches subagents. This repository did
+  not re-read that frontmatter, and the public file path was not found at
+  `main`. Whether the action honours the frontmatter is unverified.
 - **The default-branch ruleset.** It protects the default branch against
   deletion and non-fast-forward pushes only, with no pull-request or
   required-check rule.

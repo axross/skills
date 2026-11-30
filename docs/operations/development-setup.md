@@ -52,8 +52,9 @@ Verification is a format check, a Markdown lint, and a Vitest suite.
 [`merge-checks.yaml`](../../.github/workflows/merge-checks.yaml). The suite is the
 wide one — the `npm test` row says what it carries.
 
-This table is the authoritative list of the repository's commands, for human
-contributors and agents alike.
+This table, with the one-row table of a non-gate command that follows it, is the
+authoritative list of the repository's commands, for human contributors and
+agents alike.
 
 The additional W1 foundation uses CLI2 0.23.3/markdownlint 0.41.1 and the private
 bundled package described in

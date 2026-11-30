@@ -347,10 +347,10 @@ Each entry's status and the index follow the
   (`docs/security.md` in the action's v1 source, as read on 2026-11-30; `@v1`
   floats). The action exports it as the reviewer's `GITHUB_TOKEN` and
   `GH_TOKEN` and writes it into the checkout's `origin` URL, and revokes it at
-  job end. The job's scopes do not bound it. It stays reachable inside the
-  strict tool list: the unscoped `Read` can read `.git/config`, and any comment
-  can publish what was read. It is also reachable through any path that
-  bypasses the list.
+  job end. The job's scopes do not bound it. It is exposed inside the strict
+  tool list too: unscoped file reads, which reach `.git/config`, together with
+  unrestricted comment text can disclose values the runner can read, the token
+  among them. It is also reachable through any path that bypasses the list.
 - **What this repository does instead:**
   [`claude-review.yaml`](../../.github/workflows/claude-review.yaml) grants the
   job `contents: read` and `id-token: write` only, persists no checkout
