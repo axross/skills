@@ -13,8 +13,10 @@
 # beside it. each rejected character and the glue rule has a case of its own that no other
 # rule also fails, and prompts that hold escaped quotes must pass. the scope cases cover the
 # workflow-level empty permissions, the single job, the job's two scopes and the checkout's
-# persist-credentials setting, and a workflow without a job, job permissions or a checkout
-# step must yield a message from the guard, not a stack trace. each case edits an
+# persist-credentials setting and the absence of a ref, repository or token on it, and a
+# workflow without a job, job permissions or a checkout step, an empty or non-mapping file,
+# a null step and job permissions in a flow mapping must each yield an error line from the
+# guard, not a stack trace. each case edits an
 # anchor text of the workflow, and an edit replaces only the first occurrence, so an
 # anchor that the workflow does not hold exactly once fails the cases that edit it, saying
 # how many times it occurs, and the other cases still run. the anchors an adopter may
@@ -424,6 +426,50 @@ anchored alter "a second checkout without the setting fails the guard" \
 " "the checkout step in the job review must set persist-credentials to false, found none"
 anchored alter "a workflow without a checkout step fails the guard with a message" \
   "uses: actions/checkout@" "uses: actions/cache@" "the job review has no checkout step"
+anchored alter "a checkout of another ref fails the guard" \
+  "          persist-credentials: false
+" "          persist-credentials: false
+          ref: refs/pull/1/head
+" "the checkout step in the job review must not set ref"
+
+# a missing claude_args must not hide the scope problems found before it: the action step is
+# renamed, so it is not found, and the job's permissions are widened
+renamed_action="${workflow_text/"$action_marker"/"      - name: Renamed Review"}"
+widened_job="${renamed_action/"${job_permissions_key}${job_contents_line}
+${job_id_token_line}
+"/$'\n    permissions: read-all\n'}"
+if [[ -n "$(anchor_problem "$action_marker")" || -n "$(anchor_problem "${job_permissions_key}${job_contents_line}
+${job_id_token_line}
+")" ]]; then
+  flunk "a missing claude_args still reports the scope problems: an anchor does not occur once"
+else
+  reject "a missing claude_args still reports the scope problems" "$widened_job" \
+    "the job review must hold exactly contents: read and id-token: write, found \"read-all\""
+  reject "a missing claude_args is still reported beside the scope problems" "$widened_job" \
+    "the Claude Review step has no claude_args"
+fi
+
+# input the reader or the guard cannot take must give one error line, never a stack trace
+reject "an empty workflow file fails the guard with a message" "" \
+  "error: the workflow file must hold a mapping at its top level, found null"
+reject "a workflow file that is a sequence fails the guard with a message" "- review" \
+  "error: the workflow file must hold a mapping at its top level"
+anchored alter "a null step fails the guard with a message" \
+  "      - name: Install Head Reader
+" "      -
+      - name: Install Head Reader
+" "error: step 2 of the job review must be a mapping, found null"
+if [[ -n "$(anchor_problem "${job_permissions_key}${job_contents_line}
+${job_id_token_line}
+")" ]]; then
+  flunk "flow-style job permissions fail the guard with a message: the anchor does not occur once"
+else
+  reject "flow-style job permissions fail the guard with a message" \
+    "${workflow_text/"${job_permissions_key}${job_contents_line}
+${job_id_token_line}
+"/$'\n    permissions: {contents: read, id-token: write}\n'}" \
+    "error: ${work}/altered.yaml:"
+fi
 
 unconfigured_source_refuses() {
   local output status=0

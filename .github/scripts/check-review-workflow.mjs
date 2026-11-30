@@ -14,8 +14,10 @@
 //
 // it also checks the token scopes and the checkout: the workflow sets an empty
 // permissions mapping, it has exactly one job, that job holds exactly contents read and
-// id-token write, and every checkout step sets persist-credentials to false. a missing
-// job, job permissions or checkout step is reported as a problem, not thrown. it does not
+// id-token write, and every checkout step sets persist-credentials to false and sets no
+// ref, repository or token, so that the workspace stays the default branch. a missing or
+// malformed job, job permissions, step or checkout step is reported as a problem, not
+// thrown, and a file the reader cannot parse is reported as one error line. it does not
 // read the content of a settings file that --settings names, which can carry permissions
 // of its own.
 //
@@ -55,6 +57,7 @@ const EXPECTED_ACTION_INPUTS = [
 ];
 
 const EXPECTED_JOB_PERMISSIONS = { contents: "read", "id-token": "write" };
+const CHECKOUT_FIXED_INPUTS = ["ref", "repository", "token"];
 
 const EXPECTED_ALLOWED = [
   "mcp__github_inline_comment__create_inline_comment",
@@ -113,8 +116,13 @@ function describe(value) {
 }
 
 // the workflow's token scopes, its job count and its checkout steps. nothing here throws:
-// a missing job, permissions block or checkout step is a problem to report.
+// a file that is not a mapping, or a missing or malformed job, permissions block, step or
+// checkout step, is a problem to report.
 function scopeProblems(workflow) {
+  if (!isMapping(workflow))
+    return [
+      `the workflow file must hold a mapping at its top level, found ${describe(workflow)}`,
+    ];
   const problems = [];
   const permissions = workflow.permissions;
   if (!isMapping(permissions) || Object.keys(permissions).length !== 0)
@@ -139,7 +147,14 @@ function scopeProblems(workflow) {
       problems.push(
         `the job ${name} must hold exactly ${expectedEntries.map(([scope, level]) => `${scope}: ${level}`).join(" and ")}, found ${describe(jobPermissions)}`,
       );
-    const checkouts = (Array.isArray(job.steps) ? job.steps : []).filter(
+    const jobSteps = Array.isArray(job.steps) ? job.steps : [];
+    jobSteps.forEach((step, index) => {
+      if (!isMapping(step))
+        problems.push(
+          `step ${index + 1} of the job ${name} must be a mapping, found ${describe(step)}`,
+        );
+    });
+    const checkouts = jobSteps.filter(
       (step) =>
         isMapping(step) &&
         typeof step.uses === "string" &&
@@ -150,27 +165,36 @@ function scopeProblems(workflow) {
         `the job ${name} has no checkout step, so the guard cannot confirm that checkout keeps no credential`,
       );
     for (const checkout of checkouts) {
-      const persist = isMapping(checkout.with)
-        ? checkout.with["persist-credentials"]
-        : undefined;
+      const inputs = isMapping(checkout.with) ? checkout.with : {};
+      const persist = inputs["persist-credentials"];
       if (persist !== "false")
         problems.push(
           `the checkout step in the job ${name} must set persist-credentials to false, found ${describe(persist)}`,
         );
+      // the workflow promises a default-branch workspace, so the checkout takes the
+      // action's defaults for the ref, the repository and the token
+      for (const key of CHECKOUT_FIXED_INPUTS) {
+        if (Object.hasOwn(inputs, key))
+          problems.push(
+            `the checkout step in the job ${name} must not set ${key}, so that the workspace stays the default branch`,
+          );
+      }
     }
   }
   return problems;
 }
 
 function reviewSteps(workflow) {
-  const steps = workflow.jobs?.review?.steps;
+  const jobs = isMapping(workflow) ? workflow.jobs : null;
+  const review = isMapping(jobs) ? jobs.review : null;
+  const steps = isMapping(review) ? review.steps : null;
   if (!Array.isArray(steps)) throw new Error("the workflow has no review job");
   return steps;
 }
 
 function copyStep(workflow) {
   const step = reviewSteps(workflow).find(
-    (candidate) => candidate.name === COPY_STEP_NAME,
+    (candidate) => isMapping(candidate) && candidate.name === COPY_STEP_NAME,
   );
   if (!step || typeof step.run !== "string")
     throw new Error(`the workflow has no run step named ${COPY_STEP_NAME}`);
@@ -184,6 +208,7 @@ function copyStepProblems(steps, copy, action) {
   const copyIndex = steps.indexOf(copy);
   const checkoutIndex = steps.findIndex(
     (step) =>
+      isMapping(step) &&
       typeof step.uses === "string" &&
       step.uses.startsWith("actions/checkout@"),
   );
@@ -210,10 +235,12 @@ function checkWorkflow(workflow) {
   } catch (error) {
     return [...problems, error.message];
   }
-  const action = steps.find((step) => step.name === "Claude Review");
-  const claudeArgs = action?.with?.claude_args;
+  const action = steps.find(
+    (step) => isMapping(step) && step.name === "Claude Review",
+  );
+  const claudeArgs = isMapping(action?.with) ? action.with.claude_args : null;
   if (typeof claudeArgs !== "string")
-    return ["the Claude Review step has no claude_args"];
+    return [...problems, "the Claude Review step has no claude_args"];
 
   for (const input of Object.keys(action.with)) {
     if (!EXPECTED_ACTION_INPUTS.includes(input))
@@ -298,7 +325,7 @@ function checkWorkflow(workflow) {
   let copyEnvironment = {};
   try {
     const copy = copyStep(workflow);
-    copyEnvironment = copy.env ?? {};
+    copyEnvironment = isMapping(copy.env) ? copy.env : {};
     problems.push(...copyStepProblems(steps, copy, action));
   } catch (error) {
     problems.push(error.message);
@@ -352,7 +379,13 @@ const file = resolve(
   process.argv[2] ?? join(here, "..", "workflows", "claude-review.yaml"),
 );
 
-const problems = checkWorkflow(readWorkflow(file));
+let problems;
+try {
+  problems = checkWorkflow(readWorkflow(file));
+} catch (error) {
+  console.error(`error: ${error instanceof Error ? error.message : error}`);
+  process.exit(1);
+}
 for (const problem of problems) console.error(`error: ${problem}`);
 if (problems.length > 0) process.exit(1);
 console.log(`${file} keeps the head-reading boundary.`);
