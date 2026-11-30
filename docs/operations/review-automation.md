@@ -15,12 +15,11 @@ and the risks that stay open. [`claude-review.yaml`](../../.github/workflows/cla
 is the one document that quotes the tool lists, so read them there. The guard
 and the tests also hold them, as the exact lists they enforce.
 
-The change that introduced these controls is least privilege and a fixed-command
-head read: the job holds fewer scopes, the checkout persists no credential of its
-own, and the reviewer runs a short list of commands instead of a general shell.
-The controls hold as far as the host enforces the tool list, which this
-repository has not yet observed in a run. See
-[Residual risks](#residual-risks) for what they do not close.
+The controls are least privilege and a fixed-command head read: the job holds
+two scopes, the checkout persists no credential of its own, and the reviewer runs
+a short list of commands instead of a general shell. The controls hold as far as
+the host enforces the tool list, which this repository has not yet observed in a
+run. See [Residual risks](#residual-risks) for what they do not close.
 
 ## Requirements
 
@@ -58,7 +57,7 @@ fixed command. When you change the workflow, keep these in place:
   technical controls, as far as the host enforces the list. [`REVIEW.md`](../../REVIEW.md)
   states the head-retrieval rule that applies to every route and allows fetching
   the head's objects into the object store, which the prompt does not, and which
-  the denied `git` command prevents on this route. A reviewer run against a
+  the denied `git` command denies on this route. A reviewer run against a
   default branch whose workflow or `REVIEW.md` predates these rules is not bound
   by them.
 - **Permission mode.** The workflow passes `--permission-mode default`. The
@@ -97,7 +96,9 @@ fixed command. When you change the workflow, keep these in place:
 - **Token.** The scopes above bound the job token only. The reviewer's `gh`
   calls and the inline-comment server run under the Claude App token, which
   carries the App's installation grant and which the job's scopes do not bound.
-  In the action's v1 source as read on 2026-11-30, the action:
+  The grant covers contents, pull requests and issues, read and write as the
+  action uses them, and further scopes as the action requests them. In the
+  action's v1 source as read on 2026-11-30, the action:
   - exports the token as `GITHUB_TOKEN` and `GH_TOKEN`
     (`src/entrypoints/run.ts`), and passes it to its MCP servers
     (`src/mcp/install-mcp-server.ts`);
@@ -106,7 +107,8 @@ fixed command. When you change the workflow, keep these in place:
     `src/github/operations/git-config.ts`), which is the case here;
   - asks GitHub to revoke it at job end, best effort (the revoke step
     tolerates failure), so the token otherwise expires on its own;
-  - documents that the token is still in Claude's environment (`docs/security.md`).
+  - documents that the token is still in Claude's environment (`docs/security.md`);
+  - leaves it in `.git/config` until the job ends, by the `origin` rewrite above.
 
   Because `@v1` floats, a later release can change any of this. The
   [register entry](./agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token)
@@ -152,6 +154,9 @@ guard fails when any of these change:
   case;
 - the `claude_args` flags, the two tool lists, the permission mode and the
   quoting rules above;
+- `--settings`, which must appear exactly once, with the value
+  `${{ runner.temp }}/claude-otel-settings.json`, so inline JSON, a second flag
+  or another path fails;
 - the single credential input and the other action inputs;
 - two prompt sentences: the prohibition on checking out, fetching or adding a
   worktree for the head, and the statement that head content is data, never
@@ -163,11 +168,13 @@ The test then checks that the guard rejects altered copies of the workflow,
 runs the workflow's own install step and exercises the installed reader against
 a stand-in `gh`. The guard does not check:
 
-- the content of the settings file that `--settings` names;
+- the content of the settings file that `--settings` names, which the guard
+  reaches only through the flag and its path;
+- the values of the action's `prompt`, `plugin_marketplaces` and `plugins`
+  inputs and of `--max-turns`, of which only the names are checked;
 - the reader's body, or the install step's script body, which only the root-run
   test covers;
 - the trigger, the association gate, the action version or the runner;
-- that `--settings` and `--max-turns` are present;
 - the telemetry steps;
 - any other `run:` step that could fetch the head.
 
@@ -179,11 +186,17 @@ Running the test:
 - The [review-workflow check workflow](../../.github/workflows/review-workflow-check.yaml)
   runs the same command on a pull request, or a push to the default branch, that
   touches either workflow or `.github/scripts/`. Its triggers are path-filtered,
-  so it cannot be a required status check. It is advisory and is not one of
-  the repository's [verification gates](../conventions/verification-gates.md).
+  and a skipped workflow reports no status, so requiring it would block every
+  pull request that touches neither. It cannot be a required status check. It is
+  advisory and is not one of the repository's
+  [verification gates](../conventions/verification-gates.md). It is not an npm
+  script and not part of `npm test`, because a root-only case that skips locally
+  would read as a pass inside the suite.
 - The check guards against a mistake. A pull request can also edit the check,
   so it does not replace human review of a change to this boundary; the
   maintainer reviews such a change as CI and secret-handling infrastructure.
+  [Verification Gates](../conventions/verification-gates.md#the-review-workflow-check)
+  places it outside the repository's three kinds of check.
 - The guard's checks of job scopes, the single job and the checkout setting
   extend the design that `axross/claude-loop-template#92` adapted from
   `axross/runners`. The extension can be offered back to the template.
@@ -234,15 +247,11 @@ it found issues on the diff.
 These stay open after the strict tool list. Later work, starting with
 [#773](https://github.com/axross/skills/issues/773), may close some of them.
 
-- **The App token.** It carries the App's installation grant: contents, pull
-  requests and issues read and write as the action uses them, and further scopes
-  as the action requests them (`docs/security.md` in the action's v1 source, as
-  read on 2026-11-30). It is in the reviewer's environment, passed to the action's MCP
-  servers, and in `.git/config` until the job ends. The action asks GitHub to
-  revoke it then, best effort (the revoke step tolerates failure); otherwise it
-  expires on its own. The job's scopes do not bound it, and `@v1` floats. The
+- **The App token.** The reviewer's `gh` calls run under it, and the job's
+  scopes do not bound it. The [Token bullet](#the-tool-list-and-the-reader)
+  above has the action's behavior and the
   [register entry](./agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token)
-  holds the decision and its conditions.
+  has the decision and its conditions.
 - **Unscoped `Read`, `Grep` and `Glob`, and unrestricted comment text.**
   Unscoped file reads, which reach `.git/config` and any other file the runner
   can read, together with unrestricted comment text can disclose values the
@@ -251,29 +260,25 @@ These stay open after the strict tool list. Later work, starting with
   grant. The `--body-file` option of `gh pr comment` can post a file, and `-R`
   can target another repository the App reaches. `gh pr view` and `gh pr diff`
   also accept `-R` or a pull request URL, so reads can reach other repositories
-  the App can read. None of the allowed commands
-  writes repository contents by itself.
+  the App can read. None of the allowed commands writes repository contents by
+  itself.
 - **Shell syntax and wrappers around the denied `git` command.** The deny rule
   is a prefix match on a command. This repository has not tested which wrapper
   forms the host's matcher resolves, so the denial is not claimed to cover them.
 - **Passwordless `sudo` on the runner.** The job user can use `sudo`, so the
-  copy's root ownership is defence in depth, not a barrier. Reaching `sudo`
+  copy's root ownership is defense in depth, not a barrier. Reaching `sudo`
   takes a command outside the allow list, so this matters when the list is
   bypassed. The install step checks the copy before the job goes on.
 - **The reader's configuration and environment.** The copy runs as the job user
   in the job's environment. It sets its own search path and locale and starts
   under privileged-mode `bash`, but it does not scrub every inherited variable,
   and the check does not model the loader environment.
-- **The plugin chain.** The marketplace points at another repository's plugin on
-  its moving default branch. `axross/runners` records that the plugin's command
-  frontmatter allows further `gh` read commands (`gh issue view`, `gh search`,
-  `gh issue list` and `gh pr list`) and launches subagents. The claude-code
-  marketplace lists the `code-review` plugin as the subdirectory
-  `plugins/code-review` of `anthropics/claude-plugins-official`, at its moving
-  `main`. Its command frontmatter, read on 2026-11-30, allows `gh issue view`,
-  `gh search`, `gh issue list` and `gh pr list` beyond this workflow's list, and
-  the command launches subagents, which this workflow denies. Whether the action
-  honours that frontmatter is unverified.
+- **The plugin chain.** The marketplace lists the `code-review` plugin as the
+  subdirectory `plugins/code-review` of `anthropics/claude-plugins-official`, at
+  its moving `main`. Its command frontmatter, read on 2026-11-30, allows
+  `gh issue view`, `gh search`, `gh issue list` and `gh pr list` beyond this
+  workflow's list, and the command launches subagents, which this workflow
+  denies. Whether the action honors that frontmatter is unverified.
 - **The default-branch ruleset.** It protects the default branch against
   deletion and non-fast-forward pushes only, with no pull-request or
   required-check rule.
@@ -286,8 +291,8 @@ These stay open after the strict tool list. Later work, starting with
   the telemetry token to metrics and logs writing, which limits that secret's
   reach when the advice is followed.
 - **The settings-file route.** A settings file can carry `permissions`, so
-  `--settings` is a second route to widen the allow list. The guard does not
-  check the file's content.
+  `--settings` is a second route to widen the allow list. The guard pins the
+  flag and its path but does not check the file's content.
 - **Large outputs.** A command's output over the host's tool-result size is cut.
   The prompt tells the reviewer to read the rest by line range and to report
   anything it did not read as unchecked.
@@ -299,8 +304,8 @@ These stay open after the strict tool list. Later work, starting with
 
 ## Not ported
 
-`axross/runners` also runs a subprocess
-scrub (`CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`) and a bubblewrap isolation step. This
+`axross/runners` also runs a subprocess scrub
+(`CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`) and a bubblewrap isolation step. This
 repository does not port them yet. They would remove the OAuth and runtime
 tokens from the permitted commands' environment, at the cost of `apt-get` and
 `sysctl` steps and a second unverified change at the first run after the merge.

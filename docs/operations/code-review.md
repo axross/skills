@@ -65,10 +65,12 @@ metrics and logs only, because the commands the reviewer may run inherit the
 job's environment, and the telemetry headers are in it.
 
 The workflow's job scopes, its fixed head reader and its strict tool list, its
-setup requirements, the check that guards them, and the diagnosis of a review that never arrives are in
-[Claude CI Reviewer Controls](./review-automation.md); a review that does not
-arrive starts at its
+setup requirements, its advisory check and the diagnosis of a review that never
+arrives are in [Claude CI Reviewer Controls](./review-automation.md). A review
+that does not arrive starts at its
 [missing-review diagnosis](./review-automation.md#diagnose-a-missing-review).
+The check is not a required status and a pull request can edit it; see
+[what it establishes](./review-automation.md#check-the-review-workflow).
 The reviewer's `gh` calls run under a Claude App token that the job's scopes do
 not bound, which falls short of Code Review's posted-review policy rule against
 granting the reviewer contents write access. The runbook's

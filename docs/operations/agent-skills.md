@@ -358,9 +358,11 @@ Each entry's status and the index follow the
   job `contents: read` and `id-token: write` only, persists no checkout
   credential of its own, runs the reviewer under a strict tool list with the
   `git` command denied, reads head files through a fixed, root-owned reader
-  command, and is guarded by a check that fails when those drift. Those controls
-  hold as far as the host enforces the tool list, which has not yet been
-  observed in a run here. [Claude CI Reviewer Controls](./review-automation.md)
+  command, and has a check that fails when those drift. The check is advisory,
+  not a required status, and a pull request can edit it (see
+  [Check the review workflow](./review-automation.md#check-the-review-workflow)).
+  Those controls hold as far as the host enforces the tool list, which has not
+  yet been observed in a run here. [Claude CI Reviewer Controls](./review-automation.md)
   records the [residual risks](./review-automation.md#residual-risks) that stay
   open. The follow-up [#773](https://github.com/axross/skills/issues/773)
   evaluates the action's `github_token` input, which skips the App-token
