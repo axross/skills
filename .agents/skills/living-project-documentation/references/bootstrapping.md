@@ -29,42 +29,6 @@ original starting address. Include questions in handoffs that have no link
 yet. “Can a cancelled job retry while an attempt is running?” loses its
 limiting case if recorded as “job lifecycle.”
 
-Work through one question at a time. Close related questions together when
-they share an owner.
-
-1. **Write the answer and its proof together.** While the source is open,
-   put the decision and its limiting case at the owner. If one component
-   produces a result and another transforms or displays it, inspect both ends
-   or a test that exercises the whole path. Attach the evidence to the claim
-   in the same edit using a [target the published bundle can carry](./cross-references.md#portable-targets).
-   When a reader asks about a later outcome and the evidence stops at an
-   earlier event, write the partial answer at the owner now. Say what was
-   observed, which later outcome or deadline is unknown, and what evidence
-   would settle it. Link the record from that answer.
-2. **Edit the original caller alongside the owner.** Open the README, runbook
-   or other entry where you found the question, even if its target survived
-   the move. Read the first passage the link selects. Point a question about
-   a guarantee straight to the governing specification. Keep the existing
-   runbook bookmark for readers seeking the recovery action. For a
-   question found only in a handoff, give the answer a route from its subject
-   index. For an operation, walk the numbered steps and the prose
-   after them. Identify what has already happened, each action still offered
-   and its side effects. Check a deliberate change separately from recovery.
-3. **Verify the route before starting the next question.** Read the owner as
-   an export recipient and open its cited material without relying on the
-   checkout. In the working notes, finish the original question with the
-   first landing and the passage containing its answer or evidence limit.
-   If the recipient needs a source file left in the checkout, repair the
-   citation and [check the export independently](./validators.md#check-the-export-independently).
-   Repair an unsafe recovery branch before marking its question answered.
-
-For example, follow the link in [Notification rules](../assets/docs-example/notifications.md#rules)
-to [Job outcomes](../assets/docs-example/scheduling/outcomes.md#states).
-The [shipped excerpt](../assets/docs-example/scheduling/cancellation-evidence.txt)
-shows a running job cancelled with retries left and an empty attempt queue.
-Someone who needs to know when an external process stops writing will find
-that evidence limit at the same passage.
-
 **Guidelines:**
 
 - MUST inventory the initial tree across the requested scope. Include indexes, glossaries, human and agent entry points, external callers, tools and boundaries such as generated pages with a separate producer or immutable evidence.
@@ -88,6 +52,30 @@ roll back can choose “Operating a release.” Try both routes in the
 
 ## Migrate one reading route
 
+After choosing the subject boundaries, make the first edit for one real
+question. The [cancellation example](../assets/scheduler-migration.md#complete-the-cancellation-answer)
+shows the README change, the answering passage and the excerpt that ships
+with it. Work on related questions together when they share an owner.
+
+1. **Write the owning passage while its sources are open.** Include the
+   condition that changes the answer. If one component produces a result
+   and another displays it, inspect both ends or a test covering the whole
+   path. Link the [evidence the recipient can inspect](./cross-references.md#portable-targets)
+   in that edit. When only an earlier event is observed, say which later
+   outcome is unknown and what evidence would settle it.
+2. **Connect the reader in the same edit.** Open the original caller, even
+   when its link still resolves. Keep the question intact and point it to
+   the owning passage. A supported bookmark can keep serving other readers.
+   For a question from a handoff with no existing link, add a descriptive
+   entry to the subject index.
+3. **Try the result before opening another subject.** Start at that caller
+   and read the first passage it selects. Follow its citation from the
+   exported manual. For a procedure, trace each step using the inputs the
+   named operator can actually obtain from the stated screen, command or
+   record. If an input is missing, give the supported way to obtain it or
+   tell the reader where to stop. Record the actual landing, answer and
+   evidence limit in the working notes.
+
 A metric's formula, its result-buffer contract and its presentation can change
 independently. A sampled stage can compute values for several participants
 while returning a score for only one. A caller needs the result Specification
@@ -100,9 +88,9 @@ together.
 
 - MUST trace the slice's claims to their owners, callers, paths and fragments, exported assets, metadata and supporting evidence before editing.
 - SHOULD split claims when they serve different decisions and can change independently. Keep facts that a reader must apply together on one page; page length and heading count alone do not justify a split.
-- MUST carry the claim's limits and rationale into its typed owner. For a newly established answer, link the precise supporting source there or include a permitted, attributed excerpt. Try the citation from the exported page and identify any access limit. A filename in migration notes leaves the recipient without that evidence.
+- MUST carry the claim's limits and rationale into its typed owner. Carry the supporting source or permitted, attributed excerpt with the claim when it moves.
 - MUST preserve established type names and metadata. Correct generated material at its producer. Search the affected pages for another full statement of the verified rule. Replace editable duplicates with the local decision and a direct link to the owner. Retire obsolete material within the agreed scope.
-- MUST [preserve supported bookmarks](./cross-references.md#preserve-the-reading-route) as external entries and [exercise editable callers](./consulting-and-upkeep.md#verify-a-readers-route) separately. Read each original caller’s question beside its edited wording, including contributor instructions. Follow the new link and answer that original question at its owner. Restore a lost question even if the new label accurately describes its destination. Update the subject index and glossary where readers use them.
+- MUST compare the published paths and fragments from before the edit with the [supported entries](./cross-references.md#preserve-the-reading-route) in the new bundle. Include old heading fragments on pages whose paths survive. Exercise each affected supported entry or identify the explicit retirement that covers it. Update indexes, glossary entries and [editable callers](./consulting-and-upkeep.md#verify-a-readers-route) for their own readers.
 - MUST keep the action, authority, cost and stop or recovery condition together. Walk every branch a reader could take, including fallbacks after the numbered steps. Starting from the observed state, name the effect of each action. Remove alternatives that would create an unintended second effect during recovery. If the same action is valid for a deliberate new change, keep that decision under its own entry condition.
 
 ## Close the requested scope

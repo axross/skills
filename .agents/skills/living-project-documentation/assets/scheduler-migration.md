@@ -45,12 +45,47 @@ and a release check. Changing the retry budget would require finding both
 accounts. A subject entry for scheduling can give client authors the job
 contract, while the operator can change the release check independently.
 
-The illustrative checkout's adopted decision defines when retries end.
-The worker's transition table dispatches retries only on failure. The
-cancellation test exercises the case where two retries remain. The
-[exported state contract](./docs-example/scheduling/outcomes.md#states)
-links the relevant decision and test excerpts so a reader can check exactly
-what was decided and what the test observes.
+### Complete the cancellation answer
+
+Start with the client's README link. Preserve the contributor guide's
+[published bookmark](./docs-example/index.md#specifications). The README can
+point straight to the answer. These excerpts show the three files edited for
+that question:
+
+```diff
+--- a/README.md
++++ b/README.md
+-[Can cancellation trigger a retry?](docs/index.md#specifications)
++[Can cancellation trigger a retry?](docs/scheduling/outcomes.md#states)
+
+--- /dev/null
++++ b/docs/scheduling/outcomes.md
++## States
+...
++A cancelled job receives no automatic retry, even if retries remain.
+...
++The [lifecycle decision and cancellation test](./cancellation-evidence.txt)
++cover the case where retries remain. The test cancels a running job with two
++retries left and observes an empty attempt queue. It does not observe the
++external process. A client choosing an output-read timeout still needs a
++shutdown guarantee from that process.
+
+--- /dev/null
++++ b/docs/scheduling/cancellation-evidence.txt
+...
++worker/cancel.test.ts
++const job = await worker.startJob({ retriesRemaining: 2 });
++await worker.cancel(job.id);
++expect(await queue.pendingAttempts(job.id)).toHaveLength(0);
+```
+
+Open [States](./docs-example/scheduling/outcomes.md#states) as the README
+reader. The answer covers cancellation with retries left. Follow its link
+in the exported manual to the [decision and test](./docs-example/scheduling/cancellation-evidence.txt).
+A reader asking about process shutdown can stop at States too: the passage
+identifies the guarantee still needed before choosing a timeout.
+
+### Place the remaining decisions
 
 | Legacy passage or question                        | Destination and reason                                                                                                                                                                                 |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -58,12 +93,6 @@ what was decided and what the test observes.
 | Jobs / Retries and Handbook / Checking a release  | Consolidate the conflicting counts at Job outcomes. Extract the public `queued` behavior from the runbook. Keep the five-minute claim-rate check in Deployment and link directly to the retry passage. |
 | Handbook / Notifications                          | Move the rules to Notifications. Keep the decision to send a message here and point its state lookup directly to Job outcomes.                                                                         |
 | Handbook / Undoing a release                      | Keep the rollback command, its authority and the stop/restore branch together in Deployment. An operator about to redeploy needs all three.                                                            |
-
-One client question remains open. How long after cancellation can an external
-process keep writing? The transition test observes the job state and retry
-queue. It measures no process shutdown time, and the adopted decision gives
-no deadline. Record that clients cannot choose an output-read timeout from
-this evidence. Leave the deadline out of the contract.
 
 ## After
 
@@ -94,12 +123,14 @@ links directly to the state contract, where the reader can check cancellation
 with retries left. [Verifying a release](./docs-example/operating/deployment.md#verifying-a-release)
 links to the retry passage and tells the operator when to check the claim rate.
 
-Walk [Rolling back](./docs-example/operating/deployment.md#rolling-back) twice.
-With the data intact and the previous revision compatible, the release operator
-can roll the code back. With data already removed, the operator stops and hands
-the restore to on-call. Offering the same deploy command as a fallback in the
-second case would leave the data missing. Removing it from both cases would
-lose the supported code rollback.
+Walk [Rolling back](./docs-example/operating/deployment.md#rolling-back)
+as the release operator. The procedure's opening paragraph supplies the
+previous revision by telling the operator to record it before release.
+Use that value to fill the command's `<previous>` argument. If the revision
+was never recorded, the operator lacks a verified deploy target. A list of
+recent releases alone cannot establish which one worked with this schema.
+If data was removed, the procedure sends the operator to on-call for a
+restore. Deploying the earlier code would still leave that data missing.
 
 Try placing a neighboring contract about the state a client sees while a
 job waits for its first worker. Scheduling owns the state returned to the
@@ -111,16 +142,11 @@ points route contributors to that [placement rule](./docs-example/contributing/d
 | `README.md`   | `When contributing docs, [choose the owning subject](./docs/contributing/documentation.md#choose-a-subject).`          |
 | `AGENTS.md`   | `Before adding a contract, consult the [placement convention](./docs/contributing/documentation.md#choose-a-subject).` |
 
-In this example the published bookmark `index.md#specifications` is
-supported. The [retained heading](./docs-example/index.md#specifications)
-still works for the contributor guide. Change the README's cancellation
-link to `docs/scheduling/outcomes.md#states`. Open its
-[first landing](./docs-example/scheduling/outcomes.md#states): it answers
-whether retries remain possible and links the evidence shipped with the
-manual. Someone with just the docs can also see why the worker test leaves
-the external process's shutdown time unknown. The project approved retiring the two internal
-legacy page paths after switching their editable callers. Record those path
-decisions alongside the change. The work record marks job outcomes,
-notifications and release operations covered, with the shutdown-time
-question unresolved. Job creation and dispatch still need their own reader
-checks before the whole collection can be reported as migrated.
+Compare the old addresses with the delivered bundle. Opening the retained
+`index.md#specifications` still reaches the contributor guide's entry.
+The project approved retiring the two internal legacy page paths after
+their editable callers moved. Record those dispositions alongside the change.
+The work record marks job outcomes, notifications and release operations
+covered, with the process shutdown time unresolved. Job creation and dispatch
+still need their own reader checks before the whole collection can be
+reported as migrated.
