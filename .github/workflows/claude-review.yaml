@@ -63,9 +63,11 @@ on:
 # mints through that exchange. in the action's v1 source as read on 2026-11-30,
 # the action exports that token to the reviewer's environment as GITHUB_TOKEN
 # and GH_TOKEN, passes it to its MCP servers, writes it into the checkout's
-# origin URL unless allowed_bots or ALLOWED_NON_WRITE_USERS is set, and revokes
-# it at job end; @v1 floats, so a later release can change this. the token
-# carries the App's own grant, which includes contents write. that remaining
+# origin URL unless allowed_bots or ALLOWED_NON_WRITE_USERS is set, and asks
+# GitHub to revoke it at job end, best effort (the revoke step tolerates
+# failure), so the token otherwise expires on its own; @v1 floats, so a later
+# release can change this. the token carries the App's own grant, which
+# includes contents write. that remaining
 # exposure is a recorded deviation, in
 # docs/operations/agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token,
 # and docs/operations/review-automation.md lists what stays open.

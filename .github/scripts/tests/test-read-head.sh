@@ -13,15 +13,16 @@
 # beside it. each rejected character and the glue rule has a case of its own that no other
 # rule also fails, and prompts that hold escaped quotes must pass. the scope cases cover the
 # workflow-level empty permissions, the single job, the job's two scopes and the checkout's
-# persist-credentials setting and the absence of a ref, repository or token on it, and a
-# workflow without a job, job permissions or a checkout step, an empty or non-mapping file,
-# a null step and job permissions in a flow mapping must each yield an error line from the
-# guard, not a stack trace. each case edits an
-# anchor text of the workflow, and an edit replaces only the first occurrence, so an
-# anchor that the workflow does not hold exactly once fails the cases that edit it, saying
-# how many times it occurs, and the other cases still run. the anchors an adopter may
-# change are read from live lines of the workflow under test, so a comment that names them
-# is not an anchor.
+# persist-credentials setting and the absence of any other input on it (a ref, a
+# repository, a token and an upper-case input name each have a case), a second checkout
+# whose action name is spelled in other case, and a workflow without a job, job
+# permissions or a checkout step, an empty or non-mapping file, a null step and job
+# permissions in a flow mapping must each yield an error line from the guard, not a stack
+# trace. each case edits an anchor text of the workflow, and an edit replaces only the
+# first occurrence, so an anchor that the workflow does not hold exactly once fails the
+# cases that edit it, saying how many times it occurs, and the other cases still run. the
+# anchors an adopter may change are read from live lines of the workflow under test, so a
+# comment that names them is not an anchor.
 #
 # the copy part runs the workflow's own copy step, read from the workflow, as root with
 # the destination moved under a fresh root-owned directory directly under / and a stand-in
@@ -431,6 +432,28 @@ anchored alter "a checkout of another ref fails the guard" \
 " "          persist-credentials: false
           ref: refs/pull/1/head
 " "the checkout step in the job review must not set ref"
+anchored alter "a checkout of another repository fails the guard" \
+  "          persist-credentials: false
+" "          persist-credentials: false
+          repository: example/other
+" "the checkout step in the job review must not set repository"
+anchored alter "a checkout with a token input fails the guard" \
+  "          persist-credentials: false
+" "          persist-credentials: false
+          token: example
+" "the checkout step in the job review must not set token"
+anchored alter "a checkout with an upper-case input name fails the guard" \
+  "          persist-credentials: false
+" "          persist-credentials: false
+          REF: refs/pull/1/head
+" "the checkout step in the job review must not set REF"
+anchored alter "a second checkout with an upper-case action name fails the guard" \
+  "      - name: Install Head Reader
+" "      - name: Second Checkout
+        uses: Actions/Checkout@v4
+
+      - name: Install Head Reader
+" "the checkout step in the job review must set persist-credentials to false, found none"
 
 # a missing claude_args must not hide the scope problems found before it: the action step is
 # renamed, so it is not found, and the job's permissions are widened

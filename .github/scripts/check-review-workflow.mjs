@@ -14,8 +14,9 @@
 //
 // it also checks the token scopes and the checkout: the workflow sets an empty
 // permissions mapping, it has exactly one job, that job holds exactly contents read and
-// id-token write, and every checkout step sets persist-credentials to false and sets no
-// ref, repository or token, so that the workspace stays the default branch. a missing or
+// id-token write, and every checkout step, found by an action name matched without regard
+// to case, sets persist-credentials to false and sets no other input, so that the
+// workspace stays the default branch. a missing or
 // malformed job, job permissions, step or checkout step is reported as a problem, not
 // thrown, and a file the reader cannot parse is reported as one error line. it does not
 // read the content of a settings file that --settings names, which can carry permissions
@@ -57,7 +58,7 @@ const EXPECTED_ACTION_INPUTS = [
 ];
 
 const EXPECTED_JOB_PERMISSIONS = { contents: "read", "id-token": "write" };
-const CHECKOUT_FIXED_INPUTS = ["ref", "repository", "token"];
+const CHECKOUT_ALLOWED_INPUTS = ["persist-credentials"];
 
 const EXPECTED_ALLOWED = [
   "mcp__github_inline_comment__create_inline_comment",
@@ -111,6 +112,16 @@ function isMapping(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+// a checkout step, whatever the case of its action name: GitHub resolves the name
+// without regard to case
+function isCheckout(step) {
+  return (
+    isMapping(step) &&
+    typeof step.uses === "string" &&
+    step.uses.toLowerCase().startsWith("actions/checkout@")
+  );
+}
+
 function describe(value) {
   return value === undefined ? "none" : JSON.stringify(value);
 }
@@ -154,12 +165,7 @@ function scopeProblems(workflow) {
           `step ${index + 1} of the job ${name} must be a mapping, found ${describe(step)}`,
         );
     });
-    const checkouts = jobSteps.filter(
-      (step) =>
-        isMapping(step) &&
-        typeof step.uses === "string" &&
-        step.uses.startsWith("actions/checkout@"),
-    );
+    const checkouts = jobSteps.filter(isCheckout);
     if (checkouts.length === 0)
       problems.push(
         `the job ${name} has no checkout step, so the guard cannot confirm that checkout keeps no credential`,
@@ -172,9 +178,9 @@ function scopeProblems(workflow) {
           `the checkout step in the job ${name} must set persist-credentials to false, found ${describe(persist)}`,
         );
       // the workflow promises a default-branch workspace, so the checkout takes the
-      // action's defaults for the ref, the repository and the token
-      for (const key of CHECKOUT_FIXED_INPUTS) {
-        if (Object.hasOwn(inputs, key))
+      // action's defaults for every input but persist-credentials
+      for (const key of Object.keys(inputs)) {
+        if (!CHECKOUT_ALLOWED_INPUTS.includes(key))
           problems.push(
             `the checkout step in the job ${name} must not set ${key}, so that the workspace stays the default branch`,
           );
@@ -206,12 +212,7 @@ function copyStep(workflow) {
 function copyStepProblems(steps, copy, action) {
   const problems = [];
   const copyIndex = steps.indexOf(copy);
-  const checkoutIndex = steps.findIndex(
-    (step) =>
-      isMapping(step) &&
-      typeof step.uses === "string" &&
-      step.uses.startsWith("actions/checkout@"),
-  );
+  const checkoutIndex = steps.findIndex(isCheckout);
   if (checkoutIndex === -1 || checkoutIndex > copyIndex)
     problems.push(
       "the copy step must come after the checkout step, which supplies the script it copies",
