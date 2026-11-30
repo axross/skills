@@ -3,8 +3,9 @@
 // run, the denied git command, one copy path shared by the copy step, the allowlist
 // entry and the prompt, the copy step's place between the checkout and the action and
 // its lack of a condition, and the prompt's two prohibitions. it also checks that
-// claude_args sets the default permission mode exactly once, that the action gets
-// exactly one credential input, that nothing but the next flag follows the
+// claude_args sets the default permission mode exactly once, that it holds exactly one
+// --settings flag whose value is the runner-temp telemetry settings path, that the
+// action gets exactly one credential input, that nothing but the next flag follows the
 // --allowedTools list (the action adds every value after that flag to the allow list),
 // and that claude_args holds no #, single quote, backslash, $ or backtick outside
 // double quotes and no quoted span glued to the text beside it, which the action's
@@ -12,22 +13,21 @@
 // quote that no backslash escapes, as in the first, chunking pass of the action's split;
 // a backslash inside a quoted value is otherwise not modelled.
 //
-// it also checks the token scopes and the checkout: the workflow sets an empty
-// permissions mapping, it has exactly one job, that job holds exactly contents read and
-// id-token write, and every checkout step, found by an action name matched without regard
-// to case, sets persist-credentials to false and sets no other input, so that the
-// workspace stays the default branch. a missing or
-// malformed job, job permissions, step or checkout step is reported as a problem, not
-// thrown, and a file the reader cannot parse is reported as one error line. it does not
-// read the content of a settings file that --settings names, which can carry permissions
-// of its own.
+// it also checks the token scopes and the checkout. the workflow sets an empty
+// permissions mapping, it has exactly one job, and that job holds exactly contents read
+// and id-token write. every checkout step, found by an action name matched without
+// regard to case, sets persist-credentials to false and sets no other input, so that
+// the workspace stays the default branch. a missing or malformed job, job permissions,
+// step or checkout step is reported as a problem, not thrown, and a file the reader
+// cannot parse is reported as one error line. it does not read the content of the file
+// that --settings names, which can carry permissions of its own.
 //
 //   node .github/scripts/check-review-workflow.mjs [workflow file]
 //
 // the workflow defaults to the one beside this script's repository; the test points
-// the check at altered copies. the check catches an accidental change to the boundary;
-// a pull request can edit the check itself, so it is a guard against mistakes and not
-// an enforcement point.
+// the check at altered copies. the check catches an accidental change to the boundary.
+// it is advisory, not a required status check, and a pull request can edit it, so it is
+// a guard against mistakes and not an enforcement point.
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readWorkflow } from "./workflow-reader.mjs";
@@ -48,6 +48,8 @@ const EXPECTED_CLAUDE_ARGS_FLAGS = [
 ];
 const PERMISSION_MODE_FLAG = "--permission-mode";
 const EXPECTED_PERMISSION_MODE = "default";
+const SETTINGS_FLAG = "--settings";
+const EXPECTED_SETTINGS_PATH = "${{ runner.temp }}/claude-otel-settings.json";
 const CREDENTIAL_INPUTS = ["claude_code_oauth_token", "anthropic_api_key"];
 const EXPECTED_ACTION_INPUTS = [
   ...CREDENTIAL_INPUTS,
@@ -89,16 +91,22 @@ function argument(claudeArgs, flag) {
   return match ? match[1] : null;
 }
 
-// the value each use of `flag` in the text with its quoted spans stripped: `flag value` or
-// `flag=value`; null when it has none. the flag is a constant with no regex metacharacter.
-function flagValues(unquoted, flag) {
+// each use of `flag` in the text with its quoted spans stripped: `flag value` or
+// `flag=value`, with the value null when it has none, and the use's offset in the text.
+// the flag is a constant with no regex metacharacter.
+function flagUses(unquoted, flag) {
   const pattern = new RegExp(
     `(?:^|\\s)${flag}(?:=(\\S*)|\\s+(\\S+))?(?=\\s|$)`,
     "g",
   );
-  return [...unquoted.matchAll(pattern)].map(
-    (match) => match[1] ?? match[2] ?? null,
-  );
+  return [...unquoted.matchAll(pattern)].map((match) => ({
+    value: match[1] ?? match[2] ?? null,
+    index: match.index,
+  }));
+}
+
+function flagValues(unquoted, flag) {
+  return flagUses(unquoted, flag).map((use) => use.value);
 }
 
 function sameSet(actual, expected) {
@@ -253,7 +261,9 @@ function checkWorkflow(workflow) {
   // a span ends at the first quote that no backslash escapes, the way the chunking pass
   // of the action's shell-style split ends it. a run of backslashes before a quote is not
   // modelled further, so the prompt should hold a backslash only before a quote.
-  const unquoted = claudeArgs.replace(/"(?:\\"|[^"])*?"/g, '""');
+  const quotedSpan = /"((?:\\"|[^"])*?)"/g;
+  const spans = [...claudeArgs.matchAll(quotedSpan)].map((match) => match[1]);
+  const unquoted = claudeArgs.replace(quotedSpan, '""');
   for (const match of unquoted.matchAll(/(?:^|\s)(-{1,2}[A-Za-z][\w-]*)/g)) {
     if (!EXPECTED_CLAUDE_ARGS_FLAGS.includes(match[1]))
       problems.push(
@@ -313,6 +323,22 @@ function checkWorkflow(workflow) {
     problems.push(
       `${PERMISSION_MODE_FLAG} must be ${EXPECTED_PERMISSION_MODE}, found ${JSON.stringify(modes[0])}`,
     );
+  const settings = flagUses(unquoted, SETTINGS_FLAG);
+  if (settings.length !== 1)
+    problems.push(
+      `${SETTINGS_FLAG} must appear exactly once in claude_args, found ${settings.length}`,
+    );
+  else {
+    // the quoted span that the flag's value stands for, found by counting the spans before it
+    const spanIndex = (unquoted.slice(0, settings[0].index).match(/""/g) ?? [])
+      .length;
+    const quoted = settings[0].value === '""';
+    const found = quoted ? spans[spanIndex] : settings[0].value;
+    if (!quoted || found !== EXPECTED_SETTINGS_PATH)
+      problems.push(
+        `${SETTINGS_FLAG} must be "${EXPECTED_SETTINGS_PATH}", found ${JSON.stringify(found ?? null)}`,
+      );
+  }
   const credentials = CREDENTIAL_INPUTS.filter((name) => name in action.with);
   if (credentials.length !== 1)
     problems.push(

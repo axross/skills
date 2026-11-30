@@ -58,19 +58,13 @@ on:
 
 # load-bearing safety property 1 of 3 — least privilege. the workflow grants
 # nothing by default, and the job below holds two scopes: contents read, for the
-# checkout, and id-token write, for the action's OIDC exchange. neither bounds
-# the reviewer's own gh calls, which use the Claude App token that the action
-# mints through that exchange. in the action's v1 source as read on 2026-11-30,
-# the action exports that token to the reviewer's environment as GITHUB_TOKEN
-# and GH_TOKEN, passes it to its MCP servers, writes it into the checkout's
-# origin URL unless allowed_bots or ALLOWED_NON_WRITE_USERS is set, and asks
-# GitHub to revoke it at job end, best effort (the revoke step tolerates
-# failure), so the token otherwise expires on its own; @v1 floats, so a later
-# release can change this. the token carries the App's own grant, which
-# includes contents write. that remaining
-# exposure is a recorded deviation, in
-# docs/operations/agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token,
-# and docs/operations/review-automation.md lists what stays open.
+# checkout, and id-token write, for the action's OIDC exchange. those scopes
+# bound the job token only: the reviewer's gh calls post with the Claude App
+# token that the exchange yields, whose grant the job scopes do not bound, and
+# @v1 floats, so a later release can change how the action handles it. the
+# runbook's Token bullet in docs/operations/review-automation.md has the detail,
+# and the decision is recorded in
+# docs/operations/agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token.
 permissions: {}
 
 jobs:
@@ -128,12 +122,12 @@ jobs:
       # are the only trusted review context, and the checkout persists no
       # credential of its own. the technical controls on head content are the
       # strict tool list below, which has no general Bash, the read-head copy
-      # that the next step installs as the only way to read a head file, and the
-      # denied git command; they hold as far as the host enforces that list. the
-      # prompt tells the reviewer to treat head content as data, which is an
-      # instruction, not one of those controls. the App token (property 1) is a
-      # separate matter: it stays in the environment and the git configuration
-      # for the job's length.
+      # that the next step installs as the only permitted way to read a head
+      # file beyond the diff, and the denied git command. they hold as far as
+      # the host enforces that list. the prompt tells the reviewer to treat head
+      # content as data, which is an instruction, not one of those controls. the
+      # App token (property 1) is a separate matter: it stays in the
+      # environment and the git configuration for the job's length.
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -277,7 +271,7 @@ jobs:
           # Glob (none scoped to the workspace), the gh subcommands that read the
           # pull request and post the summary, and the one read-head copy. there
           # is no general Bash, and git is denied. the code-review plugin's own
-          # command file is not read here, so whether the action honours any
+          # command file is not read here, so whether the action honors any
           # allowed-tools frontmatter in it is unverified.
           # .github/scripts/check-review-workflow.mjs checks this list and the
           # flags around it. the action splits the block below like a shell

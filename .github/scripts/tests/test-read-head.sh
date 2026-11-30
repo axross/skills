@@ -7,6 +7,8 @@
 # step out of the workflow fails clearly when it cannot find what it is asked for.
 #
 # the guard cases include the permission-mode rule (exactly one use, set to default), the
+# settings rule (exactly one --settings, set to the runner-temp telemetry path: inline JSON,
+# a second flag, another path, an unquoted path and a missing flag each have a case), the
 # credential rule (exactly one credential input), the allowedTools rule (nothing but the
 # next flag follows the list) and the quote rules: no #, single quote, backslash, $ or
 # backtick outside double quotes in claude_args, and no quoted span glued to the text
@@ -124,6 +126,9 @@ max_turns_indent="${max_turns_line%%--*}"
 # the permission mode line, read the same way: a comment that names the flag is not it
 permission_mode_line="$(grep -oE -- '^[[:space:]]+--permission-mode default' <<<"$workflow_text" | head -n 1 || true)"
 permission_mode_indent="${permission_mode_line%%--*}"
+# the settings line, read the same way: a comment that names the flag is not it
+settings_line="$(grep -oE -- '^[[:space:]]+--settings "[^"]*"' <<<"$workflow_text" | head -n 1 || true)"
+settings_indent="${settings_line%%--*}"
 # the credential input the workflow sets, and the other one an adopter may swap it for
 # the prompt's start and its end, read from the structure rather than its sentences, so an
 # adopter's rewording of the prompt prose does not move them: the prompt starts at the
@@ -176,6 +181,10 @@ fi
 if [[ -z $permission_mode_line ]]; then
   echo "note: the workflow has no --permission-mode default on a line of its own, which" \
     "the guard run above reports if it is missing, so the permission-mode cases are skipped"
+fi
+if [[ -z $settings_line ]]; then
+  echo "note: the workflow has no --settings on a line of its own, which" \
+    "the guard run above reports if it is missing, so the settings cases are skipped"
 fi
 if [[ -z $credential_line ]]; then
   echo "note: the workflow sets no live credential input, which the guard run" \
@@ -317,6 +326,28 @@ anchored alter "a bare Bash value after the allowedTools list fails the guard" \
 anchored alter "a quoted Bash value after the allowedTools list fails the guard" \
   "Bash(${copy_path}:*)\"" "Bash(${copy_path}:*)\" \"Bash\"" \
   "gives --allowedTools a value after its quoted list"
+# the settings flag: exactly one, with the runner-temp telemetry settings path. the content
+# of the file it names is not checked, so only the flag and its path are edited here
+if [[ -n $settings_line ]]; then
+  st="$settings_line"
+  st_indent="$settings_indent"
+  st_want='--settings must be "${{ runner.temp }}/claude-otel-settings.json", found'
+  anchored alter "inline JSON in --settings fails the guard" \
+    "$st" "${st_indent}--settings \"{\\\"permissions\\\":{\\\"allow\\\":[\\\"Bash\\\"]}}\"" \
+    "$st_want"
+  anchored alter "a second --settings fails the guard" \
+    "$st" "$st ${st#"$st_indent"}" \
+    "--settings must appear exactly once in claude_args, found 2"
+  anchored alter "a different --settings path fails the guard" \
+    "$st" "${st_indent}--settings \"\${{ runner.temp }}/other-settings.json\"" \
+    "$st_want"
+  anchored alter "an unquoted --settings path fails the guard" \
+    "$st" "${st_indent}--settings /tmp/claude-otel-settings.json" \
+    "$st_want"
+  anchored alter "a dropped --settings fails the guard" \
+    "$st" "" \
+    "--settings must appear exactly once in claude_args, found 0"
+fi
 # accept <name> <old text> <new text>: the guard must pass on a copy with the old text replaced.
 accept() {
   local name="$1" old="$2" new="$3" output status=0 problem
