@@ -19,7 +19,8 @@ An abstraction introduced before a second caller exists guesses at a shape the f
 **Guidelines:**
 
 - MUST inline a new abstraction (a new helper, data-access function, component prop, or generic type parameter) that has only **one** caller in the change and no documented future caller; the speculative abstraction is the finding.
-- MUST NOT add a configuration option (a new prop, function argument, or environment variable) "just in case" with no live consumer.
+- MUST treat a single-consumer UI component placed in a declared design-system tier that admits it as not speculative; its placement rests on the tier's declaration (see [naming-and-organization.md](./naming-and-organization.md#declared-design-system-tier)), not on a predicted caller.
+- MUST NOT add a configuration option (a new prop, function argument, or environment variable) "just in case" with no live consumer; the declared-tier exemption above does not reach an unused variant, prop, or slot.
 - MUST NOT widen a type speculatively — e.g., changing `(id: string)` to `(id: string | string[])` when no caller passes an array.
 
 ## DRY (Done Right)

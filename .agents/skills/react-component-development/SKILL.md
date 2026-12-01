@@ -29,6 +29,8 @@ See [composition.md](./references/composition.md) for:
 - choosing named versus default exports, and whether to add a barrel file
 - building a compound component from flat, name-prefixed parts wired through a private context
 - separating primitive components from domain-specific ones, and promoting a repeated pattern
+- placing a domain-neutral UI component in a design-system tier the project declares, whatever its consumer count, and keeping a feature-specific wrapper with its feature
+- letting a child used only by its owner, with a responsibility of its own, live in a sibling file
 - accepting an icon as a prop rather than a glyph name
 
 ## Props Contract
@@ -50,7 +52,8 @@ See [props.md](./references/props.md) for:
 
 See [styling-props.md](./references/styling-props.md) for:
 
-- the contract every styled component owes its consumer: accept the styling prop, never drop it, merge it last
+- the contract every styled component owes its consumer: accept the styling prop, never drop it, merge it last, apart from the state-owned guard entry that follows it and contributes `pointerEvents` only while its state holds
+- keeping a mounted but hidden pane from receiving touch input on mobile native, whatever `pointerEvents` a caller passes as a style key or a prop, by destructuring the prop and folding it into the style array
 - composing class names on web, and which merge helper the host's styling mechanism implies
 - merging styles on mobile native, and the array form a style runtime depends on
 - deciding what a consumer may override versus what belongs behind a variant prop
@@ -62,7 +65,7 @@ See [logic-extraction.md](./references/logic-extraction.md) for:
 - keeping data fetching and persistence out of a component body
 - reserving effects for synchronizing with something outside React, and what each misuse should have been instead
 - choosing between a pure helper, a reusable hook, and a module-scope function
-- leaving a single-use presentational sub-component unexported beside its only caller
+- leaving a single-use presentational fragment unexported beside its only caller, and when an exclusive child may sit in a sibling file instead
 - splitting a component across platform-forked files without duplicating its prop contract
 
 ## State Handling
