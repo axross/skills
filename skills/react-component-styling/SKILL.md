@@ -27,7 +27,7 @@ See [style-composition.md](./references/style-composition.md) for:
 
 - separating contextual consumer placement from intrinsic defaults, internal coordinates, structural/state paint order, overlay-host geometry and neutral root resets
 - accepting and merging an incoming `className` or `style`, binding-preserving Unistyles arrays, and effective consumer control when internal animation conflicts
-- keeping a mounted but hidden pane from receiving touch input on mobile native whatever `pointerEvents` a caller passes as a style key or a prop, through a component-owned guard entry placed after the consumer's `style` only while the pane is hidden
+- keeping a mounted but hidden pane from receiving touch input on mobile native whatever `pointerEvents` a caller passes as a style key or a prop, through a component-owned guard entry placed after the consumer's `style` that contributes `pointerEvents` only while the pane is hidden
 - deciding when a consumer overrides a child's styles rather than the child growing a prop
 - pairing one style module per component, and sharing a component instead of sharing a stylesheet
 - sizing a child from its parent, and the "appearance here, size there" split
@@ -92,7 +92,7 @@ See [style-property-order.md](./references/style-property-order.md) for:
 
 - writing or reviewing the property group order inside a single style block
 - where custom properties, nested at-rules, and pseudo-selector blocks sit
-- writing or reviewing composed-style order — base, variant, state, animated, consumer, then the state-owned guard entry that follows the consumer only while its state holds — without mistaking array order for Reanimated precedence
+- writing or reviewing composed-style order — base, variant, state, animated, consumer, then the state-owned guard entry that follows the consumer and contributes `pointerEvents` only while its state holds — without mistaking array order for Reanimated precedence
 
 ## Global Styles
 
