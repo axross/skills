@@ -194,25 +194,27 @@ A tier is **declared** only when the host project states all three of these:
 
 The statement counts when it is in contributor or convention documentation, including an agent entry file such as `AGENTS.md`, or in a project-specific skill. A lint rule on imports alone, a directory named `ui/` or `common/` with no such statement, or a statement missing any of the three is no declaration. The owner qualifies the tier; it changes nothing the agent does once the tier qualifies.
 
-| The component…                                                                                         | Is placed                                                     |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
-| is domain-neutral UI, a declared tier admits it, and the change adds or moves it, whatever its callers | in the declared tier                                          |
-| is the same, and no tier is declared or the declaration does not admit it                              | with its feature until [Promotion](#promotion) is met         |
-| binds a primitive to one feature's entity or policy, however generic the primitive is                  | with that feature, never in the tier                          |
-| carries domain vocabulary                                                                              | with its feature, by consumer count ([Promotion](#promotion)) |
-| is an exclusive child that a declared tier admits                                                      | in the declared tier, not a sibling file                      |
-| is already in a feature, and the change only edits it                                                  | where it is; the change does not oblige a move                |
-| is a helper, hook, or formatter, not a component                                                       | by consumer count, even when the declared tier would hold it  |
+In this section a **UI component** is a primitive or control with its own file and export. A fragment left unexported in its caller's file is never a placement candidate.
+
+| The component…                                                                                                     | Is placed                                                     |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| is a domain-neutral UI component, a declared tier admits it, and the change adds or moves it, whatever its callers | in the declared tier                                          |
+| is the same, and no tier is declared or the declaration does not admit it                                          | with its feature until [Promotion](#promotion) is met         |
+| binds a primitive to one feature's entity or policy, however generic the primitive is                              | with that feature, never in the tier                          |
+| carries domain vocabulary                                                                                          | with its feature, by consumer count ([Promotion](#promotion)) |
+| is an exclusive child that a declared tier admits                                                                  | in the declared tier, not a sibling file                      |
+| is already in a feature, and the change only edits it                                                              | where it is; the change does not oblige a move                |
+| is a helper, hook, or formatter, not a component                                                                   | by consumer count, even when the declared tier would hold it  |
 
 **Guidelines:**
 
 - MUST treat a tier as declared only when the host project states its location, what it admits, and its owner in the places named above.
-- MUST place a domain-neutral UI component that the change adds or moves in the declared tier that admits it, regardless of its current consumer count, and MUST NOT apply [Promotion](#promotion)'s threshold to it.
+- MUST place a domain-neutral UI component (a primitive or control with its own file and export) that the change adds or moves in the declared tier that admits it, regardless of its current consumer count, and MUST NOT apply [Promotion](#promotion)'s threshold to it.
 - MUST place a wrapper that binds a primitive to one feature's entity or policy with that feature, not in the tier, so the tier's primitives carry no feature policy.
 - MUST apply [Promotion](#promotion) to a component when no tier is declared or the declaration does not admit it.
 - MUST NOT extend this placement to helpers, hooks, formatters, or any other module that is not a UI component.
 - MUST NOT let a component of the tier import from a feature or route-local module; features import the tier's components by their own paths, and no barrel is needed for that.
-- MUST NOT add a variant, prop, or slot that no current consumer uses because a tier admitted the component; the placement rests on the tier's declaration, not on a predicted caller.
+- MUST NOT treat a fragment left unexported in its caller's file as a placement candidate; it stays there, or becomes an exclusive child under [Exclusive Children](#exclusive-children).
 
 ### Promotion
 
@@ -223,7 +225,7 @@ Where no declared tier admits a component, consumer count decides its place. Pro
 - MUST keep a component that no declared tier admits in the feature that owns it until a second feature needs it identically, or a third needs it at all; only then promote it to the shared location. This deliberately tightens, for components specifically, the second-consumer threshold the project's code-maintainability practices set for modules generally — a shared component is far more expensive to reshape than a shared helper.
 - SHOULD promote by moving the component and updating its importers in one change, rather than copying it and leaving two divergent versions.
 
-Building a variant, prop, or slot no current consumer uses is prohibited by the project's code-maintainability practices, which own speculative-configuration rules generally.
+Building a variant, prop, or slot no current consumer uses is prohibited by the project's code-maintainability practices, which own speculative-configuration rules generally, even in a declared tier.
 
 ## Icon Components
 

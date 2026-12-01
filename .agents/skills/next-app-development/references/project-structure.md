@@ -55,15 +55,15 @@ export default async function Page(props: PageProps<"/articles/[slug]">) {
 
 Two directories sit outside the domains. `common/` holds reusable primitives that know nothing about this application — a button, a date formatter. `core/` holds the app-wide infrastructure it is wired from — environment access, the query client, the error tracker. The test is portability: a `common/` module lifts into another application unchanged, a `core/` module does not, because it encodes this one's configuration.
 
-A project can also declare a design-system tier. It counts only when the project's contributor or convention documentation, an agent entry file, or a project-specific skill states all three of its location, what it admits (domain-neutral UI with no domain vocabulary), and its owner (a named person, team, or role). The tier may be `common/`, a part of it, or a separate location. A lint rule alone, a `common/` directory with no such statement, or a statement missing any of the three is no declaration. A React component development capability, where the project has one, owns the full placement rule for UI components; the bullets below summarize it for a placement decision about a UI component the change adds or moves, and are the rule where that capability is absent.
+A project can also declare a design-system tier. It counts only when the project's contributor or convention documentation, an agent entry file, or a project-specific skill states all three of its location, what it admits (domain-neutral UI with no domain vocabulary), and its owner (a named person, team, or role). The tier may be `common/`, a part of it, or a separate location. A lint rule alone, a `common/` directory with no such statement, or a statement missing any of the three is no declaration. A React component development capability, where the project has one, owns the full placement rule for UI components; the declared-tier bullets below summarize it for a placement decision about a UI component the change adds or moves, and are the rule where that capability is absent.
 
 **Guidelines:**
 
 - MUST keep `common/` to primitives carrying no domain vocabulary and no application configuration, and `core/` to app-wide infrastructure rather than to shared UI.
 - SHOULD start a module in the domain that uses it and move it into `common/` only once a second domain imports it, never on first use in anticipation of reuse; a UI component that a declared design-system tier admits is placed by that declaration instead.
-- MUST place a domain-neutral UI component that the change adds or moves, and that a declared design-system tier admits, in that tier whatever the number of domains that import it.
+- MUST place a domain-neutral UI component (a primitive or control with its own file and export, never an unexported fragment in its caller's file) that the change adds or moves, and that a declared design-system tier admits, in that tier whatever the number of domains that import it.
 - MUST keep a wrapper that binds such a component to one domain's entity or policy in that domain, and keep the second-domain rule for helpers, hooks, and formatters even when a declared tier would hold them.
-- MUST NOT let a component of a declared design-system tier import from a domain.
+- MUST NOT let a component of a declared design-system tier import from a domain or route-local module.
 
 ## Import Alias
 
