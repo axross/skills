@@ -1,18 +1,16 @@
 ---
 name: unit-testing
-description: Writing, auditing, refactoring, reviewing, or running unit tests from the caller's point of view. Use for redundant cases or assertions, coverage gaps, declarative UI test boundaries, and guarantees a type checker can enforce. Runner capabilities such as Jest or Vitest own configuration and mocking APIs, end-to-end testing owns browser or device journeys, and quality assurance owns verification-evidence adequacy. Covers fixtures, boundary fakes, spec naming, schemas, async assertions, and focused snapshots.
+description: Writing, auditing, refactoring, reviewing, or running unit tests from the caller's point of view. Use for redundant cases or assertions, coverage gaps, regressions missed despite full coverage, declarative UI test boundaries, and guarantees a type checker can enforce. Runner-specific guidance owns configuration and mocking APIs, end-to-end testing owns browser or device journeys, and quality assurance owns verification-evidence adequacy. Covers named subtests and parameterized cases, fixtures, boundary fakes, schemas, async assertions, and focused snapshots.
 user-invocable: false
 ---
 
 # Unit Testing
 
-This skill equips you to author, refactor, review, and run unit tests: fast, isolated checks that exercise one small exported contract from a caller's point of view, independently of framework wiring, the data layer, or the browser. Reach for it to write a new spec, tighten an existing one, decide what to assert, or judge someone else's unit-test change.
-
-The conventions are framework-agnostic — they hold whether the project runs Jest, Vitest, Node's built-in test runner, or a similar runner. Examples are written in TypeScript with `describe`/`it`/`expect`, the vocabulary most runners share; read `it`/`test`, the assertion entrypoint, and the mocking calls as stand-ins for whatever the project's runner provides.
+Use unit tests to exercise a small contract from a caller's point of view, independently of framework wiring, the data layer, or the browser. Follow the language and runner's conventions for discovery, grouping, assertions, and completion. Examples use JavaScript test blocks, Go subtests, and Python test methods.
 
 Where a project ships a capability for its specific runner, that capability owns the **mechanism** — the config file, pools and isolation, coverage providers, reporters, and the runner's own mocking and fake-timer API — and this skill owns what to assert, how a spec is shaped, and whether the behavior belongs in a unit test at all. Reach for the runner's capability when the question is which option or which call; reach for this one when the question is what the test should verify.
 
-Choose the references that answer the current question. A suite audit starts with the cases being considered for removal. A question about one assertion, a type guarantee, or a declarative view can go directly to its own reference.
+Start a suite audit with the caller's contracts and the existing tests. A question about one assertion, a type guarantee, or a declarative view can go directly to its own reference.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
@@ -31,6 +29,7 @@ See [testing-scope.md](./references/testing-scope.md) for:
 See [auditing-test-cases.md](./references/auditing-test-cases.md) for:
 
 - deciding which cases or assertions to keep, consolidate, trim, move, or delete
+- finding a plausible fault that no assertion detects, even on an executed line
 - comparing equivalent inputs, threshold values, known regressions, and the failures a retained test can diagnose
 - checking which tests still detect a fault after a group of removals, including when to try a targeted mutation
 
@@ -45,10 +44,9 @@ See [declarative-ui.md](./references/declarative-ui.md) for:
 
 See [spec-structure-and-naming.md](./references/spec-structure-and-naming.md) for:
 
-- adding, renaming, regrouping, or reviewing `describe(...)` and test-case blocks
-- naming subjects by kind: callables with `()`, UI components in angle brackets, non-callable contracts with no suffix
-- writing scenario names that read as clear verification sentences
-- grouping repeated conditions or situations without duplicating function names
+- naming a subject, condition, and expected behavior using the host runner's conventions
+- giving table rows distinct failure diagnostics in native subtests or parameterized cases
+- applying JavaScript `describe` and test-title conventions in suites that use them
 
 ## Behavior and Implementation Details
 
@@ -57,6 +55,7 @@ See [behavior-and-implementation-details.md](./references/behavior-and-implement
 - avoiding tests that overfit private helpers, dependency internals, callback mechanics, or call shapes
 - keeping assertions focused on exported behavior from a caller's point of view
 - deciding when an implementation detail is actually part of the public contract
+- deciding whether several events reproduce one lifecycle fault
 - exact values promised by external specifications or project public contracts versus copied private literals
 
 ## Fixtures, Fakes, and AHA
@@ -64,6 +63,7 @@ See [behavior-and-implementation-details.md](./references/behavior-and-implement
 See [fixtures-fakes-and-aha.md](./references/fixtures-fakes-and-aha.md) for:
 
 - creating fixtures, setup helpers, boundary fakes, mocks, spies, or shared constants
+- choosing raw malformed inputs for validation and representative valid fixtures elsewhere
 - choosing duplication over premature abstraction when test cases need local clarity
 - keeping reusable test helpers obvious, narrow, and behavior-oriented
 
@@ -72,6 +72,7 @@ See [fixtures-fakes-and-aha.md](./references/fixtures-fakes-and-aha.md) for:
 See [assertions-snapshots-and-side-effects.md](./references/assertions-snapshots-and-side-effects.md) for:
 
 - choosing assertions for values, async errors, side effects, and mock calls
+- deriving an expected result independently of the implementation
 - choosing an assertion that distinguishes a branch, including a negative case where it adds evidence
 - deciding when snapshots are appropriate and how to keep them focused
 - verifying observable outcomes without relying on incidental implementation details
@@ -99,8 +100,6 @@ These defaults are intentionally short. Follow the linked references for example
 
 **Guidelines:**
 
-- MUST colocate unit tests following the project's colocated unit-test file naming convention (such as `*.test.ts` or `*.spec.ts` beside the source) unless an existing local pattern requires a different location.
-- MUST import the test framework's APIs explicitly when the runner requires or supports it, rather than relying on implicit global-scope symbols.
-- MUST use the project's chosen test-case function (`it` or `test`) consistently and not mix it with an alternative spelling within the same project.
-- MUST run unit tests through the project's unit-test command (such as `npm run test:unit`) unless investigating a targeted failure.
+- MUST use the file locations, names, and declarations the project's unit-test command discovers, such as Go `*_test.go` files, Python `test_*.py` modules, or colocated `*.test.ts` files.
+- MUST run unit tests through the project's unit-test command unless investigating a targeted failure.
 - MUST run the project's format and lint commands after adding or changing unit tests, plus the type-check command when the project has one.

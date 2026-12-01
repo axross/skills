@@ -28,6 +28,14 @@ expect(decode(TagResponse, response)).toMatchSnapshot();
 - MUST NOT assert every incidental field merely because it exists in the returned object.
 - SHOULD assert stable error contracts, not every word of a third-party formatter unless the exact text is part of this project's API.
 
+## Deriving an Expected Value
+
+For a USD checkout, the gateway requires the amount in whole cents. A $12.50 charge consists of twelve dollars (1,200 cents) plus another 50 cents. Exercise the payment adapter with that total and assert that the outgoing request carries 1,250 cents. Even a one-line adapter can undercharge a customer. If production and test both use the same erroneous multiplier of 10, both calculate 125 and the test passes.
+
+**Guidelines:**
+
+- MUST derive the expected result independently from the contract, a worked example, or an invariant that the plausible fault would violate. Calling the production conversion helper or reproducing its formula as the expectation can repeat the same mistake.
+
 ## Distinguishing Observable Output
 
 A render that checks for the always-present screen root still passes if the failure branch disappears. Finding the Retry button by its accessible name can distinguish that branch when the contract calls for a retry control only after failure.
@@ -35,7 +43,7 @@ A render that checks for the always-present screen root still passes if the fail
 **Guidelines:**
 
 - MUST assert the observable difference the branch promises, such as the presence of a specific control, a toggled attribute, changed text, or an emitted request.
-- SHOULD add a negative case proving the distinguishing output is absent when the branch is not taken, where practical.
+- SHOULD check whether an existing case would fail if the output were always present. If the success case already checks that Retry is absent, reuse it. Add a negative check when that fault matters and would otherwise pass.
 
 ## Snapshot Discipline
 
@@ -75,7 +83,7 @@ expect(fullRecordWithDatesAndRelations).toMatchSnapshot();
 
 ## Async, Errors, And Side Effects
 
-Async tests should fail deterministically when a promise rejects, resolves incorrectly, or skips a side effect. Error tests should prove the caller receives the intended failure contract.
+An async test can pass before a background operation has finished. Give the runner a completion signal that carries failures back to the test, then check the result, error, or promised side effect. In JavaScript, an assertion on a promise can itself return a promise.
 
 **Examples:**
 
@@ -95,9 +103,8 @@ expect(wasUpdateCalled()).toBe(false);
 
 **Guidelines:**
 
-- MUST `await` async work, including resolves/rejects assertions.
-- MUST NOT use unobserved promises or floating async callbacks in tests.
-- SHOULD use a rejects-to-throw assertion for expected failures from async functions.
+- MUST wait for the relevant work and its assertions through the language or runner's completion mechanism. For example, await or return a promise assertion, or join a task and check its error before the test finishes.
+- SHOULD verify the expected failure through the caller's error channel, such as a returned error, a raised exception, or a rejected promise.
 - SHOULD verify mutation safety when a helper clones or transforms caller-owned objects.
 - SHOULD silence or fake logs in unit tests when logs are incidental to the behavior under test.
 - MUST assert observable side effects when the side effect is the behavior, such as a mocked `update` receiving a preserved status value or not being called after invalid input.
