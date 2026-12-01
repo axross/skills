@@ -1,6 +1,6 @@
 # Schemas And Type Contracts
 
-Schema modules should be tested with real valid and invalid inputs. Type-only modules should still have compile-time coverage when they define reusable public contracts. The `parse`/`decode` calls below stand in for whatever runtime schema or codec library the project uses.
+Test public schemas with real valid and invalid inputs. Where the project checks types, exercise reusable public type contracts with its configured checker. The `parse`/`decode` calls below stand in for the project's runtime schema or codec library.
 
 **Schema Defaults Example:**
 
@@ -43,7 +43,7 @@ describe("RecordResponse", () => {
 - SHOULD test encode behavior when the codec's encoded output is part of the public contract, such as mapping an external field name back to its stored form.
 - MUST NOT duplicate the entire schema in the assertion; assert behavior future edits could accidentally break.
 - SHOULD prefer real schema parsing or decoding over hand-maintained mock return shapes when the schema is the unit under test.
-- SHOULD group schema specs by schema or codec name without `()`, because schemas and codecs are object contracts rather than callable functions in test titles.
+- SHOULD name schema and codec tests using the [suite's subject conventions](./spec-structure-and-naming.md). An object schema stays bare in a JavaScript `describe` title.
 
 ## Guarantees Enforced by the Type Checker
 
@@ -99,7 +99,6 @@ describe("when index is invalid", () => {
 
 **Guidelines:**
 
-- MUST name the invalid condition in the test-case title or enclosing `describe("when ...")` block.
+- MUST identify the rejected condition in the test name, enclosing group, or reported subtest parameters.
 - SHOULD split unrelated invalid conditions into separate scenarios.
-- MAY use the runner's table-driven case helper for a table of equivalent invalid cases, but MUST keep the table small and the case label readable.
-- MUST use the project's chosen test-case function (and its table-driven variant) consistently rather than mixing alternative spellings.
+- MAY use native subtests or parameterized cases for equivalent invalid inputs. Keep the table small and give each failure enough context to identify its input.

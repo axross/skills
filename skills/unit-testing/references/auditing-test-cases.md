@@ -1,12 +1,16 @@
 # Auditing Test Cases
 
-For a case, table row, or assertion under review, ask four questions. What does the caller rely on? Which plausible mistake would make this check fail? If it went away, which remaining check would fail for the same mistake? What would each failure tell the maintainer? Two tests that execute the same line can answer those questions differently.
+Start with the caller's contracts as well as the existing suite. For each important promise, ask what could go wrong and which assertion would fail. Then work back from each case, table row, or assertion under review. What would a failure tell the maintainer? Which remaining check would fail for the same mistake if this one went away?
+
+Suppose checkout promises to charge the customer's USD total in cents. A test runs every line of the payment adapter and asserts only that checkout succeeded. A gateway fake that accepts any amount still returns success when the adapter sends 125 cents for a $12.50 purchase. The missing check belongs at the outgoing charge request, where the test can compare the amount with [an independently derived expectation](./assertions-snapshots-and-side-effects.md#deriving-an-expected-value).
 
 **Guidelines:**
 
 - SHOULD prioritize faults by their impact and likelihood, using past regressions, changed decisions, and inputs near the limits of the contract to guide the audit.
 - SHOULD partition inputs by the specification. Keep representative values within each equivalence class and the boundary values that distinguish nearby rules. Preserve a known regression input when another row has not been shown to detect it.
-- MUST evaluate a proposed removal against the suite that will remain. Name the surviving detector for a still-relevant fault, or record the loss of evidence. A check that is also being removed cannot protect the final suite.
+- MUST look for plausible faults that no assertion detects, including on lines the suite already executes.
+- MUST evaluate removals against the final suite, down to the individual assertion. Name a surviving check that detects the fault, verify that the applicable contract retired the behavior, or identify the detection being lost. Case counts supply no removal quota.
+- MUST keep, replace, or move the last check for a still-required, high-impact behavior unless the responsible owner explicitly accepts the remaining risk under project policy. Recording a gap describes the exposure. Acceptance requires the owner's decision.
 - SHOULD retain overlapping checks when they demonstrably localize a failure or give materially earlier feedback. Compare their failure messages or the stages where they run and weigh that benefit against setup, runtime, and maintenance.
 
 ## Worked Audit
@@ -22,6 +26,8 @@ Suppose delivery costs five credits below a subtotal of 100 whole credits and is
 | Delete      | Remove two duplicate 100-credit quote tests built with different fixture helpers once the direct 100-credit case exercises the same pricing rule. Neither fixture adds a different pricing input or a clearer failure.                         |
 
 With both duplicates absent, temporarily restore the old strict comparison. The retained 100-credit case should fail with an unexpected fee, even though the adjacent rows pass. Restore the correct comparison and run the retained suite again. A green run only on the correct implementation would tell you little about the lost regression.
+
+Deleting the fee assertion from the retained 100-credit case as well would leave the regression undetected. If the threshold still applies, keep the assertion unless another check demonstrably fails for the overcharge or the pricing owner accepts the loss of detection under project policy. If an approved pricing policy now makes delivery free at every subtotal, verify that it supersedes the threshold and assess the surviving tests against the new promise.
 
 **Guidelines:**
 

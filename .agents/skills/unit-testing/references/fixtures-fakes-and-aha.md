@@ -5,10 +5,7 @@ AHA testing means "avoid hasty abstraction." Do not extract a setup helper just 
 **Good Local Helper:**
 
 ```ts
-function createDeleteRepositoryWithData(data: Record["data"]): {
-  repository: Repository;
-  wasUpdateCalled: () => boolean;
-} {
+function createDeleteRepositoryWithData(data: Record["data"]) {
   let updateCalled = false;
   const repository = {
     find: async () => ({ items: [{ id: 1, slug: "hello", data }] }),
@@ -16,7 +13,7 @@ function createDeleteRepositoryWithData(data: Record["data"]): {
       updateCalled = true;
       return {};
     },
-  } as unknown as Repository;
+  };
 
   return { repository, wasUpdateCalled: () => updateCalled };
 }
@@ -28,9 +25,11 @@ function createDeleteRepositoryWithData(data: Record["data"]): {
 const { repository } = setup({ mode: "bad-index-case-2" });
 ```
 
+A factory that fills in a missing payment date erases the condition a decoder must handle when reading a malformed saved order. Pass the raw payload to the decoder so the test exercises its [rejection or migration](./schemas-and-types.md#guarantees-enforced-by-the-type-checker).
+
 **Guidelines:**
 
-- MUST build fixtures that satisfy the real schema or parser used by the unit under test.
+- MUST keep ordinary valid fixtures representative of real inputs. Use deliberately malformed raw fixtures when testing rejection or recovery at a validation boundary.
 - SHOULD keep fixture factories local to the spec file until at least two spec files need the same factory or the helper names a real shared test boundary.
 - SHOULD create setup helpers when they reveal meaningful inputs, outputs, or side effects better than repeated inline setup.
 - MUST NOT hide the condition under test behind generic helper options, nested conditionals, magic modes, or opaque fixture factories.
@@ -39,7 +38,7 @@ const { repository } = setup({ mode: "bad-index-case-2" });
 
 ## Framework And Boundary Fakes
 
-Large framework- or library-owned objects (request contexts, ORM clients, SDK handles, data-layer clients) are wide boundaries. Unit tests should fake the smallest part of the boundary the unit actually calls.
+Large framework- or library-owned objects (request contexts, ORM clients, SDK handles, data-layer clients) are wide boundaries. Fake the smallest contract the unit actually calls. A Go fake can implement its consumer's interface. A Python fake can implement the method the caller uses, with its accepted arguments and return shape.
 
 **Good:**
 
@@ -55,18 +54,22 @@ interface FindOptions {
   };
 }
 
+const searchedCollections: string[] = [];
 const repository = {
   find: async (options: FindOptions) => {
-    expect(options.collection).toBe("records");
+    searchedCollections.push(options.collection);
     return { items: [{ id: 1, slug: "hello-world" }] };
   },
-} as unknown as Repository;
+};
+
+await listRecords(repository);
+expect(searchedCollections).toContain("records");
 ```
 
 **Guidelines:**
 
-- MUST type fake boundary options with small local interfaces rather than broad `any`.
-- SHOULD use `as unknown as ExternalType` only at the final boundary when mocking framework objects that are too large to construct fully.
+- MUST match the arguments and results the real boundary promises. Where the project checks types, let it check a narrow interface, protocol, or function signature for the fake.
+- SHOULD avoid broad types such as TypeScript's `any`. If a wide external TypeScript API requires an assertion such as `as unknown as ExternalType`, isolate it at the point where the fake enters that API.
 - SHOULD assert fake boundary options when those options are part of the unit's public behavior.
 - MUST keep tests independent: each scenario creates its own mutable data, fakes, and captured side effects unless a shared immutable constant is sufficient.
 - SHOULD avoid setup hooks for mutable fake state because they make each scenario's starting state less visible.
@@ -79,7 +82,6 @@ Mocks are useful for expensive, external, nondeterministic, or framework-owned b
 
 - SHOULD use manual fakes for large boundary objects, filesystem/network boundaries, clocks, and loggers.
 - SHOULD NOT mock neighboring pure helpers unless the test specifically covers how the unit handles that dependency's failure.
-- MUST keep module-mock declarations visible near the imports they affect.
-- MUST import the mocking API explicitly when the runner requires or supports it before using its mock, spy, or typed-mock helpers.
-- SHOULD prefer typed mocks when a mock has non-trivial arguments or return values.
-- SHOULD restore spies and replaced globals in a teardown hook.
+- MUST keep module replacements visible near the import or use they affect when the runner supports module mocking.
+- SHOULD prefer checked mock signatures for non-trivial arguments or return values when the language and tools support them.
+- SHOULD use the runner's cleanup, teardown, or scoped replacement mechanism to restore spies and replaced globals.
