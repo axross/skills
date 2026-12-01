@@ -1,6 +1,6 @@
 # Composition
 
-Apply this reference when creating a component file, deciding where a sub-component lives, exporting a component, or judging whether a repeated pattern has earned a shared component.
+Apply this reference when creating a component file, deciding where a sub-component lives or whether an exclusive child may leave its owner's file, exporting a component, or judging where a component belongs: a declared design-system tier, its feature, or the shared location once a repeated pattern has earned it.
 
 ## File and Directory Naming
 
@@ -28,6 +28,29 @@ job-list/
 - SHOULD name the parent's file after the component and each part's file after what it exports, prefixed by the parent's name (`job-list-item.tsx` exports `JobListItem`) — but MUST follow the host project's existing shape where it differs, such as a parent file sitting beside its directory with role-named parts (`job-list.tsx` alongside `job-list/loaded.tsx`).
 - SHOULD keep a component with no sub-components as a single file, unless the host project gives every component its own directory — some do, and consistency there beats saving a directory.
 - MUST follow the host project's directory layout for where component directories themselves live — a feature-owned components directory, a route-local underscore directory, or a shared component root — rather than imposing a new one.
+
+### Exclusive Children
+
+A fragment that only its owner renders normally stays unexported in the owner's file. A child with a responsibility of its own is different: it has a props contract worth reading by itself, and state, effects, or tests that would otherwise bury the owner's file. An **exclusive child** is such a component used only by its owner, and it may live in a sibling file inside the owner's directory without becoming shared API.
+
+**Example:**
+
+```
+job-list/
+├── job-list.tsx                # the owner; the only importer of the filter
+├── job-list-filter.tsx         # exclusive child: own props type, own state
+└── job-list-filter.test.tsx    # may import the child directly
+```
+
+**Guidelines:**
+
+- MAY move a component used only by its owner into a sibling file when it declares a props type of its own, not the owner's props passed through, and either holds state, effects, or hook calls of its own or is rendered directly by a test.
+- MUST place an exclusive child that a declared tier admits in that tier, as [Declared Design-System Tier](#declared-design-system-tier) requires; the sibling-file allowance covers the children the tier does not admit, such as ones that carry the owner's domain vocabulary.
+- MUST make the owner a directory, per the grouping rule above, when its first exclusive child moves into a sibling file.
+- MUST NOT import an exclusive child from a production module outside the owner's directory; a test of the child may import it.
+- MUST NOT re-export an exclusive child from a barrel, where the project uses one.
+- MUST keep a fragment that fails the test unexported in its caller's file.
+- MUST treat a component that a second consumer outside the owner's directory needs as no longer exclusive, and place it by [Declared Design-System Tier](#declared-design-system-tier) and [Promotion](#promotion).
 
 ## Exports
 
@@ -154,21 +177,57 @@ A domain component **composes** a primitive; it never re-implements the primitiv
 
 **Guidelines:**
 
-- MUST place primitives in the host project's shared component location and domain components with the feature that owns their entity.
+- MUST place a domain component with the feature that owns its entity, and a primitive where [Declared Design-System Tier](#declared-design-system-tier) or [Promotion](#promotion) places it, whichever applies.
 - MUST compose an existing primitive rather than re-creating its appearance; re-implementing a control that already exists is a defect, not a shortcut.
 - MUST NOT give a primitive a prop, a branch, or a name that refers to a domain entity.
 - SHOULD build a domain wrapper around a primitive when a feature needs the primitive bound to something specific — a form library's field controller, or one entity's shape — rather than adding that binding to the primitive itself.
 
-### Promotion
+### Declared Design-System Tier
 
-Promoting too early costs as much as promoting too late. A component pulled into the shared location before a second consumer exists gets shaped entirely by the first caller's needs, and the second caller then either bends to a fit nobody designed for it or quietly forks. Waiting until the pattern has actually repeated is what makes the shared version's shape trustworthy.
+A project may reserve a location for domain-neutral UI, its design system, and declare it. Once it has, how many features use a component today says nothing about where a generic component belongs. Counting consumers keeps the component inside its first feature, and that feature's vocabulary and policy then leak into the component's import path and props.
+
+A tier is **declared** only when the host project states all three of these:
+
+- where the tier lives
+- what it admits: domain-neutral UI with no domain vocabulary
+- who owns it: a named person, team, or role
+
+The statement counts when it is in contributor or convention documentation, including an agent entry file such as `AGENTS.md`, or in a project-specific skill. A lint rule on imports alone, a directory named `ui/` or `common/` with no such statement, or a statement missing any of the three is no declaration. The owner qualifies the tier; it changes nothing the agent does once the tier qualifies.
+
+In this section a **UI component** is a primitive or control with its own file and export. A fragment left unexported in its caller's file is never a placement candidate.
+
+| The component…                                                                                                                    | Is placed                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| is a domain-neutral UI component, a declared tier admits it, and the change adds or moves it, whatever its callers                | in the declared tier                                          |
+| is a domain-neutral UI component the change adds or moves, and no tier is declared or the declaration does not admit it           | with its feature until [Promotion](#promotion) is met         |
+| binds a primitive to one feature's entity or policy, however generic the primitive is                                             | with that feature, never in the tier                          |
+| carries domain vocabulary                                                                                                         | with its feature, by consumer count ([Promotion](#promotion)) |
+| is an exclusive child that a declared tier admits                                                                                 | in the declared tier, not a sibling file                      |
+| is a domain-neutral UI component already in a feature that a declared tier admits, and the change makes another feature import it | in the declared tier, as a move                               |
+| is already in a feature, and the change only edits it                                                                             | where it is; the change does not oblige a move                |
+| is a helper, hook, or formatter, not a component                                                                                  | by consumer count, even when the declared tier would hold it  |
 
 **Guidelines:**
 
-- MUST keep a component in the feature that owns it until a second feature needs it identically, or a third needs it at all; only then promote it to the shared location. This deliberately tightens, for components specifically, the second-consumer threshold the project's code-maintainability practices set for modules generally — a shared component is far more expensive to reshape than a shared helper.
+- MUST treat a tier as declared only when the host project states its location, what it admits, and its owner in the places named above.
+- MUST place a domain-neutral UI component (a primitive or control with its own file and export) that the change adds or moves in the declared tier that admits it, regardless of its current consumer count, and MUST NOT apply [Promotion](#promotion)'s threshold to it.
+- MUST place a wrapper that binds a primitive to one feature's entity or policy with that feature, not in the tier, so the tier's primitives carry no feature policy.
+- MUST apply [Promotion](#promotion) to a component when no tier is declared or the declaration does not admit it.
+- MUST NOT extend this placement to helpers, hooks, formatters, or any other module that is not a UI component.
+- MUST NOT let a component of the tier import from a feature or route-local module; features import the tier's components by their own paths, and no barrel is needed for that.
+- MUST treat a change that makes another feature import a pre-existing in-feature component that a declared tier admits as a move, and place it in the tier.
+- MUST NOT treat a fragment left unexported in its caller's file as a placement candidate; it stays there, or becomes an exclusive child under [Exclusive Children](#exclusive-children), which goes to the tier when one admits it and to a sibling file otherwise.
+
+### Promotion
+
+Where no declared tier admits a component, consumer count decides its place. Promoting too early costs as much as promoting too late. A component pulled into the shared location before a second consumer exists gets shaped entirely by the first caller's needs, and the second caller then either bends to a fit nobody designed for it or quietly forks. Waiting until the pattern has actually repeated is what makes the shared version's shape trustworthy.
+
+**Guidelines:**
+
+- MUST keep a component that no declared tier admits in the feature that owns it until a second feature needs it identically, or a third needs it at all; only then promote it to the shared location. This deliberately tightens, for components specifically, the second-consumer threshold the project's code-maintainability practices set for modules generally — a shared component is far more expensive to reshape than a shared helper.
 - SHOULD promote by moving the component and updating its importers in one change, rather than copying it and leaving two divergent versions.
 
-Building a variant, prop, or slot no current consumer uses is prohibited by the project's code-maintainability practices, which own speculative-configuration rules generally.
+Building a variant, prop, or slot no current consumer uses is prohibited by the project's code-maintainability practices, which own speculative-configuration rules generally, even in a declared tier.
 
 ## Icon Components
 

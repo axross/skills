@@ -24,12 +24,12 @@
     "code-maintainability": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "200148a4616844a6f6901001df42d832c4fd4933c956dcb725211248fd1673f4"
+      "computedHash": "2d786e7504f68dcbce5e9ba23c704ecdb3ce14790bdc54463aa5b1e3fb7a852b"
     },
     "code-review": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "18b761fdba7c575c23a37a0261275ee1a5411e0bfb0cbe4fb45e5e2c50d51fed"
+      "computedHash": "707b776c09e873e6e5e7601d864c06b7d2772ac7319fba1c8c76f320b35de9ac"
     },
     "conventional-commits": {
       "source": "./skills",
@@ -44,7 +44,7 @@
     "expo-app-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "e608531eb0fb32acdb2f2a7ee49e8d4915f4f69ef8f7b6707d9af2a5e8a004c6"
+      "computedHash": "8acf8b3acae87104fbc67305bc7864343ead873784a3a5a273f67191195ade8f"
     },
     "github-operation": {
       "source": "./skills",
@@ -74,7 +74,7 @@
     "next-app-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "9c47a9e0aa2b0e512974ac2972d04251b9730a7042c2a2d8fc43d8071f313cbb"
+      "computedHash": "9d628ec6e4021409c9de58337409f145c2bf62227c6d934ef36bf4a3cacf6549"
     },
     "product-requirement-document-authoring": {
       "source": "./skills",
@@ -94,7 +94,7 @@
     "react-component-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "8abc0187a52f0a8a676e34ebc7d1ddbbd25d4afb611c00aeb7673698f573595c"
+      "computedHash": "e3f2893660e38e1165c87b220e55f4c84e299f21d0c2e41a6bdff53307efff1c"
     },
     "react-component-styling": {
       "source": "./skills",
@@ -109,7 +109,7 @@
     "software-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "9c5d34b3961d383b0d713aeb8f58ca4419555271125a616f267b202ad4d4828f"
+      "computedHash": "aff5faa972420821a6c8f7af7c429968ea1b48addbfb3c3096bf323cf4e8c4e4"
     },
     "software-instrumentation": {
       "source": "./skills",

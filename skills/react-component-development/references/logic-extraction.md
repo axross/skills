@@ -55,11 +55,11 @@ Naming the literals an extraction surfaces is owned by the project's code-mainta
 
 ## Route-Local and Single-Use Sub-Components
 
-A presentational fragment used once — a glyph, a section wrapper, a row body — stays **unexported** in the file that uses it. Exporting it invites a second consumer to depend on a shape that was never designed for reuse, and moving it to its own file adds a hop for no benefit.
+A presentational fragment used once — a glyph, a section wrapper, a row body — stays **unexported** in the file that uses it. Exporting it invites a second consumer to depend on a shape that was never designed for reuse, and moving it to its own file adds a hop for no benefit. A child with a props contract and state, effects, hook calls, or tests of its own is a component in its own right, and [Exclusive Children](./composition.md#exclusive-children) places it in a sibling file under its owner or, where a declared tier admits it, in that tier.
 
 **Guidelines:**
 
-- MUST leave a single-use sub-component unexported in its only caller's file.
+- MUST leave a single-use sub-component unexported in its only caller's file, unless it is an exclusive child, which [composition.md](./composition.md#exclusive-children) places in a sibling file or, where a declared tier admits it, in that tier.
 - MUST move it into the component directory as a named export the moment a second file needs it, applying the cohesion rules in [composition.md](./composition.md).
 - SHOULD define an unexported sub-component below the component that uses it, so the file's primary export reads first.
 - MUST keep a route or page module thin — screen options and composition of the owning feature's components — rather than accumulating feature logic there.

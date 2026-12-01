@@ -50,7 +50,7 @@ See [review-lenses.md](./references/review-lenses.md) for:
 - the correctness lens: logic errors, edge cases, error and async handling, contract changes
 - acceptance-criteria findings grounded in code inspection rather than external-verification limits
 - examining concrete refactoring opportunities within changed code, without speculative or unrelated cleanup
-- the maintainability lens: naming, organization, abstraction boundaries, complexity, dead code, scope discipline, and naming what a content-adding change should cut
+- the maintainability lens: naming, organization, abstraction boundaries, tier placement checked against any design-system tier the project declares, complexity, dead code, scope discipline, and naming what a content-adding change should cut
 - the security and privacy lens: secrets, input validation, access control, injection, SSRF, auth, data exposure, supply chain
 - the testing and verification lens: coverage, stable test hooks, snapshots, flakiness, manual checks
 - the performance and reliability lens: data-access cost, concurrency, caching, asset and bundle weight, failure modes
