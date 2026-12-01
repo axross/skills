@@ -28,7 +28,7 @@ Pair every surface token with a matching on-/foreground token engineered, not gu
 
 **Guidelines:**
 
-- MUST bind every visual value in a component or mockup to a semantic role or a declared optional component alias backed by semantic roles; MUST NOT consume primitives or raw literals directly, except a spacing length admitted as [approved local geometry](./layout-and-spacing.md#admit-an-off-scale-length-only-as-approved-local-geometry).
+- MUST bind every visual value in a component or mockup to a semantic role or a declared optional component alias backed by semantic roles; MUST NOT consume primitives or raw literals directly, except a spacing length admitted as [approved local geometry](./layout-and-spacing.md#admit-an-off-scale-length-only-as-approved-local-geometry) and a drawn icon's artwork size, which is the artwork's own dimension.
 - MUST resolve a missing role by adding the needed semantic token rather than inlining the primitive or hardcoding the value it would have pointed to; a measured spacing length decided component-local through the approved local geometry path is the one case that adds no token, and one decided to be a missing shared step becomes a scale step.
 - MUST name semantic tokens by purpose, using category-role-variant-state for generic UI roles (surface, on-surface, action-primary, text-muted, border-focus); MUST NOT encode appearance (color-red-alert) or a single component context (button-submit-hover-blue) in semantic names.
 - MUST name domain tokens by category/data meaning and keep their mappings independent of unrelated generic UI intent, even where primitive values currently match.
