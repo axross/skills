@@ -53,7 +53,7 @@ The linter catches correctness and quality problems the formatter cannot see (an
 
 ## Comments
 
-There are two kinds of comment, each with its own style: **doc-comments** that document an API, and **explanatory comments** that explain a specific spot in the code. A comment is the last resort: the code is made to carry its own explanation first, and a comment carries only what a reader still cannot understand without natural language. Both kinds are written in the comment voice below, and both are held to the admissibility test that follows it before either kind's own form and length rules apply. That test is the one verdict on whether a comment may exist, so the coverage rule in Doc-Comments and the deletion protection in Explanatory Comments apply it and never override it. These rules apply to source-code comments only, not to commit messages — which the project's Conventional Commits practices own — or to prose documentation.
+There are two kinds of comment, each with its own style: **doc-comments** that document an API, and **explanatory comments** that explain a specific spot in the code. A comment is the last resort: the code is made to carry its own explanation first, and a comment carries only what a reader still cannot understand without natural language. Both kinds are written in the comment voice below, and both are held to the admissibility test that follows it before either kind's own form and length rules apply. That test is the one verdict on whether a comment may exist, subject to a project rule that mandates a comment, so the coverage rule in Doc-Comments and the deletion protection in Explanatory Comments apply it and never override it. These rules apply to source-code comments only, not to commit messages — which the project's Conventional Commits practices own — or to prose documentation.
 
 ### Comment Scope
 
@@ -81,20 +81,20 @@ Comment prose is lowercase, and emphasis comes from what a sentence says rather 
 
 ### Admissibility
 
-A comment earns its place only by carrying something the code beside it does not already say, and the code gets the first chance to say it. A name, a type, or the way the work is divided carries a fact at lower cost than a comment, and a comment over a design that could still have been fixed preserves its defect. The project's maintainability practices order those remedies; this section requires that they be tried first. A remedy the change cannot use does not leave its fact unrecorded: a rename that would break a published interface, a refactor outside the change's scope, or a constraint the language's types cannot express leaves that fact to a comment, which then carries only what the remedy would have carried.
+A comment earns its place only by carrying something the code beside it does not already say, and the code gets the first chance to say it: a name, a type, or the way the work is divided carries a fact at lower cost than a comment. The project's maintainability practices order those remedies, and this section requires that they be tried first. A remedy the change cannot use leaves its fact to a comment, which then carries only what the remedy would have carried.
 
 The first declaration below leans on a comment to supply the unit its name omits; the second names the unit, so there is nothing left for a comment to carry.
 
 ```ts
-// the delay, in milliseconds
-const delay = 500;
+// the timeout, in milliseconds
+const timeout = 500;
 ```
 
 ```ts
-const retryDelayMs = 500;
+const timeoutMs = 500;
 ```
 
-What remains is judged by what a reader recovers. Read the code — including following it to the definition, type, callee, call site, or test in the project's own code that it names — and a comment that only reports what that reading already produced has added a second copy of the same fact, not a second fact. The reading is the same for every declaration: a public one's implementation, and the project definitions it names, count as recoverable exactly as a private one's do. That failure is not fixed by phrasing it more carefully: a restated fact stays a restated fact no matter how it is worded, so the fix is deleting the comment, never rewriting it.
+What remains faces the recoverability test, which asks what a reader recovers. Read the code — including following it to the definition, type, callee, call site, or test in the project's own code that it names — and a comment that only reports what that reading already produced has added a second copy of the same fact, not a second fact. The reading is the same for every declaration: a public one's implementation, and the project definitions it names, count as recoverable exactly as a private one's do. That failure is not fixed by phrasing it more carefully: a restated fact stays a restated fact no matter how it is worded, so the fix is deleting the comment, never rewriting it.
 
 Some facts cannot be recovered that way, and a comment for one stays admissible. A fact that varies by implementation behind an interface, an override, an injected dependency, or a callback is not stated by any one body a reader can follow. A fact that originates in a dependency, the platform, or an external system lies beyond the project's own code, so following a call into `fs` or a network client recovers nothing about it. And a rationale, a constraint, or an external fact that no named project definition states is something the code cannot express at all.
 
@@ -103,9 +103,9 @@ Two comment forms fail this test regardless of what they say, because neither ca
 **Guidelines:**
 
 - MUST try the name, the types, and the structure before writing any comment, in the order the project's maintainability practices set, and write a comment only for what remains once every remedy available within the change has been used; a remedy that would break a published interface, exceed the change's scope, or need a type the language cannot express is unavailable.
-- MUST NOT write a comment that states anything a reader recovers by reading the implementation, or by following it to a definition, callee, call site, or test in the project's own code that it names, whether the declaration is public or private.
-- MUST treat a fact as admissible when a reader cannot recover it that way: one that varies by implementation behind an interface, an override, an injected dependency, or a callback; one that originates in a dependency, the platform, or an external system; or a rationale, constraint, or external fact that no named project definition states.
-- MUST delete a comment the change adds or alters that fails the test above rather than reword it; a restated fact is inadmissible at any length or phrasing, and a pre-existing comment the change leaves untouched is not a finding.
+- MUST NOT write a comment that states anything a reader recovers by reading the implementation, or by following it to a definition, type, callee, call site, or test in the project's own code that it names, whether the declaration is public or private.
+- MUST let a fact a reader cannot recover that way pass the recoverability test: one that varies by implementation behind an interface, an override, an injected dependency, or a callback; one that originates in a dependency, the platform, or an external system; or a rationale, constraint, or external fact that no named project definition states.
+- MUST delete a comment the change adds or alters that fails the test above rather than reword it, except a comment a project rule or lint mandates; a restated fact is inadmissible at any length or phrasing, and a pre-existing comment the change leaves untouched is not a finding.
 - MUST NOT add an author line or a change-history block to a file header.
 - MUST NOT add a banner or section-divider comment.
 
@@ -148,7 +148,9 @@ The cases below fix one verdict each. Every row applies the same two questions: 
 | Override that adds nothing to the inherited contract                                                                    | None                           | None                                  | None                   |
 | Exported function in a project whose lint requires a doc-comment on every export, otherwise transparent                 | Minimal form the lint accepts  | None                                  | None                   |
 
-Some of the rows, written out:
+A doc-comment or tag cell that names a comment is owed, and its absence is a finding; an explanatory-comment cell that names one is admissible, never owed. A throws tag is judged in its own column even though it is written inside a doc block.
+
+The block below writes out the upstream-limit cap, the published `retryDelay`, and the injected-repository rows:
 
 ```ts
 // the upstream rate limit window is 30 seconds, so waiting longer gains nothing
@@ -159,7 +161,7 @@ export function retryDelayMs(attempt: number): number {
   return Math.min(BASE_DELAY_MS * 2 ** attempt, MAX_DELAY_MS);
 }
 
-/** the delay, in milliseconds. */
+/** in milliseconds. */
 export function retryDelay(): number {
   return state.delay;
 }
@@ -175,12 +177,41 @@ export async function saveOrder(
 
 **Guidelines:**
 
-- MUST give a declaration a doc-comment, in the project's doc-comment standard, for the part of its contract that is not recoverable under Admissibility once its remedies are used, and for nothing else; an override owes one for what it changes in the inherited contract. No declaration owes one unconditionally, for being exported or public, or for its length. A reason tied to one line or step is an explanatory comment on that line, under the rules below, not a doc-comment.
+- MUST give a declaration a doc-comment, in the project's doc-comment standard, for the part of its contract that is not recoverable under Admissibility once its remedies are used, and for nothing else; an override owes one for a change to the inherited contract that its own body does not state, or that callers of the base type cannot see. No declaration owes one unconditionally, for being exported or public, or for its length. A reason tied to one line or step is an explanatory comment on that line, under the rules below, not a doc-comment.
 - MUST treat a module- or file-level comment as a doc-comment regardless of the syntax carrying it, owed by the rule above like any other, so neither the line-comment-form rule nor the length budget in Explanatory Comments below reaches it.
-- MUST document, with the standard's throws tag (e.g., `@throws`), each condition under which a function throws or rejects that is not recoverable under Admissibility, where the language uses unchecked exceptions. A throw stated in the body or in a named project callee, and a fake or stub whose purpose is to throw, owes none; omitting a tag that is not owed is not a finding, and writing one is inadmissible unless the project-rule bullet below applies. Where an error reaches the caller as a value in the signature instead — a `Result` type, a `(value, error)` return pair, a typed union in the return type — the signature already states the condition, and no comment is owed on top of it.
+- MUST document, with the standard's throws tag (e.g., `@throws`), each condition under which a function throws or rejects that is not recoverable under Admissibility, where the language uses unchecked exceptions, except a test's failing assertions and the rejections of promises it awaits or returns, which Tests Identified by a Title or a Name below settles. A throw stated in the body or in a named project callee, a fake or stub whose purpose is to throw, and an assertion helper in test code, which exists to fail, owe none; omitting a tag that is not owed is not a finding, and writing one is inadmissible unless the project-rule bullet below applies. Where an error reaches the caller as a value in the signature instead — a `Result` type, a `(value, error)` return pair, a typed union in the return type — the signature already states the condition, and no comment is owed on top of it.
 - MUST NOT restate, in a documentation tag, a type the language's own type system already carries, in a statically typed language — a `@param {string} name` beside a parameter the signature already types as `string` repeats a fact the compiler already checks. This does not reach a language with no static type system to restate, such as plain JavaScript's existing `@param` usage.
 - SHOULD add parameter/return documentation only for a fact the name, type, and body do not already make obvious, as an application of the first rule above; do NOT add restating noise.
 - MUST let a project rule or lint that requires a doc-comment or a specific tag govern its presence over this reference, writing the mandated comment in the minimal form the rule accepts and in the doc-comment standard's format; such a comment is exempt from the deletion duty in Admissibility. Tags a tool reads as data, such as `@deprecated`, stay under Comment Scope.
+
+### Tests Identified by a Title or a Name
+
+A test already carries an identifier the runner prints when it fails, so a comment above it restates that identifier unless the identifier falls short. A test is identified in one of two ways, and the way, not the runner, decides which rule reaches it: by a title string passed to a registering call (`it`, `test`, `describe`, or a Go `t.Run` subtest), or by a test-function name (a Go `TestXxx`, a `unittest` method, or a pytest function). That identifier is the test's summary. A collection whose callback only registers children has its summary in its own title and its children's, and a test class in a function-named runner has it in its own name and its methods' names. A table-driven registration has it in a title that carries the row's distinguishing values, and an end-to-end test whose title is a section label has it in that label and its step titles together, so renaming the label is outside this rule. A failing assertion states its own failure, and so does the rejection of a promise the test awaits or returns, so neither owes a throws tag. A hook, fixture, other helper, nested fake or observer has no title and keeps its own contract under the rules above. A fact that neither the identifier nor the body states, such as an external calendar, stays admissible in a comment and is never owed. These verdicts apply absent a project rule that mandates a comment.
+
+| Case                                                                                                                         | Summary comment               | Throws tag                       |
+| ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | -------------------------------- |
+| `it("rejects negative indexes without updating the record", …)` callback, 15 lines, with assertions and an awaited rejection | None                          | None                             |
+| `describe("deleteRecordTool()", …)` that only registers children and a `beforeEach`, 40 lines                                | None                          | n/a                              |
+| `it.each` table whose title interpolates the row values                                                                      | None                          | None                             |
+| `it.each` table whose title omits the row values                                                                             | None: the remedy is the title | None                             |
+| `it("handles inputs", …)`, a title that is not a behavior statement                                                          | None: the remedy is the title | None                             |
+| `describe("tests", …)`, a collection title that names no subject or condition                                                | None: the remedy is the title | n/a                              |
+| End-to-end `test("Item summary section", …)` whose `test.step` titles state each phase                                       | None                          | None                             |
+| Titled test whose fixture date is fixed by an external settlement calendar that neither the title nor the body states        | That external fact only       | None                             |
+| Titled test with an explicit `throw new Error("unreachable")`                                                                | None                          | None: stated in the body         |
+| Titled test parsing a fixture with `JSON.parse`, where the parse is not under test                                           | None                          | Owed: the platform parse failure |
+| Titled test awaiting `readFile` on a fixture                                                                                 | None                          | None: an awaited rejection       |
+| Assertion helper `expectValidRecord(record)` in test code wrapping `expect`                                                  | None                          | None: it exists to fail          |
+| Untitled `beforeEach` hook resetting a fake clock, transparent                                                               | None                          | None                             |
+| Go `t.Run("returns zero when the cart is empty", …)` subtest reporting with `t.Errorf`                                       | None                          | n/a                              |
+| pytest `test_rejects_negative_index` with an `assert`                                                                        | None                          | None                             |
+| pytest `test_1`, a name that identifies no case                                                                              | None: the remedy is the name  | None                             |
+| `unittest` test class `TestShippingFee` holding scenario methods                                                             | None                          | n/a                              |
+
+**Guidelines:**
+
+- MUST take the summary of a test identified by a title or a function name from that identifier, adding no summary comment and splitting no cohesive scenario to avoid one, and remedy an identifier that falls short in the identifier itself where that remedy is available; consult the project's unit-testing practices, or the project's end-to-end testing practices for an end-to-end test, when judging what a test's title or name must state, and absent such a practice require it to state what the test verifies.
+- MUST NOT write a throws tag for a test's failing assertion, an assertion about a thrown or rejected result, or the rejection of a promise it awaits or returns, since each restates what the assertion or await states; an explicit `throw` or an incidental synchronous failure such as a parse failure stays under the throws rule above, and a Go `t.Errorf` report or a Rust panic raises no throws question at all.
 
 ### Explanatory Comments
 
