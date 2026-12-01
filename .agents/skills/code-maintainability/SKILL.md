@@ -33,7 +33,7 @@ See [naming-and-organization.md](./references/naming-and-organization.md) for:
 See [abstraction-boundaries.md](./references/abstraction-boundaries.md) for:
 
 - Deciding or reviewing what belongs inside one function, class, or module, and why the cohesion scale is non-linear — functional far stronger than the rest, coincidental and logical far weaker than the intermediate levels
-- Placing new shared logic at the lowest tier that has more than one caller (route-local before group-shared before global), except a UI component a declared design-system tier admits
+- Placing new shared logic at the lowest tier that has more than one caller (route-local before group-shared before global)
 - Splitting the server / client boundary per the project's own component convention, if it defines one
 - Keeping a domain-specific pipeline (such as a content-rendering chain) behind its single owning module, per the project's own domain convention, if it defines one
 - Keeping tier imports pointed the right way, so shared code never depends on route-local code and a design-system tier component never depends on a feature
@@ -57,4 +57,4 @@ See [scope-discipline.md](./references/scope-discipline.md) for:
 - Keeping the change matched to its stated goal, including assessing a file the goal does not name — no drive-by refactors, per the project's development conventions
 - Flagging pre-existing problems separately instead of bundling them into this change
 - Assessing a new helper, prop, configuration option, or generic type parameter for speculative scope
-- Justifying a new abstraction with two or more concrete call sites (YAGNI) — bar the single-consumer UI component a declared design-system tier admits, which licenses no unused variant, prop, or slot — and extracting or consolidating repeated logic only when it is truly the same concern (DRY without coupling unrelated callers)
+- Justifying a new abstraction with two or more concrete call sites (YAGNI), except a single-consumer UI component in a declared design-system tier, and extracting or consolidating repeated logic only when it is truly the same concern (DRY without coupling unrelated callers)

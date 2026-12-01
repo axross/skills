@@ -55,7 +55,7 @@ Naming the literals an extraction surfaces is owned by the project's code-mainta
 
 ## Route-Local and Single-Use Sub-Components
 
-A presentational fragment used once — a glyph, a section wrapper, a row body — stays **unexported** in the file that uses it. Exporting it invites a second consumer to depend on a shape that was never designed for reuse, and moving it to its own file adds a hop for no benefit. A child with a props contract and state, effects, or tests of its own is a component in its own right, and [Exclusive Children](./composition.md#exclusive-children) lets it sit in a sibling file under its owner.
+A presentational fragment used once — a glyph, a section wrapper, a row body — stays **unexported** in the file that uses it. Exporting it invites a second consumer to depend on a shape that was never designed for reuse, and moving it to its own file adds a hop for no benefit. A child with a props contract and state, effects, hook calls, or tests of its own is a component in its own right, and [Exclusive Children](./composition.md#exclusive-children) lets it sit in a sibling file under its owner.
 
 **Guidelines:**
 

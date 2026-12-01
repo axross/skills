@@ -14,7 +14,7 @@ A file that breaks the surrounding naming convention is harder to locate and mak
 
 ## Directory Tier
 
-Place shared logic at the lowest tier that has more than one caller. Most projects progress from route-local code, to a group-shared tier, to a global/shared tier — a module planted too high invites unrelated callers, and one planted too low gets copied when a second caller appears. One exception sits above that progression: a domain-neutral UI component that a design-system tier the project has declared admits (see [Declared Design-System Tier](#declared-design-system-tier)).
+Place shared logic at the lowest tier that has more than one caller. Most projects progress from route-local code, to a group-shared tier, to a global/shared tier — a module planted too high invites unrelated callers, and one planted too low gets copied when a second caller appears. One exception ranks above that progression: a domain-neutral UI component goes in the project's declared design-system tier whenever that tier admits it (see [Declared Design-System Tier](#declared-design-system-tier)).
 
 | Tier                   | When to use                                                                               |
 | ---------------------- | ----------------------------------------------------------------------------------------- |

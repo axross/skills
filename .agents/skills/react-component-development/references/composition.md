@@ -1,6 +1,6 @@
 # Composition
 
-Apply this reference when creating a component file, deciding where a sub-component lives, exporting a component, or judging whether a repeated pattern has earned a shared component.
+Apply this reference when creating a component file, deciding where a sub-component lives or whether an exclusive child may leave its owner's file, exporting a component, or judging where a component belongs: a declared design-system tier, its feature, or the shared location once a repeated pattern has earned it.
 
 ## File and Directory Naming
 
@@ -45,6 +45,7 @@ job-list/
 **Guidelines:**
 
 - MAY move a component used only by its owner into a sibling file when it declares a props type of its own, not the owner's props passed through, and either holds state, effects, or hook calls of its own or is rendered directly by a test.
+- MUST place an exclusive child that a declared tier admits in that tier, as [Declared Design-System Tier](#declared-design-system-tier) requires; the sibling-file allowance covers the children the tier does not admit, such as ones that carry the owner's domain vocabulary.
 - MUST make the owner a directory, per the grouping rule above, when its first exclusive child moves into a sibling file.
 - MUST NOT import an exclusive child from a production module outside the owner's directory; a test of the child may import it.
 - MUST NOT re-export an exclusive child from a barrel, where the project uses one.
@@ -183,7 +184,7 @@ A domain component **composes** a primitive; it never re-implements the primitiv
 
 ### Declared Design-System Tier
 
-A project may reserve a location for domain-neutral UI, which is its design system, and say so. Where it has, how many features use a component today says nothing about where a generic component belongs. Counting consumers keeps the component inside its first feature, and that feature's vocabulary and policy then leak into the component's import path and props.
+A project may reserve a location for domain-neutral UI, its design system, and declare it. Once it has, how many features use a component today says nothing about where a generic component belongs. Counting consumers keeps the component inside its first feature, and that feature's vocabulary and policy then leak into the component's import path and props.
 
 A tier is **declared** only when the host project states all three of these:
 
@@ -193,14 +194,15 @@ A tier is **declared** only when the host project states all three of these:
 
 The statement counts when it is in contributor or convention documentation, including an agent entry file such as `AGENTS.md`, or in a project-specific skill. A lint rule on imports alone, a directory named `ui/` or `common/` with no such statement, or a statement missing any of the three is no declaration. The owner qualifies the tier; it changes nothing the agent does once the tier qualifies.
 
-| The component…                                                                                         | Is placed                                                    |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| is domain-neutral UI, a declared tier admits it, and the change adds or moves it, whatever its callers | in the declared tier                                         |
-| is the same, and no tier is declared or the declaration does not admit it                              | with its feature until [Promotion](#promotion) is met        |
-| binds a primitive to one feature's entity or policy, however generic the primitive is                  | with that feature, never in the tier                         |
-| carries domain vocabulary                                                                              | with the feature that owns its entity                        |
-| is already in a feature, and the change only edits it                                                  | where it is; the change does not oblige a move               |
-| is a helper, hook, or formatter, not a component                                                       | by consumer count, even when the declared tier would hold it |
+| The component…                                                                                         | Is placed                                                     |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| is domain-neutral UI, a declared tier admits it, and the change adds or moves it, whatever its callers | in the declared tier                                          |
+| is the same, and no tier is declared or the declaration does not admit it                              | with its feature until [Promotion](#promotion) is met         |
+| binds a primitive to one feature's entity or policy, however generic the primitive is                  | with that feature, never in the tier                          |
+| carries domain vocabulary                                                                              | with its feature, by consumer count ([Promotion](#promotion)) |
+| is an exclusive child that a declared tier admits                                                      | in the declared tier, not a sibling file                      |
+| is already in a feature, and the change only edits it                                                  | where it is; the change does not oblige a move                |
+| is a helper, hook, or formatter, not a component                                                       | by consumer count, even when the declared tier would hold it  |
 
 **Guidelines:**
 
