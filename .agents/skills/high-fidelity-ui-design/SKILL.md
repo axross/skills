@@ -28,7 +28,7 @@ See [layout-and-spacing.md](./references/layout-and-spacing.md) for:
 - building a deliberate visual hierarchy and validating it with a squint test
 - grouping with proximity, whitespace, and common region before adding lines
 - anchoring layout to an 8px grid and a responsive column grid, and respecting safe areas across device sizes
-- admitting a measured off-scale length as approved local geometry — what supports it, why a handoff image alone does not, and which line-height and icon-box cases it leaves to shared roles
+- admitting a measured off-scale length as approved local geometry — what supports it, why a handoff image alone does not, and what the path leaves outside it: line-height goes to the type ramp and a drawn icon size to the artwork
 
 ## Typography
 
