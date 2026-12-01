@@ -657,12 +657,12 @@ describe("report-obligation-burden.mjs", () => {
       // Its `SKILL.md` Code Quality routing gains one bullet and rewords two,
       // so floor tokens rise and floor obligations do not. `code-maintainability`
       // is outside the mandated set.
-      // totals: 30,990 floor bytes and 326,100 ceiling bytes.
+      // totals: 30,990 floor bytes and 326,639 ceiling bytes.
 
       expect.soft(totals.floorObligations).toBe(22);
       expect.soft(totals.floorTokens).toBe(6_511);
       expect.soft(totals.ceilingObligations).toBe(628);
-      expect.soft(totals.ceilingTokens).toBe(68_508);
+      expect.soft(totals.ceilingTokens).toBe(68_622);
     });
 
     it("reports cumulative tiers for the human-facing driver", async () => {
@@ -687,12 +687,12 @@ describe("report-obligation-burden.mjs", () => {
       expect.soft(tiers[1].floorObligations).toBe(13);
       expect.soft(tiers[1].floorTokens).toBe(3_738);
       expect.soft(tiers[1].ceilingObligations).toBe(351);
-      expect.soft(tiers[1].ceilingTokens).toBe(39_374);
+      expect.soft(tiers[1].ceilingTokens).toBe(39_487);
 
       expect.soft(tiers[2].floorObligations).toBe(22);
       expect.soft(tiers[2].floorTokens).toBe(6_511);
       expect.soft(tiers[2].ceilingObligations).toBe(628);
-      expect.soft(tiers[2].ceilingTokens).toBe(68_508);
+      expect.soft(tiers[2].ceilingTokens).toBe(68_622);
 
       // the last tier is the total, by construction. asserting it rather than
       // trusting it is what would catch a tiering that silently dropped a skill
