@@ -69,7 +69,7 @@ For ordinary static native styles, later array entries win conflicting propertie
 
 [Reanimated 4.x's animated-style remarks](https://docs.swmansion.com/react-native-reanimated/docs/core/useAnimatedStyle/#remarks) state that animated values override static values regardless of array position. Between animated styles, the most recently updated one wins, not the last array entry. A static consumer width placed after an animated width therefore cannot override it. Separate conflicting animation from consumer-owned control under [the composition contract](./style-composition.md#accepting-a-consumers-styles).
 
-Write them outermost-to-innermost: the invariant base, then the variant axes from structural to cosmetic, then compound cases, then transient state, then anything animated, and finally the consumer's own style.
+Write them outermost-to-innermost: the invariant base, then the variant axes from structural to cosmetic, then compound cases, then transient state, then anything animated, and finally the consumer's own style. The one exception is the guard entry of a [component-owned interaction invariant](./style-composition.md#a-component-owned-interaction-invariant), which follows the consumer's style only while its state holds.
 
 **Example:**
 
@@ -96,8 +96,8 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 **Guidelines:**
 
-- MUST compose in this order: base → size/shape variant → tone/intent variant → compound variant → transient state → animated style → consumer style.
-- MUST keep the consumer's style last, with nothing after it, preserving ordinary static override order rather than promising priority over animated values.
+- MUST compose in this order: base → size/shape variant → tone/intent variant → compound variant → transient state → animated style → consumer style → the state-owned guard entry of the [component-owned interaction invariant](./style-composition.md#a-component-owned-interaction-invariant), present only while its state holds.
+- MUST keep the consumer's style last, with nothing after it except that guard entry, preserving ordinary static override order rather than promising priority over animated values.
 - MUST group animated styles after component-owned static styles and before the consumer's for readability; their runtime precedence is not determined by that position.
 - MUST NOT interleave the axes — all size entries together, all tone entries together — so a reader can see at a glance which axes exist.
 - SHOULD prefer the platform's declarative variant mechanism over a long conditional array when the axes are a closed set (see the Unistyles reference); the ordering rule then applies to whatever remains in the array.
