@@ -45,10 +45,10 @@ See [complexity-and-readability.md](./references/complexity-and-readability.md) 
 - Staying within the project's configured linter and complexity or length budget, including assessing a function that exceeds it
 - Giving magic numbers and strings a named constant or design token, reserving an inline lint-suppression directive (with a justifying comment) for the rare justified case
 - Deciding whether to remove or keep apparently dead code (unused imports, unreachable branches, commented-out blocks)
-- Why an explanatory comment and a doc-comment are both the last resort rather than the plan — the best version of a passage carries none — why a doc-comment that exists because the exported name or the exported set is unclear is a boundary defect before it is a documentation task, and why a unit, a nullability, or a bound's inclusivity belongs in the type or the name before either
+- Why an explanatory comment and a doc-comment are both the last resort rather than the plan — remedy first, and the best version of a passage carries none — why a doc-comment that exists because the exported name or the exported set is unclear is a boundary defect before it is a documentation task, and why a unit, a nullability, or a bound's inclusivity belongs in the type or the name before either
 - The ordered remedy set tried before a comment is admissible — the name and the type, then the interface, then how the unit is divided — and re-examining that division, citing [abstraction-boundaries.md](./references/abstraction-boundaries.md)'s cohesion judgment, before accepting a comment neither the type nor the name could remove
 - Why a boundary doc-comment that has to describe implementation details signals a shallow interface, not a well-documented one
-- Deferring doc-comment, restating-comment, and comment-voice rules to the project's development conventions, and extracting a repeated inline type into a named alias in a statically-typed language
+- Deferring when a doc-comment or throws tag is owed, which comments are inadmissible, and comment-voice rules to the project's development conventions rather than restating them, and extracting a repeated inline type into a named alias in a statically-typed language
 
 ## Scope Discipline
 

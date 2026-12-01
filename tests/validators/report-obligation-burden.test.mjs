@@ -647,11 +647,20 @@ describe("report-obligation-burden.mjs", () => {
       // extend existing bullets, so they move bytes only, as do the later
       // rewordings of existing bullets and one reference sentence.
       // totals: 30,500 floor bytes and 310,643 ceiling bytes.
+      // the pinned figures now cover the comment conventions' single verdict on
+      // whether a comment is owed. `software-development`'s code-quality.md
+      // gains three Guidelines bullets, two in Admissibility (remedy first and
+      // the recoverability scope) and one in Doc-Comments (a project rule that
+      // governs presence), while its coverage, throws and deletion-protection
+      // bullets are reworded in place. Its `SKILL.md` Code Quality routing gains
+      // one bullet and rewords another, so floor tokens rise and floor
+      // obligations do not. `code-maintainability` is outside the mandated set.
+      // totals: 30,848 floor bytes and 319,384 ceiling bytes.
 
       expect.soft(totals.floorObligations).toBe(22);
-      expect.soft(totals.floorTokens).toBe(6_408);
-      expect.soft(totals.ceilingObligations).toBe(623);
-      expect.soft(totals.ceilingTokens).toBe(65_261);
+      expect.soft(totals.floorTokens).toBe(6_481);
+      expect.soft(totals.ceilingObligations).toBe(626);
+      expect.soft(totals.ceilingTokens).toBe(67_097);
     });
 
     it("reports cumulative tiers for the human-facing driver", async () => {
@@ -674,14 +683,14 @@ describe("report-obligation-burden.mjs", () => {
       expect.soft(tiers[0].ceilingTokens).toBe(16_751);
 
       expect.soft(tiers[1].floorObligations).toBe(13);
-      expect.soft(tiers[1].floorTokens).toBe(3_635);
-      expect.soft(tiers[1].ceilingObligations).toBe(346);
-      expect.soft(tiers[1].ceilingTokens).toBe(36_126);
+      expect.soft(tiers[1].floorTokens).toBe(3_708);
+      expect.soft(tiers[1].ceilingObligations).toBe(349);
+      expect.soft(tiers[1].ceilingTokens).toBe(37_963);
 
       expect.soft(tiers[2].floorObligations).toBe(22);
-      expect.soft(tiers[2].floorTokens).toBe(6_408);
-      expect.soft(tiers[2].ceilingObligations).toBe(623);
-      expect.soft(tiers[2].ceilingTokens).toBe(65_261);
+      expect.soft(tiers[2].floorTokens).toBe(6_481);
+      expect.soft(tiers[2].ceilingObligations).toBe(626);
+      expect.soft(tiers[2].ceilingTokens).toBe(67_097);
 
       // the last tier is the total, by construction. asserting it rather than
       // trusting it is what would catch a tiering that silently dropped a skill
@@ -701,7 +710,7 @@ describe("report-obligation-burden.mjs", () => {
       // in its tiers. folding the extra selector into the tiers would destroy
       // the second answer, which is the one the tiers exist for.
       const mandatedCeiling = tiersOf(stdout)[2].ceilingObligations;
-      expect(mandatedCeiling).toBe(623);
+      expect(mandatedCeiling).toBe(626);
       expect(totalsOf(stdout).ceilingObligations).toBeGreaterThan(mandatedCeiling);
     });
 
