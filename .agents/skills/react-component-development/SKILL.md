@@ -50,7 +50,8 @@ See [props.md](./references/props.md) for:
 
 See [styling-props.md](./references/styling-props.md) for:
 
-- the contract every styled component owes its consumer: accept the styling prop, never drop it, merge it last
+- the contract every styled component owes its consumer: accept the styling prop, never drop it, merge it last, apart from the state-owned guard entry that follows it only while its state holds
+- keeping a mounted but hidden pane from receiving touch input on mobile native, whatever `pointerEvents` a caller passes as a style key or a prop, by destructuring the prop and folding it into the style array
 - composing class names on web, and which merge helper the host's styling mechanism implies
 - merging styles on mobile native, and the array form a style runtime depends on
 - deciding what a consumer may override versus what belongs behind a variant prop
