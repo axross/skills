@@ -276,7 +276,7 @@ A scale only constrains if values land on it. Ordinary spacing snaps to the near
 
 ### Approved Local Geometry
 
-A length is on-scale when it is a step of the project's declared spacing scale, a multiple of the project's base spacing unit, or half that unit used as a tight optical correction (a half step). Approved local geometry is a length that is none of those and that passed an explicit admission path. It covers padding, gaps, alignment offsets, a margin for a named placement context, and the layout box of an icon; these remain spacing, not fixed-element dimensions or ratios. A box counts as an icon's layout box when something reserves space beyond the artwork, such as padding, a fixed-size wrapper, or a hit area a design chooses larger than the target-size minimum; the artwork's own drawn size stays a literal. The target-size minimum itself is the specification's literal length, an accessibility constant owned by [the target-size rule](./adaptive-styling.md#interactive-target-size), never approved local geometry. A half step is on-scale, not approved local geometry, and a line height is never approved local geometry.
+Approved local geometry is a length off the scale that passed the design owner's admission path. A length is on-scale when it is a step of the declared spacing scale, a multiple of the base unit, or the half of the base unit itself used as a tight optical correction; that half step is not approved local geometry, and a line height never is. The path covers padding, gaps, alignment offsets, a margin for a named placement context, and an icon's layout box: a box reserving space beyond the artwork, such as padding, a fixed-size wrapper, or a hit area chosen larger than the target-size minimum. The artwork's drawn size stays a literal, and the minimum itself is an accessibility constant owned by [the target-size rule](./adaptive-styling.md#interactive-target-size).
 
 Where a length is off the scale, follow the high-fidelity UI design capability's approved local geometry guidance for when it is admissible and what must support it. Without that capability, the requirements below apply as written: the absence adds no admission and waives no requirement. An admitted length conforms to the design rule, so it is not a deviation from it; the installed-rule deviation practices apply only to a project that changes that rule itself, and where they are absent this path's evidence stands alone. The geometry-specific requirements apply on every route, and this path does not override other applicable rules.
 
@@ -288,47 +288,58 @@ Where a length is off the scale, follow the high-fidelity UI design capability's
 
 **Guidelines:**
 
-- MUST compare the proposed lengths, resolved in the platform's units, with the nearest scale steps and name the design constraint that snapping would change; prefer the scale when it keeps the intended result, rather than accepting "looks better" alone.
-- MUST put a length no step fits to the design-system owner as either a scale proposal or component-specific geometry, and MUST NOT add a single-use step in place of that choice.
-- MAY retain an exact off-token padding, gap, alignment offset, margin or icon layout box only after the responsible human explicitly approves it for the stated component and conditions, and for a margin its placement context. Approval of a design image alone does not approve an off-scale implementation.
+- MUST compare the proposed lengths, resolved in the platform's units, with the nearest scale steps and name the constraint snapping would change; prefer the scale when it keeps the intended result.
+- MUST put a length no step fits to the design-system owner as a scale proposal or component-specific geometry, and MUST NOT add a single-use step in its place.
+- MAY retain an off-token padding, gap, alignment offset, margin or icon layout box only with the responsible human's explicit approval for its component, conditions and placement context; a design image's approval is not that.
 - MUST stop a proposed implementation that conflicts with an independently applicable design grid/token or platform-adapter rule unless a separately valid human-adopted deviation covers that rule, source, scope and conditions under the actual host's priority and restrictions. A length admitted through the design guidance's path conforms to its grid rule and needs no deviation for it; where that guidance is absent, a project grid rule still stops the work unless an adopted deviation covers it.
-- MUST keep the design evidence and nearest-step comparison, exact values/properties, scope, human approval locator and shared-scale decision recoverable through linked project records. Placement and document shape follow the project's applicable documentation and decision-record practices; absent a placement policy, use established project records. No single decision document or dedicated register is required. A local constant, an agent-authored assertion or a pending upstream proposal is not human adoption.
-- MUST reassess before reuse in another component or context, or when the supporting geometry, assets, typography or scale changes, applying the approval's stated fluid behavior and rechecking grouping at wider widths. Repeated shared need reopens the scale decision; it does not promote a one-off value or transfer the original approval.
-- MUST NOT waive accessibility requirements for approved local geometry, including target size, contrast, focus, text scaling, reflow, minimum body line height and grouping. A noninteractive visual box does not establish an interactive hit-area minimum or permit clipping enlarged text; verify the hit area separately if the surface becomes interactive.
+- MUST keep the evidence, comparison, exact values and properties, scope, approval locator and shared-scale decision recoverable in linked project records, placed under the project's documentation practices. A local constant, an agent-authored assertion or a pending upstream proposal is not human adoption.
+- MUST reassess on the approval's stated triggers, applying its fluid behavior and rechecking grouping at wider widths. Repeated shared need reopens the scale decision; it does not promote a one-off value or transfer the approval.
+- MUST NOT waive a floor for approved local geometry: target size, contrast, focus, text scaling, reflow, body line height, grouping. A noninteractive box sets no hit-area minimum; verify the hit area if it becomes interactive.
 
 ### Expressing an Approved Local Length
 
 An admitted length lives only where its component owns it. A component-scoped custom property gives the length one name inside the component's own rule, so a state or variant can reuse it without repeating the number, and a reader can find every use.
 
-**Example — web, a switch's thumb inset:**
+**Example — web, a switch's thumb inset in `switch.module.css`:**
 
 ```css
-/* switch.module.css */
-:where(:scope) {
-  block-size: calc(var(--switch-thumb-size) + 2 * var(--switch-thumb-inset));
-  border-radius: var(--radius-full);
+@layer components {
+  @scope (.switch) {
+    :where(:scope) {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--switch-thumb-inset);
+      border-radius: var(--radius-full);
 
-  /* keeps the thumb clear of the track border */
-  --switch-thumb-inset: 5px;
-  --switch-thumb-size: var(--space-24);
+      /* keeps the thumb clear of the track edge */
+      --switch-thumb-inset: 5px;
+      --switch-thumb-size: var(--space-24);
 
-  &[data-size="compact"] {
-    --switch-thumb-size: var(--space-16);
+      &[data-size="compact"] {
+        --switch-thumb-size: var(--space-16);
+      }
+    }
+
+    .thumb {
+      inline-size: var(--switch-thumb-size);
+      block-size: var(--switch-thumb-size);
+      border-radius: var(--radius-full);
+    }
   }
 }
 ```
 
-The length is written once: the compact variant changes only the thumb size, and the track height still resolves through the same inset. The approval record, kept in a project record keyed by the component or its file, holds the measurement, the nearest steps and what snapping to them changes, the constraint, the approver and the reassessment triggers.
+The inset is written once and reaches the track through its own padding, so the root declares no derived size and the compact variant changes only the thumb size. The approval names the 5px inset at both thumb sizes, 24 and 16; a third size is not covered. The approval record, kept in a project record keyed by the component or its file, holds the measurement, the nearest steps and what snapping to them changes, the constraint, the approver and the reassessment triggers.
 
 **Guidelines:**
 
 - MAY resolve an approved length to a literal or to a custom property declared in the component's own rule and named for the geometry (`--switch-thumb-inset`).
 - MUST NOT declare an approved length's custom property in a theme or global layer or consume it outside the component, since a value read elsewhere is a shared value and returns to the scale decision.
-- MUST set an approved margin in the styles of the consumer that places the component, for the placement context the approval names; the same component in another context is not covered until reassessed.
+- MUST set an approved margin as a literal in the styles of the consumer that places the component, for the placement context the approval names, with no custom property outside the component; the same component in another context is not covered until reassessed.
 - MUST keep a hit-area padding and its compensating negative margin, where an approval admits them, in the component's own styles under one approval naming both; that margin is not a placement margin, so the consumer-owned rule above does not apply to it.
-- MUST keep an approved length on mobile native a literal in the component's own stylesheet, since native has no custom property; its approval record stays in the project record, and this path neither requires nor forbids a file-local named constant.
-- MUST keep an approved length fixed unless its approval states otherwise, and author one that scales through [the project's fluid-spacing mechanism](./fluid-and-responsive.md#fluid-scalar-tokens) with the approved length as its floor.
-- MUST NOT express a line height as approved local geometry; request it as a ramp role from the design-system owner and apply the role whole.
+- MUST keep an approved length on mobile native in the component's own stylesheet, as a literal or a file-local named constant, since native has no custom property; its approval record stays in the project record.
+- MUST author an approved length that its approval says scales, on web, as a component-local `clamp()` in the component's own rule, with the approved length as its floor and the ceiling and range the approval states, interpolating as [fluid scalar tokens](./fluid-and-responsive.md#fluid-scalar-tokens) do; any other approved length stays fixed.
+- MUST NOT express a line height as approved local geometry; [Composite Text Roles](#composite-text-roles) routes it to a ramp role.
 
 ## Reading a Token Outside a Stylesheet
 
