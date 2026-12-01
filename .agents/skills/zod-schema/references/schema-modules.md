@@ -156,12 +156,13 @@ const stored = ["model-b", "unknown", "model-b", "model-a"];
 expect(readSelection(stored, recognize)).toEqual(["model-b", "model-a"]);
 ```
 
+Unit-testing fixture practices govern the choice of malformed inputs for rejection tests. [Testing Schemas](./testing-schemas.md#fixtures-are-input) covers their Zod input types.
+
 **Guidelines:**
 
 - SHOULD keep a closed fixture schema with the spec or builder that parses it. Export the builder when its callers need parsed values.
 - MUST derive a fixture for a real shared boundary from its production schema or parse through that schema, preserving its checks, transforms, and output identity.
 - SHOULD use a separate closed vocabulary only when the consumer delegates membership to the supplied recognizer. Compose it with any shared primitive constraints and the domain's existing brand.
-- MUST pass the raw invalid input to the parser whose refusal the test exercises. A fixture builder that rejects first would intercept the failure.
 
 ## Keeping Construction Out of the Hot Path
 
