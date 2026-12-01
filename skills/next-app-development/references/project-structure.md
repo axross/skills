@@ -55,10 +55,13 @@ export default async function Page(props: PageProps<"/articles/[slug]">) {
 
 Two directories sit outside the domains. `common/` holds reusable primitives that know nothing about this application — a button, a date formatter. `core/` holds the app-wide infrastructure it is wired from — environment access, the query client, the error tracker. The test is portability: a `common/` module lifts into another application unchanged, a `core/` module does not, because it encodes this one's configuration.
 
+A project can also declare a design-system tier: a location it names for domain-neutral UI, with a named owner, stated in its contributor or convention documentation, an agent entry file, or a project-specific skill. The tier may be `common/`, a part of it, or a separate location. A lint rule alone, a `common/` directory with no such statement, or a statement missing any of those three elements is no declaration. A React component development capability, where the project has one, owns the full placement rule for UI components; this summary applies when a placement decision concerns a UI component the change adds or moves, and it is the rule where that capability is absent. A domain-neutral UI component that a declared tier admits belongs in that tier whatever the number of domains that import it, and a wrapper binding it to one domain's entity or policy stays in that domain. Helpers, hooks, and formatters keep the second-domain rule.
+
 **Guidelines:**
 
 - MUST keep `common/` to primitives carrying no domain vocabulary and no application configuration, and `core/` to app-wide infrastructure rather than to shared UI.
-- SHOULD start a module in the domain that uses it and move it into `common/` only once a second domain imports it, never on first use in anticipation of reuse.
+- SHOULD start a module in the domain that uses it and move it into `common/` only once a second domain imports it, never on first use in anticipation of reuse; a UI component that a declared design-system tier admits is placed by that declaration instead.
+- MUST NOT let a component of a declared design-system tier import from a domain.
 
 ## Import Alias
 

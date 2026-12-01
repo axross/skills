@@ -49,14 +49,17 @@ src/
 
 Two directories sit outside the domains, and what separates them is what each one knows. `common/` holds reusable UI and utility primitives that know nothing about the application — a button, a date formatter, a hook whose signature carries no domain vocabulary. `core/` holds app-wide infrastructure and the singletons the application is wired from — environment access, the HTTP or query client, the error tracker, storage. A `common/` module could be lifted into a different application unchanged; a `core/` module could not, because it encodes this one's configuration.
 
-Everything else earns a domain. A module reaches `common/` only once a second domain imports it — until then it belongs to the domain that uses it, where deleting that domain deletes it too.
+Everything else earns a domain. Unless a declared design-system tier admits it (below), a module reaches `common/` only once a second domain imports it — until then it belongs to the domain that uses it, where deleting that domain deletes it too.
+
+A project can also declare a design-system tier: a location it names for domain-neutral UI, with a named owner, stated in its contributor or convention documentation, an agent entry file, or a project-specific skill. The tier may be `common/`, a part of it, or a separate location. A lint rule alone, a `common/` directory with no such statement, or a statement missing any of those three elements is no declaration. A React component development capability, where the project has one, owns the full placement rule for UI components; this summary applies when a placement decision concerns a UI component the change adds or moves, and it is the rule where that capability is absent. A domain-neutral UI component that a declared tier admits belongs in that tier whatever the number of domains that import it, and a wrapper binding it to one domain's entity or policy stays in that domain. Helpers, hooks, and formatters keep the second-domain rule.
 
 **Guidelines:**
 
 - MUST keep `common/` to primitives that carry no domain vocabulary and no application configuration.
 - MUST keep `core/` to app-wide infrastructure and singletons — environment access, clients, the error tracker, storage — rather than to shared UI.
-- SHOULD place a new module in the domain that uses it, and move it into `common/` only once a second domain imports it.
-- MUST NOT place a module in `common/` on first use in anticipation of reuse.
+- SHOULD place a new module in the domain that uses it, and move it into `common/` only once a second domain imports it, except a UI component that a declared design-system tier admits.
+- MUST NOT place a module in `common/` on first use in anticipation of reuse; a UI component placed there because a declared tier admits it is placed by that declaration, not by anticipation.
+- MUST NOT let a component of a declared design-system tier import from a domain.
 
 ## Path Aliases
 
