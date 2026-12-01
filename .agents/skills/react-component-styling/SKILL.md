@@ -8,7 +8,7 @@ user-invocable: false
 
 Use this capability whenever you write, review, or refactor the styles of a React component — a CSS Module, a Unistyles stylesheet, a theme file, or the global styles beneath them. It owns **implementation mechanics**: which properties belong to a component and which belong to its consumer, what shape the design tokens take and how they are consumed, how a surface adapts to viewport, container, pointer type, colour gamut and motion preference, and in what order the properties are written.
 
-It does **not** own design rationale. Visual hierarchy, contrast targets, what a colour means, how much motion is tasteful, whether a state reads as interactive — those belong to a high-fidelity UI design capability. Where a rule here has a design counterpart, this skill states the mechanic and points at that capability rather than restating its reasoning.
+It does **not** own design rationale. Visual hierarchy, contrast targets, what a colour means, how much motion is tasteful, whether a state reads as interactive, and when an off-scale length may be admitted as approved local geometry — those belong to a high-fidelity UI design capability. Where a rule here has a design counterpart, this skill states the mechanic and points at that capability rather than restating its reasoning.
 
 This skill is self-contained and prescribes token **shapes**, never token **values**. The palette, the ramp, the type scale, and the spacing steps are the host project's. Semantic tokens are the default; a missing role calls for a token, not an arbitrary literal. [Snapping to the Scale](./references/theming.md#snapping-to-the-scale) distinguishes permitted literal categories from approval-dependent local geometry.
 
@@ -41,7 +41,7 @@ See [theming.md](./references/theming.md) for:
 - separating web content-language and independent writing-direction metadata on the document and text runs from theme font selection
 - px-keyed spacing steps, named radius and border-width tiers, and a platform-defined native hairline constant rather than a stylesheet-creation API
 - duration and role-named easing tokens
-- writing a literal colour, spacing, radius, border-width, type, duration, or easing value — nearest-step snapping, unconditional literal categories, and approval-dependent local geometry
+- writing a literal colour, spacing, radius, border-width, type, duration, or easing value — nearest-step snapping, unconditional literal categories, and approved local geometry, including how a component-scoped custom property carries it
 - reading a token outside a stylesheet — icon colour and size, navigator options, animated values
 
 ## Colour and Gamut

@@ -54,7 +54,7 @@
     "high-fidelity-ui-design": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "5be219d44daeb4b9f5701bed037ff3d343558340f3793ba98ed61645236c9f85"
+      "computedHash": "755f3d740e83aa58e99488a59f333d8d74b0f8759850089abf456a5ffba126f0"
     },
     "jest-testing": {
       "source": "./skills",
@@ -99,7 +99,7 @@
     "react-component-styling": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "dc2aee3053f9964d00a1e76ca3cff07ad57c12ea4b48c85b1f4ef9f34a6ebfb6"
+      "computedHash": "e6dbb74b22b87e44ed21a4bf65d17fd525768fd1644f823bcdb3c6a1be211408"
     },
     "sentry-instrumentation": {
       "source": "./skills",

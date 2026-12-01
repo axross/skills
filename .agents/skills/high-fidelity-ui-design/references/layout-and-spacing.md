@@ -50,7 +50,7 @@ Add a border, rule, or divider only after spacing and common region have failed 
 **Guidelines:**
 
 - MUST size between-group gaps at least twice the within-group gap so the space around a group is visibly larger than the space inside it.
-- MUST draw grouping from a quantized spacing scale (roughly 4-8px bound, 16px component padding, 24px between groups, 32px+ between sections) rather than nudged or uniform gaps.
+- MUST draw grouping from a quantized spacing scale (roughly 4-8px bound, 16px component padding, 24px between groups, 32px+ between sections) rather than nudged or uniform gaps; a length admitted as [approved local geometry](#admit-an-off-scale-length-only-as-approved-local-geometry) is a stated step of that grouping, and the 2:1 ratio is checked against it.
 - MUST NOT add a border, rule, or divider until proximity and a shared common region have demonstrably failed to separate the groups.
 - SHOULD carry a whole section on one shared background and reserve card surfaces or elevation for genuinely independent objects instead of boxing each child.
 
@@ -60,7 +60,7 @@ Sources: [5 Principles of Visual Design in UX — Nielsen Norman Group](https://
 
 The common failure mode is a mockup that keeps every value on the grid inside its components but abandons the column grid at the page level — elements centered by eye, one-off margins to "make it line up," inconsistent section gaps. It looks fine in a single screenshot and drifts the moment it is resized or the copy length changes. Up close it reads as noise for the same reason: a 13px pad next to a 20px pad is visible even when the color and type are perfect.
 
-The dimensional discipline that prevents both: every margin, padding, gap, icon box, and line-height is a multiple of one base unit — 8px, with 4px as a half-step for tight optical corrections — so the whole interface shares a single vertical and horizontal rhythm, components snap together predictably, and handoff stops being a negotiation of arbitrary numbers. A scale of 4, 8, 12, 16, 24, 32, 48, 64 covers almost every gap you need while making "what value goes here" a menu choice rather than a free decision ([Material 3](https://m3.material.io/foundations/layout/grids-spacing/spacing), [Carbon](https://carbondesignsystem.com/elements/spacing/overview/), [spacing systems and scales](https://blog.designary.com/p/spacing-systems-and-scales-ui-design)).
+The dimensional discipline that prevents both: every margin, padding, gap, icon box, and authored fixed-length line-height is a multiple of one base unit — 8px, with 4px as a half-step for tight optical corrections — so the whole interface shares a single vertical and horizontal rhythm, components snap together predictably, and handoff stops being a negotiation of arbitrary numbers. A scale of 4, 8, 12, 16, 24, 32, 48, 64 covers almost every gap you need while making "what value goes here" a menu choice rather than a free decision ([Material 3](https://m3.material.io/foundations/layout/grids-spacing/spacing), [Carbon](https://carbondesignsystem.com/elements/spacing/overview/), [spacing systems and scales](https://blog.designary.com/p/spacing-systems-and-scales-ui-design)).
 
 Layer a responsive column grid on top of that scale so horizontal placement is systematic rather than hand-nudged: 4 columns at phone, 8 at tablet, 12 at desktop, with margins and gutters themselves staying on the scale ([Material 3 breakpoints](https://m3.material.io/foundations/layout/breakpoints/overview), [responsive layout grid](https://m2.material.io/design/layout/responsive-layout-grid.html), [Carbon's 2x grid](https://carbondesignsystem.com/elements/2x-grid/overview/)). Define margins (edge-to-content) and gutters (column-to-content) explicitly at each breakpoint and let content span whole columns, so a card that is "4 of 12" stays proportional as the container flexes instead of freezing at a pixel width ([layout grids](https://www.smashingmagazine.com/2017/12/building-better-ui-designs-layout-grids/), [Apple](https://developer.apple.com/design/human-interface-guidelines/layout)). Reserve fluid, off-grid sizing for the truly full-bleed — hero imagery, backgrounds — and keep functional content aligned to columns.
 
@@ -76,10 +76,44 @@ Scale spacing up with the viewport, don't just reflow: section padding and inter
 
 **Guidelines:**
 
-- MUST size every margin, padding, gap, icon box, and line-height as a multiple of the 8px base unit, reserving 4px only for tight optical half-step corrections.
-- MUST place functional content on a responsive column grid with explicitly defined margins and gutters at each breakpoint — 4 columns at phone, 8 at tablet, 12 at desktop — and let elements span whole columns rather than freezing at hand-set pixel widths.
+- MUST size every margin, padding, gap, icon box, and authored fixed-length line-height as a multiple of the 8px base unit, reserving 4px only for tight optical half-step corrections; a line-height that is a ratio role from the type ramp follows [the leading rules](./typography.md#tune-body-text-for-readability-size-measure-and-leading) instead.
+- MUST place functional content on a responsive column grid with explicitly defined margins and gutters at each breakpoint — 4 columns at phone, 8 at tablet, 12 at desktop — and let elements span whole columns rather than freezing at hand-set pixel widths; the grid's margins and gutters stay on the scale and are not admissible as approved local geometry.
 - MUST step section-level padding and inter-block gaps up at larger breakpoints while keeping component-internal padding stable, so a 32px mobile section gap grows toward 64px on desktop instead of repeating one value at every width.
-- SHOULD reserve fluid, off-grid sizing for full-bleed elements such as hero imagery and backgrounds, and MUST NOT center or position functional content by eye with one-off values like 13px or 37px.
+- SHOULD reserve fluid, off-grid sizing for full-bleed elements such as hero imagery and backgrounds, and MUST NOT center or position functional content by eye with one-off values like 13px or 37px, unless the length passed the [approved local geometry](#admit-an-off-scale-length-only-as-approved-local-geometry) path.
+
+## Admit an off-scale length only as approved local geometry
+
+The failure this prevents is a handoff that arrives with a length the scale does not have, such as a 7px gap in one place and an 11px inset in another. One reader snaps it to the nearest step and another keeps it "because the design says so", so two builds of the same screen disagree. The scale stays the default, because a stepped rhythm is what makes grouping legible. A few lengths differ in kind: a measured offset that preserves a real alignment or clearance, which snapping would visibly break. Those get one explicit path with named support, not a silent exception.
+
+A length is **on-scale** when it is a step of the project's declared spacing scale, a multiple of the base unit, or a multiple of the half unit used as a tight optical half-step correction. The half step is on-scale and needs no approval. **Approved local geometry** is a length that is none of those and passed the path below. It is rule-internal: the admitted length conforms to this rule, so it carries the evidence fields below rather than an installed-rule deviation record, and deviation practices apply only to a project that changes the rule itself.
+
+The path covers margin, padding, gap and icon box, and three terms need pinning:
+
+- **Icon box** is the layout box, including a box that also serves as the hit area. A box counts when something reserves space beyond the artwork, such as padding, a hit area or a fixed-size wrapper. Artwork counts instead when the element is the artwork itself, and its drawn size stays outside this rule.
+- **Line-height** is never approved local geometry. A leading that no ramp role carries is a role the design-system owner adds to the type ramp, a shared decision applied whole. A ratio role follows the leading rules in typography, not the base unit.
+- **Margin** is admitted only for the placement context the approval names: which consumer places the component, and where.
+
+**Admitted:**
+
+> A calendar day cell's selected ring sits 6px inside the cell edge. The source is the design file's ring layer, re-measured on the rendered web cell at 100% zoom. The nearest steps are 4 and 8: 4 lets the ring touch the 2px focus outline at the cell edge, and 8 crowds a two-digit date against the ring. The design-system owner decides it is component-local, since no other component draws such a ring. The lead of the calendar's design approves it for the day cell on web and names the reassessment triggers: a change to the cell size, the date text role or the focus outline.
+
+**Not admitted:**
+
+> A handoff image of a sidebar item, marked approved in design review, shows 15px of left padding. Nobody recorded a source or repeatable measurement, the constraint it preserves, the nearest steps or a shared-versus-local decision, and no responsible human approved a stated component. The image was approved, not the length, so the padding snaps to the nearest step, 16, and a by-eye 15px stays prohibited.
+
+**Admitted, but a floor still fails:**
+
+> An event card's meta row carries an approved 10px gap between its icon and its date, with complete evidence. The card body sits 16px below the meta row. The between-group gap must be at least twice the within-group gap, and 16 is less than twice 10. The approval admits the 10px, not the grouping, so the body gap moves to 24, which is on-scale, or the 10px is revisited.
+
+**Guidelines:**
+
+- MUST keep every margin, padding, gap and icon box on the declared scale by default, MUST NOT treat a half step as approved local geometry, and MUST admit a length beyond the scale only through this path; a by-eye one-off value that did not pass it stays prohibited.
+- MUST record, in a project record another person can recover, the measurement (the length per platform unit, its source, and a method another person can repeat), the design constraint it preserves, the nearest scale steps, and what snapping to each would change; prefer the scale when snapping preserves the intended result.
+- MUST have the design-system owner decide whether the measured length is a missing shared step, which becomes a scale step, or component-local, which stays a bounded exception recorded against its component; MUST NOT add a single-use step to avoid that decision. If neither that owner nor the responsible human can be identified, the length is not admitted and the decision goes to the human.
+- MUST obtain the explicit approval of the human with authority over the component's design, for a stated component and its conditions and, for a margin, its named placement context; approval of a visual handoff or design image, an agent's assertion or a local constant is not that approval.
+- MUST state in the approval when it is reassessed, namely on reuse in another component or context or when the geometry, assets, typography or scale changes, and whether the length scales with fluid sizing; compare against the length the stylesheet authors (the floor of a fluid step) and check the grouping ratio at that floor and at wider widths.
+- MUST keep the typography and accessibility requirements applying to an admitted length, including (not exhaustively) the body line-height ratio, target size, text-spacing growth and the grouping ratio; approval relaxes none of them, and product approval of compact geometry does not itself establish a target-size exception.
+- MUST, where a React component styling capability is available, follow its approved-local-geometry mechanics to compare, express, record and reassess the length in code; where it is absent, state the length with its component, conditions and placement context so whoever implements it can apply it exactly.
 
 ## Respect safe areas and design adaptively across device sizes
 
