@@ -57,11 +57,12 @@ On a change that adds content, this lens also asks what should be **cut**, not o
 
 ### Design-System Tier Placement
 
-A project's declared tier for domain-neutral UI changes how the speculative-generality and wrong-tier findings above apply: a domain-neutral UI component with one consumer, placed in a declared tier that admits it, is exempt from both.
+A project's declared tier for domain-neutral UI changes how the speculative-generality and wrong-tier findings above apply.
 
 **Guidelines:**
 
-- SHOULD check the host project for a declaration naming the tier's location, what it admits, and its owner, in its documentation, agent entry file, or project-specific skill, before applying the exemption or the left-behind finding below; without one, with a lint rule alone, with a bare `ui/` or `common/` directory, or with a statement missing any of the three, the two findings above stand.
+- SHOULD check the host project for a declaration naming the tier's location, what it admits, and its owner, in its documentation, agent entry file, or project-specific skill, before applying the next two bullets; without one, with a lint rule alone, with a bare `ui/` or `common/` directory, or with a statement missing any of the three, the two findings above stand.
+- SHOULD NOT report a single-consumer UI component placed in a declared tier that admits it as speculative generality or wrong-tier placement.
 - SHOULD flag a domain-neutral UI component, meaning a primitive or control with its own file and export, that the change adds or moves into a feature when a declared tier admits it, and leave pre-existing placement alone; a private fragment unexported in its caller's file is not left behind.
 - SHOULD flag an unused variant, prop, or slot as speculative generality inside a declared tier as anywhere else; the exemption never excuses it.
 

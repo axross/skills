@@ -49,7 +49,7 @@ export default async function Page(props: PageProps<"/articles/[slug]">) {
 - MUST group modules under the source root by domain and name each directory for that domain — an `article/` directory beats parallel `components/`, `queries/`, and `types/` trees that force a three-directory edit per change.
 - MUST NOT introduce top-level `components/`, `hooks/`, `utils/`, or `queries/` directories as the application's primary organizing axis.
 - SHOULD keep a domain's components, helpers, hooks, models, and stores in per-kind subdirectories inside that domain's directory.
-- MUST NOT reach into another domain's internals from outside it; when a second domain needs the code, promote it to `common/` rather than importing across the boundary.
+- MUST NOT reach into another domain's internals from outside it; when a second domain needs the code, promote it to `common/` (or, for a UI component a declared tier admits, to that tier) rather than importing across the boundary.
 
 ## Cross-Cutting Tiers
 

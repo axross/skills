@@ -189,22 +189,23 @@ A project may reserve a location for domain-neutral UI, its design system, and d
 A tier is **declared** only when the host project states all three of these:
 
 - where the tier lives
-- what it admits: domain-neutral UI with no domain-entity vocabulary
+- what it admits: domain-neutral UI with no domain vocabulary
 - who owns it: a named person, team, or role
 
 The statement counts when it is in contributor or convention documentation, including an agent entry file such as `AGENTS.md`, or in a project-specific skill. A lint rule on imports alone, a directory named `ui/` or `common/` with no such statement, or a statement missing any of the three is no declaration. The owner qualifies the tier; it changes nothing the agent does once the tier qualifies.
 
 In this section a **UI component** is a primitive or control with its own file and export. A fragment left unexported in its caller's file is never a placement candidate.
 
-| The component…                                                                                                     | Is placed                                                     |
-| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
-| is a domain-neutral UI component, a declared tier admits it, and the change adds or moves it, whatever its callers | in the declared tier                                          |
-| is the same, and no tier is declared or the declaration does not admit it                                          | with its feature until [Promotion](#promotion) is met         |
-| binds a primitive to one feature's entity or policy, however generic the primitive is                              | with that feature, never in the tier                          |
-| carries domain vocabulary                                                                                          | with its feature, by consumer count ([Promotion](#promotion)) |
-| is an exclusive child that a declared tier admits                                                                  | in the declared tier, not a sibling file                      |
-| is already in a feature, and the change only edits it                                                              | where it is; the change does not oblige a move                |
-| is a helper, hook, or formatter, not a component                                                                   | by consumer count, even when the declared tier would hold it  |
+| The component…                                                                                                                    | Is placed                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| is a domain-neutral UI component, a declared tier admits it, and the change adds or moves it, whatever its callers                | in the declared tier                                          |
+| is a domain-neutral UI component the change adds or moves, and no tier is declared or the declaration does not admit it           | with its feature until [Promotion](#promotion) is met         |
+| binds a primitive to one feature's entity or policy, however generic the primitive is                                             | with that feature, never in the tier                          |
+| carries domain vocabulary                                                                                                         | with its feature, by consumer count ([Promotion](#promotion)) |
+| is an exclusive child that a declared tier admits                                                                                 | in the declared tier, not a sibling file                      |
+| is a domain-neutral UI component already in a feature that a declared tier admits, and the change makes another feature import it | in the declared tier, as a move                               |
+| is already in a feature, and the change only edits it                                                                             | where it is; the change does not oblige a move                |
+| is a helper, hook, or formatter, not a component                                                                                  | by consumer count, even when the declared tier would hold it  |
 
 **Guidelines:**
 
@@ -214,7 +215,8 @@ In this section a **UI component** is a primitive or control with its own file a
 - MUST apply [Promotion](#promotion) to a component when no tier is declared or the declaration does not admit it.
 - MUST NOT extend this placement to helpers, hooks, formatters, or any other module that is not a UI component.
 - MUST NOT let a component of the tier import from a feature or route-local module; features import the tier's components by their own paths, and no barrel is needed for that.
-- MUST NOT treat a fragment left unexported in its caller's file as a placement candidate; it stays there, or becomes an exclusive child under [Exclusive Children](#exclusive-children).
+- MUST treat a change that makes another feature import a pre-existing in-feature component that a declared tier admits as a move, and place it in the tier.
+- MUST NOT treat a fragment left unexported in its caller's file as a placement candidate; it stays there, or becomes an exclusive child under [Exclusive Children](#exclusive-children), which goes to the tier when one admits it and to a sibling file otherwise.
 
 ### Promotion
 

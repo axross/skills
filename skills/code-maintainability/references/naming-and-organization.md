@@ -39,12 +39,12 @@ flowchart TD
 **Guidelines:**
 
 - MUST place a module used by only one route/feature in that route's local tier, except a UI component that a declared design-system tier admits; the same module sitting in a group-shared or global tier is the finding — pull it down.
-- MUST promote a route-local module to the lowest shared tier covering all its callers once a second route/feature imports it; a route-local file imported across routes is the finding.
+- MUST promote a route-local module to the lowest shared tier covering all its callers once a second route/feature imports it, unless a declared tier admits it as a UI component; a route-local file imported across routes is the finding.
 - MUST keep a helper or component out of any location the framework would misinterpret (e.g., a non-route file dropped directly into a directory the framework treats as a route segment).
 
 ### Declared Design-System Tier
 
-A project can name a location for domain-neutral UI and state so. Counting callers then keeps a generic component inside its first feature, where that feature's vocabulary leaks into the component's import path and props. A React component development capability, where the project has one, owns the full placement rule for UI components; this summary applies whenever a placement decision concerns a UI component the change adds or moves, and it is the rule where that capability is absent.
+A project can name a location for domain-neutral UI and state that in its documentation. Counting callers then keeps a generic component inside its first feature, where that feature's vocabulary leaks into the component's import path and props. A React component development capability, where the project has one, owns the full placement rule for UI components; this summary applies whenever a placement decision concerns a UI component the change adds or moves, and it is the rule where that capability is absent.
 
 A tier is **declared** only when the host project states where it lives, what it admits (domain-neutral UI with no domain vocabulary), and who owns it (a named person, team, or role), in contributor or convention documentation, an agent entry file, or a project-specific skill. A lint rule alone, a directory named `ui/` or `common/` with no such statement, or a statement missing any of the three is no declaration, and the caller-count rule applies. A UI component here is a primitive or control with its own file and export; a fragment unexported in its caller's file is never a placement candidate.
 

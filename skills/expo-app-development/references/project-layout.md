@@ -43,7 +43,7 @@ src/
 - MUST group modules under the source root by domain, and name each directory after the domain rather than after a file kind.
 - MUST NOT introduce top-level `components/`, `hooks/`, `utils/`, or `screens/` directories as the app's primary organizing axis.
 - SHOULD keep a domain's screens, components, hooks, models, helpers, and stores in per-kind subdirectories inside that domain's directory.
-- MUST NOT import from one domain's internals into another when the owning domain exposes a public surface; cross-domain reuse is a signal to promote the code to `common/`.
+- MUST NOT import from one domain's internals into another when the owning domain exposes a public surface; cross-domain reuse is a signal to promote the code to `common/` (or, for a UI component a declared tier admits, to that tier).
 
 ## Cross-Cutting Tiers
 
