@@ -203,11 +203,13 @@ There are no container queries here. A component whose layout depends on its own
 
 Array syntax is not a stylistic preference here: Unistyles tracks styles through a binding that spreading or flattening destroys, and the result is a style that silently stops updating when the theme or runtime changes. See [Merging styles](https://www.unistyl.es/v3/guides/merging-styles/).
 
+The consumer's `style` goes last with one bounded exception, the guard entry of [a component-owned interaction invariant](./style-composition.md#a-component-owned-interaction-invariant): a trailing stylesheet entry owned by the component, carrying a boolean variant, may follow the consumer's `style` so that a hidden pane's `pointerEvents: "none"` holds. The variant group follows [Variants versus Dynamic Functions](#variants-versus-dynamic-functions): it has a `default` option, `false` is passed explicitly, and the group may be declared in more than one style. The supplied Jest mock strips variants, so a semantic test never sees the guard, which needs the real-variant check on the supported native targets that the last guideline of [Resolve Shared Properties Before Selecting Variants](#resolve-shared-properties-before-selecting-variants) requires. The guard's `false` and `default` options carry no `pointerEvents` key, so the guard contributes it only while the boolean variant is true. The boolean variant satisfies the closed-set rule in [Variants versus Dynamic Functions](#variants-versus-dynamic-functions). This text claims no Unistyles runtime behaviour for the trailing entry.
+
 **Guidelines:**
 
 - MUST merge styles with array syntax (`[styles.root, style]`).
 - MUST NOT spread a Unistyles style into an object literal, and MUST NOT pass one through `StyleSheet.flatten`.
-- MUST accept the consumer's `style` last in the array, and MUST actually apply it — a destructured `style` that is never used is a broken contract the type system will not catch.
+- MUST accept the consumer's `style` last in the array, except for the guard entry of [the interaction invariant](./style-composition.md#a-component-owned-interaction-invariant), and MUST actually apply it — a destructured `style` that is never used is a broken contract the type system will not catch.
 - MUST keep a `Pressable`'s render-prop style in the same array form, returning the array from the function rather than merging inside it.
 
 ## Reading the Theme Outside a Stylesheet
