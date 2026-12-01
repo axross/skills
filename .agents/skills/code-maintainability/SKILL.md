@@ -22,7 +22,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 See [naming-and-organization.md](./references/naming-and-organization.md) for:
 
 - Keeping file names on the project's established file-naming convention (e.g., kebab-case) and the co-located sibling files that convention requires (such as a paired style-module file)
-- Placing components, helpers, and data-access modules in the correct directory tier (route-local before group-shared before global), with a decision flowchart for the tier
+- Placing components, helpers, and data-access modules in the correct directory tier (route-local before group-shared before global), with a decision flowchart for the tier, and when a domain-neutral UI component belongs in a design-system tier the project declares regardless of its caller count
 - Following the project's own routing convention, if it defines one, and co-locating a route's required sibling files (props/types, not-found, social-image)
 - Matching identifier names and casing to the conventions in and around the changed file
 - The fallback identifier vocabulary for a name nothing else governs, and how it yields to a project convention, an owning capability, or a platform/host API the value crosses into
@@ -36,7 +36,7 @@ See [abstraction-boundaries.md](./references/abstraction-boundaries.md) for:
 - Placing new shared logic at the lowest tier that has more than one caller (route-local before group-shared before global)
 - Splitting the server / client boundary per the project's own component convention, if it defines one
 - Keeping a domain-specific pipeline (such as a content-rendering chain) behind its single owning module, per the project's own domain convention, if it defines one
-- Keeping tier imports pointed the right way, so shared code never depends on route-local code
+- Keeping tier imports pointed the right way, so shared code never depends on route-local code and a design-system tier component never depends on a feature
 
 ## Complexity and Readability
 
@@ -58,4 +58,4 @@ See [scope-discipline.md](./references/scope-discipline.md) for:
 - Keeping the change matched to its stated goal, including assessing a file the goal does not name — no drive-by refactors, per the project's development conventions
 - Flagging pre-existing problems separately instead of bundling them into this change
 - Assessing a new helper, prop, configuration option, or generic type parameter for speculative scope
-- Justifying a new abstraction with two or more concrete call sites (YAGNI), and extracting or consolidating repeated logic only when it is truly the same concern (DRY without coupling unrelated callers)
+- Justifying a new abstraction with two or more concrete call sites (YAGNI), except a single-consumer UI component in a declared design-system tier, and extracting or consolidating repeated logic only when it is truly the same concern (DRY without coupling unrelated callers)

@@ -24,12 +24,12 @@
     "code-maintainability": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "0cfa892afa852aadf83bd9b9e13cbd8c771f7149fb71ca9b3fba5f495440fe9f"
+      "computedHash": "2d786e7504f68dcbce5e9ba23c704ecdb3ce14790bdc54463aa5b1e3fb7a852b"
     },
     "code-review": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "18b761fdba7c575c23a37a0261275ee1a5411e0bfb0cbe4fb45e5e2c50d51fed"
+      "computedHash": "707b776c09e873e6e5e7601d864c06b7d2772ac7319fba1c8c76f320b35de9ac"
     },
     "conventional-commits": {
       "source": "./skills",
@@ -44,7 +44,7 @@
     "expo-app-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "e608531eb0fb32acdb2f2a7ee49e8d4915f4f69ef8f7b6707d9af2a5e8a004c6"
+      "computedHash": "8acf8b3acae87104fbc67305bc7864343ead873784a3a5a273f67191195ade8f"
     },
     "github-operation": {
       "source": "./skills",
@@ -74,7 +74,7 @@
     "next-app-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "9c47a9e0aa2b0e512974ac2972d04251b9730a7042c2a2d8fc43d8071f313cbb"
+      "computedHash": "9d628ec6e4021409c9de58337409f145c2bf62227c6d934ef36bf4a3cacf6549"
     },
     "product-requirement-document-authoring": {
       "source": "./skills",
@@ -94,7 +94,7 @@
     "react-component-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "971c313844df4b9746462defa4abaea2c25d3cc5e036c8ae7a90b64b1a53555a"
+      "computedHash": "6eaa67891b8d2045a3d011620232ff1737b179cb831dab685912ce91f9dbc29a"
     },
     "react-component-styling": {
       "source": "./skills",
