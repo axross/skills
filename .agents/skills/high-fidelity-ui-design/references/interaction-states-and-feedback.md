@@ -214,9 +214,9 @@ In design-token terms, define an explicit error/danger role (border, text, and a
 
 - MUST render each validation message inline and adjacent to the field it concerns, triggered on blur rather than mid-keystroke or only in a top-of-form submit summary.
 - MUST word error text in plain, blame-free language that, for a validation error, names the violated constraint and the accepted format, as in "Enter a valid email, like `name@example.com`" rather than "Invalid input."
-- MUST signal every error with a text message and a non-color cue such as an icon, applying a dedicated error token (border, readable-contrast text, and tinted field background) and never color alone, except as the next guideline allows for a failed action or a field validation error.
+- MUST signal every error with a text message and a non-color cue such as an icon, except as the next guideline allows for a failed action or a field validation error, applying a dedicated error token (border, readable-contrast text, and tinted field background) and never color alone.
 - MAY treat the message itself as the non-color cue for a failed action or a field validation error only when it names both the affected control and what happened, is adjacent to and associated with that control, and persists until the failure is resolved, retried or dismissed by the user.
-- MUST add a non-color cue such as an icon, shape or border-weight change when that condition is not met, MUST make the cue persistent on the control when the message is transient, and MUST keep the pairing of text and a non-color cue for every other error.
+- MUST add a non-color cue such as an icon, shape or border-weight change when that condition is not met, and MUST make the cue persistent on the control when the message is transient.
 - MUST NOT treat a message that suffices as the non-color cue as discharging or relaxing message-text contrast, the control's contrast and focus, assistive-technology discovery, or any notification requirement that applies, including failed-submit notification and the outcome the instant-save example states.
 - MUST preserve every value the user already entered on a failed submit, and reserve blocking modal dialogs for data-loss or irreversible situations instead of routine field validation.
 
