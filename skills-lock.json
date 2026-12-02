@@ -94,12 +94,12 @@
     "react-component-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "e3f2893660e38e1165c87b220e55f4c84e299f21d0c2e41a6bdff53307efff1c"
+      "computedHash": "57d49713cb95bc7d7de34efbf589ef009f0b3346a8aa44a400d156228775c07f"
     },
     "react-component-styling": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "35f66af4e744b57cde99b41cbba5f0ac4d5b1925124a09c1f9cdcb8a181c2679"
+      "computedHash": "d65ff4371bd24a448f563393b5bbeab06c80288c4354a7ed94c07f2b2b0a093f"
     },
     "sentry-instrumentation": {
       "source": "./skills",
