@@ -357,6 +357,6 @@ return <ChevronRight color={theme.colors.text.neutral.low} size={22} />;
 
 - MUST resolve a token through the theme object when a value is passed as a prop or an option on mobile native, rather than importing the raw palette module.
 - MUST make a web SVG track its surrounding text colour with `currentColor` rather than taking a colour prop, unless the icon is deliberately independent of its context.
-- MUST accept an icon as a component prop when a component lets its caller choose one, rather than a glyph-name string, so the caller keeps type safety and the component keeps control of colour and size.
+- MUST keep icon size and tint under the control's styling contract when a caller supplies a component or typed rendering callback. On mobile native, pass the resolved size and tint to the slot.
 - MUST source icons from the project's single icon set; a second set is a design decision, not a component-level one.
 - SHOULD keep token reads out of render bodies where the platform offers a stylesheet-level equivalent — a value read in JS does not participate in the stylesheet's own update path.

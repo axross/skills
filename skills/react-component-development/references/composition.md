@@ -231,32 +231,119 @@ Building a variant, prop, or slot no current consumer uses is prohibited by the 
 
 ## Icon Components
 
-A component that renders a fixed icon imports it directly. A component that lets its caller choose the icon accepts the **icon component itself** as a prop — not a glyph-name string, which defeats type checking and hides which icons a bundle actually includes.
+A control with a fixed icon imports its drawing directly. When the caller chooses an icon, the control owns the slot's size, tint, and accessibility semantics. Its public API can accept a component or a typed rendering callback.
 
-**Example:**
+A **component-valued slot** fits a drawing that already accepts the slot props. The caller passes the component (for example, `icon={BookmarkIcon}`), and the control renders it as an element:
 
 ```tsx
+type IconAppearance = { color: string; size: number };
+
 export function MenuItem({
   icon: Icon,
   label,
   style,
   ...props
 }: ComponentPropsWithRef<typeof View> & {
-  icon: ComponentType<{ color?: string; size?: number }>;
+  icon: ComponentType<IconAppearance>;
   label: string;
 }): JSX.Element {
   return (
     <View style={[styles.item, style]} {...props}>
-      <Icon color={theme.colors.text.neutral.base} size={24} />
+      <View
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      >
+        <Icon color={theme.colors.text.neutral.base} size={24} />
+      </View>
       <Text style={styles.label}>{label}</Text>
     </View>
   );
 }
 ```
 
+A **callback slot** fits a caller that needs to bind additional drawing props or supply custom artwork. The control invokes the callback with the same appearance contract. Here the icon-only button takes its accessible name from the action label and hides the decorative subtree from assistive technology on iOS and Android:
+
+```tsx
+export function IconButton({
+  label,
+  renderIcon,
+  ...props
+}: Omit<
+  ComponentPropsWithRef<typeof Pressable>,
+  | "children"
+  | "role"
+  | "accessibilityRole"
+  | "aria-label"
+  | "accessibilityLabel"
+  | "aria-labelledby"
+  | "accessibilityLabelledBy"
+> & {
+  label: string;
+  renderIcon: (appearance: IconAppearance) => ReactNode;
+}): JSX.Element {
+  // The button owns the role and name. Set them after forwarded props.
+  return (
+    <Pressable
+      {...props}
+      role="button"
+      aria-label={label}
+      aria-labelledby={undefined}
+      accessibilityLabelledBy={undefined}
+    >
+      <View
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      >
+        {renderIcon({ color: theme.colors.text.neutral.base, size: 24 })}
+      </View>
+    </Pressable>
+  );
+}
+```
+
+A **terminal glyph renderer** owns its finite drawing catalogue. Derive its selector from the keys so TypeScript checks each name at the rendering call site:
+
+```tsx
+const drawings = { bookmark: BookmarkIcon, star: StarIcon };
+
+export function Glyph({
+  name,
+  ...appearance
+}: IconAppearance & { name: keyof typeof drawings }): JSX.Element {
+  const Drawing = drawings[name];
+  return <Drawing {...appearance} />;
+}
+```
+
+The caller composes the renderer with the control:
+
+```tsx
+<IconButton
+  label="Save"
+  onPress={save}
+  renderIcon={(appearance) => <Glyph name="bookmark" {...appearance} />}
+/>
+```
+
+A caller with custom artwork adapts its drawing props through the same slot:
+
+```tsx
+<IconButton
+  label="Open gallery"
+  onPress={openGallery}
+  renderIcon={({ color, size }) => (
+    <GalleryMark stroke={color} diameter={size} />
+  )}
+/>
+```
+
+Apply the project's accessibility guidance to the control. In these examples the drawing is decorative and the control supplies its label independently of the artwork.
+
+Direct drawing imports let a bundler omit unused drawings when the module layout supports tree shaking. Dynamic lookup in a registry can retain every drawing it references. A finite key type checks names at compile time and has no effect on bundle size.
+
 **Guidelines:**
 
-- MUST alias a component-typed icon prop to a capitalized local name (`icon: Icon`) so it renders as an element rather than an unknown tag.
-- MUST spread the rest object onto the root even when a component's only visible job is to place an icon and a label; an icon wrapper is a component like any other.
+- MUST keep the glyph selector and catalogue in the renderer API. Controls accept neither an open string nor the renderer's key union. The caller imports the control and its chosen drawing. The control has no dependency on the catalogue or feature artwork.
+- MUST render a component-valued prop as an element with a capitalized local name (`icon: Icon`), invoke a callback-valued prop with the documented appearance, and forward other supported root props to the root.
 
-What an icon is coloured and sized _with_ — a token, `currentColor`, or a literal — and which icon set a project draws from are owned by the project's React component styling practices, not restated here. That capability also owns the rule that a caller-chosen icon arrives as a component rather than a glyph-name string; this section covers only how that prop is received and forwarded.
+The project's React component styling practices govern theme values, web SVG colour inheritance, and icon-set selection.
