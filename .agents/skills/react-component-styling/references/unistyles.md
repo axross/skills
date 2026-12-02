@@ -73,7 +73,7 @@ const styles = StyleSheet.create((theme, rt) => ({
 
 ## Variants versus Dynamic Functions
 
-Two mechanisms express a style that changes, and they are alternatives rather than a stack. The choice turns on whether the set of values is closed. See [Variants](https://www.unistyl.es/v3/references/variants/), [Compound variants](https://www.unistyl.es/v3/references/compound-variants/), and [Dynamic functions](https://www.unistyl.es/v3/references/dynamic-functions/).
+Choose the mechanism from the values a style accepts. Use variants for named options. For open runtime values, follow the project’s convention. In its absence, compose an independent dimension at the use site, or use a dynamic entry when the input determines several stylesheet properties. See [Variants](https://www.unistyl.es/v3/references/variants/), [Compound variants](https://www.unistyl.es/v3/references/compound-variants/), and [Dynamic functions](https://www.unistyl.es/v3/references/dynamic-functions/).
 
 **Variants** declare a named group of options in the stylesheet; the component selects one. They support compound cases, are parsed in native code, and keep the JSX free of conditional style arrays.
 
@@ -106,32 +106,75 @@ const styles = StyleSheet.create((theme) => ({
 styles.useVariants({ tone, size });
 ```
 
-**Dynamic functions** take arbitrary serializable arguments — a measured width, a caller-supplied length — and return a style.
+For example, a bar receives its parent's measured width and an optional caller `style`. Until measurement it has zero width. Both implementations keep its height and colour in the registered stylesheet and accept the same props.
+
+```tsx
+type BarProps = ComponentPropsWithRef<typeof View> &
+  Readonly<{ measuredWidth: number | null }>;
+```
+
+**Dynamic entry.** Pass the measured width as a serializable argument and keep the returned style intact.
 
 ```tsx
 const styles = StyleSheet.create((theme) => ({
-  bar: (width: number) => ({
-    width,
+  bar: (width: number | null) => ({
+    width: width ?? 0,
+    height: theme.space.x4,
     backgroundColor: theme.colors.solid.accent.rest,
   }),
 }));
+
+function Bar({ measuredWidth, style, ...props }: BarProps): JSX.Element {
+  return <View style={[styles.bar(measuredWidth), style]} {...props} />;
+}
+```
+
+**Separate measured value.** Keep the theme-backed entry attached to the bar. Compose only the width in a plain style object and apply the caller's style last.
+
+```tsx
+const styles = StyleSheet.create((theme) => ({
+  bar: {
+    height: theme.space.x4,
+    backgroundColor: theme.colors.solid.accent.rest,
+  },
+}));
+
+function Bar({ measuredWidth, style, ...props }: BarProps): JSX.Element {
+  return (
+    <View
+      style={[styles.bar, { width: measuredWidth ?? 0 }, style]}
+      {...props}
+    />
+  );
+}
 ```
 
 **Non-normative source caveat — Unistyles 3.3.0 native.** An uncalled dynamic entry has no captured result dependencies: the [native proxy](https://github.com/jpudysz/react-native-unistyles/blob/744f33205d63ba291e3aea979ea80f0c27b67c87/packages/unistyles/cxx/parser/Parser.cpp#L582-L615) invokes its stored function before parsing the returned dependency metadata. Babel generating that metadata is not the same as native code reading it.
 
 The outer stylesheet factory's JavaScript `length`, not the dynamic entry's argument count, [determines its native classification](https://github.com/jpudysz/react-native-unistyles/blob/744f33205d63ba291e3aea979ea80f0c27b67c87/packages/unistyles/cxx/core/StyleSheetRegistry.cpp#L15-L35). A one-argument theme factory is [selected on every `THEME` change](https://github.com/jpudysz/react-native-unistyles/blob/744f33205d63ba291e3aea979ea80f0c27b67c87/packages/unistyles/cxx/core/UnistylesRegistry.cpp#L200-L238), without a known matching dependency. A two-argument theme/runtime factory is dependency-gated; a known match in another entry can select the whole sheet. Empty dependencies in one entry alone do not exclude other refresh paths through affected linked nodes.
 
-If no applicable path refreshes that sheet, an uncalled entry can retain an old theme-capturing closure. Its first call after the theme change can use that closure before capturing dependencies; capture does not replay the missed event. A later matching update has a [closure-replacement path](https://github.com/jpudysz/react-native-unistyles/blob/744f33205d63ba291e3aea979ea80f0c27b67c87/packages/unistyles/cxx/parser/Parser.cpp#L285-L425), so permanent staleness does not follow. These are source-control-flow observations, not a reproduced native failure or verified on-device recovery. They establish no blanket ban, guaranteed remedy, safe version, or behavior on other releases or web; the dynamic-function rules below remain unchanged.
+If no applicable path refreshes that sheet, an uncalled entry can retain an old theme-capturing closure. Its first call after the theme change can use that closure before capturing dependencies; capture does not replay the missed event. A later matching update has a [closure-replacement path](https://github.com/jpudysz/react-native-unistyles/blob/744f33205d63ba291e3aea979ea80f0c27b67c87/packages/unistyles/cxx/parser/Parser.cpp#L285-L425), so permanent staleness does not follow. These are source-control-flow observations, not a reproduced native failure or verified on-device recovery. They establish no blanket ban, guaranteed remedy, safe version, or behavior on other releases or web.
 
 **Guidelines:**
 
 - MUST express a closed set of options — a variant, an intent, a size, a boolean state — as variants and compound variants, not as a conditional style array or a chain of dynamic-function arguments.
-- MUST express an open runtime value — a measured dimension, a caller-supplied number — as a dynamic function.
+- MUST express an open runtime value with either a dynamic entry or a separate value composed with the registered style. Keep theme-derived properties in the stylesheet. Place the caller's style after the measured value so it can override the width. Follow [Merging Styles](#merging-styles) for the full array order. A project MAY restrict dynamic functions locally.
 - MUST NOT expect a single style to be both a dynamic function and a variant declaration; pick one per style.
 - MUST call `styles.useVariants(...)` in the component body under the rules of hooks. Variants are ignored entirely when it is never called, which fails silently as "the variant did nothing".
 - MUST declare a `default` option in each variant group so a component with no selection still renders a defined style, and MUST pass `false` explicitly for a boolean variant — `false` and "unset" are not the same.
 - MUST repeat every option key in each style that declares the same variant group, using an empty object where a style has nothing to add, or the group's type becomes a mismatched union.
 - MUST pass only serializable arguments to a dynamic function; they cross into native code.
+
+### Verifying a Measured Style
+
+For example, give the parent a width of 120 and switch from a blue accent to an orange accent. A mounted bar should change to orange at the same width. In a fresh run, a bar first mounted after that switch should already be orange.
+
+**Guidelines:**
+
+- MUST switch between themes with visibly different bar colours while the bar stays mounted. Hold the measured width at a positive value and leave the colour unoverridden so the rendered colour shows whether the registered theme binding updated.
+- MUST check first use separately. In a fresh run, register the stylesheet under the initial theme. Measure a positive parent width while the bar remains unmounted and its entry unused. Switch themes, then mount the bar with that width and check its colour on the first render. With a dynamic entry, even an earlier call with `null` would exercise a different path.
+- MUST check the fallback width before measurement and the measured width afterward. Set a conflicting caller width and resize the parent. Check that the caller still controls the rendered width after remeasurement, then remove the override and check that the latest measurement takes effect.
+- MUST substantiate a claim of native failure or recovery with on-device observations for the consuming project's installed Unistyles version and native target. Record the theme and measurement sequence and the rendered result at the step where failure or recovery is claimed.
 
 ## Resolve Shared Properties Before Selecting Variants
 
@@ -192,11 +235,11 @@ The supplied [3.5.2 Jest mock](https://github.com/jpudysz/react-native-unistyles
 
 ## Parent-Size Styling
 
-There are no container queries here. A component whose layout depends on its own width measures it and feeds the measurement into a dynamic function — the pattern, including the first-render `null` case, is in [fluid-and-responsive.md](./fluid-and-responsive.md).
+Follow the [parent-size example](./fluid-and-responsive.md#parent-size-styling-on-mobile-native) to measure the space the parent gives the component and handle the first-render `null` case.
 
 **Guidelines:**
 
-- MUST use a measured layout with a dynamic function for parent-size-dependent styling, and MUST NOT substitute a screen breakpoint unless the component always spans the screen.
+- MUST NOT substitute a screen breakpoint for the measured parent width unless the component always spans the screen.
 - SHOULD prefer intrinsic layout to measurement wherever it produces the same result, since measurement costs a render pass.
 
 ## Merging Styles
