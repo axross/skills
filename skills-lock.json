@@ -99,7 +99,7 @@
     "react-component-styling": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "20e3b6119d38e3cc57082e102999ff697dffe359e9826c5accfe99c8c7a84a88"
+      "computedHash": "35f66af4e744b57cde99b41cbba5f0ac4d5b1925124a09c1f9cdcb8a181c2679"
     },
     "sentry-instrumentation": {
       "source": "./skills",

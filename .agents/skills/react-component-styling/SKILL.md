@@ -63,7 +63,7 @@ See [fluid-and-responsive.md](./references/fluid-and-responsive.md) for:
 - choosing between viewport units and container units, and why root-level tokens force the viewport
 - tiering a surface against its own container rather than the viewport, and propagating the tier to descendants
 - declaring breakpoints, and what belongs at a breakpoint versus in proportional sizing
-- measuring a parent on mobile native and feeding the measurement into a style
+- measuring the space a parent gives a native component, handling the first layout and preserving caller overrides
 
 ## Adaptive Styling
 
@@ -122,11 +122,11 @@ See [unistyles.md](./references/unistyles.md) for:
 - writing a Unistyles `StyleSheet.create` call versus a narrowly justified React Native constants-only token read
 - configuring native System adaptation versus explicit Light/Dark selection, mutually exclusive adaptive/initial settings, and product-owned fallback policy
 - safe-area-aware styling with the mini runtime
-- choosing between variants and dynamic functions
+- using variants for closed options and either dynamic entries or separately composed values for open runtime inputs
 - resolving simultaneous state facts that compete for one style property
 - checking native/web merge parity when native styles are shared on web
 - verifying combinations and exits with real variants rather than the supplied mock that strips variants
-- parent-size-aware styling from a measured layout
+- checking a measured style across a mounted theme switch, first use after a switch, remeasurement and caller overrides
 - reading the theme outside a stylesheet
 - platform-forked style files, and the navigation-cloning caveat that silently drops styles
 

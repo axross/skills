@@ -100,18 +100,26 @@ import { StyleSheet } from "react-native-unistyles";
 import { breakpoints } from "~/common/constants/style";
 
 export function Card({
-  children,
-}: Readonly<{ children: ReactNode }>): JSX.Element {
+  style,
+  onLayout,
+  ...props
+}: ComponentPropsWithRef<typeof View>): JSX.Element {
   const [width, setWidth] = useState<number | null>(null);
 
-  const onLayout = useCallback((event: LayoutChangeEvent) => {
-    setWidth(event.nativeEvent.layout.width);
-  }, []);
+  const onCardLayout = useCallback(
+    (event: LayoutChangeEvent) => {
+      setWidth(event.nativeEvent.layout.width);
+      onLayout?.(event);
+    },
+    [onLayout],
+  );
 
   return (
-    <View onLayout={onLayout} style={styles.card(width)}>
-      {children}
-    </View>
+    <View
+      onLayout={onCardLayout}
+      style={[styles.card(width), style]}
+      {...props}
+    />
   );
 }
 
@@ -129,7 +137,7 @@ const styles = StyleSheet.create((theme) => ({
 
 **Guidelines:**
 
-- MUST measure the parent with `onLayout` and pass the measurement into a dynamic function when a component's layout depends on its own width; the mini runtime cannot answer this.
+- MUST use `onLayout` to measure the space the parent gives the component when styling requires its dimensions. Pass the measurement to a dynamic entry, as above, or compose a separate measurement-derived style with the registered theme-backed entry. Apply the caller's `style` after the measured style so the caller can override it. See the [two measured bar examples and their verification checks](./unistyles.md#variants-versus-dynamic-functions).
 - MUST render a defined layout before the first measurement arrives — the measurement is `null` on the first pass — rather than rendering nothing or flashing the wrong tier.
 - MUST NOT use a screen breakpoint as a proxy for a component's own width; it is only correct for a component that always spans the screen.
 - SHOULD prefer intrinsic layout (`flex`, `flexWrap`, `gap`) over measurement wherever it produces the same result, since measurement costs a render pass and a state update.
