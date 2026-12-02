@@ -85,8 +85,8 @@ Select guidance from the actual session, not a directory's host name:
 When the maintainer, `@axross`, asks an agent to work on a change in
 `axross/skills`, the following grant covers that change's tracking issue, one
 topic branch and its pull request to `main`. The adoption evidence is the
-maintainer's merge of the pull request closing
-[#824](https://github.com/axross/skills/issues/824). At intake, before relying
+maintainer's merge of [PR #825](https://github.com/axross/skills/pull/825)
+for [issue #824](https://github.com/axross/skills/issues/824). At intake, before relying
 on the grant for an effect, and on resume, read this record on the current
 default branch and verify that a distinguishable human act adopted its current
 text under [Scoped Operation Grants](./skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants).
