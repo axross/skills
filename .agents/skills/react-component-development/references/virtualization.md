@@ -46,12 +46,20 @@ Mobile native inverts the web default: the platform ships virtualized list compo
 - MUST render data-driven, unbounded content in a virtualized list rather than mapping it inside a scroll container.
 - MUST render design-bounded content in a plain scroll container; a virtualized list for a five-row settings group adds recycling machinery for nothing.
 - SHOULD prefer the selected virtualizer's section API when it supports the group's layout and behavior.
-- MAY use typed header and item rows when the selected virtualizer lacks a suitable section API, provided each item retains its group, row keys survive reordering, screen readers encounter each heading before its items, headers stick or scroll as designed, and the virtualizer can recycle each item independently.
+- MAY use typed header and item rows when the selected virtualizer lacks a suitable section API, provided each item retains its group, row keys survive reordering, each header is exposed as an accessibility heading and precedes its items in screen-reader order, headers stick or scroll as designed, and the virtualizer can recycle each item independently.
 - SHOULD derive section grouping inside the list component and memoize it, so a re-render does not rebuild the section array.
 
-For example, a contacts list can emit a header row keyed `header:team-7`, then one item row per contact, each carrying its team ID and keyed by its stable contact ID (such as `item:contact-42`). Expose the team name with the platform's accessibility heading role. In screen-reader order, the last contact in one team is followed by the next team's heading and then its first contact. If the design pins team names, pin only the current header until the next team's header replaces it. Otherwise, let it scroll with the contacts.
+**Example — typed rows in a contacts list**
 
-A bold team name rendered as ordinary text looks like a header, but a screen reader's heading navigation skips it. Putting every contact in a team inside one virtualized cell also loses per-contact recycling: the whole team mounts as a unit. Measure scrolling or rendering on representative group sizes before claiming either list representation is faster.
+> A contacts list can emit a header row keyed `header:team-7`, then one item row per contact, each carrying its team ID and keyed by its stable contact ID (such as `item:contact-42`). Expose the team name with the platform's accessibility heading role. In screen-reader order, the last contact in one team is followed by the next team's heading and then its first contact. If the design pins team names, pin only the current header until the next team's header replaces it. Otherwise, let it scroll with the contacts.
+
+**Counterexamples**
+
+> A bold team name rendered as ordinary text looks like a header, but a screen reader's heading navigation skips it.
+
+> Putting every contact in a team inside one virtualized cell also loses per-contact recycling: the whole team mounts as a unit.
+
+Measure scrolling or rendering on representative group sizes before claiming either list representation is faster.
 
 ### Choosing a Mobile List Component
 
