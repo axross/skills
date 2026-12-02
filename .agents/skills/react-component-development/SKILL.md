@@ -10,11 +10,11 @@ Use this capability whenever you write, review, or refactor a React component. I
 
 It does **not** own how a component looks. Design tokens, colour, typography, spacing, themes, container and media queries, adaptive rules, and the stylesheet's internal structure belong to a React component styling capability. The one place the two touch is the styling **prop** — a component's `className` or `style` is part of its props contract — so [styling-props.md](./references/styling-props.md) states that contract in full and marks itself as a deliberate twin of the styling capability's equivalent section.
 
-Two further boundaries keep this skill portable:
+The following boundaries keep this skill portable:
 
 - **Server-state libraries are out of scope.** How queries, mutations, cache keys, and invalidation are organized follows the host project's own server-state conventions, or a TanStack Query development capability where the project uses that library. This skill stops at the boundary: a component consumes server state, it does not fetch.
 - **Framework specifics are out of scope.** React Server Components, `"use client"`, Suspense streaming, framework caching directives, navigator wiring, and native-module concerns follow the host project's own framework conventions; safe-area styling belongs to the styling capability above.
-- **Semantics and keyboard behaviour are out of scope.** Which element carries which role, what an accessible name says, and how focus moves belong to a high-fidelity UI design capability. This skill states only what follows for a test hook (see [testability.md](./references/testability.md)).
+- **Semantics and keyboard behaviour follow the design.** The high-fidelity UI design capability specifies the role and accessible name of each control, which artwork is decorative, and how focus moves. [Composition](./references/composition.md#icon-components) shows how to apply the specified role and name to the control and hide decorative artwork from assistive technology. [Testability](./references/testability.md) covers the implications for test hooks.
 
 **The host project's existing convention always wins.** Every rule here names a default for a project that has not decided yet. Where the surrounding codebase, its linter, or its formatter already answers a question — barrel files, export syntax, `readonly` style, the styling mechanism, the virtualization library — match what is there and do not migrate the codebase toward this skill as a side effect of an unrelated change.
 

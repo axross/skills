@@ -231,7 +231,7 @@ Building a variant, prop, or slot no current consumer uses is prohibited by the 
 
 ## Icon Components
 
-A control with a fixed icon imports its drawing directly. When the caller chooses an icon, the control owns the slot's size, tint, and accessibility semantics. Its public API can accept a component or a typed rendering callback.
+A control with a fixed icon imports its drawing directly. When the caller chooses an icon, the control sets the slot's size and tint and applies the accessibility semantics specified by the design. Its public API can accept a component or a typed rendering callback.
 
 A **component-valued slot** fits a drawing that already accepts the slot props. The caller passes the component (for example, `icon={BookmarkIcon}`), and the control renders it as an element:
 
@@ -261,7 +261,7 @@ export function MenuItem({
 }
 ```
 
-A **callback slot** fits a caller that needs to bind additional drawing props or supply custom artwork. The control invokes the callback with the same appearance contract. Here the icon-only button takes its accessible name from the action label and hides the decorative subtree from assistive technology on iOS and Android:
+A **callback slot** fits a caller that needs to bind additional drawing props or supply custom artwork. The control invokes the callback with the same appearance contract. Here the icon-only button exposes the specified role and action label. Its wrapper hides the decorative subtree with `accessibilityElementsHidden` on iOS and `importantForAccessibility="no-hide-descendants"` on Android. See React Native’s [role](https://reactnative.dev/docs/accessibility#role), [aria-label](https://reactnative.dev/docs/accessibility#aria-label), [accessibilityElementsHidden](https://reactnative.dev/docs/accessibility#accessibilityelementshidden-ios), and [importantForAccessibility](https://reactnative.dev/docs/accessibility#importantforaccessibility-android) documentation.
 
 ```tsx
 export function IconButton({
@@ -337,7 +337,7 @@ A caller with custom artwork adapts its drawing props through the same slot:
 />
 ```
 
-Apply the project's accessibility guidance to the control. In these examples the drawing is decorative and the control supplies its label independently of the artwork.
+In these examples the design identifies the artwork as decorative. The control hides it from assistive technology and supplies its label independently of the drawing.
 
 Direct drawing imports let a bundler omit unused drawings when the module layout supports tree shaking. Dynamic lookup in a registry can retain every drawing it references. A finite key type checks names at compile time and has no effect on bundle size.
 
