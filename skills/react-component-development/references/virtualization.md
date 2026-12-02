@@ -46,7 +46,12 @@ Mobile native inverts the web default: the platform ships virtualized list compo
 - MUST render data-driven, unbounded content in a virtualized list rather than mapping it inside a scroll container.
 - MUST render design-bounded content in a plain scroll container; a virtualized list for a five-row settings group adds recycling machinery for nothing.
 - SHOULD prefer the selected virtualizer's section API when it supports the group's layout and behavior.
-- MAY use typed header and item rows when the selected virtualizer lacks a suitable section API, provided each item retains its group, row keys survive reordering, each header is exposed as an accessibility heading and precedes its items in screen-reader order, headers stick or scroll as designed, and the virtualizer can recycle each item independently.
+- MAY use typed header and item rows when the selected virtualizer lacks a suitable section API and all of the following hold:
+  - Each item retains its group association.
+  - Header and item keys stay stable when rows are reordered.
+  - Screen readers recognize each header as a heading and encounter it before its items.
+  - Headers stick or scroll with their items as the design requires.
+  - The virtualizer can recycle each item independently.
 - SHOULD derive section grouping inside the list component and memoize it, so a re-render does not rebuild the section array.
 
 **Example — typed rows in a contacts list**
