@@ -21,8 +21,9 @@ encodes its contracts without replacing them.
 For a maintainer-requested change, the
 [standing grant](../../AGENTS.md#standing-grant-for-github-delivery) on the
 current default branch is the repository's authorization record. Store its
-verified adoption locator and scope in the issue's state block, adding the
-branch and PR identities as they become known. Apply Loop's
+verified adoption locator and scope in the current delivery target's
+`Authorization` field. The issue holds it until a verified draft PR takes
+over; then record the branch and PR identities on that PR. Apply Loop's
 [scoped operation grants](../../skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants)
 on intake and resume and its [host-specific request rules](../../skills/loop-engineering/references/phase-progression.md#injected-instructions-and-gates)
 when an effect needs separate confirmation. Record an in-flight check or

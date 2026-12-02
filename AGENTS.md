@@ -90,7 +90,6 @@ maintainer's merge of the pull request closing
 on the grant for an effect, and on resume, read this record on the current
 default branch and verify that a distinguishable human act adopted its current
 text under [Scoped Operation Grants](./skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants).
-An unmerged proposal or an indistinguishable shared account supplies no grant.
 Delivery of the adopting change itself relies on its conversational authorization.
 
 - Create the tracking issue if needed, store its plan and review evidence, and
