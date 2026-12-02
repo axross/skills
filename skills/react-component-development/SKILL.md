@@ -31,7 +31,7 @@ See [composition.md](./references/composition.md) for:
 - separating primitive components from domain-specific ones, and promoting a repeated pattern
 - placing a domain-neutral UI component in a design-system tier the project declares, whatever its consumer count, and keeping a feature-specific wrapper with its feature
 - letting a child used only by its owner, with a responsibility of its own, live in a sibling file
-- accepting an icon as a prop rather than a glyph name
+- choosing a component or callback for a control’s icon slot and a closed glyph selector for a drawing renderer
 
 ## Props Contract
 

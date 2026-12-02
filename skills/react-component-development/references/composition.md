@@ -279,7 +279,7 @@ export function IconButton({
   | "accessibilityLabelledBy"
 > & {
   label: string;
-  renderIcon: (appearance: IconAppearance) => ReactNode;
+  renderIcon: (appearance: IconAppearance) => ReactElement | null;
 }): JSX.Element {
   // The button owns the role and name. Set them after forwarded props.
   return (
