@@ -1,12 +1,10 @@
 # Protected Markdownlint Execution
 
 Use the bundled `scripts/markdownlint/` package for actual YAML frontmatter
-and AS001–AS010 format checks, alongside standard Markdown rules. The body
-rules cover titles, RFC declarations, labels, Guidelines, section anatomy,
-reference routing and Good/Bad example containers. They do **not** replace the three
-structure validators in [audit-checklist.md](./audit-checklist.md), their
-shared/report responsibilities, or the separate network link-freshness audit.
-A mechanical pass does not certify semantic quality or complete skill conformance.
+checks, document anatomy, fence closure, local links and reference inventory.
+The protected workflow runs AS001–AS013 alongside standard Markdown rules.
+The [audit checklist](./audit-checklist.md) covers the remaining structure
+validators, reports and network link-freshness audit.
 
 ## Install the bundled package
 
@@ -56,7 +54,7 @@ skill directory. No `node_modules` belongs in the distributed skill.
 The CLI accepts repeatable `--skill DIR` for individual skills and
 `--collection DIR` for collections. Every immediate directory in a collection,
 including directory symlinks, requires a readable `SKILL.md`. It recursively
-includes `references/**/*.md`; nested references stay visible for later rules.
+includes `references/**/*.md`; AS013 checks every discovered reference for flat placement.
 Empty collections, zero selected documents, missing parents, invalid UTF-8,
 read failures and reference-directory cycles fail preflight.
 
@@ -73,11 +71,9 @@ preflight before that selection. A file within their inventory retains its
 skill/reference kind; an unrelated file receives standard checks only.
 `--rule AS001` selects a focused custom-rule set. Both options label the run
 `partial`, never complete skill validation. `W1-full` means all selected root
-documents and mandatory AS001–AS010 plus the configured standard checks, not all
-epic or structural requirements. This historical scope name remains compatible
-with W1 consumers; inspect the actual rule IDs and audit scope instead of inferring
-coverage from its name. Output lists roots, document identities, rule scope,
-missing-Guidelines audit status
+documents, the mandatory AS001–AS013 rules and the configured standard checks.
+The existing structure gates still cover additional requirements. Output lists
+roots, document identities, selected rule IDs, missing-Guidelines audit status
 and the aggregate exit for completed runs. Infrastructure failures emit
 diagnostics without a completion summary or `Checked` claims.
 
@@ -111,7 +107,7 @@ object. This checks the existing object shape, not a separate deep schema.
 The helper deliberately does not inherit parent/local CLI2 configuration,
 globs, ignores, fixes or plugins. The mandatory custom pass hides configuration
 discovery, supplies its rules directly, disables inline configuration and
-frontmatter removal, and forces AS001–AS010 on at error severity. A standard
+frontmatter removal, and runs the selected mandatory rules at error severity. A standard
 config setting `AS001: false`, an inline disable, or an inherited ignore cannot
 suppress those mandatory checks. No document is auto-fixed.
 
@@ -428,3 +424,73 @@ thematic break's routing-boundary role is unchanged.
 These rules do not implement advisory AS201–AS203, retire legacy CLIs or migrate
 consumer gates. Existing corpus differences are migration evidence, not automatic
 permission to rewrite sibling skills or claim semantic conformance.
+
+## Interpret AS011–AS013
+
+The [audit checklist](./audit-checklist.md) covers local paths, targets and
+parent links. [Progressive disclosure](./progressive-disclosure.md) explains
+the flat reference layout and leading-dot link convention.
+
+**AS011 checks file paths.** In skill and reference bodies, write a local file
+link with an explicit `./` or `../` prefix. Both the resolved path and its
+symlink target must lie inside the owning skill directory. This also applies to
+links to scripts and images used as ordinary link destinations. For a
+non-Markdown destination only the boundary is checked, so a passing link
+does not establish that the payload exists. URI and protocol-relative links
+are skipped. The checker uses links parsed from Markdown, including used
+reference definitions. Code, comments, HTML attributes, unused definitions
+and text in a link title do not supply file destinations.
+
+**AS012 checks Markdown targets and fragments.** A link to a `.md` file requires
+a readable UTF-8 file with the exact directory and filename spelling. In a
+searchable directory that cannot be listed, the checker uses metadata lookups
+to verify spelling. An ambiguous spelling produces an AS012 finding.
+Only directly linked targets are captured. A target
+outside the declared inventory can supply headings without becoming a lint
+input or contributing further links. A rejected path produces an AS011 finding.
+An unavailable local Markdown target produces an AS012 availability finding,
+even when the destination also names a fragment.
+
+| Destination form                                          | Fragment lookup                                                                                                                                                                                                                                             |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `#topic`                                                  | Protected native MD051 on the captured document, including its HTML/custom anchors and line-number and top-of-file exceptions. Skill and reference inputs report these failures once under AS012. Unrelated Markdown follows the configured standard MD051. |
+| `./topic.md#topic`, `./SKILL.md#topic`, `?view=raw#topic` | Heading lookup in the named document (or current document for a query alone). An empty fragment checks only the target.                                                                                                                                     |
+
+File-qualified lookup splits the fragment and query before percent-decoding.
+Thus `./file%23one.md?raw#install` checks the heading `install` in
+`file#one.md`. Decode the path and fragment once each. Malformed UTF-8
+escapes in the path produce AS011 and those in a qualified Markdown fragment
+produce AS012. Native MD051 keeps its own comparison for bare fragments.
+
+For a file-qualified fragment, the checker uses rendered text and inline code
+in ATX and setext headings, including headings inside a list or blockquote.
+It lowercases heading text, keeps Unicode letters, numbers and marks, ASCII
+spaces, hyphens and underscores, and replaces each space with a hyphen.
+Collisions take the next unused numeric suffix. Comparison is case-sensitive
+and preserves Unicode normalization. HTML anchor attributes, images and
+headings shown in code examples do not generate slugs.
+
+**AS013 checks reference inventory.** Put each reference directly under
+`references/` and link to it from the owning `SKILL.md`. A parent can use an
+inline or reference-style link. An example in a code fence, an HTML comment
+or an unused definition leaves the file orphaned. A real parent link with a
+bad prefix or fragment still establishes reachability. A link to a nested
+reference still produces a layout finding.
+
+`context.declared` maps absolute paths to all declared parent and reference
+snapshots. `context.targets` maps accepted direct Markdown paths to their
+captured `bytes`, `raw` text and heading `anchors` set, or an `error` for
+an unavailable target.
+
+For extensions, `context.inventory` is a Map keyed by absolute reference
+path. Its entries expose `path`, `parentPath`, `flat` and `reachable`.
+A focused run retains the captured parent and full inventory while reporting
+only selected documents. Different inventory paths keep separate entries
+when they resolve to the same file.
+
+AS013 checks placement and parent reachability. AS007 checks the shape of the
+route, and AS008 checks for attached normative content. A real link in a
+malformed route still counts toward reachability. The repository-wide link
+checker also covers other Markdown and can report literal links in an
+unclosed comment. The protected rules follow the Markdown parser for those
+comments. Neither file validation nor heading lookup checks external URLs.

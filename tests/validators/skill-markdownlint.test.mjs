@@ -14,9 +14,10 @@ import { repoPath, runScript, SCRIPTS } from "../helpers/run.mjs";
 const CLI = "skills/agent-skill-authoring/scripts/markdownlint/cli.mjs";
 const NO_STANDARD = { default: false };
 const W1_ONLY = { standardConfig: NO_STANDARD, rules: ["AS001", "AS010"] };
-const ALL_RULES = Array.from({ length: 10 }, (_, index) => `AS${String(index + 1).padStart(3, "0")}`);
+const ALL_RULES = Array.from({ length: 13 }, (_, index) => `AS${String(index + 1).padStart(3, "0")}`);
 const COMPACT = "The RFC 2119 keywords in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).";
 const W2_BODY = `# Probe Skill\n\n${COMPACT}\n\n## Rules\n\nA demonstration of the rule.\n\n**Guidelines:**\n\n- SHALL preserve output.\n`;
+const FOUNDATION_AND_LINKS = ["AS001", "AS010", "AS011", "AS012", "AS013"];
 
 /** keep deliberately minimal W1 fixtures focused through the public partial-selection contract. */
 async function check(options) {
@@ -181,12 +182,16 @@ describe("AS010", () => {
   });
 
   it("checks nested references without interpreting fenced frontmatter examples as document metadata", async () => {
-    const dir = await writeSkill(await tempDir(), "probe-skill");
+    const dir = await writeSkill(await tempDir(), "probe-skill", { body: "[nested](./references/nested/detail.md)\n" });
     const path = await writeFileIn(dir, "references/nested/detail.md", "# Detail\n\n> ~~~\n>");
-    const result = await runValidation(await createContext({ skills: [dir] }), W1_ONLY);
+    const result = await runValidation(await createContext({ skills: [dir] }), { standardConfig: NO_STANDARD, rules: FOUNDATION_AND_LINKS });
     expect(result.code).toBe(1);
     expect(result.documents).toContain(path);
-    expect(result.findings).toEqual([expect.objectContaining({ ruleNames: ["AS010"], lineNumber: 3 })]);
+    expect(result.findings).toEqual(expect.arrayContaining([
+      expect.objectContaining({ path, ruleNames: ["AS010"], lineNumber: 3 }),
+      expect.objectContaining({ path, ruleNames: ["AS013"] }),
+    ]));
+    expect(result.findings).toHaveLength(2);
   });
 });
 
@@ -206,7 +211,7 @@ describe("explicit context and protected execution", () => {
 
   it("discovers symlinked collection directories and every nested reference", async () => {
     const root = await tempDir();
-    const dir = await writeSkill(root, "probe-skill", { body: W2_BODY });
+    const dir = await writeSkill(root, "probe-skill", { body: W2_BODY + "\nFurther reading: [nested](./references/nested/detail.md)\n" });
     await writeFileIn(dir, "references/nested/detail.md", "# Detail\n");
     const collection = join(root, "collection");
     await mkdir(collection);
@@ -214,12 +219,12 @@ describe("explicit context and protected execution", () => {
     const context = await createContext({ collections: [collection] });
     expect(context.documents.size).toBe(2);
     const result = await runValidation(context, { standardConfig: NO_STANDARD });
-    expect(result).toMatchObject({ code: 0, scope: "W1-full", findings: [], failures: [] });
+    expect(result).toMatchObject({ code: 1, scope: "W1-full", findings: [{ path: join(collection, "probe-skill/references/nested/detail.md"), ruleNames: ["AS013"] }], failures: [] });
   });
 
   it.each(["SKILL.md", "references/detail.md"])("keeps declared applicability when focused %s uses a symlink target path", async (file) => {
     const root = await tempDir();
-    const dir = await writeSkill(root, "probe-skill", { frontmatter: { name: "other-name" }, body: "> ```\n>" });
+    const dir = await writeSkill(root, "probe-skill", { frontmatter: { name: "other-name" }, body: "[detail](./references/detail.md)\n\n> ```\n>" });
     await writeFileIn(dir, "references/detail.md", "# Detail\n\n> ```\n>");
     const collection = join(root, "collection");
     await mkdir(collection);
@@ -246,7 +251,7 @@ describe("explicit context and protected execution", () => {
     await mkdir(collection);
     const declared = join(collection, "a-skill");
     await symlink(actual, declared);
-    const later = await writeSkill(collection, "z-skill");
+    const later = await writeSkill(collection, "z-skill", { body: "[borrowed](./references/borrowed.md)\n" });
     await mkdir(join(later, "references"));
     const borrowed = join(later, "references/borrowed.md");
     await symlink(join(actual, "SKILL.md"), borrowed);
@@ -336,7 +341,7 @@ describe("explicit context and protected execution", () => {
 
   it("follows internal reference directory links relative to a canonical aliased skill root", async () => {
     const root = await tempDir();
-    const actual = await writeSkill(root, "probe-skill", { body: W2_BODY });
+    const actual = await writeSkill(root, "probe-skill", { body: W2_BODY + "\nFurther reading: [nested](./references/internal/nested/detail.md)\n" });
     await writeFileIn(actual, "assets/nested/detail.md", "# Detail\n\n> ```\n>");
     await mkdir(join(actual, "references"));
     await symlink(join(actual, "assets"), join(actual, "references/internal"));
@@ -350,7 +355,7 @@ describe("explicit context and protected execution", () => {
     expect(context.documents.get(reference).kind).toBe("reference");
     const result = await runValidation(context, { standardConfig: NO_STANDARD });
     expect(result).toMatchObject({ code: 1, failures: [] });
-    expect(result.findings.map((finding) => finding.ruleNames[0])).toEqual(["AS010"]);
+    expect(result.findings.map((finding) => finding.ruleNames[0]).sort()).toEqual(["AS010", "AS013"]);
     const config = await writeFileIn(root, "standard.json", JSON.stringify(NO_STANDARD));
     const processResult = runScript(CLI, ["--skill", declared, "--config", config]);
     expect(processResult.code).toBe(1);
@@ -424,7 +429,7 @@ describe("explicit context and protected execution", () => {
 
   it("preserves a POSIX literal-backslash filename through actual CLI2 and CLI findings", async () => {
     const root = await tempDir();
-    const dir = await writeSkill(root, "probe-skill", { body: W2_BODY });
+    const dir = await writeSkill(root, "probe-skill", { body: W2_BODY + "\nFurther reading: [file](./references/back%5Cslash.md)\n" });
     const path = await writeFileIn(dir, "references/back\\slash.md", "# Detail \n\n~~~\n");
     const standardConfig = { default: false, MD009: true };
     const result = await runValidation(await createContext({ skills: [dir] }), { standardConfig });
@@ -490,10 +495,10 @@ describe("explicit context and protected execution", () => {
 
   it("checks the source skill corpus without substituting for its existing repository gates", async () => {
     const context = await createContext({ collections: [repoPath("skills")] });
-    const result = await runValidation(context, W1_ONLY);
+    const result = await runValidation(context, { standardConfig: NO_STANDARD, rules: FOUNDATION_AND_LINKS });
     expect(result).toMatchObject({ code: 0, scope: "partial", findings: [], failures: [] });
     expect(result.documents.length).toBeGreaterThan(context.skillDirs.length);
-    expect(result.rules).toEqual(["AS001", "AS010"]);
+    expect(result.rules).toEqual(FOUNDATION_AND_LINKS);
   });
 
   it("checks the single visible H1 in the Scheduler glossary on each distribution path", async () => {
@@ -599,7 +604,7 @@ describe("explicit context and protected execution", () => {
     expect(packed.status, packed.stderr).toBe(0);
     expect(packed.stderr).toContain("fixture npm advisory");
     const archive = JSON.parse(packed.stdout)[0];
-    expect(archive.files.map((file) => file.path).sort()).toEqual(["body.mjs", "cli.mjs", "context.mjs", "package.json", "rules.mjs", "run.mjs"]);
+    expect(archive.files.map((file) => file.path).sort()).toEqual(["body.mjs", "cli.mjs", "context.mjs", "links.mjs", "package.json", "rules.mjs", "run.mjs"]);
     const consumer = join(root, "consumer");
     await mkdir(consumer);
     const manifest = { private: true, type: "module", dependencies: { "agent-skill-markdownlint": `file:${join(root, archive.filename)}` } };
@@ -675,6 +680,8 @@ describe("explicit context and protected execution", () => {
     ];
     const entry = distribution === "packed" ? cli : join(packageDir, "cli.mjs");
     for (const [id, body] of violations) {
+      if (body.includes("./references/topic.md")) await writeFileIn(dir, "references/topic.md", "# Topic\n");
+      else await rm(join(dir, "references/topic.md"), { force: true });
       await writeFile(join(dir, "SKILL.md"), `---\nname: probe-skill\ndescription: text\n---\n<!-- markdownlint-disable ${ALL_RULES.join(" ")} -->\n${body}`);
       const violation = spawnSync(process.execPath, [...permissions, entry, "--skill", dir, "--config", config], { cwd: consumer, encoding: "utf8" });
       expect({ status: violation.status, stderr: violation.stderr }, id).toEqual({ status: 1, stderr: "" });
@@ -695,6 +702,8 @@ describe("explicit context and protected execution", () => {
       "# Probe Skill\n\n**![Good Example:](diagram.svg)**\n\nFirst caption.\n\nSecond caption.\n",
       W2_BODY + "\n> Independent rationale.\n\n- descriptive item\n",
     ]) {
+      if (body.includes("./references/topic.md")) await writeFileIn(dir, "references/topic.md", "# Topic\n");
+      else await rm(join(dir, "references/topic.md"), { force: true });
       await writeFile(join(dir, "SKILL.md"), `---\nname: probe-skill\ndescription: text\n---\n${body}`.replaceAll("\n", "\r\n"));
       const control = spawnSync(process.execPath, [...permissions, entry, "--skill", dir, "--config", config], { cwd: consumer, encoding: "utf8" });
       expect({ status: control.status, stderr: control.stderr }).toEqual({ status: 0, stderr: "" });
@@ -727,11 +736,11 @@ describe("explicit context and protected execution", () => {
     expect({ status: audit.status, stderr: audit.stderr }).toEqual({ status: 1, stderr: "" });
     expect(audit.stdout).toMatch(/error AS006/);
     expect(audit.stdout).toContain("missing-Guidelines audit: enabled");
-    await writeFile(join(dir, "SKILL.md"), "---\nname: other-name\ndescription: text\n---\n> ```\n>");
-    const failed = spawnSync(process.execPath, [...permissions, cli, "--skill", dir, "--config", config], { cwd: consumer, encoding: "utf8" });
+    await writeFile(join(dir, "SKILL.md"), "---\nname: other-name\ndescription: text\n---\n[implicit](bad.md) [missing](./absent.md) [remote](https://example.invalid/)\n\n> ```\n>");
+    await writeFileIn(dir, "references/orphan.md", "# Orphan\n");
+    const failed = spawnSync(process.execPath, [...permissions, entry, "--skill", dir, "--config", config], { cwd: consumer, encoding: "utf8" });
     expect(failed.status).toBe(1);
-    expect(failed.stdout).toMatch(/AS001/);
-    expect(failed.stdout).toMatch(/AS010/);
+    for (const id of FOUNDATION_AND_LINKS) expect(failed.stdout).toContain(`error ${id}`);
     const exports = spawnSync(process.execPath, [...permissions, "--input-type=module", "-e", `
       import {createRules,createConfiguration} from 'agent-skill-markdownlint';
       import {createContext} from 'agent-skill-markdownlint/context';
@@ -754,6 +763,6 @@ describe("explicit context and protected execution", () => {
       console.log(createRules(context).map(r=>r.names[0]),createConfiguration(context).noInlineConfig,advisory.code,failed.code);
     `, dir], { cwd: consumer, encoding: "utf8" });
     expect({ status: exports.status, stderr: exports.stderr }).toEqual({ status: 0, stderr: "" });
-    expect(exports.stdout).toMatch(/AS001[\s\S]*AS009[\s\S]*AS010[\s\S]*true 0 2/);
+    expect(exports.stdout).toMatch(/AS001[\s\S]*AS009[\s\S]*AS010[\s\S]*AS011[\s\S]*AS012[\s\S]*AS013[\s\S]*true 0 2/);
   }, 30000);
 });

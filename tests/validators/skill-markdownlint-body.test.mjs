@@ -704,6 +704,33 @@ describe("body rule integration", () => {
     expect(result.findings.map(f => f.ruleNames[0])).toEqual(['AS004', 'AS004']);
   });
 
+  it("keeps routing shape, attached directives and reference inventory distinct across full and focused runs", async () => {
+    const body = [
+      "# Fixture Skill", "", COMPACT, "",
+      "## Malformed route", "", "Read [topic.md](./references/topic.md) for:", "", "- a condition", "",
+      "## Attached directive", "", "See [other.md](./references/other.md) when:", "", "- MUST preserve output.", "",
+      "## Extra rules", "", "Rationale.", "", "- SHALL preserve output.", "",
+    ].join("\n");
+    const dir = await writeSkill(await tempDir(), "fixture-skill", {
+      body, references: { "topic.md": "# Topic\n", "other.md": "# Other\n" },
+    });
+    const orphan = await writeFileIn(dir, "references/nested/orphan.md", "# Orphan\n");
+    const parent = join(dir, "SKILL.md");
+    const standardConfig = { default: false };
+    const context = await createContext({ skills: [dir] });
+    const result = await runValidation(context, { standardConfig });
+    expect(result).toMatchObject({ code: 1, scope: "W1-full", failures: [], auditMissingGuidelines: false });
+    expect(result.findings.map(f => [f.path, f.ruleNames[0]]).sort()).toEqual([
+      [parent, "AS007"], [parent, "AS008"], [orphan, "AS013"], [orphan, "AS013"],
+    ].sort());
+    const focused = await createContext({ skills: [dir], files: [parent, join(dir, "references/topic.md")] });
+    const audit = await runValidation(focused, {
+      standardConfig, rules: ["AS006", "AS013"], ruleConfig: { AS006: { auditMissingGuidelines: true } },
+    });
+    expect(audit).toMatchObject({ code: 1, scope: "partial", failures: [], auditMissingGuidelines: true });
+    expect(audit.findings).toEqual([expect.objectContaining({ path: parent, ruleNames: ["AS006"] })]);
+  });
+
   it("keeps standard diagnostic ownership without custom duplicates", async () => {
     const body = `# Fixture Skill\n\n${COMPACT}\n\n${RULE_SECTION}\n# Another Title\n\n**Guidelines**\n\n__Example:__\n`;
     const result = await check("AS004", body, { standardConfig: { default: false, MD025: true, MD036: true, MD050: true } });
@@ -722,7 +749,7 @@ describe("body rule integration", () => {
       expect.objectContaining({ ruleNames: ["AS002"], severity: "error" }),
       expect.objectContaining({ ruleNames: ["AS004"], severity: "error" }),
     ]));
-    expect(result.rules).toEqual(Array.from({ length: 10 }, (_, i) => "AS" + String(i + 1).padStart(3, "0")));
+    expect(result.rules).toEqual(Array.from({ length: 13 }, (_, i) => "AS" + String(i + 1).padStart(3, "0")));
     const config = await writeFileIn(root, "standard.json", '{"default":false}');
     const cli = runScript(CLI, ["--skill", dir, "--config", config, "--audit-missing-guidelines"]);
     expect(cli.code).toBe(1);

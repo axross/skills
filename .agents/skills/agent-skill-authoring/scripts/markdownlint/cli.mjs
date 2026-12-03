@@ -12,7 +12,7 @@ const HELP = `agent-skill-markdownlint --skill DIR | --collection DIR [options]
   --audit-missing-guidelines  opt-in AS006 audit of explicit unlabelled RFC-keyword lists
   --help              show usage
 Exits: 0 including advisories; 1 violations; 2 input/config/runtime/coverage failure.
-W1-full covers AS001–AS010 and standard checks, not all epic requirements or semantic quality.
+W1-full covers AS001–AS013 and standard checks, not all epic requirements or semantic quality.
 `;
 
 try {

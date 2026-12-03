@@ -56,16 +56,15 @@ This table, with the one-row table of a non-gate command that follows it, is the
 authoritative list of the repository's commands, for human contributors and
 agents alike.
 
-The additional protected workflow uses CLI2 0.23.3/markdownlint 0.41.1 and the private
+The protected skill checks use CLI2 0.23.3/markdownlint 0.41.1 and the private
 bundled package described in
 [Protected Markdownlint Execution](../../skills/agent-skill-authoring/references/markdownlint-execution.md).
-Its AS001–AS010 checks and raw-source/preflight tests run in the fixture suite;
-they do not replace the existing repository lint or structure gates. Standard
-configuration for this helper is explicit, not inherited from CLI2 config.
-The compatible `W1-full` scope name does not mean complete epic conformance;
-actual rule IDs and the opt-in missing-Guidelines audit status describe coverage.
-`npm test -- tests/validators/skill-markdownlint` runs its targeted
-regressions, including the copied/tarball distribution in a clean offline
+AS001–AS013 run in the fixture suite. The existing repository lint and structure
+gates remain active. The helper takes an explicit standard-rule configuration.
+Its output lists the selected rule IDs and the opt-in missing-Guidelines audit
+status alongside the historical `W1-full` scope name.
+`npm test -- tests/validators/skill-markdownlint` runs the body, link, execution
+and path-identity regressions, including the copied/tarball distribution in a clean offline
 consumer using the locked runtime dependency graph. Repository dependency
 acquisition must have populated the npm tarball cache; cached registry metadata
 is not required.
@@ -106,7 +105,7 @@ node skills/agent-skill-authoring/scripts/check-skill-body.mjs --help
 node skills/agent-skill-authoring/scripts/check-skill-references.mjs --help
 node skills/agent-skill-management/scripts/check-installed-copies.mjs skills .claude/skills
 
-# AS001–AS010 workflow; not a substitute for the three structure checks above:
+# AS001–AS013 workflow; not a substitute for the three structure checks above:
 node skills/agent-skill-authoring/scripts/markdownlint/cli.mjs --help
 # All standard rules default on; use --config for an explicit JSON rule object:
 node skills/agent-skill-authoring/scripts/markdownlint/cli.mjs --collection skills
