@@ -11,7 +11,7 @@ const HELP = `agent-skill-markdownlint --skill DIR | --collection DIR [options]
   --config FILE       explicit JSON standard-rule configuration; no automatic inheritance
   --help              show usage
 Exits: 0 including advisories; 1 violations; 2 input/config/runtime/coverage failure.
-W1-full covers AS001/AS010 and standard checks, not all skill structure requirements.
+W1-full covers AS001, AS010–AS013 and standard checks, not all skill structure requirements.
 `;
 
 try {

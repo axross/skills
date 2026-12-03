@@ -1,7 +1,7 @@
-import { readFile, readdir, realpath, stat } from "node:fs/promises";
+import { lstat, readFile, readdir, realpath, stat } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
-import MarkdownIt from "markdown-it";
+import { captureLinkContext, createParser } from "./links.mjs";
 
 /** split only a leading, explicitly closed YAML block, retaining original offsets. */
 function frontmatter(raw) {
@@ -39,21 +39,33 @@ export async function createContext({ skills = [], collections = [], files = [] 
   }
   const documents = new Map();
   const identities = new Map();
-  const parser = new MarkdownIt({ html: true });
+  const parser = createParser();
+  const canonicalRoots = new Map();
+  const snapshots = new Map();
+  async function readSnapshot(identity) {
+    if (!snapshots.has(identity)) {
+      snapshots.set(identity, readFile(identity).then((bytes) => ({
+        bytes, raw: new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes),
+      })));
+    }
+    return snapshots.get(identity);
+  }
+  function parseBody(body) {
+    const normalized = body.replace(/\r\n?/g, "\n");
+    return parser.parse(normalized.endsWith("\n") ? normalized : `${normalized}\n`, {});
+  }
 
   /** capture the bytes once; the parser-only newline prevents loss of empty final container lines. */
   async function add(path, kind, skillDir) {
     if (documents.has(path)) return;
     const identity = await realpath(path);
-    const bytes = await readFile(path);
-    const raw = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+    const { bytes, raw } = await readSnapshot(identity);
     const block = kind === "skill" ? frontmatter(raw) : null;
-    const body = block?.body ?? raw;
-    const normalized = body.replace(/\r\n?/g, "\n");
+
     documents.set(path, {
       path, kind, skillDir, raw, bytes, frontmatter: block,
       bodyOffset: block?.bodyOffset ?? 0,
-      tokens: parser.parse(normalized.endsWith("\n") ? normalized : `${normalized}\n`, {}),
+      tokens: parseBody(block?.body ?? raw),
     });
     if (!identities.has(identity) || kind === "skill") identities.set(identity, path);
   }
@@ -77,16 +89,19 @@ export async function createContext({ skills = [], collections = [], files = [] 
 
   for (const dir of skillDirs) {
     if (!(await stat(dir)).isDirectory()) throw new Error(`Not a skill directory: ${dir}`);
+    canonicalRoots.set(dir, await realpath(dir));
     await add(join(dir, "SKILL.md"), "skill", dir);
     const refDir = join(dir, "references");
     let info;
-    try { info = await stat(refDir); }
+    try { info = await lstat(refDir); }
     catch (error) { if (error.code !== "ENOENT") throw error; }
     if (info) {
+      if (info.isSymbolicLink()) info = await stat(refDir);
       if (!info.isDirectory()) throw new Error(`Not a references directory: ${refDir}`);
-      await references(refDir, dir, await realpath(dir));
+      await references(refDir, dir, canonicalRoots.get(dir));
     }
   }
+  const declared = new Map(documents);
   const selected = [];
   for (const file of files.map(resolvePath)) {
     const path = documents.has(file) ? file : identities.get(await realpath(file)) ?? file;
@@ -100,7 +115,8 @@ export async function createContext({ skills = [], collections = [], files = [] 
     for (const path of documents.keys()) if (!selected.includes(path)) documents.delete(path);
   }
   if (!documents.size) throw new Error("No documents selected; provide explicit skill or collection roots or files.");
-  return { roots, skillDirs: [...skillDirs], documents, partial: selected.length > 0 };
+  const linkContext = await captureLinkContext({ documents, declared, identities, canonicalRoots, readSnapshot, parseBody });
+  return { roots, skillDirs: [...skillDirs], documents, declared, partial: selected.length > 0, ...linkContext };
 }
 
 const resolvePath = (path) => resolve(path);

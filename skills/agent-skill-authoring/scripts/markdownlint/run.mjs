@@ -25,7 +25,7 @@ function protectedFilesystem() {
 /**
  * execute standard and protected custom checks against one explicit snapshot set.
  * exits: 0 including advisories, 1 for violations, 2 for infrastructure/coverage failure.
- * additional custom rules and ruleConfig extend execution; mandatory AS001/AS010 stay enabled at error severity.
+ * additional custom rules and ruleConfig extend execution; bundled mandatory rules stay enabled at error severity.
  * @returns {Promise<{code:number, scope:string, roots:string[], documents:string[], rules:string[], findings:object[], failures:string[]}>}
  */
 export async function runValidation(context, { standardConfig = { default: true }, additionalRules = [], ruleConfig = {}, rules: selectedRules } = {}) {
@@ -47,12 +47,22 @@ export async function runValidation(context, { standardConfig = { default: true 
       }
     }
     const strings = Object.fromEntries(documents.map((path) => [path, context.documents.get(path).raw]));
-    const standard = await lint({ strings, config: standardConfig, handleRuleFailures: false });
-    if (Object.keys(standard).length !== documents.length || documents.some((path) => !Object.hasOwn(standard, path))) {
-      throw new Error("Standard-rule document coverage gap");
-    }
-    for (const [path, errors] of Object.entries(standard)) {
-      for (const error of errors) findings.push({ path, ...error });
+    for (const authored of [true, false]) {
+      const paths = documents.filter((path) => (context.documents.get(path).kind !== "markdown") === authored);
+      if (!paths.length) continue;
+      // put MD051 last even if the caller used its ID first and a tag or alias later.
+      const config = authored ? Object.fromEntries([...Object.entries(standardConfig).filter(([key]) => key !== "MD051"), ["MD051", false]]) : standardConfig;
+      const inputs = Object.fromEntries(paths.map((path) => [path, strings[path]]));
+      const standard = await lint({ strings: inputs, config, handleRuleFailures: false });
+      if (Object.keys(standard).length !== paths.length || paths.some((path) => !Object.hasOwn(standard, path))) {
+        throw new Error("Standard-rule document coverage gap");
+      }
+      for (const [path, errors] of Object.entries(standard)) {
+        for (const error of errors) {
+          // inline standard-rule directives can re-enable MD051; AS012 owns its diagnostics here.
+          if (!authored || error.ruleNames[0] !== "MD051") findings.push({ path, ...error });
+        }
+      }
     }
     const directory = process.cwd();
     const identities = new Map(documents.map((path) => [path.split(sep).join("/"), path]));
@@ -81,7 +91,7 @@ export async function runValidation(context, { standardConfig = { default: true 
     }));
     options.config = {
       default: false,
-      ...Object.fromEntries(ruleIds.map((id) => [id, ["AS001", "AS010"].includes(id) ? true : ruleConfig[id] ?? true])),
+      ...Object.fromEntries(ruleIds.map((id) => [id, options.config[id] ?? ruleConfig[id] ?? true])),
     };
     const diagnostics = [];
     const code = await main({

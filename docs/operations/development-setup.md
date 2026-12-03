@@ -56,14 +56,14 @@ This table, with the one-row table of a non-gate command that follows it, is the
 authoritative list of the repository's commands, for human contributors and
 agents alike.
 
-The additional W1 foundation uses CLI2 0.23.3/markdownlint 0.41.1 and the private
+The protected skill checks use CLI2 0.23.3/markdownlint 0.41.1 and the private
 bundled package described in
 [Protected Markdownlint Execution](../../skills/agent-skill-authoring/references/markdownlint-execution.md).
-Its AS001/AS010 checks and raw-source/preflight tests run in the fixture suite;
+AS001 and AS010–AS013 run in the fixture suite;
 they do not replace the existing repository lint or structure gates. Standard
 configuration for this helper is explicit, not inherited from CLI2 config.
-`npm test -- tests/validators/skill-markdownlint.test.mjs` runs its targeted
-regressions, including the copied/tarball distribution in a clean offline
+`npm test -- tests/validators/skill-markdownlint` runs the focused execution,
+link and path-identity regressions, including the copied/tarball distribution in a clean offline
 consumer using the locked runtime dependency graph. Repository dependency
 acquisition must have populated the npm tarball cache; cached registry metadata
 is not required.
