@@ -102,12 +102,24 @@ On Android, `adb` sends to a device other than the one meant when another is att
 
 ### Change Appearance and Connectivity, Then Restore Them
 
-The device appearance changes with `xcrun simctl ui <device> appearance dark` and `adb -s <serial> shell cmd uimode night yes`; it reaches the app only while the app follows the device setting. Connectivity on Android goes off with `adb -s <serial> shell svc wifi disable` and `svc data disable`. _Observed:_ the iOS Simulator shares the host's network and has no toggle of its own, so an offline state cannot be set there.
+The project's development-verification practices govern restoration before releasing a shared target and reporting any setting that could not be restored. Where those practices are absent, use the snapshot and cleanup steps below before release.
+
+**Appearance.** Light on screen can mean either fixed Light or an automatic schedule during daylight. On an iOS Simulator, open the simulated device's appearance settings. For example, if **Automatic** is on, record its schedule from **Options** (including any custom times). Turn **Automatic** off and select **Dark** to check an app that follows the system. During cleanup, turn **Automatic** back on and restore the schedule if it differs. Reopen Settings and verify both against the snapshot. On a physical iPhone or iPad, use the device's own Settings. Simulator commands apply only to simulated devices. [Apple's Dark Mode settings](https://support.apple.com/en-us/108350)
+
+On Android, inspect the target's **Dark theme** setting and its **Schedule**. On a Pixel, for example, a schedule can use sunset, custom times or bedtime. Use a command-line switch only if the installed runtime can read and restore the full policy you found. If neither the tool nor Settings exposes that policy, skip the appearance change. [Pixel Dark theme settings](https://support.google.com/pixelphone/answer/7169926?hl=en)
+
+**Offline on Android.** Use the Wi-Fi switch and the Mobile data switch for the selected SIM in the target's network settings. A disconnected Wi-Fi icon or an unreachable server tells you nothing conclusive about either switch. Check the app's offline behavior separately. [Pixel Wi-Fi settings](https://support.google.com/pixelphone/answer/6183600?hl=en) and [Mobile data settings](https://support.google.com/pixelphone/answer/2819524?hl=en)
+
+**Wi-Fi on, mobile data off.** Record both. Turn off only Wi-Fi. Even if the app check fails at that point, restore Wi-Fi to on and verify the original pair. Leave mobile data off throughout.
+
+**Both radios on.** Record both. Turn Wi-Fi off, then try to turn mobile data off. If the second change returns an error, its effect is unknown. Re-read both switches. Restore each switch found off and leave each switch found on alone. If one read or restoration fails, continue with the other switch. Check both again and report any switch still off or unreadable.
+
+The iOS Simulator shares the Mac's network connection. If the runtime lacks a device-local offline control, record the simulator coverage limit and leave host networking alone. Physical devices and emulator images can also lack access to a particular setting. [Apple's Simulator guide](https://developer.apple.com/library/archive/documentation/IDEs/Conceptual/iOS_Simulator_Guide/TestingontheiOSSimulator/TestingontheiOSSimulator.html)
 
 **Guidelines:**
 
-- MUST return appearance to what it was found as (`appearance light`, `cmd uimode night no`) and re-enable Wi-Fi and data with `svc wifi enable` and `svc data enable` before releasing the device, including when the check failed partway, so the next check does not start from a state it did not choose. The development-verification practices, where present, own this obligation; these commands are its mechanism.
-- MUST say when connectivity cannot be restored rather than leave the emulator offline silently.
+- MUST record the target identifier and the settings in scope before the first change. For appearance, record the configured mode and schedule. For connectivity, record whether Wi-Fi and mobile data for the selected SIM are each enabled. Skip any setting that cannot be read and restored with the available controls and permissions, and report the resulting coverage limit.
+- MUST mark each appearance or radio control in the snapshot before attempting to change it. During cleanup, including after an interruption, re-read the marked controls on the same target. Restore only confirmed differences in mode, schedule or switch position, continuing with the remaining controls after a read or write error. Check each marked control again and record its final value or “unreadable” beside its starting value for the report.
 - SHOULD name the platform an offline observation came from.
 
 ### Read Logs
