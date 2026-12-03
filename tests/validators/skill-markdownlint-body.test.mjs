@@ -701,7 +701,7 @@ describe("body rule integration", () => {
     const dir = await writeSkill(await tempDir(), 'fixture-skill', { body: `# Fixture Skill\n\n${COMPACT}\n\n## Rules\n\nGuidelines:\n\n- MUST preserve output.\n\nGood Examples:\n\n> One.\n\n> Two.\n` });
     const result = await runValidation(await createContext({ skills: [dir] }), { standardConfig: { default: false } });
     expect(result.failures).toEqual([]);
-    expect(result.findings.map(f => f.ruleNames[0])).toEqual(['AS004', 'AS004']);
+    expect(result.findings.map(f => f.ruleNames[0]).sort()).toEqual(['AS004', 'AS004', 'AS101']);
   });
 
   it("keeps routing shape, attached directives and reference inventory distinct across full and focused runs", async () => {
@@ -721,7 +721,8 @@ describe("body rule integration", () => {
     const result = await runValidation(context, { standardConfig });
     expect(result).toMatchObject({ code: 1, scope: "W1-full", failures: [], auditMissingGuidelines: false });
     expect(result.findings.map(f => [f.path, f.ruleNames[0]]).sort()).toEqual([
-      [parent, "AS007"], [parent, "AS008"], [orphan, "AS013"], [orphan, "AS013"],
+      [parent, "AS007"], [parent, "AS008"], [parent, "AS101"], [parent, "AS103"], [orphan, "AS013"], [orphan, "AS013"],
+      [orphan, "AS102"], [join(dir, "references/topic.md"), "AS102"], [join(dir, "references/other.md"), "AS102"],
     ].sort());
     const focused = await createContext({ skills: [dir], files: [parent, join(dir, "references/topic.md")] });
     const audit = await runValidation(focused, {
@@ -749,7 +750,7 @@ describe("body rule integration", () => {
       expect.objectContaining({ ruleNames: ["AS002"], severity: "error" }),
       expect.objectContaining({ ruleNames: ["AS004"], severity: "error" }),
     ]));
-    expect(result.rules).toEqual(Array.from({ length: 13 }, (_, i) => "AS" + String(i + 1).padStart(3, "0")));
+    expect(result.rules).toEqual([...Array.from({ length: 13 }, (_, i) => "AS" + String(i + 1).padStart(3, "0")), "AS101", "AS102", "AS103", "AS104", "AS105", "AS106"]);
     const config = await writeFileIn(root, "standard.json", '{"default":false}');
     const cli = runScript(CLI, ["--skill", dir, "--config", config, "--audit-missing-guidelines"]);
     expect(cli.code).toBe(1);

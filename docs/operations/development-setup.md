@@ -59,7 +59,7 @@ agents alike.
 The protected skill checks use CLI2 0.23.3/markdownlint 0.41.1 and the private
 bundled package described in
 [Protected Markdownlint Execution](../../skills/agent-skill-authoring/references/markdownlint-execution.md).
-AS001–AS013 run in the fixture suite. The existing repository lint and structure
+Mandatory rules AS001–AS013 and advisories AS101–AS106 run in the fixture suite. The existing repository lint and structure
 gates remain active. The helper takes an explicit standard-rule configuration.
 Its output lists the selected rule IDs and the opt-in missing-Guidelines audit
 status alongside the historical `W1-full` scope name.
@@ -105,10 +105,12 @@ node skills/agent-skill-authoring/scripts/check-skill-body.mjs --help
 node skills/agent-skill-authoring/scripts/check-skill-references.mjs --help
 node skills/agent-skill-management/scripts/check-installed-copies.mjs skills .claude/skills
 
-# AS001–AS013 workflow; not a substitute for the three structure checks above:
+# Protected authoring checks, alongside the three structure checks above:
 node skills/agent-skill-authoring/scripts/markdownlint/cli.mjs --help
 # All standard rules default on; use --config for an explicit JSON rule object:
 node skills/agent-skill-authoring/scripts/markdownlint/cli.mjs --collection skills
+# Include collection membership and average description size:
+node skills/agent-skill-authoring/scripts/markdownlint/cli.mjs --collection skills --corpus
 # Optional explicit-list audit; default runs do not claim missing-label coverage:
 node skills/agent-skill-authoring/scripts/markdownlint/cli.mjs --collection skills --audit-missing-guidelines
 

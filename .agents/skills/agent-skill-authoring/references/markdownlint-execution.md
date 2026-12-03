@@ -2,7 +2,7 @@
 
 Use the bundled `scripts/markdownlint/` package for actual YAML frontmatter
 checks, document anatomy, fence closure, local links and reference inventory.
-The protected workflow runs AS001–AS013 alongside standard Markdown rules.
+It runs AS001–AS013, [AS101–AS106 advisories](./markdownlint-advisories.md) and standard Markdown rules.
 The [audit checklist](./audit-checklist.md) covers the remaining structure
 validators, reports and network link-freshness audit.
 
@@ -71,7 +71,7 @@ preflight before that selection. A file within their inventory retains its
 skill/reference kind; an unrelated file receives standard checks only.
 `--rule AS001` selects a focused custom-rule set. Both options label the run
 `partial`, never complete skill validation. `W1-full` means all selected root
-documents, the mandatory AS001–AS013 rules and the configured standard checks.
+documents, mandatory AS001–AS013, advisory AS101–AS106 and configured standard checks.
 The existing structure gates still cover additional requirements. Output lists
 roots, document identities, selected rule IDs, missing-Guidelines audit status
 and the aggregate exit for completed runs. Infrastructure failures emit
@@ -113,7 +113,7 @@ suppress those mandatory checks. No document is auto-fixed.
 
 Built-in `ruleConfig` false/warning settings cannot disable or downgrade these
 rules. AS006 accepts its `auditMissingGuidelines` option while remaining an error.
-Genuine extension rules retain their configured warning severity.
+AS101–AS106 run at warning severity. Extension rules retain their configured severity.
 
 CLI2 alone is not this guarantee: it converts rule exceptions to diagnostics,
 so a crashed warning rule can exit successfully, even with its diagnostic
@@ -158,9 +158,9 @@ cover unsaved editor buffers.
 
 `runValidation` accepts `additionalRules`, their explicit `ruleConfig`, and
 optional focused `rules`. It returns `code`, `scope`, `roots`, `documents`,
-`rules`, `findings`, `failures` and `auditMissingGuidelines`. The audit boolean
+`rules`, `findings`, `failures`, `collections` and `auditMissingGuidelines`. The audit boolean
 is true only when AS006 is selected with its audit enabled. Standard and custom findings use the same
-absolute paths listed in `documents`. Native separators are translated only at
+document paths. Opt-in corpus findings identify the collection root. Native separators are translated only at
 the CLI2 input boundary; callbacks, coverage witnesses and POSIX-relative
 formatter names map back to the original document keys. A POSIX filename's
 literal backslashes are not separators. Windows path-dialect fixtures are

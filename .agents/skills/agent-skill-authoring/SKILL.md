@@ -141,3 +141,11 @@ See [markdownlint-execution.md](./references/markdownlint-execution.md) for:
 - applying the title, RFC and label profiles, parsed routing and example boundaries, and opt-in missing-Guidelines audit
 - distinguishing genuine advisories from loading/runtime failures and effective coverage gaps
 - extending shared rule/context execution while retaining the existing structure and network audits
+
+## Interpreting Authoring Advisories
+
+See [markdownlint-advisories.md](./references/markdownlint-advisories.md) for:
+
+- tracing legacy style warnings to their rule IDs and deciding which findings need editorial judgment
+- interpreting document sizes, guideline counts and the calibrated token estimate
+- measuring discovery descriptions across a complete collection with the CLI or JavaScript API
