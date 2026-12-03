@@ -32,6 +32,21 @@ identify that blocker under the intake rules below.
 
 **Contrasting Examples:**
 
+> **Named issue:** “Work on issue #42.” Load the change loop through the
+> project's entry before drafting or editing. Read #42 for its plan, approval
+> and any existing delivery target. Check the current default branch for an
+> adopted standing grant and verify its human evidence and scope. Suppose
+> the issue is new and the grant covers plan storage, branch pushes, draft
+> publication and the selected review request. Record the plan on #42, obtain
+> independent review of its current revision, then ask the human to approve
+> that revision. If the host requires an explicit request to start the reviewer,
+> ask for that effect at the same gate. After approval, implement, verify and
+> complete the pre-push checkpoint. Push the branch and open the draft.
+> Request review when authorized, continuing independent work if that request
+> still needs permission. Once review or CI is running, its result is pending.
+> With no independent work, subscription or explicitly permitted check-in,
+> report the awaited result and resume by checking its actual state on return.
+
 > **Fresh request:** “Combine the README's setup and development sections.”
 > The project requires a tracked plan and approval, and neither exists. Read
 > the headings and workflow to prepare that plan; a ready-to-apply content draft

@@ -80,6 +80,49 @@ Select guidance from the actual session, not a directory's host name:
   before plan/state storage or publication, including its marker usage
   before reading or posting agent comments.
 
+## Standing grant for GitHub delivery
+
+When the maintainer, `@axross`, asks an agent to work on a change in
+`axross/skills`, the following grant covers that change's tracking issue, one
+topic branch and its pull request to `main`. The adoption evidence is the
+maintainer's merge of [PR #825](https://github.com/axross/skills/pull/825)
+for [issue #824](https://github.com/axross/skills/issues/824). At intake, before relying
+on the grant for an effect, and on resume, read this record on the current
+default branch and verify that a distinguishable human act adopted its current
+text under [Scoped Operation Grants](./skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants).
+Delivery of the adopting change itself relies on its conversational authorization.
+
+- Create the tracking issue if needed, store its plan and review evidence, and
+  update its title, body and delivery state. Assign the authenticated operator
+  to the issue or PR the agent creates, preserving existing assignees.
+- Once the plan is approved and the applicable gates permit publication, push
+  commits normally to the topic branch, open and update its linked draft PR,
+  publish required evidence, and run and inspect the existing CI checks for it.
+  Push in-scope fixes, rerun affected checks, reply to findings with their
+  dispositions and resolve eligible threads after a verified terminal reply.
+  Dismissing a finding remains a human decision.
+- In Codex sessions, post the dedicated marked `@codex review` comment on
+  that PR. This authorizes the configured hosted reviewer to read the PR material,
+  consume its ordinary allocated review usage and publish its activity, review,
+  findings or no-findings comment there. Request only the rounds remaining in
+  Loop's four-round post-push limit, including fresh review after fixes. Other
+  reviewer routes need their own authority.
+
+The grant applies to new and resumed runs until the maintainer revokes or
+narrows it. Each run advances only to ready or a documented Loop stop. A
+narrower instruction for this change prevails. Respect the active host's
+explicit-request and tool-use conditions. The grant excludes merge,
+default-branch or force pushes, releases, deployments, settings, secrets,
+scheduling, spending changes and unrelated targets.
+
+Where Loop's Waiting Bound calls for an available PR activity subscription,
+the grant covers subscribing to this PR and unsubscribing at the prescribed
+stop. Obtain any separate opt-in required by the active host, including
+[Claude Code's watching confirmation](./docs/operations/agent-skills.md#deviation--watching-conditioned-on-the-humans-confirmation).
+Loop's
+[ready gate](./skills/loop-engineering/references/post-push-review.md#ready-gate)
+remains the warrant for marking a PR ready.
+
 ## Code Review Rules
 
 For every review, MUST read [REVIEW.md](./REVIEW.md) for the required project
