@@ -31,7 +31,7 @@ The driver advances against current evidence.
 
 See [plan-document.md](./references/plan-document.md) for:
 
-- authoring a plan or reviewing its structure, conditional sections, visual choices and required verification
+- authoring a plan or reviewing its structure, completion conditions, manual handoffs, visual choices and required verification
 - binding approval to a plan revision and checking for stale approval when resuming work or proposing an amendment
 - designating out-of-tree checks, their executor, route and evidence destination, or publishing evidence used to settle a planning decision
 
@@ -106,6 +106,7 @@ See [post-push-review.md](./references/post-push-review.md) for:
 See [resuming-and-handoff.md](./references/resuming-and-handoff.md) for:
 
 - resuming or taking over a run by reconstructing actual state and resuming one pending phase
+- checking an apparent human-only handoff against the approved text, consumer policy, current state and effect-specific authority
 - handling stale, partial, and unknown outcomes
 
 See [run-state-and-reporting.md](./references/run-state-and-reporting.md) for:

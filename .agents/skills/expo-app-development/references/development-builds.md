@@ -43,7 +43,7 @@ Register them from the entry module so they exist regardless of which screen is 
 
 - MUST register custom developer-menu items from the entry module rather than from a screen.
 - MUST keep destructive developer affordances in the developer menu rather than in the app's own UI, so they cannot ship.
-- MUST catch and report a failure inside a menu callback; an uncaught rejection there is silent.
+- MUST catch a failure inside a menu callback and surface it to the developer.
 - SHOULD name each item for what it does to the device's data, since these are used quickly and are not undoable.
 
 ## Launcher Behavior

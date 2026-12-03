@@ -1,6 +1,6 @@
 # Logging
 
-Apply this reference when instrumenting or reviewing any code that emits log output. "Logs" is the first of the three observability signal types; this file assumes a **structured logger** (JSON or key-value output — e.g. Pino, Winston, Bunyan, zap, slog, structlog, or a React Native logger). If a project has no structured logger, drop transient `console` diagnostics before committing and report unexpected failures to the error tracker instead (see [error-tracking.md](./error-tracking.md)).
+Apply this reference when instrumenting or reviewing any code that emits log output. "Logs" is the first of the three observability signal types; this file assumes a **structured logger** (JSON or key-value output — e.g. Pino, Winston, Bunyan, zap, slog, structlog, or a React Native logger). If a project has no structured logger, drop transient `console` diagnostics before committing and use the project’s collection contract to decide which failures reach the tracker (see [error-tracking.md](./error-tracking.md)).
 
 ## When to Log
 
@@ -29,7 +29,7 @@ The flow below picks the level from the existing rules in order — an error wit
 flowchart TD
   A{What is this line?} --> B{An unexpected failure?}
   B -->|Yes| C{Does the project have a dedicated error tracker?}
-  C -->|Yes| D[Report to the error tracker - do NOT use logger.error]
+  C -->|Yes| D[Apply the tracker collection contract]
   C -->|No| E[logger.error - the sanctioned failure channel here]
   B -->|No| F{Execution continues, but something is worth investigating?}
   F -->|Yes| G[logger.warn]
@@ -43,11 +43,11 @@ flowchart TD
 - SHOULD use `logger.info()` for normal-progress milestones that stay valuable in production.
 - SHOULD use `logger.warn()` for recoverable unexpected conditions where execution continues.
 - SHOULD use `logger.debug()` for routine per-step lifecycle tracing, and prefer `debug` over `info` when unsure — a trace that turns out to matter is cheap to promote, whereas surplus production `info` is exactly the noise levels exist to filter.
-- MUST NOT use `logger.error()` for errors **when the project has a dedicated error tracker** — report the error there and let it propagate (see [error-handling.md](./error-handling.md)). Only when there is **no** error tracker is `logger.error()` the sanctioned channel for an unexpected failure.
+- MUST NOT use `logger.error()` for errors **when the project has a dedicated error tracker** — apply the tracker’s collection contract and follow the application recovery path (see [error-handling.md](./error-handling.md)). Only when there is **no** error tracker is `logger.error()` the sanctioned channel for an unexpected failure.
 
 ## Logger Setup
 
-One shared root logger owns severity and transport configuration; per-module child loggers make every line attributable to the code that emitted it without each module re-deciding how logging works. When a transport also forwards a line onward — mirroring it into a breadcrumb, or turning a designated level into a product event — [product-event-tracking.md](./product-event-tracking.md) owns that fan-out and where it belongs.
+One shared root logger owns severity and transport configuration; per-module child loggers make every line attributable to the code that emitted it without each module re-deciding how logging works. When a transport also forwards a line onward — mirroring it into a breadcrumb, or turning a designated level into a product event — [product-event-tracking.md](./product-event-tracking.md) owns that fan-out and where it belongs. Forward only signals and fields permitted for the destination in the current consent state.
 
 **Guidelines:**
 

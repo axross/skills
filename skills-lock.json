@@ -44,12 +44,12 @@
     "expo-app-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "56cbad99384b4399ca9fe68eccb518cb8e611280beba8cc96eaca7326888296a"
+      "computedHash": "81abaac342eebe584fed6b86e23876219d31f0091da2a023da596fc93593aed2"
     },
     "github-operation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "4b5b759fc7f7df6e3e5695cfdd567342e479aadf4e365180bd4ee7393cb5e0a0"
+      "computedHash": "7952b585ac8025bbdd16156dfbd3b8379ab10d2c7d653d6d2f2b20ae7d5d9f41"
     },
     "high-fidelity-ui-design": {
       "source": "./skills",
@@ -69,7 +69,7 @@
     "loop-engineering": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "7349dc94b106cace571fad1d8e99af5541922f14aa275c4c02896c9018027ee2"
+      "computedHash": "425c6c5eae2be074d2a98231e12de844418ed3133b80cd0f2d6583bb1152634f"
     },
     "next-app-development": {
       "source": "./skills",
@@ -84,7 +84,7 @@
     "professional-behavior": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "799a082a204985fc7f6f79d6a506cc86e0215e05a0084170a6373fbf209faa80"
+      "computedHash": "def2f2800f939283689c56b988562ee139d104558c4374ed951b83d9995162f5"
     },
     "quality-assurance": {
       "source": "./skills",
@@ -104,7 +104,7 @@
     "sentry-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "3f7c886f0b35e6f8538c9bee495d50cf6679d19ed4513c4acb650a1403fc67b9"
+      "computedHash": "f7012e121affb9c8ec491625e0f8352bc12819e51a199b18b61d84e16d7f6a44"
     },
     "software-development": {
       "source": "./skills",
@@ -114,7 +114,7 @@
     "software-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "0fef530b05a2706b82158c1270ef82aa48002eeec39722d75d9da96698864133"
+      "computedHash": "32905b93dfa8297f2671c176d62e1bd2e7b068777580b9a159f4ac07b2ca1fb8"
     },
     "tanstack-query-development": {
       "source": "./skills",

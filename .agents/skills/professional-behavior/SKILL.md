@@ -61,7 +61,7 @@ See [asking-the-human.md](./references/asking-the-human.md) for:
 - recovering closed, errored, or reported-missing questions while retaining matched answers, and reading a bare answer token as answering the still-open question
 - framing a decision as concrete options, each with its consequence and the default marked with its reason and evidence
 - handing a question and partial results back to a caller when the assigned worker cannot reach the decision owner
-- which decisions go in one round's prompts, and which wait for a later round in dependency order
+- which decisions can share a prompt, which wait for a prerequisite, and how to interpret a project's adopted conditional prompt
 
 ## External Research
 
@@ -102,7 +102,7 @@ See [evaluating-feedback.md](./references/evaluating-feedback.md) for:
 
 - responding to feedback that challenges the work or proposes a correction, including review findings
 - relating a finding to the original outcome and settled constraints
-- separating an observation, its proposed cause, and its suggested remedy
+- separating an observation, its proposed cause, and its suggested remedy, including who wrote or inferred a challenged restriction
 - choosing a reasoned response without confusing assessment with dismissal authority
 
 ## Reporting
