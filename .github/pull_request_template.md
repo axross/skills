@@ -24,7 +24,10 @@ pages rot or sit behind access walls, so summarize their key points inline.
 
 <!--
 Link the tracking issue with a closing keyword so merging closes it. Put
-closing keywords only here in the body, never in commit messages. If there
+closing keywords only here in the body, never in commit messages. In a part
+of a split change other than its last, write "Part of #<issue>" instead and
+leave the closing keyword to the last part; see
+.claude/skills/software-development/references/pull-request-size.md. If there
 is no related issue, say so here instead of deleting the section.
 -->
 

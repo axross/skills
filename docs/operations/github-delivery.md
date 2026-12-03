@@ -184,7 +184,10 @@ records or recreating an existing PR after interruption:
    target if found rather than creating another.
 2. Prepare the PR with the current state block, a pointer to the issue's plan
    and approved revision, and [the repository's PR template](../../.github/pull_request_template.md).
-   Put `Closes #<issue-number>` in its **Related issues** section, and the
+   Put `Closes #<issue-number>` in its **Related issues** section, or
+   `Part of #<issue-number>` in a part of a split change other than its last
+   ([the pull request size guidance](../../skills/software-development/references/pull-request-size.md#linking-and-merging-a-split-change)),
+   and the
    approved plan's diff-verifiable and designated out-of-tree acceptance
    criteria, quoted verbatim with their status and the plan revision they were
    copied from, in its **Acceptance criteria** section. Follow

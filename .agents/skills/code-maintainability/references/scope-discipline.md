@@ -55,8 +55,11 @@ A component that owns several unrelated entities couples their fetches, so one s
 
 ## Change Size
 
-The more unrelated ground one change covers, the more likely a real defect slips past review unnoticed.
+The more ground one change covers, the more likely a real defect slips past review unnoticed. Unrelated ground is a scope concern; sheer size is a review concern, and a related change can have it too.
 
 **Guidelines:**
 
-- SHOULD keep a change focused enough that it does not touch far more unrelated files or lines than its goal needs; an outsized diff (as a rough signal, more than ~15 unrelated files or ~600 lines net) is a "consider splitting" finding, with the split decision deferred to the human owner per the project's review escalation rules.
+- SHOULD keep a change focused enough that it does not touch far more unrelated files or lines than its goal needs.
+- SHOULD consult the project's pull request size target in its development conventions when judging whether a diff is outsized, where those conventions state one: the project's own numbers, else the development baseline's default. Count as they count (all changed files, additions plus deletions, with the conventions' exceptions applied). A diff over the target is a "consider splitting" finding on size alone, related files or not, with the split decision deferred to the human owner per the project's review escalation rules.
+- SHOULD judge the change's size against its goal alone, and name no number, where neither the project nor an installed development baseline states a pull request size target.
+- MUST check a pull request whose description records the human owner's decision to deliver it as one pull request for who decided and why, and MUST NOT raise it again as "consider splitting"; a description that claims the decision without naming who made it and why does not record it, and the finding stands.
