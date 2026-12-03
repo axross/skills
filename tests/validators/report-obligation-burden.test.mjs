@@ -658,8 +658,6 @@ describe("report-obligation-burden.mjs", () => {
       // so floor tokens rise and floor obligations do not. `code-maintainability`
       // is outside the mandated set.
       // The asking-the-human reference adds two turn-output rules.
-      // #810 adds one conditional-prompt obligation and three plan/handoff
-      // obligations in references. Routing changes the floor's token estimate.
 
       expect.soft(totals.floorObligations).toBe(22);
       expect.soft(totals.floorTokens).toBe(6_693);
