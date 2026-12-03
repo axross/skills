@@ -75,13 +75,19 @@ A question does not stop being the human's to answer because the actor holding i
 
 ## Decisions in One Prompt
 
-Batching questions is safe only between decisions that do not touch, regardless of the delivery route. When one answer would delete another question, narrow its options, or change what it means, asking both at once yields an answer to a question that no longer exists — and the human cannot tell you so, because they answered what you showed them. Between decisions that do not touch, batching is not merely safe but the point: the independent decisions of a round share a prompt, so the human answers once instead of once per decision. Which decisions make up a round, and how the next round is derived, is owned by [clarifying-interview.md](./clarifying-interview.md#walking-the-decision-tree).
+By default, ask an upstream question first whenever its answer changes the meaning, options or applicability of another. For example, first ask whether to deliver a pull request. A “yes” makes reviewer selection applicable. A “no” removes it. Independent decisions can share a prompt, as described in [Walking the Decision Tree](./clarifying-interview.md#walking-the-decision-tree).
 
-> Asking _"is this surface public or authenticated?"_ alongside _"what does a stranger see when the list is empty?"_ gets an answer to the second that the first may have just invalidated. Asked in rounds, the second waits for the first's answer and then either becomes "what does a signed-in user with no data see?" or disappears. Asking the first alongside _"how long is exported data kept?"_ costs nothing, because no answer to either touches the other.
+A project may explicitly adopt a conditional prompt for a particular decision. Show the human which questions apply on each branch. Consider a delivery prompt that asks about approval, publication, review and watching:
+
+- The human defers plan approval but selects publication. Implementation and publication must wait for approval of the plan.
+- The human approves the plan, declines the pull request, names a reviewer and opts into watching. Keep the approval for local work within its grants. Discard both pull-request-only answers.
+- The human approves PR delivery but leaves reviewer selection blank or selects an actor they disallowed. Keep the review choice open and clarify it when needed. The compatible delivery answer still stands within its scope.
+- The human selects a reviewer without answering about watching. The reviewer selection alone authorizes neither a subscription nor a scheduled check-in.
 
 A delivery mechanism that caps how many questions one prompt carries may split a round across consecutive prompts. That split is delivery, not dependency ordering: none of the prompts in a split round waits on another's answer, and the round is complete once each has been asked.
 
 **Guidelines:**
 
-- MUST NOT put two decisions in one prompt when the answer to one would change, prune, or reframe the other; hold the dependent one for a later round, in dependency order.
+- MUST ask a dependent question in a later round unless the project has explicitly adopted a conditional prompt for that decision.
+- MUST make the dependencies visible in such a prompt and evaluate the upstream answer first. Discard inapplicable answers and retain only explicit, compatible answers on the surviving branch. A missing or conflicting answer leaves its effect and dependent work pending. A downstream answer never supplies its prerequisite.
 - MUST carry a round's independent decisions in the same prompt, or in consecutive prompts only where a delivery cap requires it; the round's composition and recomputation follow [clarifying-interview.md](./clarifying-interview.md#walking-the-decision-tree).

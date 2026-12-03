@@ -50,21 +50,29 @@ the plan gate and is recorded in run state.
 
 ## Confirming Delivery at the Plan Gate
 
-Every plan-approval exchange collects the explicit requests the rest of the run
-needs, in one `AskUserQuestion` call of at most four questions:
+Use one `AskUserQuestion` call with up to four items at the plan gate. Show the
+conditions in the questions themselves:
 
-1. **Plan approval.**
-2. **Delivery of the run's draft pull request, including subagent use** — the
-   implementer, the pre-push review, and, where it is the selected route, the
-   fallback post-push reviewer. It offers three answers: "pull request with
-   subagents", "pull request without subagents", or "neither". Its wording says
-   that without subagents pre-push review is unmet, the pull request stays
-   draft, and the run ends with that gate reported unmet.
-3. **The post-push review route** — the override `AGENTS.md` names where one
-   exists, otherwise the fallback reviewer subagent.
-4. **Watching the pull request's activity** until the ready transition or a
-   reported stop. When no subscription route exists and a check-in is
-   foreseeable, name that bounded PR-specific check-in in the opt-in.
+1. “Do you approve this revision of the plan for implementation?” Offer
+   approval, revision and decline, including the review disposition when needed.
+2. “If you approve this revision, do you request a draft pull request with
+   subagents, a draft pull request without subagents, or neither?” Name the
+   implementer and review roles that need spawning. Explain that without
+   subagents the pre-push review is unmet and the pull request stays draft.
+3. “If you request a pull request, do you request post-push review through
+   [the configured route](./AGENTS.md#code-review-rules)?” Name the actual
+   reviewer or trigger and offer a decline. A fallback reviewer needs subagent
+   permission.
+4. “If you request a pull request, may I watch its activity until Ready or a
+   reported stop?” Offer yes or no. If no subscription route exists and a
+   bounded check-in is foreseeable, identify that PR-specific check-in and
+   its bound in the opt-in.
+
+Read approval first, then delivery, then the applicable review and watch
+answers. Discard answers on a branch the human did not choose. If an applicable
+answer is missing or incompatible, keep only the affected choice and its
+dependents pending. Clarify it when needed. Selecting a reviewer alone
+authorizes neither a subscription nor a timer.
 
 A "pull request with subagents" answer is the user's explicit request for that
 run's pull request and for the subagents the run spawns after the gate, and the
@@ -75,12 +83,13 @@ replies, apply the run's verified conversational or
 Loop's ready gate supplies its own warrant. The other answers narrow the request
 as follows.
 
-- **Plan declined.** Revise the plan and ask again; nothing is implemented in
-  the meantime.
+- **Approval declined or deferred.** Leave implementation and publication
+  pending, whatever the downstream answers. If a revision is requested, present
+  the revised plan for approval.
 - **Pull request without subagents.** Implementation runs single-agent and the
   pre-push review gate is reported unmet, with the gap named under the pull
-  request body's risks section. The draft pull request opens, the run requests
-  the post-push review on the selected route, and it addresses findings
+  request body's risks section. Open the draft, request post-push review if
+  an authorized, compatible route was selected, and address findings
   single-agent. The pull request stays draft and the run never marks it ready:
   it ends with the pre-push review gate reported unmet, and readying the pull
   request is then the human's own act. Where the fallback reviewer is the
@@ -93,24 +102,25 @@ as follows.
   inapplicable.
 - **Route declined.** The pull request stays draft and the post-push review gate
   is reported unmet.
-- **Watching declined.** Each CI or review result becomes a human wait: end the
-  turn and resume on the human's next message. Schedule no check-in in its
-  place. A subagent's completion notification still resumes the run.
+- **Watching declined.** Leave the subscription and any replacement check-in
+  off. While required review or CI is pending, keep the pull request draft.
+  Finish independent work, then report the outstanding result and resume on
+  the human's next message. A subagent's completion notification still resumes
+  the run.
 
 **Guidelines:**
 
-- MUST repeat the confirmation with every revised plan.
-- MUST, in a fresh session that resumes a run whose own conversation lacks the
-  confirmation, ask it once, before any further change, even when the run is
-  already past push.
-- MUST NOT stop after push to ask about the pull request. Asking at resumption
-  is recovery, not such a stop.
-- MUST record the confirmation and each answer in run state.
+- MUST obtain approval for every revised plan. Include the applicable
+  explicit requests for opening a pull request and spawning subagents when
+  Claude Code requires them for that revision.
+- MUST, on resume, verify the current plan, scoped grants and actual delivery
+  state. Where Claude Code requires the user's request in this conversation
+  for a pending PR creation or spawn and that request is absent, ask for it
+  before that operation. Continue other independently authorized work. A new
+  session alone does not require replaying the four questions.
+- MUST record the confirmation and the disposition of each answer in run state.
 
-Asking these four together departs from `professional-behavior`'s rule that
-dependent decisions are put to the human in separate prompts (Asking the Human ›
-Decisions in One Prompt). The maintainer approved that departure, and it is
-recorded as a permanent deviation in
+The maintainer's adoption of this conditional prompt is recorded in
 [the register](./docs/operations/agent-skills.md#deviation--combined-plan-gate-confirmation).
 
 ## Host Mechanics

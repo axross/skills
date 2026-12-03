@@ -49,7 +49,7 @@
     "github-operation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "4b5b759fc7f7df6e3e5695cfdd567342e479aadf4e365180bd4ee7393cb5e0a0"
+      "computedHash": "7952b585ac8025bbdd16156dfbd3b8379ab10d2c7d653d6d2f2b20ae7d5d9f41"
     },
     "high-fidelity-ui-design": {
       "source": "./skills",
@@ -69,7 +69,7 @@
     "loop-engineering": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "7349dc94b106cace571fad1d8e99af5541922f14aa275c4c02896c9018027ee2"
+      "computedHash": "425c6c5eae2be074d2a98231e12de844418ed3133b80cd0f2d6583bb1152634f"
     },
     "next-app-development": {
       "source": "./skills",
@@ -84,7 +84,7 @@
     "professional-behavior": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "799a082a204985fc7f6f79d6a506cc86e0215e05a0084170a6373fbf209faa80"
+      "computedHash": "def2f2800f939283689c56b988562ee139d104558c4374ed951b83d9995162f5"
     },
     "quality-assurance": {
       "source": "./skills",
