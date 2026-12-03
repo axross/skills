@@ -23,14 +23,12 @@ name: Claude Code Review
 # branch, so a change here takes effect after it merges — the pull request
 # introducing it is always reviewed by the previous version.
 #
-# operator prerequisites (one-time; the workflow no-ops until the first two are
-# done):
-#   1. install the Claude GitHub App: https://github.com/apps/claude
-#   2. add the repo secret CLAUDE_CODE_OAUTH_TOKEN, from `claude setup-token`
+# operator prerequisites:
+#   1. add the repo secret CLAUDE_CODE_OAUTH_TOKEN, from `claude setup-token`
 #      (Settings → Secrets and variables → Actions). for pay-as-you-go billing
 #      instead, set ANTHROPIC_API_KEY and swap the `claude_code_oauth_token`
 #      input below for `anthropic_api_key`.
-#   3. optional, for telemetry: the repo variable
+#   2. optional, for telemetry: the repo variable
 #      CLAUDE_OTEL_EXPORTER_OTLP_ENDPOINT and repo secret
 #      CLAUDE_OTEL_EXPORTER_OTLP_HEADERS (Grafana Cloud supplies both from its
 #      OpenTelemetry tile). scope the token to metrics:write and logs:write
@@ -56,15 +54,10 @@ on:
   issue_comment:
     types: [created]
 
-# load-bearing safety property 1 of 3 — least privilege. the workflow grants
-# nothing by default, and the job below holds two scopes: contents read, for the
-# checkout, and id-token write, for the action's OIDC exchange. those scopes
-# bound the job token only: the reviewer's gh calls post with the Claude App
-# token that the exchange yields, whose grant the job scopes do not bound, and
-# @v1 floats, so a later release can change how the action handles it. the
-# runbook's Token bullet in docs/operations/review-automation.md has the detail,
-# and the decision is recorded in
-# docs/operations/agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token.
+# load-bearing safety property 1 of 3 — least privilege. passing the job token
+# to the action keeps both the reviewer's gh calls and inline comments within
+# the job's repository permissions. docs/operations/review-automation.md covers
+# the credential and how to verify it when the floating action changes.
 permissions: {}
 
 jobs:
@@ -90,8 +83,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
-      contents: read # actions/checkout reads the default branch
-      id-token: write # claude-code-action exchanges this OIDC token for the Claude App token
+      contents: read
+      pull-requests: write
     # claude-code-action forwards these from the workflow env context into the
     # Claude Code process, so this block is the whole telemetry wiring — no
     # with: input, no prompt change. gating on the endpoint variable keeps
@@ -125,9 +118,8 @@ jobs:
       # that the next step installs as the only permitted way to read a head
       # file beyond the diff, and the denied git command. they hold as far as
       # the host enforces that list. the prompt tells the reviewer to treat head
-      # content as data, which is an instruction, not one of those controls. the
-      # App token (property 1) is a separate matter: it stays in the
-      # environment and the git configuration for the job's length.
+      # content as data, which is an instruction, not one of those controls.
+      # the action supplies the job token to gh and configures git authentication.
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -255,11 +247,11 @@ jobs:
       - name: Claude Review
         uses: anthropics/claude-code-action@v1
         with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # the official code-review plugin posts only when invoked with
-          # `--comment`, and not otherwise: inline comments plus one
-          # `gh pr comment` summary, never a formal `gh pr review`. without the
-          # flag it analyzes and stops silently.
+          # `--comment`. it posts findings inline or a clean review with
+          # `gh pr comment`. the system prompt requires a summary in both cases.
           plugin_marketplaces: "https://github.com/anthropics/claude-code.git"
           plugins: "code-review@claude-code-plugins"
           prompt: "/code-review:code-review https://github.com/${{ github.repository }}/pull/${{ github.event.issue.number }} --comment"

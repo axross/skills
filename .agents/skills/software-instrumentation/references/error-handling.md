@@ -6,7 +6,7 @@ In the examples, `reportIfPermitted(...)` is an application function. It checks 
 
 ## Deciding What a Caught Error Means
 
-Rethrow framework control-flow signals untouched. For an unexpected failure, make the reporting decision before any early exit, then recover or propagate the original error as the application requires.
+For an application operation, rethrow framework control-flow signals untouched. For an unexpected application failure, make the reporting decision before any early exit, then recover or propagate the original error as the application requires.
 
 ```mermaid
 flowchart TD
@@ -22,7 +22,7 @@ flowchart TD
 
 ## Placement of try-catch
 
-Only the root call site knows what a failed operation means to the user, so it alone can choose the right recovery — a nested helper can only guess, and a guess made three frames down usually hides the failure from the one place able to handle it.
+Handle each operation where its outcome is known. The request handler owns recovery for the request. A reporter it calls initiates a separate, optional submission and owns failures from that submission.
 
 **Guidelines:**
 
@@ -75,6 +75,27 @@ For an eligible failure, call the project reporting function before the recovery
 - MUST check eligibility before invoking any SDK capture, including for a non-thrown unexpected state such as an unreachable parser branch.
 - MUST make an eligible report before an early return or redirect.
 - MUST preserve the application's recovery or rethrow when reporting is disabled or unavailable.
+
+## When Telemetry Itself Fails
+
+If an event cannot be sanitized, drop it. Capturing the sanitizer exception through the same reporter can invoke the sanitizer again. Even a console call can re-enter that pipeline through a log or breadcrumb integration.
+
+**Guidelines:**
+
+- MUST contain synchronous throws and asynchronous failures from optional reporting at the reporting boundary. Keep the application operation outside that handler so its return value, recovery or original error reaches its caller.
+- MUST discard unsafe records and release references to them. Never retry the original event or forward the payload, partial output or caught exception to another sink.
+- MAY report a fixed reason such as `sanitize_failed` to an independent sink if the current collection policy permits that destination, field and retention. Rate-limit or deduplicate before submission using a bounded set of reasons. Check the sink's transports and console bridges for a path back into the failing pipeline.
+- MUST stop when no such sink is available or its own submission throws or rejects. Observe that rejection locally and end the attempt there.
+- MUST surface a failed privacy operation, such as withdrawing consent or purging a queue, to the owner of that transition. Keep affected collection and delivery disabled until the required state is confirmed.
+
+## Requested Diagnostic Measurements
+
+A developer who requests a recording needs to know whether the resulting measurement is usable. Stopping the recorder only establishes that it has finished collecting. An exporter can still fail while reading or writing the samples.
+
+**Guidelines:**
+
+- MUST release exporter-owned records on success, partial export and failure, for example by clearing the recording buffer in a `finally` block after export settles.
+- MUST tell the measurement consumer when export is incomplete or unavailable. Label partial samples explicitly. An empty buffer after failure cannot establish a measured zero. A complete measurement whose value is zero is valid.
 
 ## Top-Level Error Boundary
 

@@ -55,16 +55,22 @@ type Event =
   | { name: "Preset Loaded"; properties: { count: number } }
   | { name: "Checkout Completed"; properties: { orderTotal: number } };
 
-export function track<E extends Event>(event: E) {
-  if (!enabled) return; // no key configured — inert, not crashing
-  amplitude.track(event.name, event.properties);
+export async function track(event: Event): Promise<void> {
+  if (!enabled) return;
+  try {
+    await amplitude.track(event.name, event.properties).promise;
+  } catch {
+    // optional delivery can be lost without affecting checkout
+  }
 }
 ```
 
 **Guidelines:**
 
 - MUST normalise event names and property keys inside the wrapper rather than at each call site, so one casing rule holds across the codebase instead of drifting per file.
-- MUST NOT let the wrapper's own diagnostics reach production output — a `console.log` inside the track function ships to every user's console and leaks the payload.
+- MUST handle both a throw from `track` and rejection of its [Browser SDK completion promise](https://amplitude.com/docs/sdks/analytics/browser/browser-sdk-2) inside the wrapper. Callers can use `void track(event)` and proceed. For delivery verification, inspect the SDK result as described in [Delivery and Verification](./delivery-and-verification.md).
+- MUST keep the business operation and required privacy changes outside this optional-submission handler. For example, a failed queue purge must reach the withdrawal owner while tracking stays disabled.
+- MUST keep event properties and SDK errors out of wrapper diagnostics. For a diagnostic in an authorized independent sink, use the software instrumentation guidance on limiting diagnostics and containing sink failures. If that guidance or sink is unavailable, end the attempt in the handler. Never submit another Amplitude event from it.
 - SHOULD keep the wrapper's signature typed against a closed event schema, so adding an event is a deliberate edit and renaming one is a compile error.
 - MUST keep the wrapper inert rather than throwing when no API key is configured, and make that state visible in development instead of silently disabling tracking.
 - SHOULD send to one vendor per wrapper; a dual-sink wrapper that normalises names differently per vendor produces two taxonomies that cannot be reconciled later.
