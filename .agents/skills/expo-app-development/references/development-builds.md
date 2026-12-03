@@ -102,6 +102,8 @@ On Android, `adb` sends to a device other than the one meant when another is att
 
 ### Change Appearance and Connectivity, Then Restore Them
 
+The project's development-verification practices govern restoration before releasing a shared target and reporting any setting that could not be restored. Where those practices are absent, use the snapshot and cleanup steps below before release.
+
 **Appearance.** Light on screen can mean either fixed Light or an automatic schedule during daylight. On an iOS Simulator, open the simulated device's appearance settings. For example, if **Automatic** is on, record its schedule from **Options** (including any custom times). Turn **Automatic** off and select **Dark** to check an app that follows the system. During cleanup, turn **Automatic** back on and restore the schedule if it differs. Reopen Settings and verify both against the snapshot. On a physical iPhone or iPad, use the device's own Settings. Simulator commands apply only to simulated devices. [Apple's Dark Mode settings](https://support.apple.com/en-us/108350)
 
 On Android, inspect the target's **Dark theme** setting and its **Schedule**. On a Pixel, for example, a schedule can use sunset, custom times or bedtime. Use a command-line switch only if the installed runtime can read and restore the full policy you found. If neither the tool nor Settings exposes that policy, skip the appearance change. [Pixel Dark theme settings](https://support.google.com/pixelphone/answer/7169926?hl=en)
@@ -117,7 +119,7 @@ The iOS Simulator shares the Mac's network connection. If the runtime lacks a de
 **Guidelines:**
 
 - MUST record the target identifier and the settings in scope before the first change. For appearance, record the configured mode and schedule. For connectivity, record whether Wi-Fi and mobile data for the selected SIM are each enabled. Skip any setting that cannot be read and restored with the available controls and permissions, and report the resulting coverage limit.
-- MUST note each setting before attempting its write. When the exercise ends, even on error or interruption, re-read every attempted setting on the same target and restore confirmed differences from the snapshot. Continue cleanup after an individual error. Before releasing the target, re-read each affected setting and report any mismatch or unreadable setting alongside its expected value.
+- MUST mark each appearance or radio control in the snapshot before attempting to change it. During cleanup, including after an interruption, re-read the marked controls on the same target. Restore only confirmed differences in mode, schedule or switch position, continuing with the remaining controls after a read or write error. Check each marked control again and record its final value or “unreadable” beside its starting value for the report.
 - SHOULD name the platform an offline observation came from.
 
 ### Read Logs
