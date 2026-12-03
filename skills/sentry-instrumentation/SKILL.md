@@ -36,7 +36,7 @@ See [identity-and-releases.md](./references/identity-and-releases.md) for:
 
 - what the DSN is safe to expose and what it is not
 - deriving an environment that separates production signal from everything else
-- deriving a release, and keeping the same value in the app and the upload
+- attributing events to a release and sharing that value for release-based artifact lookup
 - deciding when a build needs a distribution identifier as well
 - creating and finalizing a release, and attaching the commits that went into it
 
@@ -45,7 +45,7 @@ See [identity-and-releases.md](./references/identity-and-releases.md) for:
 See [source-maps-and-tokens.md](./references/source-maps-and-tokens.md) for:
 
 - how a minified frame is linked back to source, and the two mechanisms that do it
-- uploading from a web build, a native build, and an over-the-air update
+- uploading from web, native, and over-the-air builds, including a pinned web CLI pipeline
 - the build-time token, where it lives per pipeline, and the prefix that would leak it
 - the environment variables that disable, tolerate, or redirect an upload
 - confirming symbolication rather than assuming the upload worked

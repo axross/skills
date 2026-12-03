@@ -55,7 +55,7 @@ Two further Android build settings interfere with uploads: an on-demand configur
 - MUST disable the Android build plugin's automatic dependency installation when the React Native SDK is present.
 - MUST upload obfuscation mappings wherever code shrinking is enabled.
 - SHOULD keep on-demand configuration off where it causes uploads to be skipped, rather than discovering the gap during an incident.
-- MUST configure a distinct distribution value per platform where one release ships both, or the platforms' source maps overwrite each other.
+- MUST use distinct distributions for release-based lookup when both platforms upload the same artifact path under one release. With Debug IDs, choose distributions for event attribution as described in [identity-and-releases.md](./identity-and-releases.md).
 
 ## Automatic Instrumentation
 
@@ -91,7 +91,7 @@ Route parameters are the hazard here: the integration captures them automaticall
 
 The SDK's troubleshooting documentation is unusually load-bearing for this platform, and the recurring themes are worth knowing before they cost a day:
 
-- **Unresolved frames** almost always trace to a release or distribution mismatch, a missing bundler wrapper, or a build that uploaded nothing.
+- **Unresolved frames** almost always trace to a missing bundler wrapper, missing uploads, or mismatched artifact identity. Check the Debug ID, or the release and optional distribution when using release-based lookup.
 - **Native toolchain conflicts** arise where another tool wraps the same build phase, or where a build system supplies its own build number rather than the one in the project file.
 - **Environment resolution** fails where a version-managed runtime is not on the path the native build sees.
 - **Unhandled promise rejections** may go uncaught depending on the platform version; the SDK warns when its handler did not attach.
