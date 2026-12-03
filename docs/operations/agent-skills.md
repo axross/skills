@@ -240,76 +240,51 @@ Each entry's status and the index follow the
 
 ### Index of Active entries
 
-- [Deviation — combined plan-gate confirmation](#deviation--combined-plan-gate-confirmation)
-- [Deviation — the explicit request is asked again, not carried forward](#deviation--the-explicit-request-is-asked-again-not-carried-forward)
 - [Deviation — watching conditioned on the human's confirmation](#deviation--watching-conditioned-on-the-humans-confirmation)
 - [Deviation — the CI reviewer runs with the Claude App token](#deviation--the-ci-reviewer-runs-with-the-claude-app-token)
 - [Deviation — Claude Code host mechanics restated in CLAUDE.md](#deviation--claude-code-host-mechanics-restated-in-claudemd)
 
 ### Deviation — combined plan-gate confirmation
 
-- **Rule:** `professional-behavior` › Asking the Human › Decisions in One
-  Prompt, checked at 6d01295.
-- **Counterexample:** the plan-gate confirmation puts plan approval, delivery of
-  the draft pull request, the post-push review route and watching in one prompt.
-  The answer "neither" to the delivery question makes the route and watching
-  answers inapplicable, so one answer changes what the others mean.
-- **What this repository does instead:** [`CLAUDE.md`](../../CLAUDE.md)
-  "Confirming Delivery at the Plan Gate" asks all four in one `AskUserQuestion`
-  call of at most four questions.
-- **Why:** Claude Code conditions pull request creation and subagent spawning on
-  the user's explicit request, and the plan-approval exchange is where the human
-  is already answering. It is not a skill change because the question tool and
-  the host's explicit-request condition are Claude Code mechanics, which
-  [Skill Portability](../conventions/skill-portability.md) keeps out of a skill;
-  this repository places that guidance in `CLAUDE.md`.
-- **Scope:** the plan-gate confirmation only. Every other decision a run puts to
-  the human follows the skill's rule, in dependency order.
-- **Adoption evidence:** the maintainer's approval at #770's plan gate
-  (provenance), confirmed by the maintainer's merge of the pull request that
-  resolves #770. Origin only, not evidence here: `axross/claude-loop-template#79`
-  and `axross/claude-loop-template#80`, where the template adopted the same
-  confirmation.
-- **Reassess when:** the skill's section changes, `CLAUDE.md` changes the
-  confirmation's questions, or Claude Code stops conditioning those operations
-  on the user's explicit request.
-- **Status:** Active.
+- **Former rule:** Professional Behavior's Decisions in One Prompt at 6d01295
+  required separate prompts for dependent choices. The delivery choice
+  determines whether review and watching apply.
+- **Adopted practice and scope:** only Claude Code's plan gate uses
+  [the four conditional questions](../../CLAUDE.md#confirming-delivery-at-the-plan-gate).
+  This collects the explicit requests for PR creation and subagent use at the
+  approval exchange. The host entry owns the wording. The maintainer adopted it
+  at #770's plan gate, confirmed by the merge resolving #770. The template
+  examples `axross/claude-loop-template#79` and `#80` identify its origin.
+- **Status:** Resolved. [Decisions in One Prompt](../../skills/professional-behavior/references/asking-the-human.md#decisions-in-one-prompt),
+  revised for [#810](https://github.com/axross/skills/issues/810), now covers
+  this adopted practice. Reassess if the questions, their dependencies or the
+  host's request conditions change.
 
 ### Deviation — the explicit request is asked again, not carried forward
 
-- **Rule:** `loop-engineering` › Run State and Reporting › Scoped Operation
-  Grants, and `loop-engineering` › Phase Progression › Injected Instructions and
-  Gates, both checked at 6d01295. The grants section carries a matching grant
-  forward and asks only for an absent or expanded effect, and keeps host
-  permission prompts and tool usage conditions as boundaries that no grant
-  overrides.
-- **Counterexample:** in each of three cases the skill carries the matching
-  grant forward and asks only for an absent or expanded effect, while this
-  repository asks again. The human confirmed delivery and the plan is then
-  revised. A fresh session resumes the run with the confirmation recorded in run
-  state. The human granted a subagent spawn needed before the plan gate, and the
-  roles after the gate need the same kind of spawn.
-- **What this repository does instead:** where Claude Code conditions pull
-  request creation or a subagent spawn on the user's explicit request, the run
-  asks it again in three cases: with every revised plan; once, before any
-  further change, in a fresh session whose own conversation lacks the
-  confirmation; and, for a subagent needed before the plan gate, once at that
-  first need and again at the plan gate for the roles after it.
-- **Why:** the host decides what counts as the user's explicit request and
-  judges it in the current conversation, so a recorded answer cannot stand in
-  for it. The skill itself keeps that host boundary above any grant. An
-  unobtained request leaves the gate it serves reported unmet. It is not a skill
-  change because the condition belongs to the host, not to the loop.
-- **Scope:** operations Claude Code conditions on the user's explicit request,
-  that is, opening the pull request and spawning a subagent. Every other effect
-  a valid grant covers is carried forward as the skill states.
-- **Adoption evidence:** the maintainer's approval at #770's plan gate
-  (provenance), confirmed by the maintainer's merge of the pull request that
-  resolves #770. Origin only, not evidence here: `axross/claude-loop-template#79`
-  and `axross/claude-loop-template#80`.
-- **Reassess when:** the skill's sections change, or Claude Code changes what it
-  accepts as the user's explicit request.
-- **Status:** Active.
+- **Rule:** Loop Engineering's [Scoped Operation Grants](../../skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants)
+  and [Injected Instructions and Gates](../../skills/loop-engineering/references/phase-progression.md#injected-instructions-and-gates)
+  carry forward a matching grant subject to the active host's conditions.
+  The original comparison at 6d01295 recorded a repeated confirmation with
+  every revision and in every fresh conversation that lacked it.
+- **Counterexample and local practice:** Claude Code may require an explicit
+  request to open a PR or spawn a subagent in the current conversation even
+  when the grant for the same effect is recorded. Secure that request for the
+  pending operation. Before the plan gate, ask at the first required spawn.
+  At plan approval, ask for the roles needed after the gate. On plan revision
+  or resumption, [the host entry](../../CLAUDE.md#confirming-delivery-at-the-plan-gate)
+  identifies which requests are due. A revised plan needs its own approval.
+- **Why and scope:** reopening a session can leave its conversation without
+  the explicit request the host requires. This local procedure concerns PR
+  creation and subagent spawning under that condition. Other effects retain
+  their applicable grants and gates.
+- **Adoption evidence:** the maintainer's approval at #770's plan gate,
+  confirmed by the maintainer's merge of the pull request resolving #770.
+- **Reassess when:** the host changes which operations need a fresh request,
+  or the skills' grant or host-condition guidance changes.
+- **Status:** Resolved. The procedure revised for [#810](https://github.com/axross/skills/issues/810)
+  recovers covered effects and asks again only for the affected operation when
+  its actual host condition requires it.
 
 ### Deviation — watching conditioned on the human's confirmation
 

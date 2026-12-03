@@ -105,6 +105,12 @@ Use these distinctions when reporting and deciding the next action:
 - MUST NOT repeat creation, publication, or a trigger merely to obtain a cleaner response. If the effect is confirmed, continue from that object; if it remains unknown, report the unresolved outcome.
 - MUST respect the active host's recovery constraints and any applicable change-loop retry limits rather than creating a separate retry budget here.
 
+**Example — a timed-out or erroneous issue closure**
+
+After a request to close an umbrella issue times out, read that repository and issue's current state through a separate, permitted call. If closed, record the observed state and skip the retry. If open, check whether closure is still required and authorized before another attempt. If the read is inconclusive, report the outcome as unknown and hold both retry and reversal. A read showing “closed” establishes the state. The decision to close still needs support from the human instruction, the consumer's closure policy and the grant for that issue.
+
+Suppose the issue history confirms the driver's premature closure, the final slice is still open and the human instructed that the umbrella remain open until all slices merge. Match the repository and issue, check that it is still closed and verify authority to **reopen** it. If the human explicitly granted reopening that issue, reopen the existing issue, preserve its timeline and separately re-read its state to verify it is open. If the grant covers only status-field edits, report the discrepancy and obtain reopening authority. A challenge about the closure alone supplies no corrective grant.
+
 ## Preserve Review and History Boundaries
 
 An in-session review lands as the operator's own review. It cannot manufacture the human's approval or become an independent bot review. GitHub also rejects APPROVE and REQUEST_CHANGES on a pull request authored by the same identity.
