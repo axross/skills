@@ -41,6 +41,10 @@ mutationOptions({
   mutationKey: [...collectionPath(scope.userId, slug), "#update"],
   mutationFn: (input: CollectionInput): Promise<Collection> =>
     updateCollection(scope, slug, input),
+  onSuccess: (_data, _variables, _onMutateResult, context) =>
+    context.client.invalidateQueries({
+      queryKey: collectionsPath(scope.userId),
+    }),
 });
 ```
 

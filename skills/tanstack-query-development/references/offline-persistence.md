@@ -30,9 +30,7 @@ Resuming after a **restart** needs more, because functions cannot be serialized.
 
 ```ts
 const create = getCollectionCreateMutationOptions(scope);
-queryClient.setMutationDefaults(create.mutationKey, {
-  mutationFn: create.mutationFn,
-});
+queryClient.setMutationDefaults(create.mutationKey, create);
 ```
 
 Without that registration, resumption fails with a missing-function error — at restart, for a write the user believes succeeded.
