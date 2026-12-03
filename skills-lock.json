@@ -14,7 +14,7 @@
     "amplitude-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "39ef0594febe5f32b3b190b33a391c3ed85187ae1b8dd4ec42ce19007e5eee7a"
+      "computedHash": "d985ba355235bfb63d0a6ead7a9d9dfc50c9260d2976dc7daf29448304774349"
     },
     "application-security": {
       "source": "./skills",
@@ -104,7 +104,7 @@
     "sentry-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "7369ddfc0e8b79665b95cbbde895648fdc6d1d52c2fd5fc2cc1096d3c4ddd88d"
+      "computedHash": "c831b160dbcdcaaab1382b4b8f559ef34b8a7a0b6d09cf8b1101628638bf8c49"
     },
     "software-development": {
       "source": "./skills",
@@ -114,7 +114,7 @@
     "software-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "016ff7fbaa5217800002d7512375e2f1f1e00a67c90768d5617fc85b6fbe5ed8"
+      "computedHash": "2490e0a01746ad61fa381501d1ccceeaf17879c0414d43a32c720cff3db750d3"
     },
     "tanstack-query-development": {
       "source": "./skills",

@@ -24,7 +24,7 @@ See [sdk-and-wrapper.md](./references/sdk-and-wrapper.md) for:
 
 - Choosing between the browser, unified, React Native, and server packages, and the script loader
 - Why one client per app, and the narrow case for a second named instance
-- What the project wrapper normalizes and how it handles a failed optional submission
+- Normalizing events and observing `track(...).promise` when an optional submission can fail
 - Renamed surfaces that are ignored rather than rejected when you use the old key
 
 ## Initialization and Projects

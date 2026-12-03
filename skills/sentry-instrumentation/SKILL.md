@@ -66,7 +66,7 @@ See [data-collection.md](./references/data-collection.md) for:
 
 - separating diagnostic context from user content, and which option expresses each
 - what the SDK collects when nothing is configured
-- the hooks that scrub each signal on its way out, including a failing error-event sanitizer
+- the hooks that scrub each signal, including returning `null` from `beforeSend` when error-event sanitization fails
 - scrubbing on the server when redeploying the app is too slow
 - identifying a user without sending their identity
 - content that arrives through a route name, a navigation parameter, or a query string
