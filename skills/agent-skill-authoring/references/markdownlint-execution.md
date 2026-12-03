@@ -210,7 +210,10 @@ reference definitions. Code, comments, HTML attributes, unused definitions
 and text in a link title do not supply file destinations.
 
 **AS012 checks Markdown targets and fragments.** A link to a `.md` file requires
-a readable UTF-8 file. Only directly linked targets are captured. A target
+a readable UTF-8 file with the exact directory and filename spelling. In a
+searchable directory that cannot be listed, the checker uses metadata lookups
+to verify spelling. An ambiguous spelling produces an AS012 finding.
+Only directly linked targets are captured. A target
 outside the declared inventory can supply headings without becoming a lint
 input or contributing further links. A rejected path produces an AS011 finding.
 An unavailable local Markdown target produces an AS012 availability finding,

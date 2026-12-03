@@ -151,6 +151,57 @@ describe("AS011 and AS012 parsed destinations", () => {
     expect(diagnostics(await check(dir))).toEqual([["AS011", 5], ["AS011", 7], ["AS012", 11]]);
   });
 
+  it("reports an unavailable symlink when the kernel cannot traverse its missing component before ..", async () => {
+    const dir = await writeSkill(await tempDir(), "probe-skill", { raw: source(["[broken](./broken.md#topic)"]) });
+    const present = await writeFileIn(dir, "present.md", "# Topic\n");
+    const broken = join(dir, "broken.md");
+    await symlink("missing/../present.md", broken);
+    await expect(realpath(broken)).rejects.toMatchObject({ code: "ENOENT" });
+    vi.mocked(readFile).mockClear();
+    const result = await check(dir);
+    expect(diagnostics(result)).toEqual([["AS012", 5]]);
+    expect(result.findings[0].errorDetail).toMatch(/unavailable|does not exist/i);
+    const reads = vi.mocked(readFile).mock.calls.map(([path]) => path);
+    expect(reads).not.toContain(present);
+    expect(reads).not.toContain(broken);
+  });
+
+  it("accepts a readable exact filename in a search-only directory and rejects a wrong-case sibling", async () => {
+    const root = await tempDir();
+    const dir = await writeSkill(root, "probe-skill", { raw: source([
+      "[exact](./assets/Guide.md#topic)",
+      "[case mismatch](./assets/guide.md#topic)",
+    ]) });
+    const folder = join(dir, "assets");
+    const target = await writeFileIn(folder, "Guide.md", "# Topic\n");
+    const config = await writeFileIn(root, "standard.json", JSON.stringify(standardConfig));
+    await chmod(root, 0o755);
+    await chmod(dir, 0o755);
+    await chmod(join(dir, "SKILL.md"), 0o644);
+    await chmod(config, 0o644);
+    await chmod(target, 0o644);
+    await chmod(folder, 0o111);
+    const options = { encoding: "utf8", ...(process.getuid?.() === 0 ? { uid: 65534, gid: 65534 } : {}) };
+    try {
+      const probe = spawnSync(process.execPath, ["--input-type=module", "-e", `
+        import { readFile, readdir } from "node:fs/promises";
+        const [target, folder] = process.argv.slice(1);
+        console.log(await readFile(target, "utf8"));
+        try { await readdir(folder); } catch (error) { console.log(error.code); }
+      `, target, folder], options);
+      expect(probe.status, probe.stderr).toBe(0);
+      expect(probe.stdout.trim()).toBe("# Topic\n\nEACCES");
+      const result = spawnSync(process.execPath, [cli, "--skill", dir, "--config", config], options);
+      expect(result.status, result.stderr).toBe(1);
+      const findings = result.stdout.split("\n").filter((line) => line.includes("error "));
+      expect(findings).toHaveLength(1);
+      expect(findings[0]).toContain(join(dir, "SKILL.md") + ":6");
+      expect(findings[0]).toContain("error AS012");
+    } finally {
+      await chmod(folder, 0o755);
+    }
+  });
+
   it("distinguishes missing data, directories and invalid UTF-8 from valid local targets", async () => {
     const dir = await writeSkill(await tempDir(), "probe-skill", { raw: source([
       "[missing](./missing.md#nope)",

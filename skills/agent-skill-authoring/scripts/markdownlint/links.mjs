@@ -106,13 +106,51 @@ async function canonicalBoundary(root, path, followed = new Set()) {
         if (followed.has(ancestor)) return { error: "Cannot establish boundary of cyclic symlink" };
         followed.add(ancestor);
         const target = resolve(dirname(ancestor), await readlink(ancestor), relative(ancestor, path));
-        return canonicalBoundary(root, target, followed);
+        const boundary = await canonicalBoundary(root, target, followed);
+        // A reconstructed target can prove containment, but the original path failed realpath.
+        return boundary.error ? boundary : {};
       }
     } catch (error) {
       if (!["ENOENT", "ENOTDIR"].includes(error.code)) return { error: `Cannot establish file boundary (${error.code})` };
     }
     if (ancestor === dirname(ancestor)) throw new Error(`Missing filesystem root for ${path}`);
   }
+}
+
+/** Without a listing, metadata lookups can distinguish spellings on a searchable directory. */
+async function spellingError(directory, name, listings) {
+  if (!listings.has(directory)) {
+    try {
+      listings.set(directory, new Set(await readdir(directory)));
+    } catch (error) {
+      if (error.code !== "EACCES" && error.code !== "EPERM") throw error;
+      listings.set(directory, null);
+    }
+  }
+  const names = listings.get(directory);
+  if (names) return names.has(name) ? null : "Markdown target does not exist with that spelling";
+
+  const original = await lstat(join(directory, name), { bigint: true });
+  const variants = new Set([name.normalize("NFC"), name.normalize("NFD")]);
+  let offset = 0;
+  for (const letter of name) {
+    for (const variant of [letter.toLowerCase(), letter.toUpperCase()]) {
+      if (variant !== letter) variants.add(name.slice(0, offset) + variant + name.slice(offset + letter.length));
+    }
+    offset += letter.length;
+  }
+  variants.delete(name);
+  for (const variant of variants) {
+    try {
+      const other = await lstat(join(directory, variant), { bigint: true });
+      if (original.dev === other.dev && original.ino === other.ino) {
+        return "Cannot verify exact Markdown target spelling without a directory listing";
+      }
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+  }
+  return null;
 }
 
 /** Analyze only outgoing links from selected documents. Direct targets supply headings, never further links. */
@@ -145,8 +183,8 @@ export async function captureLinkContext({ documents, declared, identities, cano
       // realpath can resolve the wrong spelling on case-insensitive filesystems.
       let directory = skillDir;
       for (const component of relative(skillDir, path).split(sep)) {
-        if (!directoryNames.has(directory)) directoryNames.set(directory, new Set(await readdir(directory)));
-        if (!directoryNames.get(directory).has(component)) return { error: "Markdown target does not exist with that spelling" };
+        const error = await spellingError(directory, component, directoryNames);
+        if (error) return { error };
         directory = join(directory, component);
       }
       const captured = declared.get(path) ?? declared.get(identities.get(actual)) ?? documents.get(path);
