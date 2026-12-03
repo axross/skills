@@ -356,7 +356,7 @@ describe("report-obligation-burden.mjs", () => {
 
       expect.soft(result.stdout).toMatch(/bytes/);
       expect.soft(result.stdout).toMatch(/~tokens/);
-      expect.soft(result.stdout).toMatch(/±5%/);
+      expect.soft(result.stdout).toMatch(/29 source SKILL\.md files at 7259ba3 vs o200k_base: signed error −15\.71% to \+10\.30%, mean absolute error 4\.54%/);
       expect.soft(result.stdout).toMatch(/4\.76/);
     });
 

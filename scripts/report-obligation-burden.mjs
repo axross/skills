@@ -335,8 +335,8 @@ function render(measurements, selectionLabel, tiers = null) {
     "",
     ...(tiers ? tierBlock(tiers) : []),
     "Obligation counts are exact. Token figures divide UTF-8 bytes by",
-    `${BYTES_PER_TOKEN} and are good to ${PROXY_UNCERTAINTY}; the raw byte counts are shown so the`,
-    "division can be redone. No threshold is defined — this reports a",
+    `${BYTES_PER_TOKEN}. Calibration on ${PROXY_UNCERTAINTY}.`,
+    "Raw byte counts are shown. No threshold is defined — this reports a",
     "range, it never passes or fails.",
   ];
   return lines.join("\n");

@@ -6,20 +6,21 @@ import { parseArgs } from "node:util";
 const HELP = `agent-skill-markdownlint --skill DIR | --collection DIR [options]
   --skill DIR         individual skill directory (repeatable)
   --collection DIR    every immediate skill directory (repeatable)
+  --corpus            measure mean description bytes for each full collection
   --file FILE         focused documents; unrelated Markdown gets standard rules only
   --rule ID           focused custom rule IDs (repeatable; marks validation partial)
   --config FILE       explicit JSON standard-rule configuration; no automatic inheritance
   --audit-missing-guidelines  opt-in AS006 audit of explicit unlabelled RFC-keyword lists
   --help              show usage
 Exits: 0 including advisories; 1 violations; 2 input/config/runtime/coverage failure.
-W1-full covers AS001–AS013 and standard checks, not all epic requirements or semantic quality.
+W1-full covers AS001–AS013, AS101–AS106 and standard checks, not all epic requirements or semantic quality.
 `;
 
 try {
   const { values } = parseArgs({ options: {
     skill: { type: "string", multiple: true }, collection: { type: "string", multiple: true },
     file: { type: "string", multiple: true }, rule: { type: "string", multiple: true },
-    config: { type: "string" }, "audit-missing-guidelines": { type: "boolean" }, help: { type: "boolean" },
+    corpus: { type: "boolean" }, config: { type: "string" }, "audit-missing-guidelines": { type: "boolean" }, help: { type: "boolean" },
   } });
   if (values.help) process.stdout.write(HELP);
   else {
@@ -27,9 +28,10 @@ try {
     const { runValidation } = await import("./run.mjs");
     const standardConfig = values.config ? JSON.parse(await readFile(values.config, "utf8")) : undefined;
     const context = await createContext({ skills: values.skill, collections: values.collection, files: values.file });
-    const result = await runValidation(context, { standardConfig, rules: values.rule, ruleConfig: { AS006: { auditMissingGuidelines: values["audit-missing-guidelines"] === true } } });
+    const result = await runValidation(context, { corpus: values.corpus, standardConfig, rules: values.rule, ruleConfig: { AS006: { auditMissingGuidelines: values["audit-missing-guidelines"] === true } } });
+    for (const collection of result.collections) process.stdout.write(`Corpus: ${JSON.stringify(collection)}\n`);
     for (const finding of result.findings) {
-      process.stdout.write(`${finding.path}:${finding.lineNumber} ${finding.severity ?? "error"} ${finding.ruleNames.join("/")} ${finding.errorDetail ?? finding.ruleDescription}\n`);
+      process.stdout.write(`${finding.path}${finding.lineNumber ? `:${finding.lineNumber}` : ""} ${finding.severity ?? "error"} ${finding.ruleNames.join("/")} ${finding.errorDetail ?? finding.ruleDescription}\n`);
     }
     for (const failure of result.failures) process.stderr.write(`${failure}\n`);
     if (result.code !== 2) {

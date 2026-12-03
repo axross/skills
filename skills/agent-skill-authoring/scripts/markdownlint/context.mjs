@@ -23,19 +23,23 @@ function frontmatter(raw) {
  * @throws on empty inputs, missing parents, unreadable files, invalid UTF-8, directory cycles or escaping reference directories
  */
 export async function createContext({ skills = [], collections = [], files = [] } = {}) {
-  const roots = [...skills.map(resolvePath), ...collections.map(resolvePath)];
-  const skillDirs = new Set(skills.map(resolvePath));
-  for (const root of collections.map(resolvePath)) {
+  const individualRoots = skills.map(resolvePath);
+  const collectionRoots = collections.map(resolvePath);
+  const roots = [...individualRoots, ...collectionRoots];
+  const skillDirs = new Set(individualRoots);
+  const collectionMembers = [];
+  for (const root of new Set(collectionRoots)) {
     const entries = await readdir(root);
-    let count = 0;
+    const parents = [];
     for (const entry of entries.sort()) {
       const path = join(root, entry);
       if ((await stat(path)).isDirectory()) {
         skillDirs.add(path);
-        count++;
+        parents.push(join(path, "SKILL.md"));
       }
     }
-    if (!count) throw new Error(`Empty skill collection: ${root}`);
+    if (!parents.length) throw new Error(`Empty skill collection: ${root}`);
+    collectionMembers.push({ root, parents });
   }
   const documents = new Map();
   const identities = new Map();
@@ -59,7 +63,12 @@ export async function createContext({ skills = [], collections = [], files = [] 
   async function add(path, kind, skillDir) {
     if (documents.has(path)) return;
     const identity = await realpath(path);
-    const { bytes, raw } = await readSnapshot(identity);
+    const { bytes, raw } = await readSnapshot(identity).catch((error) => {
+      if (error.code === "ERR_ENCODING_INVALID_ENCODED_DATA") {
+        throw new Error(`Invalid UTF-8 in ${path}`, { cause: error });
+      }
+      throw error;
+    });
     const block = kind === "skill" ? frontmatter(raw) : null;
 
     documents.set(path, {
@@ -116,7 +125,7 @@ export async function createContext({ skills = [], collections = [], files = [] 
   }
   if (!documents.size) throw new Error("No documents selected; provide explicit skill or collection roots or files.");
   const linkContext = await captureLinkContext({ documents, declared, identities, canonicalRoots, readSnapshot, parseBody });
-  return { roots, skillDirs: [...skillDirs], documents, declared, partial: selected.length > 0, ...linkContext };
+  return { roots, individualRoots, collectionMembers, skillDirs: [...skillDirs], documents, declared, partial: selected.length > 0, ...linkContext };
 }
 
 const resolvePath = (path) => resolve(path);

@@ -409,7 +409,7 @@ describe("AS013 reference inventory", () => {
     await writeFile(parent, source(["[now linked](./references/orphan.md)"]));
     const partial = await runValidation(focus, { standardConfig });
     expect(partial).toMatchObject({ code: 1, scope: "partial", documents: [file] });
-    expect(diagnostics(partial)).toEqual([["AS013", 1]]);
+    expect(diagnostics(partial)).toEqual([["AS013", 1], ["AS102", 1]]);
   });
 
   it("fails closed when the captured inventory cannot witness a selected reference", async () => {
@@ -446,7 +446,8 @@ describe("AS013 reference inventory", () => {
     expect(diagnostics(await check(alias))).toEqual([["AS011", 7]]);
     const focused = await createContext({ skills: [alias], files: [borrowed] });
     expect(await runValidation(focused, { standardConfig })).toMatchObject({
-      code: 0, scope: "partial", documents: [join(alias, "references/borrowed.md")], findings: [], failures: [],
+      code: 0, scope: "partial", documents: [join(alias, "references/borrowed.md")], failures: [],
+      findings: [{ ruleNames: ["AS102"], severity: "warning" }],
     });
   });
 

@@ -29,17 +29,11 @@ import {
   BYTES_PER_TOKEN,
   estimateTokens,
   PROXY_UNCERTAINTY,
-} from "./token-estimate.mjs";
+  SKILL_BYTES_MAX,
+  SKILL_TOKEN_MAX,
+} from "./markdownlint/token-estimate.mjs";
 
 // structural advisories (warnings only — see the header note).
-
-// the byte→token proxy behind the size budget — why bytes rather than a
-// tokenizer, how the divisor was calibrated, and why it is only good to
-// PROXY_UNCERTAINTY — belongs to token-estimate.mjs, which this imports rather
-// than restating. the budget below is expressed in tokens and converted once.
-const SKILL_TOKEN_MAX = 5000;
-
-const SKILL_BYTES_MAX = Math.round(SKILL_TOKEN_MAX * BYTES_PER_TOKEN);
 
 // near seven bullets is the target; above ten the rule requires a stated
 // reason, which a bare threshold cannot see — so both bands only warn.
@@ -423,7 +417,7 @@ function citationWarnings(body, file, offset) {
 /**
  * the SKILL.md size advisory, or null when the file is within budget. reports
  * the raw byte count alongside the estimate so a reader can redo the division
- * and judge a borderline case themselves — the proxy is only good to ±5%.
+ * and judge a borderline case themselves.
  */
 function skillSizeWarning(raw) {
   const bytes = Buffer.byteLength(raw, "utf8");

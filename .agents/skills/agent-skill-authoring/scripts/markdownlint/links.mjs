@@ -7,18 +7,22 @@ import MarkdownIt from "markdown-it";
 export function createParser() {
   const parser = new MarkdownIt({ html: true });
   parser.inline.State = class extends MarkdownIt.StateInline {
-    push(type, tag, nesting) {
-      const token = super.push(type, tag, nesting);
-      if (type === "link_open") {
-        this.linkLine ??= 0;
-        this.nextNewline ??= this.src.indexOf("\n");
-        while (this.nextNewline >= 0 && this.nextNewline < this.pos) {
-          this.linkLine++;
-          this.nextNewline = this.src.indexOf("\n", this.nextNewline + 1);
-        }
-        token.map = [this.linkLine, this.linkLine + 1];
+    sourceLine(token) {
+      this.line ??= 0;
+      this.nextNewline ??= this.src.indexOf("\n");
+      while (this.nextNewline >= 0 && this.nextNewline < this.pos) {
+        this.line++;
+        this.nextNewline = this.src.indexOf("\n", this.nextNewline + 1);
       }
+      token.map = [this.line, this.line + 1];
       return token;
+    }
+    pushPending() {
+      // Plain text is flushed when a break or another inline construct begins.
+      return this.sourceLine(super.pushPending());
+    }
+    push(type, tag, nesting) {
+      return this.sourceLine(super.push(type, tag, nesting));
     }
   };
   return parser;

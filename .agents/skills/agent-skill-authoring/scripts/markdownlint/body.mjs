@@ -1,7 +1,7 @@
 import MarkdownIt from "markdown-it";
 
 const KEYWORDS = ["MUST NOT", "SHALL NOT", "SHOULD NOT", "NOT RECOMMENDED", "MUST", "REQUIRED", "SHALL", "SHOULD", "RECOMMENDED", "MAY", "OPTIONAL"];
-const KEYWORD = new RegExp(`^(${KEYWORDS.join("|")})(?:(?:\\s|(?!\\p{Pc})\\p{P})+(.+)?|$)`, "u");
+export const KEYWORD = new RegExp(`^(${KEYWORDS.join("|")})(?:(?:\\s|(?!\\p{Pc})\\p{P})+(.+)?|$)`, "u");
 const KEYWORD_MENTION = new RegExp(`^(?:${KEYWORDS.join("|")})(?:(?:,\\s*(?:(?:and|or)\\s+)?|\\s+(?:and|or)\\s+)(?:${KEYWORDS.join("|")}))*\\s+(?:is|are|means|denotes)\\b`);
 const ROUTING_KEYWORD = new RegExp(`(?<![\\p{L}\\p{N}_])(?:${KEYWORDS.join("|")})(?![\\p{L}\\p{N}_])`, "u");
 const ROUTING_MENTION = new RegExp(`(?<![\\p{L}\\p{N}_])${KEYWORD_MENTION.source.slice(1)}`, "gu");
@@ -62,7 +62,7 @@ function label(node) {
 }
 
 /** a literal/quoted keyword is not an authored keyword opener. */
-function keyword(node, { requireBody = false, excludeMentions = false, includeHeadings = false, anywhere = false } = {}) {
+export function keyword(node, { requireBody = false, excludeMentions = false, includeHeadings = false, anywhere = false } = {}) {
   let tokens;
   if (node?.token.type === "html_block") {
     const content = node.token.content.match(/^(?:\s*<!--[\s\S]*?-->)+\s*([\s\S]*)$/)?.[1].trim() ?? "";
@@ -95,7 +95,7 @@ function keyword(node, { requireBody = false, excludeMentions = false, includeHe
 
 function list(node) { return ["bullet_list_open", "ordered_list_open"].includes(node.token.type); }
 function invisible(node) { return ["html_block", "paragraph_open"].includes(node.token.type) && !rendered(node); }
-function firstParagraph(item) { return item.children.find(node => !invisible(node)); }
+export function firstParagraph(item) { return item.children.find(node => !invisible(node)); }
 
 /** find rendered content through parsed containers without counting comments. */
 function rendered(node) {

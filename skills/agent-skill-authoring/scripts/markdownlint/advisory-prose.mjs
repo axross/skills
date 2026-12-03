@@ -1,0 +1,208 @@
+import { basename } from "node:path";
+
+import { bodyChecks, firstParagraph, KEYWORD, keyword } from "./body.mjs";
+
+const HEDGE = /^(generally|usually|typically|ideally|probably|possibly|perhaps|maybe|often|sometimes|normally)\b/i;
+const OBJECTLESS = /^(handle|manage|support)(?:\s+(?:it|this|that|things|appropriately|properly|correctly|as needed))*\s*[.!?]?$/i;
+const GESTURE = /(?<!ing\s)\bthe\s+(?:flags?|limits?|files?|rules?|options?|settings?|approaches|details?|caveats?|conditions?|requirements?|thresholds?|caps?)(?![\w-])/i;
+const VERSION_PIN = /(?:^|[\s(])(@?[a-z0-9][a-z0-9.@/-]*[a-z0-9]\s+\d+\.\d+\.\d+)\b|\b(SDK\s+\d+|version\s+\d+)\b|(?:^|[\s(])(v\d+(?:\.\d+)*)\b/i;
+const WEB_URL = /https?:\/\/[^\s)>\]"']+/gi;
+
+function inline(node) {
+  return node?.children.find(child => child.token.type === "inline")?.token.children ?? [];
+}
+
+// Keep literals opaque: punctuation on either side must not form a new phrase.
+// Each record retains the physical source line, including after multiline markup.
+function proseLines(tokens) {
+  const lines = new Map();
+  let literal = 0;
+  for (const token of tokens) {
+    const at = token.map?.[0] ?? 0;
+    if (!lines.has(at)) lines.set(at, { text: "", urls: [] });
+    const line = lines.get(at);
+    if (token.type === "html_inline") {
+      if (/^<(?:code|kbd|samp|pre)(?=[\s>])/i.test(token.content)) { literal++; line.text += "…"; }
+      if (/^<\/(?:code|kbd|samp|pre)\s*>/i.test(token.content) && literal) literal--;
+      continue;
+    }
+    if (literal) continue;
+    if (token.type === "link_open") line.urls.push(token.attrGet("href"));
+    if (token.type === "text") line.text += token.content;
+    if (token.type === "code_inline" || token.type === "image") line.text += "…";
+  }
+  return lines;
+}
+
+function paragraphText(node) {
+  return [...proseLines(inline(node)).values()].map(line => line.text).join(" ").trim();
+}
+
+/** Visit authored containers; content inside a quote or a marked example is illustrative. */
+function* authored(nodes, excluded = new Set(), inheritedLine = 0) {
+  for (const node of nodes) {
+    if (node.token.type === "blockquote_open" || excluded.has(node)) continue;
+    const start = node.token.map?.[0] ?? inheritedLine;
+    yield { node, start };
+    yield* authored(node.children, excluded, start);
+  }
+}
+
+function shortProse(fence) {
+  if (!/^text(?:\s|$)/i.test(fence.info.trim())) return false;
+  const lines = fence.content.trimEnd().split("\n");
+  // Exclude common shell snippets even when they contain ordinary words.
+  if (lines.some(line => /^(?:npm|npx|pnpm|yarn|git|node|python3?|curl|cd|ls|mkdir)\s/.test(line))) return false;
+  return lines.length <= 3 && lines.every(line =>
+    /^\p{L}/u.test(line) && /\p{L}\s+\p{L}/u.test(line) && !/[{}=|]|(?:^|\s)--\w|[\\/]/.test(line)
+  );
+}
+
+function placement(body, options, report) {
+  if (!(options.auditMissingGuidelines && options.rules.has("AS006"))) {
+    for (const list of body.ruleLists) report(list, "RFC-keyword list outside a Guidelines block; check its placement");
+  }
+  for (const { node } of authored(body.root)) {
+    if (node.token.type === "fence" && shortProse(node.token)) {
+      report(node, "Short prose candidate in a text fence; consider a blockquote if this is a prose example");
+    }
+  }
+  for (const group of body.guidelines) {
+    if (group.attached) continue;
+    for (const list of group.lists) for (const item of list.children) {
+      let lines = 0;
+      for (const paragraph of item.children.filter(node => node.token.type === "paragraph_open")) {
+        lines += [...proseLines(inline(paragraph)).values()].filter(line => line.text.trim()).length;
+      }
+      if (lines > 3) report(item, `Guideline bullet spans ${lines} source prose lines; review the one-to-three-line target`);
+    }
+  }
+}
+
+function wording(body, report) {
+  for (const group of body.guidelines) {
+    if (group.attached) continue;
+    for (const list of group.lists) for (const item of list.children) {
+      const paragraph = firstParagraph(item);
+      if (keyword(paragraph, { excludeMentions: true, includeHeadings: true })) {
+        const match = paragraphText(paragraph).match(KEYWORD);
+        const action = match?.[2] ?? "";
+        const hedge = action.match(HEDGE);
+        if (hedge) report(paragraph, `Keyword-adjacent hedge: "${match[1]} ${hedge[0]}"`);
+        if (OBJECTLESS.test(action)) report(paragraph, `Vague action without a concrete object: "${action}"`);
+      }
+      for (const { node } of authored(item.children)) {
+        if (node.token.type !== "list_item_open") continue;
+        const nested = firstParagraph(node);
+        if (keyword(nested, { requireBody: true, excludeMentions: true, includeHeadings: true })) {
+          report(nested, `Nested normative item may hide a separate rule: "${paragraphText(nested).slice(0, 72)}"`);
+        }
+      }
+    }
+  }
+}
+
+function namesSomething(text, tokens) {
+  if (tokens.some(token => token.type === "code_inline" || token.type === "link_open")) return true;
+  return text.split(/\s+/).some((word, index) =>
+    /[a-z]\w*[A-Z]|^[A-Z]{2,}/.test(word) || index > 0 && /^[A-Z][a-z]/.test(word)
+  );
+}
+
+function bareSeeAlso(tokens, text) {
+  if (!/^See also\b/i.test(text) || !tokens.some(token => token.type === "link_open")) return false;
+  // A title like "Guide for authors" names the destination; its "for" is no routing condition.
+  let inLink = false;
+  const outside = tokens.filter(token => {
+    if (token.type === "link_open") inLink = true;
+    if (token.type === "link_close") inLink = false;
+    return !inLink;
+  });
+  const condition = [...proseLines(outside).values()].map(line => line.text).join(" ");
+  return !/\b(?:if|when|for|whenever|before|after|unless)\s+\S/i.test(condition);
+}
+
+function routing(document, body, context, options, report) {
+  if (document.kind === "reference") {
+    const { flat, reachable } = context.inventory.get(document.path);
+    const name = basename(document.path);
+    if (flat && reachable && !/^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(name)) {
+      report(null, `Reference basename "${name}" is outside the ASCII kebab-case convention`);
+    }
+  }
+  const owned = new Set();
+  if (document.kind === "skill" && options.rules.has("AS007")) bodyChecks.AS007(body, node => owned.add(node));
+  if (document.kind === "skill" && options.rules.has("AS008")) for (const node of body.attached) owned.add(node);
+  for (const route of body.routes) {
+    if (owned.has(route.node)) continue;
+    for (const list of route.lists) for (const item of list.children) {
+      const paragraph = firstParagraph(item);
+      if (!paragraph || owned.has(paragraph)) continue;
+      const text = paragraphText(paragraph);
+      const gesture = text.match(GESTURE);
+      if (gesture && !/\bby name\b/i.test(text) && !namesSomething(text, inline(paragraph))) {
+        report(paragraph, `Routing item gestures at "${gesture[0]}" without naming its subject`);
+      }
+    }
+  }
+  const excluded = new Set([...owned, ...body.groups.flatMap(group => group.blocks)]);
+  for (const { node } of authored(body.root, excluded)) {
+    if (node.token.type !== "paragraph_open") continue;
+    const tokens = inline(node);
+    const text = paragraphText(node);
+    if (bareSeeAlso(tokens, text)) {
+      report(node, `Bare "See also" reference without a routing condition: "${text.slice(0, 72)}"`);
+    }
+  }
+}
+
+function upstream(value) {
+  if (!/^https?:\/\//i.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return !/^(?:www\.)?(?:rfc-editor\.org|datatracker\.ietf\.org)$/i.test(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function citations(body, report) {
+  const examples = new Set(body.groups.flatMap(group => group.blocks));
+  let cited = false;
+  let missingVerification = false;
+  let pin;
+  for (const { node, start } of authored(body.root, examples)) {
+    if (node.token.type !== "inline") continue;
+    for (const [offset, line] of proseLines(node.token.children)) {
+      const text = line.text.replace(/"[^"]*"|“[^”]*”|(?<![\p{L}\p{N}_])'[^']*'|‘[^’]*’/gu, " ").trim();
+      const hasCitation = [...line.urls, ...(text.match(WEB_URL) ?? [])].some(upstream);
+      cited ||= hasCitation;
+      if (/^Verified against\b/i.test(text)) {
+        if (!hasCitation) {
+          report(null, `Verification states "${text.slice(0, 72)}" without an upstream URL on its line`, start + offset);
+          missingVerification = true;
+        }
+      } else if (!pin) {
+        const match = text.match(VERSION_PIN);
+        if (match) pin = { at: start + offset, text: match[0].trim() };
+      }
+    }
+  }
+  if (pin && !cited && !missingVerification) report(null, `Version pin "${pin.text}" with no upstream documentation URL in the document`, pin.at);
+}
+
+/** Advisory matches remain candidates for author judgment, tied to original source coordinates. */
+export function proseFindings(id, document, body, context, options) {
+  const findings = [];
+  function report(node, detail, start = node?.token.map?.[0] ?? 0) {
+    findings.push({ lineNumber: document.bodyOffset + start + 1, detail });
+  }
+  switch (id) {
+    case "AS103": placement(body, options, report); break;
+    case "AS104": wording(body, report); break;
+    case "AS105": routing(document, body, context, options, report); break;
+    case "AS106": citations(body, report); break;
+    default: throw new Error(`Unknown prose advisory: ${id}`);
+  }
+  return findings;
+}

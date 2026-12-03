@@ -14,7 +14,9 @@ import { repoPath, runScript, SCRIPTS } from "../helpers/run.mjs";
 const CLI = "skills/agent-skill-authoring/scripts/markdownlint/cli.mjs";
 const NO_STANDARD = { default: false };
 const W1_ONLY = { standardConfig: NO_STANDARD, rules: ["AS001", "AS010"] };
-const ALL_RULES = Array.from({ length: 13 }, (_, index) => `AS${String(index + 1).padStart(3, "0")}`);
+const MANDATORY_RULES = Array.from({ length: 13 }, (_, index) => `AS${String(index + 1).padStart(3, "0")}`);
+const ADVISORIES = ["AS101", "AS102", "AS103", "AS104", "AS105", "AS106"];
+const ALL_RULES = [...MANDATORY_RULES, ...ADVISORIES];
 const COMPACT = "The RFC 2119 keywords in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).";
 const W2_BODY = `# Probe Skill\n\n${COMPACT}\n\n## Rules\n\nA demonstration of the rule.\n\n**Guidelines:**\n\n- SHALL preserve output.\n`;
 const FOUNDATION_AND_LINKS = ["AS001", "AS010", "AS011", "AS012", "AS013"];
@@ -219,7 +221,12 @@ describe("explicit context and protected execution", () => {
     const context = await createContext({ collections: [collection] });
     expect(context.documents.size).toBe(2);
     const result = await runValidation(context, { standardConfig: NO_STANDARD });
-    expect(result).toMatchObject({ code: 1, scope: "W1-full", findings: [{ path: join(collection, "probe-skill/references/nested/detail.md"), ruleNames: ["AS013"] }], failures: [] });
+    expect(result).toMatchObject({ code: 1, scope: "W1-full", failures: [] });
+    expect(result.findings.map(({ path, ruleNames, severity }) => [path, ruleNames[0], severity]).sort()).toEqual([
+      [join(collection, "probe-skill/SKILL.md"), "AS101", "warning"],
+      [join(collection, "probe-skill/references/nested/detail.md"), "AS013", "error"],
+      [join(collection, "probe-skill/references/nested/detail.md"), "AS102", "warning"],
+    ]);
   });
 
   it.each(["SKILL.md", "references/detail.md"])("keeps declared applicability when focused %s uses a symlink target path", async (file) => {
@@ -234,7 +241,7 @@ describe("explicit context and protected execution", () => {
     const result = await runValidation(context, { standardConfig: NO_STANDARD });
     expect(result).toMatchObject({ code: 1, scope: "partial", failures: [] });
     expect(result.documents).toEqual([join(alias, file)]);
-    expect(result.findings.map((finding) => finding.ruleNames[0]).sort()).toEqual(file === "SKILL.md" ? ["AS001", "AS010"] : ["AS010"]);
+    expect(result.findings.map((finding) => finding.ruleNames[0]).sort()).toEqual(file === "SKILL.md" ? ["AS001", "AS010", "AS101"] : ["AS010", "AS102"]);
     const config = await writeFileIn(root, "standard.json", JSON.stringify(NO_STANDARD));
     const processResult = runScript(CLI, ["--collection", collection, "--file", join(dir, file), "--config", config]);
     expect(processResult.code).toBe(1);
@@ -355,7 +362,7 @@ describe("explicit context and protected execution", () => {
     expect(context.documents.get(reference).kind).toBe("reference");
     const result = await runValidation(context, { standardConfig: NO_STANDARD });
     expect(result).toMatchObject({ code: 1, failures: [] });
-    expect(result.findings.map((finding) => finding.ruleNames[0]).sort()).toEqual(["AS010", "AS013"]);
+    expect(result.findings.map((finding) => finding.ruleNames[0]).sort()).toEqual(["AS010", "AS013", "AS101", "AS102"]);
     const config = await writeFileIn(root, "standard.json", JSON.stringify(NO_STANDARD));
     const processResult = runScript(CLI, ["--skill", declared, "--config", config]);
     expect(processResult.code).toBe(1);
@@ -434,7 +441,9 @@ describe("explicit context and protected execution", () => {
     const standardConfig = { default: false, MD009: true };
     const result = await runValidation(await createContext({ skills: [dir] }), { standardConfig });
     expect(result).toMatchObject({ code: 1, failures: [] });
-    expect(result.findings.map((finding) => [finding.path, finding.ruleNames[0]])).toEqual([[path, "MD009"], [path, "AS010"]]);
+    expect(result.findings.map((finding) => [finding.path, finding.ruleNames[0]]).sort()).toEqual([
+      [path, "MD009"], [path, "AS010"], [path, "AS102"], [path, "AS105"], [join(dir, "SKILL.md"), "AS101"],
+    ].sort());
     const config = await writeFileIn(root, "standard.json", JSON.stringify(standardConfig));
     const processResult = runScript(CLI, ["--skill", dir, "--config", config], { cwd: root });
     expect(processResult.code).toBe(1);
@@ -448,7 +457,7 @@ describe("explicit context and protected execution", () => {
     expect(partial).toMatchObject({ code: 0, scope: "partial", rules: ["AS010"] });
     const full = await runValidation(context, { standardConfig: NO_STANDARD, ruleConfig: { AS001: false } });
     expect(full.code).toBe(1);
-    expect(createConfiguration(context).config).toEqual({ default: false, ...Object.fromEntries(ALL_RULES.map(id => [id, true])) });
+    expect(createConfiguration(context).config).toEqual({ default: false, ...Object.fromEntries(MANDATORY_RULES.map(id => [id, true])), ...Object.fromEntries(ADVISORIES.map(id => [id, { severity: "warning" }])) });
   });
 
   it("checks captured source instead of normalized rule lines and refuses lost token context", async () => {
@@ -604,7 +613,10 @@ describe("explicit context and protected execution", () => {
     expect(packed.status, packed.stderr).toBe(0);
     expect(packed.stderr).toContain("fixture npm advisory");
     const archive = JSON.parse(packed.stdout)[0];
-    expect(archive.files.map((file) => file.path).sort()).toEqual(["body.mjs", "cli.mjs", "context.mjs", "links.mjs", "package.json", "rules.mjs", "run.mjs"]);
+    expect(archive.files.map((file) => file.path).sort()).toEqual([
+      "advisory-budget.mjs", "advisory-prose.mjs", "body.mjs", "cli.mjs", "context.mjs", "corpus.mjs",
+      "frontmatter.mjs", "links.mjs", "package.json", "rules.mjs", "run.mjs", "token-estimate.mjs",
+    ]);
     const consumer = join(root, "consumer");
     await mkdir(consumer);
     const manifest = { private: true, type: "module", dependencies: { "agent-skill-markdownlint": `file:${join(root, archive.filename)}` } };
@@ -679,6 +691,28 @@ describe("explicit context and protected execution", () => {
       ["AS009", "# Probe Skill\n\n**Good Example:**\n\n> One.\n\n---\n\n> Two.\n"],
     ];
     const entry = distribution === "packed" ? cli : join(packageDir, "cli.mjs");
+    const collection = join(root, "budget-collection");
+    const parents = [];
+    for (const [name, title, size] of [["long", "Long", 900], ["short", "Short", 400]]) {
+      const skill = await writeSkill(collection, name, { body: `# ${title}\n`, frontmatter: { description: "x".repeat(size) } });
+      parents.push(join(skill, "SKILL.md"));
+    }
+    const checkBudget = () => spawnSync(process.execPath, [...permissions, entry, "--collection", collection, "--corpus", "--config", config], { cwd: consumer, encoding: "utf8" });
+    const budget = checkBudget();
+    expect({ status: budget.status, stderr: budget.stderr }).toEqual({ status: 0, stderr: "" });
+    expect(budget.stdout).toContain(`${parents[0]}:3 warning AS102`);
+    expect(budget.stdout.match(/warning AS102\b/g)).toHaveLength(2);
+    const corpusLines = budget.stdout.split("\n").filter((line) => line.startsWith("Corpus: "));
+    expect(corpusLines.map((line) => JSON.parse(line.slice("Corpus: ".length)))).toEqual([
+      { root: collection, parents, parentCount: 2, totalDescriptionBytes: 1300, meanDescriptionBytes: 650 },
+    ]);
+
+    await writeSkill(collection, "short", { body: "# Wrong Title\n", frontmatter: { description: "x".repeat(400) } });
+    const mixed = checkBudget();
+    expect({ status: mixed.status, stderr: mixed.stderr }).toEqual({ status: 1, stderr: "" });
+    expect(mixed.stdout).toContain(`${parents[1]}:7 error AS002`);
+    expect(mixed.stdout.match(/warning AS102\b/g)).toHaveLength(2);
+
     for (const [id, body] of violations) {
       if (body.includes("./references/topic.md")) await writeFileIn(dir, "references/topic.md", "# Topic\n");
       else await rm(join(dir, "references/topic.md"), { force: true });

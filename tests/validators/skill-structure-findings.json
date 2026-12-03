@@ -117,7 +117,7 @@
   {
     "skill": "oversized",
     "severity": "warning",
-    "message": "size: SKILL.md is 31709 bytes, ~6662 estimated tokens (÷ 4.76, ±5%) — over the ~5000-token budget of 23800 bytes; move detail into references/."
+    "message": "size: SKILL.md is 31709 bytes, ~6662 estimated tokens (÷ 4.76, 29 source SKILL.md files at 7259ba3 vs o200k_base: signed error −15.71% to +10.30%, mean absolute error 4.54%) — over the ~5000-token budget of 23800 bytes; move detail into references/."
   },
   {
     "skill": "quote-dangling-backslash",
