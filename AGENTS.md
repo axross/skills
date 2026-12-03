@@ -87,10 +87,15 @@ When the maintainer, `@axross`, asks an agent to work on a change in
 topic branch and its pull request to `main`. [PR #825](https://github.com/axross/skills/pull/825)
 for [issue #824](https://github.com/axross/skills/issues/824) introduced the
 original grant for issue and draft delivery, CI, the Codex review route and PR
-subscription. The adoption locator for **this revision**, including the other
-review routes and the scheduled fallback, is the maintainer’s merge of
-[PR #828](https://github.com/axross/skills/pull/828) for
-[issue #823](https://github.com/axross/skills/issues/823) into `main`.
+subscription. The maintainer’s merge of [PR #828](https://github.com/axross/skills/pull/828)
+for [issue #823](https://github.com/axross/skills/issues/823) added the other
+review routes and the scheduled fallback.
+
+For **this revision**, find the rollout PR linked as `Part of #773` from
+[issue #773](https://github.com/axross/skills/issues/773). Its diff supplies
+the built-in job token to the Claude review workflow and names that credential
+in this grant. The maintainer’s merge of that PR into `main` adopts the
+credential change for the Claude Code route.
 
 At intake, before relying on an effect, and on resume, read this section from
 the live default branch independently of the task checkout. Verify the
@@ -117,8 +122,9 @@ itself relies on its conversational authorization.
   integration to consume its allocated review usage and publish its activity,
   review, findings or no-findings comment. In Claude Code, post the dedicated
   marked trigger from Code Review Rules to run the existing Actions review job with
-  its configured Claude OAuth quota and Claude App posting token. It may post
-  inline findings and its summary. In Amp, start a fresh qualified review
+  its configured Claude OAuth quota. The reviewer uses the repository’s Actions
+  job token (`GITHUB_TOKEN`) to read contents and post inline findings and its
+  summary with `pull-requests: write`. In Amp, start a fresh qualified review
   child thread for each round, using the configured Amp usage and its permitted
   GitHub identity to publish an attributed, non-gating review.
 - The authorized CI and review triggers may consume ordinary Actions minutes

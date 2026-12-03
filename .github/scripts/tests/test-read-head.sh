@@ -9,8 +9,8 @@
 # the guard cases include the permission-mode rule (exactly one use, set to default), the
 # settings rule (exactly one --settings, set to the runner-temp telemetry path: inline JSON,
 # a second flag, another path, an unquoted path and a missing flag each have a case), the
-# credential rule (exactly one credential input), the allowedTools rule (nothing but the
-# next flag follows the list) and the quote rules: no #, single quote, backslash, $ or
+# credential rules (the job token and exactly one model credential), the allowedTools rule
+# (nothing but the next flag follows the list) and the quote rules: no #, single quote, backslash, $ or
 # backtick outside double quotes in claude_args, and no quoted span glued to the text
 # beside it. each rejected character and the glue rule has a case of its own that no other
 # rule also fails, and prompts that hold escaped quotes must pass. the scope cases cover the
@@ -257,15 +257,25 @@ if [[ -n $permission_mode_line ]]; then
     "--permission-mode must appear exactly once in claude_args, found 2"
 fi
 anchored alter "an added action input fails the guard" \
-  "claude_args: >-" "github_token: other
-          claude_args: >-" "the input github_token"
+  "claude_args: >-" "allowed_bots: example
+          claude_args: >-" "the input allowed_bots"
+github_token_line='          github_token: ${{ secrets.GITHUB_TOKEN }}'
+github_token_error='the Claude Review step must set github_token to ${{ secrets.GITHUB_TOKEN }}'
+anchored alter "a missing GitHub token fails the guard" \
+  "$github_token_line" "" "$github_token_error"
+anchored alter "an empty GitHub token fails the guard" \
+  "$github_token_line" '          github_token: ""' "$github_token_error"
+anchored alter "a different GitHub secret fails the guard" \
+  "$github_token_line" '          github_token: ${{ secrets.OTHER_TOKEN }}' "$github_token_error"
 if [[ -n $credential_line ]]; then
-  anchored alter "both credential inputs fail the guard" \
+  anchored alter "both model credential inputs fail the guard" \
     "claude_args: >-" "${other_text}
           claude_args: >-" \
     "must set exactly one of claude_code_oauth_token, anthropic_api_key, found 2"
-  anchored alter "no credential input fails the guard" \
+  anchored alter "no model credential input fails the guard" \
     "${credential_line}" "" "must set exactly one of"
+  anchored alter "an empty model credential fails the guard" \
+    "$credential_line" "${credential_indent}${credential_name}: \"\"" "must supply a value for ${credential_name}"
 fi
 if [[ -n $permission_mode_line ]]; then
   anchored alter "a # line inside claude_args fails the guard" \
@@ -361,7 +371,7 @@ accept() {
   if [[ $status -eq 0 ]]; then pass "$name"; else flunk "${name}: the guard failed: ${output}"; fi
 }
 if [[ -n $credential_line ]]; then
-  accept "the other credential input passes the guard" \
+  accept "the other model credential input passes the guard" \
     "${credential_line}" "${credential_indent}${other_text}"
 fi
 if [[ -n $max_turns_line ]]; then
@@ -410,8 +420,8 @@ fi
 # line, or the start of one with its newline and indentation, so a comment that mentions the
 # setting is not the anchor, and anchored fails the case when the anchor does not occur once.
 job_permissions_key=$'\n    permissions:\n'
-job_contents_line="      contents: read # actions/checkout reads the default branch"
-job_id_token_line="      id-token: write # claude-code-action exchanges this OIDC token for the Claude App token"
+job_contents_line="      contents: read"
+job_pull_requests_line="      pull-requests: write"
 anchored alter "workflow-level write scopes fail the guard" \
   $'\npermissions: {}\n' $'\npermissions:\n  contents: write\n' \
   "the workflow must set permissions: {} at workflow level, found {\"contents\":\"write\"}"
@@ -423,17 +433,23 @@ anchored alter "a read-all workflow permission fails the guard" \
   "the workflow must set permissions: {} at workflow level, found \"read-all\""
 anchored alter "an added job scope fails the guard" \
   "$job_permissions_key" "${job_permissions_key}      issues: write
-" "the job review must hold exactly contents: read and id-token: write"
+" "the job review must hold exactly contents: read and pull-requests: write"
+anchored alter "restoring the OIDC scope fails the guard" \
+  "$job_permissions_key" "${job_permissions_key}      id-token: write
+" "the job review must hold exactly contents: read and pull-requests: write"
 anchored alter "a raised job scope fails the guard" \
-  "$job_contents_line" "      contents: write # actions/checkout reads the default branch" \
-  "the job review must hold exactly contents: read and id-token: write, found {\"contents\":\"write\""
+  "$job_contents_line" "      contents: write" \
+  "the job review must hold exactly contents: read and pull-requests: write, found {\"contents\":\"write\""
 anchored alter "a dropped job scope fails the guard" \
-  "${job_id_token_line}
-" "" "the job review must hold exactly contents: read and id-token: write, found {\"contents\":\"read\"}"
+  "${job_pull_requests_line}
+" "" "the job review must hold exactly contents: read and pull-requests: write, found {\"contents\":\"read\"}"
+anchored alter "read-only pull requests fail the guard" \
+  "$job_pull_requests_line" "      pull-requests: read" \
+  "the job review must hold exactly contents: read and pull-requests: write"
 anchored alter "a job without a permissions block fails the guard" \
   "${job_permissions_key}${job_contents_line}
-${job_id_token_line}
-" $'\n' "the job review must hold exactly contents: read and id-token: write, found none"
+${job_pull_requests_line}
+" $'\n' "the job review must hold exactly contents: read and pull-requests: write, found none"
 reject "a second job fails the guard" "${workflow_text}
   other:
     runs-on: ubuntu-latest" "the workflow must have exactly one job, found 2: review, other"
@@ -490,15 +506,15 @@ anchored alter "a second checkout with an upper-case action name fails the guard
 # renamed, so it is not found, and the job's permissions are widened
 renamed_action="${workflow_text/"$action_marker"/"      - name: Renamed Review"}"
 widened_job="${renamed_action/"${job_permissions_key}${job_contents_line}
-${job_id_token_line}
+${job_pull_requests_line}
 "/$'\n    permissions: read-all\n'}"
 if [[ -n "$(anchor_problem "$action_marker")" || -n "$(anchor_problem "${job_permissions_key}${job_contents_line}
-${job_id_token_line}
+${job_pull_requests_line}
 ")" ]]; then
   flunk "a missing claude_args still reports the scope problems: an anchor does not occur once"
 else
   reject "a missing claude_args still reports the scope problems" "$widened_job" \
-    "the job review must hold exactly contents: read and id-token: write, found \"read-all\""
+    "the job review must hold exactly contents: read and pull-requests: write, found \"read-all\""
   reject "a missing claude_args is still reported beside the scope problems" "$widened_job" \
     "the Claude Review step has no claude_args"
 fi
@@ -514,14 +530,14 @@ anchored alter "a null step fails the guard with a message" \
       - name: Install Head Reader
 " "error: step 2 of the job review must be a mapping, found null"
 if [[ -n "$(anchor_problem "${job_permissions_key}${job_contents_line}
-${job_id_token_line}
+${job_pull_requests_line}
 ")" ]]; then
   flunk "flow-style job permissions fail the guard with a message: the anchor does not occur once"
 else
   reject "flow-style job permissions fail the guard with a message" \
     "${workflow_text/"${job_permissions_key}${job_contents_line}
-${job_id_token_line}
-"/$'\n    permissions: {contents: read, id-token: write}\n'}" \
+${job_pull_requests_line}
+"/$'\n    permissions: {contents: read, pull-requests: write}\n'}" \
     "error: ${work}/altered.yaml:"
 fi
 
