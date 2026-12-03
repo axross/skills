@@ -10,9 +10,9 @@ This reference covers the **Sentry mechanism**. _Which_ failures deserve capture
 
 `captureException` takes the error and an optional second argument carrying context for this event alone. `captureMessage` takes a string for a condition that is worth reporting but never threw. Both return an event identifier, which is what links a later user-feedback submission to the event that prompted it.
 
-Passing a non-`Error` value works and produces a poor issue: Sentry has no stack to walk and groups by whatever it can stringify. Wrapping the value in an `Error` at the capture site costs a line and produces a usable trace.
+When the profile permits exceptions and stacks, passing a non-`Error` value produces a poor issue: Sentry has no stack to walk and groups by whatever it can stringify. Wrapping the value in an `Error` at the capture site costs a line and produces a usable trace.
 
-**Example:**
+For a profile permitting the exception and the listed context:
 
 ```ts
 const eventId = captureException(error, {
@@ -23,10 +23,10 @@ const eventId = captureException(error, {
 
 **Guidelines:**
 
-- MUST pass an `Error` instance to `captureException`, wrapping a thrown non-`Error` at the capture site rather than forwarding it raw.
-- MUST attach the identifiers that make the failure reproducible — the entity, the route, the operation — rather than the values the failure was operating on.
+- MUST classify the failure before invoking the SDK. For an identifier-only policy, map an allowed class to its enumerated identifier and keep the original error, text and stack out of the capture call. When reporting full exceptions, pass an `Error` instance.
+- MUST attach only identifiers and context values the profile permits for this failure class.
 - SHOULD keep the returned event identifier when the surface can offer feedback or a support reference, and discard it otherwise.
-- SHOULD capture a descriptive `Error` for an unexpected state that never threw — a contract violation, an impossible branch — rather than logging it and moving on.
+- SHOULD report an unexpected state only if it matches an allowed failure class and can be expressed in its approved representation.
 
 ## Filtering What Reaches the Project
 
@@ -87,7 +87,7 @@ A project's own structured logger is the highest-value source, because logging w
 **Guidelines:**
 
 - MUST keep breadcrumb messages and data inside the data-class rules in [data-collection.md](./data-collection.md), which owns them; breadcrumbs ship with the event.
-- SHOULD populate the trail through ordinary logging rather than scattered manual breadcrumb calls.
+- MUST keep automatic breadcrumbs and the application logger bridge inactive when the profile excludes breadcrumbs.
 
 Which occurrences earn a manual breadcrumb, and what belongs in its data, survive swapping Sentry for any other tracker — so they are judgment a **software instrumentation capability** owns under its error-tracking topic, not Sentry configuration. This reference stops at the SDK call that records one; consult that capability for what to record.
 
@@ -109,6 +109,6 @@ Events are queued and sent asynchronously. A context that is about to disappear 
 
 **Guidelines:**
 
-- MUST flush before a short-lived execution context ends, wherever the platform does not do it for you.
+- MUST flush at shutdown only while transmission of the pending items remains permitted. On withdrawal, apply the profile’s queue-disposal policy before another launch or grant can drain it.
 - MUST bound the flush with a timeout, so telemetry delivery never blocks shutdown indefinitely.
 - SHOULD NOT flush on every capture in a long-running process; it defeats batching for no benefit.

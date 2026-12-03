@@ -6,7 +6,7 @@ Verified against `@sentry/nextjs` 10.69.0, `@sentry/react-native` 8.20.0, and `@
 
 ## How a Frame Gets Resolved
 
-A production stack trace names minified files and column offsets. Sentry resolves it by matching the event against uploaded artifacts, and there are two mechanisms for that match.
+These workflows apply when a profile permits frames and their symbolication. An identifier-only event has no frame to resolve. A production stack trace names minified files and column offsets. Sentry resolves it by matching the event against uploaded artifacts, and there are two mechanisms for that match.
 
 **Debug IDs** are the default and the one to prefer: the bundler plugin or CLI injects an identifier into both the built file and its source map, and Sentry matches on that identifier alone. Nothing about the release has to line up for it to work.
 
@@ -19,7 +19,7 @@ The failure mode is characteristic and quiet: events arrive, they group, they al
 - SHOULD use Debug IDs when the SDK and build toolchain support them.
 - MUST, where release/dist matching is in use, produce the release and any configured distribution from one source shared by the application and the upload.
 - MUST NOT ship source maps to end users; upload them and delete them from the build output.
-- SHOULD verify a resolved frame after any change to the build, upload, or release wiring, rather than assuming the integration survived.
+- SHOULD verify an approved frame resolves after changing its build, upload or release wiring.
 
 ## Uploading, Per Build Type
 
@@ -33,7 +33,7 @@ Three build shapes upload differently, and a project can have more than one.
 
 **Guidelines:**
 
-- MUST upload source maps for every artifact that can produce a production event, including each over-the-air update.
+- MUST upload maps for each production JavaScript artifact whose frames the project intends to resolve, including each applicable over-the-air update.
 - MUST exclude source maps from public output after a successful upload. Configure cleanup explicitly and check the publish directory.
 - MUST NOT treat a passing build as evidence that upload succeeded; the upload step can fail without failing the build in several documented configurations.
 - SHOULD run the SDK's setup tool for the initial wiring and read what it changed, rather than hand-assembling build phases.
@@ -61,9 +61,9 @@ On iOS this is an additional build phase that uploads debug files. On Android it
 
 **Guidelines:**
 
-- MUST upload native debug symbols for any application that ships native code, in addition to source maps.
+- MUST upload the matching debug symbols when the project expects symbolication of permitted native frames.
 - MUST disable the Android build plugin's automatic dependency installation when the React Native SDK is present, so the bundled native SDK version wins.
-- MUST upload obfuscation mappings wherever code shrinking is enabled, or every Android stack trace arrives unreadable.
+- MUST upload obfuscation mappings when approved Android stacks need deobfuscation.
 - SHOULD confirm symbol upload separately from source-map upload; they fail independently.
 
 ## The Build-Time Token
@@ -101,6 +101,6 @@ A handful of environment variables change upload behaviour, and each exists for 
 **Guidelines:**
 
 - MUST NOT enable failure tolerance as a default; it hides exactly the failure this whole wiring exists to prevent.
-- MUST re-upload after any build that ran with upload disabled or tolerated a failure, before that build is treated as released.
+- MUST retry a missing upload before releasing a build whose frames are expected to resolve.
 - SHOULD set the project root explicitly in a monorepo rather than debugging path mismatches later.
 - SHOULD record beside any of these variables why it is set, since each one reads as an optimization and behaves as a risk.
