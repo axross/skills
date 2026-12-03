@@ -84,41 +84,64 @@ Select guidance from the actual session, not a directory's host name:
 
 When the maintainer, `@axross`, asks an agent to work on a change in
 `axross/skills`, the following grant covers that change's tracking issue, one
-topic branch and its pull request to `main`. The adoption evidence is the
-maintainer's merge of [PR #825](https://github.com/axross/skills/pull/825)
-for [issue #824](https://github.com/axross/skills/issues/824). At intake, before relying
-on the grant for an effect, and on resume, read this record on the current
-default branch and verify that a distinguishable human act adopted its current
-text under [Scoped Operation Grants](./skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants).
-Delivery of the adopting change itself relies on its conversational authorization.
+topic branch and its pull request to `main`. [PR #825](https://github.com/axross/skills/pull/825)
+for [issue #824](https://github.com/axross/skills/issues/824) introduced the
+original grant for issue and draft delivery, CI, the Codex review route and PR
+subscription. The adoption locator for **this revision**, including the other
+review routes and the scheduled fallback, is the PR linked as closing
+[issue #823](https://github.com/axross/skills/issues/823) that lands this
+section on `main`.
+
+At intake, before relying on an effect, and on resume, read this section from
+the live default branch independently of the task checkout. Verify the
+adopting PR merged into that branch, a distinguishable human act by the
+maintainer adopted the text, and the grant text it landed matches the current
+record. Apply [Scoped Operation Grants](./skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants).
+If the PR is open, the text differs, or a shared login leaves adoption
+ambiguous, identify the missing evidence and use only a separately verified
+conversational grant for the affected operations. Delivery of this revision
+itself relies on its conversational authorization.
 
 - Create the tracking issue if needed, store its plan and review evidence, and
   update its title, body and delivery state. Assign the authenticated operator
   to the issue or PR the agent creates, preserving existing assignees.
-- Once the plan is approved and the applicable gates permit publication, push
-  commits normally to the topic branch, open and update its linked draft PR,
+- Once the plan is approved, commit on the topic branch. When the applicable
+  gates permit publication, push normally, open and update its linked draft PR,
   publish required evidence, and run and inspect the existing CI checks for it.
   Push in-scope fixes, rerun affected checks, reply to findings with their
   dispositions and resolve eligible threads after a verified terminal reply.
   Dismissing a finding remains a human decision.
-- In Codex sessions, post the dedicated marked `@codex review` comment on
-  that PR. This authorizes the configured hosted reviewer to read the PR material,
-  consume its ordinary allocated review usage and publish its activity, review,
-  findings or no-findings comment there. Request only the rounds remaining in
-  Loop's four-round post-push limit, including fresh review after fixes. Other
-  reviewer routes need their own authority.
+- Request only the [review route selected for the session](#code-review-rules)
+  on that PR, within the remaining rounds of Loop's four-round post-push cap.
+  In Codex, post the dedicated marked `@codex review` comment for the hosted
+  integration to consume its allocated review usage and publish its activity,
+  review, findings or no-findings comment. In Claude Code, post the dedicated
+  marked trigger from Code Review Rules to run the existing Actions review job with
+  its configured Claude OAuth quota and Claude App posting token. It may post
+  inline findings and its summary. In Amp, start a fresh qualified review
+  child thread for each round, using the configured Amp usage and its permitted
+  GitHub identity to publish an attributed, non-gating review.
+- The authorized CI and review triggers may consume ordinary Actions minutes
+  and usage billed to the existing provider account or counted against its
+  quota. The existing job or reviewer may
+  read this PR's diff and metadata and use the credentials already bound to that
+  job for its configured purpose. Direct secret access is excluded.
+- For pending machine results, subscribe to this PR's activity when available.
+  **Only when no subscription route exists for the result**, this grant
+  explicitly permits scheduling a bounded check-in for this PR. Unsubscribe
+  or cancel the check-in at the applicable [Waiting Bound](./skills/loop-engineering/references/post-push-review.md#waiting-bound)
+  stop, including Ready, the round cap, the waiting bound or the end of the run.
+  End the watch if the maintainer withdraws it. A declined watch creates
+  no check-in. Honor any additional host opt-in,
+  including [Claude Code's watching confirmation](./docs/operations/agent-skills.md#deviation--watching-conditioned-on-the-humans-confirmation).
 
 The grant applies to new and resumed runs until the maintainer revokes or
 narrows it. Each run advances only to ready or a documented Loop stop. A
 narrower instruction for this change prevails. Respect the active host's
 explicit-request and tool-use conditions. The grant excludes merge,
-default-branch or force pushes, releases, deployments, settings, secrets,
-scheduling, spending changes and unrelated targets.
-
-Where Loop's Waiting Bound calls for an available PR activity subscription,
-the grant covers subscribing to this PR and unsubscribing at the prescribed
-stop. Obtain any separate opt-in required by the active host, including
-[Claude Code's watching confirmation](./docs/operations/agent-skills.md#deviation--watching-conditioned-on-the-humans-confirmation).
+default-branch or force pushes, releases, deployments, manual workflow
+dispatch, new credential bindings, changes to secrets, permissions, settings
+or billing, other scheduling and unrelated targets.
 Loop's
 [ready gate](./skills/loop-engineering/references/post-push-review.md#ready-gate)
 remains the warrant for marking a PR ready.

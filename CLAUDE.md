@@ -63,15 +63,17 @@ needs, in one `AskUserQuestion` call of at most four questions:
 3. **The post-push review route** — the override `AGENTS.md` names where one
    exists, otherwise the fallback reviewer subagent.
 4. **Watching the pull request's activity** until the ready transition or a
-   reported stop.
+   reported stop. When no subscription route exists and a check-in is
+   foreseeable, name that bounded PR-specific check-in in the opt-in.
 
 A "pull request with subagents" answer is the user's explicit request for that
 run's pull request and for the subagents the run spawns after the gate, and the
 run then follows the change loop to ready without asking again for either, within
-the host's explicit-request conditions. Push, review requests, thread replies and
-the ready transition stay covered by the run's own operation grant, which this
-answer neither supplies nor widens. The other answers narrow the request. What
-each non-confirming answer means:
+the host's explicit-request conditions. For push, review requests and thread
+replies, apply the run's verified conversational or
+[standing grant](./AGENTS.md#standing-grant-for-github-delivery).
+Loop's ready gate supplies its own warrant. The other answers narrow the request
+as follows.
 
 - **Plan declined.** Revise the plan and ask again; nothing is implemented in
   the meantime.
@@ -92,9 +94,8 @@ each non-confirming answer means:
 - **Route declined.** The pull request stays draft and the post-push review gate
   is reported unmet.
 - **Watching declined.** Each CI or review result becomes a human wait: end the
-  turn and resume on the human's next message. Where the pull request
-  subscription route exists, nothing is scheduled in its place. A subagent's
-  completion notification still resumes the run.
+  turn and resume on the human's next message. Schedule no check-in in its
+  place. A subagent's completion notification still resumes the run.
 
 **Guidelines:**
 

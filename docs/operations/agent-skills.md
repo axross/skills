@@ -313,25 +313,24 @@ Each entry's status and the index follow the
 
 ### Deviation — watching conditioned on the human's confirmation
 
-- **Rule:** `loop-engineering` › Post-Push Review and Readiness › Waiting Bound,
-  checked at 6d01295, which requires using a subscription route when one exists.
-- **Counterexample:** the human declines watching at the plan gate while the
-  pull request activity subscription exists. The skill requires subscribing;
-  this repository does not.
-- **What this repository does instead:** the run subscribes only when watching
-  was confirmed. When it was declined, each CI or review result becomes a human
-  wait and nothing is scheduled in its place; `CLAUDE.md` states the rule, and
-  that a subagent's completion notification still resumes the run.
-- **Why:** the maintainer's policy makes watching a question put to the human at
-  the plan gate, among the explicit requests the run collects there. It is not a
-  skill change because the subscription tools and the plan-gate question are
-  Claude Code mechanics.
-- **Scope:** the pull request activity subscription. Once watching is confirmed,
-  the skill's waiting rule applies as written, including its ban on a scheduled
-  check-in beside a subscription.
+- **Rule:** Loop Engineering's [Waiting Bound](../../skills/loop-engineering/references/post-push-review.md#waiting-bound)
+  (reviewed source blob `bf4216a039e5f4c09582d8d1ffcf71341495e43d`) gives an available, permitted subscription priority. A check-in requires
+  explicit authority covering the target and waiting bound.
+- **Counterexample:** the verified standing grant covers subscribing to this PR,
+  but the maintainer has not yet answered the current run’s watch question.
+  Claude Code still needs that per-run decision.
+- **What this repository does instead:** [Claude Code's confirmation](../../CLAUDE.md#confirming-delivery-at-the-plan-gate)
+  requires an affirmative answer before watching. A decline leaves the PR
+  unwatched, including when a scheduling tool is available. A delegated
+  worker's completion notification still returns its result.
+- **Why:** the maintainer chose a per-run watch decision for this host.
+- **Scope:** Claude Code PR watching. If no subscription route exists and a
+  bounded check-in is foreseeable, the question identifies that check-in so
+  the maintainer can decide its use at the plan gate.
 - **Adoption evidence:** the maintainer's approval at #770's plan gate
   (provenance), confirmed by the maintainer's merge of the pull request that
-  resolves #770. Origin only, not evidence here: `axross/claude-loop-template#80`.
+  resolves #770 for the subscription opt-in. The additional check-in scope
+  depends on the human adoption of the PR closing #823. Origin only, not evidence here: `axross/claude-loop-template#80`.
 - **Reassess when:** the skill's section changes, or `CLAUDE.md` changes the
   watching question.
 - **Status:** Active.

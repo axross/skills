@@ -661,8 +661,8 @@ describe("report-obligation-burden.mjs", () => {
 
       expect.soft(totals.floorObligations).toBe(22);
       expect.soft(totals.floorTokens).toBe(6_511);
-      expect.soft(totals.ceilingObligations).toBe(628);
-      expect.soft(totals.ceilingTokens).toBe(68_854);
+      expect.soft(totals.ceilingObligations).toBe(630);
+      expect.soft(totals.ceilingTokens).toBe(69_011);
     });
 
     it("reports cumulative tiers for the human-facing driver", async () => {
@@ -691,8 +691,8 @@ describe("report-obligation-burden.mjs", () => {
 
       expect.soft(tiers[2].floorObligations).toBe(22);
       expect.soft(tiers[2].floorTokens).toBe(6_511);
-      expect.soft(tiers[2].ceilingObligations).toBe(628);
-      expect.soft(tiers[2].ceilingTokens).toBe(68_854);
+      expect.soft(tiers[2].ceilingObligations).toBe(630);
+      expect.soft(tiers[2].ceilingTokens).toBe(69_011);
 
       // the last tier is the total, by construction. asserting it rather than
       // trusting it is what would catch a tiering that silently dropped a skill
@@ -712,7 +712,7 @@ describe("report-obligation-burden.mjs", () => {
       // in its tiers. folding the extra selector into the tiers would destroy
       // the second answer, which is the one the tiers exist for.
       const mandatedCeiling = tiersOf(stdout)[2].ceilingObligations;
-      expect(mandatedCeiling).toBe(628);
+      expect(mandatedCeiling).toBe(630);
       expect(totalsOf(stdout).ceilingObligations).toBeGreaterThan(mandatedCeiling);
     });
 
