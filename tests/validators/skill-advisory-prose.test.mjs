@@ -145,6 +145,44 @@ describe("advisory prose checks", () => {
     expect(check("AS106", ["The text “use", "version 8” is a quotation."])).toEqual([]);
   });
 
+  it.each([
+    ["‘don’t", "rely on [this guide](https://example.invalid)’."],
+    ["'don't", "rely on [this guide](https://example.invalid)'."],
+  ])("keeps contractions inside the quotation that contains a link: %s", (start, end) => {
+    const body = ["Use version 8.", "", "For example, " + start, end];
+    expect(check("AS106", body)).toEqual([{ lineNumber: 5, detail: expect.stringMatching(/version 8/) }]);
+    expect(check("AS106", [...body, "Don't omit [the source](https://vendor.example)."])).toEqual([]);
+  });
+
+  it("accepts authored HTML anchor destinations while excluding other attributes, literal code and quotations", () => {
+    expect(check("AS106", [
+      'Verified against <A CLASS="test" HrEf="https://vendor.example/docs">the official release guide</A>.',
+      "Verified against <a href='http://vendor.example/' >help</a>.",
+      'Verified against <a title="the source" href=https://vendor.example>details</a>.',
+      'Verified against <a data-href="https://wrong.example">an unlinked title</a>.',
+      `Verified against <a title='href="https://wrong.example"' href="./local">details</a>.`,
+      'Verified against <span href="https://wrong.example">an example</span>.',
+      'Verified against <code><a href="https://wrong.example">the literal</a></code>.',
+      'Verified against “try <a href="https://wrong.example">the guide</a>”.',
+      'Verified against “an example”, per <a href="https://vendor.example">“The guide”</a>.',
+    ])).toEqual([8, 9, 10, 11, 12].map(lineNumber => ({ lineNumber, detail: expect.stringMatching(/Verification/) })));
+  });
+
+  it("accepts a verification citation in either cell of its own physical table row", () => {
+    const rows = [
+      "| Check | Source |", "| --- | --- |",
+      "| Verified against SDK 8 | [release](https://vendor.example) |",
+      "| [release](https://vendor.example) | Verified against SDK 9 |",
+      "| Verified against SDK 10 | no source |",
+      "| Another topic | <a href=https://vendor.example>guide</a> |",
+      "| Verified against SDK 11 | Verified against SDK 12 |",
+    ];
+    expect(check("AS106", rows)).toEqual([
+      { lineNumber: 9, detail: expect.stringMatching(/SDK 10/) },
+      { lineNumber: 11, detail: expect.stringMatching(/SDK 11/) },
+    ]);
+  });
+
   it("excludes both inline and following example bodies as sources of pins and citations", () => {
     expect(check("AS106", ["**Examples:** Use version 9.", "", "Verified against SDK 5."])).toEqual([]);
     expect(check("AS106", [

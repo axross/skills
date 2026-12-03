@@ -12,6 +12,16 @@ function inline(node) {
   return node?.children.find(child => child.token.type === "inline")?.token.children ?? [];
 }
 
+/** inspect whole attributes of an opening anchor already recognized by markdown-it. */
+function anchorHref(tag) {
+  if (!/^<a(?=[\s>])/i.test(tag)) return null;
+  const attributes = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
+  for (const [, name, doubleQuoted, singleQuoted, unquoted] of tag.slice(2, -1).matchAll(attributes)) {
+    if (name.toLowerCase() === "href") return doubleQuoted ?? singleQuoted ?? unquoted ?? "";
+  }
+  return null;
+}
+
 // keep literals opaque: punctuation on either side must not form a new phrase.
 // each record retains the physical source line, including after multiline markup.
 function proseLines(tokens, captureCitations = false) {
@@ -22,15 +32,18 @@ function proseLines(tokens, captureCitations = false) {
     const at = token.map?.[0] ?? 0;
     if (!lines.has(at)) lines.set(at, { text: "", urls: [] });
     const line = lines.get(at);
+    let href = null;
     if (token.type === "html_inline") {
       if (/^<(?:code|kbd|samp|pre)(?=[\s>])/i.test(token.content)) { literal++; line.text += "…"; }
       if (/^<\/(?:code|kbd|samp|pre)\s*>/i.test(token.content) && literal) literal--;
-      continue;
+      if (captureCitations && !literal) href = anchorHref(token.content);
+      if (/^<\/a\s*>/i.test(token.content)) linkLabel = false;
     }
     if (literal) continue;
-    if (captureCitations && token.type === "link_open") {
-      line.urls.push({ index: line.text.length, href: token.attrGet("href") });
-      // mark the destination at the opening bracket, even for an empty link label.
+    if (captureCitations && token.type === "link_open") href = token.attrGet("href");
+    if (href !== null) {
+      line.urls.push({ index: line.text.length, href });
+      // mark the destination at the opening tag or bracket, even for an empty link label.
       line.text += "\uFFFC";
       linkLabel = true;
     }
@@ -179,7 +192,7 @@ function* citationLines(tokens) {
   const lines = [...proseLines(tokens, true)];
   // mask paired quotations across physical lines, preserving the indices of link openers.
   const text = lines.map(([, line]) => line.text).join("\n");
-  const unquoted = text.replace(/"[^"]*"|“[^“”]*”|(?<![\p{L}\p{N}_])'[^']*'|‘[^‘’]*’/gu,
+  const unquoted = text.replace(/(?<=[\p{L}\p{N}])['’](?=[\p{L}\p{N}])/gu, "′").replace(/"[^"]*"|“[^“”]*”|(?<![\p{L}\p{N}_])'[^']*'|‘[^‘’]*’/gu,
     quote => quote.replace(/[^\n]/g, " ")).split("\n");
   for (const [i, [offset, line]] of lines.entries()) {
     const prose = unquoted[i];
@@ -192,25 +205,30 @@ function* citationLines(tokens) {
 
 function citations(body, report) {
   const examples = new Set(body.groups.flatMap(group => [group.node, ...group.blocks]));
-  let cited = false;
-  let missingVerification = false;
+  const verified = new Map();
+  const citedLines = new Set();
+  let vendorCited = false;
   let pin;
   for (const { node, start } of authored(body.root, examples)) {
     if (node.token.type !== "inline") continue;
     for (const { offset, text, hosts } of citationLines(node.token.children)) {
-      cited ||= hosts.some(host => !/^(?:www\.)?(?:rfc-editor\.org|datatracker\.ietf\.org)$/i.test(host));
+      const at = start + offset;
+      if (hosts.length) citedLines.add(at);
+      vendorCited ||= hosts.some(host => !/^(?:www\.)?(?:rfc-editor\.org|datatracker\.ietf\.org)$/i.test(host));
       if (/^Verified against\b/i.test(text)) {
-        if (!hosts.length) {
-          report(null, `Verification states "${text.slice(0, 72)}" without an upstream URL on its line`, start + offset);
-          missingVerification = true;
-        }
+        if (!verified.has(at)) verified.set(at, text);
       } else if (!pin) {
         const match = text.match(VERSION_PIN);
-        if (match) pin = { at: start + offset, text: match[0].trim() };
+        if (match) pin = { at, text: match[0].trim() };
       }
     }
   }
-  if (pin && !cited && !missingVerification) report(null, `Version pin "${pin.text}" with no upstream documentation URL in the document`, pin.at);
+  // table cells are separate inline nodes on one physical source line.
+  const missing = [...verified].filter(([at]) => !citedLines.has(at));
+  for (const [at, text] of missing) {
+    report(null, `Verification states "${text.slice(0, 72)}" without an upstream URL on its line`, at);
+  }
+  if (pin && !vendorCited && !missing.length) report(null, `Version pin "${pin.text}" with no upstream documentation URL in the document`, pin.at);
 }
 
 /** advisory matches remain candidates for author judgment, tied to original source coordinates. */
