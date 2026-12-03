@@ -661,17 +661,17 @@ describe("report-obligation-burden.mjs", () => {
       // the pull request size guideline adds `software-development`'s
       // pull-request-size.md with nineteen Guidelines bullets, and the
       // Right-Sizing section's two bullets give way to a pointer, so the
-      // ceiling moves by seventeen, from 628 to 645. The floor obligations stay
+      // ceiling moves by seventeen, from 630 to 647. The floor obligations stay
       // at twenty-two: the new SKILL.md routing section and the widened
       // discovery description move bytes only. The Issue Linking bullet is
       // extended in place. `code-maintainability`'s Change Size gains two
       // bullets but is outside the mandated set.
-      // totals: 31,623 floor bytes and 335,890 ceiling bytes.
+      // totals: 31,623 floor bytes and 336,634 ceiling bytes.
 
       expect.soft(totals.floorObligations).toBe(22);
       expect.soft(totals.floorTokens).toBe(6_643);
-      expect.soft(totals.ceilingObligations).toBe(645);
-      expect.soft(totals.ceilingTokens).toBe(70_565);
+      expect.soft(totals.ceilingObligations).toBe(647);
+      expect.soft(totals.ceilingTokens).toBe(70_721);
     });
 
     it("reports cumulative tiers for the human-facing driver", async () => {
@@ -700,8 +700,8 @@ describe("report-obligation-burden.mjs", () => {
 
       expect.soft(tiers[2].floorObligations).toBe(22);
       expect.soft(tiers[2].floorTokens).toBe(6_643);
-      expect.soft(tiers[2].ceilingObligations).toBe(645);
-      expect.soft(tiers[2].ceilingTokens).toBe(70_565);
+      expect.soft(tiers[2].ceilingObligations).toBe(647);
+      expect.soft(tiers[2].ceilingTokens).toBe(70_721);
 
       // the last tier is the total, by construction. asserting it rather than
       // trusting it is what would catch a tiering that silently dropped a skill
@@ -721,7 +721,7 @@ describe("report-obligation-burden.mjs", () => {
       // in its tiers. folding the extra selector into the tiers would destroy
       // the second answer, which is the one the tiers exist for.
       const mandatedCeiling = tiersOf(stdout)[2].ceilingObligations;
-      expect(mandatedCeiling).toBe(645);
+      expect(mandatedCeiling).toBe(647);
       expect(totalsOf(stdout).ceilingObligations).toBeGreaterThan(mandatedCeiling);
     });
 
