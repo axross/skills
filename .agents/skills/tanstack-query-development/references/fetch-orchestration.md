@@ -10,10 +10,7 @@ The common use is not permanent disabling but **deferral** — a query that cann
 
 ```tsx
 const { data } = useQuery({
-  ...getCollectionListQueryOptions({
-    userId: session?.user.id ?? "",
-    serverUrl,
-  }),
+  ...getCollectionListQueryOptions({ userId: session?.user.id ?? "" }),
   enabled: session !== null,
 });
 ```
