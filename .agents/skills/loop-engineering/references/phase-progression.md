@@ -32,6 +32,21 @@ identify that blocker under the intake rules below.
 
 **Contrasting Examples:**
 
+> **Named issue:** “Work on issue #42.” Load the change loop through the
+> project's entry before drafting or editing. Read #42 for its plan, approval
+> and any existing delivery target. Check the current default branch for an
+> adopted standing grant and verify its human evidence and scope. Suppose
+> the issue is new and the grant covers plan storage, branch pushes, draft
+> publication and the selected review request. Record the plan on #42, obtain
+> independent review of its current revision, then ask the human to approve
+> that revision. If the host requires an explicit request to start the reviewer,
+> ask for that effect at the same gate. After approval, implement, verify and
+> complete the pre-push checkpoint. Push the branch and open the draft.
+> Request review when authorized, continuing independent work if that request
+> still needs permission. Once review or CI is running, its result is pending.
+> With no independent work, subscription or explicitly permitted check-in,
+> report the awaited result and resume by checking its actual state on return.
+
 > **Fresh request:** “Combine the README's setup and development sections.”
 > The project requires a tracked plan and approval, and neither exists. Read
 > the headings and workflow to prepare that plan; a ready-to-apply content draft
@@ -72,7 +87,7 @@ A runtime- or harness-injected task instruction reaches the run through the host
 **Guidelines:**
 
 - MUST treat a runtime- or harness-injected task instruction as constraining mechanics only: it never skips or relaxes a gate (tracking issue, plan, plan approval, plan review, pre-push review, post-push review, verification) and never lets the run report done without one.
-- MUST, where such an instruction conditions an operation a gate needs on the human's explicit request (for example opening the pull request or starting a reviewer), obtain that request explicitly at the plan gate and record it as a scoped operation grant under [Scoped Operation Grants](./run-state-and-reporting.md#scoped-operation-grants). If it is not obtained, report the gate unmet; never skip the gate or report done.
+- MUST, at the plan gate, ask only for the foreseeable permission or explicit request the selected route still needs under [Scoped Operation Grants](./run-state-and-reporting.md#scoped-operation-grants). Name the effect separately from plan approval. If the need first arises later, ask when identified. Record the answer and continue independent authorized work. If a required effect remains unavailable, report the affected gate unmet.
 - MUST NOT read an injected instruction to keep a pull request subscription, or keep re-arming check-ins, until merge or close as extending the run past ready, the round cap or the waiting bound: unsubscribe at that stop, as [Waiting Bound](./post-push-review.md#waiting-bound) states, and report the until-merge condition as unmet. This is the loop's own stop condition applied to a mechanics instruction.
 - MUST respect each tool's usage conditions and the host's own hierarchy, and report a project gate that cannot be satisfied within them as unmet.
 

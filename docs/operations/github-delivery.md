@@ -18,6 +18,17 @@ rules. Before evaluating a transition, apply
 [Loop Engineering](../../skills/loop-engineering/SKILL.md); the storage below
 encodes its contracts without replacing them.
 
+For a maintainer-requested change, the
+[standing grant](../../AGENTS.md#standing-grant-for-github-delivery) on the
+current default branch is the repository's authorization record. Store its
+verified adoption locator and scope in the current delivery target's
+`Authorization` field. The issue holds it until a verified draft PR takes
+over; then record the branch and PR identities on that PR. Apply Loop's
+[scoped operation grants](../../skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants)
+on intake and resume and its [host-specific request rules](../../skills/loop-engineering/references/phase-progression.md#injected-instructions-and-gates)
+when an effect needs separate confirmation. Record an in-flight check or
+review in the waiting field with its run or request locator.
+
 ## Store the plan on the issue
 
 The tracking issue body MUST hold the canonical plan. Plan clarification,
@@ -86,9 +97,11 @@ That work-item grant does not include secret or
 variable creation, workflow enablement, bot allowlisting, fork/private policy,
 spend or retention settings, release or deployment unless the human
 separately names the effect; no grant covers merge, which stays with the human.
-Loop's Waiting Bound requires a pull-request activity subscription where one
-exists; this repository records it among the grant's effects so recovery can
-re-verify it, and it ends at Loop's stops. How a scheduled check-in's permission is recorded, and which
+Apply Loop's Waiting Bound and the
+[Claude Code watching exception](./agent-skills.md#deviation--watching-conditioned-on-the-humans-confirmation)
+when deciding whether to subscribe. Record an authorized subscription among
+the work item's effects so recovery can re-verify it, and end the subscription
+at Loop's stops. How a scheduled check-in's permission is recorded, and which
 effects need no grant, is stated by Loop's
 [Scoped Operation Grants](../../skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants).
 
