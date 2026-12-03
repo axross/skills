@@ -52,7 +52,7 @@ Some changes cannot be cut into parts that merge on their own, and an oversized 
 **Guidelines:**
 
 - MUST report to the human owner a change that exceeds the pull request size target and is not planned as several pull requests, whether that is known at planning time or found during implementation, and MUST NOT deliver it as one pull request on the author's own decision.
-- MUST record the owner's decision to split as a revision of the approved plan that lists the parts in order, before any part is delivered.
+- MUST record the owner's decision to split as a revision of the approved plan that lists the parts in order.
 - MUST record the owner's decision to deliver the change as one pull request in the description as settled, naming who decided and why, as [Settled Decisions](./pull-request-descriptions.md#settled-decisions) requires of any decision settled with a stakeholder.
 - MUST NOT present such a decision as one of the exceptions above.
 
@@ -62,7 +62,7 @@ A closing keyword closes its issue when the pull request merges. In a split chan
 
 **Guidelines:**
 
-- MUST have the parts of a split change merged into the default branch one at a time, in the plan's order, opening the next part against the default branch only after the previous one has merged, and MUST NOT open one against another part's branch.
+- MUST have the parts of a split change merged into the default branch one at a time, in the plan's order, and MUST NOT open one against another part's branch.
 - MUST refer to the tracking issue in each part before the last without a closing keyword (for example `Part of #123`), and MUST close it only from the last part, per [Issue Linking](./pull-request-descriptions.md#issue-linking).
 - MUST follow a project's own delivery policy for merge order and linking where it states one, which prevails over these defaults.
 

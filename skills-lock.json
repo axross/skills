@@ -109,7 +109,7 @@
     "software-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "d29e3c4dbeb463bdf98ec686bf37f3f5a83665c1bbddf254511b8f3f35a333e2"
+      "computedHash": "46b0bec1bf0fc4a5fbf364846b1feb70df94d8af146fdf0817fa66d59b321a95"
     },
     "software-instrumentation": {
       "source": "./skills",
