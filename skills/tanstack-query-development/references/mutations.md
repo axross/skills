@@ -41,16 +41,23 @@ mutationOptions({
   mutationKey: [...collectionPath(scope.userId, slug), "#update"],
   mutationFn: (input: CollectionInput): Promise<Collection> =>
     updateCollection(scope, slug, input),
-  onSuccess: (_data, _variables, _onMutateResult, context) =>
-    context.client.invalidateQueries({
-      queryKey: collectionsPath(scope.userId),
-    }),
+  onSuccess: (_data, _variables, _onMutateResult, { client }) =>
+    Promise.all([
+      client.invalidateQueries({
+        queryKey: getCollectionListQueryOptions(scope).queryKey,
+        exact: true,
+      }),
+      client.invalidateQueries({
+        queryKey: collectionPath(scope.userId, slug),
+        exact: true,
+      }),
+    ]),
 });
 ```
 
 For the slug `"create"`, the detail key ends in `"create"` and its update ends in `"create", "#update"`. The collection create key ends in `"collections", "#create"`. See the [create factory](./cache-invalidation.md#evicting-what-a-write-made-stale).
 
-`invalidateQueries({ queryKey })` matches the query cache. In the mutation cache, filtering by `collectionsPath(userId)` matches collection create and item updates. Filtering by `collectionPath(userId, "create")` matches that item's updates and excludes collection create. To observe only creates, use `{ mutationKey: getCollectionCreateMutationOptions(scope).mutationKey, exact: true }`. When adopting a new key shape, update the factories, filters and mutation defaults together.
+`invalidateQueries({ queryKey })` matches the query cache. In the mutation cache, filtering by `collectionsPath(userId)` matches collection create and item updates. Filtering by `collectionPath(userId, "create")` matches that item's updates and excludes collection create. To observe only creates, use `{ mutationKey: getCollectionCreateMutationOptions(scope).mutationKey, exact: true }`. When adopting a new key shape, update factories, filters and mutation defaults together. For entries that survive a restart, see [Invalidating a Persisted Cache](./offline-persistence.md#invalidating-a-persisted-cache).
 
 **Guidelines:**
 

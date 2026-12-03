@@ -14,10 +14,13 @@ export function getCollectionCreateMutationOptions(scope: Scope) {
     onSuccess: (_data, _variables, _onMutateResult, context) =>
       context.client.invalidateQueries({
         queryKey: getCollectionListQueryOptions(scope).queryKey,
+        exact: true,
       }),
   });
 }
 ```
+
+This example refreshes the unfiltered list. If the application also caches filtered or sorted lists, invalidate each variant whose results the write changes.
 
 Every write needs this considered. A mutation that changes server state and invalidates nothing leaves the UI showing data it just made wrong — the single most common defect in this layer, and one that looks like a caching bug rather than a missing call.
 

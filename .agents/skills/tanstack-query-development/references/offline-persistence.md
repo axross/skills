@@ -62,7 +62,9 @@ Gating what appears on screen is the half left to the caller. A restore is async
 
 Persisted data outlives a deployment. A restored entry whose shape no longer matches what the code expects is a crash on launch, and the user cannot clear it.
 
-A buster string tied to the release is what discards incompatible data:
+When adopting the action prefix, an old detail key for the literal slug `%23create` can match the new key for `#create`. Before restoring old queries, migrate their keys and hashes from the old format or discard them with a new cache version. If the snapshot also holds queued writes, migrate those writes to the new keys and defaults, or register the old defaults and let them finish before discarding the snapshot.
+
+A buster string tied to the release discards incompatible snapshots:
 
 ```ts
 persistQueryClient({ queryClient, persister, buster: APP_VERSION });

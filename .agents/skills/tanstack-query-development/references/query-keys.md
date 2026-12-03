@@ -91,7 +91,8 @@ The converse matters just as much: a value the fetch needs but that does **not**
 - MUST include every `queryFn` input that changes the result — an id, a filter field, a locale, a tenant — in the key.
 - MUST NOT put a credential, token, or other rotating value in the key when it authenticates the request without identifying the data; read it at call time instead.
 - MUST NOT include a value the `queryFn` never reads; it fragments the cache for nothing.
-- SHOULD build a mutation key from the same tenancy-rooted path as the resource it writes, with a prefixed imperative as its final segment. See [mutations.md](./mutations.md#defining-a-write).
+
+For the action segment appended to a mutation key, see [Defining a Write](./mutations.md#defining-a-write).
 
 ## Deriving the Key, Never Retyping It
 
