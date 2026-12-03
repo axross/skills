@@ -68,7 +68,7 @@ A closing keyword closes its issue when the pull request merges. In a split chan
 
 ## Ownership of the Rules
 
-Several practices meet in a split change, and each rule here sits with the practice that owns it, so a project that already holds one of them is not given a second copy to drift from.
+Several practices meet in a split change. Each rule below has the owner the table names; where this reference also states a rule that another practice owns, it states a default, and that practice's own text prevails.
 
 | Rule                                               | Owner                                           | Here                                                    |
 | -------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------- |
