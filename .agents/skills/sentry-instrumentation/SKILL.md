@@ -29,7 +29,7 @@ See [sdk-and-wrapper.md](./references/sdk-and-wrapper.md) for:
 - picking the package that matches the framework, and the lower-level ones that wire runtimes wrongly
 - confining the vendor import to one module, and what that module owes its callers
 - which files are exempt from that confinement, and why
-- keeping a test suite away from a real client
+- replacing the wrapper in application unit tests
 - reading a rule's verified-against marker, and what to do when the installed SDK disagrees
 
 ## Identity and Releases
@@ -218,7 +218,7 @@ See [agent-tooling.md](./references/agent-tooling.md) for:
 See [verification.md](./references/verification.md) for:
 
 - checking JS and native capture, cached reports, serialized envelopes and ordinary request headers across consent transitions
-- checking receipt, build attribution and symbolication for enabled signals
-- keeping the SDK inert while tests run
-- asserting that application code reported what it should have
+- confirming receipt in the intended Sentry project, build attribution and symbolication with a production-like probe
+- asserting application reporting decisions with a wrapper mock
+- inspecting the installed SDK's serialized envelopes in memory with external writes blocked
 - what no amount of local checking can establish

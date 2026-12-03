@@ -57,7 +57,7 @@ Some files exist specifically for the SDK to occupy. A framework's server-startu
 
 ## Test Doubles
 
-A test run that reaches a real client sends events from CI, slows the suite, and couples assertions to network behaviour. Mocking the project's wrapper rather than the vendor package is what makes this cheap — one module to replace, and the mock's shape is the project's own API rather than Sentry's.
+Application unit tests replace the wrapper to observe the project's reporting calls. To check what the installed SDK serializes after those calls, exercise the real wrapper and capture the request body in an [isolated SDK test](./verification.md#inspect-serialized-envelopes-with-the-installed-sdk).
 
 **Guidelines:**
 

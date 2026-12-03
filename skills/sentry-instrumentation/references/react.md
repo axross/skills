@@ -68,10 +68,10 @@ Three situations change the rules, and each has a documented path:
 
 - **A shared page** — a browser extension, an embedded widget, an application rendered into someone else's document — where a default client would capture errors the host page caused. The SDK's guidance is to avoid installing global handlers and scope capture to your own code.
 - **A worker**, which has its own global scope and needs its own arrangement.
-- **A test run**, where the SDK should not reach the network at all.
+- **An automated test suite**, where a component test can observe a reporting call and an isolated SDK test can inspect the serialized browser request.
 
 **Guidelines:**
 
 - MUST NOT install a default global client in a shared page or extension; scope capture to the code you own.
-- MUST keep the SDK inert during tests, per the rules in [verification.md](./verification.md).
+- MUST mock the wrapper in application unit tests and block external writes when exercising the installed SDK in an [isolated transport test](./verification.md#inspect-serialized-envelopes-with-the-installed-sdk).
 - SHOULD consult the SDK's documented path for workers rather than initializing a second client ad hoc.

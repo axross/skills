@@ -47,34 +47,35 @@ For an integration that sends JS frames, match a deliberate failing frame to its
 
 **Guidelines:**
 
-- MUST check receipt after changes affecting an enabled sender, and verify release, distribution and environment against the build when the contract includes them.
+- MUST confirm routing and server receipt for each enabled sender from the production-like build. For an error event, find its outbound event ID in the intended Sentry project. Verify release, distribution and environment against the build when the contract includes them.
 - MUST verify symbolication in a production-like build for the stack types intended to resolve. For the strict profile verify its one message and the absence of frames and build metadata.
 - SHOULD remove the deliberate trigger before release, or keep it behind a control unreachable in production.
 
-## Keeping the SDK Inert in Tests
+## Mock the Wrapper in Application Unit Tests
 
-A unit test that reaches a real client sends events from continuous integration, slows the suite, and makes assertions depend on the network. The cleanest arrangement follows from confining the vendor import to one module: tests replace that module and never touch the SDK at all.
-
-Where something must exercise the SDK itself, an unset DSN disables sending while leaving the code paths intact.
+A caught error can leave a user-visible fallback as the only sign that anything went wrong. Exercise that recovery path with reporting enabled and disabled. The wrapper mock records the application's reporting decision and the arguments it passed.
 
 **Guidelines:**
 
 - MUST keep unit tests from reaching a real Sentry client, by replacing the project's wrapper module.
 - MUST keep the wrapper mock's root-wrap export a pass-through, so wrapping does not change what a test renders.
-- SHOULD leave the DSN unset in the test environment as a second line of defence, rather than relying on the mock alone.
-- MUST NOT point unit tests at a real Sentry project as a way of asserting reporting; assert against the mock.
-
-## Asserting That Reporting Happened
-
-Reporting is behaviour, and where it matters it is worth asserting. The cases that earn a test are the ones where a failure is otherwise invisible: a caught error on a path that returns a fallback, a swallowed error in a background task, a boundary that renders a message instead of crashing.
-
-Exercise the same recovery path with reporting enabled and disabled. A unit test can check the decision and the mapped identifier. The transport check above covers the exact serialized contract.
-
-**Guidelines:**
-
+- SHOULD leave the DSN unset in application unit tests as a second line of defence.
 - MUST assert the contract’s decision for a caught-and-swallowed error in the active consent state.
 - SHOULD assert the permitted representation, including absence of raw error text when only an identifier may reach the reporter.
 - SHOULD NOT assert reporting on paths where an error propagates normally and a boundary handles it; that duplicates the boundary's own test.
+
+## Inspect Serialized Envelopes With the Installed SDK
+
+An SDK upgrade can add an item or enrich a header after the application's sanitizer runs. Exercise the application's reporting path with synthetic inputs, its actual sanitizer and the installed SDK. For the [strict profile](./consent-profiles.md), grant consent and trigger the draft reader's own `DraftSchemaError`. Identify the resulting event by its permitted `draft_schema_invalid` message in the isolated run. Put a distinctive forbidden value in the synthetic error text so a leak is observable without adding a test field to the event.
+
+**Guidelines:**
+
+- MUST block external writes before initialization and keep them blocked through teardown. Supply a syntactically valid test-only DSN that enables emission and selects no live project.
+- MUST use a transport or request executor supported by the installed SDK to collect the final serialized request body in memory. Preserve the application's serializer and any transport-level filtering. If the transport receives an envelope object, intercept its request executor after serialization. Declare any extra test dependency explicitly and check its compatibility with the installed SDK.
+- MUST flush pending work and confirm that a profile-permitted, identifiable event reached that boundary before accepting any absence assertion. A missing control or a flush timeout fails the check.
+- MUST decode every captured body and compare its envelope header, every item header and complete payload with the selected profile. Respect item lengths for binary payloads. Fail on unexpected items, unknown fields and forbidden values, including values under allowed keys.
+- MUST flush and close the test client and restore changed globals and active SDK state even when setup or an assertion fails. Keep interception in place until the client closes and include any teardown emissions in the inspection.
+- MUST identify the runtime and sender exercised. For example, capturing a browser request body establishes what that browser sender serialized. Native delivery and server receipt need their own observations.
 
 ## What Local Checking Cannot Establish
 
