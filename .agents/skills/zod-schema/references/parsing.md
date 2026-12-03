@@ -113,4 +113,4 @@ An unreadable consent policy is an unexpected failure. Keep forwarding disabled 
 
 - MUST surface corrupt required state through an authorized investigation channel or a safe typed outcome to its owner. Keep optional probes quiet when their contract defaults to off.
 - MUST limit diagnostic fields to the destination's approved operation, path labels and reason codes. Exclude lookup terms, identifiers, raw keys, values, input-derived messages and full issue objects.
-- MUST verify the permitted fields and onward routes for each destination. An opt-in check can use synthetic private markers and an isolated transport. Inspect serialized local output in every consent state. With consent granted, inspect the remote envelope for approved fields and absence of markers. With consent denied or unreadable, expect zero remote captures, enqueues and sends.
+- MUST return the bounded failure to the responsible caller when the destination's permitted fields or forwarding routes are unverified. Use the project's error-tracking verification practices to establish that evidence.

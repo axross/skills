@@ -46,7 +46,7 @@ A local logger can serialize an exception's cause and a console integration can 
 
 - MUST verify each destination's authorization against its actual serialized fields, including nested causes and context attached by automatic capture. Approve a retained cause only where that detail is permitted for every recipient, including log forwarding bridges. Otherwise require a fixed classification with the original exception omitted.
 - MUST flag consent checks placed after remote capture or enqueue. A transport that discards events after capture still exposes them to the collector.
-- SHOULD request an opt-in probe when the serialized output or forwarding path is uncertain. Use synthetic private markers and an isolated transport. Inspect local output under each consent state. With consent granted, also inspect outgoing envelopes. Expect only authorized fields and no markers. With consent denied or unreadable, verify zero remote captures, enqueues and sends through every route.
+- SHOULD request evidence from the project's error-tracking verification procedure when a destination or forwarding path is uncertain. Withhold approval until the evidence covers each recipient and its consent gate.
 
 ## Localhost / Production Divergence
 
