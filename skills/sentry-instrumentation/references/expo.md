@@ -68,7 +68,7 @@ The SDK additionally reports a warning-level event on its own when the update me
 
 **Guidelines:**
 
-- MUST derive the distribution value from the update identity in an application shipping over-the-air updates, so each update's source maps resolve.
+- MUST use an update-specific distribution when release-based lookup would otherwise reuse an artifact path across updates under one release. With Debug IDs, the update identity remains useful as event context.
 - SHOULD alert on the emergency-fallback event; a silent reversion to the embedded bundle is invisible otherwise.
 - SHOULD use the update channel as the environment source, so preview and production updates separate without extra configuration.
 
@@ -81,7 +81,7 @@ Skipping it is a quiet failure: the store build's maps remain valid and resolve 
 **Guidelines:**
 
 - MUST upload source maps as part of publishing every over-the-air update, not only during native builds.
-- MUST use the same release and distribution values in that upload as the application reports at runtime.
+- MUST upload the maps for the exact update bundle. With release-based lookup, use the same release and optional distribution as the running update.
 - SHOULD make the upload part of the publish command rather than a separate step someone can forget.
 
 ## Build Pipeline and Tokens
