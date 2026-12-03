@@ -4,7 +4,6 @@ import { BYTES_PER_TOKEN, estimateTokens, PROXY_UNCERTAINTY, SKILL_BYTES_MAX, SK
 const documentSuffix = /-(?:guidelines|best-practices|principles|conventions|rules|requirements)$/;
 const weakOpener = /^(?:This skill|This document|These guidelines|A collection of|Guidelines for|Rules for|Instructions for|Information about|The ability to)\b/i;
 
-/** Look for specific framing signals; judging a description's four routing slots requires a reader. */
 function framing(document) {
   if (document.kind !== "skill") return [];
   const { name, description } = readFrontmatter(document);
@@ -16,7 +15,7 @@ function framing(document) {
   return findings;
 }
 
-/** Count each line terminator once and include a final unterminated line. */
+/** count each line terminator once and include a final unterminated line. */
 function logicalLines(raw) {
   const breaks = raw.match(/\r\n|[\r\n]/g)?.length ?? 0;
   return raw.length && !/[\r\n]$/.test(raw) ? breaks + 1 : breaks;

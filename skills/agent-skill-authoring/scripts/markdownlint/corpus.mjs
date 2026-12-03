@@ -1,6 +1,6 @@
 import { readFrontmatter } from "./frontmatter.mjs";
 
-/** Measure each collection's captured parents, retaining lexical names even across aliases. */
+/** retain lexical parent names even when collections share a physical directory. */
 export function measureCorpus(context) {
   const collections = [];
   const findings = [];

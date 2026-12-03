@@ -116,6 +116,51 @@ describe("advisory prose checks", () => {
     expect(check("AS106", ['For example, write “version 12”.', "", "`SDK 9` is illustrative."])).toEqual([]);
   });
 
+  it("accepts an RFC citation on a verification line and still requires a vendor URL for a version pin", () => {
+    const claim = "Verified against [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110).";
+    expect(check("AS106", [claim])).toEqual([]);
+    expect(check("AS106", [claim, "", "Use version 8."])).toEqual([
+      { lineNumber: 7, detail: expect.stringMatching(/version 8/) },
+    ]);
+  });
+
+  it("excludes quoted prose links and bare URLs while keeping document and verification locations", () => {
+    const quoted = [
+      "Use version 8.", "",
+      'For example, “see [a guide](https://sample.example "Sample")',
+      "and https://another.example in the guide”.",
+    ];
+    expect(check("AS106", quoted)).toEqual([{ lineNumber: 5, detail: expect.stringMatching(/version 8/) }]);
+    expect(check("AS106", [...quoted, "Actual source: [“Guide”](https://vendor.example)."])).toEqual([]);
+    expect(check("AS106", [
+      'Verified against "[sample](https://sample.example)" only.',
+      "Verified against “some",
+      "wrapped [guide](https://example.com)”.",
+      'Verified against [the "real" guide](http://vendor.example "link title").',
+      'Verified against “quoted https://example.com”, per [source](https://real.example).',
+    ])).toEqual([
+      { lineNumber: 5, detail: expect.stringMatching(/Verification states/) },
+      { lineNumber: 6, detail: expect.stringMatching(/Verification states/) },
+    ]);
+    expect(check("AS106", ["The text “use", "version 8” is a quotation."])).toEqual([]);
+  });
+
+  it("excludes both inline and following example bodies as sources of pins and citations", () => {
+    expect(check("AS106", ["**Examples:** Use version 9.", "", "Verified against SDK 5."])).toEqual([]);
+    expect(check("AS106", [
+      "Use version 8.", "", "**Examples:** See [guide](https://example.com/one).", "",
+      "[Another guide](https://example.com/two).", "", "## Requirements", "",
+      "Verified against SDK 8.",
+    ])).toEqual([{ lineNumber: 13, detail: expect.stringMatching(/Verified against SDK 8/) }]);
+    expect(check("AS106", ["Use version 8.", "", "**Examples:** See [guide](https://example.com)."])).toEqual([
+      { lineNumber: 5, detail: expect.stringMatching(/version 8/) },
+    ]);
+    expect(check("AS106", [
+      "Use version 8.", "", "**Examples:** See [guide](https://example.com).", "", "## Requirements", "",
+      "The actual vendor URL is https://vendor.example/docs.",
+    ])).toEqual([]);
+  });
+
   it("gives basename advice only to flat reachable references on the public runner", async () => {
     const dir = await writeSkill(await tempDir(), "sample", {
       body: "# Sample\n\n[snapshot](./references/Snapshot.md) and [nested](./references/deep/Other.md)\n",

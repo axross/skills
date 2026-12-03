@@ -1,4 +1,4 @@
-/** A tokenizer-free estimate from raw UTF-8 bytes. The calibration concerns parent SKILL.md files. */
+/** the calibration measures parent SKILL.md files against o200k_base. */
 export const BYTES_PER_TOKEN = 4.76;
 export const SKILL_TOKEN_MAX = 5000;
 export const SKILL_BYTES_MAX = Math.round(SKILL_TOKEN_MAX * BYTES_PER_TOKEN);

@@ -12,11 +12,12 @@ function inline(node) {
   return node?.children.find(child => child.token.type === "inline")?.token.children ?? [];
 }
 
-// Keep literals opaque: punctuation on either side must not form a new phrase.
-// Each record retains the physical source line, including after multiline markup.
-function proseLines(tokens) {
+// keep literals opaque: punctuation on either side must not form a new phrase.
+// each record retains the physical source line, including after multiline markup.
+function proseLines(tokens, captureCitations = false) {
   const lines = new Map();
   let literal = 0;
+  let linkLabel = false;
   for (const token of tokens) {
     const at = token.map?.[0] ?? 0;
     if (!lines.has(at)) lines.set(at, { text: "", urls: [] });
@@ -27,8 +28,17 @@ function proseLines(tokens) {
       continue;
     }
     if (literal) continue;
-    if (token.type === "link_open") line.urls.push(token.attrGet("href"));
-    if (token.type === "text") line.text += token.content;
+    if (captureCitations && token.type === "link_open") {
+      line.urls.push({ index: line.text.length, href: token.attrGet("href") });
+      // mark the destination at the opening bracket, even for an empty link label.
+      line.text += "\uFFFC";
+      linkLabel = true;
+    }
+    if (token.type === "link_close") linkLabel = false;
+    if (token.type === "text") {
+      // quotes in the link label do not quote the surrounding prose or its destination.
+      line.text += linkLabel ? token.content.replace(/["'“”‘’]/g, "′") : token.content;
+    }
     if (token.type === "code_inline" || token.type === "image") line.text += "…";
   }
   return lines;
@@ -38,7 +48,7 @@ function paragraphText(node) {
   return [...proseLines(inline(node)).values()].map(line => line.text).join(" ").trim();
 }
 
-/** Visit authored containers; content inside a quote or a marked example is illustrative. */
+/** visit authored containers; content inside a quote or a marked example is illustrative. */
 function* authored(nodes, excluded = new Set(), inheritedLine = 0) {
   for (const node of nodes) {
     if (node.token.type === "blockquote_open" || excluded.has(node)) continue;
@@ -51,7 +61,7 @@ function* authored(nodes, excluded = new Set(), inheritedLine = 0) {
 function shortProse(fence) {
   if (!/^text(?:\s|$)/i.test(fence.info.trim())) return false;
   const lines = fence.content.trimEnd().split("\n");
-  // Exclude common shell snippets even when they contain ordinary words.
+  // exclude common shell snippets even when they contain ordinary words.
   if (lines.some(line => /^(?:npm|npx|pnpm|yarn|git|node|python3?|curl|cd|ls|mkdir)\s/.test(line))) return false;
   return lines.length <= 3 && lines.every(line =>
     /^\p{L}/u.test(line) && /\p{L}\s+\p{L}/u.test(line) && !/[{}=|]|(?:^|\s)--\w|[\\/]/.test(line)
@@ -111,7 +121,7 @@ function namesSomething(text, tokens) {
 
 function bareSeeAlso(tokens, text) {
   if (!/^See also\b/i.test(text) || !tokens.some(token => token.type === "link_open")) return false;
-  // A title like "Guide for authors" names the destination; its "for" is no routing condition.
+  // a title like "Guide for authors" names the destination; its "for" is no routing condition.
   let inLink = false;
   const outside = tokens.filter(token => {
     if (token.type === "link_open") inLink = true;
@@ -145,7 +155,7 @@ function routing(document, body, context, options, report) {
       }
     }
   }
-  const excluded = new Set([...owned, ...body.groups.flatMap(group => group.blocks)]);
+  const excluded = new Set([...owned, ...body.groups.flatMap(group => [group.node, ...group.blocks])]);
   for (const { node } of authored(body.root, excluded)) {
     if (node.token.type !== "paragraph_open") continue;
     const tokens = inline(node);
@@ -156,29 +166,41 @@ function routing(document, body, context, options, report) {
   }
 }
 
-function upstream(value) {
-  if (!/^https?:\/\//i.test(value)) return false;
+function webHostname(value) {
+  if (!/^https?:\/\//i.test(value)) return null;
   try {
-    const url = new URL(value);
-    return !/^(?:www\.)?(?:rfc-editor\.org|datatracker\.ietf\.org)$/i.test(url.hostname);
+    return new URL(value).hostname;
   } catch {
-    return false;
+    return null;
+  }
+}
+
+function* citationLines(tokens) {
+  const lines = [...proseLines(tokens, true)];
+  // mask paired quotations across physical lines, preserving the indices of link openers.
+  const text = lines.map(([, line]) => line.text).join("\n");
+  const unquoted = text.replace(/"[^"]*"|“[^“”]*”|(?<![\p{L}\p{N}_])'[^']*'|‘[^‘’]*’/gu,
+    quote => quote.replace(/[^\n]/g, " ")).split("\n");
+  for (const [i, [offset, line]] of lines.entries()) {
+    const prose = unquoted[i];
+    const urls = line.urls.filter(link => prose[link.index] === "\uFFFC").map(link => link.href);
+    const visible = prose.replaceAll("\uFFFC", "").trim();
+    const hosts = [...urls, ...(visible.match(WEB_URL) ?? [])].map(webHostname).filter(Boolean);
+    yield { offset, text: visible, hosts };
   }
 }
 
 function citations(body, report) {
-  const examples = new Set(body.groups.flatMap(group => group.blocks));
+  const examples = new Set(body.groups.flatMap(group => [group.node, ...group.blocks]));
   let cited = false;
   let missingVerification = false;
   let pin;
   for (const { node, start } of authored(body.root, examples)) {
     if (node.token.type !== "inline") continue;
-    for (const [offset, line] of proseLines(node.token.children)) {
-      const text = line.text.replace(/"[^"]*"|“[^”]*”|(?<![\p{L}\p{N}_])'[^']*'|‘[^’]*’/gu, " ").trim();
-      const hasCitation = [...line.urls, ...(text.match(WEB_URL) ?? [])].some(upstream);
-      cited ||= hasCitation;
+    for (const { offset, text, hosts } of citationLines(node.token.children)) {
+      cited ||= hosts.some(host => !/^(?:www\.)?(?:rfc-editor\.org|datatracker\.ietf\.org)$/i.test(host));
       if (/^Verified against\b/i.test(text)) {
-        if (!hasCitation) {
+        if (!hosts.length) {
           report(null, `Verification states "${text.slice(0, 72)}" without an upstream URL on its line`, start + offset);
           missingVerification = true;
         }
@@ -191,7 +213,7 @@ function citations(body, report) {
   if (pin && !cited && !missingVerification) report(null, `Version pin "${pin.text}" with no upstream documentation URL in the document`, pin.at);
 }
 
-/** Advisory matches remain candidates for author judgment, tied to original source coordinates. */
+/** advisory matches remain candidates for author judgment, tied to original source coordinates. */
 export function proseFindings(id, document, body, context, options) {
   const findings = [];
   function report(node, detail, start = node?.token.map?.[0] ?? 0) {

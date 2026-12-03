@@ -18,7 +18,7 @@ export function createParser() {
       return token;
     }
     pushPending() {
-      // Plain text is flushed when a break or another inline construct begins.
+      // plain text is flushed when a break or another inline construct begins.
       return this.sourceLine(super.pushPending());
     }
     push(type, tag, nesting) {
