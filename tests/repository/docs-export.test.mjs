@@ -83,13 +83,6 @@ it("exports the selected commit and pins only its active repository links", asyn
   expect(await readFile(join(destination, "local.png"))).toEqual(
     Buffer.from([0, 128, 255]),
   );
-  if (process.env.OKF_VALIDATOR) {
-    const standalone = runScript(
-      "skills/living-project-documentation/scripts/check-docs.mjs",
-      ["--validator", process.env.OKF_VALIDATOR, destination],
-    );
-    expect(standalone.code, standalone.output).toBe(0);
-  }
   const old = join(root, "old-export");
   expect(runScript(exporter, [old, base], { cwd: root }).code).toBe(0);
   expect(await readFile(join(old, "guide.md"), "utf8")).toBe(
@@ -102,6 +95,21 @@ it("exports the selected commit and pins only its active repository links", asyn
     topic,
   );
 });
+
+it.skipIf(!process.env.OKF_VALIDATOR)(
+  "passes whole-root validation on the actual export outside its checkout",
+  async () => {
+    const { root } = await repository();
+    const destination = join(await tempDir(), "manual");
+    const exported = runScript(exporter, [destination], { cwd: root });
+    expect(exported.code, exported.output).toBe(0);
+    const validated = runScript(
+      "skills/living-project-documentation/scripts/check-docs.mjs",
+      ["--validator", process.env.OKF_VALIDATOR, destination],
+    );
+    expect(validated.code, validated.output).toBe(0);
+  },
+);
 
 it.each([
   ["missing target", "[Missing](../missing.md)"],
