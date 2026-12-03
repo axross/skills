@@ -82,7 +82,6 @@ With `{ entries: { "private-example": { definition: 42 } } }`, the field label i
 - MUST convert unexpected validation failures to a domain error or typed outcome at the boundary. Preserve the caller's recovery path.
 - MUST map paths and reasons to a finite schema-owned vocabulary and bound the number of details. Omit unknown paths or use a fixed fallback.
 - SHOULD keep the schema, parse and remapping in the same boundary module.
-- MUST omit the original cause unless its serialized contents, nested causes and onward destinations have been verified and authorized.
 
 ## Where a Parse Belongs
 
@@ -105,12 +104,9 @@ With `{ entries: { "private-example": { definition: 42 } } }`, the field label i
 
 ## What a Failure Records
 
-A local logger can forward to a remote tracker, and an SDK can capture exceptions before its transport sends them. Inspect the local serializer and each remote envelope separately, including nested causes, automatic capture and forwarding bridges.
-
-An unreadable consent policy is an unexpected failure. Keep forwarding disabled before capture or enqueue, preserve the application's recovery behavior, and surface a fixed reason such as `consent_unreadable` through an independently authorized local channel. If no diagnostic sink is available, return that reason as a typed failure to the responsible caller.
+For an invalid required response, return the decoder's bounded failure to its caller. If the application also reports that failure, its instrumentation practices own cause retention, destination verification and recovery when consent cannot be read.
 
 **Guidelines:**
 
-- MUST surface corrupt required state through an authorized investigation channel or a safe typed outcome to its owner. Keep optional probes quiet when their contract defaults to off.
-- MUST limit diagnostic fields to the destination's approved operation, path labels and reason codes. Exclude lookup terms, identifiers, raw keys, values, input-derived messages and full issue objects.
-- MUST return the bounded failure to the responsible caller when the destination's permitted fields or forwarding routes are unverified. Use the project's error-tracking verification practices to establish that evidence.
+- MUST keep an optional probe quiet when its selector defaults to off. Preserve a typed failure for the caller when required data is corrupt.
+- MUST project Zod issues to the approved operation, schema-owned field labels and fixed reason codes before reporting. Exclude lookup terms, raw keys, values, input-derived messages and full issue objects.
