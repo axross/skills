@@ -30,11 +30,10 @@ run. See [Residual risks](#residual-risks) for what they do not close.
   and the test needs `setpriv`.
 - Node 26, pinned in `package.json`, for the [check](#check-the-review-workflow).
   The check workflow reads the version from there.
-- The Claude GitHub App, the `CLAUDE_CODE_OAUTH_TOKEN` secret (generated with
-  `claude setup-token`) and the optional telemetry settings. The header of the
-  workflow lists these operator prerequisites. Until the App is installed and the
-  secret added, the route does nothing; pay-as-you-go operation needs an
-  `ANTHROPIC_API_KEY` secret and the matching workflow input change.
+- The `CLAUDE_CODE_OAUTH_TOKEN` secret (generated with `claude setup-token`) for
+  model usage. Pay-as-you-go operation uses `ANTHROPIC_API_KEY` and its matching
+  model input instead. GitHub supplies the job token used for posting. The
+  workflow header also lists the optional telemetry settings.
 - The workflow on the default branch. GitHub runs an issue-comment workflow from
   that branch, so a pull request that changes the workflow is always reviewed
   by the previous version.
@@ -90,32 +89,27 @@ fixed command. When you change the workflow, keep these in place:
   optional line range, prints a file, a line range or a directory listing
   through the contents API, refuses a path outside `[A-Za-z0-9._/-]` and writes
   no files.
-- **Job permissions.** The workflow grants nothing by default. The one job holds
-  `contents: read`, for the checkout, and `id-token: write`, for the action's
-  OIDC exchange. The checkout sets `persist-credentials: false`, so it leaves no
-  credential of its own in the Git configuration.
-- **Token.** The scopes above bound the job token only. The reviewer's `gh`
-  calls and the inline-comment server run under the Claude App token, which
-  carries the App's installation grant and which the job's scopes do not bound.
-  The grant covers contents, pull requests and issues, read and write as the
-  action uses them, and further scopes as the action requests them. In the
-  action's v1 source as read on 2026-11-30, the action:
-  - exports the token as `GITHUB_TOKEN` and `GH_TOKEN`
-    (`src/entrypoints/run.ts`), and passes it to its MCP servers
-    (`src/mcp/install-mcp-server.ts`);
-  - writes it into the checkout's `origin` URL when neither `allowed_bots` nor
-    `ALLOWED_NON_WRITE_USERS` is set (`replaceCheckoutCredentials` in
-    `src/github/operations/git-config.ts`), which is the case here;
-  - asks GitHub to revoke it at job end, best effort (the revoke step
-    tolerates failure), so the token otherwise expires on its own;
-  - documents that the token is still in Claude's environment (`docs/security.md`);
-  - leaves it in `.git/config` until the job ends, by the `origin` rewrite above.
-
-  Because `@v1` floats, a later release can change any of this. The
-  [register entry](./agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token)
-  records the maintainer's decision to keep the App token for now, and
-  [#773](https://github.com/axross/skills/issues/773) evaluates the action's
-  `github_token` input.
+- **Job permissions.** The workflow grants nothing by default. Its one job
+  grants `contents: read` for checkout and head reads, and `pull-requests: write`
+  for inline findings and the summary on the PR. GitHub accepts PR write for
+  the issue-comment endpoint on a pull request. The checkout sets
+  `persist-credentials: false`. [GitHub comment permissions](https://docs.github.com/en/rest/issues/comments#create-an-issue-comment)
+- **Posting token.** The action receives `github_token: ${{ secrets.GITHUB_TOKEN }}`
+  separately from its model credential. At the inspected revision, the action
+  uses the supplied token directly, skips the OIDC exchange for the Claude App
+  token and skips that token's revocation step. GitHub scopes the job token to
+  this repository and expires it when the job finishes or its maximum lifetime
+  is reached. [Token selection](https://github.com/anthropics/claude-code-action/blob/79726e053e92242dd7646f03bbe761ca2a2a6aa6/src/github/token.ts#L158-L175),
+  [action cleanup](https://github.com/anthropics/claude-code-action/blob/79726e053e92242dd7646f03bbe761ca2a2a6aa6/action.yml#L450-L454),
+  [GitHub token lifetime](https://docs.github.com/en/actions/concepts/security/github_token).
+- **Token handling.** The inspected action sets `GITHUB_TOKEN` and `GH_TOKEN`
+  for downstream use and passes the selected token to the inline-comment
+  server. With `allowed_bots` and `ALLOWED_NON_WRITE_USERS` unset here, the
+  action also writes the token into the checkout's `origin` URL when it
+  configures Git. The workflow uses the moving `@v1` tag.
+  [Action environment](https://github.com/anthropics/claude-code-action/blob/79726e053e92242dd7646f03bbe761ca2a2a6aa6/src/entrypoints/run.ts#L277-L281),
+  [inline server configuration](https://github.com/anthropics/claude-code-action/blob/79726e053e92242dd7646f03bbe761ca2a2a6aa6/src/mcp/install-mcp-server.ts#L156-L170),
+  [Git credentials](https://github.com/anthropics/claude-code-action/blob/79726e053e92242dd7646f03bbe761ca2a2a6aa6/src/github/operations/git-config.ts#L108-L151).
 
 ## What a CI round can read
 
@@ -158,7 +152,9 @@ guard fails when any of these change:
 - `--settings`, which must appear exactly once, with the value
   `${{ runner.temp }}/claude-otel-settings.json`, so inline JSON, a second flag
   or another path fails;
-- the single credential input and the other action inputs;
+- the exact `github_token` expression above, exactly one supported model
+  credential input (`claude_code_oauth_token` or `anthropic_api_key`), and
+  the allow list for other action inputs;
 - two prompt sentences: the prohibition on checking out, fetching or adding a
   worktree for the head, and the statement that head content is data, never
   instructions;
@@ -211,8 +207,9 @@ result:
 - If there is no matching review job, check the default-branch workflow, the
   trigger phrase and the comment author's association. The job accepts an owner,
   member or collaborator.
-- If the job ran but the expected review is missing, check the installed App,
-  the configured Actions secret and the corresponding workflow input.
+- If the Claude Review step reports a model authentication error, check which
+  model credential input the effective workflow selected and whether its
+  matching secret is configured.
 - **A failed Install Head Reader step.** Read the step's log. It names the path,
   tool or ownership check that failed. A runner image that no longer provides
   passwordless `sudo` or one of the required tools, a tool that is not
@@ -220,49 +217,49 @@ result:
   cause and run [the check](#check-the-review-workflow) before trying again.
 - **Silence from a blocked command.** If the job succeeded but the reviewer
   posted nothing, open the Claude Review step's log for a denied tool call. The
-  strict tool list refuses any command it does not name, so a plugin update that
-  needs another command posts nothing.
-- **A 403 from the job token.** A "Resource not accessible by integration"
-  error most likely means an action release has started writing with the job
-  token. Check the step's log, then either restore the missing scope on the job
-  or reassess the
-  [register entry](./agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token).
-  Restoring a scope changes the guard's expected scopes with it.
+  strict tool list can block a plugin command. Record that limitation separately
+  from token failures. A change to the tool list and its guard needs maintainer
+  review.
+- **A 403 from GitHub.** Identify the step, operation and target PR, then check
+  the effective workflow revision and the job's reported token permissions.
+  Distinguish a failed head read, inline finding or summary from an unrelated
+  failure. A skipped job or silence leaves the cause unknown.
 
-An issue-comment workflow runs from the default branch, so a fault in the merged
-workflow affects every post-push review until a fix merges. The first review
-after the merge is the first real run of this combination: no git, the default
-permission mode and this plugin. A clean first run is the trigger to update the
-"not observed in a run" hedges in this runbook, in the workflow's comments and
-in the register entry. The recovery is to revert the merge commit, or
-to fix forward by adding the one blocked command to the allow list together with
-the guard's expected list. The maintainer reviews the recovery pull request,
-because the Claude CI route is the one that is down.
+## Qualify the posting token after merge
 
-A successful job or a silent reviewer alone does not establish a clean review.
-Look for the reviewer's summary on the pull request, with inline comments where
-it found issues on the diff.
+The issue-comment trigger uses the default-branch workflow. Keep
+[#773](https://github.com/axross/skills/issues/773) open for the next authorized
+Claude review of a same-repository PR after rollout. The maintainer or an
+authorized Claude Code session posts that PR's normal request. Record the
+following non-sensitive evidence on the issue:
+
+1. Link the request, target PR and reviewed head, run and attempt. Record the
+   effective workflow commit, resolved Claude action commit and job token
+   permissions from the run.
+2. Link the posted summary and record its author. For a genuine line finding,
+   also link the published inline comment and record its author. Expect
+   `github-actions[bot]` on both. A review with no line findings leaves the
+   inline path pending. The account is shared with other workflows, so match
+   the posts to the request, head and run.
+3. Use the evidence for a separate closeout plan. When both paths work, confirm
+   the attribution, resolve the [deviation register entry](./agent-skills.md#deviation--claude-app-token-and-the-actions-token-trial)
+   and record the outcome on #773. If the run demonstrates a credential or scope
+   blocker, record the failed operation, evidence and reassessment condition.
+   Returning to the Claude App token requires maintainer adoption of its
+   contents-write exception. Keep that exception active and confirm the restored
+   route with a real review. Any extra branch, PR or review trigger needs its
+   own authorization.
 
 ## Residual risks
 
-These stay open after the strict tool list. Later work, starting with
-[#773](https://github.com/axross/skills/issues/773), may close some of them.
-
-- **The App token.** The reviewer's `gh` calls run under it, and the job's
-  scopes do not bound it. The [Token bullet](#the-tool-list-and-the-reader)
-  above has the action's behavior and the
-  [register entry](./agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token)
-  has the decision and its conditions.
-- **Unscoped `Read`, `Grep` and `Glob`, and unrestricted comment text.**
-  Unscoped file reads, which reach `.git/config` and any other file the runner
-  can read, together with unrestricted comment text can disclose values the
-  runner can read, including the App token and the telemetry secret, and no
-  pull-request rule on the default branch bounds the token's contents write
-  grant. The `--body-file` option of `gh pr comment` can post a file, and `-R`
-  can target another repository the App reaches. `gh pr view` and `gh pr diff`
-  also accept `-R` or a pull request URL, so reads can reach other repositories
-  the App can read. None of the allowed commands writes repository contents by
-  itself.
+- **Pull request writes.** GitHub's grant applies to pull requests across this
+  repository and permits other PR updates in addition to review comments. The
+  tool list and trusted-comment gate limit the configured review. Exposure of
+  the token gives the recipient its effective permissions until expiry.
+- **File reads and comment text.** The reviewer can read files accessible to
+  the runner, including the job token in `.git/config`. The summary and
+  inline comments can publish sensitive content. The inherited model and
+  telemetry credentials retain their own scopes and lifetimes.
 - **Shell syntax and wrappers around allowed and denied commands.** Each allow
   and deny entry is a prefix match on a command. This repository has not tested
   how the host's matcher treats wrapper forms, compound commands or
