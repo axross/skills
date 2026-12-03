@@ -183,6 +183,50 @@ describe("advisory prose checks", () => {
     ]);
   });
 
+  it("counts a visible link in a multiline HTML block and maps its verification to a physical line", () => {
+    const body = [
+      "Use version 8.", "", "<section>", "<p>Verified against SDK 8.</p>",
+      '<a href="https://vendor.example/docs">the official guide</a>', "</section>",
+    ];
+    expect(check("AS106", body)).toEqual([{ lineNumber: 8, detail: expect.stringMatching(/SDK 8/) }]);
+    body[3] = "<p>Release notes</p>";
+    expect(check("AS106", body)).toEqual([]);
+    body[4] = '<p>Verified against <a href="https&#x3A;//vendor.example/docs">the guide</a>.</p>';
+    expect(check("AS106", body)).toEqual([]);
+  });
+
+  it("keeps an HTML newline entity on its physical source line", () => {
+    const body = [
+      "<section>", "Other text&#10;and the same line.",
+      "Verified against SDK 8.", '<a href="https://vendor.example">the guide</a>', "</section>",
+    ];
+    expect(check("AS106", body)).toEqual([{ lineNumber: 7, detail: expect.stringMatching(/SDK 8/) }]);
+    body[2] += ' &#10;<a href="https://vendor.example">a citation on this line</a>.';
+    expect(check("AS106", body)).toEqual([]);
+  });
+
+  it("ignores quoted, inert, hidden and illustrative HTML destinations, including across blank lines", () => {
+    const link = '<a href="https://sample.example/">guide</a>';
+    const body = [
+      "Use version 8.", "", "<div>",
+      '<div hidden>', "", link, "", '</div>',
+      '<span aria-hidden="true">' + link + '</span>',
+      '<div style="display: none">' + link + '</div>',
+      '<div inert>' + link + '</div>',
+      '<template>' + link + '</template>',
+      '<script>' + link + '</script>',
+      '<style>p { background: url(https://sample.example/) }</style>',
+      '<blockquote>' + link + '</blockquote>',
+      '<pre><code>' + link + '</code></pre>',
+      '<!-- ' + link + ' -->',
+      'For example, “read ' + link + '”.',
+      '</div>', '', '```html', link, '```', '',
+      '**Examples:**', '', '<div>', link, '</div>',
+    ];
+    expect(check("AS106", body)).toEqual([{ lineNumber: 5, detail: expect.stringMatching(/version 8/) }]);
+    expect(check("AS106", [...body, "", "## Release", "", "<div>", link, "</div>"])).toEqual([]);
+  });
+
   it("excludes both inline and following example bodies as sources of pins and citations", () => {
     expect(check("AS106", ["**Examples:** Use version 9.", "", "Verified against SDK 5."])).toEqual([]);
     expect(check("AS106", [

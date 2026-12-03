@@ -1,5 +1,7 @@
 import { basename } from "node:path";
 
+import { parseFragment } from "parse5";
+
 import { bodyChecks, firstParagraph, KEYWORD, keyword } from "./body.mjs";
 
 const HEDGE = /^(generally|usually|typically|ideally|probably|possibly|perhaps|maybe|often|sometimes|normally)\b/i;
@@ -12,14 +14,11 @@ function inline(node) {
   return node?.children.find(child => child.token.type === "inline")?.token.children ?? [];
 }
 
-/** inspect whole attributes of an opening anchor already recognized by markdown-it. */
+/** markdown-it has already recognized the opening tag; parse5 decodes its actual href. */
 function anchorHref(tag) {
   if (!/^<a(?=[\s>])/i.test(tag)) return null;
-  const attributes = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
-  for (const [, name, doubleQuoted, singleQuoted, unquoted] of tag.slice(2, -1).matchAll(attributes)) {
-    if (name.toLowerCase() === "href") return doubleQuoted ?? singleQuoted ?? unquoted ?? "";
-  }
-  return null;
+  const anchor = parseFragment(tag).childNodes.find(node => node.tagName === "a");
+  return anchor?.attrs.find(attr => attr.name === "href")?.value.trim() ?? null;
 }
 
 // keep literals opaque: punctuation on either side must not form a new phrase.
@@ -188,18 +187,116 @@ function webHostname(value) {
   }
 }
 
-function* citationLines(tokens) {
-  const lines = [...proseLines(tokens, true)];
+function escapeHtml(text) {
+  return text.replaceAll("&", "&amp;").replaceAll("\n", "&#10;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
+
+/** retain original line boundaries when projecting captured Markdown prose and raw HTML into one fragment. */
+function citationMarkup(token) {
+  if (token.type === "html_block") return token.content.trimEnd().split("\n");
+  const lines = [];
+  for (const child of token.children) {
+    let html;
+    switch (child.type) {
+      case "html_inline": html = child.content; break;
+      case "link_open": html = `<a href="${escapeHtml(child.attrGet("href"))}">`; break;
+      case "link_close": html = "</a>"; break;
+      case "text": html = escapeHtml(child.content); break;
+      case "code_inline":
+      case "image": html = "…"; break;
+      default: continue;
+    }
+    const at = child.map?.[0] ?? 0;
+    for (const [i, part] of html.split("\n").entries()) lines[at + i] = (lines[at + i] ?? "") + part;
+  }
+  return lines;
+}
+
+const OMIT_HTML = new Set(["blockquote", "q", "code", "kbd", "pre", "samp", "script", "style", "template", "noscript", "textarea", "iframe", "title"]);
+
+/** exclude markup that is illustrative, inert, or explicitly hidden in the captured fragment. */
+function excludedElement(node) {
+  return OMIT_HTML.has(node.tagName) || node.attrs?.some(({ name, value }) =>
+    name === "hidden" || name === "inert" || name === "aria-hidden" && value.trim().toLowerCase() === "true" ||
+    name === "style" && /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))\s*(?:!important\s*)?(?:;|$)/i.test(value)
+  );
+}
+
+function citationGroups(body, examples) {
+  const blocks = [...authored(body.root, examples)].filter(({ node }) => ["inline", "html_block"].includes(node.token.type));
+  if (!blocks.some(({ node }) => node.token.type === "html_block")) {
+    return blocks.map(({ node, start }) => new Map(
+      [...proseLines(node.token.children, true)].map(([offset, line]) => [start + offset, line])
+    ));
+  }
+  const html = [];
+  const origins = [];
+  const groups = [];
+  for (const { node, start } of blocks) {
+    const group = new Map();
+    groups.push(group);
+    for (const [offset, part] of citationMarkup(node.token).entries()) {
+      html.push(part ?? "");
+      origins.push({ group, at: start + offset });
+    }
+  }
+
+  // the DOM determines visibility across block boundaries; each generated line maps to one authored prose group.
+  function source(line) {
+    const origin = origins[line - 1];
+    if (!origin) return null;
+    const { group, at } = origin;
+    if (!group.has(at)) group.set(at, { text: "", urls: [] });
+    return group.get(at);
+  }
+
+  const markup = html.join("\n");
+  const pending = [{ node: parseFragment(markup, { sourceCodeLocationInfo: true }), label: false }];
+  while (pending.length) {
+    const { node, label } = pending.pop();
+    if (excludedElement(node)) continue;
+    const location = node.sourceCodeLocation;
+    const start = location?.startLine;
+    if (node.nodeName === "#text" && location) {
+      let parts = node.value.split("\n");
+      if (parts.length !== location.endLine - start + 1) {
+        // a decoded character reference such as &#10; is still on its original physical line.
+        parts = markup.slice(location.startOffset, location.endOffset).split("\n").map(raw =>
+          parseFragment(raw.replaceAll("<", "&lt;")).childNodes[0]?.value ?? ""
+        );
+      }
+      for (const [i, part] of parts.entries()) {
+        const line = source(start + i);
+        if (line) line.text += label ? part.replace(/["'“”‘’]/g, "′") : part;
+      }
+    }
+    if (node.tagName === "a" && start) {
+      const href = node.attrs.find(attr => attr.name === "href");
+      if (href) {
+        const line = source(start);
+        line.urls.push({ index: line.text.length, href: href.value.trim() });
+        line.text += "\uFFFC";
+      }
+    }
+    for (let i = (node.childNodes?.length ?? 0) - 1; i >= 0; i--) {
+      pending.push({ node: node.childNodes[i], label: label || node.tagName === "a" });
+    }
+  }
+  return groups;
+}
+
+function* citationLines(group) {
+  const lines = [...group].sort(([left], [right]) => left - right);
   // mask paired quotations across physical lines, preserving the indices of link openers.
-  const text = lines.map(([, line]) => line.text).join("\n");
+  const text = lines.map(([, line]) => line.text.replace(/[\r\n]/g, " ")).join("\n");
   const unquoted = text.replace(/(?<=[\p{L}\p{N}])['’](?=[\p{L}\p{N}])/gu, "′").replace(/"[^"]*"|“[^“”]*”|(?<![\p{L}\p{N}_])'[^']*'|‘[^‘’]*’/gu,
     quote => quote.replace(/[^\n]/g, " ")).split("\n");
-  for (const [i, [offset, line]] of lines.entries()) {
+  for (const [i, [at, line]] of lines.entries()) {
     const prose = unquoted[i];
     const urls = line.urls.filter(link => prose[link.index] === "\uFFFC").map(link => link.href);
     const visible = prose.replaceAll("\uFFFC", "").trim();
     const hosts = [...urls, ...(visible.match(WEB_URL) ?? [])].map(webHostname).filter(Boolean);
-    yield { offset, text: visible, hosts };
+    yield { at, text: visible, hosts };
   }
 }
 
@@ -209,10 +306,8 @@ function citations(body, report) {
   const citedLines = new Set();
   let vendorCited = false;
   let pin;
-  for (const { node, start } of authored(body.root, examples)) {
-    if (node.token.type !== "inline") continue;
-    for (const { offset, text, hosts } of citationLines(node.token.children)) {
-      const at = start + offset;
+  for (const group of citationGroups(body, examples)) {
+    for (const { at, text, hosts } of citationLines(group)) {
       if (hosts.length) citedLines.add(at);
       vendorCited ||= hosts.some(host => !/^(?:www\.)?(?:rfc-editor\.org|datatracker\.ietf\.org)$/i.test(host));
       if (/^Verified against\b/i.test(text)) {
