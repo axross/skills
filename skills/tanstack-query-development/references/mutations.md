@@ -31,7 +31,7 @@ Use the project's existing action prefix, or `#` by default. Append the prefixed
 
 ```ts
 // Detail query options for one collection
-queryOptions({
+const detail = queryOptions({
   queryKey: collectionPath(scope.userId, slug),
   queryFn: () => fetchCollection(scope, slug),
 });
@@ -48,7 +48,7 @@ mutationOptions({
         exact: true,
       }),
       client.invalidateQueries({
-        queryKey: collectionPath(scope.userId, slug),
+        queryKey: detail.queryKey,
         exact: true,
       }),
     ]),
