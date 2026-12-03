@@ -4,7 +4,7 @@ Apply this reference when deciding whether log lines should reach Sentry, wiring
 
 Verified against `@sentry/react` and `@sentry/nextjs` 10.69.0 and `@sentry/react-native` 8.20.0, checked against [Sentry's logs documentation](https://docs.sentry.io/platforms/javascript/guides/react/logs/) on **2026-08-02**. Logs require SDK 9.41.0+, the console bridge 10.13.0+, metrics 10.25.0+, and shared attributes 10.61.0+.
 
-## Breadcrumbs First, Logs by Decision
+## Breadcrumbs and Logs
 
 There are two ways a log line can reach Sentry, and they are different products.
 
@@ -12,13 +12,13 @@ There are two ways a log line can reach Sentry, and they are different products.
 
 **As a Sentry log**, it is stored and independently searchable, outliving any error. It is a separately billed data category.
 
-Breadcrumbs are the default because they are what makes an error report legible, which is the reason the SDK is installed. Sentry Logs is an addition that answers a different question — searching production behaviour when nothing threw — and a project that already runs a structured logger with its own destination may already have that answer.
+A project may permit either signal, both, or neither. Check automatic console breadcrumbs as well as application logger transports. Sentry Logs answers a different question: what happened in production when nothing threw?
 
 Sending every line as both is defensible when the two destinations serve genuinely different purposes, but it doubles the volume of the noisiest signal in an application, so it is a decision to make rather than a default to drift into.
 
 **Guidelines:**
 
-- MUST mirror log lines into breadcrumbs as the baseline, so a captured event arrives with the sequence that led to it.
+- MUST bridge only approved messages and fields into breadcrumbs when the profile permits an activity trail. Otherwise leave that bridge inactive.
 - MUST treat enabling Sentry Logs as an opt-in with a recorded reason naming what it adds over the project's existing log destination.
 - MUST NOT send every line to both breadcrumbs and Sentry Logs without recording that the duplication is deliberate and what each half is for.
 - SHOULD route both through the project's existing logger transport rather than adding Sentry calls at each log site.
@@ -85,4 +85,4 @@ Both signals have a send hook — one for logs, one for metrics — that can mod
 - MUST scrub project-specific sensitive attributes in the relevant hook, since neither signal is covered by the error-side hooks.
 - SHOULD drop high-volume, low-value entries at the hook rather than paying to store them.
 - MUST keep both hooks total; a throw loses the signal and can disturb the surrounding operation.
-- SHOULD flush explicitly before a short-lived context exits, since both signals are buffered, per the rules in [capture-and-scopes.md](./capture-and-scopes.md).
+- SHOULD flush permitted buffered items before a short-lived context exits, per the rules in [capture-and-scopes.md](./capture-and-scopes.md).

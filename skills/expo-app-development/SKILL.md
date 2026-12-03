@@ -139,11 +139,11 @@ See [data-and-storage.md](./references/data-and-storage.md) for:
 
 See [observability-wiring.md](./references/observability-wiring.md) for:
 
-- installing an error tracker's config plugin and bundler wrapper
-- wrapping the root component so unhandled errors are captured
-- tagging events with a release and an environment the build can identify
+- checking a tracker plugin’s native startup and wiring Metro for permitted symbolication
+- gating entry, root-wrapper and router integrations while retaining the app's error boundary
+- applying permitted release, environment and update enrichment
 - keeping an upload token to build time, and out of the app
-- disabling reporting in development without deleting the wiring
+- exercising allowed reporting in development and production-like builds
 
 ## Development Builds
 

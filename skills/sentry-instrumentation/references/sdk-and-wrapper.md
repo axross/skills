@@ -14,7 +14,7 @@ Importing a lower-level package in an application that has a framework package a
 
 - MUST depend on the framework package for the framework in use, and import every Sentry symbol from it.
 - MUST NOT import from a lower-level package in an application that has a framework package available, even when the symbol is re-exported identically.
-- MUST run one client per application; a second `init` call replaces the first rather than adding to it.
+- MUST run at most one default client per application runtime. A second `init` call replaces the first rather than adding to it.
 - MAY create an additional client deliberately for a genuinely separate surface — an embedded widget, a micro-frontend reporting to its own project — and MUST do so through the SDK's documented multi-client path rather than by calling `init` twice.
 
 ## One Module Owns the Vendor
@@ -40,9 +40,9 @@ export function trackError(error: unknown, context?: Record<string, unknown>) {
 **Guidelines:**
 
 - MUST confine the `@sentry/*` import for application-facing use to one module, and route application code through that module's exports.
-- MUST have that module cover initialization, capture, breadcrumb recording, and the root-component wrap where the platform has one.
+- MUST gate initialization and each capture path on the current [collection profile](./consent-profiles.md). Omit the SDK root wrapper and breadcrumb recording when their effects exceed it. Framework hooks with direct SDK access must honor the same gate.
 - MUST NOT prescribe export names; match whatever the host project already uses, and keep new names consistent with it.
-- MUST leave the application functional when Sentry is unconfigured — an absent DSN disables reporting rather than failing the launch.
+- MUST leave the application functional when Sentry is unconfigured — an absent DSN must allow launch. A present DSN identifies the destination and grants no consent.
 - SHOULD keep the module free of application logic, so it stays trivially mockable.
 
 ## The Framework-File Exemption

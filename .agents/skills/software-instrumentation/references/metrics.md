@@ -10,7 +10,7 @@ A metric answers a question a dashboard or an alert asks continuously, so it ear
 
 > Worth a metric: how many requests per second this endpoint serves, what the p99 latency is, how deep the retry queue is, what fraction of writes fail.
 
-> Not worth a metric: that one specific request from one specific user failed at 09:14 — that is a log line, and the failure itself belongs to the error tracker.
+> Not worth a metric: that one specific request from one specific user failed at 09:14 — that is a log line, and the [collection contract](./error-tracking.md#collection-contract) determines whether the failure qualifies for a report.
 
 **Guidelines:**
 

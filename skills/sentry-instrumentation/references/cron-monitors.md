@@ -12,7 +12,7 @@ Two APIs cover this. A wrapper runs the job and handles start and finish check-i
 
 **Guidelines:**
 
-- MUST wrap a scheduled job rather than relying on error reporting alone; an error event cannot represent a job that did not run.
+- MUST select check-ins separately from error reporting. For a job selected for monitoring, report its start and outcome so a missed run is visible.
 - MUST report a failing outcome explicitly where the job catches its own errors, or a failed run checks in as successful.
 - SHOULD prefer the wrapper for a single-bodied job and the explicit check-in only where the wrapper cannot express the job's shape.
 - MUST keep check-in calls out of the job's own error path in a way that lets a reporting failure fail the job; telemetry is not the work.

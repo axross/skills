@@ -1,6 +1,6 @@
 ---
 name: sentry-instrumentation
-description: Wiring or reviewing a Sentry integration — the vendor layer, covering SDK choice, init, identity, source maps, sampling, and data-collection posture for a project that already knows what it wants captured. Triggers on `Sentry.init`, `@sentry/nextjs`, `@sentry/react-native`, `withSentryConfig`, `getSentryExpoConfig`, a DSN, an auth token, `sendDefaultPii`, `tracesSampleRate`, `replaysOnErrorSampleRate`, `beforeSend`, `onRequestError`, a tunnel route, session replay, cron monitors, or an unsymbolicated stack trace. For log levels, catch placement, and which failures are worth capturing at all, use a software instrumentation capability. Lookup-first on versions.
+description: Wiring or reviewing a Sentry integration — the vendor layer, covering SDK choice, consent-gated startup, withdrawal, envelope verification, identity, source maps, and sampling for a project that already knows what it wants captured. Triggers on `Sentry.init`, `@sentry/nextjs`, `@sentry/react-native`, `withSentryConfig`, `getSentryExpoConfig`, a DSN, an auth token, `sendDefaultPii`, `tracesSampleRate`, `replaysOnErrorSampleRate`, `beforeSend`, `onRequestError`, a tunnel route, session replay, cron monitors, or an unsymbolicated stack trace. For log levels, catch placement, and which failures are worth capturing at all, use a software instrumentation capability. Lookup-first on versions.
 user-invocable: false
 ---
 
@@ -9,6 +9,8 @@ user-invocable: false
 Use this capability whenever a change touches Sentry — its packages, its initialization, its build-time wiring, or the data it is allowed to collect. It owns the **vendor layer**: which package, which option, which file, which token, and what each one costs.
 
 It does **not** own what to instrument. Which failures deserve capture, where a `try`/`catch` belongs, what a log level means, and whether an event's context is appropriate belong to a software instrumentation capability, which is vendor-neutral and applies whatever tracker a project uses. This skill assumes those decisions are made and says how Sentry carries them out. Where a rule here has a counterpart there, this skill states the Sentry mechanism and names the other as owner.
+
+Use the project's collection contract to select the guidance below. A release build, an available SDK feature or an installed framework hook grants no collection permission. When the contract is undecided, consult the project's vendor-neutral software instrumentation practices before enabling a signal.
 
 It also does not own the **framework hook** an integration occupies. That there is a bundler config to wrap, a server-startup hook to register in, or a root component to wrap is a framework fact owned by that framework's own capability; what goes inside the hook is owned here.
 
@@ -49,6 +51,14 @@ See [source-maps-and-tokens.md](./references/source-maps-and-tokens.md) for:
 - the build-time token, where it lives per pipeline, and the prefix that would leak it
 - the environment variables that disable, tolerate, or redirect an upload
 - confirming symbolication rather than assuming the upload worked
+
+## Consent Profiles
+
+See [consent-profiles.md](./references/consent-profiles.md) for:
+
+- translating a grant into a JavaScript-only envelope or selected native failures, route timings and SDK health signals
+- controlling early native startup, cache recovery, withdrawal and re-grant
+- identifying which incident questions each policy can answer
 
 ## Data Collection and PII
 
@@ -157,7 +167,7 @@ See [delivery-and-footprint.md](./references/delivery-and-footprint.md) for:
 
 See [react.md](./references/react.md) for:
 
-- initializing before the application's own modules evaluate
+- choosing when initialization may precede application module evaluation
 - catching render errors, and the root-level handlers a modern React exposes
 - attributing spans and breadcrumbs to the component they came from
 - routing and bundler integrations, which are version-specific enough to look up
@@ -178,19 +188,19 @@ See [nextjs.md](./references/nextjs.md) for:
 See [react-native.md](./references/react-native.md) for:
 
 - what the SDK covers beyond JavaScript, and the crash classes that implies
-- the two setup routes, and what each leaves you to do
-- the bundler wrapper without which no source map exists
+- what each setup route enables, and how to select permitted startup and capture paths
+- the bundler wrapper for builds that need Sentry source-map matching
 - uploading native symbols, and the build-tool conflict that blocks it
-- the automatic instrumentation a mobile app gets, and the documented failure modes
+- selecting native startup and automatic instrumentation under the collection contract
 
 ## Expo
 
 See [expo.md](./references/expo.md) for:
 
-- the two wirings a managed app needs, and why one does not substitute for the other
+- when a managed app needs runtime initialization, build plugins or both
 - where initialization goes, and what that placement does and does not achieve
-- instrumenting the router, including imperative navigation
-- the update context attached to every event, and the failure it reports on its own
+- gating router instrumentation, including imperative navigation
+- checking Expo update context and automatic update-error reporting against the allowed payload
 - what a build-service pipeline supplies, and what the general-purpose client app cannot do
 
 ## Agent Tooling
@@ -207,7 +217,8 @@ See [agent-tooling.md](./references/agent-tooling.md) for:
 
 See [verification.md](./references/verification.md) for:
 
-- proving an event arrives, symbolicated, tagged with the right build
+- checking JS and native capture, cached reports, serialized envelopes and ordinary request headers across consent transitions
+- checking receipt, build attribution and symbolication for enabled signals
 - keeping the SDK inert while tests run
 - asserting that application code reported what it should have
 - what no amount of local checking can establish

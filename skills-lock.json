@@ -44,7 +44,7 @@
     "expo-app-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "8acf8b3acae87104fbc67305bc7864343ead873784a3a5a273f67191195ade8f"
+      "computedHash": "7e9106143662508a1c54e48fa625f1feb992b4d3b62a63b9c8fe35eedceb5f08"
     },
     "github-operation": {
       "source": "./skills",
@@ -104,7 +104,7 @@
     "sentry-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "3f7c886f0b35e6f8538c9bee495d50cf6679d19ed4513c4acb650a1403fc67b9"
+      "computedHash": "f7012e121affb9c8ec491625e0f8352bc12819e51a199b18b61d84e16d7f6a44"
     },
     "software-development": {
       "source": "./skills",
@@ -114,7 +114,7 @@
     "software-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "0fef530b05a2706b82158c1270ef82aa48002eeec39722d75d9da96698864133"
+      "computedHash": "32905b93dfa8297f2671c176d62e1bd2e7b068777580b9a159f4ac07b2ca1fb8"
     },
     "tanstack-query-development": {
       "source": "./skills",

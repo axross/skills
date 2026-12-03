@@ -15,7 +15,7 @@ Load only the faces the app actually renders. A family shipped in every weight a
 - MUST embed a known font through the config plugin rather than loading it at runtime.
 - MUST list only the faces the design system uses, not a family's full set.
 - MUST include a runtime-loaded font in the readiness gate, so text never renders in a fallback face and then reflows.
-- SHOULD report a font-loading failure to the error tracker and continue, rather than holding the launch on a font.
+- SHOULD continue launch after a font-loading failure, reporting it only if the collection contract permits it.
 - MUST NOT both embed a face through the plugin and load the same face at runtime; the runtime load is redundant work at every launch.
 
 ## Icons and Vector Graphics
