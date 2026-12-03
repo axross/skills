@@ -19,7 +19,7 @@
     "application-security": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "f2148acd492cd864e947da8b20649655c8daa376aef99ec1321be51174fb7b38"
+      "computedHash": "2c21f336d68a81c2c357ac41996bbf50768c84257e5be67a9f15de36580e6270"
     },
     "code-maintainability": {
       "source": "./skills",
@@ -114,7 +114,7 @@
     "software-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "2490e0a01746ad61fa381501d1ccceeaf17879c0414d43a32c720cff3db750d3"
+      "computedHash": "924beb3fccc48fafcc626926781996d6b0820b7f31227c13b30c3087bc0cb2de"
     },
     "tanstack-query-development": {
       "source": "./skills",
@@ -144,7 +144,7 @@
     "zod-schema": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "4d83f6d903325a338842a040d71ed63ff0845bd5d987e7f5833874c632ab7fec"
+      "computedHash": "34fbbb5b11b14fc6e64508a980aaa4a5e28177966b94790e2c54a6ed35fbc2bf"
     }
   }
 }

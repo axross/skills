@@ -6,23 +6,16 @@ Verified against `zod@4.4.3` — <https://zod.dev/basics>.
 
 ## Throwing or Returning
 
-| Method              | On failure                          | Use it when                                   |
-| ------------------- | ----------------------------------- | --------------------------------------------- |
-| `.parse(value)`     | Throws a `ZodError`                 | A failure is a bug and should propagate       |
-| `.safeParse(value)` | Returns `{ success: false, error }` | A failure is an expected outcome to branch on |
+The boundary contract determines how the caller recovers. `.safeParse()` returns a discriminated union when the caller needs to branch. A form can show a correction, while an invalid required dictionary response needs investigation even if the application can recover. Use `.parse()` when the enclosing boundary handles the thrown `ZodError`.
 
-The choice follows from **who is at fault when it fails**. A response from a service you control that does not match its own contract is a bug: `.parse()` throws, an error tracker records it, and nobody writes a branch pretending it was expected. A form submission from a user is not a bug: `.safeParse()` returns a result, and the caller renders the errors.
-
-The middle case — a third-party API whose shape may drift — is a judgment call. `.safeParse()` is usually right there, because it forces the caller to decide what a drifted response means rather than letting an exception escape into a render.
-
-`.safeParse()` returns a discriminated union, so `result.success` narrows to `result.data` or `result.error` without a cast.
+An optional diagnostic selector can define both absence and malformed input to mean “off”. For example, `z.literal("trace").safeParse(selector).success` enables a probe only for the supported selector. For every other value, leave the probe off without logging, warning or capturing an exception. A required setting or stored record has a different contract.
 
 **Guidelines:**
 
-- MUST use `.safeParse()` where a failure is an expected outcome the caller must handle, and `.parse()` where a failure is a defect.
-- MUST NOT wrap `.parse()` in a `try`/`catch` that swallows the error to emulate `.safeParse()`; use `.safeParse()`.
-- MUST NOT ignore the `success` discriminant and read `.data` optimistically.
-- SHOULD prefer `.safeParse()` at any boundary whose producer you do not control.
+- MUST handle an expected failure according to the boundary contract. Use a quiet fallback only when the contract defines it.
+- MUST use `.safeParse()` in place of catching and swallowing a `.parse()` exception.
+- MUST use the `success` discriminant to distinguish `data` from `error` in a `.safeParse()` result.
+- SHOULD prefer `.safeParse()` for an uncontrolled producer or when a raw exception could escape the boundary's reporting policy.
 
 ## Asynchronous Parsing
 
@@ -61,31 +54,35 @@ Neither is a reason to avoid parsing; both are reasons to parse once, at the bou
 
 A `ZodError` escaping into a domain function's signature couples every caller to the validation library. The function's contract becomes "this may throw something from Zod", which the caller cannot handle meaningfully and which changes if the library is ever replaced.
 
-The boundary is where the remapping happens: catch or branch on the validation failure and produce the domain's own error — a typed result, a domain error class, a null with a logged cause — so the library's type stops at the boundary module.
-
-**Example:**
+At the dictionary boundary, a caller needs to distinguish an invalid response from a successful lookup. A record key can contain the private lookup term. Even with `reportInput` disabled, copying an issue path or attaching the original exception can disclose that term.
 
 ```ts
-export async function lookupWord(lemma: string): Promise<DictionaryEntry[]> {
-  const response = await fetch(endpoint(lemma));
-  const result = DictionaryResponse.safeParse(await response.json());
+const DictionaryResponse = z.object({
+  entries: z.record(z.string(), z.object({ definition: z.string() })),
+});
 
-  if (!result.success) {
-    throw new DictionaryLookupError(
-      `Dictionary response for "${lemma}" did not match the expected schema.`,
-      { cause: result.error },
-    );
-  }
+function decodeDictionary(body: unknown) {
+  const result = DictionaryResponse.safeParse(body);
+  if (result.success) return { ok: true, data: result.data } as const;
 
-  return result.data;
+  const path = result.error.issues[0]?.path;
+  return {
+    ok: false,
+    operation: "dictionary.decode",
+    reason: "invalid_response",
+    field: path?.[0] === "entries" ? "entries" : "response",
+  } as const;
 }
 ```
 
+With `{ entries: { "private-example": { definition: 42 } } }`, the field label is `entries`. The decoder inspects only the first issue's first segment. Unknown paths use `response`, and extra issues add no fields or bytes to the outcome. The caller can recover and use this classification in its authorized investigation channel.
+
 **Guidelines:**
 
-- MUST convert a validation failure into the domain's own error type at the boundary, rather than letting `ZodError` propagate into callers.
-- MUST attach the original error as a `cause` when remapping, so the detail survives for diagnosis.
-- SHOULD keep the remapping in the same module as the schema and the parse, so all three move together.
+- MUST convert unexpected validation failures to a domain error or typed outcome at the boundary. Preserve the caller's recovery path.
+- MUST map paths and reasons to a finite schema-owned vocabulary and bound the number of details. Omit unknown paths or use a fixed fallback.
+- SHOULD keep the schema, parse and remapping in the same boundary module.
+- MUST omit the original cause unless its serialized contents, nested causes and onward destinations have been verified and authorized.
 
 ## Where a Parse Belongs
 
@@ -108,15 +105,12 @@ export async function lookupWord(lemma: string): Promise<DictionaryEntry[]> {
 
 ## What a Failure Records
 
-A failed parse is a diagnostic event and should be logged as one. Two constraints govern the content:
+A local logger can forward to a remote tracker, and an SDK can capture exceptions before its transport sends them. Inspect the local serializer and each remote envelope separately, including nested causes, automatic capture and forwarding bridges.
 
-- **Log enough to identify the boundary and the shape problem**: which schema, which boundary, which identifier was being fetched, and the issue paths.
-- **Do not log the offending value**, which is the untrusted input itself and may contain credentials, personal data, or an entire request body. The `reportInput` option that embeds it in issues is discussed in [errors.md](./errors.md), and the same reasoning applies to logging.
-
-The identifiers that make a failure reproducible — the slug, the record id, the endpoint — are what belong in the log line.
+An unreadable consent policy is an unexpected failure. Keep forwarding disabled before capture or enqueue, preserve the application's recovery behavior, and surface a fixed reason such as `consent_unreadable` through an independently authorized local channel. If no diagnostic sink is available, return that reason as a typed failure to the responsible caller.
 
 **Guidelines:**
 
-- MUST log a parse failure with the boundary, the schema, and the issue paths, rather than silently returning a fallback.
-- MUST NOT log the raw input that failed to parse.
-- SHOULD include the identifiers that make the fetch reproducible, so the failure can be investigated without the payload.
+- MUST surface corrupt required state through an authorized investigation channel or a safe typed outcome to its owner. Keep optional probes quiet when their contract defaults to off.
+- MUST limit diagnostic fields to the destination's approved operation, path labels and reason codes. Exclude lookup terms, identifiers, raw keys, values, input-derived messages and full issue objects.
+- MUST verify the permitted fields and onward routes for each destination. An opt-in check can use synthetic private markers and an isolated transport. Inspect serialized local output in every consent state. With consent granted, inspect the remote envelope for approved fields and absence of markers. With consent denied or unreadable, expect zero remote captures, enqueues and sends.

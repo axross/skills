@@ -57,11 +57,10 @@ export const BlogPost = z.object({
 
 export type BlogPost = z.infer<typeof BlogPost>;
 
-export async function getBlogPost(slug: string): Promise<BlogPost> {
-  const response = await fetch(`/api/posts/${slug}`);
-  const body: unknown = await response.json();
-
-  return BlogPost.parse(body);
+export function decodeBlogPost(body: unknown) {
+  const result = BlogPost.safeParse(body);
+  if (result.success) return { ok: true, post: result.data } as const;
+  return { ok: false, reason: "invalid_blog_post" } as const;
 }
 ```
 

@@ -9,7 +9,7 @@ A log line pays off during an incident, when the question is which operation was
 **Guidelines:**
 
 - SHOULD log the start and end of any operation that is slow, depends on an external system, or can fail (database queries, HTTP fetches, sign-in requests, file or media processing).
-- SHOULD log unexpected-but-recoverable conditions (a record skipped due to a parse error, an invariant violated while execution continued).
+- SHOULD log unexpected-but-recoverable conditions through an authorized channel, such as corrupt required state. An optional diagnostic selector whose invalid value means “off” takes that default quietly.
 - SHOULD NOT log trivial or extremely frequent operations (individual UI renders, synchronous computations, per-iteration work inside a hot loop).
 
 ## Log Levels
@@ -71,19 +71,19 @@ A structured logger takes a **context object** of searchable fields alongside th
 // No context needed
 logger.info("Started fetching records.");
 
-// With context — identifiers and timing as structured fields
-logger.info({ id }, "Started fetching record.");
+// With context — an allowed operation name and timing
+logger.info({ operation: "read_record" }, "Started fetching record.");
 logger.info(
-  { id, duration: performance.now() - startedAt },
+  { operation: "read_record", duration: performance.now() - startedAt },
   "Completed fetching record.",
 );
 ```
 
 **Guidelines:**
 
-- SHOULD attach identifiers (an entity `id`, `url`, `filename`) as structured fields rather than interpolating them into the message string.
+- SHOULD attach permitted identifiers as structured fields. Raw URLs, filenames and record IDs can reveal private content.
 - SHOULD include timing (`duration`) on "completed" lines for operations where latency matters.
-- MUST NOT log values that can contain sensitive user data (passwords, tokens, PII) — log identifiers and metadata only. When the logger mirrors lines into error-tracker breadcrumbs, this context ships off-system too (see [error-tracking.md](./error-tracking.md)).
+- MUST exclude sensitive user data, including passwords, tokens and PII. Allow only fields and values authorized for the local sink and gate each forwarding transport under its own contract (see [error-tracking.md](./error-tracking.md)).
 - SHOULD match the argument order your logger expects (some take `(context, message)`, others `(message, context)`); keep it consistent project-wide.
 
 ## Message Conventions
@@ -98,15 +98,12 @@ A consistent past-tense / gerund phrasing makes a log stream scannable — you c
 
 ```typescript
 // CORRECT — bracket the operation
-logger.info({ url }, "Started fetching external metadata.");
+logger.info("Started fetching external metadata.");
 // ... operation ...
-logger.info({ url, duration }, "Completed fetching external metadata.");
+logger.info({ duration }, "Completed fetching external metadata.");
 
 // CORRECT — warn on a recoverable skip
-logger.warn(
-  { id: record.id, error: parseError },
-  "Skipped a record due to parse error.",
-);
+logger.warn({ reason: "record_invalid" }, "Skipped an invalid stored record.");
 
 // WRONG — vague, not scannable
 logger.info("done");

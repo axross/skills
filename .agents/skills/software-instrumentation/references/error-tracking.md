@@ -19,6 +19,21 @@ A project may need to count one known failure without exposing the exception tha
 - MUST define grant, withdrawal, restart and re-grant for new events, cached crash reports, offline queues, retries and in-flight sends. Check permission again at delivery. Specify which pending data to discard and prevent its later replay. A withdrawal cannot recall a report already transmitted.
 - MUST keep a path disabled if the installed SDK cannot enforce the contract at the required stage. A send filter cannot prevent earlier capture or storage.
 
+## Verifying Each Destination
+
+A logger may print only the outer message while a tracker expands its causes. A console bridge may capture a local warning even when the application's explicit reporting call is gated.
+
+**Opt-in verification:**
+
+1. In an isolated run, use the application's real serializers, automatic capture hooks and forwarding bridges. Collect the serialized local output and replace the remote transport with an in-memory envelope recorder. Observe entry into remote capture and enqueue as well as attempted sends. Use synthetic fixtures and keep network delivery disabled.
+2. Trigger the normal recovery paths with distinct private markers in a dynamic key, malformed JSON source, query text and bound parameter. Include nested exceptions and both known and unknown driver codes. Exercise configured automatic capture and log-to-tracker bridges as well as explicit reporting. Include a verified-safe cause whose permitted detail should survive locally.
+3. With consent granted, compare decoded local records and remote envelopes separately against their allowed fields and values, including nested causes, stacks, breadcrumbs and automatic context. Assert the expected fixed classes, the authorized safe detail at its intended destination, and the absence of every private marker.
+4. Repeat with consent denied and with the consent read failing. Expect zero remote captures, enqueues and sends through every route. Verify the independently authorized local record or the typed result returned to its owner, and check that ordinary application recovery still completes.
+
+**Guidelines:**
+
+- MUST establish what each configured destination actually serializes and where its output is forwarded before retaining diagnostic detail. A check of arguments passed to a reporting wrapper cannot establish what a transport receives.
+
 ## Integration Boundaries
 
 An error tracker touches production diagnostics and user privacy at once, so its initialization and imports deserve a single, well-guarded home rather than being scattered across feature modules.
