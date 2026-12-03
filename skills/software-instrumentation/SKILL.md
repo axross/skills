@@ -40,6 +40,7 @@ See [error-handling.md](./references/error-handling.md) for:
 
 - Where to place try-catch blocks and how errors propagate to the root call site
 - The caught-error decision flow — rethrow a control-flow signal, decide whether a failure may be reported, then recover or rethrow
+- Handling a failing telemetry sink, sanitizer or local measurement exporter
 - Reporting eligible caught errors before an early return, redirect, or fallback path
 - Top-level error boundaries and writing actionable error messages
 

@@ -68,7 +68,8 @@ A hook is the right tool for a project-specific field that no option covers. It 
 **Guidelines:**
 
 - MUST prevent forbidden collection or storage at the source. Use a signal-specific filter for an approved event, then verify its final envelope.
-- MUST keep every hook total — a throw inside one loses the event and can take the surrounding operation with it.
+- MUST handle a sanitization failure inside the hook. In JavaScript `beforeSend`, return `null` if sanitization throws or rejects. Never return the original or partially scrubbed event, retry it, or pass the caught exception to `captureException` or a console bridge.
+- MUST use the installed SDK's signal-specific drop or disable mechanism for other signals. The error-event hook does not cover every sender.
 - SHOULD express a whole-category decision through the collection options rather than a hook, so it is configuration rather than logic.
 - MUST NOT use a hook to re-add content the collection options excluded.
 
