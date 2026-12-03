@@ -314,7 +314,7 @@ Each entry's status and the index follow the
 ### Deviation — watching conditioned on the human's confirmation
 
 - **Rule:** Loop Engineering's [Waiting Bound](../../skills/loop-engineering/references/post-push-review.md#waiting-bound)
-  (reviewed source blob `bf4216a039e5f4c09582d8d1ffcf71341495e43d`) gives an available, permitted subscription priority. A check-in requires
+  (checked at [8b6a526](https://github.com/axross/skills/blob/8b6a5263c096351dbe33d3e12631b73b01dc4d1d/skills/loop-engineering/references/post-push-review.md#waiting-bound)) gives an available, permitted subscription priority. A check-in requires
   explicit authority covering the target and waiting bound.
 - **Counterexample:** the verified standing grant covers subscribing to this PR,
   but the maintainer has not yet answered the current run’s watch question.
@@ -330,7 +330,7 @@ Each entry's status and the index follow the
 - **Adoption evidence:** the maintainer's approval at #770's plan gate
   (provenance), confirmed by the maintainer's merge of the pull request that
   resolves #770 for the subscription opt-in. The additional check-in scope
-  depends on the human adoption of the PR closing #823. Origin only, not evidence here: `axross/claude-loop-template#80`.
+  depends on the maintainer’s merge of [PR #828](https://github.com/axross/skills/pull/828) for #823. Origin only, not evidence here: `axross/claude-loop-template#80`.
 - **Reassess when:** the skill's section changes, or `CLAUDE.md` changes the
   watching question.
 - **Status:** Active.

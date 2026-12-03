@@ -88,9 +88,9 @@ topic branch and its pull request to `main`. [PR #825](https://github.com/axross
 for [issue #824](https://github.com/axross/skills/issues/824) introduced the
 original grant for issue and draft delivery, CI, the Codex review route and PR
 subscription. The adoption locator for **this revision**, including the other
-review routes and the scheduled fallback, is the PR linked as closing
-[issue #823](https://github.com/axross/skills/issues/823) that lands this
-section on `main`.
+review routes and the scheduled fallback, is the maintainer’s merge of
+[PR #828](https://github.com/axross/skills/pull/828) for
+[issue #823](https://github.com/axross/skills/issues/823) into `main`.
 
 At intake, before relying on an effect, and on resume, read this section from
 the live default branch independently of the task checkout. Verify the
