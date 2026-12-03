@@ -44,7 +44,7 @@
     "expo-app-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "8acf8b3acae87104fbc67305bc7864343ead873784a3a5a273f67191195ade8f"
+      "computedHash": "8835ad965bbcafc064701af1846612c96911907ed601864ecf8bd0423466c560"
     },
     "github-operation": {
       "source": "./skills",
@@ -109,7 +109,7 @@
     "software-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "f1873e24be11587d7ad4fae6c0a3ed7f7542e4998323daead087fba7b94eef7b"
+      "computedHash": "8fc4ec84485be930a8d092ed280fea72002697f5b535313d3a71b9f6a336982c"
     },
     "software-instrumentation": {
       "source": "./skills",
