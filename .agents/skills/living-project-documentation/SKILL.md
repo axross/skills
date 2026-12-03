@@ -50,9 +50,9 @@ See [conventions-and-operations.md](./references/conventions-and-operations.md) 
 See [cross-references.md](./references/cross-references.md) for:
 
 - deciding which published paths, fragments and record identities need to survive a move
-- choosing a citation or link that works in a standalone export
+- choosing a source citation for readers in the checkout or a separately distributed manual
 
 See [validators.md](./references/validators.md) for:
 
-- checking the whole documentation root on adoption or after an edit
-- interpreting evidence warnings and type findings, diagnosing a single check or testing an export
+- checking the whole documentation root against the project's declared distribution
+- interpreting evidence warnings and type findings, diagnosing a single check or verifying an exported citation

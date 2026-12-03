@@ -10,7 +10,7 @@ import {
   checkReferences,
 } from "../../skills/living-project-documentation/scripts/navigation.mjs";
 import { tempDir, writeDocs, writeFileIn } from "../helpers/fixtures.mjs";
-import { repoPath, runScript } from "../helpers/run.mjs";
+import { repoPath, runScript, SCRIPTS } from "../helpers/run.mjs";
 
 const skill = "skills/living-project-documentation";
 const command = skill + "/scripts/check-docs.mjs";
@@ -225,6 +225,102 @@ describe("whole-root engineering checks", () => {
     expect((await engineering(dir, [], root)).join("\n")).toContain(
       "has no matching fragment",
     );
+  });
+});
+
+describe.each([
+  ["focused", SCRIPTS.checkReferences],
+  ["whole-root", command],
+])("%s distribution checks", (_name, script) => {
+  const whole = script === command;
+  const test = it.skipIf(whole && !pinned);
+  const check = (...args) =>
+    runScript(script, [...(whole ? ["--validator", pinned] : []), ...args]);
+
+  test("resolves the same citation in a checkout and a manual distributed by copying docs", async () => {
+    const checkout = await tempDir();
+    const dir = await writeDocs(checkout, {
+      "index.md": indexHeader + "[Guide](guide.md)",
+      "guide.md": pageHeader + "[Approval](../README.md#approval)",
+    });
+    await writeFileIn(checkout, "README.md", "# Approval");
+    const source = check("--source-root", checkout, dir);
+    expect(source.code, source.output).toBe(0);
+
+    const exported = join(await tempDir(), "manual");
+    await cp(dir, exported, { recursive: true });
+    const omitted = check(exported);
+    expect(omitted.code, omitted.output).toBe(1);
+    expect(omitted.stdout).toContain(
+      "guide.md:4 → ../README.md#approval leaves the bundle",
+    );
+
+    await writeFile(
+      join(dir, "guide.md"),
+      pageHeader + "[Approval](approval.md#approval)",
+    );
+    await writeFile(join(dir, "approval.md"), pageHeader + "# Approval");
+    await writeFile(
+      join(dir, "index.md"),
+      indexHeader + "[Guide](guide.md) [Approval](approval.md)",
+    );
+    await cp(dir, exported, { recursive: true });
+    const included = check(exported);
+    expect(included.code, included.output).toBe(0);
+  });
+
+  test("retains independent findings on pages with valid checkout citations", async () => {
+    const checkout = await tempDir();
+    const dir = await writeDocs(checkout, {
+      "index.md": indexHeader + "[Guide](guide.md)",
+      "guide.md": [
+        "---",
+        "type: Procedure",
+        "resource: ../README.md",
+        "---",
+        "[Approval](../README.md#approval)",
+        "[Removed section](../README.md#retired)",
+        "[Removed file](../missing.md)",
+        "[Receipt](receipt.md)",
+        "[Missing asset](missing.txt)",
+      ].join("\n"),
+      "receipt.md": "# Original",
+      "orphan.md": pageHeader + "# Unlisted",
+      "log.md": "---\ntitle: Invalid\n---\n",
+    });
+    await writeFileIn(checkout, "README.md", "# Approval");
+    const exported = join(await tempDir(), "manual");
+    await cp(dir, exported, { recursive: true });
+    const evidence = whole ? ["--evidence", "receipt.md"] : [];
+    const source = check(...evidence, "--source-root", checkout, dir);
+    const delivery = check(...evidence, exported);
+    expect(source.stdout).not.toContain("guide.md:5 →");
+    expect(source.stdout).toContain(
+      "guide.md:6 → ../README.md#retired has no matching fragment",
+    );
+    expect(source.stdout).toContain(
+      "guide.md:7 → ../missing.md does not resolve",
+    );
+    expect(delivery.stdout).toContain(
+      "guide.md:5 → ../README.md#approval leaves the bundle",
+    );
+    for (const result of [source, delivery]) {
+      expect(result.code, result.output).toBe(1);
+      expect(result.stdout).toContain(
+        "resource: guide.md:3 → ../README.md leaves the bundle",
+      );
+      expect(result.stdout).toContain(
+        "guide.md:9 → missing.txt does not resolve",
+      );
+      if (whole) {
+        expect(result.stdout).toContain("OKF ERROR E006 log.md:1:");
+        expect(result.stdout).toMatch(
+          /OKF WARNING W120 receipt\.md:1: .*named evidence/,
+        );
+        expect(result.stdout).toContain("OKF WARNING W115 guide.md:9:");
+        expect(result.stdout).toContain("ENGINEERING unindexed: orphan.md");
+      }
+    }
   });
 });
 

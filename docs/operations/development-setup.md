@@ -144,6 +144,9 @@ For the integration tests with that same pinned validator, run
 
 ## Export a standalone documentation bundle
 
+This repository supports reading `docs/` in the checkout and as a standalone
+manual produced by its exporter.
+
 From the repository root, export a committed revision to a new directory:
 
 ```bash

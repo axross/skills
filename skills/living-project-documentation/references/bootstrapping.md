@@ -16,7 +16,7 @@ condition.
 
 **Guidelines:**
 
-- MUST identify the requested root or package, its entry points and its export boundary before interpreting the [whole-root check](./validators.md#check-the-whole-documentation-root).
+- MUST identify the requested root or package and its entry points. Record in project guidance whether readers use only the checkout or also receive a separately distributed manual. For a separate manual, identify the project procedure that produces it. Use that declaration to select the [whole-root checks](./validators.md#check-the-whole-documentation-root).
 - MUST preserve a working legacy layout until the project adopts migration. Follow its change gates, then carry an approved migration through to the owning pages and callers.
 
 ## Assess the collection
@@ -73,7 +73,7 @@ with it. Work on related questions together when they share an owner.
    bookmark for the readers who still use it. A question from a handoff
    may need its first link from the subject index.
 3. **Try the result from the original entry.** Read its first landing and
-   follow the citation in the exported manual. For a procedure, walk the
+   follow the citation in each supported distribution. For a procedure, walk the
    branches using inputs the named operator can obtain from the stated
    screen, command or record. When an input is missing, give its supported
    source or tell the operator where to stop. As you finish the subject,
@@ -109,7 +109,7 @@ with only that destination would give the reader another step.
 **Guidelines:**
 
 - MUST reconcile the edited tree and working questions with the initial inventory. Use the observations made while editing to identify covered subjects, unresolved questions, remaining owners and cross-package callers. Exercise any remaining in-scope routes or name them as pending. Limit the completion claim to routes actually exercised.
-- MUST fix each required finding from [the checkout and export checks](./validators.md) and rerun affected checks on the delivered tree. This includes retained compatibility pages. If either check still fails or cannot run, report that scope as incomplete, with the finding or blocker.
+- MUST fix each required finding from the [checks for the declared distribution](./validators.md) and rerun affected checks on the delivered tree. This includes retained compatibility pages. If a required check still fails or cannot run, report that scope as incomplete, with the finding or blocker.
 - MUST report editorial results separately. Replay representative questions from the root and callers. For a repaired defect, show the original failure, the edited owner and the route to the complete answer. For a retained layout, identify a working owner, its boundary case and the detour an extra split or directory would introduce.
 
 ## Start with a reader
@@ -168,5 +168,5 @@ study at its commit.
 - MUST preserve any bytes an existing approval or distribution contract binds. If current guidance relies on that evidence, cite its pinned source and acceptance from the typed page that owns the claim. An existing Specification or Procedure can be its companion.
 - MUST distinguish implemented behavior, an adopted target awaiting implementation, a revision-specific observation and an unverified hypothesis in the wording of the claim. State which revision, environment and conditions the evidence supports. Preserve recorded provenance without inferring verification, authorship, ownership, approval or license from migration.
 - SHOULD remove superseded reports from the live tree once active evidence obligations and reader routes are accounted for. Direct historical lookups to the original commit or pull request.
-- MUST record hashes before migration and compare the exported evidence and linked assets byte-for-byte with their originals.
+- MUST record hashes before migration and compare the evidence and linked assets in each supported distribution byte-for-byte with their originals.
 - MUST report intentional untyped evidence by path during verification so an accidental omission elsewhere remains visible.

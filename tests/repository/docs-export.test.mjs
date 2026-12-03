@@ -68,7 +68,7 @@ async function repository() {
 it("exports the selected commit and pins only its active repository links", async () => {
   const { root, base, topic, guide } = await repository();
   await writeFile(join(root, "docs/guide.md"), "dirty copy");
-  const destination = join(root, "topic-export");
+  const destination = join(await tempDir(), "topic-export");
   const result = runScript(exporter, [destination], { cwd: root });
   expect(result.output).toContain(`Exported docs/ at ${topic}`);
   expect(result.code).toBe(0);
@@ -95,6 +95,21 @@ it("exports the selected commit and pins only its active repository links", asyn
     topic,
   );
 });
+
+it.skipIf(!process.env.OKF_VALIDATOR)(
+  "passes whole-root validation on the actual export outside its checkout",
+  async () => {
+    const { root } = await repository();
+    const destination = join(await tempDir(), "manual");
+    const exported = runScript(exporter, [destination], { cwd: root });
+    expect(exported.code, exported.output).toBe(0);
+    const validated = runScript(
+      "skills/living-project-documentation/scripts/check-docs.mjs",
+      ["--validator", process.env.OKF_VALIDATOR, destination],
+    );
+    expect(validated.code, validated.output).toBe(0);
+  },
+);
 
 it.each([
   ["missing target", "[Missing](../missing.md)"],

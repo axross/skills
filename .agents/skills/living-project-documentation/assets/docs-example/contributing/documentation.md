@@ -6,6 +6,10 @@ description: Which subject owns a new claim about Scheduler.
 
 # Placing a documentation change
 
+Contributors read this handbook in the Scheduler checkout. Operators also
+receive a standalone copy of `docs/` from the release revision. The release
+includes the evidence files cited by the handbook.
+
 ## Choose a subject
 
 Put a rule where the person making the decision would look for it:
