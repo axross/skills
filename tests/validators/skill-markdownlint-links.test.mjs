@@ -15,6 +15,7 @@ vi.mock(import("node:fs/promises"), async (importOriginal) => {
 });
 
 const standardConfig = { default: false };
+const linkRules = ["AS011", "AS012", "AS013"];
 const cli = repoPath("skills/agent-skill-authoring/scripts/markdownlint/cli.mjs");
 
 function source(lines, newline = "\n") {
@@ -28,7 +29,7 @@ function diagnostics(result) {
 }
 
 async function check(dir, options = {}) {
-  return runValidation(await createContext({ skills: [dir] }), { standardConfig, ...options });
+  return runValidation(await createContext({ skills: [dir] }), { rules: linkRules, standardConfig, ...options });
 }
 
 describe("AS011 and AS012 parsed destinations", () => {
@@ -123,7 +124,7 @@ describe("AS011 and AS012 parsed destinations", () => {
     await symlink(join(dir, "assets"), join(external, "back"));
     vi.mocked(readFile).mockClear();
     const context = await createContext({ skills: [dir] });
-    const result = await runValidation(context, { standardConfig });
+    const result = await runValidation(context, { rules: linkRules, standardConfig });
     expect(result.documents).toEqual([join(dir, "SKILL.md")]);
     expect(diagnostics(result)).toEqual([["AS011", 9], ["AS011", 11], ["AS011", 13], ["AS011", 15], ["AS011", 17]]);
     const paths = vi.mocked(readFile).mock.calls.map(([path]) => path);
@@ -191,7 +192,7 @@ describe("AS011 and AS012 parsed destinations", () => {
       `, target, folder], options);
       expect(probe.status, probe.stderr).toBe(0);
       expect(probe.stdout.trim()).toBe("# Topic\n\nEACCES");
-      const result = spawnSync(process.execPath, [cli, "--skill", dir, "--config", config], options);
+      const result = spawnSync(process.execPath, [cli, "--skill", dir, "--config", config, "--rule", "AS012"], options);
       expect(result.status, result.stderr).toBe(1);
       const findings = result.stdout.split("\n").filter((line) => line.includes("error "));
       expect(findings).toHaveLength(1);
@@ -348,7 +349,7 @@ describe("AS011 and AS012 parsed destinations", () => {
     const ordinary = await writeFileIn(root, "ordinary.md", "# Ordinary\n\n[bad](#lost)\n");
     const context = await createContext({ skills: [dir], files: [ordinary, parent] });
     const result = await runValidation(context, {
-      standardConfig: { default: false, "link-fragments": { severity: "warning" } },
+      rules: linkRules, standardConfig: { default: false, "link-fragments": { severity: "warning" } },
       ruleConfig: { AS011: false, AS012: { severity: "warning" } },
     });
     expect(result).toMatchObject({ code: 1, scope: "partial", failures: [] });
@@ -356,7 +357,7 @@ describe("AS011 and AS012 parsed destinations", () => {
       [ordinary, "MD051", "warning"], [parent, "AS011", "error"], [parent, "AS012", "error"],
     ].sort());
     expect(diagnostics(await runValidation(context, {
-      standardConfig: { default: false, MD051: { ignored_pattern: ".*", ignore_case: true } },
+      rules: linkRules, standardConfig: { default: false, MD051: { ignored_pattern: ".*", ignore_case: true } },
     }))).toEqual([["AS012", 6], ["AS011", 8]]);
   });
 });
@@ -395,7 +396,7 @@ describe("AS013 reference inventory", () => {
     }
     const context = await createContext({ skills: [dir] });
     for (const item of expected) expect(context.inventory.get(item.path)).toMatchObject(item);
-    const result = await runValidation(context, { standardConfig, ruleConfig: { AS013: false } });
+    const result = await runValidation(context, { rules: linkRules, standardConfig, ruleConfig: { AS013: false } });
     expect(result).toMatchObject({ code: 1, failures: [] });
     expect(result.findings.map((f) => [f.path, f.ruleNames[0]]).sort()).toEqual([
       [parent, "AS011"], [parent, "AS012"],
@@ -419,7 +420,7 @@ describe("AS013 reference inventory", () => {
     const path = join(dir, "references/detail.md");
     const context = await createContext({ skills: [dir], files: [path] });
     context.inventory.delete(path);
-    const result = await runValidation(context, { standardConfig });
+    const result = await runValidation(context, { rules: linkRules, standardConfig });
     expect(result.code).toBe(2);
     expect(result.failures.join("\n")).toMatch(/AS013/);
   });
@@ -429,7 +430,7 @@ describe("AS013 reference inventory", () => {
     const target = await writeFileIn(dir, "asset.md", "# Old\n\n[ignored](./absent.md)\n");
     const context = await createContext({ skills: [dir] });
     await writeFile(target, "# New\n");
-    expect(await runValidation(context, { standardConfig })).toMatchObject({ code: 0, documents: [join(dir, "SKILL.md")], findings: [], failures: [] });
+    expect(await runValidation(context, { rules: linkRules, standardConfig })).toMatchObject({ code: 0, documents: [join(dir, "SKILL.md")], findings: [], failures: [] });
     expect(diagnostics(await check(dir))).toEqual([["AS012", 7]]);
   });
 
@@ -459,7 +460,7 @@ describe("AS013 reference inventory", () => {
     await chmod(config, 0o644);
     await chmod(join(dir, "SKILL.md"), 0o644);
     const identity = process.getuid?.() === 0 ? { uid: 65534, gid: 65534 } : {};
-    const run = () => spawnSync(process.execPath, [cli, "--skill", dir, "--config", config], { encoding: "utf8", ...identity });
+    const run = () => spawnSync(process.execPath, [cli, "--skill", dir, "--config", config, "--rule", "AS012"], { encoding: "utf8", ...identity });
     await chmod(path, 0);
     const direct = run();
     expect(direct.status, direct.stderr).toBe(1);

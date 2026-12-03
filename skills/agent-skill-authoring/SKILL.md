@@ -137,6 +137,7 @@ See [markdownlint-execution.md](./references/markdownlint-execution.md) for:
 
 - installing the bundled native-ESM package in a consumer project without author-checkout imports
 - declaring skill/collection roots, raw-source snapshots and focused partial checks
-- checking YAML frontmatter, fence closure, local file boundaries, Markdown anchors and parent-to-reference links with AS001 and AS010–AS013
+- checking YAML frontmatter, fence closure, local file boundaries, Markdown anchors and parent-to-reference links
+- applying the title, RFC and label profiles, parsed routing and example boundaries, and opt-in missing-Guidelines audit
 - distinguishing genuine advisories from loading/runtime failures and effective coverage gaps
 - extending shared rule/context execution while retaining the existing structure and network audits
