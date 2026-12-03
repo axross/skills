@@ -1,5 +1,6 @@
 import { basename } from "node:path";
 
+import { lint } from "markdownlint-cli2/markdownlint/promise";
 import { isAlias, isMap, isScalar, LineCounter, parseDocument } from "yaml";
 
 /** validate actual YAML and required discovery scalars without expanding alias graphs. */
@@ -75,20 +76,58 @@ export function createRules(context) {
     function(params, onError) {
       const document = context?.documents?.get(params.name);
       if (!document) throw new Error(`Missing source context: ${params.name}`);
-      if (applicable(document)) check(document, onError);
+      if (applicable(document)) return check(document, onError);
     },
   });
+  const authored = (doc) => doc.kind !== "markdown";
   return [
     rule("AS001", "Agent skill frontmatter", frontmatter, (doc) => doc.kind === "skill"),
-    rule("AS010", "Explicit fence closure", fences, (doc) => doc.kind !== "markdown"),
+    rule("AS010", "Explicit fence closure", fences, authored),
+    rule("AS011", "Skill-local file destination", (doc, onError) => {
+      for (const link of context.links.get(doc.path)) {
+        if (link.boundaryError) onError({ lineNumber: link.lineNumber, detail: `${link.boundaryError}: ${link.href}` });
+      }
+    }, authored),
+    {
+      ...rule("AS012", "Readable Markdown target and fragment", async (doc, onError) => {
+        for (const link of context.links.get(doc.path)) {
+          if (link.boundaryError || !link.path.endsWith(".md")) continue;
+          const target = context.targets.get(link.path);
+          let detail = target.error;
+          if (!detail && link.fragment) {
+            try {
+              if (!target.anchors.has(decodeURIComponent(link.fragment))) detail = "Markdown heading fragment does not exist";
+            } catch (error) {
+              if (!(error instanceof URIError)) throw error;
+              detail = "Invalid UTF-8 in Markdown fragment";
+            }
+          }
+          if (detail) onError({ lineNumber: link.lineNumber, detail: `${detail}: ${link.href}` });
+        }
+        const native = await lint({
+          strings: { [doc.path]: doc.raw }, config: { default: false, MD051: true },
+          noInlineConfig: true, handleRuleFailures: false,
+        });
+        for (const error of native[doc.path]) {
+          onError({ lineNumber: error.lineNumber, detail: error.errorDetail ?? error.ruleDescription, context: error.errorContext });
+        }
+      }, authored),
+      asynchronous: true,
+    },
+    rule("AS013", "Flat reference linked by its parent", (doc, onError) => {
+      const entry = context.inventory.get(doc.path);
+      if (!entry.flat) onError({ lineNumber: 1, detail: "Nested Markdown reference must be directly under references/" });
+      if (!entry.reachable) onError({ lineNumber: 1, detail: "Reference has no parsed link from its parent SKILL.md" });
+    }, (doc) => doc.kind === "reference"),
   ];
 }
 
 /** create the protected CLI2 options; these are not a guarantee without runner preflight and coverage. */
 export function createConfiguration(context) {
+  const customRules = createRules(context);
   return {
-    config: { default: false, AS001: true, AS010: true },
-    customRules: createRules(context), frontMatter: "(?!)", noInlineConfig: true,
+    config: { default: false, ...Object.fromEntries(customRules.map((rule) => [rule.names[0], true])) },
+    customRules, frontMatter: "(?!)", noInlineConfig: true,
     fix: false, globs: [], ignores: [], gitignore: false, overrides: [], markdownItPlugins: [],
   };
 }
