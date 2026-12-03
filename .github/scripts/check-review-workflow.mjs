@@ -5,8 +5,8 @@
 // its lack of a condition, and the prompt's two prohibitions. it also checks that
 // claude_args sets the default permission mode exactly once, that it holds exactly one
 // --settings flag whose value is the runner-temp telemetry settings path, that the
-// action gets exactly one credential input, that nothing but the next flag follows the
-// --allowedTools list (the action adds every value after that flag to the allow list),
+// action gets the job token and exactly one model credential, that the next flag follows
+// --allowedTools (the action adds intervening values to the allow list),
 // and that claude_args holds no #, single quote, backslash, $ or backtick outside
 // double quotes and no quoted span glued to the text beside it, which the action's
 // shell-style split reads in ways the guard does not model. a span ends at the first
@@ -15,7 +15,7 @@
 //
 // it also checks the token scopes and the checkout. the workflow sets an empty
 // permissions mapping, it has exactly one job, and that job holds exactly contents read
-// and id-token write. every checkout step, found by an action name matched without
+// and pull requests write. every checkout step, found by an action name matched without
 // regard to case, sets persist-credentials to false and sets no other input, so that
 // the workspace stays the default branch. a missing or malformed job, job permissions,
 // step or checkout step is reported as a problem, not thrown, and a file the reader
@@ -50,16 +50,21 @@ const PERMISSION_MODE_FLAG = "--permission-mode";
 const EXPECTED_PERMISSION_MODE = "default";
 const SETTINGS_FLAG = "--settings";
 const EXPECTED_SETTINGS_PATH = "${{ runner.temp }}/claude-otel-settings.json";
-const CREDENTIAL_INPUTS = ["claude_code_oauth_token", "anthropic_api_key"];
+const EXPECTED_GITHUB_TOKEN = "${{ secrets.GITHUB_TOKEN }}";
+const MODEL_CREDENTIAL_INPUTS = [
+  "claude_code_oauth_token",
+  "anthropic_api_key",
+];
 const EXPECTED_ACTION_INPUTS = [
-  ...CREDENTIAL_INPUTS,
+  "github_token",
+  ...MODEL_CREDENTIAL_INPUTS,
   "plugin_marketplaces",
   "plugins",
   "prompt",
   "claude_args",
 ];
 
-const EXPECTED_JOB_PERMISSIONS = { contents: "read", "id-token": "write" };
+const EXPECTED_JOB_PERMISSIONS = { contents: "read", "pull-requests": "write" };
 const CHECKOUT_ALLOWED_INPUTS = ["persist-credentials"];
 
 const EXPECTED_ALLOWED = [
@@ -341,10 +346,23 @@ function checkWorkflow(workflow) {
         `${SETTINGS_FLAG} must be "${EXPECTED_SETTINGS_PATH}", found ${JSON.stringify(found ?? null)}`,
       );
   }
-  const credentials = CREDENTIAL_INPUTS.filter((name) => name in action.with);
+  if (action.with.github_token !== EXPECTED_GITHUB_TOKEN)
+    problems.push(
+      `the Claude Review step must set github_token to ${EXPECTED_GITHUB_TOKEN}`,
+    );
+  const credentials = MODEL_CREDENTIAL_INPUTS.filter(
+    (name) => name in action.with,
+  );
   if (credentials.length !== 1)
     problems.push(
-      `the Claude Review step must set exactly one of ${CREDENTIAL_INPUTS.join(", ")}, found ${credentials.length}`,
+      `the Claude Review step must set exactly one of ${MODEL_CREDENTIAL_INPUTS.join(", ")}, found ${credentials.length}`,
+    );
+  else if (
+    typeof action.with[credentials[0]] !== "string" ||
+    !action.with[credentials[0]].trim()
+  )
+    problems.push(
+      `the Claude Review step must supply a value for ${credentials[0]}`,
     );
 
   const allowed = (argument(claudeArgs, "--allowedTools") ?? "").split(",");

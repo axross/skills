@@ -15,7 +15,7 @@ controls, the read limits and the diagnosis of a missing review are in
 
 | Session host | Answers as                                                            | Runs from                                                               |
 | ------------ | --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Claude Code  | `claude[bot]`                                                         | [`claude-review.yaml`](../../.github/workflows/claude-review.yaml) here |
+| Claude Code  | `github-actions[bot]` (expected during the posting-token trial)       | [`claude-review.yaml`](../../.github/workflows/claude-review.yaml) here |
 | Codex        | `chatgpt-codex-connector[bot]`                                        | The Codex GitHub integration, configured outside this repository        |
 | Amp          | The review thread's permitted GitHub identity, with agent attribution | A separately qualified Amp thread                                       |
 
@@ -71,12 +71,11 @@ that does not arrive starts at its
 [missing-review diagnosis](./review-automation.md#diagnose-a-missing-review).
 The check is not a required status and a pull request can edit it; see
 [what it establishes](./review-automation.md#check-the-review-workflow).
-The reviewer's `gh` calls run under a Claude App token that the job's scopes do
-not bound, which falls short of Code Review's posted-review policy rule against
-granting the reviewer contents write access. The runbook's
-[residual risks](./review-automation.md#residual-risks) and the
-[register](./agent-skills.md#deviation--the-ci-reviewer-runs-with-the-claude-app-token)
-record that bounded exception and what stays open.
+The Claude App route previously posted as `claude[bot]`. With the repository's
+Actions token, expect `github-actions[bot]`, an account shared by workflows.
+Identify the Claude result by matching the request, PR head, workflow run and
+published summary or inline finding. Record the observed login and result
+links using the [qualification procedure](./review-automation.md#qualify-the-posting-token-after-merge).
 
 ## Run the Codex reviewer
 
