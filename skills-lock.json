@@ -24,7 +24,7 @@
     "code-maintainability": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "6e3b21dcc9b31be2b77500351b3bb63ee2ffe40bdaabafe3bd0c78d6b6bbeb4b"
+      "computedHash": "eec1c4352d0f3d12702f50440004135d51db29a6a34c478b6e512df3b1d54f8e"
     },
     "code-review": {
       "source": "./skills",
@@ -109,7 +109,7 @@
     "software-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "7a70c9718ec8389b2e8cdc15d594983f61ff864263f3ce871a004b345ce59e8a"
+      "computedHash": "d29e3c4dbeb463bdf98ec686bf37f3f5a83665c1bbddf254511b8f3f35a333e2"
     },
     "software-instrumentation": {
       "source": "./skills",
