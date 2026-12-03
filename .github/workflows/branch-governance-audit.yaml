@@ -94,7 +94,8 @@ jobs:
                 "Ungoverned agent branch(es) — pushed with commits but no open pull request:\n" +
                   flagged.map((f) => `  - ${f}`).join("\n") +
                   "\n\nEach is work done outside the change loop. Open a draft pull " +
-                  "request (Closes #<issue>) and request the post-push review, or delete the branch.",
+                  "request (Closes #<issue>, or Part of #<issue> for a part of a split change " +
+                  "other than its last) and request the post-push review, or delete the branch.",
               );
             } else {
               core.info(`No ungoverned ${AGENT_PREFIX}* branches. Checked ${agentBranches.length}.`);
