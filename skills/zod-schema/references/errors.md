@@ -36,12 +36,12 @@ Three functions convert the flat issue list into the shape a particular consumer
 | `z.flattenError()`  | `{ formErrors, fieldErrors }` — only useful for a single-level schema      |
 | `z.prettifyError()` | A human-readable string with the failing paths marked                      |
 
-Pick by consumer: a nested form wants the tree, a flat form wants the flattened shape, a log line or a CLI wants the pretty string. `z.flattenError()` on a nested schema silently loses the nesting, which is the usual reason a deep field's error goes missing.
+A nested form can use the tree and a flat form can use the flattened shape for authorized field feedback. Formatting preserves messages and can expose dynamic keys in paths. `z.flattenError()` on a nested schema silently loses the nesting, which is the usual reason a deep field's error goes missing.
 
 **Guidelines:**
 
-- MUST use `z.treeifyError()` rather than `z.flattenError()` for a schema with nested objects or arrays.
-- SHOULD use `z.prettifyError()` for a log line, a test failure, or a developer-facing message rather than assembling one from `issues`.
+- MUST use `z.treeifyError()` when a form needs the full nesting of its schema.
+- MAY use `z.prettifyError()` for a local test failure with synthetic fixtures. For diagnostics, construct the bounded record described in [parsing.md](./parsing.md).
 - SHOULD keep the transport shape of a validation failure stable across an API, so clients are not rewritten when a schema gains nesting.
 
 ## Customizing a Message
@@ -110,5 +110,5 @@ The same applies to a message assembled by interpolating the input, and to the `
 
 - MUST NOT enable `reportInput` on a boundary handling credentials, payment details, or personal data.
 - MUST NOT interpolate the failing value into a message that reaches a client or an error tracker.
-- SHOULD return a generic failure to the client and keep the detailed issues server-side, where the boundary handles sensitive input.
-- SHOULD name the failing field rather than the failing value, which is enough for a user to correct it.
+- MUST project sensitive issues to the fields authorized for each caller or diagnostic destination, including server-side logs.
+- SHOULD identify a form field with a schema-owned label and a fixed correction message.

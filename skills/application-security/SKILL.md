@@ -42,6 +42,7 @@ See [input-validation.md](./references/input-validation.md) for:
 
 - parsing and coercing every request input at the boundary before it reaches the data layer, an outbound `fetch`, or a rendering pipeline
 - treating route params, query params, bodies, and stored records as untrusted regardless of their static types
+- reviewing a failed parse against its boundary contract, including an optional selector's quiet default and corrupt required state
 - reviewing a handler, server action, data-access function, or file upload for a missing runtime check
 
 ## Injection and Output Encoding
@@ -66,6 +67,7 @@ See [privacy-and-exposure.md](./references/privacy-and-exposure.md) for:
 
 - defaulting to the least data on public surfaces and gating unpublished, preview, and admin content behind an explicit check
 - keeping internal identifiers, storage keys, and environment-derived values out of public responses, metadata, and analytics
+- tracing serialized diagnostics and nested causes through local logs, automatic capture, and remote forwarding under the application's consent policy
 - reviewing a diff for a public route, metadata generator, or localhost-gated path that leaks non-public data
 
 ## Supply Chain

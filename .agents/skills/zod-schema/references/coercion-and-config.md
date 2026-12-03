@@ -66,9 +66,9 @@ There is no way to avoid the conversion; the only question is whether it is expl
 
 ## Validating Configuration
 
-A process's configuration is a boundary like any other, with one distinguishing property: a failure is not recoverable and should not be deferred. A missing or malformed variable discovered at startup is a clear error at a known moment; the same variable discovered as `undefined` three layers into a request handler is a null-dereference with no context.
+Validate the settings required for the process to start before it serves requests. A missing or malformed variable discovered at startup is a clear error at a known moment; the same variable discovered as `undefined` three layers into a request handler is a null-dereference with no context.
 
-The pattern is one module that parses the entire environment once at startup, exports the typed result, and lets the parse failure terminate the process. Everything else imports that module rather than reading the raw environment.
+One module validates startup settings and exports the typed result. If a required setting is invalid, stop startup with a fixed configuration error. Optional settings follow their own recovery contracts (see [parsing.md](./parsing.md)). Everything else imports that module rather than reading the raw environment.
 
 Two further properties matter and are not about Zod:
 
@@ -78,8 +78,8 @@ Two further properties matter and are not about Zod:
 **Guidelines:**
 
 - MUST parse configuration once at startup in one module, and import that module rather than reading raw environment values elsewhere.
-- MUST let a configuration parse failure terminate the process rather than catching it into a default; an application running on invented configuration is worse than one that did not start.
+- MUST stop startup when a setting required for startup fails validation.
 - MUST keep secret and public configuration in separate schemas, so a client-reachable module cannot import a secret by accident.
 - MUST NOT log the parsed configuration object, or include it in an error report; it holds every secret the process has.
 - SHOULD run the same validation during a build so a missing variable fails the deployment rather than the first request.
-- SHOULD name the specific missing or malformed variables in the startup failure, since that message is the entire diagnostic.
+- SHOULD identify a failing setting with a schema-owned label approved for that destination.

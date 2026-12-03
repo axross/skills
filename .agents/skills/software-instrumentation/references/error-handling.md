@@ -6,7 +6,7 @@ In the examples, `reportIfPermitted(...)` is an application function. It checks 
 
 ## Deciding What a Caught Error Means
 
-For an application operation, rethrow framework control-flow signals untouched. For an unexpected application failure, make the reporting decision before any early exit, then recover or propagate the original error as the application requires.
+Classify a parse failure at the boundary that defines the input. If an optional probe selector is absent or malformed and its contract defines either as “off,” leave the probe off quietly. If a required saved setting is corrupt, preserve the application's fallback and give the investigation owner a fixed reason such as `settings_invalid` through an authorized channel. When no sink qualifies, return that reason as a typed outcome to the responsible caller.
 
 ```mermaid
 flowchart TD
@@ -41,7 +41,8 @@ export async function handleRequest(id: string) {
   try {
     return await fetchRecord(id);
   } catch (error) {
-    reportIfPermitted(error);
+    if (isFrameworkControlFlow(error)) throw error;
+    reportIfPermitted("record_read_failed");
     return notFound();
   }
 }
@@ -56,14 +57,29 @@ async function fetchRecord(id: string) {
 }
 ```
 
-## Preserving the Original Error
+## Wrapping Errors for a Destination
 
-A rethrow that discards the caught error erases the stack trace and cause that made the failure diagnosable, replacing a specific fault with a generic one.
+A fixed outer message can still carry private content through `cause`. `JSON.parse` may quote its source in a `SyntaxError`. At a required settings boundary, construct the diagnostic from `settings_invalid` alone. A failed database write may carry SQL and bound parameters on both the ORM wrapper and its nested driver error. This example uses the project's known error types to classify the write.
+
+```typescript
+function classifyWriteFailure(error: unknown) {
+  if (
+    error instanceof OrmQueryError &&
+    error.cause instanceof DriverError &&
+    error.cause.code === "23505"
+  ) {
+    return "unique_constraint";
+  }
+  return "write_failed";
+}
+```
+
+Pass only the returned reason to the reporting owner. For a safe cause, consider an internal timer that throws `Error("deadline_exceeded")` with no nested cause. A local diagnostic may keep it as `cause` if the local serializer is verified to retain only that permitted message and the destination has no unapproved forwarding path. A remote contract that permits only a reason receives `deadline_exceeded` alone.
 
 **Guidelines:**
 
-- MUST preserve the original error when wrapping it — attach it as the cause (`throw new Error("...", { cause: error })`) rather than throwing a fresh error that drops the original.
-- SHOULD NOT stringify an error into a message and throw a new one; the structured error object carries stack and cause that a string does not.
+- MAY retain a cause for an authorized destination when its provenance and actual serialization, including nested causes, establish that every exposed field and value is permitted there.
+- MUST omit an unsafe or unverified cause from diagnostics. Map recognized failure classes to fixed reasons and use an allowed generic class or omit the detail for everything else. A raw message, stack or stringified exception can expose the same input.
 - MUST NOT catch a known control-flow signal (for example a framework's not-found or redirect sentinel) and report it as a failure — re-throw it untouched so the framework can act on it.
 
 ## Reporting to the Error Tracker
@@ -79,6 +95,8 @@ For an eligible failure, call the project reporting function before the recovery
 ## When Telemetry Itself Fails
 
 If an event cannot be sanitized, drop it. Capturing the sanitizer exception through the same reporter can invoke the sanitizer again. Even a console call can re-enter that pipeline through a log or breadcrumb integration.
+
+If reading consent fails, keep remote capture, enqueue and forwarding disabled and continue normal application recovery. An independently authorized local sink may record `consent_unreadable` if its transports cannot forward it. Without that route, return a typed result such as `{ forwarding: "disabled", reason: "consent_unreadable" } as const` to the policy owner. Keep the policy contents and read exception out of both paths.
 
 **Guidelines:**
 

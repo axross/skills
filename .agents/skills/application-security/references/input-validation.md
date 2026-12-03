@@ -43,8 +43,17 @@ Stored records drift from the code's expectations — schema migrations, older w
 **Guidelines:**
 
 - MUST flag a Critical when a new data-access function does not run a schema `parse(…)` or `safeParse(…)` on the result before returning. The project's pattern is to define a schema transform per record shape and parse before return.
-- MUST flag a Major when a safe-parse failure is **silently** dropped in production code (no warning log). The established pattern logs the failure with enough context (identifier and flattened error) to debug — match it.
 - MUST flag a Critical when a data-layer query filter is built by string concatenation, template literal, or anything other than the data layer's typed/parameterized query interface. The typed filter interface IS the safe boundary; building it dynamically with untrusted keys is the injection-equivalent path.
+
+## Failed Parses
+
+The boundary contract determines the response. An optional diagnostic selector can define absent or malformed input as “off” and stay quiet. A required stored record that fails validation signals corruption even when the application can serve a fallback.
+
+**Guidelines:**
+
+- MUST judge a quiet default or rejection against the input contract. Flag a Major if unexpected corruption is discarded before a fixed classification reaches an authorized investigation channel or, when none is available, the responsible caller as a typed failure.
+- MUST inspect a failure diagnostic for a bounded set of schema-owned path labels and fixed operation and reason codes, such as `load_profile` and `invalid_record`. Flag raw identifiers, dynamic keys, input values, issue messages, flattened errors or an unbounded list of labels.
+- MUST verify that an unreadable consent policy keeps forwarding disabled while preserving application recovery. The policy failure can reach an independently authorized local channel or the responsible caller as a typed `consent_unreadable` result. Check [diagnostic destinations](./privacy-and-exposure.md#diagnostic-destinations) before approving attached error context.
 
 ## Rendering Pipeline Inputs
 
