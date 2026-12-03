@@ -14,13 +14,6 @@ function inline(node) {
   return node?.children.find(child => child.token.type === "inline")?.token.children ?? [];
 }
 
-/** markdown-it has already recognized the opening tag; parse5 decodes its actual href. */
-function anchorHref(tag) {
-  if (!/^<a(?=[\s>])/i.test(tag)) return null;
-  const anchor = parseFragment(tag).childNodes.find(node => node.tagName === "a");
-  return anchor?.attrs.find(attr => attr.name === "href")?.value.trim() ?? null;
-}
-
 // keep literals opaque: punctuation on either side must not form a new phrase.
 // each record retains the physical source line, including after multiline markup.
 function proseLines(tokens, captureCitations = false) {
@@ -31,18 +24,14 @@ function proseLines(tokens, captureCitations = false) {
     const at = token.map?.[0] ?? 0;
     if (!lines.has(at)) lines.set(at, { text: "", urls: [] });
     const line = lines.get(at);
-    let href = null;
     if (token.type === "html_inline") {
       if (/^<(?:code|kbd|samp|pre)(?=[\s>])/i.test(token.content)) { literal++; line.text += "…"; }
       if (/^<\/(?:code|kbd|samp|pre)\s*>/i.test(token.content) && literal) literal--;
-      if (captureCitations && !literal) href = anchorHref(token.content);
-      if (/^<\/a\s*>/i.test(token.content)) linkLabel = false;
     }
     if (literal) continue;
-    if (captureCitations && token.type === "link_open") href = token.attrGet("href");
-    if (href !== null) {
-      line.urls.push({ index: line.text.length, href });
-      // mark the destination at the opening tag or bracket, even for an empty link label.
+    if (captureCitations && token.type === "link_open") {
+      line.urls.push({ index: line.text.length, href: token.attrGet("href") });
+      // mark the opening bracket even for an empty label.
       line.text += "\uFFFC";
       linkLabel = true;
     }
@@ -224,7 +213,10 @@ function excludedElement(node) {
 
 function citationGroups(body, examples) {
   const blocks = [...authored(body.root, examples)].filter(({ node }) => ["inline", "html_block"].includes(node.token.type));
-  if (!blocks.some(({ node }) => node.token.type === "html_block")) {
+  const hasHtml = blocks.some(({ node: { token } }) =>
+    token.type === "html_block" || token.children.some(child => child.type === "html_inline")
+  );
+  if (!hasHtml) {
     return blocks.map(({ node, start }) => new Map(
       [...proseLines(node.token.children, true)].map(([offset, line]) => [start + offset, line])
     ));

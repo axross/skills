@@ -183,6 +183,21 @@ describe("advisory prose checks", () => {
     ]);
   });
 
+  it("excludes hidden inline links and their descendants with or without an unrelated HTML block", () => {
+    const hidden = '<a hidden href="https://vendor.example">guide</a>';
+    const wrapped = '<span inert>[guide](https://vendor.example)</span>';
+    const visible = '<a href="https://vendor.example">guide</a>';
+    for (const extra of [[], ["", "<div>Other content.</div>"]]) {
+      expect(check("AS106", ["Verified against " + hidden + ".", ...extra])).toEqual([
+        { lineNumber: 5, detail: expect.stringMatching(/without an upstream URL/) },
+      ]);
+      expect(check("AS106", ["Use SDK 8.", "", "See " + wrapped + ".", ...extra])).toEqual([
+        { lineNumber: 5, detail: expect.stringMatching(/Version pin/) },
+      ]);
+      expect(check("AS106", ["Verified against " + visible + ".", ...extra])).toEqual([]);
+    }
+  });
+
   it("counts a visible link in a multiline HTML block and maps its verification to a physical line", () => {
     const body = [
       "Use version 8.", "", "<section>", "<p>Verified against SDK 8.</p>",
