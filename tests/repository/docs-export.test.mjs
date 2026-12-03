@@ -68,7 +68,7 @@ async function repository() {
 it("exports the selected commit and pins only its active repository links", async () => {
   const { root, base, topic, guide } = await repository();
   await writeFile(join(root, "docs/guide.md"), "dirty copy");
-  const destination = join(root, "topic-export");
+  const destination = join(await tempDir(), "topic-export");
   const result = runScript(exporter, [destination], { cwd: root });
   expect(result.output).toContain(`Exported docs/ at ${topic}`);
   expect(result.code).toBe(0);
@@ -83,6 +83,13 @@ it("exports the selected commit and pins only its active repository links", asyn
   expect(await readFile(join(destination, "local.png"))).toEqual(
     Buffer.from([0, 128, 255]),
   );
+  if (process.env.OKF_VALIDATOR) {
+    const standalone = runScript(
+      "skills/living-project-documentation/scripts/check-docs.mjs",
+      ["--validator", process.env.OKF_VALIDATOR, destination],
+    );
+    expect(standalone.code, standalone.output).toBe(0);
+  }
   const old = join(root, "old-export");
   expect(runScript(exporter, [old, base], { cwd: root }).code).toBe(0);
   expect(await readFile(join(old, "guide.md"), "utf8")).toBe(

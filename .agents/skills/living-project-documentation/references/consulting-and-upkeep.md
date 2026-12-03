@@ -77,6 +77,6 @@ Linking to a valid “Releasing” heading instead would lose that answer.
 **Guidelines:**
 
 - SHOULD sample real tasks before and after a substantial move. Record the question, starting path and fragment, pages and sections opened, owning answer, limiting condition and stopping point for each route.
-- MUST exercise the root, the relevant subject index and representative callers such as a README, runbook or dependent concept. Follow the routes the export actually ships. A shortcut at the root can hide a missing choice at a subject index.
+- MUST exercise the root, the relevant subject index and representative callers such as a README, runbook or dependent concept. Follow the affected routes at the documentation revision in the checkout and in any separate manual the project distributes. A shortcut at the root can hide a missing choice at a subject index.
 - MUST open the link from the original caller, including a caller whose target path still exists. Check whether the first passage it selects owns the answer to the original question, including its exceptions. Repair misleading link text, a missing heading or a detour in that caller, keeping any separate supported bookmark. Follow a second link when the reader needs another owner's evidence or decision.
 - MAY compare hops, distinct files or bytes opened to diagnose a detour. Count a file once per question and starting point when measuring whole-file exposure. Use the decision and its limits to judge the change.

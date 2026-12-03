@@ -28,9 +28,18 @@ same file in a local [OKF v0.3 checkout](https://github.com/open-knowledge-forma
 
 ### Run and interpret the check
 
+Run the project gates and check the documentation from the containing
+checkout at the documentation revision. A file-relative link in the
+authored text can reach a neighboring source file. For example, the
+following checks `docs/` and resolves such links within the repository.
+
 ```bash
-node "$skill_dir/scripts/check-docs.mjs" --validator "$validator" docs
+node "$skill_dir/scripts/check-docs.mjs" --validator "$validator" --source-root . docs
 ```
+
+For checkout-only documentation, record the checkout, revision and results.
+This completes the structural check for that distribution. When the project
+also distributes a manual, [check its output](#check-the-export-independently).
 
 The exit status is **0** when the required checks pass, **1** for findings
 that require a fix, and **2** when a setup, invocation or execution problem
@@ -41,12 +50,11 @@ prevents a complete check. Use the diagnostics to locate each finding:
 - **Recommendations.** Upstream warnings remain visible. For example, a root index without a version declaration can receive `W125`. Check for an accompanying required finding before deciding what to fix.
 - **Editorial review.** The report lists typed pages on both passing and failing runs. For each page, use its reader's question and the claim it owns to [review the declared type](./documentation-structure.md#review-the-declared-type). Root reachability and fragment resolution can pass even when a subject index omits a decision, a valid heading answers another question or a runbook sends a reader through an unrelated guide. [Trace each affected reader's route](./consulting-and-upkeep.md#verify-a-readers-route) to judge the answer and its limits.
 
-For checkout links to neighboring files, add `--source-root .` from the
-repository root. Use `--evidence` for immutable **untyped Markdown** and give
+Use `--evidence` for immutable **untyped Markdown** and give
 its exact bundle-relative path. A reachable companion can cite the source
 in its body or a local `sources[].resource` field. For a text receipt such
-as `evidence/receipt.txt`, link it from the owning page, open the link in the
-export and compare its bytes with the original. Omit that file from the
+as `evidence/receipt.txt`, link it from the owning page, open the link in each
+supported distribution and compare its bytes with the original. Omit that file from the
 `--evidence` arguments.
 
 ```bash
@@ -56,7 +64,7 @@ node "$skill_dir/scripts/check-docs.mjs" --validator "$validator" --source-root 
 
 **Guidelines:**
 
-- MUST run the whole-root check when determining whether a tree meets the required format and engineering rules.
+- MUST run project gates and the whole-root check for the declared distribution when determining whether a tree meets the required format and engineering rules. Record the validator revision, expected warning paths and reasons, and any unresolved sources or routes.
 - MUST verify each named source against its companion and original bytes. Its expected `W120` stays in the report. An additional untyped living page or a separate error on the named source still fails.
 
 ## Focused checks
@@ -64,6 +72,11 @@ node "$skill_dir/scripts/check-docs.mjs" --validator "$validator" --source-root 
 The individual Node commands default to `./docs` and accept another directory
 as a positional argument. They retain their existing root-index and OKF
 detection for callers using them during a targeted edit.
+
+For a checkout reference check, run
+`node "$skill_dir/scripts/check-references.mjs" --source-root . docs` from
+the repository root. For an independent manual, pass its output directory
+to the same command and omit `--source-root`.
 
 | Command                | Question                                                                                                                                           |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -73,28 +86,25 @@ detection for callers using them during a targeted edit.
 
 ## Check the export independently
 
-Run the whole-root command on the exported directory outside the checkout.
-Leave out `--source-root` so the check sees only the files a recipient gets.
-Pass the same evidence paths used for the checkout.
-
-When the project distributes a copy of `docs/`, the following checks that
-delivery from the repository root using the variables from setup:
+Use the manual the project publishes or stages with its actual export
+procedure. Inspect it outside the checkout. With `export_dir` set to the
+delivered documentation root, run the following command. Supply the same
+bundle-relative evidence arguments used for the checkout, if any.
 
 ```bash
-export_dir=$(mktemp -d)
-cp -R docs "$export_dir/docs" &&
-  node "$skill_dir/scripts/check-docs.mjs" --validator "$validator" "$export_dir/docs"
+node "$skill_dir/scripts/check-docs.mjs" --validator "$validator" "$export_dir"
 ```
 
-If the project builds its manual, use its build output instead. For each
-link reported as leaving the bundle, repair the [citation at its owner](./cross-references.md#portable-targets),
-produce a fresh export, and rerun the same command. Adding the checkout as
-a source root would hide the missing file from this check.
+For each link reported as leaving the bundle, repair the
+[citation at its owner](./cross-references.md#portable-targets), produce a
+fresh export and rerun the check. The offline validators check local
+destinations. An external URL can pass that check even if it cites a moving
+branch, a missing file or a section that was renamed.
 
 **Guidelines:**
 
-- MUST run project gates in the checkout and the whole-root check on both source and export.
+- MUST run the whole-root check on the actual published or staged documentation outside the checkout without `--source-root` when the project distributes a separate manual.
 - MUST include all distributed evidence and linked assets in the export and compare their hashes with the originals.
-- MUST trace an index route and a moved fragment offline, and resolve each external source against its published location or pinned revision.
-- MUST report checkout and export results separately, naming the validator revision, expected warning paths and reasons, and any unresolved sources or routes.
+- MUST trace an index route and any moved fragment offline. For each external source citation, separately open the URL from the export as a recipient and verify its pinned revision, file and cited section. A moving revision, inaccessible file or missing section leaves the citation unresolved.
+- MUST record the export artifact and its source revision alongside the checkout results. Give the offline validation result and the independently verified citations, including any unresolved source and the reason.
 - SHOULD exercise the example or compare the claim with its implementation when checking runtime behavior.
