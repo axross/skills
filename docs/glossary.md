@@ -1,3 +1,9 @@
+---
+type: Definition
+title: Glossary
+description: Terms used across the skill library, its agent runtimes, change workflow and evaluation instrument.
+---
+
 # Glossary
 
 ## Skills
@@ -62,15 +68,19 @@
 
 ## The Change Loop
 
-**Change loop** — the process every change to this repository runs through, ending in a pull request that has passed an **independent review**.
+**Change loop** — the process every change to this repository runs through, ending in a pull request that has passed a **post-push review**.
 
 **Plan-approval gate** — the stop in the **change loop** where a human reads the recorded plan, before any code is written against it.
 
-**Independent review** — the review of a change performed by a separate session under a bot identity distinct from the operator, so a change's author never certifies it. It is the authoritative review of an agent's own work.
+**Plan review** — review of every pre-approval deliverable (investigation conclusions, plans and design options) by a reviewer in a fresh, non-author context, for at most 3 rounds with no extension. Distinct from **pre-push review** and **post-push review**. Owned by [Review Terms](../skills/loop-engineering/references/review-workflow.md#review-terms).
+
+**Post-push review** — review of the pull request after it is opened, by a fresh, non-author reviewer that posts its own result, which is the completion evidence. It allows 4 rounds and gates the ready transition. Its route is an explicit override in the project's instructions, else a code-review-capable subagent reviewing per `REVIEW.md`. Owned by [Review Terms](../skills/loop-engineering/references/review-workflow.md#review-terms).
 
 **Plan amendment** — a plan, at its own approval gate, changing a different issue's already-approved plan, distinct from a plan revising its own run's plan under its own revision identity. The amending plan's own approval carries the amendment's approval under three stated conditions, and falls back to a separate approval against the amended plan's own revision identity otherwise.
 
-**Pre-flight review** — an advisory review in the **change loop**, performed by a fresh reader whose context is free of the implementer's reasoning state. It is distinct from, and is never reported as, the **independent review**.
+**Pre-push review** — review of the initial implementation after it is verified and before the first `git push`, and only then, by a fresh reviewer instance per round: the initial implementation plus at most 3 rounds, with no extension. Findings return privately to the driver, and it is never reported as the **post-push review**. Owned by [Review Terms](../skills/loop-engineering/references/review-workflow.md#review-terms).
+
+The earlier terms "independent review", "external review", "advisory pre-flight" and "phase-deliverable review" are retired; read each as the matching term above (**plan review** for a phase deliverable, **pre-push review** for pre-flight, **post-push review** for the others).
 
 **Posted review** — a review published on a pull request rather than delivered in-session, and narrower in its severity vocabulary than one delivered in-session is.
 
@@ -78,7 +88,7 @@
 
 **Do-not-report list** — the findings a **posted review** leaves unsaid because an automated check already owns them.
 
-**Address round** — one pass of fixing what the **independent review** and CI reported, followed by re-requesting that review.
+**Address round** — one pass of fixing what the **post-push review** and CI reported, followed by re-requesting that review.
 
 **Agent-comment marker** — the fixed HTML comment opening every comment an agent authors, which is what distinguishes agent output from human input where the two share one login.
 
@@ -124,7 +134,7 @@
 
 **Treatment** — a named guidance, skill or adapter variant in an **explicit treatment comparison**, distinct from its source digest and **evaluation condition**.
 
-**Explicit treatment comparison** — a declared candidate-minus-baseline report comparing stored observations of named **treatments**, separate from ordinary **comparable predecessor** matching.
+**Explicit treatment comparison** — a [declared candidate-minus-baseline report](./specs/treatment-comparison.md) comparing stored observations of named **treatments**.
 
 **Comparison cell** — one planned task, **treatment** and repetition identified by a comparison declaration, whether or not an observation survives for it.
 
@@ -136,7 +146,7 @@
 
 **Evaluation probe** — one run of an **evaluation scenario** under one **evaluation condition**, against the real CLI.
 
-**Turn cap** — the ceiling on how many assistant events one **evaluation probe** may produce before the instrument kills it, set as a runaway guard rather than a budget control. What it counts is the **agent runtime**'s streamed assistant events, not the turn count a **probe record** stores alongside them: in the one measurement where both were recorded, the former ran about 1.6 times the latter.
+**Turn cap** — the ceiling on the number of streamed assistant events in one **evaluation probe**. The [probe procedure](./evaluation/probes.md#locate-the-record-and-diagnose-truncation) explains how to recognize an interrupted run and read the CLI's separately reported turn count.
 
 **Repetition** — one of several **evaluation probes** run under the same **evaluation scenario** and **evaluation condition**, with no fixed order among them.
 
@@ -160,7 +170,7 @@
 
 **Condition fingerprint** — the digests of the **probe workspace** and of each installed skill, recorded with a **probe record** so two records are judged comparable by content rather than by the names of what produced them.
 
-**Comparable predecessor** — the most recent earlier **scenario measurement** of one **evaluation scenario** whose conditions match a later one's, which is what that later one reads as a change against. There is no baseline to compare against instead: a result is a change because the previous measurement is still on disk.
+**Comparable predecessor** — the matching sibling **scenario measurement** with the latest recorded timestamp, selected by [ordinary derivation](./specs/skill-evaluation.md#what-makes-two-measurements-comparable).
 
 **Superseded record** — a **probe record** taken under conditions a later change invalidated, so it is evidence of its own run and not comparable with later ones.
 

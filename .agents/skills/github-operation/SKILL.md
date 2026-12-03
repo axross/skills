@@ -1,6 +1,6 @@
 ---
 name: github-operation
-description: Reading or writing GitHub from an agent session sharing one connected operator identity — any issue, pull request, comment, label, review, or branch operation. For plan storage, issue/PR association, state encoding, marker selection, evidence destinations, reviewer configuration, and draft/ready publication, use the project's delivery guidance; for state meaning and readiness, use its change-loop practices. Covers channel qualification, bounded authenticated fallback, operator/bot attribution, target identification, authorization, stored-body fidelity, read-back, partial and unknown outcomes, COMMENT reviews, and append-only history.
+description: Reading or writing GitHub from an agent session sharing one connected operator identity — any issue, pull request, comment, label, review, or branch operation. For plan storage, issue/PR association, state encoding, marker selection, evidence destinations, reviewer configuration, and draft/ready publication, use the project's delivery guidance; for state meaning and readiness, use its change-loop practices. Covers channel qualification, bounded authenticated fallback, attachment upload, operator/bot attribution, target identification, authorization, stored-body fidelity, read-back, partial and unknown outcomes, COMMENT reviews, and append-only history.
 user-invocable: false
 ---
 
@@ -33,7 +33,9 @@ See [channel-selection.md](./references/channel-selection.md) for:
 - dedicated-command absence versus authenticated CLI API capability
 - distinguishing a missing operation from a transient invocation failure
 - the consequence-based default-deny boundary for raw REST and GraphQL
+- bounded new inline-finding and advisory COMMENT publication, including ordinary notifications versus additional effects
 - bounded disposition-reply and addressed-thread resolution exceptions, including inherent notifications and material downstream effects
+- attaching an image or video through the authenticated CLI's `--attach` when the sanctioned channel has no upload, and when that is unavailable instead
 
 ## Identity and Targets
 
@@ -45,6 +47,7 @@ See [identity-and-targets.md](./references/identity-and-targets.md) for:
 - top-level review-comment IDs for REST replies versus thread node IDs for GraphQL resolution
 - matching conversation closure to the actual thread and current substantive discussion
 - assignment identity and silently ignored assignees
+- assigning the authenticated operator to a created issue or pull request, and the override for different ownership
 
 ## Body Integrity
 
@@ -53,6 +56,7 @@ See [body-integrity.md](./references/body-integrity.md) for:
 - replacing a body, comparing its identity, or diagnosing a damaged or sanitized read by recovering stored bytes
 - comparing structured response fields without shell newline changes
 - decoding a sanitized read for legibility rather than round-trip fidelity
+- attaching an image or video to an issue, pull request, or comment, and the re-read that follows
 
 ## Publication and Recovery
 
@@ -61,7 +65,12 @@ See [publication-and-recovery.md](./references/publication-and-recovery.md) for:
 - creating an issue or pull request with required metadata to verify separately
 - keeping a secret, token, credential, or internal hostname out of a composed body, comment, title, review, or commit message
 - authorization for the particular write, separate from drafting or plan approval
-- read-back, partial failure, and lost-response recovery without duplicate writes
+- read-back, partial failure, and lost-response recovery without duplicate writes, including a non-zero exit after `--attach`
+- deciding whether a timed-out issue closure needs a retry or a verified premature closure warrants reopening
+- verifying new review/comment content and snapshot/diff associations
+- distinguishing submitted advisory reviews from pending drafts
 - verifying disposition replies and conversation closure as separate effects
+- the agent's own draft-to-ready transition where the project's change-loop practices define a ready gate
 - COMMENT-type reviews, API-authored pull requests, and append-only branch history
+- the prohibitions on pushing to the default branch and on merging, with a project naming the branch and the merging human
 - publishing a write, retrying an operation, or reporting its outcome

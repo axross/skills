@@ -12,8 +12,8 @@ name: Link Freshness Audit
 # workflow has no pull-request trigger. never add `pull_request`, and never add
 # `pull_request_target`. #171 specifies a scheduled default-branch-only job for
 # a reason that is about capability, not tidiness: claude-review.yaml denies
-# `WebFetch,WebSearch,Task` against an untrusted pull request head, and a
-# fetching job triggered by a pull request hands that capability straight back.
+# the web tools against an untrusted pull request head (see its deny list), and
+# a fetching job triggered by a pull request hands that capability straight back.
 # a `SKILL.md` on a fork's branch is text an outsider controls, and a job that
 # dereferences every URL in it is a server-side request forgery primitive
 # pointed at this repository's egress — reachable by anyone who can open a pull

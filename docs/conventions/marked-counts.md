@@ -1,3 +1,9 @@
+---
+type: Convention
+title: Marked Counts
+description: How to tie a number in prose to its source and when to use a count marker.
+---
+
 # Marked Counts
 
 A number written in prose drifts the moment the file it describes changes, and
@@ -10,7 +16,7 @@ contributor chose to wrap.
 A marker wraps a number inline and is invisible once the page renders:
 
 ```markdown
-The <!-- count:distributable-skills -->thirty<!-- /count --> here cover the
+The <!-- count:distributable-skills -->twenty-nine<!-- /count --> here cover the
 whole arc.
 ```
 

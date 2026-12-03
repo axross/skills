@@ -50,10 +50,21 @@ On a change that adds content, this lens also asks what should be **cut**, not o
 - MUST flag a comment that only restates the code it sits beside; the fix is deleting the comment, not rewording it.
 - MUST flag a reference to the project's own issue or ticket tracker left in a comment outside a `TODO(#123):` comment, or outside whatever TODO convention the project documents in its place; an SPDX identifier, a linter-suppression reason, a documentation standard's reference link, and a citation of an upstream bug or specification are not violations.
 - MUST flag a magic number or string where a shared constant or token already exists, or where one clearly should.
-- SHOULD flag a new shared abstraction with fewer than two real call sites (speculative generality) and, conversely, genuinely duplicated logic that should be consolidated — but only when the duplicates are the same concern, not merely similar-looking.
+- SHOULD flag a new shared abstraction with fewer than two real call sites (speculative generality) and, conversely, genuinely duplicated logic that should be consolidated — but only when the duplicates are the same concern, not merely similar-looking; a declared design-system tier changes this, as stated under Design-System Tier Placement below.
 - SHOULD flag a unit whose complexity or length crosses the project's configured threshold, or that mixes several responsibilities at one level.
-- SHOULD flag logic placed at the wrong tier — route-local code duplicated instead of shared, or one caller's concern hoisted into a shared module.
+- SHOULD flag logic placed at the wrong tier — route-local code duplicated instead of shared, or one caller's concern hoisted into a shared module — subject to Design-System Tier Placement below.
 - SHOULD flag a drive-by refactor unrelated to the stated goal as a scope concern, separately from the change itself.
+
+### Design-System Tier Placement
+
+A project's declared tier for domain-neutral UI changes how the speculative-generality and wrong-tier findings above apply.
+
+**Guidelines:**
+
+- SHOULD check the host project for a declaration naming the tier's location, what it admits, and its owner, in its documentation, agent entry file, or project-specific skill, before applying the next two bullets; without one, with a lint rule alone, with a bare `ui/` or `common/` directory, or with a statement missing any of the three, the two findings above stand.
+- SHOULD NOT report a single-consumer UI component placed in a declared tier that admits it as speculative generality or wrong-tier placement.
+- SHOULD flag a domain-neutral UI component, meaning a primitive or control with its own file and export, that the change adds or moves into a feature when a declared tier admits it, and leave pre-existing placement alone; a private fragment unexported in its caller's file is not left behind.
+- SHOULD flag an unused variant, prop, or slot as speculative generality inside a declared tier as anywhere else; the exemption never excuses it.
 
 ## Security and Privacy
 

@@ -251,7 +251,7 @@ describe("report-obligation-burden.mjs", () => {
       // not "the always-on set": two of the three mandated skills carry a
       // condition (the session touches the project, or changes something),
       // so only `professional-behavior` applies unconditionally.
-      expect(result.stdout).toMatch(/the set CLAUDE\.md mandates/);
+      expect(result.stdout).toMatch(/the human-facing driver baseline/);
       expect(result.stdout).not.toMatch(/always-on/);
       for (const name of MANDATED_SKILLS) {
         expect(result.stdout).toMatch(new RegExp(`^${name}\\s`, "m"));
@@ -612,24 +612,67 @@ describe("report-obligation-burden.mjs", () => {
       // agrees with the reporter: 31,572 floor bytes and 221,833 ceiling bytes.
       // Clarifying Loop's host-entry authority boundary adds 155 body bytes,
       // not obligations.
+      // runtime verification adds a Device Checks subsection to
+      // `software-development`'s verification.md (three Guidelines bullets)
+      // and, in `loop-engineering`, two plan-document.md bullets plus one net
+      // run-state-and-reporting.md bullet (the manual-steps bullet becomes
+      // two). Both SKILL.md edits are descriptive routing bullets, so floor
+      // obligations do not move and floor tokens rise by their bytes. The
+      // ceiling moves by six: three in each skill.
+      // issue #748 adds releasing a finished change's recorded resources and
+      // claiming shared runtime targets. `loop-engineering`'s SKILL.md widens
+      // its `description` and opening sentence and adds three descriptive
+      // routing bullets; `software-development`'s adds one. No SKILL.md
+      // bullet is a Guidelines one, so floor obligations do not move and
+      // floor tokens rise by their bytes. The ceiling moves by seventeen: fourteen in
+      // `loop-engineering` (seven in phase-progression.md's new Release a
+      // Finished Change section, five in writer-ownership-and-recovery.md's
+      // Shared Runtime Targets, two in run-state-and-reporting.md; the grant
+      // carve-out and the implementation-package.md contracts extend existing
+      // bullets) and three in `software-development`'s Device Checks.
+      // issue #754 rewords Loop's same-turn preamble and adds one Guidelines
+      // bullet to that SKILL.md rule, so the floor moves by one; the ceiling
+      // moves by two, adding one reporting.md bullet in
+      // `professional-behavior`, which also lifts the every-session tier; its
+      // SKILL.md routing bullet widens by bytes, not obligations.
+      // issue #769 leaves the floor obligations unchanged; the token rise comes
+      // from the asking-the-human prose, the professional-behavior routing
+      // bullet and, in `loop-engineering`, three descriptive SKILL.md routing
+      // bullets (one added, two widened), which move bytes only. Its added
+      // unchecked-scope rule adds four Guidelines bullets to
+      // post-push-review.md's Review Completion Evidence, so the ceiling
+      // moves by four to 623; the two lighter tiers keep their obligation
+      // counts (their token pins moved). The review-workflow.md,
+      // run-state-and-reporting.md and post-push-review.md scope-class edits
+      // extend existing bullets, so they move bytes only, as do the later
+      // rewordings of existing bullets and one reference sentence.
+      // totals: 30,500 floor bytes and 310,643 ceiling bytes.
+      // the pinned figures cover the comment conventions' single verdict on
+      // whether a comment is owed. `software-development`'s code-quality.md
+      // gains five Guidelines bullets: two in Admissibility (remedy first and
+      // the recoverability scope), one in Doc-Comments (a project rule that
+      // governs presence), and two in the subsection for tests identified by a
+      // title or a function name (the summary and title, and throws). Its
+      // coverage, throws and deletion-protection bullets are reworded in place.
+      // Its `SKILL.md` Code Quality routing gains one bullet and rewords two,
+      // so floor tokens rise and floor obligations do not. `code-maintainability`
+      // is outside the mandated set.
+      // The asking-the-human reference adds two turn-output rules.
 
-      // the mandated corpus has 33,616 SKILL.md bytes and 259,035 bytes with
-      // references, at 4.76 bytes/token. Loop's 221 ceiling obligations include
-      // current-checkpoint qualification and the absent-review-practice fallback.
       expect.soft(totals.floorObligations).toBe(22);
-      expect.soft(totals.floorTokens).toBe(7_062);
-      expect.soft(totals.ceilingObligations).toBe(558);
-      expect.soft(totals.ceilingTokens).toBe(54_419);
+      expect.soft(totals.floorTokens).toBe(6_723);
+      expect.soft(totals.ceilingObligations).toBe(654);
+      expect.soft(totals.ceilingTokens).toBe(72_300);
     });
 
-    it("reports the three tiers CLAUDE.md scopes the set to, cumulatively", async () => {
+    it("reports cumulative tiers for the human-facing driver", async () => {
       const tiers = tiersOf(report("--mandated").stdout);
 
-      // each tier is a session kind CLAUDE.md scopes the mandated set to,
+      // each tier is a driver responsibility the project entry names,
       // from the lightest a session can be to the heaviest — an ordinary
       // question-answering session carries only the first.
       expect(tiers.map((tier) => tier.condition)).toEqual([
-        "every session",
+        "human-facing session",
         "+ task touches the project",
         "+ task changes something",
       ]);
@@ -637,19 +680,19 @@ describe("report-obligation-burden.mjs", () => {
       // obligation counts alone miss changes to prose or to placement between
       // bodies and references, so each tier needs its token bounds pinned too.
       expect.soft(tiers[0].floorObligations).toBe(9);
-      expect.soft(tiers[0].floorTokens).toBe(2_669);
-      expect.soft(tiers[0].ceilingObligations).toBe(181);
-      expect.soft(tiers[0].ceilingTokens).toBe(17_105);
+      expect.soft(tiers[0].floorTokens).toBe(1_825);
+      expect.soft(tiers[0].ceilingObligations).toBe(188);
+      expect.soft(tiers[0].ceilingTokens).toBe(17_146);
 
-      expect.soft(tiers[1].floorObligations).toBe(14);
-      expect.soft(tiers[1].floorTokens).toBe(4_763);
-      expect.soft(tiers[1].ceilingObligations).toBe(337);
-      expect.soft(tiers[1].ceilingTokens).toBe(35_746);
+      expect.soft(tiers[1].floorObligations).toBe(13);
+      expect.soft(tiers[1].floorTokens).toBe(3_910);
+      expect.soft(tiers[1].ceilingObligations).toBe(371);
+      expect.soft(tiers[1].ceilingTokens).toBe(41_763);
 
       expect.soft(tiers[2].floorObligations).toBe(22);
-      expect.soft(tiers[2].floorTokens).toBe(7_062);
-      expect.soft(tiers[2].ceilingObligations).toBe(558);
-      expect.soft(tiers[2].ceilingTokens).toBe(54_419);
+      expect.soft(tiers[2].floorTokens).toBe(6_723);
+      expect.soft(tiers[2].ceilingObligations).toBe(654);
+      expect.soft(tiers[2].ceilingTokens).toBe(72_300);
 
       // the last tier is the total, by construction. asserting it rather than
       // trusting it is what would catch a tiering that silently dropped a skill
@@ -668,16 +711,9 @@ describe("report-obligation-burden.mjs", () => {
       // its total, and "what does the mandated set cost a session of each kind"
       // in its tiers. folding the extra selector into the tiers would destroy
       // the second answer, which is the one the tiers exist for.
-      //
-      // the lower bound below MUST track the tier figure directly above it,
-      // not a copy of it: the two assertions only discriminate as a pair,
-      // proving `code-review` added something on top of the mandated set
-      // alone. a bound left behind after the tier figure moves stops proving
-      // that — it would keep passing even if `code-review` contributed
-      // nothing at all, which is exactly the regression this pair exists to
-      // catch.
-      expect(tiersOf(stdout)[2].ceilingObligations).toBe(558);
-      expect(totalsOf(stdout).ceilingObligations).toBeGreaterThan(558);
+      const mandatedCeiling = tiersOf(stdout)[2].ceilingObligations;
+      expect(mandatedCeiling).toBe(654);
+      expect(totalsOf(stdout).ceilingObligations).toBeGreaterThan(mandatedCeiling);
     });
 
     it("prints no tier block without --mandated", async () => {

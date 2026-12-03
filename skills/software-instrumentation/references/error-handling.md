@@ -2,25 +2,27 @@
 
 Apply this reference when instrumenting or reviewing any code that might throw or receive an error. Error handling is an observability concern: an error that is swallowed, or reported without enough context, is an error nobody can see in production.
 
-Throughout this file, `reportError(...)` stands in for your error tracker's capture call — the function that sends an exception to your error-reporting service (see [error-tracking.md](./error-tracking.md)). Substitute your project's actual call.
+In the examples, `reportIfPermitted(...)` is an application function. It checks the current consent state and failure class before touching a tracker, constructs only the permitted fields and isolates reporting failures so recovery can proceed. See the [collection contract](./error-tracking.md#collection-contract).
 
 ## Deciding What a Caught Error Means
 
-Every `catch` makes the same three-way decision, in order: a known control-flow signal is rethrown untouched and never reported; an unexpected failure is reported **before** any early exit; then, if a caller or boundary still needs to act on it, it is rethrown after reporting, otherwise the catch recovers. This flow is the single source for that order — the sections below expand each branch, and [error-tracking.md](./error-tracking.md) points here rather than restating it.
+For an application operation, rethrow framework control-flow signals untouched. For an unexpected application failure, make the reporting decision before any early exit, then recover or propagate the original error as the application requires.
 
 ```mermaid
 flowchart TD
-  A[Caught an error] --> B{A known control-flow signal? e.g. framework not-found or redirect sentinel}
-  B -->|Yes| C[Rethrow it untouched - do NOT report; let the framework act]
-  B -->|No| D[Unexpected failure: reportError before any early return/redirect/fallback]
-  D --> E{Does a caller or error boundary still need to handle it?}
-  E -->|Yes| F[Rethrow after reporting]
-  E -->|No| G[Recover here - return a fallback, not-found, or safe default]
+  A[Caught an error] --> B{A known control-flow signal?}
+  B -->|Yes| C[Rethrow untouched for the framework]
+  B -->|No| D{Does the collection contract permit this report now?}
+  D -->|Yes| E[Report allowed fields before an early exit]
+  D -->|No| F{Does a caller or boundary need to handle it?}
+  E --> F
+  F -->|Yes| G[Rethrow]
+  F -->|No| H[Recover here]
 ```
 
 ## Placement of try-catch
 
-Only the root call site knows what a failed operation means to the user, so it alone can choose the right recovery — a nested helper can only guess, and a guess made three frames down usually hides the failure from the one place able to handle it.
+Handle each operation where its outcome is known. The request handler owns recovery for the request. A reporter it calls initiates a separate, optional submission and owns failures from that submission.
 
 **Guidelines:**
 
@@ -34,12 +36,12 @@ async function fetchRecord(id: string) {
   return await dataLayer.find({ id });
 }
 
-// CORRECT — root call site catches, reports, then handles
+// CORRECT — root call site handles a data-layer failure
 export async function handleRequest(id: string) {
   try {
     return await fetchRecord(id);
   } catch (error) {
-    reportError(error);
+    reportIfPermitted(error);
     return notFound();
   }
 }
@@ -66,48 +68,45 @@ A rethrow that discards the caught error erases the stack trace and cause that m
 
 ## Reporting to the Error Tracker
 
-Unexpected failures caught at the root call site should be reported before execution moves to a fallback, because a report sent after an early return may never be sent at all.
+For an eligible failure, call the project reporting function before the recovery path exits. A failure can reach both a catch and a boundary. Choose one reporting owner so an eligible incident yields one report.
 
 **Guidelines:**
 
-- MUST report the error (via `reportError(...)`) when a caught error represents an unexpected failure that should be investigated.
-- MUST report the error **before** any early return, redirect, or not-found path, so the report is always sent even when execution continues along an alternate branch.
-- SHOULD also report non-thrown unexpected states with a descriptive `Error` — for example, a renderer or parser reaching a branch that should be unreachable.
-- MUST consult [error-tracking.md](./error-tracking.md) before changing what context, tags, or identifiers accompany a captured error.
+- MUST check eligibility before invoking any SDK capture, including for a non-thrown unexpected state such as an unreachable parser branch.
+- MUST make an eligible report before an early return or redirect.
+- MUST preserve the application's recovery or rethrow when reporting is disabled or unavailable.
 
-```typescript
-// Report before the early exit, not after.
-try {
-  resource = await retrieveResource(id);
-} catch (error) {
-  reportError(error);
-  return notFound();
-}
+## When Telemetry Itself Fails
 
-// Non-thrown unexpected state, still reported.
-unknownHandler: (_state, node) => {
-  reportError(new Error(`Handled unknown node (type: ${node.type}).`));
-};
-```
+If an event cannot be sanitized, drop it. Capturing the sanitizer exception through the same reporter can invoke the sanitizer again. Even a console call can re-enter that pipeline through a log or breadcrumb integration.
+
+**Guidelines:**
+
+- MUST contain synchronous throws and asynchronous failures from optional reporting at the reporting boundary. Keep the application operation outside that handler so its return value, recovery or original error reaches its caller.
+- MUST discard unsafe records and release references to them. Never retry the original event or forward the payload, partial output or caught exception to another sink.
+- MAY report a fixed reason such as `sanitize_failed` to an independent sink if the current collection policy permits that destination, field and retention. Rate-limit or deduplicate before submission using a bounded set of reasons. Check the sink's transports and console bridges for a path back into the failing pipeline.
+- MUST stop when no such sink is available or its own submission throws or rejects. Observe that rejection locally and end the attempt there.
+- MUST surface a failed privacy operation, such as withdrawing consent or purging a queue, to the owner of that transition. Keep affected collection and delivery disabled until the required state is confirmed.
+
+## Requested Diagnostic Measurements
+
+A developer who requests a recording needs to know whether the resulting measurement is usable. Stopping the recorder only establishes that it has finished collecting. An exporter can still fail while reading or writing the samples.
+
+**Guidelines:**
+
+- MUST release exporter-owned records on success, partial export and failure, for example by clearing the recording buffer in a `finally` block after export settles.
+- MUST tell the measurement consumer when export is incomplete or unavailable. Label partial samples explicitly. An empty buffer after failure cannot establish a measured zero. A complete measurement whose value is zero is valid.
 
 ## Top-Level Error Boundary
 
-Unhandled render and runtime errors end their journey at the top-level boundary, so its report is the last guarantee that nothing fails invisibly.
+The application's boundary owns fallback UI for render failures in every consent state. A tracker wrapper is optional instrumentation and may itself capture exceptions before application code runs.
 
 **Guidelines:**
 
-- MUST keep the framework's top-level error boundary as the last-resort handler for the whole application, and MUST report the errors it receives via `reportError(...)`.
-- MUST NOT remove or bypass the top-level error boundary.
-- MAY add scope-specific boundaries for areas that need customized recovery, following the same report-then-render pattern.
-- SHOULD NOT report from a normal not-found view — a not-found path is control flow, and reporting it buries real errors in noise.
-
-```typescript
-// The top-level error boundary reports once it receives the error.
-export function TopLevelErrorBoundary({ error }: { error: Error }) {
-  reportError(error);
-  // ...render fallback UI...
-}
-```
+- MUST keep the application's top-level error boundary mounted with reporting enabled, denied, withdrawn or unconfigured.
+- MUST render the usual fallback for a handled render failure. Report once from the boundary's error handler only if the failure qualifies.
+- MAY add scope-specific boundaries for areas that need customized recovery.
+- SHOULD NOT report from a normal not-found view.
 
 ## Error Messages
 
@@ -116,8 +115,8 @@ A reported issue is usually read in a dashboard where the message is the headlin
 **Guidelines:**
 
 - SHOULD write error messages that name the exact function or condition that failed, so a reported issue is actionable without opening the stack trace.
-- SHOULD include the stable identifier that scopes the failure (an entity id, a route, an operation name) in the message or as reported context.
-- MUST NOT put secrets, tokens, or raw user content into an error message — the message travels to the error tracker verbatim (see [error-tracking.md](./error-tracking.md)).
+- SHOULD include a stable operation or entity identifier in a report only when the collection contract permits that field and value.
+- MUST NOT put secrets, tokens, or raw user content into an error message — a tracker can transmit the message verbatim (see [error-tracking.md](./error-tracking.md)).
 
 ```typescript
 // GOOD — the message alone explains the failure

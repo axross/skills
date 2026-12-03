@@ -1,6 +1,6 @@
 ---
 name: expo-app-development
-description: Working on an Expo app's framework layer — the shell around the components, covering routes, app config, config plugins, permissions, safe areas, assets, on-device storage, testing, SDK upgrades, and shipping a build or update. Triggers on "expo-router", "prebuild", "CNG", "EXPO_PUBLIC_", "splash screen", "deep link", "expo-updates", "runtime version", "EAS", "expo-doctor". For a component's composition, state, or styling, use the React component capabilities. Derives no rules for `+api.ts` API routes, web or server output, native module authoring, brownfield integration, DOM components, or App Clips.
+description: Working on an Expo app's framework layer — the shell around the components, covering routes, app config, config plugins, permissions, safe areas, assets, on-device storage, testing, SDK upgrades, running a development build on a simulator or emulator, and shipping a build or update. Triggers on "expo-router", "prebuild", "CNG", "EXPO_PUBLIC_", "splash screen", "deep link", "expo-updates", "runtime version", "EAS", "expo-doctor", "simulator", "emulator", "adb", "simctl". For a component's composition, state, or styling, use the React component capabilities. Derives no rules for `+api.ts` API routes, web or server output (beyond serving the web build for verification), native module authoring, brownfield integration, DOM components, or App Clips.
 user-invocable: false
 ---
 
@@ -12,7 +12,7 @@ It does **not** own what a component is. Composition, props contracts, extracted
 
 **Version discipline.** Expo breaks between SDK releases, and an API surface frozen into a rule rots within one of them. Every version-sensitive statement in this skill names the SDK it was verified against, and where a surface is known to move, the rule is a **lookup** — consult the installed SDK's versioned documentation — rather than a fixed import path or component name. Treat an unversioned claim about Expo, in this skill or anywhere else, as suspect.
 
-**Scope of the routing sections.** Expo also ships surfaces this skill deliberately excludes, because no rule here was derived for them: API routes (`+api.ts`), server output and web deployment, native module authoring, brownfield integration, DOM components, and App Clips. Where a task reaches one of those, say so rather than extrapolating from the rules below.
+**Scope of the routing sections.** Expo also ships surfaces this skill deliberately excludes, because no rule here was derived for them: API routes (`+api.ts`), server output and web deployment (serving the web build on a chosen port for verification aside), native module authoring, brownfield integration, DOM components, and App Clips. Where a task reaches one of those, say so rather than extrapolating from the rules below.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
@@ -22,7 +22,7 @@ See [project-layout.md](./references/project-layout.md) for:
 
 - choosing a source root, and keeping configuration files outside it
 - organizing by domain with per-kind subdirectories, and the by-kind top level to avoid
-- separating the `common/` and `core/` cross-cutting tiers, and when a module earns a place in `common/`
+- separating the `common/` and `core/` cross-cutting tiers, when a module earns a place in `common/`, and when a declared design-system tier takes a UI component regardless of how many domains import it
 - declaring a path alias and mirroring it into the test runner's module mapper
 - forking a module per platform, and the extension-free base file a fork requires
 - pointing the package entry at a module that runs before the router
@@ -139,11 +139,11 @@ See [data-and-storage.md](./references/data-and-storage.md) for:
 
 See [observability-wiring.md](./references/observability-wiring.md) for:
 
-- installing an error tracker's config plugin and bundler wrapper
-- wrapping the root component so unhandled errors are captured
-- tagging events with a release and an environment the build can identify
+- checking a tracker plugin’s native startup and wiring Metro for permitted symbolication
+- gating entry, root-wrapper and router integrations while retaining the app's error boundary
+- applying permitted release, environment and update enrichment
 - keeping an upload token to build time, and out of the app
-- disabling reporting in development without deleting the wiring
+- exercising allowed reporting in development and production-like builds
 
 ## Development Builds
 
@@ -153,6 +153,7 @@ See [development-builds.md](./references/development-builds.md) for:
 - choosing a development build over the general-purpose client app
 - registering custom entries in the developer menu
 - selecting which build the launcher opens by default
+- running a development build on a simulator or emulator to verify a change: build route, device and port flags, deep links, appearance, offline, logs, and serving the web build on a chosen port
 
 ## Testing
 

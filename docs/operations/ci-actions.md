@@ -1,3 +1,9 @@
+---
+type: Convention
+title: CI Actions
+description: How maintainers select and update workflow action references and assess the evidence for them.
+---
+
 # CI Actions
 
 This repository normally uses version tags for actions from trusted publishers.
@@ -53,7 +59,7 @@ and inspection evidence with the change. Keep the exact release label as a
 trailing YAML comment on each SHA reference.
 
 Run the documented format, lint and aggregate checks in
-[README](../../README.md#commands). The reference-policy check is offline: it
+[Development Setup](./development-setup.md#commands). The reference-policy check is offline: it
 accepts major and exact version tags within each trusted action's selected
 major, or full SHAs with release labels. An approved major upgrade MUST update
 the test's accepted major alongside this inventory and the workflows.
@@ -64,7 +70,7 @@ mapping location. It rejects minor-only tags such as `v4.4`, other tags, branche
 short SHAs and unlabeled SHAs. It cannot establish ref existence, publisher trust
 or label-to-commit mapping; version references are literal refs, not ranges.
 
-Publish through the approved draft-PR and external-review route, inspect actual
+Publish through the approved draft-PR and post-push review route, inspect actual
 PR checks, and leave merge to the human. Scheduled and issue-comment workflows
 do not exercise proposed references merely because that PR's checks pass; their
 default-branch versions remain in effect until merge. A manual dispatch or
@@ -77,11 +83,13 @@ the action. The Claude wrapper can fetch the CLI installer and marketplace
 plugins, and setup-node can fetch a Node distribution. Neither version tags nor
 SHA pins authenticate those downstream downloads.
 
-Source inspection also identifies credentials beyond explicitly assigned
-environment tokens: checkout defaults to `github.token` and persisted Git
-credentials; the Claude wrapper exchanges OIDC for an external App token;
-artifact upload/download use runner runtime credentials. Evaluation's
-`permissions: {}` jobs can produce artifacts consumed by write-enabled `land`.
+Checkout defaults to `github.token` and persisted Git credentials. The Claude
+review job disables checkout persistence and supplies its repository-scoped job
+token to the action for GitHub reads and PR comments. The model credential is
+separate. See [Claude CI Reviewer Controls](./review-automation.md#the-tool-list-and-the-reader)
+for token handling at the inspected action revision. Artifact upload/download
+use runner runtime credentials. Evaluation's `permissions: {}` jobs can
+produce artifacts consumed by write-enabled `land`.
 Pinning the transport action does not admit the payload. The concrete evaluation
 content boundary is a separate concern from this procedure.
 

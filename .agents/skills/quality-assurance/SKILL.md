@@ -19,7 +19,7 @@ See [verification-evidence.md](./references/verification-evidence.md) for:
 - Assessing missing verification under the review finding scope, without waiving contributor verification
 - Assessing `tests pass` or `tested manually` claims against commands or routes, exit status, and relevant output
 - The evidence-adequacy decision flow, keeping reasoned skips accounted for but unverified
-- Separating skill acquisition from integrated-output conformity without positive external-review attestations
+- Separating skill acquisition from integrated-output conformity without positive attestations from post-push review (review of the opened pull request by someone other than the author)
 - Assessing relevance and currency against the claimed obligation, material, platform and observed stage
 - Assessing a green check's unique behavioral coverage, whether its result could have differed, and fixture or harness failures that make a check carry no information
 - Manual checks matched to changed output surfaces
@@ -41,5 +41,6 @@ See [manual-verification.md](./references/manual-verification.md) for:
 
 - Judging a data-driven surface, route, or running app output that passing commands do not exercise as a human would see it
 - The author exercised non-default content states when the change touches a data-driven surface
+- Simulator or emulator evidence per shipped platform, and a reasoned skip for a platform the author's host cannot run or a property reserved to a physical device
 - The not-found UI was verified for routing changes
 - The dev-server output was checked for new warnings or errors

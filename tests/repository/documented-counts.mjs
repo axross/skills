@@ -403,10 +403,11 @@ async function claudeSkillSymlinks() {
 }
 
 /**
- * the standalone validator CLIs README.md enumerates: this repository's own
- * gates, plus the ones that ship inside a skill for the projects that install
- * it. a module imported by a validator is not one of them, which is what the
- * shebang distinguishes — those files are executable entry points and say so.
+ * the standalone validator CLIs docs/operations/development-setup.md enumerates:
+ * this repository's own gates, plus the ones that ship inside a skill for the
+ * projects that install it. a module imported by a validator is not one of them,
+ * which is what the shebang distinguishes — those files are executable entry
+ * points and say so.
  *
  * the walk is recursive. a multi-module tool groups its files in a subdirectory
  * of `scripts/` rather than flattening them among a skill's other scripts, and
@@ -472,21 +473,21 @@ export const CLAIMS = {
   "first-reporting-tool-ordinal": {
     owner:
       "one past the gates in tests/repository/gates.mjs plus the shebang-carrying CLIs under skills/*/scripts/",
-    note: 'the code fence above splits the same total across four comments — "three gates", "Three more", "One more", and "Three others" — which a reader copies verbatim, so they carry no marker and move by hand',
+    note: "keep the individual validator commands and the whole-root check in docs/operations/development-setup.md current when a CLI is added or removed",
     derive: async () => (await countDocumentedValidators()) + 1,
   },
 
   "second-reporting-tool-ordinal": {
     owner:
       "two past the gates in tests/repository/gates.mjs plus the shebang-carrying CLIs under skills/*/scripts/",
-    note: 'the code fence above splits the same total across four comments — "three gates", "Three more", "One more", and "Three others" — which a reader copies verbatim, so they carry no marker and move by hand',
+    note: "keep the individual validator commands and the whole-root check in docs/operations/development-setup.md current when a CLI is added or removed",
     derive: async () => (await countDocumentedValidators()) + 2,
   },
 
   "third-reporting-tool-ordinal": {
     owner:
       "three past the gates in tests/repository/gates.mjs plus the shebang-carrying CLIs under skills/*/scripts/",
-    note: 'the code fence above splits the same total across four comments — "three gates", "Three more", "One more", and "Three others" — which a reader copies verbatim, so they carry no marker and move by hand',
+    note: "keep the individual validator commands and the whole-root check in docs/operations/development-setup.md current when a CLI is added or removed",
     derive: async () => (await countDocumentedValidators()) + 3,
   },
 
@@ -511,13 +512,13 @@ export const CLAIMS = {
 
   "declared-scenarios": {
     owner: "the directories under tools/evaluation/scenarios/",
-    note: "docs/operations/evaluation-dispatch.md's own scenario list must gain or lose an entry to match, and node tools/evaluation/probe.mjs --dry-run's admitted probe count moves by 6 probes per scenario",
+    note: "docs/operations/evaluation-scenarios.md's scenario list must gain or lose an entry to match, and node tools/evaluation/probe.mjs --dry-run's admitted probe count moves by 6 probes per scenario",
     derive: async () => (await declaredScenarioDirs()).length,
   },
 
   "probe-turn-cap": {
     owner: "DEFAULT_TURN_CAP in tools/evaluation/src/probe-process.mjs",
-    note: "docs/conventions/verification-gates.md is the only prose that states this number — the glossary's own Turn cap entry and the decision record that reads a truncation describe the cap without one, deliberately, so moving the constant moves this sentence and nothing else",
+    note: "docs/evaluation/probes.md states the default assistant-event limit; update its marked count when DEFAULT_TURN_CAP changes",
     derive: async () => {
       const source = await readFile(repoPath("tools/evaluation/src/probe-process.mjs"), "utf8");
       return Number(

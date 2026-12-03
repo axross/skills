@@ -2,7 +2,7 @@
 
 Apply this reference when preparing or approving the plan. A project with richer product-requirement practices owns section craft; this compact fallback keeps the loop independently installable.
 
-Before presenting a plan for approval or each visual-option round for selection, follow [reviewing-phase-deliverables.md](./reviewing-phase-deliverables.md). That review precedes, rather than supplies, human approval.
+Before presenting a plan for approval or each visual-option round for selection, follow [plan-review.md](./plan-review.md). That review precedes, rather than supplies, human approval.
 
 ## Canonical Structure
 
@@ -15,6 +15,15 @@ Use this order: Summary; Todo; Background with Assumptions; Goals and Non-goals;
 - MUST preserve question strictness from the project's conduct practices and never manufacture an answer from a resume signal. Without those practices, present decisions as two to four concrete options with the default marked recommended, ask dependent decisions in order, and re-present unanswered questions; never substitute defaults for answers.
 - MUST describe beneficiary-observable outcomes, not incidental implementation details; include required sections and state a reason for each omitted conditional section. Follow the project's product-requirement capability when present.
 - MUST separate decided assumptions from open questions and keep the approved Todo fixed rather than updating it as a progress log.
+- SHOULD publish evidence gathered to settle a plan or design choice in the same durable target as the plan, outside the canonical plan content (for example in a comment on it), so publishing it does not change the plan's identity.
+
+## Completion Conditions and Manual Handoffs
+
+For multi-part delivery, identify the observable completion condition and the authority for the next operation. If the consumer explicitly grants closure of the umbrella issue after all slices merge, the plan can say “Keep the umbrella open through delivery. After verifying the final slice merged, close the umbrella under the consumer's grant and verify its state.” A grant listing only issue creation and status or label edits leaves closure authority unresolved.
+
+**Guidelines:**
+
+- MUST name the source and scope of a consequential manual handoff when drafting the plan, such as the human's instruction to merge personally, a required manual acceptance, a host condition, or a missing grant for a specific effect. State what ends a conditional wait. Reserve an action to a person only when the source assigns that role.
 
 ## Verification Outside the Tree
 
@@ -22,10 +31,13 @@ Some approved criteria need evidence the diff cannot carry, such as a real-devic
 
 Designate each necessary external-verification criterion by appending `(verified out of tree: <where the evidence will be published>)` to its wording. Plan approval binds the verification method and evidence destination, not a reviewer exemption; review finding scope is a separate contract.
 
+Verification strategy also names, for each designated criterion, who performs the check — the agent or a human — and by what route, such as a simulator, an emulator, a local web build, or a physical device. Where the project's verification practices, if present, set exceptions that may apply, write the route conditionally, for example "agent on a simulator when the host has one, otherwise a human on a physical device". Falling back along a stated condition is then not a plan change.
+
 **Guidelines:**
 
 - SHOULD use in-tree verification when it can establish the required outcome.
 - MUST designate each criterion requiring out-of-tree verification in the plan and agree its verification method and evidence destination before implementation.
+- MUST name the executor and route for each designated criterion in Verification strategy, and MAY state the route conditionally along the verification practices' exceptions; a fallback along a stated condition needs no revision, and any other change to executor or route does.
 - MUST obtain an approved plan revision before adding or changing that designation later, then regenerate the delivery projection under the Plan Revision Identity rules below.
 
 ## Plan Revision Identity

@@ -40,7 +40,7 @@ See [project-structure.md](./references/project-structure.md) for:
 
 - placing a source root and organizing domain directories beneath it, each with per-kind subdirectories
 - keeping `app/` as thin route entrypoints that import from domain directories
-- separating the `common/` and `core/` cross-cutting tiers, and when a module earns a place in `common/`
+- separating the `common/` and `core/` cross-cutting tiers, when a module earns a place in `common/`, and when a declared design-system tier takes a UI component regardless of how many domains import it
 - choosing the import alias, and the kebab-case file naming default
 - deciding whether barrel files belong in this repository
 - which files stay at the repository root even when a source root exists

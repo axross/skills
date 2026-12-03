@@ -1,53 +1,35 @@
 # Observability Wiring
 
-Apply this reference when installing or configuring an error tracker in an Expo app, or when reported errors arrive without source context, without a release, or not at all.
-
-This reference covers the **Expo wiring** only — the plugin, the bundler wrapper, the root wrap, and the build-time upload. What to log, at which level, where to catch, what an error's context may carry, and when to report versus rethrow belong to a software instrumentation capability, which owns them. Roles are named generically here ("the error tracker", "the analytics tool") because the wiring is the same shape whichever vendor fills them; for the concrete package names, options, and integrations of whichever tracker is installed, consult that vendor's own instrumentation capability.
+Apply this reference when wiring an error tracker into Expo startup, the root layout, router or build. The project's collection contract determines which failures, fields and signals it permits in each consent state. A software instrumentation capability owns that decision. The installed vendor's instrumentation capability owns SDK options, native controls, envelope checks and worked policy examples.
 
 ## The Plugin and the Bundler Wrapper
 
-An error tracker for an Expo app has two integration points beyond installing its package, and skipping either produces a tracker that appears to work while being much less useful.
-
-Its **config plugin** performs the native-side setup and, at build time, uploads the debug symbols and source maps that turn a stack trace into file-and-line. Its **bundler wrapper** wraps the Metro configuration so the source maps the upload needs are produced in the first place.
-
-The failure mode is characteristic: errors arrive, but every frame is minified with no source context, and nobody notices until an incident.
-
-The wrapper replaces the default Metro config factory rather than sitting beside it, so project customization layers on top of what the wrapper returns. Keeping the default factory and adding the tracker's plugin separately is the common mistake, and it produces exactly that failure.
+A config plugin can change the native app that launches before JavaScript. Metro configuration and build-time symbol uploads serve a separate purpose: mapping stack frames back to source. An identifier-only report has no frame to resolve.
 
 **Guidelines:**
 
-- MUST add the error tracker's config plugin to the app config, not only its package to the manifest.
-- MUST wrap the bundler configuration with the tracker's wrapper where it provides one, so source maps are generated.
-- SHOULD verify after wiring that a deliberately thrown error arrives with resolved file-and-line, rather than assuming the integration is complete.
-- MUST re-run prebuild after adding the plugin; the native side is not configured until then.
+- MUST inspect generated native configuration on each target after applying a tracker plugin. Verify any native initialization, crash handlers and cached-report delivery against the launch policy, including cold start with unknown or denied consent.
+- MUST rebuild the native app after changing plugin configuration. For projects using Continuous Native Generation, apply the change through [Expo Prebuild](https://docs.expo.dev/workflow/continuous-native-generation/).
+- SHOULD use the vendor's Metro wrapper when resolved JavaScript frames are part of the contract. Apply project Metro customizations to the wrapped configuration, upload the matching build or update artifacts, and verify an allowed synthetic failure resolves to the expected file and line.
 
-## Initialization and the Root Wrap
+## Initialization and the Root Layout
 
-Initialize the tracker in the entry module, so failures during startup are captured rather than lost — startup is exactly when unrecoverable failures happen and exactly when nothing else is listening.
-
-Be precise about what that placement buys. It runs before the app's own modules evaluate and well before the first render, which is the window that matters. It does **not** run before the router: the entry module imports the router's entry, and ES module imports are hoisted and evaluated before any statement in the importing module's body, so the router evaluates first regardless of where the initialization call sits in the file. Capturing failures inside the router's own module evaluation needs a separate side-effect module imported ahead of it.
-
-Wrapping the root component additionally installs the tracker's own instrumentation: an error boundary above the app's tree, plus whatever navigation and interaction context the tracker attaches to reports.
+For permitted startup capture, an Expo Router custom entry can import a tracker bootstrap module before importing the router entry. Static imports evaluate before statements in the importing module's body. If consent must be read asynchronously, mount the app normally and defer the tracker until the decision is known. See [Expo Router installation](https://docs.expo.dev/router/installation/).
 
 **Guidelines:**
 
-- MUST initialize the error tracker in the entry module, before the app's own modules evaluate and before any component renders.
-- MUST NOT claim entry-module initialization precedes the router entry; import hoisting means it does not.
-- MUST wrap the root component with the tracker's root wrapper, and export the wrapped component as the root layout's default.
-- MUST leave the app functional when the tracker is not configured — a missing key disables reporting rather than failing the launch.
-- MUST keep the app's own top-level error boundary regardless — a software instrumentation capability owns that rule, and the tracker's wrapper reports an error rather than presenting a usable screen.
+- MUST apply the startup policy at both native launch and JavaScript initialization. Disable automatic native startup if it cannot check the grant before JavaScript runs. Start the permitted native integration explicitly after consent is confirmed, provided it can enforce the policy from that point onward.
+- MUST use a tracker root wrapper or router integration only when all its automatic capture and navigation or interaction signals are permitted. Omit it when it cannot honor a withdrawal, including while the root layout stays mounted.
+- SHOULD exercise the mounted root layout with the vendor's consent-transition checks. The application's error-handling policy owns fallback behavior.
 
 ## Release and Environment Tagging
 
-A report is only actionable if it says which build produced it. The app version identifies the release, and where an app ships over-the-air updates, the update's own identity matters more than the store version — two devices on the same store version can be running different JavaScript.
-
-Tag the environment too, so development and preview noise does not mix with production signal.
+A store version can identify several over-the-air JavaScript updates. If reports may carry release information, choose build and update values that answer the project's diagnostic question.
 
 **Guidelines:**
 
-- MUST tag reports with a release derived from the app's version, and with the update identity where the app ships over-the-air updates.
-- MUST tag reports with an environment that distinguishes development, preview, and production.
-- SHOULD pass a build identifier — a commit hash resolved at config time — so a report maps to source without a lookup.
+- MUST restrict automatic release, environment, build and update enrichment to the fields and values allowed by the contract.
+- SHOULD distinguish the environment and the actual update serving an allowed report when those fields are permitted.
 
 ## Tokens Stay at Build Time
 
@@ -64,10 +46,9 @@ Whether a secret of any kind may enter the repository, and what an example envir
 
 ## Development Gating
 
-Reporting from development builds fills the tracker with errors nobody will action and consumes quota. Disable sending in development rather than removing the wiring, so the integration stays exercised and can be turned on deliberately when testing it.
+A development-build switch can enable a deliberate integration test. The same consent decisions apply to the test as to a production launch.
 
 **Guidelines:**
 
-- MUST disable sending from development builds while leaving the wiring in place.
-- SHOULD make the gate a single flag that can be flipped locally to test the integration.
-- MUST NOT gate by deleting the initialization call, which leaves the app running an untested code path in production.
+- MUST disable routine development reporting and apply the consent contract when a test enables the integration.
+- SHOULD exercise the production-like native build as well when startup, cached reports, symbolication or upload paths differ.
