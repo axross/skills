@@ -10,7 +10,7 @@ Almost every failure mode in this skill is silent. A missing bundler wrapper, an
 
 So the standard for "wired" is an observed event, not a reviewed diff.
 
-For Debug ID matching, fetch the deployed chunk containing the deliberate error and compare its Debug ID with the uploaded bundle/map pair and the matching image in the event’s `debug_meta`. This checks which artifact actually ran.
+For Debug ID matching, fetch the deployed chunk containing the deliberate error and compare its Debug ID with the uploaded bundle/map pair and the matching image in the event’s `debug_meta`. For release-based lookup, compare the digest of the deployed chunk’s decoded bytes with the digest recorded for the minified artifact at upload, and match the frame path to its uploaded artifact name.
 
 The check is one deliberate error from a production-like build, and it has four parts, all of which must hold:
 
