@@ -104,7 +104,7 @@
     "sentry-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "f7012e121affb9c8ec491625e0f8352bc12819e51a199b18b61d84e16d7f6a44"
+      "computedHash": "773f64eae6d56e397b3394a8609867b6a8c06156fd99fa78396cdc8d05d0e1c1"
     },
     "software-development": {
       "source": "./skills",
