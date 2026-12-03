@@ -15,7 +15,7 @@ export interface SignInInput {
 
 export function getSignInMutationOptions() {
   return mutationOptions({
-    mutationKey: ["session", "sign-in"],
+    mutationKey: ["session", "#sign-in"],
     mutationFn: async (input: SignInInput): Promise<Session> => {
       const result = await login(input);
       await useAuthStore.getState().authenticate(result);
@@ -27,26 +27,33 @@ export function getSignInMutationOptions() {
 
 `mutationKey` is optional to the library and worth including anyway: it is what makes a write findable by `useIsMutating` and `useMutationState`, and what `setMutationDefaults` targets — the mechanism offline resumption depends on.
 
-Build the key from the same tenancy-rooted resource path as the data it writes, with the **action verb last**. A create omits the identifier, since the resource does not exist yet.
+Use the project's existing action prefix, or `#` by default. Append the prefixed imperative as one segment after the resource path. Both factories use the same path for the same raw slug. See [The Resource Path](./query-keys.md#the-resource-path).
 
 ```ts
-// A create omits the identifier — the resource does not exist yet.
-["users", userId, "collections", "create"];
+// Detail query options for one collection
+queryOptions({
+  queryKey: collectionPath(scope.userId, slug),
+  queryFn: () => fetchCollection(scope, slug),
+});
 
-// An action on an existing resource includes it.
-["users", userId, "collections", slug, "update"];
-["users", userId, "collections", slug, "delete"];
-
-// An action on the current session.
-["session", "sign-in"];
+// The update mutation for that same collection
+mutationOptions({
+  mutationKey: [...collectionPath(scope.userId, slug), "#update"],
+  mutationFn: (input: CollectionInput): Promise<Collection> =>
+    updateCollection(scope, slug, input),
+});
 ```
+
+For the slug `"create"`, the detail key ends in `"create"` and its update ends in `"create", "#update"`. The collection create key ends in `"collections", "#create"`. See the [create factory](./cache-invalidation.md#evicting-what-a-write-made-stale).
+
+`invalidateQueries({ queryKey })` matches the query cache. In the mutation cache, filtering by `collectionsPath(userId)` matches collection create and item updates. Filtering by `collectionPath(userId, "create")` matches that item's updates and excludes collection create. To observe only creates, use `{ mutationKey: getCollectionCreateMutationOptions(scope).mutationKey, exact: true }`. When adopting a new key shape, update the factories, filters and mutation defaults together.
 
 **Guidelines:**
 
 - MUST type the `mutationFn`'s variables and return value explicitly, so the call site infers them.
-- MUST give every mutation a `mutationKey` built from the target resource's path with the action verb appended.
+- MUST give every mutation a `mutationKey` that ends in a single prefixed action segment after the target resource's path.
 - MUST omit the resource identifier for a create and include it for an action on an existing resource.
-- SHOULD keep the verb a bare imperative — `create`, `update`, `delete`, `sign-in` — naming what the function does.
+- SHOULD name the action with a bare imperative before adding the prefix, as in `#create`, `#update`, `#delete` or `#sign-in`.
 
 ## Triggering It
 

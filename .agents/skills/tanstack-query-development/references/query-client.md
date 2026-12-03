@@ -80,7 +80,7 @@ Inside a mutation callback there is now a third and better option: `context.clie
 `setQueryDefaults` applies options to every query matching a key prefix — a way to give one resource family a different baseline without repeating it in each factory. `setMutationDefaults` does the same for mutations, and is **required** for offline resumption, since a persisted mutation has no function until one is registered against its key.
 
 ```ts
-queryClient.setQueryDefaults(["users", userId, "collections"], {
+queryClient.setQueryDefaults(collectionsPath(userId), {
   staleTime: 5 * 60_000,
 });
 ```

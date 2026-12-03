@@ -29,8 +29,9 @@ A paused mutation is retained and resumes when connectivity returns, **in the or
 Resuming after a **restart** needs more, because functions cannot be serialized. Only mutation _state_ persists, so the rehydrated mutation has no function to call unless one is registered against its key:
 
 ```ts
-queryClient.setMutationDefaults(["users", userId, "collections", "update"], {
-  mutationFn: updateCollection,
+const create = getCollectionCreateMutationOptions(scope);
+queryClient.setMutationDefaults(create.mutationKey, {
+  mutationFn: create.mutationFn,
 });
 ```
 

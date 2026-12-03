@@ -29,15 +29,13 @@ Everything in a key must survive `JSON.stringify`. A `Date`, `Map`, or class ins
 When more than one account, session, server, or region can exist at a time, **the tenant identifier is the root of the key**, as a `[kind, id]` pair — not a filter object trailing the resource.
 
 ```ts
-// The signed-in user's collections.
-["users", userId, "collections"];
-
-// That collection's records.
-["users", userId, "collections", collectionSlug, "records"];
-
-// Everything belonging to that user — one prefix reaches all of it.
-["users", userId];
+const userPath = (userId: string) =>
+  ["users", encodeKeySegment(userId)] as const;
+const collectionsPath = (userId: string) =>
+  [...userPath(userId), "collections"] as const;
 ```
+
+The same user prefix reaches the list, its detail queries and their nested records.
 
 Putting the tenant in a trailing filter — `["collections", { userId }]` — still separates entries correctly, so nothing looks broken. What it loses is **reach**: no prefix selects one tenant's entries, so signing out cannot evict them in one call, and a per-tenant invalidation has to enumerate every resource kind.
 
@@ -55,22 +53,23 @@ A single-tenant application does not need the root, and adding one there is nois
 
 Beneath the tenancy root, a key mirrors the resource's path: alternating kind and identifier segments, nesting the way a URL does. A **list** ends at the kind and omits the identifier, which is what keeps a list and a single item from colliding.
 
+Exclude the mutation prefix character (`#` by default) everywhere in controlled non-action values such as resource names. For uncontrolled strings such as user-generated IDs, share one encoder across query and mutation factories. Its output must exclude every reserved prefix character and preserve distinct inputs. With `#`, escape every `%` first so a literal `%23` stays distinct from an encoded `#`.
+
 ```ts
-// A list — ends at the kind, no identifier.
-["users", userId, "collections"];
+function encodeKeySegment(value: string) {
+  return value.replaceAll("%", "%25").replaceAll("#", "%23");
+}
 
-// One item.
-["users", userId, "collections", slug];
+const collectionPath = (userId: string, slug: string) =>
+  [...collectionsPath(userId), encodeKeySegment(slug)] as const;
 
-// A nested list.
-["users", userId, "collections", slug, "records"];
-
-// One nested item.
-["users", userId, "collections", slug, "records", recordId];
-
-// A sorted list — the filter object goes last.
-["users", userId, "collections", { sort: "-createdAt" }];
+const item = collectionPath(userId, slug);
+[...item, "records"]; // Nested list
+[...item, "records", encodeKeySegment(recordId)]; // Nested item
+[...collectionsPath(userId), { sort: "-createdAt" }]; // Filtered list
 ```
+
+For example, `#create`, `##create`, `a#b` and `%23create` become `%23create`, `%23%23create`, `a%23b` and `%2523create`, respectively. The string IDs `"create"` and `"0"` pass through unchanged. Encode raw inputs once when constructing the key and pass their original values to the API.
 
 Filters, sorting, and pagination go in a **single object** in the last position — never as loose positional segments, which are order-dependent and unreadable.
 
@@ -92,7 +91,7 @@ The converse matters just as much: a value the fetch needs but that does **not**
 - MUST include every `queryFn` input that changes the result — an id, a filter field, a locale, a tenant — in the key.
 - MUST NOT put a credential, token, or other rotating value in the key when it authenticates the request without identifying the data; read it at call time instead.
 - MUST NOT include a value the `queryFn` never reads; it fragments the cache for nothing.
-- SHOULD build a mutation key from the same tenancy-rooted path as the resource it writes, with the action verb appended — see [mutations.md](./mutations.md).
+- SHOULD build a mutation key from the same tenancy-rooted path as the resource it writes, with a prefixed imperative as its final segment. See [mutations.md](./mutations.md#defining-a-write).
 
 ## Deriving the Key, Never Retyping It
 

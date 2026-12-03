@@ -44,10 +44,8 @@ export interface CollectionListScope {
 export function getCollectionListQueryOptions(scope: CollectionListScope) {
   return queryOptions({
     queryKey: [
-      "users",
-      scope.userId,
-      "collections",
-      { server: scope.serverUrl },
+      ...collectionsPath(scope.userId),
+      { server: encodeKeySegment(scope.serverUrl) },
     ],
     queryFn: () => fetchCollections(scope),
   });
@@ -72,7 +70,7 @@ This is why a factory reads a store **imperatively**, through the store's non-re
 ```ts
 export function getSignOutMutationOptions() {
   return mutationOptions({
-    mutationKey: ["session", "current", "sign-out"],
+    mutationKey: ["session", "current", "#sign-out"],
     mutationFn: async (): Promise<void> => {
       // Read at call time: the freshest session, not the one that existed
       // when these options were constructed.
