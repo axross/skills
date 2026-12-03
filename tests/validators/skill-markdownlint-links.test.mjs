@@ -202,6 +202,19 @@ describe("AS011 and AS012 parsed destinations", () => {
     }
   });
 
+  it("respects directory syntax after a Markdown filename without affecting links to the file", async () => {
+    const dir = await writeSkill(await tempDir(), "probe-skill", { raw: source([
+      "[directory](./guide.md/#topic)",
+      "[current directory](./guide.md/.)",
+      "[encoded slash](./guide.md%2F#topic)",
+      "[file](./guide.md#topic)",
+    ]) });
+    await writeFileIn(dir, "guide.md", "# Topic\n");
+    const result = await check(dir);
+    expect(diagnostics(result)).toEqual([["AS012", 5], ["AS012", 6], ["AS012", 7]]);
+    expect(result.findings.every((finding) => finding.path === join(dir, "SKILL.md"))).toBe(true);
+  });
+
   it("distinguishes missing data, directories and invalid UTF-8 from valid local targets", async () => {
     const dir = await writeSkill(await tempDir(), "probe-skill", { raw: source([
       "[missing](./missing.md#nope)",
@@ -239,7 +252,7 @@ describe("AS011 and AS012 parsed destinations", () => {
       [join(dir, "alias"), join(dir, "Alias")],
       [join(dir, "alias/Guide.md"), join(dir, "Alias/Guide.md")],
     ]);
-    // Simulate case-insensitive lookup while directory enumeration keeps stored spelling.
+    // simulate case-insensitive lookup while directory enumeration keeps stored spelling.
     for (const [name, operation] of Object.entries({ lstat, readFile, readdir, realpath, stat })) {
       vi.mocked(operation).mockImplementation((path, ...args) => actual[name](spelling.get(path) ?? path, ...args));
       onTestFinished(() => vi.mocked(operation).mockReset());

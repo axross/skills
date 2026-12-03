@@ -50,7 +50,7 @@ export async function runValidation(context, { standardConfig = { default: true 
     for (const authored of [true, false]) {
       const paths = documents.filter((path) => (context.documents.get(path).kind !== "markdown") === authored);
       if (!paths.length) continue;
-      // Put MD051 last even if the caller used its ID first and a tag or alias later.
+      // put MD051 last even if the caller used its ID first and a tag or alias later.
       const config = authored ? Object.fromEntries([...Object.entries(standardConfig).filter(([key]) => key !== "MD051"), ["MD051", false]]) : standardConfig;
       const inputs = Object.fromEntries(paths.map((path) => [path, strings[path]]));
       const standard = await lint({ strings: inputs, config, handleRuleFailures: false });
@@ -59,7 +59,7 @@ export async function runValidation(context, { standardConfig = { default: true 
       }
       for (const [path, errors] of Object.entries(standard)) {
         for (const error of errors) {
-          // Inline standard-rule directives can re-enable MD051; AS012 owns its diagnostics here.
+          // inline standard-rule directives can re-enable MD051; AS012 owns its diagnostics here.
           if (!authored || error.ruleNames[0] !== "MD051") findings.push({ path, ...error });
         }
       }

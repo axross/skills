@@ -3,7 +3,7 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
 import MarkdownIt from "markdown-it";
 
-/** Inline tokens lack source maps, and rendered text loses newlines inside link titles and code. */
+/** inline tokens lack source maps, and rendered text loses newlines inside link titles and code. */
 export function createParser() {
   const parser = new MarkdownIt({ html: true });
   parser.inline.State = class extends MarkdownIt.StateInline {
@@ -36,7 +36,9 @@ function localDestination(document, href, lineNumber) {
   const spelling = resource.split("?", 1)[0];
   const link = { href, lineNumber, fragment, sameDocument: spelling === "" };
   try {
-    link.path = spelling ? resolve(dirname(document.path), decodeURIComponent(spelling)) : document.path;
+    const decoded = decodeURIComponent(spelling);
+    link.requiresDirectory = /\/(?:\.{1,2})?$/.test(decoded.replaceAll(sep, "/"));
+    link.path = spelling ? resolve(dirname(document.path), decoded) : document.path;
   } catch (error) {
     if (!(error instanceof URIError)) throw error;
     link.boundaryError = "Invalid UTF-8 in file destination";
@@ -52,7 +54,7 @@ function localLinks(document) {
   const links = [];
   let start = 0;
   for (const token of document.tokens) {
-    // Table cells inherit their row's line; paragraphs and headings have their own map.
+    // table cells inherit their row's line; paragraphs and headings have their own map.
     if (token.map) start = token.map[0];
     if (token.type !== "inline") continue;
     for (const child of token.children) {
@@ -88,7 +90,7 @@ function contains(root, path) {
   return delta !== ".." && !delta.startsWith(`..${sep}`) && !isAbsolute(delta);
 }
 
-/** Resolve a missing tail through its nearest existing ancestor, following dangling aliases explicitly. */
+/** resolve a missing tail through its nearest existing ancestor, following dangling aliases explicitly. */
 async function canonicalBoundary(root, path, followed = new Set()) {
   for (let ancestor = path; ; ancestor = dirname(ancestor)) {
     try {
@@ -107,7 +109,7 @@ async function canonicalBoundary(root, path, followed = new Set()) {
         followed.add(ancestor);
         const target = resolve(dirname(ancestor), await readlink(ancestor), relative(ancestor, path));
         const boundary = await canonicalBoundary(root, target, followed);
-        // A reconstructed target can prove containment, but the original path failed realpath.
+        // a reconstructed target can prove containment, but the original path failed realpath.
         return boundary.error ? boundary : {};
       }
     } catch (error) {
@@ -117,7 +119,7 @@ async function canonicalBoundary(root, path, followed = new Set()) {
   }
 }
 
-/** Without a listing, metadata lookups can distinguish spellings on a searchable directory. */
+/** without a listing, metadata lookups can distinguish spellings on a searchable directory. */
 async function spellingError(directory, name, listings) {
   if (!listings.has(directory)) {
     try {
@@ -153,7 +155,7 @@ async function spellingError(directory, name, listings) {
   return null;
 }
 
-/** Analyze only outgoing links from selected documents. Direct targets supply headings, never further links. */
+/** analyze only outgoing links from selected documents. direct targets supply headings, never further links. */
 export async function captureLinkContext({ documents, declared, identities, canonicalRoots, readSnapshot, parseBody }) {
   const links = new Map();
   const parentTargets = new Map();
@@ -216,7 +218,7 @@ export async function captureLinkContext({ documents, declared, identities, cano
         link.boundaryError = boundary.error;
         continue;
       }
-      if (!link.path.endsWith(".md")) continue;
+      if (link.requiresDirectory || !link.path.endsWith(".md")) continue;
       if (!targets.has(link.path)) targets.set(link.path, await captureTarget(doc.skillDir, link.path, boundary.actual));
     }
   }

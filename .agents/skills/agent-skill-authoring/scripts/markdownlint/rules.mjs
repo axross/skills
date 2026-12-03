@@ -92,6 +92,10 @@ export function createRules(context) {
       ...rule("AS012", "Readable Markdown target and fragment", async (doc, onError) => {
         for (const link of context.links.get(doc.path)) {
           if (link.boundaryError || !link.path.endsWith(".md")) continue;
+          if (link.requiresDirectory) {
+            onError({ lineNumber: link.lineNumber, detail: `Directory spelling cannot identify a Markdown file: ${link.href}` });
+            continue;
+          }
           const target = context.targets.get(link.path);
           let detail = target.error;
           if (!detail && link.fragment) {
