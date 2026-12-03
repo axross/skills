@@ -1,3 +1,9 @@
+---
+type: Procedure
+title: Development Setup
+description: Install the repository toolchain and choose the commands that verify a local change.
+---
+
 # Development Setup
 
 How to set this repository up for local work and the commands that verify a
@@ -37,7 +43,7 @@ in [`docs/`](../index.md), which is checked by the same suite.
 | Skill evaluation  | `tools/evaluation/{probe,evaluate,derive,compare}.mjs` (reports; never gates); `tools/evaluation/artifacts.mjs` (dispatch packaging/admission) |
 | Rule duplication  | `scripts/report-skill-duplication.mjs` (reports; never gates)                                                                                  |
 | Link freshness    | `skills/agent-skill-authoring/scripts/link-freshness/check.mjs` (scheduled)                                                                    |
-| Project docs      | `skills/living-project-documentation/scripts/check-*.mjs` (three, over `docs/`)                                                                |
+| Project docs      | `skills/living-project-documentation/scripts/check-docs.mjs` (whole-root validation), plus focused navigation checks                           |
 
 ## Commands
 
@@ -46,8 +52,9 @@ Verification is a format check, a Markdown lint, and a Vitest suite.
 [`merge-checks.yaml`](../../.github/workflows/merge-checks.yaml). The suite is the
 wide one — the `npm test` row says what it carries.
 
-This table is the authoritative list of the repository's commands, for human
-contributors and agents alike.
+This table, with the one-row table of a non-gate command that follows it, is the
+authoritative list of the repository's commands, for human contributors and
+agents alike.
 
 The additional W1 foundation uses CLI2 0.23.3/markdownlint 0.41.1 and the private
 bundled package described in
@@ -71,8 +78,14 @@ is not required.
 | `npm run lint:fix`                                                         | Repairs markdownlint's mechanically-fixable violations in place. Carries no glob of its own — pass a path or glob, e.g. `npm run lint:fix -- "skills/**/*.md"`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | On a file with a mechanical violation `npm run lint` reports; a residual violation it cannot repair still needs an authoring fix. |
 | `npm test`                                                                 | Runs the Vitest suite: the bundled validators against fixtures, this repository's own gate wiring, and — over this repository — the relative-link check, the skill-structure check (the three skill-structure checks over the source and the installed files), the installed-copy drift check, the evaluation instrument's own suite under `tests/evaluation/` (`probe.mjs`, `evaluate.mjs`, `derive.mjs`, `compare.mjs`, and `artifacts.mjs` run for real against stored fixtures, never a live model), the three `docs/` checks, and the marked-count check that holds a number in prose to the file it describes. Advisory `WARN` lines from the structure check never affect the outcome. | After changing any script, any `SKILL.md`, a reference file, or `docs/`.                                                          |
 | `npm run check`                                                            | The aggregate gate: format check, lint, then the test suite.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Before opening or updating a pull request.                                                                                        |
-| `node tools/evaluation/artifacts.mjs`                                      | Packages `record.json` bundles and admits them before landing. Use `--help` for flags; [Evaluation Dispatch](./evaluation-dispatch.md#artifact-admission-artifactsmjs) owns context, selectors, partial outcomes and offline invocations.                                                                                                                                                                                                                                                                                                                                                                                                                                                     | In dispatch producers/consumers or credential-free offline artifact checks.                                                       |
-| `node tools/evaluation/compare.mjs <declaration.json> <observations.json>` | Emits an explicit treatment-comparison JSON report without changing inputs or calling models. [Evaluation Dispatch](./evaluation-dispatch.md) owns the input contract and claim limits.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | For offline old/new comparison reporting, not live qualification.                                                                 |
+| `node tools/evaluation/artifacts.mjs`                                      | Packages `record.json` bundles and admits them before landing. Use the [artifact procedure](../evaluation/artifacts.md) for context, selectors, partial results and recovery.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | In dispatch producers/consumers or credential-free offline artifact checks.                                                       |
+| `node tools/evaluation/compare.mjs <declaration.json> <observations.json>` | Emits an explicit treatment-comparison JSON report without changing inputs or calling models. The [comparison input contract](../evaluation/comparison.md#input-contract) describes the inputs. [Treatment Comparison](../specs/treatment-comparison.md) defines what the report establishes.                                                                                                                                                                                                                                                                                                                                                                                                 | For offline old/new comparison reporting, not live qualification.                                                                 |
+
+One more command is not a gate and is not part of `npm run check`:
+
+| Command                                        | What it does                                                                                                                                                                                                                                                                                                                                                                                                                       | When to run it                                                              |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `bash .github/scripts/tests/test-read-head.sh` | Runs the review-workflow guard on the Claude CI review workflow and on altered copies of it, then the head reader's tests. It is advisory and not in `npm run check`, `merge-checks.yaml` or the enforced set; [the runbook](./review-automation.md#check-the-review-workflow) says why and which cases need root or passwordless `sudo`. It needs Linux, `jq`, `setpriv`, `namei`, GNU `stat`, `readlink -f` and `base64 --wrap`. | After editing `.github/workflows/claude-review.yaml` or `.github/scripts/`. |
 
 If a required command cannot be run, say so — naming the command, the reason,
 and the residual risk — rather than presenting the change as fully verified.
@@ -96,11 +109,9 @@ node skills/agent-skill-authoring/scripts/markdownlint/cli.mjs --help
 # All standard rules default on; use --config for an explicit JSON rule object:
 node skills/agent-skill-authoring/scripts/markdownlint/cli.mjs --collection skills
 
-# Three more gate this repository's own docs/. They are one set,
-# deliberately not one command: each answers for one kind of change, so an
-# author who touched one document reads only its findings.
+# These focused checks run over the repository's own docs/ in the test suite.
 node skills/living-project-documentation/scripts/check-index.mjs docs
-node skills/living-project-documentation/scripts/check-references.mjs docs
+node skills/living-project-documentation/scripts/check-references.mjs --source-root . docs
 node skills/living-project-documentation/scripts/check-glossary.mjs docs
 
 # One more ships in a skill and this repository runs it too, from a schedule
@@ -117,3 +128,40 @@ node skills/github-operation/scripts/decode-sanitized-read.mjs --help
 See [`docs/conventions/verification-gates.md`](../conventions/verification-gates.md)
 for what makes a check a gate, a report, or a scheduled audit, and the traps
 each can fall into.
+
+## Validate the documentation root
+
+Follow the skill's [validator setup](../../skills/living-project-documentation/references/validators.md#prepare-the-installed-skill)
+to prepare the pinned upstream script and Python environment. From the
+repository root, run:
+
+```bash
+node skills/living-project-documentation/scripts/check-docs.mjs --validator "$validator" --source-root . docs
+```
+
+For the integration tests with that same pinned validator, run
+`OKF_VALIDATOR="$validator" npm test` in the prepared environment.
+
+## Export a standalone documentation bundle
+
+From the repository root, export a committed revision to a new directory:
+
+```bash
+node scripts/export-docs.mjs ../engineering-docs HEAD
+node skills/living-project-documentation/scripts/check-docs.mjs --validator "$validator" ../engineering-docs
+```
+
+The exporter reads the selected Git commit. Commit any changes you want to
+include, and push that commit before sharing the bundle so its GitHub links
+resolve for recipients with repository access. In the checkout, use relative
+links to files maintained on the same branch. In the export, links between
+documentation pages still work offline. A link to a repository file outside
+`docs/` opens that file at the exported commit. See the
+[exporter](../../scripts/export-docs.mjs).
+
+For links leaving `docs/`, use a Markdown link or reference definition.
+The exporter rewrites those destinations and checks Markdown section fragments
+in the selected commit. Keep embedded images under `docs/` so readers can view
+them offline. An outward path in raw HTML or OKF metadata fails the
+standalone check. Use an explicit published source URL in metadata that cites
+a particular revision.

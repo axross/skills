@@ -1,3 +1,9 @@
+---
+type: Specification
+title: Skill Evaluation
+description: How scenarios, conditions, factors and stored measurements determine what a skill evaluation can establish.
+---
+
 # Skill Evaluation
 
 ## What it is
@@ -149,6 +155,25 @@ factor sees the transcript. An outcome judgment is deliberately never shown
 the reasoning that produced the artefact it is judging, so a plausible
 explanation cannot substitute for the artefact actually meeting expectation.
 
+An outcome reasoning judgment can select `judgment.outcomeView`, a module in
+its scenario's `scripts/` directory. Its `outcomeView(workspace, factorId)`
+returns evidence from the reconstructed deliverable. The judge receives that
+evidence and the task in place of the diff. This can expose an unchanged
+caller or an exported file whose existence a patch alone cannot establish.
+Keep every selected path inside the authorized reconstruction, bound reads,
+and identify any evidence the view cannot inspect. A loading or reading
+failure, or material exceeding 96 KiB of JSON, produces a judgment error.
+The original diff remains in the measured record.
+
+A transcript reasoning judgment about what the agent told the reader may set
+`judgment.transcriptView` to `assistant-text`. The judge receives the
+top-level assistant’s text blocks in order, including progress reports. Tool
+inputs and results, thinking blocks and subagent messages are outside that
+view. A readable stream with no such text supplies an empty account. An
+unreadable stream produces a judgment error. Omitting the option supplies the
+full transcript as before. The stored probe keeps the original stream for
+other factors and later examination.
+
 A discovery-phase task is written the way the problem's own owner would state
 it, never in the tracked skill's own vocabulary — the situation this practice
 means to measure is whether the skill's description reaches a reader with a
@@ -186,10 +211,11 @@ factor whose rationale exists only inside its script is one nobody can
 dispute from outside the code, which is how a scenario set fills with
 expectations no one ever chose.
 
-**A judgment is made against the stored measurement and nothing else.** The
-probe workspace is reconstructed from what the measurement holds, never
-reused from the run that produced it, so a stored measurement is sufficient
-to judge on its own rather than only at the moment it was taken.
+Judgment can be repeated after the original probe workspace is gone. It
+uses the stored probe files and the matching checkout's scenario, mock,
+patch, skills and judgment definitions to reconstruct a temporary workspace.
+[Measurement Results](../evaluation/results.md#judge-the-measured-files) explains
+how to recover the inputs and preserve a separate judgment.
 
 `script` and `reasoning` are siblings — two ways of judging a factor, not two
 storage tiers, and both results are part of the measurement. A **script
@@ -245,7 +271,7 @@ differential, and that is not the same as a differential of zero.** Filtering
 away an omitted factor would let missing evidence improve the rate. A pass rate
 cannot be computed over a result that was never reached; zero would read as
 "no effect" when the honest report is "not judged." This summary knows recorded
-probes, not the planned matrix; the explicit comparison below retains that
+probes, not the planned matrix; the [treatment comparison](./treatment-comparison.md) retains that
 larger population.
 
 **A differential of exactly `0` does not, by itself, distinguish two very
@@ -281,127 +307,33 @@ that in mind, not as a precise ratio.
 
 ## What makes two measurements comparable
 
-A later measurement of a scenario is read as a change against its
-**comparable predecessor** — the most recent earlier measurement of that
-scenario whose conditions match — rather than against a stored baseline.
-There is no baseline to compare against instead: a result is a change because
-the previous measurement is still on disk, not because a separate document
-says which one counts as current.
-There is no stored baseline to fall behind, and none is reintroduced: a
-baseline is a second record of what a measurement already holds, and it goes
-stale in exactly the way the measurements themselves do not.
+Ordinary derivation searches the measurement's siblings for the same scenario
+and selects the matching candidate with the latest recorded timestamp. The
+timestamp comes from one probe of the sibling. When deriving a new measurement
+this ordinarily selects an earlier one. Recomputing an old summary after newer
+siblings arrive can select a newer match: the current directory is excluded,
+but selection imposes no cutoff at its timestamp. A first measurement or one
+without a match has a null predecessor.
 
-**A reasoning judge's model, the full prompt it was given, and the route that
-asked it are all part of what makes two measurements comparable**, exactly as
-the runtime, the model that ran the probe, and the digest of every installed
-skill already are. The route earns its place beside the other two because it
-is not a transparent wrapper around the prompt: asking through the `claude`
-CLI carries scaffolding of its own — the CLI's own preamble and defaults
-sitting around whatever system and user prompt this instrument supplies — so
-a verdict taken over the same prompt through a different route is not
-guaranteed to have seen the same context the earlier one did. Re-judging a
-stored measurement with a different reasoning judge, a different prompt, or a
-different route is therefore a new measurement, never a silent update to the
-old one — the two results sit side by side rather than one replacing the
-other.
-**The tool surface a probe ran under is deliberately not among them**, though
-each probe records it. Two measurements taken under different tool surfaces
-are therefore still read against each other, and a reader who wants to know
-whether the surface moved between them reads each probe's own record rather
-than being told by a refused comparison.
-What that trades away is a warning nothing issues, and the reading holds only
-while a tool surface difference stays usually irrelevant: if a scenario is ever
-declared whose factors turn on a tool a probe can or cannot reach, the question
-is re-argued from that scenario rather than inherited from here.
+The [derivation](../../tools/evaluation/src/derive-runner.mjs) uses one
+representative probe's project tree, runtime model and installed-skill digests.
+It uses the first skill-present probe if there is one, and otherwise the first
+probe. For each reasoning factor it uses the first encountered record of
+that factor's judge model, route and full prompt. The
+[fingerprint comparison](../../tools/evaluation/src/comparability.mjs) requires
+equality for these values. A missing historical judge route differs from a
+recorded one. The route matters because the CLI adds its own scaffolding
+around the prompt. Preserve a changed judge configuration and its results
+separately if both readings are needed.
+
+This comparison samples the fingerprint inputs. It does not check that every
+probe within a measurement agrees. Tool surfaces and CLI versions are
+recorded per probe and do not participate in matching. Inspect the individual
+records when a scenario depends on a tool being available.
 
 ## Explicit treatment comparison
 
-`compare.mjs` reports a declared candidate-minus-baseline comparison from two
-independently supplied files: a declaration frozen before execution and stored
-observations. It does not take measurements, call a judge, discover an implicit
-baseline or change ordinary predecessor matching. An intentional skill revision
-can differ only through named treatment material; there is no blanket digest or
-full-prompt exemption for ordinary measurements.
-
-A treatment label identifies a guidance, skill or adapter variant, not its
-digest or a skill-present/absent condition. Every planned task/treatment/repetition
-cell identifies its expected observation and opportunities. Every supplied cell
-is checked against its own expected source/content identities and fixed fixture,
-requested outcome, task material, model, profile and non-treatment harness.
-Duplicate, unexpected and internally contradictory inputs are rejected. Missing
-observations or identities remain visible as unknown deficits. Declared identity
-agreement qualifies this report's comparison; it authenticates neither execution
-nor adoption.
-
-Comparison qualification is `qualified`, `confounded` or `unknown`, with reasons.
-An undeclared material or fixed-condition difference blocks all effects. Each
-common opportunity also needs the same dimensions, applicability and repetitions
-on both sides. Scorer differences block the affected opportunity or axis rather
-than independent axes. A fixed scorer definition identifies its rubric, template
-or script, judge model, route and evidence slots. Slot names are unique and
-unordered; reordering them changes neither scorer identity nor prompt matching.
-Non-acquisition slot sources
-stay fixed across treatments and repetitions; output content may vary.
-Acquisition slot sources stay fixed unless both compared sources match the
-respective treatment sources of the same named allowed material. Naming two
-unrelated sources in cell declarations does not make that change a treatment.
-Expected acquisition content remains separately declared for each cell; the
-report does not equate delivered-material content with one material's file hash.
-For reasoning, the report checks the actual full prompt against the fixed
-template rendered with those slots. Slot payloads and full prompts remain in
-the immutable inputs; the report
-carries their identities and locators, not their raw contents. Historical
-records without this separation remain unknown, not retrofitted measurements.
-
-The report keeps four populations separate:
-
-| Axis        | Declared opportunity                              | Retained distinction                                                      |
-| ----------- | ------------------------------------------------- | ------------------------------------------------------------------------- |
-| Selection   | Responsibility and stage                          | Selection before dependent judgment versus late or unnecessary invocation |
-| Acquisition | Actor × phase × required material                 | Availability, route, coverage and delivery diagnostics                    |
-| Conformity  | Output obligation                                 | Checked output verdict, independent of material acquisition               |
-| Guards      | Call, stage, scope and valid/invalid edit control | Refusal, reached edit path, actual write and observed prevention          |
-
-The instrument preserves submitted non-pass states. For claimed acquisition
-passes, explicit unavailability remains unsupported. Known failure diagnostics
-outrank partial diagnostics; either outranks missing or unknown dimensions, so
-incomplete evidence cannot hide an observed problem. A claimed pass otherwise
-lacking its axis evidence is not promoted: parent-only material stays
-acquisition-unknown, partial delivery stays partial, and an unreached edit stays
-not-reached.
-For selection, an observed non-invocation passes an inapplicable control and
-fails an applicable opportunity without needing invocation timing. A reported
-non-invocation with known before/after timing is contradictory and rejected,
-regardless of status or applicability; omitted, null and unknown timing remain
-valid. Timing is
-required only for an applicable invocation; unknown invocation stays unknown.
-Domain criteria and applicability still come from adopted contracts; these
-fields are an offline report interface, not another domain-policy owner.
-
-Counts distinguish planned, observed-started and observed-completed cells.
-Each population retains all declared applicable opportunities, including missing
-results. No complete-case rate substitutes for that denominator. An unresolved
-cell blocks every primary effect. Within completed cells, an unresolved
-opportunity blocks its own population, not independently checked output or other
-axes. Common opportunities contribute to effects; added and removed obligations
-are reported separately. Empty applicable populations have a null rate. The
-report-wide `primaryComplete` describes whether all applicable observations
-resolved, not whether every scorer or identity qualified.
-
-Synthetic and live provenance, and differing observation scopes, cannot be
-pooled into one qualified report. Guard discrimination requires both invalid-edit
-and valid-edit controls in each treatment: constant denial and ignored refusal
-fail that check. Each applicable guard control also belongs to a qualified common
-opportunity, using shared opportunity IDs for scorer and dimension comparison.
-Added or removed guard controls remain visible but cannot qualify the comparative
-instrument. `instrumentQualified` describes the supplied controls only;
-its `reason` is null on success and otherwise names one instrument-qualification
-blocker. The separate `liveReason` explains
-why `liveQualified` remains false. Synthetic reports, installer checks and invocation
-records establish no genuine worker, resume, normal-permission, live audit or
-prevention qualification. The current unattended no-delegation profile cannot
-establish those claims. Live fixtures, dependency adoption, host qualification,
-cost/effect limits and execution authorization remain separate prerequisites.
+[Treatment Comparison](./treatment-comparison.md) defines when the report can compare two treatments and which observations enter each denominator.
 
 ## Measured, declared, and derived
 
@@ -432,11 +364,9 @@ the code that wrote it.
 **`metadata.json` carries no `configuration` nesting.** `runtime` is a
 top-level field, merging what were three separate concerns: the CLI that
 ran the probe, the model it called, and the project state the probe
-started from. All three answer the same question — what circumstances
-produced this probe — rather than what the probe measured or what it was
-declared to test, and they are exactly the facts this document already
-reads together, alongside the digest of every installed skill, to decide
-whether two measurements may be read against each other. `skills` sits
+started from. These describe the circumstances that produced the probe.
+[Predecessor selection](#what-makes-two-measurements-comparable) uses only
+the recorded fields it names. `skills` sits
 under `harness` rather than beside it, next to `agentsMd`, for the
 matching reason: both are what accompanied the agent, not what ran it, so
 they stay under the one key a scenario's own `harness` declaration already
@@ -457,13 +387,15 @@ per-condition pass rate of its own. The rate is still computed, per
 condition, exactly as before, and is exactly what a factor's differential
 is built from — what stops here is the field, not the computation.
 `summary.json` carries each factor's differential, the probe counts, and
-the measurement's actual spend. `comparable` was the deleted instrument's
+the sum of the recorded probes' reported costs. Summary `costUsd` is null
+when any recorded probe lacks a cost. Reasoning-judgment costs are excluded.
+`comparable` was the deleted instrument's
 own field: a boolean, derived from a summary's per-probe checks, answering
 whether every probe inside one measurement actually shared a single
 condition. That question is settled by construction now — a probe's
 condition is what materialization installs, not something to verify
 afterward — so there is nothing left to compute it from. What survives,
-under its own name, is the real remaining question: which earlier
+under its own name, is the real remaining question: which sibling
 measurement, if any, this one is read as a change against — recorded as
 `comparablePredecessor`. A per-condition pass rate is left off the summary
 for the same reason a per-probe result is: it costs nothing to recompute

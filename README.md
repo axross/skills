@@ -57,10 +57,9 @@ required. But discovery makes a skill _available_, not _binding_ — if you want
 one to govern how work happens rather than merely inform it, say so in your own
 agent instructions. This repository is a worked example:
 [`AGENTS.md`](./AGENTS.md) makes `loop-engineering` the mandatory change loop for
-every change rather than one option among several. That mandate applies within
-the active host's instruction hierarchy and tool usage conditions; see
-[Skill Portability](./docs/conventions/skill-portability.md#what-a-skill-deliberately-does-not-carry)
-for that boundary and its rationale.
+every change rather than one option among several. How an injected instruction
+meets those gates is stated in
+[Injected Instructions and Gates](./skills/loop-engineering/references/phase-progression.md#injected-instructions-and-gates).
 
 ## Skill catalog
 
@@ -77,8 +76,8 @@ records the trade-off.
 
 ### Working with you
 
-`professional-behavior` stands alone because it applies in every session — a
-question answered, a review given, a change delivered — not only to changes.
+`professional-behavior` applies to human-facing work, including read-only
+questions. Delegated work follows the conduct guidance its assignment requires.
 
 #### `professional-behavior`
 
@@ -99,11 +98,13 @@ to meet.
 #### `loop-engineering`
 
 Runs a whole change for you — plan, build, verify, fix — pausing for your
-sign-off before it writes any code. Places non-code deliverable review before
-research, plan, and design handoffs, then retains separate implementation
-pre-flight and independent review. Applicable instructions or skills
-select each review route; otherwise, the independent-review default uses a fresh reviewer
-context through the host's supported tools. Includes Codex, Claude Code and Amp
+sign-off before it writes any code. Three defined reviews keep it honest: plan
+review of every deliverable before approval, pre-push review of the verified
+implementation before the first push, and post-push review of the opened pull
+request. Applicable instructions or skills select each review route; otherwise
+the post-push review fallback uses a fresh reviewer context through the host's
+supported tools. Waits for CI and review use a subscription route where one
+exists, not self-scheduled timers. Includes Codex, Claude Code and Amp
 examples and review-session cleanup. See
 [`SKILL.md`](./skills/loop-engineering/SKILL.md).
 
@@ -153,10 +154,11 @@ when a change makes them wrong. `technical-document-authoring` owns the
 
 #### `living-project-documentation`
 
-Keeps the docs that describe your project true: read before planning,
-corrected in the change that made them wrong, with a settled constraint
-written into the document that governs it rather than into a log of its own —
-and three small validators for the rot a reader cannot see. See [`SKILL.md`](./skills/living-project-documentation/SKILL.md).
+Organizes engineering documentation as an Open Knowledge Format (OKF) v0.3
+bundle. The [Scheduler placement convention](./skills/living-project-documentation/assets/docs-example/contributing/documentation.md#choose-a-subject)
+shows how a contributor chooses the subject that owns a claim. Follow reader
+questions from their entry points to check that a move preserves the answer,
+its limits and supported bookmarks. See [`SKILL.md`](./skills/living-project-documentation/SKILL.md).
 
 #### `technical-document-authoring`
 
@@ -193,7 +195,8 @@ once it is running in production.
 
 Catches what makes code expensive later: parts bundled into one unit that
 never belonged together, vague names, sprawling files, magic numbers, dead
-code, and abstractions reached for too early. See
+code, comments that do not earn their place, and abstractions reached for too
+early. See
 [`SKILL.md`](./skills/code-maintainability/SKILL.md).
 
 #### `application-security`
@@ -344,7 +347,8 @@ without treating synthetic controls as live adoption evidence. See
 Where a skill's source belongs, how it gets installed and refreshed, and how
 to distinguish file drift from unexpected active content. Covers same-name
 collisions and missing discovery, complete acquisition and retained text in
-controlled internal actors and recovery, plus what to do when you want to
+controlled internal actors and recovery, qualifying skill-acquisition
+safeguards, what an agent entry file carries, plus what to do when you want to
 change a skill you do not own. See
 [`SKILL.md`](./skills/agent-skill-management/SKILL.md).
 
@@ -358,12 +362,10 @@ checks the difference against declared, checkable expectations. That is the
 axis worth comparing libraries on — whether a skill's usefulness is _measured_
 or merely asserted.
 
-See [`docs/specs/skill-evaluation.md`](./docs/specs/skill-evaluation.md) for
-what skill evaluation is, why checking textual properties cannot reach it,
-and the scenario model it describes, and
-[`docs/operations/evaluation-dispatch.md`](./docs/operations/evaluation-dispatch.md)
-for the instrument that runs it, by hand or through its own dispatch
-workflow.
+Use the [evaluation guides](./docs/evaluation/index.md) to dispatch a scenario,
+recover a rejected bundle, run a local probe, judge stored results or compare two
+treatments. [Skill Evaluation](./docs/specs/skill-evaluation.md) explains what
+each measurement establishes.
 
 ## Development
 

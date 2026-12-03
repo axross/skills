@@ -23,7 +23,7 @@ What is not defensible is using both in one repository, which is where the surve
 
 - MUST co-locate a schema with the boundary it guards, not in a project-wide schema directory disconnected from its parse.
 - MUST use one naming convention throughout a repository; establish which one from the existing code before adding a schema.
-- MUST export the inferred type alongside the schema, so no consumer re-derives it.
+- MUST export the inferred type alongside a schema published as a shared contract, so consumers can import both. A schema used only inside a fixture can stay private to its spec or builder, including when several specs import that builder.
 - SHOULD name a schema for the concept it models, not for the library — `User`, not `UserValidator` or `UserSchemaDefinition`.
 - SHOULD keep a wire-shaped schema and the domain model it produces distinguishable by name when both are exported from one module.
 
@@ -45,7 +45,7 @@ export type NonEmptyString = z.infer<typeof NonEmptyString>;
 
 **Guidelines:**
 
-- MUST define a constraint that appears in more than one schema once, in a shared primitives module, and compose from it.
+- MUST define a shared primitive constraint once in the shared primitives module and compose from it. A fixture can narrow that primitive to two allowed values in the spec that needs them.
 - MUST NOT re-declare a shared primitive inline "just for this one field"; that is how the two definitions diverge.
 - SHOULD keep the shared module free of domain concepts — it holds `EntityId` and `Url`, not `UserId` and `OrderTotal`, unless those carry constraints of their own.
 
@@ -69,7 +69,7 @@ const wrong: Timestamp = 0; // rejected: 0 is not branded
 
 **Guidelines:**
 
-- MUST declare a brand once in the shared primitives module, so one nominal type exists per concept rather than one per import site.
+- MUST declare a primitive brand once in the shared primitives module. When an existing domain contract delegates recognition to an injected catalog, production and fixture catalogs can use its single domain-owned brand declaration.
 - MUST obtain a branded value through a parse; a cast to the branded type defeats the entire mechanism.
 - MUST choose the brand direction deliberately on a schema whose input and output differ, rather than accepting the output-only default by omission.
 - MUST NOT rely on a brand for a runtime guarantee — it has no runtime representation and survives no serialization boundary.
@@ -113,6 +113,56 @@ export const GameSessionCreateInput = GameSession.omit({
 - MUST re-check a derivation against the base when the base gains a field, since `.omit` and `.pick` express intent about a shape that has changed.
 - SHOULD reuse a single field's schema through `.shape.field` rather than repeating its constraints in a second object.
 - SHOULD prefer `.safeExtend` when overriding an existing key, so an unsound override fails at the definition rather than at a parse.
+
+## Closed Test Fixtures
+
+Choose the schema by the claim the test makes. Consider a preference that stores IDs accepted by an injected model catalog. The preference stores a recognized ID. Its production adapter checks membership in the real catalog. Both can parse through the same brand declaration.
+
+```ts
+// Shared recognition contract
+export function recognizedId<S extends z.ZodEnum<Record<string, string>>>(
+  ids: S,
+) {
+  return ids.brand<"RecognizedId">();
+}
+export type RecognizedId = z.output<ReturnType<typeof recognizedId>>;
+
+// Production catalog boundary
+export const CatalogId = recognizedId(z.enum(["alpha", "beta", "gamma"]));
+export type CatalogId = z.output<typeof CatalogId>;
+```
+
+A fixture that needs _real_ IDs can narrow the production schema. Keep its additional restriction local and run the production checks and transforms on every input. The fixture continues to admit only the two selected values when the production catalog grows.
+
+```ts
+const fixtureId = CatalogId.refine((id) => id === "alpha" || id === "beta");
+const alpha: CatalogId = fixtureId.parse("alpha");
+fixtureId.safeParse("gamma").success; // false
+const saved = JSON.stringify(CatalogId.parse("gamma"));
+const restored: CatalogId = CatalogId.parse(JSON.parse(saved)); // "gamma"
+CatalogId.safeParse("model-a").success; // false
+```
+
+When the caller supplies the catalog, a preference test can choose its own two entries. Its private enum validates membership in the injected catalog. The preference can then exercise its policy for ordering and deduplicating recognized IDs.
+
+```ts
+const localId = recognizedId(z.enum(["model-a", "model-b"]));
+const recognize = (raw: unknown): RecognizedId | null => {
+  const result = localId.safeParse(raw);
+  return result.success ? result.data : null;
+};
+
+const stored = ["model-b", "unknown", "model-b", "model-a"];
+expect(readSelection(stored, recognize)).toEqual(["model-b", "model-a"]);
+```
+
+Unit-testing fixture practices govern the choice of malformed inputs for rejection tests. [Testing Schemas](./testing-schemas.md#fixtures-are-input) covers their Zod input types.
+
+**Guidelines:**
+
+- SHOULD keep a closed fixture schema with the spec or builder that parses it. Export the builder when its callers need parsed values.
+- MUST derive a fixture for a real shared boundary from its production schema or parse through that schema, preserving its checks, transforms, and output identity.
+- SHOULD use a separate closed vocabulary only when the consumer delegates membership to the supplied recognizer. Compose it with any shared primitive constraints and the domain's existing brand.
 
 ## Keeping Construction Out of the Hot Path
 

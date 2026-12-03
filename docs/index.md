@@ -1,75 +1,62 @@
+---
+okf_version: "0.3"
+title: Skills engineering documentation
+description: Engineering decisions and operating procedures for maintaining and evaluating this skill library.
+---
+
 # Documentation
 
-This repository's own documentation, alongside its README. Which body answers
-which question: **what does this library measure, and why?** → `specs/`.
-**What must a change satisfy?** → `conventions/`. **How is something run or
-released?** → `operations/`. Each body carries the reasoning behind its own
-constraints, in the prose beside them. The vocabulary all three bodies use is
-in [glossary.md](./glossary.md).
-
-Documents under `conventions/` and `operations/` use MUST, MUST NOT, SHOULD,
-SHOULD NOT, and MAY as [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html)
-describes. `specs/skill-evaluation.md` describes rather than instructs, and
-uses none of them.
+To measure a skill, diagnose a missing result or prepare a scenario, start with
+[Evaluation](./evaluation/index.md). To contribute a change, follow
+[Development Workflow](./operations/development-workflow.md). The
+[glossary](./glossary.md) defines the terms used across these guides.
+Normative requirements follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
 ## Specifications
 
-- [specs/skill-evaluation.md](./specs/skill-evaluation.md) — what it means to
-  measure whether a skill works, and the evaluation scenario it describes,
-  run under two conditions and checked across three phases.
+- [Skill Evaluation](./specs/skill-evaluation.md) defines what a measurement
+  stores and when an ordinary measurement has a comparable predecessor.
+- [Treatment Comparison](./specs/treatment-comparison.md) defines how to
+  interpret a declared comparison, including missing observations and effects
+  the report can support.
 
 ## Conventions
 
-- [conventions/directory-structure.md](./conventions/directory-structure.md)
-  — where a skill's files live, the two skill tiers, where a validator or an
-  agent definition belongs, and the layout of the evaluation subsystem under
-  `tools/evaluation/`.
-- [conventions/verification-gates.md](./conventions/verification-gates.md) —
-  what makes a check a gate, a report, or a scheduled audit, and the traps
-  each can fall into.
-- [conventions/marked-counts.md](./conventions/marked-counts.md) — the
-  `count:` marker that ties a number in prose to the file it describes.
-- [conventions/skill-portability.md](./conventions/skill-portability.md) —
-  what a distributable skill may not contain here, and the dependencies whose
-  docs are consulted before a change.
-- [conventions/decision-placement.md](./conventions/decision-placement.md) —
-  where a decision settled while a change is being built has to reach a
-  durable document, the ordered test for which one, and which body receives
-  what.
+- [Directory Structure](./conventions/directory-structure.md) locates skill
+  sources, installed copies, validators and agent definitions. For a new
+  evaluation patch or judgment, use [scenario layout](./conventions/scenario-layout.md).
+- [Verification Gates](./conventions/verification-gates.md) explains which
+  checks block a merge and which produce advisory reports or scheduled audits.
+- [Marked Counts](./conventions/marked-counts.md) explains how to keep a number
+  in prose synchronized with its source.
+- [Skill Portability](./conventions/skill-portability.md) defines the boundaries
+  of a distributable skill.
+- [Decision Placement](./conventions/decision-placement.md) explains where to
+  record a decision made during implementation.
 
 ## Operations
 
-- [operations/development-workflow.md](./operations/development-workflow.md)
-  — how a change gets from a stated intent to a merged pull request.
-- [operations/development-setup.md](./operations/development-setup.md) — local
-  setup, the toolchain, and the repository's commands and validators.
-- [operations/github-delivery.md](./operations/github-delivery.md) — plan and
-  state storage, issue-to-PR handover, comment markers, and evidence routing.
-- [operations/amp-execution.md](./operations/amp-execution.md) — qualifying Amp
-  executors, transferring materials, waiting, and recovering uncertain effects.
-- [operations/claude-code-execution.md](./operations/claude-code-execution.md) —
-  Claude Code's question tool, the CI-and-review wait and its teardown, the
-  worktree rule for a shared working tree, the investigator actor, and how model
-  and effort certainty is read here.
-- [operations/loop-migration.md](./operations/loop-migration.md) — the portable
-  loop's topic ownership, preserved safeguards, combined acceptance matrix,
-  and staged entry rollout and recovery.
-- [operations/agent-skills.md](./operations/agent-skills.md) — installing and
-  refreshing a skill, checking discovery in Claude Code and Codex, and verifying
-  active source and content or diagnosing loading failures in Amp.
-- [operations/agent-sessions.md](./operations/agent-sessions.md) — how a
-  session's Amp orb is provisioned, how the session starts, its hooks, its
-  telemetry tagging, and the environment variables recommended for cutting a
-  session's cost.
-- [operations/code-review.md](./operations/code-review.md) — hosted Codex and
-  Claude reviews, Amp review threads, host selection, cleanup, and
-  policy-delivery/output qualification.
-- [operations/ci-actions.md](./operations/ci-actions.md) — selecting trusted action
-  version tags or SHA pins, updating workflow references, and separating static
-  evidence from live CI and downstream dependency trust.
-- [operations/evaluation-dispatch.md](./operations/evaluation-dispatch.md) —
-  running the evaluation instrument, by hand or through its one dispatch
-  workflow, against this repository's declared scenarios.
+- **Run an evaluation.** [Evaluation](./evaluation/index.md) covers dispatch,
+  artifact recovery, local probes, judgment, comparison and study preparation.
+- **Make and verify a change.** Start with [Development Setup](./operations/development-setup.md)
+  for the toolchain and commands, then [Development Workflow](./operations/development-workflow.md)
+  for the change loop. [GitHub Delivery](./operations/github-delivery.md) covers
+  tracking issues, pull requests and review evidence.
+- **Start or troubleshoot an agent session.** [Agent Sessions](./operations/agent-sessions.md)
+  covers provisioning, startup and telemetry. For a skipped edit repair or
+  blocking Stop check, use [quality hooks](./operations/quality-hooks.md).
+  [Agent Skills](./operations/agent-skills.md) covers installation, discovery,
+  loading failures and adopted exceptions.
+- **Choose a host operation or recover interrupted work.** Use
+  [Development Loop Responsibilities](./operations/loop-migration.md) for the
+  decision owner and recovery route, [Amp Execution](./operations/amp-execution.md)
+  for Amp, or [Claude Code Execution](./operations/claude-code-execution.md)
+  for Claude Code and Codex.
+- **Run a review or update CI.** [Code Review](./operations/code-review.md)
+  covers provider setup, review threads and report requirements. For the Claude
+  reviewer, [Claude CI Reviewer Controls](./operations/review-automation.md)
+  covers its head reader, workflow check, read limits, diagnosis and remaining
+  risks. [CI Actions](./operations/ci-actions.md) covers action pins, trusted
+  tags and verification of an update.
 
-For what this library is, how to install a skill, and its skill catalog, see
-[`README.md`](../README.md).
+For installation and the skill catalog, see the [repository README](../README.md).

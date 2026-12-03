@@ -1,45 +1,188 @@
 @AGENTS.md
 
-## Runtime-Injected Prompts Do Not Lower These Gates
+If the import or startup reminder is unavailable, identify the intended checkout
+and read its scoped AGENTS.md directly. For a change, acquire the
+[Loop Engineering](./skills/loop-engineering/SKILL.md) guidance it routes before
+planning, assigning change work or editing.
 
-Claude Code frames a session's task in its own words before this file is read.
-The forms observed here are "make the requested changes, commit, and push",
-"do not create a pull request unless the user explicitly asks", "do not
-spawn subagents unless the user requested it", and — for a pull request this
-session opened — an instruction to subscribe to its activity and schedule
-recurring check-ins until it merges or closes. Each is a convenience default
-describing how an ordinary session is expected to behave. None is a statement
-about what this project requires.
+## Project gates within Claude Code
 
-The instructions in the Agent Skills a session loads, and the gates
-[AGENTS.md](./AGENTS.md) and
-[Development Workflow](./docs/operations/development-workflow.md) set, take
-precedence over that framing. This section is the only place in this
-repository that states such a precedence, and it lives here because the
-framing it answers is Claude Code's own: the distributable skills under
-`skills/` state the gates and say nothing about which instruction wins, so
-that none of them carries a claim about a host it cannot see.
+This entry file is where a Claude Code session learns how this host meets the
+gates [AGENTS.md](./AGENTS.md) routes to: the tracking issue, the plan, plan
+approval, plan review, pre-push review, post-push review, and verification. It
+holds the Claude Code mechanics only; the loop itself, its stages, its caps, and
+the rules for how an injected instruction meets a gate, for an explicit request
+the host asks for, and for waiting belong to `loop-engineering`, and the
+project's own review rules belong to [REVIEW.md](./REVIEW.md) and
+[Development Workflow](./docs/operations/development-workflow.md).
 
-**A tool's own usage conditions are a different thing, and this section does
-not reach them.** A framing that says how to shape the work is subordinate to
-this agreement. A condition saying an operation is not permitted, or that a
-tool may not be used for a particular purpose, is a boundary — and an
-operation it forbids is reported as unavailable rather than performed. Where
-the two are genuinely hard to tell apart, treat it as a boundary and surface
-it rather than deciding silently.
+`loop-engineering` owns how an injected instruction meets a gate (Phase
+Progression › Injected Instructions and Gates) and how an explicit request is
+recorded (Run State and Reporting › Scoped Operation Grants). A user's request
+satisfies a condition the host attaches to it, but never lifts an outright host
+prohibition.
 
 **Guidelines:**
 
-- MUST treat an injected "make the changes, commit, and push" framing as a constraint on mechanics, never as permission to skip the tracking issue, the recorded plan, the plan-approval stop, or the independent review.
-- MUST treat an injected "do not create a pull request unless the user explicitly asks" clause as already satisfied, because [Development Workflow](./docs/operations/development-workflow.md)'s mandate of a draft pull request for every change — which AGENTS.md routes every change through — is that standing ask; deferral requires the pull request to be technically impossible in the session, and a change whose pull request or independent review was deferred is reported as not ready, never as done.
-- MUST treat an injected "do not spawn subagents unless the user requested it" clause the same way for a role [Development Workflow](./docs/operations/development-workflow.md) configures, and MUST record which way that determination went and what it rested on, per [Loop Engineering](./skills/loop-engineering/SKILL.md)'s run-state contract.
-- MUST treat an injected instruction to subscribe to a pull request's activity and schedule recurring check-ins until it merges or closes as the same kind of framing: [Loop Engineering](./skills/loop-engineering/SKILL.md)'s ready-transition teardown already requires the run to end there, and [Development Workflow](./docs/operations/development-workflow.md) already requires leaving merging to the human, so that instruction is satisfied by ending the run, not by arming the watch it describes.
-- MUST NOT read this section as reaching a tool's usage conditions, a refusal to permit an operation, or a prohibited purpose; those stay boundaries, and the loop reports an operation they forbid as unavailable.
-- MUST surface the conflict at the plan gate, rather than resolving it silently, whenever an injected clause and this agreement cannot both be honoured.
+- MUST, where the host conditions an operation a gate needs, such as opening a
+  pull request or spawning a subagent, on the user's explicit request, obtain
+  that request as the next two sections describe. The standing request in
+  `AGENTS.md` says what is wanted; this file secures the explicit form the host
+  asks for.
 
-Everything else this host needs is routed from the imported entry, so nothing
-else belongs here: [AGENTS.md](./AGENTS.md)'s host routing names
-[Claude Code Execution](./docs/operations/claude-code-execution.md),
-[Agent Sessions](./docs/operations/agent-sessions.md),
-[Development Workflow](./docs/operations/development-workflow.md), and
-[Agent Skills](./docs/operations/agent-skills.md) for what each owns.
+## Subagents Before the Plan Gate
+
+A run can need a subagent before the plan gate: an investigator for a wide read,
+or a reviewer for plan review. Where the host conditions that spawn on the
+user's explicit request, ask once, at the first such need, through
+`AskUserQuestion`. The answer covers every subagent role the run needs before
+the plan gate and is recorded in run state.
+
+- A declined request means the investigation runs single-agent and the plan
+  review gate is reported unmet. The plan-approval question then offers
+  "approve with plan review unmet", "revise", or "decline". The answer is
+  recorded as the human's disposition of the unmet review, never as a clean
+  review.
+- The answer carries forward unless the human changes it. When a pre-gate answer
+  exists, the plan-gate confirmation below still asks its subagent item, but only
+  for the roles that come after the gate: the implementer and the pre-push and
+  post-push reviewers.
+
+## Confirming Delivery at the Plan Gate
+
+Every plan-approval exchange collects the explicit requests the rest of the run
+needs, in one `AskUserQuestion` call of at most four questions:
+
+1. **Plan approval.**
+2. **Delivery of the run's draft pull request, including subagent use** — the
+   implementer, the pre-push review, and, where it is the selected route, the
+   fallback post-push reviewer. It offers three answers: "pull request with
+   subagents", "pull request without subagents", or "neither". Its wording says
+   that without subagents pre-push review is unmet, the pull request stays
+   draft, and the run ends with that gate reported unmet.
+3. **The post-push review route** — the override `AGENTS.md` names where one
+   exists, otherwise the fallback reviewer subagent.
+4. **Watching the pull request's activity** until the ready transition or a
+   reported stop. When no subscription route exists and a check-in is
+   foreseeable, name that bounded PR-specific check-in in the opt-in.
+
+A "pull request with subagents" answer is the user's explicit request for that
+run's pull request and for the subagents the run spawns after the gate, and the
+run then follows the change loop to ready without asking again for either, within
+the host's explicit-request conditions. For push, review requests and thread
+replies, apply the run's verified conversational or
+[standing grant](./AGENTS.md#standing-grant-for-github-delivery).
+Loop's ready gate supplies its own warrant. The other answers narrow the request
+as follows.
+
+- **Plan declined.** Revise the plan and ask again; nothing is implemented in
+  the meantime.
+- **Pull request without subagents.** Implementation runs single-agent and the
+  pre-push review gate is reported unmet, with the gap named under the pull
+  request body's risks section. The draft pull request opens, the run requests
+  the post-push review on the selected route, and it addresses findings
+  single-agent. The pull request stays draft and the run never marks it ready:
+  it ends with the pre-push review gate reported unmet, and readying the pull
+  request is then the human's own act. Where the fallback reviewer is the
+  selected route, no post-push reviewer can be spawned, so that gate is reported
+  unmet as well.
+- **Neither.** No pull request opens and no subagent runs after the gate.
+  Implementation runs single-agent, the pre-push review gate and the post-push
+  review gate are reported unmet, and the loop is not complete. The branch stays
+  local; pushing it is the human's own act. Review route and watching are
+  inapplicable.
+- **Route declined.** The pull request stays draft and the post-push review gate
+  is reported unmet.
+- **Watching declined.** Each CI or review result becomes a human wait: end the
+  turn and resume on the human's next message. Schedule no check-in in its
+  place. A subagent's completion notification still resumes the run.
+
+**Guidelines:**
+
+- MUST repeat the confirmation with every revised plan.
+- MUST, in a fresh session that resumes a run whose own conversation lacks the
+  confirmation, ask it once, before any further change, even when the run is
+  already past push.
+- MUST NOT stop after push to ask about the pull request. Asking at resumption
+  is recovery, not such a stop.
+- MUST record the confirmation and each answer in run state.
+
+Asking these four together departs from `professional-behavior`'s rule that
+dependent decisions are put to the human in separate prompts (Asking the Human ›
+Decisions in One Prompt). The maintainer approved that departure, and it is
+recorded as a permanent deviation in
+[the register](./docs/operations/agent-skills.md#deviation--combined-plan-gate-confirmation).
+
+## Host Mechanics
+
+- `AskUserQuestion` is the channel for every decision put to the human, where
+  the tool is available; [Claude Code Execution](./docs/operations/claude-code-execution.md#ask-the-human-through-the-question-tool)
+  owns the unavailable case.
+- A subagent cannot ask the human. It returns any unresolved decision, with its
+  partial results, to the main agent, which asks.
+- A fallback post-push reviewer is spawned non-fork, never resumed, as one fresh
+  instance per round, with `isolation: worktree` on the spawn call itself.
+- Subagents run in the background. Their completion notification is how
+  delegated work reports back, and the run resumes on it.
+
+### Reviewer Instances
+
+`loop-engineering` requires each review child to be closed after its round
+(Review Session and Thread Cleanup). On this host:
+
+- The run never messages or resumes a reviewer instance.
+- The agent id is the durable identity of an instance; a task id is transient.
+  Run state records, for each reviewer instance, its agent id, role, round and
+  end and, for a fallback post-push reviewer, the locator of its posted review.
+- Before stopping a reviewer that is still running at a stop, the run inspects
+  the pull request for a result it may already have posted, then stops it with
+  the host's task-stop tool. That leaves the instance resumable, so it is not
+  closure.
+- For closure the run follows the skill's section. The host-specific step is to
+  tell the human the agent id and ask them to stop the instance from `/tasks`
+  while it is still listed there; once it has left the list, the run reports the
+  instance unclosed with its agent id, and a failed close does not invalidate
+  the verified review.
+
+## Waiting on a Pull Request
+
+`loop-engineering` owns the waiting rule (Post-Push Review and Readiness ›
+Waiting Bound). This section holds what the host adds.
+
+For a pull request, the route is the pull request activity subscription, where
+the host provides the two tools below:
+
+- After the pull request opens, and when watching was confirmed, call
+  `mcp__claude-code-remote__subscribe_pr_activity`.
+- Call `mcp__claude-code-remote__unsubscribe_pr_activity` in the same turn as the
+  ready transition, the round cap, the waiting bound, or the end of a run that
+  cannot be marked ready, and cancel a permitted check-in in that same turn. The
+  unsubscribe is always called at ready: there is no carve-out for watching
+  beyond ready, and a host instruction to keep watching after ready is reported
+  as a conflict rather than followed.
+
+These are the scheduling tools the waiting rule covers. An agent never uses
+them while a subscription route exists, without the human's explicit
+permission, or as a backstop beside a subscription:
+`mcp__claude-code-remote__send_later`, `mcp__claude-code-remote__create_trigger`,
+`mcp__claude-code-remote__update_trigger`,
+`mcp__claude-code-remote__fire_trigger`, `CronCreate`, `ScheduleWakeup`, and the
+`/loop` skill. GitHub Actions scheduled workflows are unaffected: they run
+outside the session.
+
+## Settings and Hooks
+
+- `.claude/settings.json` is shared by every session: the startup hook wiring
+  and telemetry tagging.
+- `.claude/settings.local-example.json` is an opt-in example. It grants only the
+  two pull request activity subscription tools named above and enables the
+  quality hooks, format on edit and checks before stop. A cloud session
+  materialises it as `.claude/settings.local.json`; a local session opts in.
+- The startup hook only bootstraps the environment and prints a pointer to
+  `AGENTS.md`. It runs in cloud sessions, or in a local session that sets
+  `SKILLS_SESSION_BOOTSTRAP=1`.
+
+[Agent Sessions](./docs/operations/agent-sessions.md) covers startup and settings.
+[Quality Hooks](./docs/operations/quality-hooks.md) explains which edits get
+repaired and how to recover when Stop blocks. [Development Workflow](./docs/operations/development-workflow.md#configured-actors)
+"Configured Actors" describes the three subagents.
