@@ -217,9 +217,10 @@ Use the following destinations after resolving the target under GitHub Operation
 | Current run state                         | Issue before PR creation; PR afterward                                            |
 | Substantive deferred pre-push handoff     | Marked PR comment; locators in the state block                                    |
 | Acceptance criteria and their status      | PR **Acceptance criteria**, quoted verbatim, naming the plan revision             |
+| Required local results CI does not cover  | PR **Acceptance criteria**, with the check, result and tested revision            |
 | Manual checks and before/after visuals    | PR **Acceptance criteria**, beside the criteria they bear on                      |
 | Skipped required checks and residual risk | PR **Risks and breaking changes**                                                 |
-| Verification commands and their outcomes  | The session report; the state block keeps the evidence locators                   |
+| Full verification report                  | Session report, with evidence locators in the state block                         |
 | Hosted post-push review request           | Dedicated marked PR comment carrying the selected trigger phrase and nothing else |
 | Amp post-push review request              | Fresh review child thread; direct PR post and thread closure under Code Review    |
 | Fix evidence and finding reply            | The finding's PR review thread                                                    |
