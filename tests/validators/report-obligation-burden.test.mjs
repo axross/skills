@@ -658,7 +658,7 @@ describe("report-obligation-burden.mjs", () => {
       // so floor tokens rise and floor obligations do not. `code-maintainability`
       // is outside the mandated set.
       // totals: 30,990 floor bytes and 326,669 ceiling bytes.
-      // #826 adds two turn-output rules in the asking-the-human reference.
+      // The asking-the-human reference adds two turn-output rules.
       // The reporter now measures 327,355 ceiling bytes.
 
       expect.soft(totals.floorObligations).toBe(22);
