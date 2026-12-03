@@ -121,6 +121,7 @@ See [pull-request-descriptions.md](./references/pull-request-descriptions.md) fo
 - what a pull request body contains, and why the "why" leads
 - reproducing the repository's pull request template in an API-authored body
 - issue linking, the body's diff-verifiable and designated out-of-tree criteria with evidence links, risk disclosure, and reviewer guidance
+- reporting a required local result when CI excludes the changed paths, including after a new push
 - keeping the description current across review rounds
 
 ## Topic-Specific Skills

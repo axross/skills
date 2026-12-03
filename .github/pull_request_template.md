@@ -52,12 +52,13 @@ Reviewers work from this section alone; they are not expected to open the
 issue. Do not restate a criterion in your own words — a softened criterion is
 invisible to someone who cannot compare it against the original.
 
-Put manual checks and before/after screenshots or recordings here too, beside
-the criteria they bear on.
-
-Do NOT list the commands you ran and what they printed. The repository's
-checks report that independently, and the session report is where that
-belongs.
+when a required check ran locally and CI excludes the changed paths or
+otherwise lacks coverage, give the command or manual procedure, result and tested
+commit (or a durable link identifying it) here. place evidence beside the
+criterion it supports, including screenshots or recordings where relevant.
+a local check adds no criterion or designation. omit transcripts and duplicate
+green CI results. preserve pending, failed or unknown CI status. after a push,
+obtain evidence for the new revision before claiming it is verified.
 
 Keep this section even when no criterion can be settled from the diff, saying
 so here instead of deleting it — reviewers otherwise cannot tell "nothing a
