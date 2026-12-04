@@ -16,7 +16,7 @@ Sentry offers feedback collection in three shapes, and they are not interchangea
 
 **Guidelines:**
 
-- MUST wrap the root component before relying on the native form or its shake gesture; neither works without it.
+- MUST use the native form or shake gesture only when feedback and the required root wrapper’s instrumentation both fit the current policy.
 - SHOULD build a custom interface rather than restyling a built-in widget past what its options express.
 - MUST hold a feedback surface to the same accessibility standard as the rest of the product; a third-party widget is not exempt.
 
@@ -28,7 +28,7 @@ The link is the event identifier returned when the error was captured. An error 
 
 **Guidelines:**
 
-- MUST pass the originating event identifier when feedback is collected in response to a specific failure.
+- MUST link feedback to an originating event only when both the capture and the link are permitted.
 - SHOULD offer feedback from an error boundary's fallback, where the identifier is already available and the person is already looking at a failure.
 - SHOULD NOT prompt for feedback on a failure the application recovered from silently; it asks the person to explain something they did not see.
 

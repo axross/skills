@@ -27,6 +27,8 @@ An observation, its proposed cause, and its proposed remedy can have different e
 
 > **Unsupported finding:** The reviewer says a handler permits unauthorized writes. Trace its callers and exercise the shared middleware; the request is rejected before the handler runs. Present that evidence for the permitted disposition rather than adding a redundant guard or silently dropping the finding.
 
+> A maintainer asks, “Why did you leave final closure to me?” Read the approved clause and the human's actual instruction. If the agent wrote “the maintainer closes the issue,” say who introduced that clause and that the approved text reserves closure to the maintainer. If the text only says “keep the issue open until all slices land,” explain that the agent inferred a human-only role the text never assigned. Correct the account in either case. The question supplies no instruction to close or reopen the issue.
+
 ## Keep Assessment Separate from Authority
 
 Deciding that a suggestion is unsupported is not the same as having authority to dismiss the finding. When responding to a review finding, the project's change-loop or review-disposition practices own that authority and any reapproval. Where none exist, uncertainty triage still owns unresolved human decisions; this reference supplies no self-approval shortcut.

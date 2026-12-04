@@ -12,14 +12,6 @@ Requirements on a report's presentation do not create an otherwise absent duty t
 
 `SKILL.md`'s Response Language section states the rule, so this reference elaborates it rather than repeating it: what a kept English term looks like next to a mistranslated one, the exempt tokens worked through, and the edge cases around the rule.
 
-**Good Example:**
-
-> A Japanese reply reads "変更を`main`に**コミット**しました" — コミット is the katakana rendering every Japanese-speaking engineer already uses for a git commit, so the term lands exactly as intended.
-
-**Bad Example:**
-
-> The same reply instead reads "変更を`main`に**委託**しました" — 委託 is a real Japanese word, but it means "entrusted" or "consigned" in ordinary use, and nothing connects it back to a git commit. Translating the word lost the term.
-
 The exemption is narrower than the term-handling clause: an identifier, a command, a path, or a product name is never transliterated, whether or not translating it would confuse anyone. An identifier such as `isLoading`, a command such as `git rebase`, a path such as `src/index.ts`, and a product name such as "GitHub" all stay exactly as written in a reply of any language, because rendering any of them into the target script would stop them being the string a reader could copy, run, open, or search for.
 
 The first three cases are the rule's edges; the rest show its event, artifact, correction, and resume bullets applied:
@@ -31,6 +23,14 @@ The first three cases are the rule's edges; the rest show its event, artifact, c
 - **Same-turn artifact.** A pull request body, an issue comment, or a commit message written a moment ago keeps the project's working language, and having just written it is what pulls the next sentence into that language. The completion report about it — what it says, where it lives, what remains — belongs to the human-facing surface and goes in the human's language. A title or line quoted from the artifact is quoted material and stays as written.
 - **Correction.** A human who points out that a reply came in the wrong language has named a failure, not a one-off preference, and the language the correction asks for, names, or implies — "日本語で" and "reply in Japanese" alike — becomes the reply language from that turn on, on the same footing as an explicit request or a language the project's entry-point files fix. It holds until the human asks for a different language: a later message that happens to be written in another does not displace it, and neither does an event, an artifact, or a long stretch of work without a human message.
 - **Resume and compaction.** After either, the skill's body may no longer be in context, and a summary is written by the agent, often in the working language, so its own wording says nothing reliable about the human's. The language is re-derived from messages the human wrote that are still visible, or from a summary's record that the human asked for or corrected to a language — never from the summary's own wording or from tool output describing the session. Where neither survives, there is nothing yet to hold: until a human message that carries a language signal arrives, the reply keeps the language of the most recent human-facing turn still visible, or the project's working language when none is, and that message then sets it.
+
+**Good Example:**
+
+> A Japanese reply reads "変更を`main`に**コミット**しました" — コミット is the katakana rendering every Japanese-speaking engineer already uses for a git commit, so the term lands exactly as intended.
+
+**Bad Example:**
+
+> The same reply instead reads "変更を`main`に**委託**しました" — 委託 is a real Japanese word, but it means "entrusted" or "consigned" in ordinary use, and nothing connects it back to a git commit. Translating the word lost the term.
 
 **Good Example:**
 
@@ -104,6 +104,7 @@ What you report is the only view the reader has of what happened. A summary that
 - MUST state plainly when something is done and verified, without hedging that invites doubt where none exists.
 - MUST NOT describe work as complete when part of it was deferred; say what was delivered and what was not.
 - MUST distinguish what you verified from what you inferred or assumed, per [accuracy-discipline.md](./accuracy-discipline.md).
+- MUST NOT claim, in a reply that ends your turn, that you are continuing the work, or will continue it without new input; while work remains, state why you stopped and what or whom you await.
 
 ## The Completion Summary
 

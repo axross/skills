@@ -8,9 +8,9 @@ user-invocable: false
 
 Use this capability whenever you write, review, or refactor the styles of a React component — a CSS Module, a Unistyles stylesheet, a theme file, or the global styles beneath them. It owns **implementation mechanics**: which properties belong to a component and which belong to its consumer, what shape the design tokens take and how they are consumed, how a surface adapts to viewport, container, pointer type, colour gamut and motion preference, and in what order the properties are written.
 
-It does **not** own design rationale. Visual hierarchy, contrast targets, what a colour means, how much motion is tasteful, whether a state reads as interactive — those belong to a high-fidelity UI design capability. Where a rule here has a design counterpart, this skill states the mechanic and points at that capability rather than restating its reasoning.
+It does **not** own design rationale. Visual hierarchy, contrast targets, what a colour means, how much motion is tasteful, whether a state reads as interactive, and when an off-scale length may be admitted as approved local geometry — those belong to a high-fidelity UI design capability. Where a rule here has a design counterpart, this skill states the mechanic and points at that capability rather than restating its reasoning.
 
-This skill is self-contained and prescribes token **shapes**, never token **values**. The palette, the ramp, the type scale, and the spacing steps are the host project's. Semantic tokens are the default; a missing role calls for a token, not an arbitrary literal. [Snapping to the Scale](./references/theming.md#snapping-to-the-scale) distinguishes permitted literal categories from approval-dependent local geometry.
+This skill is self-contained and prescribes token **shapes**, never token **values**. The palette, the ramp, the type scale, and the spacing steps are the host project's. Semantic tokens are the default; a missing role calls for a token, not an arbitrary literal. [Snapping to the Scale](./references/theming.md#snapping-to-the-scale) distinguishes permitted literal categories from approved local geometry.
 
 **Platform adapters.** Two references are conditional, not universal:
 
@@ -27,6 +27,7 @@ See [style-composition.md](./references/style-composition.md) for:
 
 - separating contextual consumer placement from intrinsic defaults, internal coordinates, structural/state paint order, overlay-host geometry and neutral root resets
 - accepting and merging an incoming `className` or `style`, binding-preserving Unistyles arrays, and effective consumer control when internal animation conflicts
+- keeping a mounted but hidden pane from receiving touch input on mobile native whatever `pointerEvents` a caller passes as a style key or a prop, through a component-owned guard entry placed after the consumer's `style` that contributes `pointerEvents` only while the pane is hidden
 - deciding when a consumer overrides a child's styles rather than the child growing a prop
 - pairing one style module per component, and sharing a component instead of sharing a stylesheet
 - sizing a child from its parent, and the "appearance here, size there" split
@@ -41,7 +42,7 @@ See [theming.md](./references/theming.md) for:
 - separating web content-language and independent writing-direction metadata on the document and text runs from theme font selection
 - px-keyed spacing steps, named radius and border-width tiers, and a platform-defined native hairline constant rather than a stylesheet-creation API
 - duration and role-named easing tokens
-- writing a literal colour, spacing, radius, border-width, type, duration, or easing value — nearest-step snapping, unconditional literal categories, and approval-dependent local geometry
+- writing a literal colour, spacing, radius, border-width, type, duration, or easing value — nearest-step snapping, unconditional literal categories, and approved local geometry, including how a component-scoped custom property carries it
 - reading a token outside a stylesheet — icon colour and size, navigator options, animated values
 
 ## Colour and Gamut
@@ -62,7 +63,7 @@ See [fluid-and-responsive.md](./references/fluid-and-responsive.md) for:
 - choosing between viewport units and container units, and why root-level tokens force the viewport
 - tiering a surface against its own container rather than the viewport, and propagating the tier to descendants
 - declaring breakpoints, and what belongs at a breakpoint versus in proportional sizing
-- measuring a parent on mobile native and feeding the measurement into a style
+- measuring the space a parent gives a native component, handling the first layout and preserving caller overrides
 
 ## Adaptive Styling
 
@@ -91,7 +92,7 @@ See [style-property-order.md](./references/style-property-order.md) for:
 
 - writing or reviewing the property group order inside a single style block
 - where custom properties, nested at-rules, and pseudo-selector blocks sit
-- writing or reviewing composed-style order — base, variant, state, animated, consumer — without mistaking array order for Reanimated precedence
+- writing or reviewing composed-style order — base, variant, state, animated, consumer, then the state-owned guard entry that follows the consumer and contributes `pointerEvents` only while its state holds — without mistaking array order for Reanimated precedence
 
 ## Global Styles
 
@@ -121,11 +122,11 @@ See [unistyles.md](./references/unistyles.md) for:
 - writing a Unistyles `StyleSheet.create` call versus a narrowly justified React Native constants-only token read
 - configuring native System adaptation versus explicit Light/Dark selection, mutually exclusive adaptive/initial settings, and product-owned fallback policy
 - safe-area-aware styling with the mini runtime
-- choosing between variants and dynamic functions
+- using variants for closed options and either dynamic entries or separately composed values for open runtime inputs
 - resolving simultaneous state facts that compete for one style property
 - checking native/web merge parity when native styles are shared on web
 - verifying combinations and exits with real variants rather than the supplied mock that strips variants
-- parent-size-aware styling from a measured layout
+- checking a measured style across a mounted theme switch, first use after a switch, remeasurement and caller overrides
 - reading the theme outside a stylesheet
 - platform-forked style files, and the navigation-cloning caveat that silently drops styles
 

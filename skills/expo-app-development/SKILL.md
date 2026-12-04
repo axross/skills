@@ -22,7 +22,7 @@ See [project-layout.md](./references/project-layout.md) for:
 
 - choosing a source root, and keeping configuration files outside it
 - organizing by domain with per-kind subdirectories, and the by-kind top level to avoid
-- separating the `common/` and `core/` cross-cutting tiers, and when a module earns a place in `common/`
+- separating the `common/` and `core/` cross-cutting tiers, when a module earns a place in `common/`, and when a declared design-system tier takes a UI component regardless of how many domains import it
 - declaring a path alias and mirroring it into the test runner's module mapper
 - forking a module per platform, and the extension-free base file a fork requires
 - pointing the package entry at a module that runs before the router
@@ -139,11 +139,11 @@ See [data-and-storage.md](./references/data-and-storage.md) for:
 
 See [observability-wiring.md](./references/observability-wiring.md) for:
 
-- installing an error tracker's config plugin and bundler wrapper
-- wrapping the root component so unhandled errors are captured
-- tagging events with a release and an environment the build can identify
+- checking a tracker plugin’s native startup and wiring Metro for permitted symbolication
+- gating entry, root-wrapper and router integrations while retaining the app's error boundary
+- applying permitted release, environment and update enrichment
 - keeping an upload token to build time, and out of the app
-- disabling reporting in development without deleting the wiring
+- exercising allowed reporting in development and production-like builds
 
 ## Development Builds
 

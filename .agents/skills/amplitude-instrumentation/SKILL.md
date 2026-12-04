@@ -4,7 +4,7 @@ description: Wiring or reviewing an Amplitude integration — the vendor layer, 
 user-invocable: false
 ---
 
-# Amplitude Analytics
+# Amplitude Instrumentation
 
 Use this capability whenever you wire Amplitude into an application, review an integration that already exists, or answer a question about how Amplitude behaves. It owns the **mechanism**: which package, what `init` takes, how identity resolves, what an operator does, what a limit costs when you cross it.
 
@@ -24,7 +24,7 @@ See [sdk-and-wrapper.md](./references/sdk-and-wrapper.md) for:
 
 - Choosing between the browser, unified, React Native, and server packages, and the script loader
 - Why one client per app, and the narrow case for a second named instance
-- What the project wrapper normalizes before Amplitude sees it
+- Normalizing events and observing `track(...).promise` when an optional submission can fail
 - Renamed surfaces that are ignored rather than rejected when you use the old key
 
 ## Initialization and Projects

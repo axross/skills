@@ -32,21 +32,25 @@ flowchart TD
   R4 --> S4[Product event - see Product Event Tracking]
 ```
 
-An unexpected failure is not on this flow because it is not one of these choices: report it to the error tracker (see Error Handling and Error Tracking), and let disciplined logging supply the breadcrumb trail that leads up to it.
+For an unexpected failure, use Error Handling to choose recovery and Error Tracking to decide whether the project permits a report or breadcrumb in the current consent state.
 
 ## Error Handling
 
 See [error-handling.md](./references/error-handling.md) for:
 
 - Where to place try-catch blocks and how errors propagate to the root call site
-- The caught-error decision flow — rethrow a control-flow signal, report an unexpected failure, then recover or rethrow
-- Reporting caught errors before an early return, redirect, or fallback path
+- Distinguishing a quiet optional default from corrupt required state and choosing who investigates
+- Wrapping a verified-safe cause or classifying a source-echoing parser or database error
+- Containing optional reporting failures, dropping unsafe records and surfacing incomplete diagnostic exports
+- Reporting eligible caught errors before an early return, redirect, or fallback path
 - Top-level error boundaries and writing actionable error messages
 
 ## Error Tracking
 
 See [error-tracking.md](./references/error-tracking.md) for:
 
+- Defining the collection contract for failure classes, payload fields, SDK health and consent transitions, including queues across restarts
+- Verifying local serialization, automatic capture and remote forwarding under granted, denied or unreadable consent
 - Integrating an error-reporting service behind one project wrapper or init/config file
 - Adding a capture call, and which failures are worth capturing versus ordinary control flow
 - Breadcrumbs, trace/replay sampling, and instrumentation boundaries

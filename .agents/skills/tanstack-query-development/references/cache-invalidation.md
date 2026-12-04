@@ -9,15 +9,18 @@ Invalidating marks matching entries stale and refetches the ones currently rende
 ```ts
 export function getCollectionCreateMutationOptions(scope: Scope) {
   return mutationOptions({
-    mutationKey: ["users", scope.userId, "collections", "create"],
+    mutationKey: [...collectionsPath(scope.userId), "#create"],
     mutationFn: (input: CollectionInput) => createCollection(scope, input),
     onSuccess: (_data, _variables, _onMutateResult, context) =>
       context.client.invalidateQueries({
         queryKey: getCollectionListQueryOptions(scope).queryKey,
+        exact: true,
       }),
   });
 }
 ```
+
+This example refreshes the unfiltered list. If the application also caches filtered or sorted lists, invalidate each variant whose results the write changes.
 
 Every write needs this considered. A mutation that changes server state and invalidates nothing leaves the UI showing data it just made wrong — the single most common defect in this layer, and one that looks like a caching bug rather than a missing call.
 
@@ -30,7 +33,7 @@ Every write needs this considered. A mutation that changes server state and inva
 
 ## Choosing the Scope
 
-Matching is by **prefix** by default: `["users", userId, "collections"]` invalidates the list, every filtered variant of it, and everything nested beneath — each item and its sub-resources.
+Matching is by **prefix** by default: `collectionsPath(userId)` invalidates the list, every filtered variant of it, and everything nested beneath — each item and its sub-resources.
 
 Three ways to narrow or widen:
 
@@ -103,7 +106,7 @@ Four `QueryClient` methods overlap enough to be picked wrongly. Each is specifie
 **Sign-out.** Clearing the session does not clear the cache. Entries stay resident until `gcTime` elapses — five minutes by default — so another account's data remains in memory after the user has signed out. With a tenancy root, one call removes exactly that tenant's entries; without one, `queryClient.clear()` is the blunt equivalent for a single-tenant app.
 
 ```ts
-queryClient.removeQueries({ queryKey: ["users", userId] });
+queryClient.removeQueries({ queryKey: userPath(userId) });
 ```
 
 **Guidelines:**

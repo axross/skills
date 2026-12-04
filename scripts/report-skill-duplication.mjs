@@ -2,12 +2,7 @@
 // report-skill-duplication.mjs — cross-skill rule duplication reporter for this
 // repository and no other.
 //
-// answers a question no per-skill check can: "which rule is stated in more than
-// one skill?" the skill-structure checks validate one skill directory at a time and are
-// host-agnostic — they have no view of a sibling skill, and should not grow one,
-// because they ship to projects whose skill trees are none of their business. so
-// the comparison lives here, beside report-obligation-burden.mjs, for the same
-// reason that one does: it reports on a tree rather than validating one.
+// compare obligation text across skills in this repository.
 //
 // this reports and never judges, and here the reason is stronger than a missing
 // threshold — it is that the defect is not decidable from the text at all.
@@ -25,11 +20,7 @@
 // candidates and leaves a human to adjudicate them by hand — a one-off scan
 // already found nine pairs that needed exactly that.
 //
-// the obligation definition is imported rather than re-implemented here. it
-// comes from guidelines.mjs, the same module check-skill-body.mjs reads for its
-// `guidelines:` failures and report-obligation-burden.mjs counts through, so
-// all three agree on what a rule is and a boundary fix reaches every reader at
-// once.
+// both repository reports use guidelines.mjs to identify obligation bullets.
 //
 // similarity is a place to look rather than a verdict. two rules are compared
 // as sets of content words: shared-words ÷ total-distinct-words, after
@@ -203,8 +194,7 @@ function contentTokens(rule, keyword) {
 
 /**
  * every RFC-2119 rule one skill states, across SKILL.md and every
- * references/*.md — the same file set check-skill-body.mjs scans, and for the same
- * reason: scripts/ and assets/ carry payload rather than rule-bearing text.
+ * references/*.md. scripts and assets carry the skill payload.
  *
  * @returns {Promise<Array<{ skill: string, at: string, rule: string, tokens: Set<string> }>>}
  */

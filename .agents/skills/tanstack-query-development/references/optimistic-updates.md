@@ -83,16 +83,16 @@ Without the `cancelQueries`, a refetch already in flight resolves after the opti
 When the mutation and the query live in different components, `useMutationState` reads pending mutations out of the cache by key:
 
 ```tsx
-const pending = useMutationState<string>({
+const pending = useMutationState({
   filters: {
-    mutationKey: ["users", userId, "todos", "create"],
+    mutationKey: getAddTodoMutationOptions().mutationKey,
+    exact: true,
     status: "pending",
   },
-  select: (mutation) => mutation.state.variables?.text,
 });
 ```
 
-It returns an **array** — several writes can be in flight at once. `mutation.state.submittedAt` gives each a stable key for rendering.
+It returns an **array** of mutation states, one per pending write. Each state's `variables` hold the input and `submittedAt` supplies a key for rendering.
 
 This is what makes the UI approach viable across a screen, and it needs a `mutationKey` to filter on.
 

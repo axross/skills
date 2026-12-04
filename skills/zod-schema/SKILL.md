@@ -132,18 +132,18 @@ See [coercion-and-config.md](./references/coercion-and-config.md) for:
 - `z.coerce.number().parse("")` returning `0`, and `z.coerce.boolean().parse("false")` returning `true`
 - `z.stringbool()` as the construct that rejects a value in neither the truthy nor the falsy set
 - query strings, form data, and environment variables as the three string-valued sources
-- parsing configuration once at startup and terminating rather than surfacing `undefined` later
+- validating required startup configuration and applying each optional setting’s documented fallback
 - keeping secret configuration out of logs and out of a client bundle
 
 ## Parsing
 
 See [parsing.md](./references/parsing.md) for:
 
-- `.parse()` when a failure is a defect, `.safeParse()` when it is an outcome to branch on
+- choosing a throwing or branching parse from the boundary’s recovery contract
 - `.parseAsync()` being mandatory rather than optional once any check in the schema is async
 - the deep clone a parse returns, and the reference identity it therefore breaks
 - remapping `ZodError` to a domain error so Zod stays out of domain signatures
-- logging the boundary and the issue paths, never the input that failed
+- quiet optional probes, corrupt required state and bounded diagnostics for authorized destinations
 
 ## Errors
 
@@ -153,7 +153,7 @@ See [errors.md](./references/errors.md) for:
 - `z.treeifyError()`, `z.flattenError()`, and `z.prettifyError()`, chosen by consumer
 - the unified `error` parameter that replaced `message`, `invalid_type_error`, and `errorMap`
 - the precedence — schema, per-parse, `z.config({ customError })`, locale — that reversed in Zod 4
-- `reportInput` putting untrusted input into an error that travels to a tracker or a client
+- formatted issues retaining private record keys and input-derived messages even with `reportInput` disabled
 
 ## Metadata and JSON Schema
 
@@ -173,7 +173,7 @@ See [model-structured-output.md](./references/model-structured-output.md) for:
 - `.describe()` text reaching the model as instruction rather than as documentation
 - `.nullable()` surviving a provider's strict mode where `.optional()` and `.nullish()` are rejected
 - reusing `.shape.field` so model output cannot drift from the domain type it feeds
-- re-prompting from a `ZodError` under a bounded retry, rather than patching invalid output
+- bounded repair prompts using field labels and reasons approved for the model provider
 
 ## Forms
 

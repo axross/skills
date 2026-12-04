@@ -10,12 +10,12 @@ Sentry ships integrations for the major model providers and for the orchestratio
 
 Those dimensions are what make model usage answerable. Latency and cost are otherwise invisible in a trace, because from the application's side a model call is one opaque await.
 
-An on-device model is a different case: no provider integration applies, and the work is a local computation. Instrument it with a custom span carrying the same shape of dimensions.
+An on-device model is a different case: no provider integration applies, and the work is a local computation. A custom span can measure it if the project permits that instrumentation.
 
 **Guidelines:**
 
-- MUST use the provider's or framework's own integration where one exists, rather than hand-rolling spans around a client it already covers.
-- MUST instrument an on-device or self-hosted model with a custom span carrying model identity, input and output sizes, and duration.
+- SHOULD use the provider or framework integration when the profile permits its spans and attributes.
+- MAY instrument an approved on-device or self-hosted model operation with a custom span carrying only permitted dimensions.
 - SHOULD attach token counts wherever the client reports them, since cost questions are otherwise unanswerable from telemetry.
 - SHOULD name model spans for the operation rather than the prompt, so spans aggregate.
 

@@ -58,7 +58,7 @@ See [option-factories.md](./references/option-factories.md) for:
 See [query-keys.md](./references/query-keys.md) for:
 
 - putting the tenant at the root of a key when more than one can exist at a time
-- shaping the resource path beneath it, and distinguishing a list from a single item
+- shaping list and item paths, and encoding IDs that can contain the mutation action prefix
 - placing filters, sorting, and pagination in the key
 - deciding which inputs belong in the key and which deliberately stay out
 - deriving every cache read and invalidation from the factory rather than retyping the array

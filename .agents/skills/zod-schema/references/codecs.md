@@ -47,7 +47,7 @@ One property distinguishes these from `.parse()`: they accept a **strongly typed
 
 **Guidelines:**
 
-- MUST choose the safe or throwing form on the same basis as `parse` versus `safeParse` (see [parsing.md](./parsing.md)): throwing when a failure is a bug, safe when it is an outcome.
+- MUST choose the safe or throwing form on the same basis as `parse` versus `safeParse` (see [parsing.md](./parsing.md)): use the safe form when the caller handles the failure, including when it must create a bounded diagnostic.
 - MUST use the async forms when either function is asynchronous.
 - SHOULD use `z.invertCodec()` rather than hand-writing the mirrored pair.
 
@@ -103,5 +103,5 @@ The trade must be stated where it is made: a total codec provides **no** shape g
 
 - MUST document, at the codec, why a total codec is total, and what guarantee it therefore does not provide.
 - MUST NOT treat a total codec's output as validated data; it is projected, not checked.
-- SHOULD still wrap the call in a failure path that logs and returns an explicit error payload, so an unexpected throw is visible rather than silently producing an empty response.
+- SHOULD return an explicit error payload on an unexpected throw and make a fixed classification available to an authorized investigation channel or the responsible caller (see [parsing.md](./parsing.md)).
 - SHOULD prefer a validating codec wherever the shape is stable enough to model.

@@ -57,7 +57,7 @@ The **channel** describes an audience. A build subscribes to a channel, and an u
 - MUST publish an update to the channel the target builds subscribe to, and confirm the mapping rather than assuming it.
 - MUST NOT publish to a production channel from a working branch; treat channel targeting with the care of a deployment target.
 - SHOULD verify an update against a build from the same runtime version before publishing it to users.
-- SHOULD keep the update's release tagging aligned with the error tracker's, so a report identifies the update rather than only the store version.
+- SHOULD align the update’s release tagging with the error tracker when update identity is an allowed report field.
 
 ## Continuous Integration
 

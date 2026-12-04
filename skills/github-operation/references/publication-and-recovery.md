@@ -41,6 +41,26 @@ A normalized snapshot can include the author while omitting `assignees`. An omit
 - MUST distinguish a stored trigger comment from a started workflow, and a started workflow from its completed result; report only the stage actually observed.
 - MUST report unverified fields or downstream results explicitly instead of turning a successful API response into whole-change completion.
 
+### Verify New Review Publication
+
+A stored inline comment proves neither that every intended finding reached the diff nor that a review was submitted. GitHub provides separate reads for a [review](https://docs.github.com/en/rest/pulls/reviews#get-a-review-for-a-pull-request) and its [comments](https://docs.github.com/en/rest/pulls/reviews#list-comments-for-a-pull-request-review); a pending review is not a submitted COMMENT review.
+
+**Guidelines:**
+
+- MUST verify new review/comment objects through separate permitted reads, including:
+  - the intended PR
+  - the author
+  - exact stored content
+  - the applicable reviewed snapshot/diff association
+
+  For inline findings, also verify the following relationships; an object ID alone does not establish them:
+  - the file
+  - line/side or diff-position anchors
+  - the associated review, where applicable
+
+- MUST verify the submitted advisory review's [`COMMENTED` state](https://docs.github.com/en/graphql/reference/pulls#enum-pullrequestreviewstate) (the result of the `COMMENT` event) and submission, not merely its creation as a pending draft. Confirm the reviewed commit separately from the PR's current head rather than assuming they still match.
+- MUST account for every required finding and review postcondition before reporting publication complete. Preserve verified object IDs and pending or unknown effects under the recovery rules below; neither partial publication nor a submitted COMMENT alone proves review completion or post-push review (review of the opened pull request by someone other than the author) convergence.
+
 ### Verify Review-Conversation Effects Separately
 
 A disposition reply and a resolved thread are separate postconditions. Neither proves a code fix or independent approval, and dismissing a finding is not the separate operation of dismissing a whole pull-request review.
@@ -55,7 +75,7 @@ For a REST reply, GitHub's [review-comment GET](https://docs.github.com/en/rest/
 - MUST retain the intended parent and body after a lost reply response and inspect current replies for the matching effect before considering a retry; keep outcome-unknown if read-back cannot settle it.
 - MUST apply the existing recovery limits after a lost resolution response: retain the thread identifier and intended effect, inspect actual state before retry, and retain outcome-unknown when read-back cannot establish the result.
 - MUST verify current reply/closure state and disposition evidence on resume, without repeating confirmed replies or resolution, or claiming that the resumed session performed the original action; preserve observed attribution.
-- MUST NOT report resolution as proof of a code fix, reviewer approval, or independent-review convergence; retain the disposition and reviewer evidence separately.
+- MUST NOT report resolution as proof of a code fix, reviewer approval, or post-push review convergence; retain the disposition and reviewer evidence separately.
 
 ## Recover Partial or Unknown Outcomes
 
@@ -85,6 +105,12 @@ Use these distinctions when reporting and deciding the next action:
 - MUST NOT repeat creation, publication, or a trigger merely to obtain a cleaner response. If the effect is confirmed, continue from that object; if it remains unknown, report the unresolved outcome.
 - MUST respect the active host's recovery constraints and any applicable change-loop retry limits rather than creating a separate retry budget here.
 
+**Example — a timed-out or erroneous issue closure**
+
+After a request to close an umbrella issue times out, read that repository and issue's current state through a separate, permitted call. If closed, record the observed state and skip the retry. If open, check whether closure is still required and authorized before another attempt. If the read is inconclusive, report the outcome as unknown and hold both retry and reversal. A read showing “closed” establishes the state. The decision to close still needs support from the human instruction, the consumer's closure policy and the grant for that issue.
+
+Suppose the issue history confirms the driver's premature closure, the final slice is still open and the human instructed that the umbrella remain open until all slices merge. Match the repository and issue, check that it is still closed and verify authority to **reopen** it. If the human explicitly granted reopening that issue, reopen the existing issue, preserve its timeline and separately re-read its state to verify it is open. If the grant covers only status-field edits, report the discrepancy and obtain reopening authority. A challenge about the closure alone supplies no corrective grant.
+
 ## Preserve Review and History Boundaries
 
 An in-session review lands as the operator's own review. It cannot manufacture the human's approval or become an independent bot review. GitHub also rejects APPROVE and REQUEST_CHANGES on a pull request authored by the same identity.
@@ -92,7 +118,7 @@ An in-session review lands as the operator's own review. It cannot manufacture t
 **Guidelines:**
 
 - MUST post in-session pull-request reviews as **COMMENT**, never APPROVE or REQUEST_CHANGES, and treat them as advisory rather than merge-gating evidence.
-- MUST NOT push to the default branch; use a branch allowed by current host and project policy.
+- MUST NOT push to the default branch; work on a working branch allowed by current host and project policy.
 - MUST record changes through new commits. Do not amend an existing commit unless a human explicitly allowed or requested it.
 - MUST NOT force-push unless explicitly authorized by a human or a documented project workflow that the active host permits; otherwise append commits.
 - MUST fix mistakes with follow-up commits rather than rewriting the record, and SHOULD keep the sequence readable as a transition log.
@@ -103,7 +129,8 @@ Where squash merge is used, the PR title becomes the permanent commit subject. A
 
 **Guidelines:**
 
-- SHOULD open work-in-progress PRs in draft and leave merging to a human when no project delivery convention is defined; otherwise follow that convention within the active host's permissions.
+- MUST NOT merge a pull request; merging is always the human's. Project policy may name the default branch and the merging human, and the change-loop delivery-defaults topic carries the same default.
+- SHOULD open work-in-progress PRs in draft when no project delivery convention is defined; otherwise follow that convention, which still decides draft versus ready, within the active host's permissions.
 - MUST, where the project uses change-loop practices that define a ready gate, perform the draft-to-ready transition itself once that gate is met, unless another skill or the project's agent instructions reserve it to a human; the gate's owner supplies the authority for that one effect, which does not extend to merging. Without such a gate, the authorization rules above govern, so ask rather than infer a grant.
 - MUST consult the project's Conventional Commits practices when authoring a PR title, if present; otherwise follow its documented title convention.
 - MUST consult the project's pull-request-description practices and reproduce its applicable template when preparing a body. Without those practices, provide a concise, self-contained explanation, related issue where applicable, verification evidence, and risks rather than empty headings or placeholders.

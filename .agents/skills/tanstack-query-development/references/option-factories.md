@@ -33,22 +33,18 @@ src/
 
 The three helpers — `queryOptions`, `infiniteQueryOptions`, `mutationOptions` — return their argument unchanged at runtime. What they add is types: the returned `queryKey` is **branded** with the data type its `queryFn` produces, which is what makes `getQueryData` and `invalidateQueries` type-safe instead of a stringly-typed guess.
 
+The collection examples use one server. A user ID scopes the list, each detail query and their mutations. If the same cache can hold data from several servers, include the server in their shared [tenancy root](./query-keys.md#the-tenancy-root).
+
 ```ts
 import { queryOptions } from "@tanstack/react-query";
 
 export interface CollectionListScope {
   readonly userId: string;
-  readonly serverUrl: string;
 }
 
 export function getCollectionListQueryOptions(scope: CollectionListScope) {
   return queryOptions({
-    queryKey: [
-      "users",
-      scope.userId,
-      "collections",
-      { server: scope.serverUrl },
-    ],
+    queryKey: collectionsPath(scope.userId),
     queryFn: () => fetchCollections(scope),
   });
 }
@@ -72,7 +68,7 @@ This is why a factory reads a store **imperatively**, through the store's non-re
 ```ts
 export function getSignOutMutationOptions() {
   return mutationOptions({
-    mutationKey: ["session", "current", "sign-out"],
+    mutationKey: ["session", "current", "#sign-out"],
     mutationFn: async (): Promise<void> => {
       // Read at call time: the freshest session, not the one that existed
       // when these options were constructed.

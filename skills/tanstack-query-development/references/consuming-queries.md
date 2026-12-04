@@ -8,7 +8,7 @@ A component passes the factory's result straight to the hook. A per-call option 
 
 ```tsx
 const { data, isPending, isError, error, refetch } = useQuery({
-  ...getCollectionListQueryOptions({ userId, serverUrl }),
+  ...getCollectionListQueryOptions({ userId }),
   enabled: session !== null,
 });
 ```
