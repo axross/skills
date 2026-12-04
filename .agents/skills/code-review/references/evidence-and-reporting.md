@@ -58,6 +58,7 @@ The reviewer emits findings in this exact section order so a human or a downstre
 **Guidelines:**
 
 - MUST emit the report sections in the exact order above; omit a section only when it has no content (except Summary, which is always present).
+- MUST perform the applicable checks in internal self-review and record their findings even when CI enforces those checks and the project excludes the findings from posted reviews.
 - MUST keep every finding in the findings sections — do not bury a defect inside the Summary prose.
 
 ## What Counts as Evidence
