@@ -2,30 +2,7 @@
 
 AHA testing means "avoid hasty abstraction." Do not extract a setup helper just because two tests share a few lines. Extract when the helper makes the scenario easier to read by hiding incidental framework shape while preserving the meaningful input, action, and expected result.
 
-**Good Local Helper:**
-
-```ts
-function createDeleteRepositoryWithData(data: Record["data"]) {
-  let updateCalled = false;
-  const repository = {
-    find: async () => ({ items: [{ id: 1, slug: "hello", data }] }),
-    update: async () => {
-      updateCalled = true;
-      return {};
-    },
-  };
-
-  return { repository, wasUpdateCalled: () => updateCalled };
-}
-```
-
-**Avoid Opaque Helper:**
-
-```ts
-const { repository } = setup({ mode: "bad-index-case-2" });
-```
-
-A factory that fills in a missing payment date erases the condition a decoder must handle when reading a malformed saved order. Pass the raw payload to the decoder so the test exercises its [rejection or migration](./schemas-and-types.md#guarantees-enforced-by-the-type-checker).
+A setup mode like `"bad-index-case-2"` hides which index is invalid. A factory that fills in a missing payment date erases the condition a decoder must handle when reading a malformed saved order. Pass the raw payload to the decoder so the test exercises its [rejection or migration](./schemas-and-types.md#guarantees-enforced-by-the-type-checker).
 
 **Guidelines:**
 
@@ -40,30 +17,18 @@ A factory that fills in a missing payment date erases the condition a decoder mu
 
 Large framework- or library-owned objects (request contexts, ORM clients, SDK handles, data-layer clients) are wide boundaries. Fake the smallest contract the unit actually calls. A Go fake can implement its consumer's interface. A Python fake can implement the method the caller uses, with its accepted arguments and return shape.
 
-**Good:**
+For the [checkout assertions](./assertions-snapshots-and-side-effects.md#async-errors-and-side-effects), the consumer's `PaymentGateway` accepts a charge request and returns a promise that resolves without a value. The fake records only the amount from each request. Each test supplies its own purchase total directly to checkout.
 
 ```ts
-interface FindOptions {
-  collection: string;
-  includeArchived?: boolean;
-  locale?: "en-US" | "ja-JP";
-  where?: {
-    slug?: {
-      equals?: string;
-    };
+function createRecordingGateway() {
+  const amounts: number[] = [];
+  const gateway: PaymentGateway = {
+    async charge({ amountCents }) {
+      amounts.push(amountCents);
+    },
   };
+  return { gateway, amounts };
 }
-
-const searchedCollections: string[] = [];
-const repository = {
-  find: async (options: FindOptions) => {
-    searchedCollections.push(options.collection);
-    return { items: [{ id: 1, slug: "hello-world" }] };
-  },
-};
-
-await listRecords(repository);
-expect(searchedCollections).toContain("records");
 ```
 
 **Guidelines:**
