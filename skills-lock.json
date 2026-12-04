@@ -19,7 +19,7 @@
     "application-security": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "0a8e85a03aef8a4f6995d8522600fbe8b688335756d6f13e9ac177bc0e57d42c"
+      "computedHash": "8d4dc85f81d2b12d36eafb5bb1de0117ff78e1df8130419520092d52a2fb989c"
     },
     "code-maintainability": {
       "source": "./skills",

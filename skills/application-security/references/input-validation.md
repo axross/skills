@@ -1,30 +1,42 @@
 # Input Validation
 
-Validate untrusted input in two modes. **Build:** parse and coerce every input at the boundary so downstream code only ever sees a known shape. **Review:** verify every untrusted input is validated before it reaches the data layer, an outbound `fetch`, or any rendering pipeline. Treat the static types at a request boundary as unverified in both modes: the runtime value may not match its declared type (e.g., a single query param may arrive as a string, an array, or `undefined`).
+Parse untrusted input at the boundary. In review, verify that only the parsed value reaches a query, fetch, redirect or rendered page.
 
 ## Build Securely
 
-The reliable defense is to parse untrusted input into a known shape at the boundary and pass only the parsed value onward — "parse, don't validate." A downstream guard you must remember is the one you forget.
+The boundary contract defines the accepted shape and the response to missing or malformed input.
 
 **Guidelines:**
 
 - MUST parse every request input (route params, query params, JSON body, form data, headers) through a schema or validation library at the boundary, then use only the parsed result downstream.
-- MUST treat a boundary value's static type as a claim, not a guarantee; coerce a value that can be `string | string[] | undefined` to the exact expected shape before comparing or querying with it.
+- MUST check the runtime shape before coercion. For a scalar query parameter, handle missing and repeated values according to the [failure contract](#failed-parses) before passing a string downstream.
 - MUST route an identifier or filter into the data layer's typed/parameterized query interface — never a string-concatenated or template-built query.
 - MUST parse a data-layer record through its schema before returning it, so shape drift and non-public fields never reach a consumer.
 - MUST validate a parseable input (e.g., `URL.canParse(href)`) before constructing a render node or forwarding it to a `fetch`.
 - MUST restrict an upload to an allowlisted content type and rewrite its filename to a generated safe name (e.g., `${uuid}.${ext}`).
-- SHOULD keep validation at the boundary rather than deep in the call stack, so every downstream caller can trust the value's shape.
 
 ## Route Inputs (params, query params)
 
-Route and query params are the cheapest input an attacker controls — anyone crafts them in a URL — and the declared types at the boundary promise shapes the runtime never enforces.
+Callers choose the route and query values in a request. A static type assertion leaves the runtime value untouched.
 
 **Guidelines:**
 
-- MUST flag a Critical when a route param or query param value reaches a data-layer query, a `fetch` URL, or a redirect target without an explicit type assertion or validation-library parse. The static type at the boundary lies — at runtime a query value can be `string | string[] | undefined`.
+- MUST flag a Critical when a route or query parameter reaches a data-layer query, a `fetch` URL, or a redirect target without a schema parse or equivalent runtime check for the expected shape.
 - MUST flag a Major when a boolean query param is coerced via a truthy check (`if (query.flag)`) instead of value comparison (`query.flag === "true"`). The project's established pattern uses explicit value comparison — diverging risks treating a `?flag=false` value as truthy.
 - MUST flag a Critical when a dynamic segment (e.g., an identifier path param) is passed into an equality filter without ensuring it is a string. An array value can bypass an equals filter.
+
+**Example:** This search page requires exactly one `q` string. Zod checks all occurrences from `URLSearchParams` before the component displays the term.
+
+```jsx
+function SearchPage({ searchParams }) {
+  const result = z.tuple([z.string()]).safeParse(searchParams.getAll("q"));
+  if (!result.success) return <p>Expected one search term.</p>;
+  const [term] = result.data;
+  return <p>{term}</p>;
+}
+```
+
+`?q=A%26B%20%3C%20C` supplies one string, `A&B < C`. The JSX child displays those characters as literal text. A missing or repeated `q` returns the fixed message before any input reaches the [HTML text sink](./injection-and-output-encoding.md#text-and-html-sinks).
 
 ## Server Actions and Request Handlers
 
@@ -57,7 +69,7 @@ The boundary contract determines the response. An optional diagnostic selector c
 
 ## Rendering Pipeline Inputs
 
-The rendering pipeline's safety argument rests entirely on where its input comes from, so a new feed path invalidates that argument even when the pipeline code is untouched.
+When a change feeds authored content into a renderer that parses markup or custom nodes, check its source even if the pipeline itself is unchanged.
 
 **Guidelines:**
 
