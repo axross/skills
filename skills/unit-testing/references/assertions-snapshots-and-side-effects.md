@@ -85,7 +85,7 @@ expect(fullRecordWithDatesAndRelations).toMatchSnapshot();
 
 An async test can pass before a background operation has finished. Give the runner a completion signal that carries failures back to the test, then check the result, error, or promised side effect. In JavaScript, the assertion itself may need to be awaited, as in `await expect(loadValue()).resolves.toEqual({ ok: true })`.
 
-A USD checkout promises one charge request for the purchase total and rejects a negative total without requesting a charge. Its promise settles after its gateway work completes. Each case starts with a [fresh gateway fake](./fixtures-fakes-and-aha.md#framework-and-boundary-fakes) that records the requested amounts in cents.
+A USD checkout promises one charge request for the purchase total and rejects a negative total with `InvalidTotalError` without requesting a charge. Its promise settles after its gateway work completes. Each case starts with a [fresh gateway fake](./fixtures-fakes-and-aha.md#framework-and-boundary-fakes) that records the requested amounts in cents.
 
 ```ts
 describe("checkout()", () => {
