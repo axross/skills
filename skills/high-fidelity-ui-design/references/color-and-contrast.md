@@ -6,26 +6,27 @@ Part of the research-grounded best-practices set for this skill (see the skill's
 
 ## Meet contrast minimums for text and non-text UI, per theme
 
-A palette that passes its audit and still fails in production is the ordinary case, and it fails in the pairings nobody sampled. Recalculate every pairing separately for light and dark; a token set that passes in one theme routinely fails in the other, because dark themes invert the luminance relationship and low-chroma grays behave differently against near-black than against near-white. Check text against each effective surface it lands on, including elevated cards, sheets, and menus — not the base background you sampled once. Use the least-contrasting relevant ground for the foreground in use; the lightest surface can be worst for light text, but a darker surface can be worse for dark text. Do the same for every interactive state independently: hover, focus, active, and disabled each recolor text or its ground, and each must clear the threshold on its own (disabled controls are the one documented exception under 1.4.11, but faded "muted" text that is still meant to be read is not exempt).
+In each theme and reachable state, check text against its effective background and required control cues against their adjacent colors. A caption can pass on the page and fail on an elevated sheet. An active button can look muted and still need full contrast.
 
-The floors themselves are a one-line lookup: 4.5:1 for normal text and 3:1 for large text ([SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)), plus 3:1 for the visual information needed to identify and operate a control — a boundary when nothing else marks the hit area, the parts of an icon required to read it, and the indicators separating selected, focused, or checked from their neighbors ([SC 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)). Read them as hard floors rather than targets to approach: 4.47:1 fails 4.5:1 and 2.999:1 fails 3:1, so do not round up, and do not accept a tool that reports a rounded value. [APCA](https://git.apcacontrast.com/documentation/APCAeasyIntro.html), the WCAG 3 research method, is worth consulting alongside them as supplementary readability guidance — it catches thin weights, small type, and mid-tone-on-mid-tone pairings that clear WCAG 2 and still read poorly — but WCAG 2 AA stays the pass/fail baseline the mockup is measured against.
+**Example:**
 
-The common failure mode is checking one representative screen in one theme against the base background and declaring the palette compliant, then shipping placeholder gray captions, icon-only controls, focus rings, and disabled-looking-but-active states that quietly fall below 3:1 or 4.5:1 in the theme nobody re-measured.
+A focused button uses existing semantic roles. The pairs below show illustrative, opaque sRGB colors after resolving those roles. The button has a solid ring offset onto a uniform page, so page color touches both edges and occupied the same pixels before focus. The ratios shown are approximate.
 
-**Good Example:**
+| Pair and state                                              | Light theme                     | Dark theme                      | Applicable floor |
+| ----------------------------------------------------------- | ------------------------------- | ------------------------------- | ---------------- |
+| Normal label on focused button fill                         | `#FFFFFF` on `#444444` ≈ 9.74:1 | `#222222` on `#CCCCCC` ≈ 9.91:1 | 4.5:1            |
+| Focus ring on page, enabled or disabled with focus retained | `#595959` on `#FFFFFF` ≈ 7.00:1 | `#AAAAAA` on `#222222` ≈ 6.85:1 | 3:1              |
+| Normal helper text on page explaining the disabled action   | `#595959` on `#FFFFFF` ≈ 7.00:1 | `#AAAAAA` on `#222222` ≈ 6.85:1 | 4.5:1            |
 
-> Checking a normal-text caption on every ground it uses: #555555 clears 4.5:1 on white but fails it on a darker #777777 sheet. Correct the paired roles before shipping, recheck the least-contrasting effective ground in each state, and recalculate the dark-theme counterpart separately — plus confirm the focus ring and the checkbox's checked-state fill at 3:1 against their adjacent colors.
-
-**Bad Example:**
-
-> Sampling one hero screen in light mode, seeing body text at 4.5:1, and calling the whole palette accessible — while the same gray caption lands at 3.9:1 on an elevated sheet, the dark theme's muted text sits at 3.2:1, and the icon-only toolbar buttons never get measured at all.
+These pairs pass their floors. If disabling also fades the light-theme ring to an effective `#AAAAAA` on white, it falls to about 2.32:1 and fails the retained-focus target. Keep the ring outside that opacity treatment. If a hover layer changes the fill, measure the label on the resulting fill. If the ring touches a different surface, measure that pairing too.
 
 **Guidelines:**
 
-- MUST recalculate every text and non-text color pairing separately for light and dark, since a token that clears the floor in one theme routinely fails in the inverted-luminance other.
-- MUST clear WCAG 2 AA floors as hard thresholds — 4.5:1 for normal text, 3:1 for large text (18pt/24px, or 14pt bold/18.67px and heavier) — and 3:1 for the boundary, icon, and state indicators that identify or operate a control, without rounding a below-floor ratio up to pass.
-- MUST measure text against each relevant effective surface a card, sheet, or menu can produce, using the least-contrasting ground for that foreground rather than always the lightest surface. Recheck each hover, focus, active, and muted state on its own ground, exempting only truly disabled controls under 1.4.11.
-- MAY consult APCA as supplementary readability guidance for thin weights, small type, and mid-tone-on-mid-tone pairings, while keeping WCAG 2 AA as the pass/fail baseline.
+- MUST meet [SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) for applicable text and images of text, including body copy, captions, active control labels, and separate explanations. Use 4.5:1 for normal text and 3:1 for large text (18pt/24px, or 14pt bold/18.67px and heavier).
+- MUST meet [SC 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) at 3:1 for authored visual information needed to identify an active control or its state, such as an identifying boundary, icon, or indicator, against adjacent colors.
+- MUST check each effective pair on its least-contrasting relevant ground, separately in light and dark and for each state and reachable overlap. Compare the unrounded ratio to its floor: 4.47:1 fails 4.5:1.
+- MUST distinguish a genuinely inactive component, whose label and control graphics are exempt under SC 1.4.3 and SC 1.4.11 respectively, from muted active controls and separate explanations. Keep inactive labels legible and check the [visible focus indicator](./accessibility-and-cognitive-load.md#provide-a-visible-high-contrast-focus-indicator-and-a-logical-focus-order) wherever keyboard focus remains.
+- MAY consult [APCA](https://git.apcacontrast.com/documentation/APCAeasyIntro.html) as supplementary readability guidance for thin weights, small type, and mid-tone pairings.
 
 Sources: [Contrast and Color Accessibility — WebAIM](https://webaim.org/articles/contrast/) · [5 Visual Treatments that Improve Accessibility — Nielsen Norman Group](https://www.nngroup.com/articles/visual-treatments-accessibility/) · [Color — Human Interface Guidelines — Apple](https://developer.apple.com/design/human-interface-guidelines/color)
 

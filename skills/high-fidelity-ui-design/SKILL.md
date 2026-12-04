@@ -1,16 +1,14 @@
 ---
 name: high-fidelity-ui-design
-description: Designing, building, or reviewing a high-fidelity user-facing surface with real colors, type, spacing, and states — the visual design system behind a production-ready surface, and the rationale behind each decision in it. Triggers on "visual design", "design tokens", "dark mode", "theme", "contrast", "a11y", "typography", "spacing scale", "touch target", "focus state", "interaction states", "make it production-ready". For low-fidelity regions-and-flow wireframes, use a wireframe or breadboard approach; for the stylesheet that implements the design, a React component styling capability. Covers semantic tokens, visual hierarchy, the 8px grid, type scales, WCAG contrast, complete state sets, focus, and motion.
+description: Designing, building, or reviewing the appearance and behavior of a production UI, from a button's focus and disabled states to a complete surface. Triggers on "focus ring disappears", "interaction states", "design tokens", "dark mode", "contrast", "typography", "spacing scale", and "touch target". Use wireframe or breadboard design for low-fidelity regions and flow, and React component styling for stylesheet implementation. Covers semantic tokens, layout, type, color, interaction feedback, and accessibility.
 user-invocable: false
 ---
 
 # High-Fidelity UI Design
 
-Use this capability whenever you design, build, or review a **high-fidelity** UI surface — one rendered with **real design tokens**: actual color, type, spacing, radii, motion, and interaction states, in light and dark, at the device sizes where the design differs. High fidelity is the round where those values stop being placeholders and become the subject of the work, so every decision here is about committing real vocabulary rather than sketching regions. For low-fidelity work — regions, hierarchy, and flow with no brand color or final type — use a wireframe or breadboard approach instead.
+Design or review how a web or native surface looks and responds at full fidelity. Use the host project's semantic tokens for real color, type, spacing, radii, motion, and interaction states. Add a missing role through the design system, unless the value qualifies as approved local geometry or belongs to the drawn icon artwork.
 
-This skill owns **how a surface looks and responds** at full fidelity, in design vocabulary that applies equally to web and native. It does not own the concrete token _values_ — the specific palette, type ramp, spacing scale, and radii — which belong to the host project's own design system; bind every visual value to that system's semantic tokens rather than to the raw numbers this skill uses to illustrate its rules. Where a needed role is missing from the design system, add the semantic token rather than hardcoding a literal, except where the tokens and spacing references admit one.
-
-The normative rules live in the topic references below, each distilled from reputable design sources — Nielsen Norman Group, Material Design 3, Apple Human Interface Guidelines, W3C/WAI WCAG, Laws of UX, and shadcn/ui — with reasoning, do/don't examples, and citations. Several carry a verification technique you run against the actual render, not the intent: the grayscale squint test for hierarchy, per-theme contrast re-measurement, side-by-side interaction-state coverage, a color-blindness/grayscale pass, and reflow to a 320px viewport. Load the reference whose topic matches the decision in front of you; consult all six before calling a high-fidelity surface done.
+For a focused decision, follow the matching bullets below. For a whole-surface review, walk all six topics and check each decision the surface calls for, including treatments missing from the mockup.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
@@ -18,23 +16,22 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 See [tokens-and-theming.md](./references/tokens-and-theming.md) for:
 
-- driving every visual value through layered semantic design tokens
-- treating dark mode as a first-class, tone-based appearance rather than an inverted light theme
+- adding a missing role, choosing a component alias, or auditing a surface's bindings to semantic tokens
+- defining or changing light and dark theme mappings, elevation tones, or appearance switching
 
 ## Layout, Hierarchy, and Spacing
 
 See [layout-and-spacing.md](./references/layout-and-spacing.md) for:
 
-- building a deliberate visual hierarchy and validating it with a squint test
-- grouping with proximity, whitespace, and common region before adding lines
-- anchoring layout to an 8px grid and a responsive column grid, and respecting safe areas across device sizes
-- admitting a measured off-scale length as approved local geometry — what supports it, why a handoff image alone does not, and what the path leaves outside it: line-height goes to the type ramp and a drawn icon size to the artwork
+- arranging or reviewing a screen's hierarchy and groups, including the squint test, proximity, and whitespace
+- choosing grid spacing, responsive columns, or safe-area insets across device sizes
+- deciding whether a measured off-scale length qualifies as approved local geometry, or belongs to the type ramp or icon artwork
 
 ## Typography
 
 See [typography.md](./references/typography.md) for:
 
-- building a semantic type scale instead of ad-hoc sizes
+- choosing or reviewing a semantic type scale for headings, labels, and body copy
 - choosing text roles by language, script, and purpose, including invariant numeric or symbolic faces
 - verifying supported-script shaping and fallback clusters, mixed-script coverage, long translations, language/appearance changes, and native accessibility text sizes
 - tuning body text for readability — size, measure, and leading
@@ -43,23 +40,24 @@ See [typography.md](./references/typography.md) for:
 
 See [color-and-contrast.md](./references/color-and-contrast.md) for:
 
-- meeting text and non-text contrast minimums, recalculated separately for each theme
-- never encoding meaning in color alone
+- checking [contrast](./references/color-and-contrast.md#meet-contrast-minimums-for-text-and-non-text-ui-per-theme) on any text or required control cue in each theme, including focused and disabled buttons and their explanatory text
+- resolving [effective colors](./references/color-and-contrast.md#verify-effective-colors-not-token-structure) when state layers, backdrops, or foreground opacity change a pairing
+- distinguishing statuses, actions, or chart series that depend on color
 
 ## Interaction States and Feedback
 
 See [interaction-states-and-feedback.md](./references/interaction-states-and-feedback.md) for:
 
-- sizing and spacing touch targets, and making interactive elements look interactive
-- designing complete, differentiated interaction states and preferring error surfacing over disabled controls
-- distinguishing web error association from native field-revisit information and failed-submit notification
-- writing clear error feedback and matching feedback to response-time thresholds
+- specifying a control's [individual states](./references/interaction-states-and-feedback.md#design-a-complete-differentiated-set-of-interaction-states), including missing states, and [overlaps and exits](./references/interaction-states-and-feedback.md#resolve-competing-states-and-verify-their-exits) such as focus → disabled → enabled
+- deciding [when to disable an action and how to explain it](./references/interaction-states-and-feedback.md#prefer-clear-error-surfacing-over-silently-disabled-controls)
+- sizing touch targets, choosing an operable dense-grid interaction, or distinguishing controls from static elements
+- designing [field errors and failed-submit notification](./references/interaction-states-and-feedback.md#associate-validation-errors-and-notify-users-on-failed-submission) for web or native, writing error messages, or matching feedback to response time
 
 ## Accessibility and Cognitive Load
 
 See [accessibility-and-cognitive-load.md](./references/accessibility-and-cognitive-load.md) for:
 
-- providing a visible focus indicator with a logical focus order, and preference-aware motion
-- using native semantics and labels for assistive technology
+- specifying or reviewing [keyboard focus visibility and order](./references/accessibility-and-cognitive-load.md#provide-a-visible-high-contrast-focus-indicator-and-a-logical-focus-order), including a button that retains focus while disabled
+- adding or reviewing motion, native semantics, or labels for assistive technology
 - checking [chart information equivalence](./references/accessibility-and-cognitive-load.md#provide-task-relevant-chart-information-beyond-identification) separately from identification
 - reducing cognitive load and investing in visual quality without masking usability
