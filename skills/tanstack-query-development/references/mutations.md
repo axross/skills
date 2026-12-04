@@ -6,25 +6,6 @@ Apply this reference when writing an operation that changes server state, wiring
 
 A mutation factory returns `mutationOptions` with a typed `mutationFn` and a key. Typing the function's parameter and return value is what makes the call site infer its variables and data.
 
-```ts
-export interface SignInInput {
-  serverUrl: string;
-  email: string;
-  password: string;
-}
-
-export function getSignInMutationOptions() {
-  return mutationOptions({
-    mutationKey: ["session", "#sign-in"],
-    mutationFn: async (input: SignInInput): Promise<Session> => {
-      const result = await login(input);
-      await useAuthStore.getState().authenticate(result);
-      return result;
-    },
-  });
-}
-```
-
 `mutationKey` is optional to the library and worth including anyway: it is what makes a write findable by `useIsMutating` and `useMutationState`, and what `setMutationDefaults` targets — the mechanism offline resumption depends on.
 
 Use the project's existing action prefix, or `#` by default. Append the prefixed imperative as one segment after the resource path. Both factories use the same path for the same raw slug. See [The Resource Path](./query-keys.md#the-resource-path).
@@ -55,7 +36,7 @@ mutationOptions({
 });
 ```
 
-For the slug `"create"`, the detail key ends in `"create"` and its update ends in `"create", "#update"`. The collection create key ends in `"collections", "#create"`. See the [create factory](./cache-invalidation.md#evicting-what-a-write-made-stale).
+For the slug `"create"`, the detail key ends in `"create"` and its update ends in `"create", "#update"`. The collection create key ends in `"collections", "#create"`. See the [create factory](./cache-invalidation.md#invalidating-the-collection-list).
 
 `invalidateQueries({ queryKey })` matches the query cache. In the mutation cache, filtering by `collectionsPath(userId)` matches collection create and item updates. Filtering by `collectionPath(userId, "create")` matches that item's updates and excludes collection create. To observe only creates, use `{ mutationKey: getCollectionCreateMutationOptions(scope).mutationKey, exact: true }`. When adopting a new key shape, update factories, filters and mutation defaults together. For entries that survive a restart, see [Invalidating a Persisted Cache](./offline-persistence.md#invalidating-a-persisted-cache).
 
@@ -74,7 +55,7 @@ Reach for `mutate` by default. `mutateAsync` earns its keep only where the calle
 
 ```tsx
 const { mutate, isPending, error, reset } = useMutation(
-  getSignInMutationOptions(),
+  getCollectionCreateMutationOptions(scope),
 );
 
 const onSubmit = () => mutate(input, { onSuccess: () => router.back() });
@@ -91,7 +72,7 @@ const onSubmit = () => mutate(input, { onSuccess: () => router.back() });
 
 ## Where a Callback Belongs
 
-The placement encodes ownership.
+A successful create changes the list even if the form has unmounted. Follow the [collection create factory](./cache-invalidation.md#invalidating-the-collection-list) to choose the affected key and decide whether the write should wait for the refetch.
 
 | Concern                                                  | Belongs                   |
 | -------------------------------------------------------- | ------------------------- |
@@ -154,14 +135,14 @@ The nullability differs by callback, and the reason is worth knowing: `onSuccess
 
 **Property order matters** here too, but less than it is often stated: `onMutate` must come before `onError` and `onSettled`; those two are **order-insensitive relative to each other**.
 
-Returning a promise from any callback makes the mutation await it before the next one runs — which is how an invalidation keeps `isPending` true until the refetch finishes.
+The mutation awaits promises from factory callbacks. Return values from callbacks passed to `mutate` at the call site are ignored.
 
 **Guidelines:**
 
 - MUST write callbacks against the current signatures and verify them against the installed version before relying on argument positions.
 - MUST place `onMutate` before `onError` and `onSettled`; their mutual order is unconstrained.
 - SHOULD reach the query client through `context.client` inside a callback rather than importing the singleton.
-- MUST return the promise from a callback whose work should complete before the mutation settles.
+- MUST return the promise from a factory callback whose work should complete before the mutation settles.
 
 ## Retry and Serialization
 
