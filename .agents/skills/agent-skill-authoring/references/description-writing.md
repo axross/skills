@@ -1,6 +1,6 @@
 # Description Writing
 
-Apply this reference when authoring or revising a skill's `description`. It is the only body-adjacent text every host reads during discovery, and on a host that shows a skill listing it is what the routing decision is made from.
+Apply this reference when authoring or revising a skill's `description`. Readers use this field to choose a skill before opening its body.
 
 ## The Four-Slot Contract
 
@@ -20,7 +20,7 @@ The order is fixed because a reader comparing many catalog entries side by side 
 **Example:**
 
 ```yaml
-description: Reviewing a code change — a pull request, a branch diff, or your own work before calling it done. The methodology for judging whether a change already written is safe to merge. Not for writing the change. Covers severity floors, file-line evidence, and the review lenses.
+description: Reviewing a pull request or branch diff for defects that would block a merge. Use implementation guidance for writing the change. Covers severity, file and line evidence, and review findings.
 ```
 
 **Guidelines:**
