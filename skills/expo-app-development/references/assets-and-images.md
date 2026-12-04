@@ -57,7 +57,7 @@ An asset the bundler does not recognize — a model, an audio file, a database s
 
 ## App Icons and Splash Images
 
-A PNG set as the launcher icon in app config becomes a native resource. Check Expo’s [artwork requirements for launcher icons and splash images](https://docs.expo.dev/develop/user-interface/splash-screen-and-app-icon/). For splash artwork, choose the [configuration mechanism for the installed SDK](./startup-and-lifecycle.md#splash-configuration-across-sdks).
+Prebuild generates native artwork from the launcher icon and splash configuration. Check Expo’s [artwork requirements for launcher icons and splash images](https://docs.expo.dev/develop/user-interface/splash-screen-and-app-icon/). For splash artwork, choose the [configuration mechanism for the installed SDK](./startup-and-lifecycle.md#splash-configuration-across-sdks).
 
 **Guidelines:**
 
