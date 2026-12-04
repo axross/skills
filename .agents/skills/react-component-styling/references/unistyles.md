@@ -78,6 +78,10 @@ Use [variants](https://www.unistyl.es/v3/references/variants/) for named options
 **Example — button frame with the Unistyles 3.9.0 Metro resolver and no Unistyles Babel transform:**
 
 ```tsx
+import type { ComponentPropsWithRef, JSX } from "react";
+import { View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
+
 const styles = StyleSheet.create((theme) => ({
   button: {
     borderRadius: theme.radius.md,
@@ -108,9 +112,9 @@ type FrameProps = ComponentPropsWithRef<typeof View> & {
   size?: "sm" | "md";
 };
 
-function ButtonFrame({ tone, size, style, ...props }: FrameProps) {
+function ButtonFrame({ tone, size, style, ...props }: FrameProps): JSX.Element {
   const selected = styles.useVariants({ tone, size });
-  return <View {...props} style={[selected.button, style]} />;
+  return <View style={[selected.button, style]} {...props} />;
 }
 ```
 
@@ -221,6 +225,7 @@ const styles = StyleSheet.create((theme) => ({
 In the component body, select one branch from the current facts. This example uses the Unistyles Babel transform, which rewrites subsequent `styles.frame` reads to use the selected sheet. For the 3.9.0 Metro resolver without that transform, use the [explicit return form](#variants-versus-dynamic-functions).
 
 ```tsx
+const { disabled, invalid, focused, style, ...props } = frameProps;
 let groove: "disabledError" | "disabled" | "error" | "focused" | "rest";
 
 if (disabled && invalid) {
@@ -235,7 +240,7 @@ if (disabled && invalid) {
   groove = "rest";
 }
 styles.useVariants({ groove });
-return <View {...props} style={[styles.frame, style]} />;
+return <View style={[styles.frame, style]} {...props} />;
 ```
 
 This example chooses error over focus for the groove only, not for a complete focus indicator or a general state priority. A separate focus treatment or a combined branch still follows the design's retained-cue contract. Explicit compound variants are another option when each matching case has a deliberate resolution, not an assumption that arrays always replace.
@@ -269,7 +274,7 @@ A mounted pane can promise that its hidden root ignores touches. Its appearance 
 **Example — Unistyles 3.9.0 Metro resolver without the Unistyles Babel transform:**
 
 ```tsx
-import type { ComponentPropsWithRef } from "react";
+import type { ComponentPropsWithRef, JSX } from "react";
 import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
@@ -297,15 +302,20 @@ const styles = StyleSheet.create({
 
 type PaneProps = ComponentPropsWithRef<typeof View> & { visible: boolean };
 
-export function Pane({ visible, pointerEvents, style, ...props }: PaneProps) {
+export function Pane({
+  visible,
+  pointerEvents,
+  style,
+  ...props
+}: PaneProps): JSX.Element {
   const selected = styles.useVariants({
     hidden: !visible,
     events: pointerEvents,
   });
   return (
     <View
-      {...props}
       style={[selected.pane, selected.callerEvents, style, selected.guard]}
+      {...props}
     />
   );
 }

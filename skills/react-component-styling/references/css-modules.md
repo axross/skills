@@ -29,7 +29,7 @@ A browser that cannot parse either `@layer` or `@scope` drops the entire block. 
 ```
 
 ```tsx
-import type { ComponentProps } from "react";
+import type { ComponentProps, JSX } from "react";
 import clsx from "clsx";
 import css from "./blog-post-header.module.css";
 
@@ -37,9 +37,9 @@ export function BlogPostHeader({
   className,
   children,
   ...props
-}: ComponentProps<"header">) {
+}: Omit<ComponentProps<"header">, "dangerouslySetInnerHTML">): JSX.Element {
   return (
-    <header {...props} className={clsx(css.blogPostHeader, className)}>
+    <header className={clsx(css.blogPostHeader, className)} {...props}>
       <h1 className={css.title}>{children}</h1>
     </header>
   );

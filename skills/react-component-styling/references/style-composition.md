@@ -56,11 +56,15 @@ Internal animation may own an appearance property, but cannot defeat promised ex
 **Example — web:**
 
 ```tsx
+import type { ComponentProps, JSX } from "react";
+import clsx from "clsx";
+import css from "./snippet.module.css";
+
 export function Snippet({
   className,
   ...props
 }: ComponentProps<"pre">): JSX.Element {
-  return <pre {...props} className={clsx(css.snippet, className)} />;
+  return <pre className={clsx(css.snippet, className)} {...props} />;
 }
 ```
 
