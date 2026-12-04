@@ -54,12 +54,19 @@ The create factory returns the invalidation promise from `onSuccess`. The mutati
 
 ## Writing the Response In
 
-When the update returns the full collection, the [detail options for that user and slug](./mutations.md#defining-a-write) identify the entry to update directly:
+A rename can return the complete collection while changing a name shown in the list. Use the response for the [detail entry for that user and slug](./mutations.md#defining-a-write), then refresh the list:
 
 ```ts
-onSuccess: (data, _variables, _onMutateResult, context) =>
-  context.client.setQueryData(detail.queryKey, data),
+onSuccess: (data, _variables, _onMutateResult, { client }) => {
+  client.setQueryData(detail.queryKey, data);
+  return client.invalidateQueries({
+    queryKey: getCollectionListQueryOptions(scope).queryKey,
+    exact: true,
+  });
+},
 ```
+
+This callback assumes one unfiltered list. If the rename changes filtered or sorted views too, [include those lists in the invalidation](#choosing-the-scope).
 
 This is an optimization with a correctness cost: it trusts the response to be exactly what a fresh read would return. Where the server derives fields, applies defaults, or the record is shaped by another query's projection, the written value and the fetched one diverge silently.
 

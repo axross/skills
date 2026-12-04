@@ -1,6 +1,6 @@
 ---
 name: tanstack-query-development
-description: Writing or reviewing React code that reads or writes server state through TanStack Query v5, from subscribing to a cached list to refreshing it after a mutation. For component composition, props and local state use a React component development capability, and for framework routing and rendering use the matching app-framework capability. Triggers on "useQuery", "useMutation", "queryOptions", "queryKey", "staleTime", "invalidateQueries", "setQueryData", "optimistic update", "infinite scroll", "QueryClient", a stale list after a write, a colliding cache entry, or a refetch that fires too often or never.
+description: Writing or reviewing TanStack Query v5 server-state code in React, from subscribing to a cached list with useQuery to checking invalidateQueries when a useMutation write leaves a stale list. For component composition, props and local state use a React component development capability, and for framework routing and rendering use the matching app-framework capability. Covers queryOptions, queryKey collisions, staleTime and unexpected or missing refetches, setQueryData, optimistic updates, infinite scroll, and QueryClient.
 user-invocable: false
 ---
 
