@@ -568,7 +568,12 @@ describe.each(["\n", "\r\n"])("body contracts under %j", (eol) => {
   });
 
   it.each(["-", "*", "+"])("checks %s routing across invisible definitions and contained fences", async (marker) => {
-    const body = ROUTE + `${marker} condition\n\n  \`\`\`\n  illustrative only\n  \`\`\`\n\n[label]:\n  https://example.com\n  "a title"\n\n${marker} MUST preserve output.\n`;
+    const fence = ROUTE + `${marker} condition\n\n  \`\`\`\n  illustrative only\n  \`\`\`\n`;
+    const directive = `${marker} MUST preserve output.\n`;
+    const afterFence = await check("AS008", fence + directive, { eol });
+    expect(afterFence.code).toBe(1);
+    expect(afterFence.findings).toEqual([expect.objectContaining({ ruleNames: ["AS008"], lineNumber: 16 })]);
+    const body = fence + '\n[label]:\n  https://example.com\n  "a title"\n\n' + directive;
     const result = await check("AS008", body, { eol });
     expect(result.code).toBe(1);
     expect(result.findings).toEqual([expect.objectContaining({ ruleNames: ["AS008"], lineNumber: 21 })]);
