@@ -1,12 +1,12 @@
 # CSS Modules (web)
 
-Apply this reference to a web component that already uses CSS Modules, and to a new web component when CSS Modules is the project's primary styling mechanism. The platform-neutral rules — composition, tokens, property order, adaptive behaviour — apply either way and are not restated here.
+Apply this reference to a web component that already uses CSS Modules, and to a new web component when CSS Modules is the project's primary styling mechanism.
 
 ## The Module Skeleton
 
 Every module has the same three-part frame: the cascade layer that fixes its precedence, the scope that stops its selectors reaching other components, and a zero-specificity scope root that a consumer's class can override with one class.
 
-Both at-rules in that frame gate their own contents: a browser that does not parse `@layer` or `@scope` drops the whole block rather than the one rule it did not understand, and renders the component unstyled. That makes the skeleton an adoption decision taken once against the project's browser support matrix — see [feature-support.md](./feature-support.md) — rather than something guarded per use, and it makes the two of them the floor every other feature in the module is measured against.
+A browser that cannot parse either `@layer` or `@scope` drops the entire block. When adopting or changing this skeleton, check the project's browser matrix and record the [adoption decision](./feature-support.md#a-feature-that-cannot-express-a-fallback-is-an-adoption-decision). Individual components can reuse the recorded decision.
 
 **Example:**
 
@@ -29,8 +29,24 @@ Both at-rules in that frame gate their own contents: a browser that does not par
 ```
 
 ```tsx
+import type { ComponentProps } from "react";
+import clsx from "clsx";
 import css from "./blog-post-header.module.css";
+
+export function BlogPostHeader({
+  className,
+  children,
+  ...props
+}: ComponentProps<"header">) {
+  return (
+    <header {...props} className={clsx(css.blogPostHeader, className)}>
+      <h1 className={css.title}>{children}</h1>
+    </header>
+  );
+}
 ```
+
+Both classes land on the same `header`. Within the same cascade layer, a caller's single class has higher specificity than `:where(:scope)`, regardless of its position in the class string. See [Accepting a Consumer’s Styles](./style-composition.md#accepting-a-consumers-styles) for the root prop contract.
 
 **Guidelines:**
 

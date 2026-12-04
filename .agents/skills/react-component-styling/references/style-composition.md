@@ -58,9 +58,9 @@ Internal animation may own an appearance property, but cannot defeat promised ex
 ```tsx
 export function Snippet({
   className,
-  children,
+  ...props
 }: ComponentProps<"pre">): JSX.Element {
-  return <div className={clsx(css.snippet, className)}>{children}</div>;
+  return <pre {...props} className={clsx(css.snippet, className)} />;
 }
 ```
 
@@ -81,7 +81,7 @@ export function Card({
 - MUST merge the incoming value **last**, except for the guard entry of [the interaction invariant](#a-component-owned-interaction-invariant), and keep the published consumer-controlled placement and size overrides effective; when internal animation conflicts, separate that control rather than promising that array order resolves it.
 - MUST NOT destructure the prop and then fail to apply it — a silently dropped `style` breaks the contract for every caller and is invisible at the type level.
 - MUST merge Unistyles styles with array syntax (`[styles.root, style]`) and MUST NOT spread them or pass them through `StyleSheet.flatten`; both destroy the binding Unistyles updates through, so the style silently stops reacting to theme and runtime changes ([Merging styles](https://www.unistyl.es/v3/guides/merging-styles/)).
-- MUST keep the component's own root selector at zero specificity on web (see the CSS Modules rules) so a single incoming class is enough to override it.
+- MUST keep the component's own root selector at zero specificity on web (see [the CSS Module skeleton](./css-modules.md#the-module-skeleton)) so a single incoming class is enough to override it.
 
 ## A Component-Owned Interaction Invariant
 
@@ -140,7 +140,7 @@ React Native 0.88 documents `none` as ["The View is never the target of touch ev
 - _The state changes._ When `visible` flips, the composed array is recomputed and the hidden look and the guard entry begin or stop contributing on the same root; no other node is involved. A composition memoized by hand lists the state, the consumer's `style` and the `pointerEvents` prop as dependencies, because leaving one out returns a stale array.
 - _A stylesheet dependency updates._ Styles recompute when a theme or runtime value changes (see [the stylesheet signature](./unistyles.md#the-stylesheet-signature)). The values inside the entries change but the entries keep their order, so the guard entry stays last on the same root. That is a property of this composition, not a claim about Unistyles runtime behaviour beyond that page.
 
-The example is plain React Native. In a Unistyles project its conditional entries take other forms. The hidden look is a variant, the caller's prop entry takes one of a closed set of fixed strings and so is a variant with a `default` option that carries no `pointerEvents` key, and the guard entry is a dedicated trailing stylesheet entry carrying a boolean variant whose `false` and `default` options carry no `pointerEvents` key, so the guard contributes it only while the variant is true, with the bounded exception in [Merging Styles](./unistyles.md#merging-styles). These forms meet [the closed-set rule](./unistyles.md#variants-versus-dynamic-functions), so that rule needs no exception. How `useVariants` behaves for an unset value is undocumented in that reference, so this text asserts nothing about it, and none of these forms is a claim about Unistyles runtime behaviour.
+The example uses plain React Native. For a Unistyles pane, [Merging Styles](./unistyles.md#merging-styles) shows the hidden appearance, folded caller prop and trailing guard as entries on the selected stylesheet.
 
 **What composed styles cannot guarantee.** Array order governs ordinary static styles only. [Reanimated 4.x](https://docs.swmansion.com/react-native-reanimated/docs/core/useAnimatedStyle/#remarks) gives animated styles precedence over static ones regardless of array position, and the most recently updated animated style wins; the same remarks say a `useAnimatedStyle` value applies only to `Animated` components, so a caller-supplied animated writer can reach this root only where the root is, or is wrapped as, an animated component, and the example's root is a plain `View`. A value from [`setNativeProps`](https://reactnative.dev/docs/the-new-architecture/direct-manipulation-new-architecture) is overridden when the component re-renders and that property changes (React Native 0.88), and the documentation describes the API as one to reach for rarely. The documentation implies, as an inference and not a separate documented fact, that an imperative write is not overridden by a render in which the guard's value does not change, so a re-render does not heal it. A caller-supplied animated style or imperative write that sets `pointerEvents` on the same root therefore escapes the guarantee, and the component's published contract says so.
 
