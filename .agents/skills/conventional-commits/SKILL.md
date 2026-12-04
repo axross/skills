@@ -6,7 +6,7 @@ user-invocable: false
 
 # Conventional Commits
 
-Commit messages and pull request titles share the [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) header format.
+Use [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) to write or check a commit header or pull request title and to mark a breaking change.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
