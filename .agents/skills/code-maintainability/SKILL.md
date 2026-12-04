@@ -39,7 +39,8 @@ See [complexity-and-readability.md](./references/complexity-and-readability.md) 
 
 - Reading a procedure whose steps obscure what it does, or deciding whether to write or keep a comment, especially a doc-comment that compensates for an unclear export
 - Checking whether a changed declaration owes a doc-comment or throws tag, or whether a comment meets project rules for admissibility and voice
-- A function near its complexity or length budget, nested control flow, or a repeated inline type in a statically typed language
+- A function approaching, meeting, or exceeding a configured complexity or length limit, or an untyped escape such as `any` where the project forbids it
+- Nested control flow or a repeated inline type in a statically typed language
 - An unexplained literal, lint suppression, unused import or export, unreachable branch, or commented-out block
 
 ## Scope Discipline
@@ -48,6 +49,6 @@ See [scope-discipline.md](./references/scope-discipline.md) for:
 
 - Deciding whether two callers repeat the same concern, whether similar blocks should evolve separately, or when a third occurrence signals duplication
 - A proposed abstraction with one caller, especially when a future caller is documented or a declared design-system tier admits a single-consumer UI component
-- A new prop, configuration option, or type parameter with no concrete use
+- A new prop, configuration option, or type parameter with no concrete use, or a new generic parameter used at only one concrete type across its callers
 - A diff that exceeds its goal or the project's size target, including how to report pre-existing problems separately
 - Simplifying a clever expression or a server-side component that fetches unrelated entities under a project's component convention
