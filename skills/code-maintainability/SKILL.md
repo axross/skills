@@ -30,14 +30,14 @@ See [abstraction-boundaries.md](./references/abstraction-boundaries.md) for:
 
 - A name with two verbs, a vague object, or a descriptive clause that suggests one unit does several jobs
 - Testing a proposed extraction for cohesion once its callers share a concern, or checking what holds an existing function, class, or module together
-- Checking imports when a new or moved module crosses tiers or belongs to a declared design-system tier
+- Checking an added or changed import across directory tiers, including imports in existing modules and in a declared design-system tier
 - A component crossing a project's server/client boundary, or a change to a domain pipeline with a project-defined owner
 
 ## Complexity and Readability
 
 See [complexity-and-readability.md](./references/complexity-and-readability.md) for:
 
-- Writing or keeping an explanatory comment or doc-comment, especially one that compensates for an unclear name, type, interface, or division of responsibilities
+- Reading a procedure whose steps obscure what it does, or deciding whether to write or keep a comment, especially a doc-comment that compensates for an unclear export
 - Checking whether a changed declaration owes a doc-comment or throws tag, or whether a comment meets project rules for admissibility and voice
 - A function near its complexity or length budget, nested control flow, or a repeated inline type in a statically typed language
 - An unexplained literal, lint suppression, unused import or export, unreachable branch, or commented-out block

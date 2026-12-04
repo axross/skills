@@ -45,10 +45,10 @@ What remains should give the reader insight the code cannot express, such as a r
 
 **Guidelines:**
 
-- MUST try the remedies in order before adding or keeping an explanatory comment or doc-comment. Reserve comments for what the implementation still cannot explain.
+- MUST make the implementation explain its own work. Before adding or keeping an explanatory comment or doc-comment, try the remedies in order and reserve the comment for what the implementation still cannot explain.
 - MUST express a unit, nullability, or a bound's inclusivity in the type or name wherever the change can do so.
 - MUST re-examine the unit's division when the name and type cannot eliminate the comment. Redraw a misplaced boundary where the change permits it.
-- SHOULD name intermediate steps so the procedure reads in execution order. For a single unreadable expression, use the [KISS rules](./scope-discipline.md#kiss).
+- SHOULD name intermediate steps so a reader can tell what each step does and follow the procedure as a whole. For a single unreadable expression, use the [KISS rules](./scope-discipline.md#kiss).
 - MUST use types to express a unit's input and output shapes in a statically typed language.
 - MUST check that callers can use a function, class, or constant at a module or domain boundary from its interface and whatever the project's code-quality conventions count as recoverable. Where those conventions are absent, only the interface counts. Flag an insufficient interface. The project's conventions own any [doc-comment or throws-tag obligation](#comments-and-doc-comments).
 - SHOULD flag a name or flow that the change could clarify when a comment compensates for it.
