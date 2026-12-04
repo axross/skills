@@ -116,7 +116,7 @@ Source-checked against Jest 30.4.2: [Circus rejects its waiting promise on timeo
 
 ## Unhandled Rejections
 
-In Jest 30, `waitForUnhandledRejections` defaults to `false`. Enabling it gives the event loop an extra turn to handle rejection events, which can improve attribution at a cost to fast suites.
+In Jest 30.4.2, `waitForUnhandledRejections` defaults to `false`. Enabling it gives the event loop an extra turn to handle rejection events, which can improve attribution at a cost to fast suites. [Jest defaults](https://github.com/jestjs/jest/blob/v30.4.2/packages/jest-config/src/Defaults.ts#L94) and [configuration reference](https://github.com/jestjs/jest/blob/v30.4.2/docs/Configuration.md#L2577-L2583).
 
 **Guidelines:**
 
