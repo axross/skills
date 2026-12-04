@@ -81,6 +81,7 @@
   .lead-note code { font-family: var(--mono); font-size: 12.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
 
   .grid-shared { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; }
+  .flow-examples { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
   .grid-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px; }
 
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
@@ -473,7 +474,7 @@
 
   <h2 class="section">Breadboard, wireflow &amp; annotation</h2>
   <p class="lead-note">Flow-level artifacts for when the open question is topology, sequence, or intent rather than one screen's regions. Breadboard a flow in <b>words</b> before drawing it; join screens into a <b>wireflow</b> with arrows rooted on the control that drives each transition (solid = primary path, dashed = alternative / edge path); and carry intent in an <b>annotation</b> layer whose color (<code>--anno</code>) is reserved so a note is never read as an active element or an error. <!-- FILL: keep only the artifact(s) your review needs. --></p>
-  <div class="grid-shared">
+  <div class="grid-shared flow-examples">
 
     <!-- Breadboard (words) -->
     <div class="card">
