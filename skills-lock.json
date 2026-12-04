@@ -89,7 +89,7 @@
     "quality-assurance": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "a6e35585c072ff605192ef71cf2bea73ccea73cca56de3219a1bcaa0521aa626"
+      "computedHash": "616e6a9d3a17d9c697609f398d1e22f936642f492eaea5ade2737b845eae4ea5"
     },
     "react-component-development": {
       "source": "./skills",

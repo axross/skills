@@ -47,7 +47,7 @@ A result answers a particular question at an observed material revision and stag
 
 ## Evidence Required Before Completion
 
-The project's automated results provide independent evidence that a command ran. The author's report is also admissible. A reviewer can find either outside the change description.
+An author's report is admissible evidence that a command ran. The project's independently reported result takes precedence for the same run. A reviewer can find either outside the change description.
 
 **Guidelines:**
 
