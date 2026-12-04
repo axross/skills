@@ -1,24 +1,18 @@
 ---
 name: wireframe-design
-description: Producing a low-fidelity wireframe, breadboard, or wireflow of any client-app UI, mobile or web — regions, hierarchy, and flow settled before anything commits to brand color or final type. Triggers on sketching screens, breadboarding a flow, comparing layout options, annotating intent, or the wireframe round of a design review. Not for high-fidelity real-token mockups with brand color, type, and spacing; that is a separate activity a high-fidelity UI design capability owns. Ships a self-contained theme-aware HTML kit with device canvases, a grey component library, screen archetypes, an annotation vocabulary, and a validator.
+description: Designing low-fidelity mobile and web screens and flows. Triggers on breadboarding a sequence in words, mapping a named control to success and edge states in a wireflow, annotating how a screen changes as its viewport narrows, comparing layouts, or reviewing a wireframe. Defer brand color, final type, and spacing to high-fidelity UI design. Includes a self-contained HTML kit and validator for screen artifacts.
 user-invocable: false
 ---
 
 # Wireframe Design
 
-This skill equips you to produce a **low-fidelity wireframe** — a breadboard mockup of any client-app UI, mobile or web/desktop. Reach for it to sketch a screen, breadboard a flow in words, connect screens into a wireflow, compare layout options, or run the wireframe round of a design review. It owns a **project-agnostic** breadboard vocabulary: two device canvases (a mobile phone frame and a browser window), the breadboard primitives, the component library, the archetypes, the annotation and wireflow layer, and the options-comparison layout — regions, hierarchy, and flow, never brand color or final type.
-
-**High-fidelity (real-token) mockups** — rendering a chosen design with real brand color, type, spacing, and density — are a separate activity this skill does not cover; if the project has a skill for high-fidelity or visual UI design, defer to it for that round. When this skill runs inside a broader design-review or delivery workflow, that workflow owns how option rounds, the recommended marker, and any recording are handled; the general page craft of the surrounding page (its own typography, palette, and spacing rhythm) follows your host's page-craft guidance, when it has any.
-
-The kit is [wireframe-kit.html](./assets/wireframe-kit.html) — a self-contained, theme-aware page carrying the two device canvases, the breadboard component library, the archetypes, the breadboard/wireflow/annotation layer, and the options-comparison layout. Copy it to a scratch location, delete the parts you are not presenting, fill it for the screen(s) at hand, then render, export, or publish the result — and validate it with the bundled [check-wireframe.mjs](./scripts/check-wireframe.mjs) before presenting.
-
-The normative rules below are grounded in the external field consensus distilled in this skill's **Research-Grounded Best Practices** references (the routing section at the end of this document) — 18 principles across five topic files, each expanded with reasoning, do/don't examples, and citations to reputable sources (Nielsen Norman Group, the Interaction Design Foundation, Smashing Magazine, Basecamp's _Shape Up_, platform design systems). The MUST/SHOULD rules in this document are authoritative.
+Use low fidelity to settle regions, hierarchy, and flow. A project's high-fidelity UI design capability covers the later round with brand color, final type, spacing, and density. A surrounding review or delivery workflow owns option rounds, recommendation markers, and recording.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
 ## Choosing the Artifact
 
-Low fidelity is not one artifact — pick the cheapest one that answers the open question. Reach for the HTML kit only when the question is about a screen's regions and hierarchy; when the question is a flow's steps, breadboard it in words first, and when the 2D arrangement _is_ the question, a fat-marker sketch beats any tool.
+Choose the cheapest artifact that answers the open question. A word breadboard needs only text. For screen artifacts, the [HTML kit](./assets/wireframe-kit.html) supplies mobile and browser canvases, components, and optional archetypes.
 
 ```mermaid
 flowchart TD
@@ -27,15 +21,51 @@ flowchart TD
     Q -->|"2D arrangement itself<br/>(chart, canvas, map, drag-and-drop)"| FM["Fat-marker sketch<br/>strokes too thick to detail"]
     Q -->|Regions and hierarchy of a screen| WF["Clean grayscale wireframe<br/>the HTML kit"]
     Q -->|"How a multi-screen task connects,<br/>including error and edge paths"| WL["Wireflow<br/>wireframes joined by control-rooted arrows"]
-    BB --> ANN
-    WF --> ANN["Annotate intent as a<br/>reserved-color callout layer"]
-    WL --> ANN
+    WF -->|Behavior needs explanation| ANN["Annotate intent as a<br/>reserved-color callout layer"]
+    WL -->|Behavior needs explanation| ANN
 ```
 
 **Guidelines:**
 
 - MUST choose the artifact by the open question — breadboard flow-and-sequence questions in words, fat-marker sketch a 2D-arrangement question, wireframe a regions-and-hierarchy question, and wireflow a multi-screen task with branches — rather than reaching for the pixel kit by default.
-- SHOULD escalate within low fidelity rather than jumping to real tokens: breadboard or sketch first, wireframe once the structure is settled, and keep every step in grayscale with placeholder labels.
+- SHOULD start with words or a rough sketch, then use grayscale wireframes with draft labels once the structure is settled.
+
+## Sequence, Hierarchy, and Content
+
+See [structure-and-content.md](./references/structure-and-content.md) for:
+
+- tracing a sequence from each named affordance to its landing place in a word breadboard, or choosing a fat-marker sketch when placement is the question
+- ranking and grouping screen regions or testing their fit with realistic content
+
+## Branched Flows and Screen Annotations
+
+See [flow-and-annotation.md](./references/flow-and-annotation.md) for:
+
+- mapping one task's success and edge paths from the triggering controls to screens or changed regions
+- attaching numbered perimeter callouts to behavior the screen cannot show, including a region that changes as the viewport narrows
+- choosing consistent marks for repeated controls and states across screens
+
+## Viewport and Platform Changes
+
+See [responsive-and-platform.md](./references/responsive-and-platform.md) for:
+
+- deciding what a responsive callout says when a region changes across compact, medium, and expanded frames, including the content constraint that triggers each transition
+- adapting primary navigation as width changes
+- assessing real-device scale, thumb reach, touch targets, and the fold when the target is mobile
+
+## Fidelity Decisions
+
+See [fidelity-and-intent.md](./references/fidelity-and-intent.md) for:
+
+- deciding which fidelity axis a review question warrants raising
+- judging whether the screens and branches are resolved enough to refine and whether options share a comparable finish
+
+## Review and Collaboration Decisions
+
+See [process-and-collaboration.md](./references/process-and-collaboration.md) for:
+
+- generating or converging on alternatives, agreeing on scope, or involving cross-functional collaborators
+- choosing when and how to test rough flows with users or present a more refined round
 
 ## How to Use the Kit
 
@@ -59,7 +89,7 @@ The kit ships a dependency-light Node validator, [check-wireframe.mjs](./scripts
 
 - MUST run `check-wireframe.mjs` against the filled page and resolve every failure before presenting — it fails on any external resource fetch (a `src`/`srcset`, `<link href>`, `@import`, or CSS `url(...)` pointing at `http:`, `https:`, or a protocol-relative host), which breaks self-containment, and on any leftover `FILL:` marker or `lorem ipsum` placeholder text.
 - MUST run it on your filled copy, not the un-filled kit: the kit deliberately carries `FILL:` markers and so is expected to fail until you have filled and pruned it.
-- SHOULD treat the validator as a floor, not a ceiling — it cannot see hierarchy, grouping, or grayscale discipline, so still apply the research-grounded rules below.
+- SHOULD treat the validator as a floor, not a ceiling — it cannot see hierarchy, grouping, or grayscale discipline, so review these decisions in the rendered page.
 
 ## Device Canvases
 
@@ -99,7 +129,6 @@ A wireframe shows places, affordances, and flow — regions and their arrangemen
 - MUST keep the whole page at breadboard fidelity: greys, dashed inputs, solid buttons, danger tint — never brand color (beyond the single accent/danger cue the primitives carry), final typography, or final copy.
 - MUST include the legend when the wireframe uses the primitives, so the breadboard is self-explaining without a key.
 - MUST signal destructive affordances with the danger primitive **and** an icon or label shape, never color alone, matching common accessibility intent.
-- MUST render every annotation in the reserved annotation color (the kit's `--anno`, a hue distinct from both the accent and the danger tint so a note is never misread as an active element or an error), and reserve that color exclusively for the annotation layer.
 - SHOULD reach for a primitive directly when no archetype or component fits, rather than bending one out of shape.
 
 ## Component Library
@@ -113,16 +142,6 @@ The kit opens with the common UI components client apps share (the shadcn-UI / M
 - MAY reach for a primitive directly when no component fits; MUST NOT let the catalog flatten genuinely different screens into the same shape (templated sameness).
 - SHOULD delete the components and states a wireframe does not use before presenting it.
 
-## Breadboards, Wireflows, and Annotations
-
-Beyond single screens, the kit carries the three artifacts that answer flow-and-intent questions: a **breadboard** (places, affordances, and connection lines in words, for when the layout is not yet the question), a **wireflow** (wireframes joined by arrows rooted on the exact control that drives each transition, with a dashed variant for alternative and edge paths), and an **annotation** layer (numbered callouts in the reserved annotation color that carry intent the grey boxes cannot).
-
-**Guidelines:**
-
-- SHOULD breadboard a flow in words before wireframing it when the open question is topology and sequence, tracing every affordance to a landing place so a dead end shows up before any layout exists.
-- MUST root every wireflow transition on the specific control that triggers it and draw the alternative branch for each decision point — invalid input, empty results, failure, permission denial, and Back — not only the success path, using the dashed `.alt` arrow for those edge paths.
-- MUST restrict annotations to what raises questions — dynamic or conditional content, business logic, non-standard patterns, edge and empty states, accessibility behavior, and each primary action's outcome — and keep each note to a scannable phrase, never annotating what a competent reader infers on sight.
-
 ## Archetypes
 
 The kit ships assembled breadboards for common screens in **both canvases** — mobile (empty state, form with error, settings/list group, tab-bar states, modal sheet, inline card) and web/desktop (app shell with nav + sidebar, form page, table/list page, modal dialog). They are **optional starting points**, present to speed authoring, not a required catalog.
@@ -132,7 +151,6 @@ The kit ships assembled breadboards for common screens in **both canvases** — 
 - MAY start from an archetype and adapt it; MUST NOT let the catalog flatten genuinely different screens into the same shape.
 - MUST delete archetypes the wireframe does not use before presenting it.
 - SHOULD add a one-line caption under each screen naming its regions, as the kit does, so the intent survives at breadboard fidelity.
-- SHOULD note per screen how its layout adapts across device sizes (small phones, large phones, tablets, desktop widths) when it materially differs, using content-derived breakpoints (see the responsive-and-platform reference).
 
 ## Options-Comparison Layout
 
@@ -145,36 +163,3 @@ When a wireframe is presented as a set of options to choose between, the compari
 - SHOULD make every non-recommended option a genuinely implementable alternative, never a straw-man that exists only to lose.
 - SHOULD render screens shared across all options once, above the option grid, rather than repeating them in each card.
 - SHOULD follow the host workflow's conventions for how the options round is recorded and how the recommended option is marked, when this skill runs inside a broader design-review or delivery workflow.
-
-## Research-Grounded Best Practices
-
-These references distill the external field consensus behind this skill's rules, one topic per file, each with expanded guidance, do/don't examples, and citations. The MUST/SHOULD rules elsewhere in this document remain authoritative.
-
-See [fidelity-and-intent.md](./references/fidelity-and-intent.md) for:
-
-- matching fidelity (interactivity, polish, scope, content) to the question you are answering
-- keeping the aesthetic deliberately rough so reviewers critique structure, not pixels
-- judging whether a set of screens is 'rough but solved' enough for a reviewer, and holding every screen at the same finish level
-
-See [process-and-collaboration.md](./references/process-and-collaboration.md) for:
-
-- deciding how many alternatives to produce before converging, and testing rough versions before code
-- declaring what is out of scope and involving cross-functional collaborators early
-- deciding when to put a round in front of collaborators or users, using progressive fidelity to manage feedback and signal how settled the thinking is
-
-See [structure-and-content.md](./references/structure-and-content.md) for:
-
-- establishing information architecture and hierarchy first, and breadboarding flows with words
-- grouping with spacing and common region before adding enclosures
-- using real or realistic content instead of lorem ipsum
-
-See [flow-and-annotation.md](./references/flow-and-annotation.md) for:
-
-- designing connected flows rather than isolated screens
-- annotating intent as distinct, non-UI callouts
-- keeping a consistent, reusable visual shorthand across screens
-
-See [responsive-and-platform.md](./references/responsive-and-platform.md) for:
-
-- wireframing mobile-first at real device scale and thumb reach, then adding a second viewport width
-- setting breakpoints from content and adapting navigation per platform
