@@ -1,6 +1,6 @@
 # Assets and Images
 
-Apply this reference when adding a font, an icon set, a vector graphic, a bundled binary, an app icon, or when rendering an image.
+Apply this reference when configuring launcher icons or splash artwork, bundling fonts, vectors or other assets, or rendering an image.
 
 ## Fonts
 
@@ -45,6 +45,8 @@ config.resolver.sourceExts.push("svg");
 
 ## Bundled Assets and Extra Extensions
 
+For an in-app image such as `require("./logo.png")`, Metro includes the PNG alongside the JavaScript bundle. If only that image changes, check whether the installed build can receive an [over-the-air update](./build-and-updates.md#over-the-air-updates).
+
 An asset the bundler does not recognize — a model, an audio file, a database seed — needs its extension registered before it can be imported. An asset that must exist on the file system before first use additionally needs pre-loading, either through the asset library's config plugin at build time or by loading it behind the readiness gate.
 
 **Guidelines:**
@@ -55,14 +57,14 @@ An asset the bundler does not recognize — a model, an audio file, a database s
 
 ## App Icons and Splash Images
 
-The launcher icon, the platform-specific icon variants, the adaptive icon layers, and the splash image are declared in the app config and generated into the native projects. They are build-time inputs: changing one requires regenerating and rebuilding, not a reload.
+A PNG set as the launcher icon in app config becomes a native resource. Check Expo’s [artwork requirements for launcher icons and splash images](https://docs.expo.dev/develop/user-interface/splash-screen-and-app-icon/). For splash artwork, choose the [configuration mechanism for the installed SDK](./startup-and-lifecycle.md#splash-configuration-across-sdks).
 
 **Guidelines:**
 
 - MUST supply the icon variants each platform expects rather than one image for all of them.
-- MUST supply the adaptive icon's layers separately where the platform composes them, since a single flattened image is cropped unpredictably.
+- MUST supply the Android adaptive icon’s foreground as a separate layer so the launcher can mask it. Keep the default white background or configure a background colour or image.
 - SHOULD keep the splash image simple and centred, because it is composited against a background colour at a size the app does not control.
-- MUST rebuild after changing an icon or splash asset; neither updates through a reload or an over-the-air update.
+- MUST ship a new binary after changing the launcher icon or native splash artwork. If the app uses [continuous native generation](./app-config.md#continuous-native-generation), regenerate the native projects before building.
 
 ## Rendering Images
 
