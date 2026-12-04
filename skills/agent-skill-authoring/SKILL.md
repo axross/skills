@@ -35,7 +35,7 @@ See [capability-framing.md](./references/capability-framing.md) for:
 
 - framing a skill as an ability the agent gains rather than a document it reads
 - naming the activity a skill enables, and the document-style suffixes to avoid
-- the voice of the `description` opening clause, the H1, and the opening paragraph
+- aligning the H1 and opening paragraph with the capability advertised in discovery
 - recasting an existing guideline-style skill in a fixed order, without changing what it requires
 
 ## Frontmatter and Naming
@@ -51,7 +51,7 @@ See [frontmatter-and-naming.md](./references/frontmatter-and-naming.md) for:
 
 See [description-writing.md](./references/description-writing.md) for:
 
-- drafting, trimming, or auditing the `description` field against its byte cap
+- choosing a trigger for a new skill or revising only its `description`
 - the four-slot contract — trigger, identity, boundary, coverage — and why only the last may be sacrificed to a host's listing truncation
 - fusing the trigger and the identity into one opening clause, and the two half-clauses that fail on their own: a bare token list, and "The ability to …"
 - stating the surfaces a skill refuses to serve, alongside the hand-offs that route a competing skill away
@@ -100,7 +100,8 @@ See [cross-referencing.md](./references/cross-referencing.md) for:
 
 - adding, renaming, moving, deleting, or linking skills and reference files
 - choosing one source of truth instead of copying detailed rules across skills
-- using topic-based cross-skill references, verifying intra-skill relative links, and keeping skill discovery current (plus any written index a host maintains)
+- auditing an existing intra-skill reference with the [scoped link check](./references/cross-referencing.md#link-resolution-check)
+- verifying topic-based cross-skill references and keeping discovery and any written index current
 - routing only to applicable owners and hosts, including when an optional owner or project host document is absent
 
 ## Project Skill Archetypes
