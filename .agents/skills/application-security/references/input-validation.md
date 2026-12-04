@@ -25,16 +25,24 @@ Callers choose the route and query values in a request. A static type assertion 
 - MUST flag a Major when a boolean query param is coerced via a truthy check (`if (query.flag)`) instead of value comparison (`query.flag === "true"`). The project's established pattern uses explicit value comparison — diverging risks treating a `?flag=false` value as truthy.
 - MUST flag a Critical when a dynamic segment (e.g., an identifier path param) is passed into an equality filter without ensuring it is a string. An array value can bypass an equals filter.
 
-**Example:** This search page requires exactly one `q` string. Zod checks all occurrences from `URLSearchParams` before the component displays the term.
+**Example:** This request handler requires exactly one `q` string. It reads every occurrence from the request URL and returns HTTP 400 if the tuple fails validation.
 
 ```jsx
+import { renderToStaticMarkup } from "react-dom/server";
+import { z } from "zod";
+
 const SearchTermOccurrences = z.tuple([z.string()]);
 
-function SearchPage({ searchParams }) {
+function handleSearch(request) {
+  const { searchParams } = new URL(request.url);
   const result = SearchTermOccurrences.safeParse(searchParams.getAll("q"));
-  if (!result.success) return <p>Expected one search term.</p>;
+  if (!result.success) {
+    return new Response("Expected one search term.", { status: 400 });
+  }
   const [term] = result.data;
-  return <p>{term}</p>;
+  return new Response(renderToStaticMarkup(<p>{term}</p>), {
+    headers: { "Content-Type": "text/html; charset=utf-8" },
+  });
 }
 ```
 

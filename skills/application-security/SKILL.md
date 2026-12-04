@@ -49,7 +49,7 @@ See [input-validation.md](./references/input-validation.md) for:
 
 See [injection-and-output-encoding.md](./references/injection-and-output-encoding.md) for:
 
-- checking the text sink that displays an untrusted value, including a query parameter already parsed at the request boundary
+- choosing the framework sink for each output context, including text and attributes such as `title`, and checking where a parsed query parameter appears as page text
 - checking allowed schemes when a value becomes a URL, or sanitization when a feature renders authored HTML
 - reviewing a render component, custom node, or pipeline change for a raw-HTML sink or a bypassed encoding path
 
