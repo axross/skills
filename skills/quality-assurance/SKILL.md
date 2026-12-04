@@ -26,7 +26,7 @@ See [verification-evidence.md](./references/verification-evidence.md) for:
 
 - How to report a manual observation or command result and account for the risk of a skipped check
 - The decision flow for judging whether current evidence could distinguish the expected behavior from a regression on the claimed platform
-- Why skill acquisition does not prove output conformity or require a post-push reviewer to attest to successful checks
+- Why loading instructions cannot prove the output meets them, and why someone reviewing another author's open pull request need not list successful skill loads or checks
 - Which gaps warrant review findings and when a Critical or Major fix needs a second verification pass
 
 ## Lint and Format Gate
