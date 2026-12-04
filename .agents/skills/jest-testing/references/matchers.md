@@ -40,7 +40,7 @@ In Jest 30, all of these ignore **non-enumerable** properties — a change from 
 
 - MUST pass an argument to `toThrow` — a message substring, a pattern, or an error class — so the assertion distinguishes the intended failure from an accidental one.
 - MUST use `toContainEqual` rather than `toContain` when matching an object inside an array.
-- MUST wrap the call in a function for `toThrow`; passing the result of calling it throws before `expect` runs.
+- MUST wrap a call that throws synchronously in a function for `toThrow`. For a promise rejection, pass the promise to `expect` and use [`.rejects.toThrow`](./asynchronous.md#asserting-a-rejection).
 - SHOULD use `toBeCloseTo` with an explicit precision for any float or sampled value, rather than `toBe`.
 - SHOULD choose the matcher whose failure message names the problem — `toHaveLength`, `toContain`, `toHaveProperty` — over a boolean expression that reports only `false`.
 
