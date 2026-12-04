@@ -6,6 +6,22 @@ separately distributed manual. For an edit to a pre-OKF collection, use the
 during migration or after editing a bundle, [check the whole documentation
 root](#check-the-whole-documentation-root) in each declared distribution.
 
+## Set up the Node checks
+
+From the project root in a POSIX shell, set `skill_dir` to the installed
+skill directory. For example:
+
+```bash
+skill_dir="$PWD/.agents/skills/living-project-documentation"
+```
+
+Node can run focused checks on an untyped pre-OKF manual directly. For OKF
+content or a whole-root check, install the parser dependencies once:
+
+```bash
+npm ci --prefix "$skill_dir/scripts" --ignore-scripts
+```
+
 ## Check the whole documentation root
 
 `check-docs.mjs` inventories visible Markdown even if every living page is untyped.
@@ -14,12 +30,10 @@ In a populated directory without a root index it reports the missing
 
 ### Prepare the installed skill
 
-Set `skill_dir` to the installed skill directory. Use Node, npm and a Python 3
-environment with PyYAML. For example, from the project root on a POSIX shell:
+[Set up the Node checks](#set-up-the-node-checks). For the whole-root check,
+prepare the pinned validator in a Python 3 environment with PyYAML.
 
 ```bash
-skill_dir=.agents/skills/living-project-documentation
-npm ci --prefix "$skill_dir/scripts" --ignore-scripts
 python3 -m venv .venv-okf
 . .venv-okf/bin/activate
 python3 -m pip install PyYAML==6.0.3
@@ -33,10 +47,10 @@ same file in a local [OKF v0.3 checkout](https://github.com/open-knowledge-forma
 
 ### Run and interpret the check
 
-Run the project gates and check the documentation from the containing
-checkout at the documentation revision. A file-relative link in the
-authored text can reach a neighboring source file. For example, the
-following checks `docs/` and resolves such links within the repository.
+With the [installed skill and validator prepared](#prepare-the-installed-skill),
+run the project gates from the containing checkout at the documentation revision.
+The following checks `docs/` and resolves links to neighboring source files
+within the repository.
 
 ```bash
 node "$skill_dir/scripts/check-docs.mjs" --validator "$validator" --source-root . docs
@@ -74,15 +88,17 @@ node "$skill_dir/scripts/check-docs.mjs" --validator "$validator" --source-root 
 
 ## Focused checks
 
-The individual Node commands default to `./docs` and accept another directory
-as a positional argument. Without a root `index.md` they skip the tree.
+[Set up the Node checks](#set-up-the-node-checks) in the shell where you'll run
+them. The commands default to `./docs` and accept another directory as an
+argument. Without a root `index.md` they skip the tree.
 In a pre-OKF manual, the reference check verifies file paths. Open each
 affected fragment from its caller to verify the heading and its answer.
 
 For a checkout reference check, run
 `node "$skill_dir/scripts/check-references.mjs" --source-root . docs` from
-the repository root. For an independent manual, pass its output directory
-to the same command and omit `--source-root`.
+the repository root. For a standalone manual, set `export_dir` to the delivered
+documentation root outside the checkout and run
+`node "$skill_dir/scripts/check-references.mjs" "$export_dir"`.
 
 | Command                | Question                                                                                                                                           |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -93,9 +109,9 @@ to the same command and omit `--source-root`.
 ## Check the export independently
 
 Use the manual the project publishes or stages with its actual export
-procedure. Inspect it outside the checkout. With `export_dir` set to the
-delivered documentation root, run the following command. Supply the same
-bundle-relative evidence arguments used for the checkout, if any.
+procedure. With the [installed skill and validator prepared](#prepare-the-installed-skill),
+set `export_dir` to the delivered documentation root outside the checkout.
+Supply the same bundle-relative evidence arguments used for the checkout, if any.
 
 ```bash
 node "$skill_dir/scripts/check-docs.mjs" --validator "$validator" "$export_dir"
