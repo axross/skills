@@ -2,42 +2,38 @@
 
 Apply this reference when instrumenting a scheduled job so Sentry notices it failing, stalling, or not running at all.
 
-Verified against `@sentry/nextjs` 10.69.0, checked against [Sentry's crons documentation](https://docs.sentry.io/platforms/javascript/guides/nextjs/crons/) on **2026-08-02**. `withMonitor` requires SDK 7.76.0+; the failure and recovery thresholds require 8.7.0+.
+Verified against `@sentry/nextjs` 10.69.0 and [Sentry's crons documentation](https://docs.sentry.io/platforms/javascript/guides/nextjs/crons/) on **2026-12-04**. Sentry documents SDK check-in setup for 7.51.1+. `withMonitor` requires 7.76.0+, and failure and recovery thresholds require 8.7.0+.
 
 ## Reporting a Job's Outcome
 
-A scheduled job that throws produces an error event like anything else. A scheduled job that never runs produces nothing, which is why it needs a monitor: Sentry knows when a check-in was expected and can alert on its absence.
+A monitor marks a run missed when its expected start check-in never arrives within the configured margin. A run that starts and exceeds the maximum runtime times out.
 
-Two APIs cover this. A wrapper runs the job and handles start and finish check-ins around it, which is the right choice for a job with a single body. A lower-level check-in call marks start and outcome explicitly, which is what a job with several exit paths or an out-of-process completion needs.
+`Sentry.withMonitor(monitorSlug, runJob)` sends the start and reports `ok` when the callback returns or its promise resolves, and `error` when it throws or rejects. Return the job's promise for asynchronous work.
 
 **Guidelines:**
 
-- MUST select check-ins separately from error reporting. For a job selected for monitoring, report its start and outcome so a missed run is visible.
-- MUST report a failing outcome explicitly where the job catches its own errors, or a failed run checks in as successful.
-- SHOULD prefer the wrapper for a single-bodied job and the explicit check-in only where the wrapper cannot express the job's shape.
-- MUST keep check-in calls out of the job's own error path in a way that lets a reporting failure fail the job; telemetry is not the work.
+- MUST send check-ins only when the collection contract permits monitoring that job. Error reporting has a separate grant. Report both start and outcome for a selected job.
+- SHOULD use `withMonitor` when one callback exposes the job's outcome. Use manual check-ins when failure is caught and returned as a normal result, completion happens in another process, or the installed SDK offers only `captureCheckIn`.
+- MUST pair manual check-ins. Save the ID returned by `Sentry.captureCheckIn({ monitorSlug, status: "in_progress" })`. At completion, call `Sentry.captureCheckIn({ monitorSlug, checkInId, status })` with the same slug and ID and a status of `"ok"` or `"error"` matching the job's actual outcome.
+- MUST isolate reporting failures so the job still runs once if its start check-in fails and returns its original result or propagates its original error if completion reporting fails.
 
 ## Describing the Schedule
 
-A monitor's configuration tells Sentry what to expect: the schedule as a crontab expression or an interval, the timezone it is interpreted in, how long a check-in may be late before it counts as missed, and how long a run may take before it counts as timed out. Two further thresholds control how many consecutive failures create an issue and how many successes resolve it, which is what keeps a flaky-but-recovering job from paging on every blip.
-
-The timezone is the field most often wrong: a schedule interpreted in the wrong zone produces missed-check-in alerts that drift by hours and look like infrastructure flakiness.
+Set `schedule` to the job's crontab expression or interval. The monitor measures `checkinMargin` from the scheduled start and `maxRuntime` from the actual start, both in minutes.
 
 **Guidelines:**
 
 - MUST set the timezone explicitly rather than relying on a default.
 - MUST set the maximum runtime above the job's realistic worst case, not its typical case, or a slow run alerts as a stuck one.
-- SHOULD set a failure threshold above one for any job with a known-flaky dependency, and a recovery threshold that matches how confident a resolution needs to be.
+- SHOULD set `failureIssueThreshold` above one for a known-flaky dependency and `recoveryThreshold` to the number of consecutive successes needed to resolve the issue.
 - MUST account for the per-monitor check-in rate limit when instrumenting a frequently-running job.
 
 ## The Hosting-Platform Shortcut
 
-Sentry's build integration can create monitors automatically from a hosting platform's own scheduled-job configuration, which saves declaring them twice. It carries a documented limitation: it applies to one routing model only, and does nothing for applications built on the other.
-
-That limitation is invisible at build time — the option is accepted, the build succeeds, and no monitors appear.
+On Vercel, `@sentry/nextjs` 10.69.0 reads schedules from `vercel.json`. The `webpack.automaticVercelMonitors` option wraps Pages Router API routes on Webpack. The `_experimental.vercelCronsMonitoring` option works with Webpack or Turbopack and either router. It derives check-ins from matching server request spans, so use manual or wrapped check-ins if the collection contract or sampling excludes those spans. [Vercel Cron Jobs setup](https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/pages-router/#vercel-cron-jobs-optional)
 
 **Guidelines:**
 
-- MUST confirm the automatic-monitor option applies to the application's routing model before relying on it; where it does not, it silently does nothing.
+- MUST check the installed SDK's automatic-monitor option against the application's bundler and router before relying on it.
 - MUST verify monitors actually exist in Sentry after enabling it, rather than treating the option as evidence.
 - SHOULD declare monitors in code where the shortcut does not apply, so the schedule lives beside the job.
