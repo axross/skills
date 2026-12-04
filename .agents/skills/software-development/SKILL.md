@@ -6,7 +6,7 @@ user-invocable: false
 
 # Software Development
 
-Use this baseline alongside the practices that govern the affected responsibility. Choose the references that apply to the current task and read each in full before the judgment it governs.
+Use this project baseline to check an API claim against the installed version, change an existing caller, or verify the output its consumers receive. Apply the practices that govern the affected responsibility. Choose the references that apply to the task and read each in full before the judgment it governs.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 

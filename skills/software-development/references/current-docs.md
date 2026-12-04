@@ -4,7 +4,12 @@ Use vendor documentation to check claims about a dependency's behavior, includin
 
 ## Check a Vendor Claim
 
-Where the project has external-research practices, consult them for source ranking, version matching, when to stop and how to report evidence. Without that guidance, identify the version from the installed source and lockfile, then use matching official documentation as the primary source. Name the sources and versions checked. If they leave the claim unresolved, report the gap and identify what remains unverified.
+A vendor's default API reference lists a `timeout` parameter for the latest release. A project pinned to the previous major release still needs evidence that its version accepts `timeout`.
+
+**Guidelines:**
+
+- MUST follow the project's external-research practices, where present, for source ranking, version matching, when to stop and how to report evidence.
+- MUST use the installed source and lockfile to establish the version when the project has no external-research practices. Use matching official documentation as the primary source, name the sources and versions checked, and identify any gap that leaves the claim unverified.
 
 ## When to Refresh Docs
 
