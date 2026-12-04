@@ -37,7 +37,7 @@ See [plan-document.md](./references/plan-document.md) for:
 
 See [phase-progression.md](./references/phase-progression.md) for:
 
-- [intake](./references/phase-progression.md#intake-and-defaults) for a new or existing change, the first progress update and the working branch
+- [intake](./references/phase-progression.md#intake-and-defaults) for a new or existing change, the working branch and the first update naming the current phase, tracking issue (or its absence) and plan approval state
 - [executing a current approved plan](./references/phase-progression.md#execute-and-verify), from qualifying the implementation assignment before the first edit through verification, self-review and the first pre-push checkpoint
 - how an injected task instruction meets the gates, including a request to keep a subscription past the loop's stops
 - running verification for a changed surface and opening or addressing a delivery target, under project policy and post-push review

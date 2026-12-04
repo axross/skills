@@ -658,9 +658,9 @@ describe("report-obligation-burden.mjs", () => {
       // The asking-the-human reference adds two turn-output rules.
 
       expect.soft(totals.floorObligations).toBe(22);
-      expect.soft(totals.floorTokens).toBe(6_727);
+      expect.soft(totals.floorTokens).toBe(6_743);
       expect.soft(totals.ceilingObligations).toBe(654);
-      expect.soft(totals.ceilingTokens).toBe(72_137);
+      expect.soft(totals.ceilingTokens).toBe(72_153);
     });
 
     it("reports cumulative tiers for the human-facing driver", async () => {
@@ -688,9 +688,9 @@ describe("report-obligation-burden.mjs", () => {
       expect.soft(tiers[1].ceilingTokens).toBe(41_763);
 
       expect.soft(tiers[2].floorObligations).toBe(22);
-      expect.soft(tiers[2].floorTokens).toBe(6_727);
+      expect.soft(tiers[2].floorTokens).toBe(6_743);
       expect.soft(tiers[2].ceilingObligations).toBe(654);
-      expect.soft(tiers[2].ceilingTokens).toBe(72_137);
+      expect.soft(tiers[2].ceilingTokens).toBe(72_153);
 
       // the last tier is the total, by construction. asserting it rather than
       // trusting it is what would catch a tiering that silently dropped a skill
