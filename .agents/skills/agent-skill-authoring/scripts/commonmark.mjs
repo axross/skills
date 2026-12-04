@@ -350,7 +350,7 @@ export function extractProse(body, { preserveFenceBoundaries = false } = {}) {
 
   const byLine = [];
   let paragraph = [];
-  const listIndentByQuoteDepth = [];
+  const listIndentsByQuoteDepth = [];
   let htmlEnd = null;
   let htmlQuoteDepth = 0;
   let htmlListIndent = 0;
@@ -369,14 +369,21 @@ export function extractProse(body, { preserveFenceBoundaries = false } = {}) {
     const quoteMarkers = [...quote.matchAll(/( *)>[ \t]?/g)];
     const quoteDepth = quoteMarkers.length;
     const previousQuoteDepth = previousQuote.replace(/[^>]/g, "").length;
-    const exitedList = quoteMarkers.findIndex(([, indentation], depth) => indentation.length < (listIndentByQuoteDepth[depth] ?? 0));
-    if (exitedList !== -1) listIndentByQuoteDepth.length = exitedList;
-    let listIndent = listIndentByQuoteDepth[quoteDepth] ?? 0;
+    const exitedList = quoteMarkers.findIndex(([, indentation], depth) => indentation.length < (listIndentsByQuoteDepth[depth]?.at(-1) ?? 0));
+    if (exitedList !== -1) {
+      listIndentsByQuoteDepth.length = exitedList + 1;
+      listIndentsByQuoteDepth[exitedList] = listIndentsByQuoteDepth[exitedList].filter(indent => indent <= quoteMarkers[exitedList][1].length);
+    }
+    const listIndents = listIndentsByQuoteDepth[quoteDepth] ??= [];
+    let listIndent = listIndents.at(-1) ?? 0;
     const itemIndent = columnWidth(content.match(/^[ \t]*/)[0]);
+    const containingIndent = listIndents.findLast(indent => indent <= itemIndent) ?? 0;
+    const blockStart = startsBlock(content, containingIndent, paragraph.length > 0);
+    const thematic = isThematicBreak(content, containingIndent);
     if (htmlEnd && (quoteDepth < htmlQuoteDepth || (content.trim() !== "" && itemIndent < htmlListIndent))) htmlEnd = null;
-    if (!htmlEnd && paragraph.length === 0 && content.trim() !== "" && itemIndent < listIndent) {
-      listIndentByQuoteDepth.length = quoteDepth;
-      listIndent = 0;
+    if (!htmlEnd && content.trim() !== "" && itemIndent < listIndent && (paragraph.length === 0 || fence || blockStart || thematic)) {
+      while (listIndents.at(-1) > itemIndent) listIndents.pop();
+      listIndent = containingIndent;
     }
     const indented = !fence && !htmlEnd && paragraph.length === 0 && itemIndent >= listIndent + 4;
     if (indented) {
@@ -385,16 +392,17 @@ export function extractProse(body, { preserveFenceBoundaries = false } = {}) {
     }
     const bullet = content.match(/^([ \t]*(?:[-+*]|\d{1,9}[.)]))([ \t]+|$)(.*)$/);
     const newItem = bullet && listIndent > 0 && itemIndent < listIndent;
-    const boundary = startsBlock(content, listIndent, paragraph.length > 0) || newItem ||
+    const boundary = blockStart || newItem ||
       (quoteDepth > 0 && quoteDepth !== previousQuoteDepth) || exitedList !== -1;
-    if (boundary || paragraph.length === 0 || content.trim() === "") listIndentByQuoteDepth.length = quoteDepth + 1;
+    if (boundary || paragraph.length === 0 || content.trim() === "") listIndentsByQuoteDepth.length = quoteDepth + 1;
     let blockContent = content;
-    if (!htmlEnd && !fence && bullet && (boundary || paragraph.length === 0) && !isThematicBreak(content, listIndent)) {
+    if (!htmlEnd && !fence && bullet && (boundary || paragraph.length === 0) && !thematic) {
       flush();
       const markerWidth = columnWidth(bullet[1]);
       const padding = columnWidth(bullet[1] + bullet[2]) - markerWidth;
       listIndent = markerWidth + (padding > 4 ? 1 : padding);
-      listIndentByQuoteDepth[quoteDepth] = listIndent;
+      while (listIndents.at(-1) > itemIndent) listIndents.pop();
+      listIndents.push(listIndent);
       blockContent = " ".repeat(padding > 4 ? padding - 1 : 0) + bullet[3];
     }
     const blockIndent = blockContent === content ? listIndent : 0;
@@ -429,7 +437,6 @@ export function extractProse(body, { preserveFenceBoundaries = false } = {}) {
       }
     }
     const heading = /^[ \t]*#{1,6}(?:[ \t]|$)/.test(content) && startsBlock(content, listIndent);
-    const thematic = isThematicBreak(content, listIndent);
     const setext = paragraph.length > 0 && quoteDepth === previousQuoteDepth && itemIndent >= listIndent && itemIndent <= listIndent + 3 &&
       /^[ \t]*(?:=+|-+)[ \t]*$/.test(content);
     if (fence || content.trim() === "" || (previous && line !== previous.line + 1) || boundary || thematic || setext) flush();
