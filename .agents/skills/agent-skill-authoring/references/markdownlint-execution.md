@@ -410,15 +410,16 @@ the flat reference layout and leading-dot link convention.
 
 **AS011 checks file paths.** In skill and reference bodies, write a local file
 link with an explicit `./` or `../` prefix. Both the resolved path and its
-symlink target must lie inside the owning skill directory. This also applies to
-links to scripts and images used as ordinary link destinations. For a
-non-Markdown destination only the boundary is checked, so a passing link
+symlink target must lie inside the owning skill directory. This applies to both
+hyperlinks and embedded Markdown image sources. For a linked image, the checker
+examines the outer link and the image source separately. For a non-Markdown
+destination only the boundary is checked, so a passing link
 does not establish that the payload exists. URI and protocol-relative links
 are skipped. The checker uses links parsed from Markdown, including used
-reference definitions. Code, comments, HTML attributes, unused definitions
-and text in a link title do not supply file destinations.
+reference definitions for links and images. Code, comments, HTML attributes,
+unused definitions, image alt text and link titles do not supply file paths.
 
-**AS012 checks Markdown targets and fragments.** A link to a `.md` file requires
+**AS012 checks Markdown targets and fragments.** A `.md` link or image source requires
 a readable UTF-8 file with the exact directory and filename spelling. In a
 searchable directory that cannot be listed, the checker uses metadata lookups
 to verify spelling. An ambiguous spelling produces an AS012 finding.
@@ -437,7 +438,11 @@ File-qualified lookup splits the fragment and query before percent-decoding.
 Thus `./file%23one.md?raw#install` checks the heading `install` in
 `file#one.md`. Decode the path and fragment once each. Malformed UTF-8
 escapes in the path produce AS011 and those in a qualified Markdown fragment
-produce AS012. Native MD051 keeps its own comparison for bare fragments.
+produce AS012. Native MD051 keeps its own comparison for bare hyperlinks
+and reference definitions. For an inline image such as `![map](#diagram)`,
+AS012 uses the current Markdown document's heading lookup. A reference-style
+image with a bare-fragment definition leaves that check to MD051 at the
+definition line.
 
 For a file-qualified fragment, the checker uses rendered text and inline code
 in ATX and setext headings, including headings inside a list or blockquote.
@@ -449,7 +454,8 @@ headings shown in code examples do not generate slugs.
 
 **AS013 checks reference inventory.** Put each reference directly under
 `references/` and link to it from the owning `SKILL.md`. A parent can use an
-inline or reference-style link. An example in a code fence, an HTML comment
+hyperlink in inline or reference style. An embedded image alone cannot establish
+reachability; a hyperlink wrapping an image can. An example in a code fence, an HTML comment
 or an unused definition leaves the file orphaned. A real parent link with a
 bad prefix or fragment still establishes reachability. A link to a nested
 reference still produces a layout finding.

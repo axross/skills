@@ -50,6 +50,22 @@ describe("protected skill-markdownlint gate", () => {
     expect(result.stdout).toContain("W1-full: 2 document(s)");
   });
 
+  it("reports an escaping installed image and accepts both tiers after the image points inside its skill", async () => {
+    const body = "# Probe\n\n![Diagram](./diagram.svg)\n";
+    const root = await fixture({ ...healthy, body });
+    const installed = join(root, tiers[1]);
+    await writeSkill(installed, "probe", { ...healthy, body: body.replace("./diagram", "../diagram") });
+    const result = check(root);
+    expect(result).toReportFailure(/error AS011 Lexical destination escapes skill root: \.\.\/diagram\.svg/);
+    const installedPath = join(installed, "probe/SKILL.md");
+    expect(result.stdout.split("\n").filter(line => line.includes(" error "))).toEqual([
+      `${installedPath}:9 error AS011 Lexical destination escapes skill root: ../diagram.svg`,
+    ]);
+    for (const tier of tiers) expect(result.stdout).toContain(`Checked: ${join(root, tier, "probe/SKILL.md")}\n`);
+    await writeSkill(installed, "probe", { ...healthy, body });
+    expect(check(root)).toPassCleanly();
+  });
+
   it("keeps the missing-description diagnostic for both roots and fails incomplete measurement", async () => {
     const root = await fixture({ body: "# Broken Skill\n", frontmatter: { description: null } }, "broken-skill");
     const result = check(root);

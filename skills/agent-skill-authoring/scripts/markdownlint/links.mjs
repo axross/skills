@@ -29,7 +29,7 @@ export function createParser() {
 }
 
 function localDestination(document, href, lineNumber) {
-  if (!href || href.startsWith("#") || href.startsWith("//")) return null;
+  if (!href || href.startsWith("//")) return null;
   if (/^[a-z]:(?:\/(?!\/)|%2f|%5c)/i.test(href)) {
     return { href, lineNumber, boundaryError: "Windows drive-absolute file destination is outside the skill" };
   }
@@ -62,10 +62,14 @@ function localLinks(document) {
     if (token.map) start = token.map[0];
     if (token.type !== "inline") continue;
     for (const child of token.children) {
-      if (child.type !== "link_open") continue;
+      const image = child.type === "image";
+      if (!image && child.type !== "link_open") continue;
+      const href = child.attrGet(image ? "src" : "href");
+      // native MD051 handles bare hyperlinks and reference definitions, but skips inline images.
+      if (href?.startsWith("#") && (!image || child.meta?.label)) continue;
       const line = document.bodyOffset + start + child.map[0] + 1;
-      const link = localDestination(document, child.attrGet("href"), line);
-      if (link) links.push(link);
+      const link = localDestination(document, href, line);
+      if (link) links.push({ ...link, image });
     }
   }
   return links;
@@ -166,7 +170,10 @@ export async function captureLinkContext({ documents, declared, identities, cano
   for (const document of declared.values()) {
     if (document.kind !== "skill" && !documents.has(document.path)) continue;
     const destinations = localLinks(document);
-    if (document.kind === "skill") parentTargets.set(document.path, new Set(destinations.map((link) => link.path)));
+    if (document.kind === "skill") {
+      const hyperlinks = destinations.filter((link) => !link.image);
+      parentTargets.set(document.path, new Set(hyperlinks.map((link) => link.path)));
+    }
     if (documents.has(document.path)) links.set(document.path, destinations);
   }
 

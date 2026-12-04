@@ -58,6 +58,49 @@ describe("AS011 and AS012 parsed destinations", () => {
     expect(diagnostics(await check(dir))).toEqual([["AS011", 13], ["AS012", 15], ["AS012", 17]]);
   });
 
+  it.each(["\n", "\r\n"])("checks parsed image sources at the use site without following alt text (%j)", async (newline) => {
+    const root = await tempDir();
+    const dir = await writeSkill(root, "probe-skill", { raw: source([
+      "# Diagrams", "",
+      "![outside](../diagram.svg)",
+      "![first line",
+      "second line][outside]",
+      "[![linked image](./alias/image.png)](../destination.md)",
+      "![local missing payload](./images/missing.svg)",
+      "![alt [link](../invented.md) and ![nested](../invented.svg)](./inside.svg)",
+      "![outside definition][outside]", "",
+      "[outside]: ./alias/missing.svg", "",
+      "`![literal](../outside.svg)`", "",
+      "!\\[escaped](../outside.svg)", "",
+      "\\![actual hyperlink](../real.svg)", "",
+      "[unused]: ../unused.svg", "",
+      '<img src="../html.svg" alt="literal">', "",
+      "![fragment](./notes.md#absent)", "",
+      "![valid fragment](./notes.md#diagram)", "",
+      "![missing target](./missing.md)",
+    ], newline) });
+    await symlink(root, join(dir, "alias"));
+    await writeFileIn(dir, "notes.md", "# Diagram\n");
+    const hits = diagnostics(await check(dir));
+    expect(hits).toEqual([
+      ["AS011", 7], ["AS011", 8], ["AS011", 10], ["AS011", 10], ["AS011", 13],
+      ["AS011", 21], ["AS012", 27], ["AS012", 31],
+    ]);
+  });
+
+  it.each(["\n", "\r\n"])("checks direct fragment-only images at the image and leaves definitions to MD051 (%j)", async (newline) => {
+    const dir = await writeSkill(await tempDir(), "probe-skill", { raw: source([
+      "# Topic", "",
+      "![inline](#missing)", "",
+      "![inline](#topic)", "",
+      "![defined][bad]", "",
+      "[bad]: #unavailable", "",
+      "![defined native exception][top]", "",
+      "[top]: #top",
+    ], newline) });
+    expect(diagnostics(await check(dir))).toEqual([["AS012", 7], ["AS012", 13]]);
+  });
+
   it.each(["\n", "\r\n"])("keeps file links after Setext list headings and email autolinks (%j)", async (newline) => {
     const root = await tempDir();
     const dir = await writeSkill(root, "probe-skill", { raw: source([
@@ -363,6 +406,19 @@ describe("AS011 and AS012 parsed destinations", () => {
 });
 
 describe("AS013 reference inventory", () => {
+  it("requires a parent hyperlink even when an image uses a reference as its source", async () => {
+    const dir = await writeSkill(await tempDir(), "probe-skill", {
+      raw: source([
+        "![embedded](./references/embedded.md)",
+        "[![diagram](./assets/diagram.svg)](./references/linked.md)",
+      ]),
+      references: { "embedded.md": "# Embedded\n", "linked.md": "# Linked\n" },
+    });
+    const result = await check(dir);
+    expect(diagnostics(result)).toEqual([["AS013", 1]]);
+    expect(result.findings[0].path).toBe(join(dir, "references/embedded.md"));
+  });
+
   it("builds a stable inventory across aliases, nested files, invalid spells and focused selections", async () => {
     const dir = await writeSkill(await tempDir(), "probe-skill", { raw: source([
       "[bad leading dot](references/weak.md#absent)",

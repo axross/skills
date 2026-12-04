@@ -508,8 +508,8 @@ describe("explicit context and protected execution", () => {
     expect(failed.failures.join("\n")).toMatch(/runtime failure.*null/);
   });
 
-  it("prints the supported root selectors and exit meanings on help", () => {
-    const result = runScript(CLI, ["--help"]);
+  it.each(["-h", "--help"])("prints the supported root selectors and exit meanings for %s", (flag) => {
+    const result = runScript(CLI, [flag]);
     expect(result).toMatchObject({ code: 0, stderr: "" });
     expect(result.stdout).toMatch(/--skill DIR \| --collection DIR/);
     expect(result.stdout).toMatch(/0 including advisories; 1 violations; 2 input\/config\/runtime\/coverage failure/);
