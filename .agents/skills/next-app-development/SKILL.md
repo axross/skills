@@ -1,6 +1,6 @@
 ---
 name: next-app-development
-description: Writing or reviewing a Next.js App Router change — placing components across the server/client boundary, choosing cache invalidation or a router refresh after a write, and applying the version 16 routing, rendering, mutation, and deployment conventions. Triggers on "app router", "server component", "use client", "use cache", "server action", "route handler", "proxy.ts", "middleware", "generateMetadata", "revalidateTag", "next/image", "next.config", "instrumentation", "cacheComponents", an auth interrupt, a hydration or serialization error, or a route rendering dynamically when it should be static. For a component's own composition, props, and state use a React component development capability; for CSS and themes a React component styling one. Pages Router out of scope.
+description: Writing or reviewing a Next.js 16 App Router change, including component placement and refreshing data or the router after a write. For a component's own composition, props, and state use a React component development capability. For CSS and themes use a React component styling capability. Pages Router is out of scope. Covers routing, rendering, caching, mutations, and deployment. Triggers on "app router", "server component", "use client", "use cache", "server action", "route handler", "proxy.ts", "middleware", "generateMetadata", "revalidateTag", "next/image", "next.config", "instrumentation", "cacheComponents", an auth interrupt, a hydration or serialization error, or an unexpectedly dynamic route.
 user-invocable: false
 ---
 

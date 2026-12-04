@@ -76,7 +76,6 @@ v16 removed the `size` and `First Load JS` columns from `next build` output. The
 **Review checks:**
 
 - A `"use client"` file importing a server-only package, a database client, or a secret-reading module — **Critical**; a trust boundary is crossed.
-- `"use client"` added to a layout or page to satisfy one interactive child — **Major**; the subtree joins the client bundle.
 - A resolve-alias fallback added to silence a Node-built-in resolution error — **Major**; it hides client code reaching server code.
 - `ssr: false` on a component carrying indexable content — **Major**; it disappears from the HTML crawlers read.
 - A `next/dynamic` import with no `loading` fallback on an above-the-fold component — **Minor**; the page shifts on arrival.

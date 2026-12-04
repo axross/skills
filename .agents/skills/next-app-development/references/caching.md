@@ -123,7 +123,7 @@ Verified against Next.js 16.2.0: [updateTag](https://github.com/vercel/next.js/b
 **Guidelines:**
 
 - MUST pass a cache-life profile or expiry object to `revalidateTag`. The one-argument form is deprecated and fails TypeScript checking.
-- SHOULD prefer a tag for data invalidation so every route sharing that data is covered. Use `cacheTag()` at the read and keep each case-sensitive tag within 256 characters.
+- SHOULD prefer a tag for data invalidation so every route sharing that data is covered. Call `cacheTag(tag)` inside a `"use cache"` scope or set `next.tags` on a cached `fetch`. Keep each case-sensitive tag within 256 characters.
 - MUST keep the path passed to `revalidatePath` under server control. Never build it from caller input, which could invalidate arbitrary routes. For a single URL, omit the type. For a dynamic route pattern, pass `"page"` for matching pages or `"layout"` to include the layout and its descendants.
 
 ## Wire Invalidation to the Write

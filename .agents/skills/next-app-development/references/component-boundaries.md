@@ -82,7 +82,10 @@ export function ArticleDetail({ slug }: { slug: string }) {
 **Interactive leaf inside server content.** The loaded component reads from a server-fenced repository. The props-only `ArticleTitle` can render on either side. The interactive `BookmarkButton` is a client entry point receiving an id and a Server Function reference.
 
 ```tsx
+import { toggleBookmark } from "./actions";
 import { getArticle } from "./article-repository";
+import { ArticleTitle } from "./article-title";
+import { BookmarkButton } from "./bookmark-button";
 
 export async function ArticleDetailLoaded({ slug }: { slug: string }) {
   const article = await getArticle(slug);
