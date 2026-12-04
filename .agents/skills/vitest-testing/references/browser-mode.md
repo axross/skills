@@ -24,7 +24,7 @@ Browser Mode exercises a browser engine’s layout, computed styles, focus, and 
 
 ## Locators and Interaction
 
-For a Help button rendered by the suite’s setup, the tooltip appears on CSS `:hover`. Include hidden elements in the locator to check visibility before and after moving the pointer.
+The suite renders a Help button whose tooltip appears on CSS `:hover`. Use Playwright or WebdriverIO to move the browser pointer. A previous test in the same file can leave the button hovered, so move the pointer away before checking the tooltip’s initial visibility.
 
 ```ts
 import { expect, test } from "vitest";
@@ -32,6 +32,7 @@ import { page, userEvent } from "vitest/browser";
 
 test("shows help on hover", async () => {
   const tooltip = page.getByRole("tooltip", { includeHidden: true });
+  await userEvent.unhover(document.body);
   await expect.element(tooltip).not.toBeVisible();
   await userEvent.hover(page.getByRole("button", { name: "Help" }));
   await expect.element(tooltip).toBeVisible();
