@@ -12,7 +12,7 @@ Skills authored here follow the agentskills.io format. For the host project's ac
 
 **Guidelines:**
 
-- MUST run the bundled validator that owns what a change touched — `scripts/check-skill-frontmatter.mjs` after editing frontmatter, `scripts/check-skill-body.mjs` after editing prose, `scripts/check-skill-references.mjs` after adding, moving, or renaming a reference file — and all three when unsure; together they are the enforcement path for the frontmatter, naming, discovery length-cap, and reference-linkage rules this skill states nowhere else (see [audit-checklist.md](./references/audit-checklist.md)).
+- MUST validate changes to skill frontmatter, body and reference linkage. Use the bundled CLI2 runner when adopting standard and skill-format checks. Where the project uses the three structure validators, run each one the change touches and all three when unsure. See the [audit checklist](./references/audit-checklist.md).
 - SHOULD propose or implement a skill update when any task exposes a reusable convention, outdated guidance, a recurring review issue, or a missing project rule — skill maintenance happens when work reveals durable learning, not after every narrow fix.
 - SHOULD skip skill maintenance when the work produced no generalizable learning, and state that it was skipped, including in the skill-maintenance report where the project's skill-management practices require one.
 
@@ -133,9 +133,15 @@ See [audit-checklist.md](./references/audit-checklist.md) for:
 
 ## Protected Markdownlint Execution
 
+See [markdownlint-setup.md](./references/markdownlint-setup.md) for:
+
+- adopting markdownlint-cli2 for standard and skill-format checks in a fresh project or alongside existing lint configuration
+- choosing one skill, multiple source or installed collections, a focused check or an optional audit
+
+## Markdownlint Rule Coverage
+
 See [markdownlint-execution.md](./references/markdownlint-execution.md) for:
 
-- installing the bundled native-ESM package in a consumer project without author-checkout imports
 - declaring skill/collection roots, raw-source snapshots and focused partial checks
 - checking YAML frontmatter, fence closure, local file boundaries, Markdown anchors and parent-to-reference links
 - applying the title, RFC and label profiles, parsed routing and example boundaries, and opt-in missing-Guidelines audit

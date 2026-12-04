@@ -99,10 +99,9 @@ docs before editing one, per Fast-Moving Dependencies below:
 A dependency added here is a supply-chain decision before it is a technical
 one — which is why [AGENTS.md](../../AGENTS.md) singles this surface out for a
 human reviewer in addition to the post-push review. Most bundled validators
-use only Node's standard library. The protected Markdownlint package is an
-explicit runtime-dependency exception: its portable
-[execution contract](../../skills/agent-skill-authoring/references/markdownlint-execution.md)
-pins CLI2, markdown-it and yaml and documents consumer installation. Its private
+use only Node's standard library. The protected Markdownlint package has pinned
+runtime dependencies. Its [consumer setup guide](../../skills/agent-skill-authoring/references/markdownlint-setup.md)
+lists supported versions and documents local installation. Its private
 package ships with the owning skill, not `node_modules` or author-checkout
 imports. Network access is needed only for dependency acquisition; subsequent
 validation runs offline. The repository lockfile records the qualified graph.

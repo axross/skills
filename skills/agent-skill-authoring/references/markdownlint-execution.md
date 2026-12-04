@@ -8,12 +8,9 @@ validators, reports and network link-freshness audit.
 
 ## Install the bundled package
 
-The private native-ESM package requires Node.js >=22 and these exact runtime
-versions: [markdownlint-cli2 0.23.3](https://github.com/DavidAnson/markdownlint-cli2/tree/v0.23.3)
-with its pinned markdownlint 0.41.1, [markdown-it 15.0.1](https://github.com/markdown-it/markdown-it/tree/15.0.1),
-and [yaml 2.8.2](https://www.npmjs.com/package/yaml/v/2.8.2).
-Later dependency versions are not qualified by this contract. The consumer's
-own Node or dependency policy may be stricter.
+Follow [Set Up Markdownlint for Agent Skills](./markdownlint-setup.md) for the
+supported versions, local archive installation, shipped configuration and
+commands for new or existing projects.
 
 This setup intentionally carries CLI2's complete runtime graph, including
 markdownlint's micromark parser and CLI2 configuration loaders. It is not a
@@ -26,28 +23,14 @@ choices preserve these boundaries:
 - yaml supplies decoded scalars and a source-aware AST with no runtime
   dependencies. Node built-ins or a hand-written scanner do not parse YAML 1.2;
   [js-yaml's object loader](https://github.com/nodeca/js-yaml/blob/4.1.0/README.md#api)
-  does not supply the required scalar-style/source-range tree.
+  does not supply the required scalar-style/source-range tree. [yaml](https://www.npmjs.com/package/yaml/v/2.8.2)
 - markdown-it reuses CLI2's exact parser version without a second installation.
   [Micromark events](https://github.com/micromark/micromark/tree/4.0.2) are a viable,
   already-transitive alternative, but need a different shared-context adapter and
   closure qualification. Another parser adds a graph; hand-written scanning
   recreates list/blockquote semantics. A fence token alone is not proof of closure.
-
-After installing or copying this skill, pack its bundled package and install
-the resulting archive from your consumer project. Substitute the absolute path
-to your copied skill; the archive is local, not a registry publication:
-
-```bash
-npm pack /absolute/path/to/copied-skill/scripts/markdownlint --ignore-scripts --pack-destination .
-npm install --ignore-scripts ./agent-skill-markdownlint-0.0.0.tgz
-node node_modules/agent-skill-markdownlint/cli.mjs --skill ./skills/example-skill
-```
-
-Installation can require network access; validation does not. Keep the consumer
-lockfile and install dependencies before entering a network-disabled session.
-A plain copied `.mjs` without its dependencies is not a supported setup. Do not
-resolve runtime imports through the author's repository or an agent's global
-skill directory. No `node_modules` belongs in the distributed skill.
+  [markdown-it](https://github.com/markdown-it/markdown-it/tree/15.0.1)
+- parse5 parses HTML fragments and preserves source locations for prose advisories.
 
 ## Declare inputs and scope
 
@@ -97,7 +80,9 @@ The supported exit contract is:
 standard rules default to enabled. Their options, warning severity and inline
 exceptions work through the public `markdownlint-cli2/markdownlint/promise`
 API. For example, `{"default": false, "MD009": {"br_spaces": 0}}` selects only
-the standard trailing-space check.
+the standard trailing-space check. Supply resolved standard-rule settings
+directly. A top-level `extends` in the CLI configuration or the API's
+`standardConfig` produces exit code 2.
 
 The public runner and CLI reject null, arrays, booleans, numbers and strings
 as standard configuration with exit 2 before either rule pass. Omitted/undefined configuration retains

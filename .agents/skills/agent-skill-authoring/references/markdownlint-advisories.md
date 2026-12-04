@@ -55,28 +55,43 @@ different error distribution.
 ## Measure a collection
 
 Pass repeatable collection roots and opt in to the report. From a project
-with the [bundled package installed](./markdownlint-execution.md#install-the-bundled-package):
+with the [package and sample configuration installed](./markdownlint-setup.md):
 
 ```bash
-node node_modules/agent-skill-markdownlint/cli.mjs --collection ./skills --corpus
+./node_modules/.bin/agent-skill-markdownlint --collection skills --corpus --config .markdownlint.json
 ```
 
-The equivalent JavaScript option is `corpus: true`:
+To make the same selection in JavaScript, save this module as
+`measure-skills.mjs` in the project and run `node measure-skills.mjs` from the
+project root. Both `./skills` and the configuration path resolve from that
+working directory.
 
 ```javascript
-import { createContext } from "agent-skill-markdownlint/context";
-import { runValidation } from "agent-skill-markdownlint/run";
+import { readFile } from "node:fs/promises";
 
-const context = await createContext({ collections: ["./skills"] });
-const result = await runValidation(context, { corpus: true });
-for (const collection of result.collections) {
-  console.log(
-    collection.root,
-    collection.parentCount,
-    collection.meanDescriptionBytes,
+try {
+  const { createContext } = await import("agent-skill-markdownlint/context");
+  const { runValidation } = await import("agent-skill-markdownlint/run");
+  const standardConfig = JSON.parse(
+    await readFile(".markdownlint.json", "utf8"),
   );
+  const context = await createContext({ collections: ["./skills"] });
+  const result = await runValidation(context, { corpus: true, standardConfig });
+  for (const collection of result.collections) {
+    console.log(
+      collection.root,
+      collection.parentCount,
+      collection.meanDescriptionBytes,
+    );
+  }
+  for (const failure of result.failures) {
+    console.error(failure);
+  }
+  process.exitCode = result.code;
+} catch (error) {
+  console.error(error?.message ?? error);
+  process.exitCode = 2;
 }
-process.exitCode = result.code;
 ```
 
 Each CLI `Corpus:` record and API `collections` entry identifies the root,

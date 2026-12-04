@@ -9,6 +9,7 @@ import { createContext } from "../../skills/agent-skill-authoring/scripts/markdo
 import { createConfiguration, createRules } from "../../skills/agent-skill-authoring/scripts/markdownlint/rules.mjs";
 import { runValidation } from "../../skills/agent-skill-authoring/scripts/markdownlint/run.mjs";
 import { tempDir, writeFileIn, writeSkill } from "../helpers/fixtures.mjs";
+import { lockedRuntimePackages } from "../helpers/markdownlint-consumer.mjs";
 import { repoPath, runScript, SCRIPTS } from "../helpers/run.mjs";
 
 const CLI = "skills/agent-skill-authoring/scripts/markdownlint/cli.mjs";
@@ -615,29 +616,18 @@ describe("explicit context and protected execution", () => {
     const archive = JSON.parse(packed.stdout)[0];
     expect(archive.files.map((file) => file.path).sort()).toEqual([
       "advisory-budget.mjs", "advisory-prose.mjs", "body.mjs", "cli.mjs", "context.mjs", "corpus.mjs",
-      "frontmatter.mjs", "links.mjs", "package.json", "rules.mjs", "run.mjs", "token-estimate.mjs",
+      "examples/markdownlint-cli2.jsonc", "examples/markdownlint.json", "frontmatter.mjs", "links.mjs",
+      "package.json", "rules.mjs", "run.mjs", "token-estimate.mjs",
     ]);
     const consumer = join(root, "consumer");
     await mkdir(consumer);
     const manifest = { private: true, type: "module", dependencies: { "agent-skill-markdownlint": `file:${join(root, archive.filename)}` } };
     const distributed = JSON.parse(await readFile(join(packageDir, "package.json"), "utf8"));
-    const repositoryLock = JSON.parse(await readFile(repoPath("package-lock.json"), "utf8"));
-    // npm ci populates tarballs, not necessarily registry metadata. Supply the locked
-    // runtime graph, never author node_modules or a source-directory link.
-    const packages = { "": manifest, "node_modules/agent-skill-markdownlint": { ...distributed, resolved: manifest.dependencies[distributed.name], integrity: archive.integrity } };
-    const pending = Object.keys(distributed.dependencies).map((name) => `node_modules/${name}`);
-    while (pending.length) {
-      const path = pending.pop();
-      if (packages[path]) continue;
-      const entry = { ...repositoryLock.packages[path] };
-      expect(entry.resolved).toMatch(/^https:\/\/registry\.npmjs\.org\//);
-      delete entry.dev;
-      packages[path] = entry;
-      for (const name of Object.keys(entry.dependencies ?? {})) {
-        const nested = `${path}/node_modules/${name}`;
-        pending.push(repositoryLock.packages[nested] ? nested : `node_modules/${name}`);
-      }
-    }
+    const packages = {
+      "": manifest,
+      "node_modules/agent-skill-markdownlint": { ...distributed, resolved: manifest.dependencies[distributed.name], integrity: archive.integrity },
+      ...await lockedRuntimePackages(distributed.dependencies),
+    };
     await writeFileIn(consumer, "package.json", JSON.stringify(manifest));
     await writeFileIn(consumer, "package-lock.json", JSON.stringify({ lockfileVersion: 3, requires: true, packages }));
     const installed = spawnSync("npm", ["ci", "--offline", "--ignore-scripts", "--no-audit", "--no-fund"], { cwd: consumer, encoding: "utf8", env: npmEnv });
@@ -647,6 +637,7 @@ describe("explicit context and protected execution", () => {
     expect(lock.packages["node_modules/markdownlint-cli2"].version).toBe("0.23.3");
     expect(lock.packages["node_modules/markdownlint"].version).toBe("0.41.1");
     expect(lock.packages["node_modules/markdown-it"].version).toBe("15.0.1");
+    expect(lock.packages["node_modules/parse5"].version).toBe("8.0.0");
     expect(lock.packages["node_modules/yaml"].version).toBe("2.8.2");
 
     const permissions = ["--permission", "--allow-fs-read=*"];
@@ -659,11 +650,13 @@ describe("explicit context and protected execution", () => {
     `], { cwd: consumer, encoding: "utf8" });
     expect(denied.status).toBe(0);
     expect(denied.stdout).toMatch(/ERR_ACCESS_DENIED/);
-    const cli = join(consumer, "node_modules/agent-skill-markdownlint/cli.mjs");
-    const passing = spawnSync(process.execPath, [...permissions, cli, "--skill", dir, "--config", config], { cwd: consumer, encoding: "utf8" });
+    if (distribution === "copied") await cp(join(consumer, "node_modules"), join(packageDir, "node_modules"), { recursive: true });
+    const runtime = distribution === "packed" ? join(consumer, "node_modules/agent-skill-markdownlint") : packageDir;
+    const entry = join(runtime, "cli.mjs");
+    const sample = join(runtime, "examples/markdownlint.json");
+    const passing = spawnSync(process.execPath, [...permissions, entry, "--skill", dir, "--config", sample], { cwd: consumer, encoding: "utf8" });
     expect({ status: passing.status, stderr: passing.stderr }).toEqual({ status: 0, stderr: "" });
     expect(passing.stdout).toMatch(/W1-full: 1 document/);
-    await cp(join(consumer, "node_modules"), join(packageDir, "node_modules"), { recursive: true });
     await writeFile(config, JSON.stringify({ default: false, ...Object.fromEntries(ALL_RULES.map(id => [id, false])) }));
     await writeFileIn(root, ".markdownlint-cli2.jsonc", JSON.stringify({ ignores: ["**"], config: { default: false }, fix: true }));
     const route = "# Probe Skill\n\n## Topic\n\nSee [topic.md](./references/topic.md) for:\n\n";
@@ -690,7 +683,6 @@ describe("explicit context and protected execution", () => {
       ["AS009", "# Probe Skill\n\n**Good Example:**\n\n> One.\n\n> Two.\n"],
       ["AS009", "# Probe Skill\n\n**Good Example:**\n\n> One.\n\n---\n\n> Two.\n"],
     ];
-    const entry = distribution === "packed" ? cli : join(packageDir, "cli.mjs");
     const collection = join(root, "budget-collection");
     const parents = [];
     for (const [name, title, size] of [["long", "Long", 900], ["short", "Short", 400]]) {
@@ -776,6 +768,7 @@ describe("explicit context and protected execution", () => {
     expect(failed.status).toBe(1);
     for (const id of FOUNDATION_AND_LINKS) expect(failed.stdout).toContain(`error ${id}`);
     const exports = spawnSync(process.execPath, [...permissions, "--input-type=module", "-e", `
+      import {readFile} from 'node:fs/promises';
       import {createRules,createConfiguration} from 'agent-skill-markdownlint';
       import {createContext} from 'agent-skill-markdownlint/context';
       import {runValidation} from 'agent-skill-markdownlint/run';
@@ -792,11 +785,13 @@ describe("explicit context and protected execution", () => {
       const advisory=await runValidation(context,{standardConfig:{default:false},rules:['OFFLINEWARN'],additionalRules:[rule],ruleConfig:{OFFLINEWARN:{severity:'warning'}}});
       if(advisory.code!==0||advisory.findings[0].severity!=='warning')throw new Error('advisory outcome');
       rule.function=()=>{throw new Error('offline-failure')};
-      const failed=await runValidation(context,{standardConfig:{default:false},rules:['OFFLINEWARN'],additionalRules:[rule],ruleConfig:{OFFLINEWARN:{severity:'warning'}}});
+      const standardConfig=JSON.parse(await readFile(process.argv[2],'utf8'));
+      const failed=await runValidation(context,{standardConfig,rules:['OFFLINEWARN'],additionalRules:[rule],ruleConfig:{OFFLINEWARN:{severity:'warning'}}});
       if(failed.code!==2||!failed.failures.some(f=>f.includes('offline-failure')))throw new Error('failure outcome');
       console.log(createRules(context).map(r=>r.names[0]),createConfiguration(context).noInlineConfig,advisory.code,failed.code);
-    `, dir], { cwd: consumer, encoding: "utf8" });
-    expect({ status: exports.status, stderr: exports.stderr }).toEqual({ status: 0, stderr: "" });
+      process.exitCode=failed.code;
+    `, dir, sample], { cwd: consumer, encoding: "utf8" });
+    expect({ status: exports.status, stderr: exports.stderr }).toEqual({ status: 2, stderr: "" });
     expect(exports.stdout).toMatch(/AS001[\s\S]*AS009[\s\S]*AS010[\s\S]*AS011[\s\S]*AS012[\s\S]*AS013[\s\S]*true 0 2/);
   }, 30000);
 });
