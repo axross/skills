@@ -8,7 +8,7 @@ user-invocable: false
 
 To check which skill this session discovered and loaded, start with [Discovery and Active Loading](#discovery-and-active-loading). The host's reported origin matters even when an installed copy matches its source.
 
-To trace a change, identify [which tier owns the editable source](#choosing-a-tier). For a distributable skill, follow [Install and Refresh](#distributable-skills-install-and-refresh), inspect [the lockfile](#the-lockfile), and run the [installed-copy drift check](#installed-copy-drift-check). A [repository-local skill](#repository-local-skills) is edited in its committed skill root. Both paths end with the project's [verification](#verification).
+To trace a change, identify [which tier owns the editable source](#choosing-a-tier). For a distributable skill, inspect the [installed-copy drift check](#installed-copy-drift-check) results for unexpected edits before a refresh can overwrite them. Follow [Install and Refresh](#distributable-skills-install-and-refresh), inspect [the lockfile](#the-lockfile), and rerun the check to verify the installed bytes. A [repository-local skill](#repository-local-skills) is edited in its committed skill root. Both paths end with the project's [verification](#verification).
 
 The examples use `skills/` for distributable source and `.claude/skills/` or `.agents/skills/` for the host's skill root. Use the project's actual paths and resolve symlinks where hosts share an installation. Each skill advertises when it applies through its `description`.
 
