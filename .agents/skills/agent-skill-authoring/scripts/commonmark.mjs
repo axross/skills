@@ -385,7 +385,8 @@ export function extractProse(body, { preserveFenceBoundaries = false } = {}) {
     }
     const bullet = content.match(/^([ \t]*(?:[-+*]|\d{1,9}[.)]))([ \t]+|$)(.*)$/);
     const newItem = bullet && listIndent > 0 && itemIndent < listIndent;
-    const boundary = startsBlock(content, listIndent, paragraph.length > 0) || newItem || quoteDepth > previousQuoteDepth || exitedList !== -1;
+    const boundary = startsBlock(content, listIndent, paragraph.length > 0) || newItem ||
+      (quoteDepth > 0 && quoteDepth !== previousQuoteDepth) || exitedList !== -1;
     if (boundary || paragraph.length === 0 || content.trim() === "") listIndentByQuoteDepth.length = quoteDepth + 1;
     let blockContent = content;
     if (!htmlEnd && !fence && bullet && (boundary || paragraph.length === 0) && !isThematicBreak(content, listIndent)) {
