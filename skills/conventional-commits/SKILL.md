@@ -6,7 +6,7 @@ user-invocable: false
 
 # Conventional Commits
 
-Apply the shared header rules below when writing or checking a commit message or pull request title. They build on [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). Use [header checks](./references/header-checks.md) to choose the type and scope and run the validator. For a breaking change, also read [body and footers](./references/body-and-footers.md) to choose the marker and describe the incompatibility.
+Commit messages and pull request titles share the [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) header format.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
@@ -21,11 +21,11 @@ The first line has the form `<type>[optional scope][!]: <description>`. The type
 - SHOULD keep the full header under about 72 characters for readability in `git log --oneline`.
 - MUST follow applicable project conventions, such as a restricted type list, required scope or project-specific trailer, within this structure.
 
-## Type
+## Header Checks
 
 See [header-checks.md](./references/header-checks.md) for:
 
-- choosing or checking a type and scope against the change, including a project-wide change
+- choosing or checking the type and scope of an ordinary or breaking-change header, including when no single scope fits
 - checking a header, complete message or pull request title with the bundled validator and interpreting its exit status
 - rechecking messages when amending or rewriting commits
 
@@ -33,7 +33,7 @@ See [header-checks.md](./references/header-checks.md) for:
 
 See [body-and-footers.md](./references/body-and-footers.md) for:
 
-- marking an incompatible change with `!`, a breaking footer or both, and determining its SemVer effect
+- applying the shared header checks to an incompatible change, then adding `!`, a breaking footer or both and determining its SemVer effect
 - adding rationale, migration notes or trailers, including issue references and the commits named by a revert
 
 ## Pull Request Titles
@@ -41,4 +41,4 @@ See [body-and-footers.md](./references/body-and-footers.md) for:
 See [pull-request-titles.md](./references/pull-request-titles.md) for:
 
 - titling a pull request, including a mixed change or a title that will become a squash-merge subject
-- deciding what belongs in the title and what belongs in the pull request description
+- using only the header for the title and placing body text and footers in the pull request description
