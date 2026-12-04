@@ -6,7 +6,7 @@ user-invocable: false
 
 # High-Fidelity UI Design
 
-Design or review how a web or native surface looks and responds at full fidelity. Use the host project's semantic tokens for real color, type, spacing, radii, motion, and interaction states. Add a missing role through the design system, unless the value qualifies as approved local geometry or belongs to the drawn icon artwork.
+Design or review how a web or native surface looks and responds at full fidelity. Use the host project's semantic tokens for real color, type, spacing, radii, motion, and interaction states. Add a missing role through the design system, unless a spacing length qualifies as approved local geometry or the value specifies an icon’s drawn dimensions. Use a semantic color for its fill.
 
 For a focused decision, follow the matching bullets below. For a whole-surface review, walk all six topics and check each decision the surface calls for, including treatments missing from the mockup.
 
@@ -24,7 +24,7 @@ See [tokens-and-theming.md](./references/tokens-and-theming.md) for:
 See [layout-and-spacing.md](./references/layout-and-spacing.md) for:
 
 - arranging or reviewing a screen's hierarchy and groups, including the squint test, proximity, and whitespace
-- choosing grid spacing, responsive columns, or safe-area insets across device sizes
+- choosing grid spacing, responsive columns, or safe-area insets across device sizes, and checking [reflow at a viewport width of 320 CSS pixels](./references/layout-and-spacing.md#respect-safe-areas-and-design-adaptively-across-device-sizes)
 - deciding whether a measured off-scale length qualifies as approved local geometry, or belongs to the type ramp or icon artwork
 
 ## Typography
