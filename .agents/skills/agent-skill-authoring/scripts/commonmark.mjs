@@ -350,7 +350,7 @@ export function extractProse(body, { preserveFenceBoundaries = false } = {}) {
 
   const byLine = [];
   let paragraph = [];
-  let listIndent = 0;
+  const listIndentByQuoteDepth = [];
   let htmlEnd = null;
   let htmlQuoteDepth = 0;
   let htmlListIndent = 0;
@@ -366,10 +366,18 @@ export function extractProse(body, { preserveFenceBoundaries = false } = {}) {
     const quote = text.match(/^(?: {0,3}>[ \t]?)+/)?.[0] ?? "";
     const previousQuote = paragraph[0]?.text.match(/^(?: {0,3}>[ \t]?)+/)?.[0] ?? "";
     const content = text.slice(quote.length);
-    const quoteDepth = quote.replace(/[^>]/g, "").length;
+    const quoteMarkers = [...quote.matchAll(/( *)>[ \t]?/g)];
+    const quoteDepth = quoteMarkers.length;
+    const previousQuoteDepth = previousQuote.replace(/[^>]/g, "").length;
+    const exitedList = quoteMarkers.findIndex(([, indentation], depth) => indentation.length < (listIndentByQuoteDepth[depth] ?? 0));
+    if (exitedList !== -1) listIndentByQuoteDepth.length = exitedList;
+    let listIndent = listIndentByQuoteDepth[quoteDepth] ?? 0;
     const itemIndent = columnWidth(content.match(/^[ \t]*/)[0]);
     if (htmlEnd && (quoteDepth < htmlQuoteDepth || (content.trim() !== "" && itemIndent < htmlListIndent))) htmlEnd = null;
-    if (!htmlEnd && paragraph.length === 0 && content.trim() !== "" && itemIndent < listIndent) listIndent = 0;
+    if (!htmlEnd && paragraph.length === 0 && content.trim() !== "" && itemIndent < listIndent) {
+      listIndentByQuoteDepth.length = quoteDepth;
+      listIndent = 0;
+    }
     const indented = !fence && !htmlEnd && paragraph.length === 0 && itemIndent >= listIndent + 4;
     if (indented) {
       byLine[line] = stripCodeSpans(text);
@@ -377,14 +385,15 @@ export function extractProse(body, { preserveFenceBoundaries = false } = {}) {
     }
     const bullet = content.match(/^([ \t]*(?:[-+*]|\d{1,9}[.)]))([ \t]+|$)(.*)$/);
     const newItem = bullet && listIndent > 0 && itemIndent < listIndent;
-    const boundary = startsBlock(content, listIndent, paragraph.length > 0) || newItem ||
-      (quote && quote.replace(/[^>]/g, "").length !== previousQuote.replace(/[^>]/g, "").length);
+    const boundary = startsBlock(content, listIndent, paragraph.length > 0) || newItem || quoteDepth > previousQuoteDepth || exitedList !== -1;
+    if (boundary || paragraph.length === 0 || content.trim() === "") listIndentByQuoteDepth.length = quoteDepth + 1;
     let blockContent = content;
     if (!htmlEnd && !fence && bullet && (boundary || paragraph.length === 0) && !isThematicBreak(content, listIndent)) {
       flush();
       const markerWidth = columnWidth(bullet[1]);
       const padding = columnWidth(bullet[1] + bullet[2]) - markerWidth;
       listIndent = markerWidth + (padding > 4 ? 1 : padding);
+      listIndentByQuoteDepth[quoteDepth] = listIndent;
       blockContent = " ".repeat(padding > 4 ? padding - 1 : 0) + bullet[3];
     }
     const blockIndent = blockContent === content ? listIndent : 0;
@@ -420,7 +429,7 @@ export function extractProse(body, { preserveFenceBoundaries = false } = {}) {
     }
     const heading = /^[ \t]*#{1,6}(?:[ \t]|$)/.test(content) && startsBlock(content, listIndent);
     const thematic = isThematicBreak(content, listIndent);
-    const setext = paragraph.length > 0 && itemIndent >= listIndent && itemIndent <= listIndent + 3 &&
+    const setext = paragraph.length > 0 && quoteDepth === previousQuoteDepth && itemIndent >= listIndent && itemIndent <= listIndent + 3 &&
       /^[ \t]*(?:=+|-+)[ \t]*$/.test(content);
     if (fence || content.trim() === "" || (previous && line !== previous.line + 1) || boundary || thematic || setext) flush();
     if (fence) continue;

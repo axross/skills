@@ -91,6 +91,7 @@ describe("check-links.mjs", () => {
 
     it.each([
       ["nested Setext heading", ["- parent", "  - before ``", "    ===", "    [real](./missing.md) ``"]],
+      ["quoted Setext heading after a list", ["- item", "> before ``", "> ===", "> [real](./missing.md) ``"]],
       ["email autolink", ["<foo``@example.com>", "[real](./missing.md) ``"]],
     ])("checks the following link for %s", async (name, lines) => {
       const root = await tempDir();
@@ -111,6 +112,11 @@ describe("check-links.mjs", () => {
       ["heading boundary", ["before ``", "## Next", "[real](./missing.md)", "`` after"], 1, /source\.md -> \.\/missing\.md/],
       ["under-indented Setext marker", ["- parent", "  - before ``", "  ===", "    [fake](./missing.md) ``"], 0, /links OK \(0 links/],
       ["over-indented Setext marker", ["- parent", "  - before ``", "        ===", "    [fake](./missing.md) ``"], 0, /links OK \(0 links/],
+      ["over-indented marker in quote after list", ["- item", "> before ``", ">     ===", "> [fake](./missing.md) ``"], 0, /links OK \(0 links/],
+      ["Setext in a new quote after a quoted list", ["- item", "  > - nested", "> before ``", "> ===", "> [real](./missing.md) ``"], 1, /source\.md -> \.\/missing\.md/],
+      ["Setext marker missing a quote prefix", ["> > before ``", "> ===", "> [fake](./missing.md) ``"], 0, /links OK \(0 links/],
+      ["Setext in a list after its contained quote", ["- item", "  > quote", "", "  before ``", "     ===", "  [real](./missing.md) ``"], 1, /source\.md -> \.\/missing\.md/],
+      ["list ended by a top-level quote", ["- item", "> quote", "", "  before ``", "     ===", "  [fake](./missing.md) ``"], 0, /links OK \(0 links/],
       ["list boundary", ["- before ``", "- [real](./missing.md)", "  `` after"], 1, /source\.md -> \.\/missing\.md/],
       ["fence boundary", ["before ``", "~~~", "hidden", "~~~", "[real](./missing.md)", "`` after"], 1, /source\.md -> \.\/missing\.md/],
       ["closed HTML boundary", ["<script>``</script>", "[real](./missing.md) ``"], 1, /source\.md -> \.\/missing\.md/],
