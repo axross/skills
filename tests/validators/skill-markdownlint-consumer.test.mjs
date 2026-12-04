@@ -12,6 +12,10 @@ const skill = "skills/example-skill";
 const source = `${skill}/SKILL.md`;
 const dotSkill = ".agents/skills/installed-skill";
 const reference = "references/deep/topic.md";
+const sourceReference = `${skill}/${reference}`;
+const installedReference = `${dotSkill}/${reference}`;
+const sourceFiles = [source, sourceReference];
+const dotFiles = [`${dotSkill}/SKILL.md`, installedReference];
 const compact = "The RFC 2119 keywords in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).";
 const heading = {
   install: "Install the bundled package",
@@ -61,6 +65,20 @@ async function consumer(existingFiles = {}) {
   const installed = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
   expect(installed).toMatchObject({ ...manifest, devDependencies: { "agent-skill-markdownlint": "file:agent-skill-markdownlint-0.0.0.tgz" } });
   return { root, vendor, example, run, install };
+}
+
+async function consumerWithCollections() {
+  const { root, example } = await consumer();
+  expectExit(example(heading.copy));
+  const trailing = "\nContent with a trailing space. \n";
+  await writeSkill(join(root, "skills"), "example-skill", { body: "# Example Skill\n" + trailing });
+  const installed = await writeSkill(join(root, "store"), "installed-skill", { body: "# Installed Skill\n" + trailing });
+  await mkdir(join(root, ".agents/skills"), { recursive: true });
+  await symlink(installed, join(root, dotSkill), "dir");
+  for (const path of [sourceReference, installedReference, "unrelated.md", `${skill}/other.md`]) {
+    await writeFileIn(root, path, "# Topic\n" + trailing);
+  }
+  return { root, example };
 }
 
 function expectExit(result, status = 0) {
@@ -189,29 +207,28 @@ This demonstration uses a single source line that contains ample ordinary prose 
     expect(invalidConfig.stdout).toBe("");
   });
 
-  it("discovers source, dot and symlinked skills and nested references in exactly the documented scopes", async () => {
-    const { root, example } = await consumer();
-    expectExit(example(heading.copy));
-    const trailing = "\nContent with a trailing space. \n";
-    await writeSkill(join(root, "skills"), "example-skill", { body: "# Example Skill\n" + trailing });
-    const installed = await writeSkill(join(root, "store"), "installed-skill", { body: "# Installed Skill\n" + trailing });
-    await mkdir(join(root, ".agents/skills"), { recursive: true });
-    await symlink(installed, join(root, dotSkill), "dir");
-    const sourceFiles = [source, `${skill}/${reference}`];
-    const dotFiles = [`${dotSkill}/SKILL.md`, `${dotSkill}/${reference}`];
-    for (const path of [sourceFiles[1], dotFiles[1], "unrelated.md", `${skill}/other.md`]) {
-      await writeFileIn(root, path, "# Topic\n" + trailing);
-    }
-    for (const [index, expected] of [sourceFiles, dotFiles, [...sourceFiles, ...dotFiles]].entries()) {
-      const native = example(heading.native, index);
-      expectExit(native, 1);
-      const paths = [...native.stderr.matchAll(/^(.+?):\d+:\d+ .* MD009\//gm)].map(([, path]) => path);
-      expect(paths.sort(), native.stderr).toEqual([...expected].sort());
-    }
+  it.each([
+    { selection: "the source collection only", index: 0, expected: sourceFiles },
+    { selection: "the dot-directory collection only", index: 1, expected: dotFiles },
+    { selection: "both source and dot-directory collections", index: 2, expected: [...sourceFiles, ...dotFiles] },
+  ])("native CLI2 checks parents and nested references in $selection", async ({ index, expected }) => {
+    const { example } = await consumerWithCollections();
+    const native = example(heading.native, index);
+    expectExit(native, 1);
+    const paths = [...native.stderr.matchAll(/^(.+?):\d+:\d+ .* MD009\//gm)].map(([, path]) => path);
+    expect(paths.sort(), native.stderr).toEqual([...expected].sort());
+  });
+
+  it("reports full protected coverage for both collections, including nested references in the symlinked skill", async () => {
+    const { root, example } = await consumerWithCollections();
     const combined = example(heading.multiple);
     expectExit(combined, 1);
     expectChecked(combined, root, "W1-full", [...sourceFiles, ...dotFiles]);
-    for (const path of [sourceFiles[1], dotFiles[1]]) expect(combined.stdout).toContain(`${join(root, path)}:1 error AS013`);
+    for (const path of [sourceReference, installedReference]) expect(combined.stdout).toContain(`${join(root, path)}:1 error AS013`);
+  });
+
+  it("reports partial protected coverage for the focused parent and excludes reference findings", async () => {
+    const { root, example } = await consumerWithCollections();
     const focused = example(heading.focus);
     expectExit(focused, 1);
     expectChecked(focused, root, "partial", [source]);
