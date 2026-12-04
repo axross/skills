@@ -4,13 +4,13 @@ Apply this reference when a client bundle grows unexpectedly, a server package b
 
 ## The Boundary Is Transitive
 
-`"use client"` marks an **entry point**, not a single component. Its runtime imports join the client graph transitively. Importing a utility that imports a date library ships the library. Importing a Server Function ships a callable reference and leaves its implementation on the server.
+`"use client"` marks an **entry point**, not a single component. Its runtime imports join the client graph transitively. Importing a utility that imports a date library ships the library. A Client Component can directly import a Server Function exported from a module with `"use server"` at the top. Only its callable reference ships. For an inline Server Function, a Server Component passes the reference to the client as a prop. [Next.js 16.2.0 server directive](https://github.com/vercel/next.js/blob/v16.2.0/docs/01-app/03-api-reference/01-directives/use-server.mdx)
 
 [Component Boundaries](./component-boundaries.md#choose-the-boundary) covers choosing the entry point when only one part of a page needs interaction.
 
 **Guidelines:**
 
-- MUST trace runtime imports from a new client entry point, stopping at Server Function references.
+- MUST trace runtime imports from a new client entry point, stopping at Server Function exports from modules marked with top-level `"use server"`.
 - SHOULD split a mixed module — half browser logic, half shared helpers — so the client entry point pulls in only the browser half.
 
 ## Server Packages Reaching the Client

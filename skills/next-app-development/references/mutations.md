@@ -73,7 +73,7 @@ The exposed function is a boundary, not a place for business logic. Keeping it t
 
 - SHOULD keep a server function to its three checks plus a call into a fenced module and any necessary invalidation.
 - MUST keep mutation modules (`"use server"`) and data-access modules (`server-only`) in separate files.
-- SHOULD prefer an inline `"use server"` in the single exported function over a file-level directive, so a helper added to the file later is not exposed by accident.
+- SHOULD limit exposure to the intended mutation. [Directives](./directives.md) covers choosing an inline or file-level `"use server"` based on how the client receives the function.
 
 ## Return Values and Navigation
 
