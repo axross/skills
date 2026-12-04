@@ -49,7 +49,7 @@
     "github-operation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "7952b585ac8025bbdd16156dfbd3b8379ab10d2c7d653d6d2f2b20ae7d5d9f41"
+      "computedHash": "1d52f3c6ada680c59c762ca6136e7e2dc9b94b025010eddebe3fed0f0f27a62a"
     },
     "high-fidelity-ui-design": {
       "source": "./skills",
