@@ -8,7 +8,7 @@ Next.js places a module in the server or client graph through its imports. This 
 
 ```mermaid
 flowchart TD
-  A{Await data, read request APIs, or depend<br/>on a server-only module through imports?}
+  A{Await data or read request APIs during render,<br/>or transitively depend on a server-only module?}
   A -- Yes --> B{Does it also need client state, effects,<br/>browser events, or browser APIs?}
   B -- Yes --> C[Keep server work in a Server Component.<br/>Extract an interactive client leaf.]
   B -- No --> D[Server Component, no directive]

@@ -71,20 +71,19 @@ The exposed function is a boundary, not a place for business logic. Keeping it t
 
 **Guidelines:**
 
-- SHOULD keep a server function to its three checks plus a call into a fenced module and an invalidation.
+- SHOULD keep a server function to its three checks plus a call into a fenced module and any necessary invalidation.
 - MUST keep mutation modules (`"use server"`) and data-access modules (`server-only`) in separate files.
 - SHOULD prefer an inline `"use server"` in the single exported function over a file-level directive, so a helper added to the file later is not exposed by accident.
 
 ## Return Values and Navigation
 
-Whatever a server function returns crosses to the client, so an error object returned for debugging convenience publishes its stack. Navigation has a stranger failure: `redirect()` works by throwing, so an ordinary `try`/`catch` around it swallows the navigation and the user simply stays where they were.
+Whatever a server function returns crosses to the client, so an error object returned for debugging convenience publishes its stack. Navigation has a stranger failure: `redirect()` works by throwing, so an ordinary `try`/`catch` around it swallows the navigation and the user simply stays where they were. When the write changes server-cached data, [Caching](./caching.md#choose-what-to-refresh-after-a-write) covers which entries to invalidate and when.
 
 **Guidelines:**
 
 - MUST return only serializable, non-sensitive values; the return value crosses to the client.
 - MUST NOT return a raw error object or a stack trace; map failures to a controlled shape the UI can render.
 - MUST call `redirect()` **outside** a `try`/`catch`, or rethrow with `unstable_rethrow`. `redirect()` works by throwing a control-flow error, and a surrounding `catch` swallows it — the navigation silently does not happen.
-- MUST account for server-cached reads affected by the write. [Caching](./caching.md#choose-what-to-refresh-after-a-write) covers which entries to invalidate and when.
 
 ## Encryption, Origins, and Render-Time Writes
 
@@ -114,5 +113,4 @@ When the write belongs to a service this application does not own, the server fu
 - An acting user id taken from an argument rather than from the session — **Critical**.
 - Arguments cast (`as`) rather than parsed before a write — **Major**.
 - `redirect()` called inside a `try` with a `catch` that does not rethrow control-flow errors — **Major**; the redirect silently never happens.
-- A write with no cache invalidation for the data it changed — **Major**; readers keep serving stale content.
 - A raw error or stack trace returned to the client — **Major**.
