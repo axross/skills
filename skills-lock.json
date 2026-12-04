@@ -49,7 +49,7 @@
     "github-operation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "7952b585ac8025bbdd16156dfbd3b8379ab10d2c7d653d6d2f2b20ae7d5d9f41"
+      "computedHash": "1d52f3c6ada680c59c762ca6136e7e2dc9b94b025010eddebe3fed0f0f27a62a"
     },
     "high-fidelity-ui-design": {
       "source": "./skills",
@@ -59,7 +59,7 @@
     "jest-testing": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "73b97b935f13584b1a146962a89a15ef956dc0171e3fe10bd5be5047178aa727"
+      "computedHash": "ae5b9e596c62d65aee170c96c33d9fea148d4929fca11946b3eb5395090c6415"
     },
     "living-project-documentation": {
       "source": "./skills",
@@ -109,7 +109,7 @@
     "software-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "e7e630f11012114d1ef1ccc881489999e6ec4cc68b4c330523096ccd4bff901e"
+      "computedHash": "e6359d813d61a515308865384e9d4c5aef3560ba431b95ab2d27c033572bd1fd"
     },
     "software-instrumentation": {
       "source": "./skills",

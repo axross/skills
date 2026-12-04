@@ -658,9 +658,9 @@ describe("report-obligation-burden.mjs", () => {
       // The asking-the-human reference adds two turn-output rules.
 
       expect.soft(totals.floorObligations).toBe(22);
-      expect.soft(totals.floorTokens).toBe(6_757);
-      expect.soft(totals.ceilingObligations).toBe(653);
-      expect.soft(totals.ceilingTokens).toBe(72_025);
+      expect.soft(totals.floorTokens).toBe(6_724);
+      expect.soft(totals.ceilingObligations).toBe(655);
+      expect.soft(totals.ceilingTokens).toBe(71_996);
     });
 
     it("reports cumulative tiers for the human-facing driver", async () => {
@@ -683,14 +683,14 @@ describe("report-obligation-burden.mjs", () => {
       expect.soft(tiers[0].ceilingTokens).toBe(16_872);
 
       expect.soft(tiers[1].floorObligations).toBe(13);
-      expect.soft(tiers[1].floorTokens).toBe(3_944);
-      expect.soft(tiers[1].ceilingObligations).toBe(370);
-      expect.soft(tiers[1].ceilingTokens).toBe(41_488);
+      expect.soft(tiers[1].floorTokens).toBe(3_911);
+      expect.soft(tiers[1].ceilingObligations).toBe(372);
+      expect.soft(tiers[1].ceilingTokens).toBe(41_459);
 
       expect.soft(tiers[2].floorObligations).toBe(22);
-      expect.soft(tiers[2].floorTokens).toBe(6_757);
-      expect.soft(tiers[2].ceilingObligations).toBe(653);
-      expect.soft(tiers[2].ceilingTokens).toBe(72_025);
+      expect.soft(tiers[2].floorTokens).toBe(6_724);
+      expect.soft(tiers[2].ceilingObligations).toBe(655);
+      expect.soft(tiers[2].ceilingTokens).toBe(71_996);
 
       // the last tier is the total, by construction. asserting it rather than
       // trusting it is what would catch a tiering that silently dropped a skill
@@ -710,7 +710,7 @@ describe("report-obligation-burden.mjs", () => {
       // in its tiers. folding the extra selector into the tiers would destroy
       // the second answer, which is the one the tiers exist for.
       const mandatedCeiling = tiersOf(stdout)[2].ceilingObligations;
-      expect(mandatedCeiling).toBe(653);
+      expect(mandatedCeiling).toBe(655);
       expect(totalsOf(stdout).ceilingObligations).toBeGreaterThan(mandatedCeiling);
     });
 
