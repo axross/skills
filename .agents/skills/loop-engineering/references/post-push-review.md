@@ -52,9 +52,7 @@ For example, a reviewer whose checkout holds only the base revision reports the 
 
 ## Addressing Findings
 
-Address every blocking finding and unmet acceptance criterion, preserving finding identity and evidence between rounds. A finding that changes the approved plan returns the run to plan revision and fresh approval.
-
-The driver's interpretation and remedy selection follow [finding-response.md](./finding-response.md). That shared author-side practice does not import pre-push dismissal authority or replace post-push review's input and evidence policy.
+Address every blocking finding and unmet acceptance criterion. Use [Choosing a Response to Findings](./finding-response.md) to assess the finding and select a remedy. Record the decision under the posted-review policy below.
 
 **Guidelines:**
 
