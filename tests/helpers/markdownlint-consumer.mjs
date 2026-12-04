@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 
 import { repoPath } from "./run.mjs";
 
-/** npm ci caches tarballs without registry metadata. Reuse only the public runtime graph to install offline. */
+/** npm ci caches tarballs without registry metadata. */
 export async function lockedRuntimePackages(dependencies) {
   const lock = JSON.parse(await readFile(repoPath("package-lock.json"), "utf8"));
   const packages = {};

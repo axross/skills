@@ -69,20 +69,29 @@ working directory.
 ```javascript
 import { readFile } from "node:fs/promises";
 
-import { createContext } from "agent-skill-markdownlint/context";
-import { runValidation } from "agent-skill-markdownlint/run";
-
-const context = await createContext({ collections: ["./skills"] });
-const standardConfig = JSON.parse(await readFile(".markdownlint.json", "utf8"));
-const result = await runValidation(context, { corpus: true, standardConfig });
-for (const collection of result.collections) {
-  console.log(
-    collection.root,
-    collection.parentCount,
-    collection.meanDescriptionBytes,
+try {
+  const { createContext } = await import("agent-skill-markdownlint/context");
+  const { runValidation } = await import("agent-skill-markdownlint/run");
+  const standardConfig = JSON.parse(
+    await readFile(".markdownlint.json", "utf8"),
   );
+  const context = await createContext({ collections: ["./skills"] });
+  const result = await runValidation(context, { corpus: true, standardConfig });
+  for (const collection of result.collections) {
+    console.log(
+      collection.root,
+      collection.parentCount,
+      collection.meanDescriptionBytes,
+    );
+  }
+  for (const failure of result.failures) {
+    console.error(failure);
+  }
+  process.exitCode = result.code;
+} catch (error) {
+  console.error(error?.message ?? error);
+  process.exitCode = 2;
 }
-process.exitCode = result.code;
 ```
 
 Each CLI `Corpus:` record and API `collections` entry identifies the root,

@@ -159,6 +159,36 @@ This demonstration uses a single source line that contains ample ordinary prose 
     expect(audit.stdout).toContain("missing-Guidelines audit: enabled");
   });
 
+  it("runs the published JavaScript corpus example and reports collection and configuration failures", async () => {
+    const { root, vendor, example, run } = await consumer();
+    expectExit(example(heading.copy));
+    const guide = await readFile(join(vendor, "references/markdownlint-advisories.md"), "utf8");
+    const snippets = [...guide.matchAll(/^```javascript\n([\s\S]*?)^```$/gm)];
+    expect(snippets).toHaveLength(1);
+    await writeFileIn(root, "measure-skills.mjs", snippets[0][1]);
+    const measure = () => run("node measure-skills.mjs");
+    const collection = join(root, "skills");
+    await mkdir(collection);
+    const empty = measure();
+    expectFailure(empty, /Empty skill collection/);
+    expect(empty.stdout).toBe("");
+
+    await writeSkill(collection, "example-skill", { body: "# Example Skill\n", frontmatter: { description: "Checks examples" } });
+    const complete = measure();
+    expectExit(complete);
+    expect(complete.stdout.trim()).toBe(`${collection} 1 15`);
+
+    await rm(join(root, ".markdownlint.json"));
+    const missingConfig = measure();
+    expectFailure(missingConfig, /ENOENT.*\.markdownlint\.json/);
+    expect(missingConfig.stdout).toBe("");
+
+    await writeFile(join(root, ".markdownlint.json"), "[]");
+    const invalidConfig = measure();
+    expectFailure(invalidConfig, /Standard configuration must be a JSON rule object/);
+    expect(invalidConfig.stdout).toBe("");
+  });
+
   it("discovers source, dot and symlinked skills and nested references in exactly the documented scopes", async () => {
     const { root, example } = await consumer();
     expectExit(example(heading.copy));

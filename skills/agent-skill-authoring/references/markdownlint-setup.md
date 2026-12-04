@@ -138,8 +138,9 @@ and applies the standard rules from the adjacent JSON file.
 ./node_modules/.bin/markdownlint-cli2
 ```
 
-To check only the dot-directory, replace the configured globs for this run.
-Quote each pattern so CLI2 expands it.
+To check only the dot-directory, use `--no-globs` to omit the configured globs
+for this run. Quote each replacement pattern so CLI2 expands it.
+[markdownlint-cli2 0.23.3 command-line options](https://github.com/DavidAnson/markdownlint-cli2/tree/v0.23.3#use)
 
 ```bash
 ./node_modules/.bin/markdownlint-cli2 --no-globs \
