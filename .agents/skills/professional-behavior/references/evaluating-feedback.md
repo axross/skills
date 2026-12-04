@@ -19,7 +19,7 @@ A report can identify a real problem even when the cause or fix it suggests is w
 
 - MUST assess the reported observation, causal interpretation, and proposed remedy separately; use [accuracy-discipline.md](./accuracy-discipline.md) to check their premises and consequential inferences rather than accepting a reviewer's confidence as evidence.
 - MUST evaluate a remedy against the justified concern and the original outcome. Neither a valid concern nor disagreement with its proposed fix settles whether that fix is appropriate.
-- MUST give the reason and supporting evidence for the chosen response, including a different remedy or proposed dismissal, using the work's permitted reporting and persistence practices without adding a separate record or disclosure requirement. When [responding to a disputed finding](./reporting.md#no-sycophancy), identify where the evidence can be checked.
+- MUST give the reason and supporting evidence for the chosen response, including a different remedy or proposed dismissal, using the work's permitted reporting and persistence practices without adding a separate record or disclosure requirement. For a human-facing reply to a disputed finding, follow [No Sycophancy](./reporting.md#no-sycophancy).
 
 **Examples:**
 
