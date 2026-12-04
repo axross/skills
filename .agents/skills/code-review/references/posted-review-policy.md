@@ -1,6 +1,6 @@
 # Posted and CI Reviews
 
-Apply this reference when the review's output is **posted** to a pull request — by an automated CI reviewer or a managed review product — rather than kept as an internal self-review report. A posted review is read by the change's author and teammates, so it trades the internal four-tier vocabulary for a tighter, lower-noise shape. When these rules conflict with the internal report format, the posted rules win for posted output only; the internal triage still runs underneath.
+For a review posted to a pull request, identify the project's reporting arrangement before inspecting the diff. Internal self-review proceeds from scoping to assessment without this reference.
 
 ## Project-Adopted Review Arrangements
 
@@ -12,18 +12,11 @@ The presentation and all-findings reporting rules below are defaults for authore
 - MUST preserve original posted findings, severities and citations without manufacturing a tally, relabeling them or demanding reformatting solely to satisfy the defaults.
 - MUST distinguish an accepted reporting filter from an explicit statement that required review material or scope was not checked; the filter alone is not such a limitation.
 
-## Posted vs Internal
-
-The internal review (the four-tier report in evidence-and-reporting.md) is the reviewer's own working triage. The posted review is a communication to the author. The same findings drive both, but they are labeled and grouped differently.
-
-**Guidelines:**
-
-- MUST keep using the internal Critical/Major/Minor/Nit triage and the Approve / Approve with Nits / Request Changes verdict in internal self-review and authored-report triage; the default posted output does not carry them.
-- MUST use the posted defaults below when writing to a pull-request thread without an explicitly adopted alternative arrangement.
+For an authored review, classify findings and derive the verdict using the [internal severity rules](./severity.md) before mapping them to the applicable posted labels. The default posted report omits the internal verdict.
 
 ## Two-Label Severity
 
-A posted review uses exactly two labels, so the author can sort must-fix from nice-to-have at a glance.
+The default authored review uses two labels to distinguish must-fix findings from work the author can defer.
 
 - **Important** — must be addressed before merge: a finding that breaks behavior, corrupts persisted state, leaks data, regresses accessibility, violates a hard project rule, or demonstrates an acceptance-criteria violation under the [review lenses](./review-lenses.md).
 - **Nit** — safe to defer: style, naming, and refactoring suggestions.
@@ -47,7 +40,7 @@ The acceptance criteria those checks run against are the ones the pull request b
 - MUST assess every acceptance criterion stated in the pull request body under the review lenses' Acceptance Criteria boundary and raise an Important finding for each reportable violation — anchored inline where it attaches to a diff line, and carried by the summary's no-line entry otherwise.
 - MUST raise an Important finding when the body states no acceptance criteria at all, naming the omission rather than reviewing as though the change had none; a linked issue does not excuse it, and the review does not stall waiting for one.
 - MUST perform the review lenses' Refactoring Opportunities examination on changed code.
-- MUST give each finding a label, `file:line` evidence, and a concrete fix, exactly as an internal finding.
+- MUST give each authored finding a label, a concrete fix and a `file:line` citation where a line exists. For a finding without an anchor, follow Summary Scope below.
 
 ## Do Not Report
 
@@ -65,7 +58,17 @@ A do-not-report list earns its silence one check at a time, never as a category.
 
 ## Reporting Shape
 
-A posted review is one submission of the platform's review mechanism — the one that can carry diff-anchored comments — never a set of loose thread comments standing in for it. An anchored comment exists only inside a review submission, so the container has to be chosen before the diff is read, not after the finding count is known; a round with no findings uses the same container as a round with many, or an empty review and a review whose findings were lost become indistinguishable from the outside. Scattering findings across separate top-level comments makes the review hard to read and hard to resolve.
+For the default authored review, choose a mechanism that can carry inline findings even if the review ultimately finds none.
+
+**Example:**
+
+For the [duplicate retry limit](./evidence-and-reporting.md#fix-snippet-format), anchor this comment on the added line:
+
+> **Important** — `docs/runbook.md:18`. Delete “Retry up to three times.” The preceding link points to the policy that owns the limit.
+>
+> Risk: Operators may follow a stale limit when the policy changes.
+
+With no other findings or limitations, the summary is `1 important, 0 nits`.
 
 **Guidelines:**
 
