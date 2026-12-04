@@ -1,14 +1,14 @@
 # Current External Documentation
 
-Apply this reference when a change depends on framework, platform, service, or tool behavior that may have changed since the local skill was written. Official docs are part of the implementation context for these surfaces.
+Use vendor documentation to check claims about a dependency's behavior, including read-only API questions. For commands that operate the project itself, see [project-docs.md](./project-docs.md).
 
-Its subject is **vendor** documentation — someone else's product, whose behavior can change without notice. For the project's own contributor documentation, and what to do when it is silent, see [project-docs.md](./project-docs.md).
+## Check a Vendor Claim
+
+Where the project has external-research practices, consult them for source ranking, version matching, when to stop and how to report evidence. Without that guidance, identify the version from the installed source and lockfile, then use matching official documentation as the primary source. Name the sources and versions checked. If they leave the claim unresolved, report the gap and identify what remains unverified.
 
 ## When to Refresh Docs
 
-A dependency that ships breaking changes or new defaults between releases makes memory an unreliable source: guidance written months ago describes a version the project may no longer be on. Which of a project's dependencies move that fast is a property of the project, so it is the project's own documentation that names them.
-
-The underlying principle — that anything the outside world can change is verified against a current source rather than recalled — is owned by the project's external-research practices, together with the source hierarchy, version-matching, the stop condition, and the rule on naming what was consulted. Consult those whenever a claim about a vendor's behavior is in play. This section covers only what that principle requires of a code change.
+The project's documentation identifies dependencies whose breaking changes or new defaults warrant a fresh lookup before an edit.
 
 **Guidelines:**
 
