@@ -24,7 +24,7 @@ Browser Mode exercises a browser engine’s layout, computed styles, focus, and 
 
 ## Locators and Interaction
 
-The suite renders a Help button whose tooltip appears on CSS `:hover`. Use Playwright or WebdriverIO to move the browser pointer. A previous test in the same file can leave the button hovered, so move the pointer away before checking the tooltip’s initial visibility.
+The suite renders a Help button whose tooltip appears on CSS `:hover` and a visible Settings heading outside the button’s hover area. With Playwright or WebdriverIO, hover the heading first so a previous test’s pointer position cannot affect the initial visibility check.
 
 ```ts
 import { expect, test } from "vitest";
@@ -32,7 +32,7 @@ import { page, userEvent } from "vitest/browser";
 
 test("shows help on hover", async () => {
   const tooltip = page.getByRole("tooltip", { includeHidden: true });
-  await userEvent.unhover(document.body);
+  await userEvent.hover(page.getByRole("heading", { name: "Settings" }));
   await expect.element(tooltip).not.toBeVisible();
   await userEvent.hover(page.getByRole("button", { name: "Help" }));
   await expect.element(tooltip).toBeVisible();
