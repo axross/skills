@@ -13,9 +13,9 @@ A monitor marks a run missed when its expected start check-in never arrives with
 **Guidelines:**
 
 - MUST send check-ins only when the collection contract permits monitoring that job. Error reporting has a separate grant. Report both start and outcome for a selected job.
-- SHOULD use `withMonitor` when one callback exposes the job's outcome. Use manual check-ins when failure is caught and returned as a normal result, completion happens in another process, or the installed SDK offers only `captureCheckIn`.
+- SHOULD use `withMonitor` when one callback exposes the job's outcome and its check-in calls cannot throw. Use manual check-ins if reporting can throw, the job returns a caught failure as a normal result, completion happens in another process, or the installed SDK offers only `captureCheckIn`.
 - MUST pair manual check-ins. Save the ID returned by `Sentry.captureCheckIn({ monitorSlug, status: "in_progress" })`. At completion, call `Sentry.captureCheckIn({ monitorSlug, checkInId, status })` with the same slug and ID and a status of `"ok"` or `"error"` matching the job's actual outcome.
-- MUST isolate reporting failures so the job still runs once if its start check-in fails and returns its original result or propagates its original error if completion reporting fails.
+- MUST guard each manual report separately. Attempt the start, then run the job exactly once even if reporting threw. If the start returned an ID, attempt the matching completion in its own error handler. Return the job's original result or propagate its original error even if completion reporting throws.
 
 ## Describing the Schedule
 
@@ -30,7 +30,9 @@ Set `schedule` to the job's crontab expression or interval. The monitor measures
 
 ## The Hosting-Platform Shortcut
 
-On Vercel, `@sentry/nextjs` 10.69.0 reads schedules from `vercel.json`. The `webpack.automaticVercelMonitors` option wraps Pages Router API routes on Webpack. The `_experimental.vercelCronsMonitoring` option works with Webpack or Turbopack and either router. It derives check-ins from matching server request spans, so use manual or wrapped check-ins if the collection contract or sampling excludes those spans. [Vercel Cron Jobs setup](https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/pages-router/#vercel-cron-jobs-optional)
+On Vercel, `@sentry/nextjs` 10.69.0 reads schedules from `vercel.json`. The `webpack.automaticVercelMonitors` option wraps Pages Router API routes on Webpack. The `_experimental.vercelCronsMonitoring` option supports Webpack or Turbopack and either router in the Node.js server runtime. [Vercel Cron Jobs setup](https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/pages-router/#vercel-cron-jobs-optional)
+
+The span-based option matches the configured cron path to the request span's `next.route` exactly after stripping a trailing `/route` from that attribute. A schedule for `/api/jobs/daily` misses a span whose route is `/api/jobs/[name]`. For an unmatched path, an Edge handler, or a span excluded by the collection contract or sampling, instrument the job directly with the wrapper or manual check-ins above. [Route extraction](https://github.com/getsentry/sentry-javascript/blob/10.69.0/packages/nextjs/src/server/handleOnSpanStart.ts), [cron path matching](https://github.com/getsentry/sentry-javascript/blob/10.69.0/packages/nextjs/src/server/vercelCronsMonitoring.ts)
 
 **Guidelines:**
 
