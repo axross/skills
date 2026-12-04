@@ -200,8 +200,8 @@ describe("native repository markdownlint configuration", () => {
       ".agents/skills/living-project-documentation/assets/docs-example/example.md",
       ".claude/skills/living-project-documentation/assets/docs-example/example.md",
     ];
-    // Metadata titles count as H1s in ordinary Markdown. In OKF pages only
-    // the second visible H1 violates MD025. A long line witnesses shared MD013.
+    // metadata titles count as H1s in ordinary Markdown. in OKF pages only
+    // the second visible H1 violates MD025. a long line witnesses shared MD013.
     const contents = `---\ntitle: Display title\n---\n\n# One\n\n# Two\n\n${"ordinary prose ".repeat(10).trim()}\n`;
     for (const path of [...paths, "ordinary.md"]) await writeFileIn(root, path, contents);
     const result = spawnSync("npm", ["run", "lint"], { cwd: root, encoding: "utf8" });
@@ -506,7 +506,7 @@ describe("check.sh", () => {
   it("blocks an installed-only skill violation and shows its diagnostic before the checked-path listing", async () => {
     const root = await stopFixture();
     const dir = await writeSkill(join(root, ".agents/skills"), "agent-skill-authoring", { body: "# Wrong Title\n" });
-    // More Checked lines than Stop's 100-line tail would bury the finding.
+    // more Checked lines than Stop's 100-line tail would bury the finding.
     await Promise.all(Array.from({ length: 100 }, (_, i) =>
       writeSkill(join(root, "skills"), `example-${i}`, { body: `# Example ${i}\n` }),
     ));

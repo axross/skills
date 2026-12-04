@@ -1,4 +1,3 @@
-// Exercise the same executable, configuration and relative arguments as CI.
 import { copyFile, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 

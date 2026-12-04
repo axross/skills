@@ -1,4 +1,3 @@
-// Each gate runs once over the checkout. The teeth fixtures exercise failures.
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -28,7 +27,7 @@ describe("repository gates", () => {
 
   it("checks every parent and recursive reference independently in both skill tiers", () => {
     const { script, args, passes } = skillGate;
-    // A dual-corpus run prints every document and finding. Bound the process
+    // a dual-corpus run prints every document and finding. bound the process
     // while allowing the full report and contention with parallel suite files.
     const result = runScript(script, args, { timeout: 120_000, maxBuffer: 16 * 1024 * 1024 });
     expect(result).toPassCleanly();

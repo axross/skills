@@ -1,5 +1,3 @@
-// The repository suite and its negative controls use the same gate records.
-
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
@@ -82,7 +80,7 @@ export const GATES = [
     args: linksGateRoots(),
     passes: /links OK \(\d+ links across \d+ Markdown files checked\)/,
   },
-  // The protected runner reports each logical root. The Claude symlinks are
+  // the protected runner reports each logical root. the Claude symlinks are
   // checked independently by installed-copies.
   {
     name: "skill-markdownlint",

@@ -29,7 +29,7 @@ fi
 # nothing to verify without the package manager.
 command -v npm >/dev/null 2>&1 || exit 0
 
-# Include untracked documents inside new skill directories and validator-only
+# include untracked documents inside new skill directories and validator-only
 # changes. Git applies the same pathspecs to pending and committed work.
 paths=('*.md' '*.js' markdownlint-rules.json .markdownlint-cli2.jsonc skills/agent-skill-authoring/scripts/markdownlint)
 code_changed() {
@@ -53,7 +53,7 @@ run_check() {
   fi
   STATUS=2
   echo "$*" >&2
-  # The protected report ends with hundreds of checked paths. Keep errors
+  # the protected report ends with hundreds of checked paths. keep errors
   # visible even when another command succeeds or emits a long report.
   grep -vE '^(Checked: |Corpus: )| warning AS[0-9]{3} ' "$OUTPUT" | tail -n 100 >&2
 }
