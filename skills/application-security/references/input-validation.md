@@ -28,8 +28,10 @@ Callers choose the route and query values in a request. A static type assertion 
 **Example:** This search page requires exactly one `q` string. Zod checks all occurrences from `URLSearchParams` before the component displays the term.
 
 ```jsx
+const SearchTermOccurrences = z.tuple([z.string()]);
+
 function SearchPage({ searchParams }) {
-  const result = z.tuple([z.string()]).safeParse(searchParams.getAll("q"));
+  const result = SearchTermOccurrences.safeParse(searchParams.getAll("q"));
   if (!result.success) return <p>Expected one search term.</p>;
   const [term] = result.data;
   return <p>{term}</p>;

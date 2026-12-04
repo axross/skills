@@ -11,7 +11,7 @@ Choose the control for the destination. HTML attribute encoding preserves the at
 - MUST let the framework encode per output context (HTML body, attribute, URL, JS, CSS) rather than hand-rolling encoding or concatenating strings into markup — encoding for the wrong context is no protection.
 - MUST allowlist URL schemes to `http:`/`https:` (plus `mailto:`/`tel:` where the content needs them) and strip `javascript:`, `data:`, and unknown schemes before a value reaches an `href`, `src`, or `style` sink.
 - MUST forward only a known-safe attribute allowlist (e.g., `href`, `title`) from a custom render node, never spread authored-controlled attributes onto a DOM element, and never emit event-handler attributes (`onClick`, `onError`).
-- MUST feed an authored-content pipeline only from the trusted data/content layer through its [sanctioned loader](./input-validation.md#rendering-pipeline-inputs) and keep the input format as constrained as the feature allows.
+- MUST keep the authored-content format as constrained as the feature allows. For a new content source, check the [pipeline input requirements](./input-validation.md#rendering-pipeline-inputs).
 - SHOULD render an external link with the project's safe-link pattern where it defines one, and otherwise with `rel="noopener noreferrer"` and `target="_blank"`.
 
 ## Text and HTML Sinks

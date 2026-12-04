@@ -1,6 +1,6 @@
 ---
 name: application-security
-description: Writing or reviewing code that handles untrusted input, rendered HTML, secrets, outbound requests, or third-party dependencies. Trace a query parameter displayed on a page through runtime input validation and output encoding at the HTML sink. Use the OWASP Top 10:2025 lens to build securely and assess the risk a change introduces. A tool-owned admin UI owns its own request validation and CSRF checks. Triggers on "is this safe", "secure by default", "harden", "security", "secret", "privacy", "PII", "XSS", "injection", "SSRF", "safe fetch", "access control", or a dependency review.
+description: Writing secure-by-default code or reviewing a change for OWASP Top 10:2025 risks such as injection, XSS, SSRF, exposed secrets, and broken access control. Trace a query parameter displayed on a page through runtime input validation and output encoding at the HTML sink. Triggers on "is this safe", "secure by default", "harden", or "security". A tool-owned admin UI owns its request validation and CSRF checks. Also covers privacy, PII, safe fetch, and dependency review.
 user-invocable: false
 ---
 
