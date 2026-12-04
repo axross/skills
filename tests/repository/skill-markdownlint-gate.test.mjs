@@ -66,6 +66,36 @@ describe("protected skill-markdownlint gate", () => {
     expect(check(root)).toPassCleanly();
   });
 
+  it.each([["LF", "\n"], ["CRLF", "\r\n"]])("distinguishes inline and standalone YAML comments with %s", async (_label, eol) => {
+    const raw = [
+      "---", "name: probe", "  # Name for discovery", "description: Checking C# examples.",
+      "", "  # Description for discovery", "---", "", "# Probe", "",
+    ].join(eol);
+    const root = await fixture({ raw });
+    const complete = check(root);
+    expect(complete).toPassCleanly();
+    const records = complete.stdout.split("\n").filter(line => line.startsWith("Corpus: "))
+      .map(line => JSON.parse(line.slice("Corpus: ".length)));
+    expect(records.map(record => [record.root, record.totalDescriptionBytes]).sort()).toEqual(
+      tiers.map(tier => [join(root, tier), Buffer.byteLength("Checking C# examples.")]).sort(),
+    );
+
+    await writeSkill(join(root, tiers[0]), "probe", { raw: raw.replace("name: probe", "name: probe # inline") });
+    await writeSkill(join(root, tiers[1]), "probe", {
+      raw: raw.replace("C# examples.", "C# examples. #").replace("# Probe", "# Wrong"),
+    });
+    const incomplete = check(root);
+    const source = join(root, tiers[0], "probe/SKILL.md");
+    const installed = join(root, tiers[1], "probe/SKILL.md");
+    expect(incomplete).toExitWith(2);
+    expect(incomplete.stdout).toContain(`${source}:2 error AS001 name: inline comment`);
+    expect(incomplete.stdout).toContain(`${installed}:4 error AS001 description: inline comment`);
+    expect(incomplete.stdout).toContain(`${installed}:9 error AS002 Expected root H1 title: Probe`);
+    expect(incomplete.stderr).toContain(`Corpus description unavailable for ${installed}`);
+    expect(incomplete.stderr).not.toContain(`Corpus description unavailable for ${source}`);
+    expect(incomplete.stdout).not.toMatch(/^(W1-full:|Checked:)/m);
+  });
+
   it("keeps the missing-description diagnostic for both roots and fails incomplete measurement", async () => {
     const root = await fixture({ body: "# Broken Skill\n", frontmatter: { description: null } }, "broken-skill");
     const result = check(root);

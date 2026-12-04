@@ -47,7 +47,7 @@ export function readFrontmatter(document, onError = () => {}) {
       report(`${key}: block and multiline scalars are not supported`, offset);
       continue;
     }
-    if (value.type === "PLAIN" && value.comment) {
+    if (value.type === "PLAIN" && value.srcToken.end?.find(token => token.type !== "space")?.type === "comment") {
       report(`${key}: inline comment truncates a plain scalar; quote the value`, offset);
       continue;
     }

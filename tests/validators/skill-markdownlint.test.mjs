@@ -748,15 +748,15 @@ describe("explicit context and protected execution", () => {
       W2_BODY.replace("SHALL", "SHALL NOT—"),
       "# Probe Skill\n\n**Good Example:**\n\n---\n\n> One.\n\n---\n",
       "# Probe Skill\n\n**Good Example:**\n\n```javascript\nconst snippet = 1;\n```\n\n---\n",
-      "# Probe Skill\n\n**![Guidelines:](diagram.svg)**\n\n- an ordinary caption\n",
-      "# Probe Skill\n\n**![Good Example:](diagram.svg)**\n\nFirst caption.\n\nSecond caption.\n",
+      "# Probe Skill\n\n**![Guidelines:](./diagram.svg)**\n\n- an ordinary caption\n",
+      "# Probe Skill\n\n**![Good Example:](./diagram.svg)**\n\nFirst caption.\n\nSecond caption.\n",
       W2_BODY + "\n> Independent rationale.\n\n- descriptive item\n",
     ]) {
       if (body.includes("./references/topic.md")) await writeFileIn(dir, "references/topic.md", "# Topic\n");
       else await rm(join(dir, "references/topic.md"), { force: true });
       await writeFile(join(dir, "SKILL.md"), `---\nname: probe-skill\ndescription: text\n---\n${body}`.replaceAll("\n", "\r\n"));
       const control = spawnSync(process.execPath, [...permissions, entry, "--skill", dir, "--config", config], { cwd: consumer, encoding: "utf8" });
-      expect({ status: control.status, stderr: control.stderr }).toEqual({ status: 0, stderr: "" });
+      expect({ status: control.status, stderr: control.stderr }, control.stdout).toEqual({ status: 0, stderr: "" });
       expect(control.stdout).not.toMatch(/error AS00[368]/);
     }
     for (const eol of ["\n", "\r\n"]) {
