@@ -61,14 +61,20 @@ with the [package and sample configuration installed](./markdownlint-setup.md):
 ./node_modules/.bin/agent-skill-markdownlint --collection skills --corpus --config .markdownlint.json
 ```
 
-The equivalent JavaScript option is `corpus: true`:
+To make the same selection in JavaScript, save this module as
+`measure-skills.mjs` in the project and run `node measure-skills.mjs` from the
+project root. Both `./skills` and the configuration path resolve from that
+working directory.
 
 ```javascript
+import { readFile } from "node:fs/promises";
+
 import { createContext } from "agent-skill-markdownlint/context";
 import { runValidation } from "agent-skill-markdownlint/run";
 
 const context = await createContext({ collections: ["./skills"] });
-const result = await runValidation(context, { corpus: true });
+const standardConfig = JSON.parse(await readFile(".markdownlint.json", "utf8"));
+const result = await runValidation(context, { corpus: true, standardConfig });
 for (const collection of result.collections) {
   console.log(
     collection.root,

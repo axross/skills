@@ -29,9 +29,11 @@ runner reports standard and mandatory errors, advisory findings and incomplete
 checks separately. External link freshness and content review have their own
 steps below.
 
-Projects migrating from the three dependency-free Node validators can keep
-their existing gates alongside CLI2. The three scripts can also be run
-individually for frontmatter, body and reference edits.
+If your project uses the three dependency-free Node validators, keep their
+gates alongside CLI2 until the project explicitly migrates their remaining
+responsibilities. The [protected execution scope](./markdownlint-execution.md#declare-inputs-and-scope)
+defines what a complete CLI2 run covers. Each legacy script can also run
+individually for a frontmatter, body or reference edit.
 
 **Example:**
 

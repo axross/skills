@@ -80,7 +80,9 @@ The supported exit contract is:
 standard rules default to enabled. Their options, warning severity and inline
 exceptions work through the public `markdownlint-cli2/markdownlint/promise`
 API. For example, `{"default": false, "MD009": {"br_spaces": 0}}` selects only
-the standard trailing-space check.
+the standard trailing-space check. Supply resolved standard-rule settings
+directly. A top-level `extends` in the CLI configuration or the API's
+`standardConfig` produces exit code 2.
 
 The public runner and CLI reject null, arrays, booleans, numbers and strings
 as standard configuration with exit 2 before either rule pass. Omitted/undefined configuration retains

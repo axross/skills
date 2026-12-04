@@ -36,7 +36,7 @@ async function consumer(existingFiles = {}) {
   ]));
   const offline = { ...process.env, npm_config_offline: "true", npm_config_audit: "false", npm_config_fund: "false" };
   function run(command, options = {}) {
-    const result = spawnSync("sh", ["-ec", command], {
+    const result = spawnSync("sh", ["-c", command], {
       cwd: root, encoding: "utf8", env: { ...offline, NODE_OPTIONS: `--permission --allow-fs-read=* --allow-fs-write="${root}"` },
       ...options,
     });
@@ -55,11 +55,12 @@ async function consumer(existingFiles = {}) {
   await writeFileIn(root, "package-lock.json", JSON.stringify({
     lockfileVersion: 3, packages: { "": manifest, ...await lockedRuntimePackages(distributed.dependencies) },
   }));
-  const setup = example(heading.install, 0, { env: offline });
+  const install = () => example(heading.install, 0, { env: offline });
+  const setup = install();
   expect(setup.status, setup.stderr).toBe(0);
   const installed = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
   expect(installed).toMatchObject({ ...manifest, devDependencies: { "agent-skill-markdownlint": "file:agent-skill-markdownlint-0.0.0.tgz" } });
-  return { root, vendor, example, run };
+  return { root, vendor, example, run, install };
 }
 
 function expectExit(result, status = 0) {
@@ -79,6 +80,20 @@ function expectFailure(result, diagnostic) {
 }
 
 describe("distributed Markdownlint setup", () => {
+  it("stops setup on a failed pack even when a previous local archive is available", async () => {
+    const { root, vendor, install } = await consumer();
+    const archive = join(root, "agent-skill-markdownlint-0.0.0.tgz");
+    const previous = await readFile(archive);
+    await rm(join(vendor, "scripts/markdownlint/package.json"));
+    await rm(join(root, "node_modules"), { recursive: true });
+    const failedPack = install();
+    expect(failedPack.status, failedPack.stderr).toBeGreaterThan(0);
+    expect(failedPack.stderr).toMatch(/ENOENT/);
+    expect(await readFile(archive)).toEqual(previous);
+    await expect(readFile(join(root, "node_modules/agent-skill-markdownlint/package.json")))
+      .rejects.toMatchObject({ code: "ENOENT" });
+  });
+
   it("runs the shipped configuration and documented protected, advisory, corpus and audit commands", async () => {
     const { root, vendor, example } = await consumer();
     expectExit(example(heading.copy));
@@ -238,6 +253,9 @@ This demonstration uses a single source line that contains ample ordinary prose 
     await rm(join(root, source));
     await symlink(privateSource, join(root, source));
     expectFailure(example(heading.single, 0, { env: restricted }), /access.*restricted.*--allow-fs-read/i);
+    await writeFileIn(root, "base-rules.json", JSON.stringify({ MD009: true }));
+    await writeFile(join(root, ".markdownlint.json"), JSON.stringify({ default: false, extends: "./base-rules.json" }));
+    expectFailure(example(heading.single), /extends.*(?:inherited|directly|inline|flatten)/i);
     await writeFile(join(root, ".markdownlint.json"), "bad json");
     expectFailure(example(heading.single), /Validation infrastructure failure:.*JSON/);
     await rm(join(root, "node_modules/yaml"), { recursive: true });

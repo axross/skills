@@ -48,6 +48,9 @@ export async function runValidation(context, input = {}) {
     if (!standardConfig || typeof standardConfig !== "object" || Array.isArray(standardConfig)) {
       throw new Error("Standard configuration must be a JSON rule object");
     }
+    if (Object.hasOwn(standardConfig, "extends")) {
+      throw new Error("Standard configuration contains extends. Put the inherited rule settings directly in the JSON rule object.");
+    }
     if (!(context?.documents instanceof Map)) throw new Error("Missing or invalid source context");
     if (input.corpus === true && selectedRules !== undefined) throw new Error("Corpus measurement requires a full collection run without focused rule selection");
     documents = [...context.documents.keys()];

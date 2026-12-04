@@ -2,9 +2,10 @@
 
 Use the bundled `agent-skill-markdownlint` command to check standard Markdown
 and skill structure together. It runs markdownlint-cli2 with an inventory of
-the selected skills and reports which files it checked. Projects using the
-three dependency-free Node structure validators can run both workflows while
-migrating their gates. The CLI2 workflow requires a local npm installation.
+the selected skills and reports which files it checked. The CLI2 workflow
+requires a local npm installation. If your project uses the three
+dependency-free Node structure validators, keep those gates until the project
+explicitly migrates their remaining responsibilities. [Protected execution scope](./markdownlint-execution.md#declare-inputs-and-scope)
 
 ## Install the bundled package
 
@@ -18,8 +19,8 @@ if other developers or CI will install from its lockfile.
 
 ```bash
 npm pack ./vendor/agent-skill-authoring/scripts/markdownlint \
-  --ignore-scripts --pack-destination .
-npm install --save-dev --ignore-scripts ./agent-skill-markdownlint-0.0.0.tgz
+  --ignore-scripts --pack-destination . &&
+  npm install --save-dev --ignore-scripts ./agent-skill-markdownlint-0.0.0.tgz
 ```
 
 Use Node.js >=22. The supported runtime uses markdownlint-cli2 0.23.3 with
@@ -43,8 +44,9 @@ test ! -e .markdownlint.json && test ! -L .markdownlint.json &&
     .markdownlint-cli2.jsonc
 ```
 
-The plain JSON file enables standard rules by default. Its adjustments apply
-to documents checked with that file. [Standard rule reference](https://github.com/DavidAnson/markdownlint/blob/v0.41.1/doc/Rules.md)
+The plain JSON file enables standard rules by default. Use the table to see
+which skill-writing conventions the sample permits and which mistakes it
+still catches. [Standard rule reference](https://github.com/DavidAnson/markdownlint/blob/v0.41.1/doc/Rules.md)
 
 | Rule            | What the sample permits or checks                                                                                                                              |
 | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -66,6 +68,9 @@ Review the `Checked:` paths and the scope in the summary. For example, adding
 a second H1 after the opening title reports MD025 at the extra heading. A
 `name` that disagrees with the skill directory reports AS001 at its frontmatter
 line.
+
+Use the command's exit code to distinguish a completed check with findings
+from a failure to validate the requested inputs.
 
 | Exit | How to read the result                                                                                                                                                                    |
 | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -166,7 +171,9 @@ CLI2 config embeds rules, ignores a skill directory or sets `fix: true`.
 ```
 
 To customize skill Markdown style, pass a separate plain JSON rule object to
-`--config`. The protected runner loads its pinned CLI2, reads the declared
+`--config`. If your native configuration uses `extends`, put the effective
+rule settings directly in this file. The protected runner rejects `extends`
+with exit 2. It loads its pinned CLI2, reads the declared
 documents and leaves their bytes intact. Standard-rule exceptions can apply
 inline. Inline directives, AS rule settings in the standard configuration,
 child configs and native ignores cannot suppress mandatory skill rules or
