@@ -79,7 +79,7 @@
     "product-requirement-document-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "30bd68d223985b22bcdfce7676af3658c84828613bbae4d316b1073d6f334bf1"
+      "computedHash": "d3409cc50565ad777cb347f9817c38e25406b3ae447ee8f24e7a1dfcad3203cf"
     },
     "professional-behavior": {
       "source": "./skills",

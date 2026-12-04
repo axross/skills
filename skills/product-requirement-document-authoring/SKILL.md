@@ -6,7 +6,7 @@ user-invocable: false
 
 # Product Requirement Document Authoring
 
-Choose the reference for the section or decision in your task. For a complete PRD or tracking-issue plan, start with the [plan document template](#plan-document-template).
+When drafting or reviewing product requirements, choose the reference for the section or decision in your task. For a complete PRD or tracking-issue plan, start with the [plan document template](#plan-document-template).
 
 Design sections describe hierarchy, interaction states, accessibility and responsive intent for a UI, or data flow and shared-state ownership for a system. Verification strategy names coverage and checks. Follow the project's UI conventions for component structure, styling and markup, its architecture conventions for wiring and module placement, and its testing conventions for test names, structure, fixtures and locators.
 
