@@ -1,6 +1,6 @@
 ---
 name: wireframe-design
-description: Designing low-fidelity mobile and web screens and flows. Triggers on breadboarding a sequence in words, mapping a named control to success and edge states in a wireflow, annotating how a screen changes as its viewport narrows, comparing layouts, or reviewing a wireframe. Includes a self-contained HTML kit and validator for screen artifacts. Defer brand color, final type, and spacing to high-fidelity UI design.
+description: Designing low-fidelity mobile and web screens and flows. Triggers on breadboarding a sequence in words, mapping a named control to success and edge states in a wireflow, annotating how a screen changes as its viewport narrows, comparing layouts, or reviewing a wireframe. Defer brand color, final type, and spacing to high-fidelity UI design. Includes a self-contained HTML kit and validator for screen artifacts.
 user-invocable: false
 ---
 

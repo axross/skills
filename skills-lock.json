@@ -139,7 +139,7 @@
     "wireframe-design": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "6f9b883f2768e98e82eab70156d16646083f618f75b53ae23fc9ac83dafa6523"
+      "computedHash": "71095cbef80c6cc92a1f19d2e546ec76fc23ad00199160fd02a674d618f985cc"
     },
     "zod-schema": {
       "source": "./skills",

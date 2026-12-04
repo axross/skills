@@ -175,8 +175,7 @@
   .flow-source, .flow-result { border: 1px solid var(--wire-line); border-radius: 8px; padding: 8px; background: var(--panel); }
   .flow-source { grid-column: span 2; width: calc(100% - 3.5rem); display: grid; gap: 8px; }
   .address-fields { display: flex; flex-wrap: wrap; gap: 6px; position: relative; }
-  .address-fields .field { flex: 1 1 15ch; min-width: 0; }
-  .address-fields .field:first-child { flex-basis: 21ch; }
+  .address-fields .field { flex: 1 1 max-content; min-width: 0; }
   .flow-source .btn { position: relative; color: #101114; }
   .flow-branches { grid-column: span 2; width: 100%; height: 44px; margin-top: -9px; z-index: 1; pointer-events: none; }
   .flowarrow { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
