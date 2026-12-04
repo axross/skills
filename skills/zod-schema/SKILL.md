@@ -1,6 +1,6 @@
 ---
 name: zod-schema
-description: Modelling data with Zod at the schema boundary, including parsing string-valued inputs and decoding and encoding wire values. Triggers on `z.object`, `z.infer`, `safeParse`, `z.codec`, `z.coerce`, `z.brand`, `z.discriminatedUnion`, `.refine`, `.transform`, `zodResolver`, `z.toJSONSchema`, `ZodError`, a schema module, or an unvalidated `fetch` or `JSON.parse` result. Application security determines which inputs to trust, the framework supplies the parse hook, server-state practices own refetching, and component practices own rendering. Covers coercion traps and the limits of validation.
+description: Modelling data with Zod 4 at the schema boundary, including parsing string-valued inputs and decoding and encoding wire values. Triggers on `z.object`, `z.infer`, `safeParse`, `z.codec`, `z.coerce`, `z.brand`, `z.discriminatedUnion`, `.refine`, `.transform`, `zodResolver`, `z.toJSONSchema`, `ZodError`, a schema module, or an unvalidated `fetch` or `JSON.parse` result. Application security determines which inputs to trust, the framework supplies the parse hook, server-state practices own refetching, and component practices own rendering. Covers coercion traps and the limits of validation.
 user-invocable: false
 ---
 
