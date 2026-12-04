@@ -69,9 +69,8 @@ invisible to other hosts. The shared discovery trigger lives in `description`.
 Codex reads a skill's `name` and `description` and nothing else. Codex refuses to
 load a skill whose `description`
 exceeds 1,024 bytes, and
-[`check-skill-frontmatter.mjs`](../../skills/agent-skill-authoring/scripts/check-skill-frontmatter.mjs)
-enforces that cap in bytes rather than characters, matching what Codex actually
-counts. Codex also truncates per-skill descriptions to fit its whole listing
+[AS001](../../skills/agent-skill-authoring/references/markdownlint-execution.md#interpret-as001-and-as010)
+enforces that cap on the decoded YAML string. Codex also truncates per-skill descriptions to fit its whole listing
 into a context budget, so the front of a `description` is the part that
 reliably arrives — every skill here front-loads its trigger for that reason.
 
@@ -90,7 +89,7 @@ docs before editing one, per Fast-Moving Dependencies below:
 - `.claude/settings*.json` and the hooks under `.claude/hooks/` — these
   configure how every Claude Code session in this repository starts, not one
   skill's behavior.
-- `.markdownlint-cli2.jsonc`, `.prettierrc.json`, and `.prettierignore` — a
+- `markdownlint-rules.json`, `.markdownlint-cli2.jsonc`, `.prettierrc.json`, and `.prettierignore` — a
   change here changes what every Markdown file in the repository is checked
   and formatted against, skills included.
 

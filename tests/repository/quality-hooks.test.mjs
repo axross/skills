@@ -5,8 +5,10 @@ import { spawnSync } from "node:child_process";
 import {
   chmod,
   copyFile,
+  cp,
   mkdir,
   readFile,
+  rm,
   symlink,
   lstat,
 } from "node:fs/promises";
@@ -14,8 +16,9 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { tempDir, writeFileIn } from "../helpers/fixtures.mjs";
+import { tempDir, writeFileIn, writeSkill } from "../helpers/fixtures.mjs";
 import { repoPath } from "../helpers/run.mjs";
+import { gate } from "./gates.mjs";
 
 const DIRTY =
   "---\nvalue:   [one,two]\n---\n\n# Heading\n\nThis has ** spaced emphasis **.\n";
@@ -37,6 +40,7 @@ async function fixture() {
     ".prettierrc.json",
     ".prettierignore",
     ".markdownlint-cli2.jsonc",
+    "markdownlint-rules.json",
     ".gitignore",
   ]) {
     await copyFile(repoPath(name), join(root, name));
@@ -82,6 +86,10 @@ async function stopFixture() {
   await mkdir(join(root, scripts), { recursive: true });
   for (const name of ["check-links.mjs", "commonmark.mjs"]) {
     await copyFile(repoPath(scripts, name), join(root, scripts, name));
+  }
+  await cp(repoPath(scripts, "markdownlint"), join(root, scripts, "markdownlint"), { recursive: true });
+  for (const tier of ["skills", ".agents/skills"]) {
+    await writeSkill(join(root, tier), "agent-skill-authoring", { body: "# Agent Skill Authoring\n" });
   }
   git(root, "init", "-b", "main");
   git(root, "config", "user.name", "Hook fixture");
@@ -181,6 +189,30 @@ describe("registered SessionStart commands", () => {
       }
     },
   );
+});
+
+describe("native repository markdownlint configuration", () => {
+  it("keeps the OKF visible-H1 override for docs and example assets alongside the shared baseline", async () => {
+    const root = await fixture();
+    const paths = [
+      "docs/example.md",
+      "skills/living-project-documentation/assets/docs-example/example.md",
+      ".agents/skills/living-project-documentation/assets/docs-example/example.md",
+      ".claude/skills/living-project-documentation/assets/docs-example/example.md",
+    ];
+    // metadata titles count as H1s in ordinary Markdown. in OKF pages only
+    // the second visible H1 violates MD025. a long line witnesses shared MD013.
+    const contents = `---\ntitle: Display title\n---\n\n# One\n\n# Two\n\n${"ordinary prose ".repeat(10).trim()}\n`;
+    for (const path of [...paths, "ordinary.md"]) await writeFileIn(root, path, contents);
+    const result = spawnSync("npm", ["run", "lint"], { cwd: root, encoding: "utf8" });
+    expect(result.status, result.stderr).toBe(1);
+    for (const path of paths) {
+      expect(result.stderr).toContain(`${path}:7 error MD025`);
+      expect(result.stderr).not.toContain(`${path}:5 error MD025`);
+    }
+    expect(result.stderr).toContain("ordinary.md:5 error MD025");
+    expect(result.stderr).not.toContain("error MD013");
+  });
 });
 
 describe("format.sh", () => {
@@ -470,6 +502,33 @@ describe("check.sh", () => {
       expect(await readFile(target, "utf8")).toBe(content);
     },
   );
+
+  it("blocks an installed-only skill violation and shows its diagnostic before the checked-path listing", async () => {
+    const root = await stopFixture();
+    const dir = await writeSkill(join(root, ".agents/skills"), "agent-skill-authoring", { body: "# Wrong Title\n" });
+    // more Checked lines than Stop's 100-line tail would bury the finding.
+    await Promise.all(Array.from({ length: 100 }, (_, i) =>
+      writeSkill(join(root, "skills"), `example-${i}`, { body: `# Example ${i}\n` }),
+    ));
+    const result = runHook("check.sh", root);
+    expect(result.status, result.stderr).toBe(2);
+    expect(result.stderr).toContain(`${join(dir, "SKILL.md")}:7 error AS002`);
+    expect(result.stderr).not.toContain("Checked: ");
+  });
+
+  it("blocks a missing rule module even when the only change is to the validator", async () => {
+    const root = await stopFixture();
+    const { script, args } = gate("skill-markdownlint");
+    await rm(join(root, "skills/agent-skill-authoring/scripts/markdownlint/rules.mjs"));
+    const cli = spawnSync(process.execPath, [script, ...args], { cwd: root, encoding: "utf8" });
+    expect(cli.status, cli.stderr).toBe(2);
+    expect(cli.stderr).toMatch(/Validation infrastructure failure: .*rules\.mjs/);
+    expect(cli.stdout).not.toMatch(/^(W1-full:|Checked:)/m);
+
+    const result = runHook("check.sh", root);
+    expect(result.status, result.stderr).toBe(2);
+    expect(result.stderr).toMatch(/Validation infrastructure failure: .*rules\.mjs/);
+  });
 
   it("exits silently with no pending content", async () => {
     const root = await stopFixture();

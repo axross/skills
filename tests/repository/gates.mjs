@@ -1,17 +1,3 @@
-// the repository-wide gates, as data.
-//
-// each of these used to be its own npm run-script enumerated by hand in both
-// package.json's `check` chain and merge-checks.yaml, with a consistency test
-// holding the two lists together. they now run inside `npm test`, and this
-// module is the one place their invocations live: the test that runs a gate and
-// the test that asserts something about how a gate is invoked read the same
-// record, so neither can describe a command the other does not run.
-//
-// each gate targets the source tier under `skills/` rather than the installed
-// copies under `.claude/skills/`. the two are identical whenever the
-// installed-copy gate passes, so the choice only matters mid-edit — and there,
-// checking what was just edited is the useful answer.
-
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
@@ -19,7 +5,7 @@ import { REPO_ROOT, SCRIPTS } from "../helpers/run.mjs";
 
 /**
  * @typedef {object} Gate
- * @property {string} name    what the gate was called as an npm run-script
+ * @property {string} name    identifier used by the repository tests
  * @property {string} script  repository-relative path to the validator
  * @property {string[]} args  arguments, relative to the repository root
  * @property {RegExp} passes  a pattern the passing report must match
@@ -94,30 +80,18 @@ export const GATES = [
     args: linksGateRoots(),
     passes: /links OK \(\d+ links across \d+ Markdown files checked\)/,
   },
-  // the skill-structure gate is three commands rather than one: each answers
-  // for one kind of edit, so an author who changed a reference file is not made
-  // to read findings about frontmatter. they share `skill-documents.mjs`, which
-  // is what keeps them from disagreeing about what a skill is made of.
-  //
-  // `.agents/skills` is the tier holding real files; `.claude/skills` is
-  // symlinks into it, so checking both would report one verdict twice.
+  // the protected runner reports each logical root. the Claude symlinks are
+  // checked independently by installed-copies.
   {
-    name: "skill-frontmatter",
-    script: SCRIPTS.checkSkillFrontmatter,
-    args: ["skills", ".agents/skills"],
-    passes: /All \d+ skill\(s\) passed structural checks\./,
-  },
-  {
-    name: "skill-body",
-    script: SCRIPTS.checkSkillBody,
-    args: ["skills", ".agents/skills"],
-    passes: /All \d+ skill\(s\) passed structural checks\./,
-  },
-  {
-    name: "skill-references",
-    script: SCRIPTS.checkSkillReferences,
-    args: ["skills", ".agents/skills"],
-    passes: /All \d+ skill\(s\) passed structural checks\./,
+    name: "skill-markdownlint",
+    script: SCRIPTS.skillMarkdownlint,
+    args: [
+      "--config", "markdownlint-rules.json",
+      "--collection", "skills",
+      "--collection", ".agents/skills",
+      "--corpus",
+    ],
+    passes: /^W1-full: [1-9]\d* document\(s\); .*; exit 0$/m,
   },
   {
     name: "installed-copies",
@@ -130,7 +104,7 @@ export const GATES = [
     // the installed root named here is `.claude/skills`, the symlink tier,
     // rather than `.agents/skills` where the bytes actually live. comparing
     // through the links checks both invariants at once: that the install still
-    // matches its source, and also that all 28 symlinks resolve. pointed at
+    // matches its source, and also that all skill symlinks resolve. pointed at
     // `.agents/skills` it would only ever check the first.
     args: ["skills", ".claude/skills"],
     passes: /All \d+ distributable skill\(s\) match their installed copies\./,

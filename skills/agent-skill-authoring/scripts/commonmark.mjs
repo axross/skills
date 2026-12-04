@@ -1,17 +1,6 @@
 // commonmark.mjs — which lines of a Markdown document are prose, and which only
-// show example text. shared by this skill's validators.
-//
-// two rules live here, and both exist for the same reason: a validator has to be
-// able to read a document that shows the very syntax it checks for.
-//
-// the fenced-block rule (`scanLines`, `unterminatedFenceLine`). the skill-body
-// and check-links.mjs must ignore content inside fenced code blocks, so the
-// skill-authoring docs can show `[file.md](./references/file.md)` or a
-// `- MUST …` bullet as an example without either validator reading it as the
-// real thing. that rule lived twice — once here in JavaScript and once as an awk
-// program inside check-links.sh — and the two drifted: both used to toggle state
-// on any fence-looking line, so an inner ```ts block inverted the state and
-// exposed the enclosing block's content as body text.
+// show example text. the repository link checks and obligation reports use
+// these helpers to skip fenced examples while scanning all Markdown.
 //
 // the prose rule (`extractProse`). fenced blocks, inline code spans, and HTML
 // comments all carry text a reader is meant to see and a checker is not meant to
@@ -171,11 +160,7 @@ export function* scanLines(body) {
  * an unterminated fence is legal CommonMark — the block simply runs to the end
  * of the document — so this module states only the fact; how a caller
  * responds to it is that caller's own contract, not a rule handed down here.
- * check-links.mjs treats it as a WARN, because the links it did see before
- * the opener still answer its question. check-skill-body.mjs treats the same
- * signal as a failure, because its own checks cannot see past the fence and
- * would otherwise report a false PASS. Either way, everything after that
- * opener went unread.
+ * check-links.mjs warns when a fence obscures the rest of the document.
  *
  * @param {string} body
  * @returns {number | null}

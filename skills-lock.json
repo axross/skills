@@ -4,7 +4,7 @@
     "agent-skill-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "efd8fab2e2d86ea898e2c25486090f74601ecf56815811bca7b7b10de7cbf6ab"
+      "computedHash": "4ef86052d3318031ef929488483765da7c9c0d17538914739dbc8282e4a760dd"
     },
     "agent-skill-management": {
       "source": "./skills",
@@ -14,7 +14,7 @@
     "amplitude-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "d985ba355235bfb63d0a6ead7a9d9dfc50c9260d2976dc7daf29448304774349"
+      "computedHash": "f9fd239c444f934fbd8d7507721b81426ecf15091dcff9a4533b7175ad51cdfe"
     },
     "application-security": {
       "source": "./skills",
@@ -54,7 +54,7 @@
     "high-fidelity-ui-design": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "942a1ec2d09abcb1178e63d466fba4e8f2668386d696dccb62cb8afa79d09f86"
+      "computedHash": "2f003f57595e32f1867e58d5f45cbcd2e99351d6d9d16132d798dce4fe96f282"
     },
     "jest-testing": {
       "source": "./skills",
@@ -84,7 +84,7 @@
     "professional-behavior": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "def2f2800f939283689c56b988562ee139d104558c4374ed951b83d9995162f5"
+      "computedHash": "e086ce816c430c12053f22edb7a063c7e05cb9801ab9e60c0aa8933f99e86674"
     },
     "quality-assurance": {
       "source": "./skills",
@@ -109,7 +109,7 @@
     "software-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "887ae12c70611da5fd5498131d9ec1681ad49ae578e4cf3409be15009fa914b1"
+      "computedHash": "e7e630f11012114d1ef1ccc881489999e6ec4cc68b4c330523096ccd4bff901e"
     },
     "software-instrumentation": {
       "source": "./skills",
@@ -124,7 +124,7 @@
     "technical-document-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "a6e369fedad14012f287444b5d4744cef9cd571314e5b598da0e3e9427af413b"
+      "computedHash": "3c2627fd92be9505f7735ed99520908ae31c682465a9d1c416fdd991495fa57a"
     },
     "unit-testing": {
       "source": "./skills",

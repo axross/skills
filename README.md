@@ -340,7 +340,8 @@ frontmatter, discovery text, a validator that checks the structure, and an
 audit that catches a cited vendor URL going 404. It also helps authors design
 rule-revision comparisons with frozen tasks, treatments, scorers and opportunities,
 without treating synthetic controls as live adoption evidence. See
-[`SKILL.md`](./skills/agent-skill-authoring/SKILL.md).
+[`SKILL.md`](./skills/agent-skill-authoring/SKILL.md). To run its protected
+Markdown checks in your own project, follow the [consumer setup](./skills/agent-skill-authoring/references/markdownlint-setup.md).
 
 #### `agent-skill-management`
 
@@ -371,7 +372,9 @@ each measurement establishes.
 
 Development here is agent-assisted via
 [Claude Code](https://claude.com/claude-code), Codex, or Amp, working through this
-repository's own change loop. Start with the guides below:
+repository's own change loop. After `npm install`, run `npm run check` for
+format, native Markdown lint and the Vitest suite. The suite runs the protected
+skill checks over both `skills` and `.agents/skills`. Start with the guides below:
 
 - [Development Setup](./docs/operations/development-setup.md) — local setup,
   the toolchain, and the commands that verify a change.

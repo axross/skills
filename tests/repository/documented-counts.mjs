@@ -492,18 +492,18 @@ export const CLAIMS = {
   },
 
   "skill-description-byte-cap": {
-    owner: "DESCRIPTION_MAX_BYTES in skills/agent-skill-authoring/scripts/check-skill-frontmatter.mjs",
-    note: "AGENTS.md and REVIEW.md both state this cap, and nothing else ties the two copies together — the validator is the only authority",
+    owner: "DESCRIPTION_MAX_BYTES in skills/agent-skill-authoring/scripts/markdownlint/frontmatter.mjs",
+    note: "REVIEW.md states the byte cap enforced by AS001",
     derive: async () => {
       const source = await readFile(
-        repoPath("skills/agent-skill-authoring/scripts/check-skill-frontmatter.mjs"),
+        repoPath("skills/agent-skill-authoring/scripts/markdownlint/frontmatter.mjs"),
         "utf8",
       );
       return Number(
         anchored(
           source,
           /const DESCRIPTION_MAX_BYTES = (\d+);/,
-          "skills/agent-skill-authoring/scripts/check-skill-frontmatter.mjs",
+          "skills/agent-skill-authoring/scripts/markdownlint/frontmatter.mjs",
           "the DESCRIPTION_MAX_BYTES constant",
         ),
       );

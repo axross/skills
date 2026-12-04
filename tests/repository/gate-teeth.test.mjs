@@ -133,59 +133,6 @@ describe("repository gates have teeth", () => {
     expect(result).toReportFailure(/missing\.md/);
   });
 
-  // the frontmatter gate is the one with teeth for a missing `description`.
-  // its two siblings read the body and the reference wiring, and a skill can be
-  // malformed in the way below while both of those pass — which is the point of
-  // splitting them, and the reason this case names one gate rather than looping
-  // over all three.
-  it("the skill-frontmatter gate fails on a malformed skill", async () => {
-    const { script, args } = gate("skill-frontmatter");
-    const root = await tempDir();
-    // the gate names its roots relatively, so a tree of the same shape under a
-    // different cwd exercises the real invocation.
-    await writeSkill(`${root}/skills`, "broken-skill", {
-      frontmatter: { description: null },
-    });
-    await writeSkill(`${root}/.agents/skills`, "broken-skill", {
-      frontmatter: { description: null },
-    });
-
-    const result = runScript(script, args, { cwd: root });
-
-    expect(result).toReportFailure(/`description` is missing or empty/);
-  });
-
-  it("the skill-body gate rejects even a read-only routing guidelines block", async () => {
-    const { script, args } = gate("skill-body");
-    const root = await tempDir();
-    const body = [
-      "# Folded Rule",
-      "",
-      "Prose for the fixture.",
-      "",
-      "## Topic",
-      "",
-      "Prose introducing the reference.",
-      "",
-      "See [topic.md](./references/topic.md) for:",
-      "",
-      "- what the reference covers",
-      "",
-      "**Guidelines:**",
-      "",
-      "- MUST read [topic.md](./references/topic.md) before doing the narrow thing.",
-      "",
-    ].join("\n");
-    await writeSkill(`${root}/skills`, "folded-rule", { body });
-    await writeSkill(`${root}/.agents/skills`, "folded-rule", { body });
-
-    const result = runScript(script, args, { cwd: root });
-
-    expect(result).toReportFailure(
-      /routing-block: SKILL\.md:\d+ reference routing must not introduce a `\*\*Guidelines:\*\*` block/,
-    );
-  });
-
   it("the installed-copies gate fails on a hand-edited installed copy", async () => {
     const { script } = gate("installed-copies");
     const source = await tempDir();
@@ -197,7 +144,7 @@ describe("repository gates have teeth", () => {
       references: { "detail.md": "# Hand-edited\n" },
     });
 
-    // unlike the two gates above, this one resolves its default roots from the
+    // this validator resolves its default roots from the
     // script's own location rather than the working directory, so a planted
     // tree has to be named explicitly. everything downstream of that resolution
     // is the same code path the no-argument gate runs.

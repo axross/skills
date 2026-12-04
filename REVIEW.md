@@ -209,25 +209,29 @@ than generalized, with each entry coextensive with the finding it excludes.
 This is that list for this repository:
 
 - The format and lint checks run by the project's merge-checks workflow.
-- Relative-link integrity — a relative Markdown link whose target file does not
-  resolve on disk.
-- A heading-anchor fragment that resolves to no heading in its target file,
-  **within a skill's `SKILL.md` or `references/*.md`** — the only files the
-  skill-structure checks scan. The scope qualifier is load-bearing: an anchor in
-  a repository-root document such as this one is checked by nothing, so keep
-  reporting it. A fragment that resolves to the _wrong_ heading is a misroute
-  no check can see, and stays in scope everywhere.
-- The structural checks `check-skill-frontmatter.mjs`, `check-skill-body.mjs`,
-  and `check-skill-references.mjs` enforce: a frontmatter block that
-  does not parse; a `name` that is not kebab-case, exceeds 64 characters, or
-  does not match its directory; a missing `description`, or one whose UTF-8
-  length exceeds <!-- count:skill-description-byte-cap -->1024<!-- /count -->
-  **bytes**; a `references/*.md` file that no `SKILL.md` links; a
-  routing-section bullet opening with an RFC-2119 keyword; in a `SKILL.md`, a
-  `**Guidelines:**` block introduced by reference routing, even when empty
-  or containing only read obligations; and an unclosed fenced block in a
-  `SKILL.md` or a `references/*.md` file, which hides everything after it
-  from every other check.
+- Relative links to missing Markdown targets caught by the offline repository
+  link gate, including links in non-skill Markdown.
+- The protected `skill-markdownlint` gate checks parent `SKILL.md` files and
+  Markdown under their `references/` directories in both `skills` and
+  `.agents/skills`. Its [rule profiles](./skills/agent-skill-authoring/references/markdownlint-execution.md)
+  bound these exclusions:
+  - AS001 checks a leading YAML mapping and required single-line string
+    fields, including kebab-case names of at most 64 characters that match
+    the directory, and descriptions of at most <!-- count:skill-description-byte-cap -->1024<!-- /count -->
+    decoded UTF-8 bytes.
+  - AS002–AS006 check the first parent title, RFC declaration in normative
+    parents, recognized labels, RFC openers on main Guidelines items and a
+    demonstration for an actual Guidelines block. The missing-label audit is
+    opt-in and off in CI. Keep reporting missing rule sections and examples
+    that fail to teach the claimed behavior.
+  - AS007–AS010 check recognized parent routes, normative text or Guidelines
+    attached to those routes, grouping of multiple Good/Bad examples and
+    unclosed fences.
+  - AS011–AS013 check skill-local path boundaries, Markdown targets and
+    fragments, and flat parent-linked references. A link to an existing but
+    unintended heading remains a review finding. For fragments originating
+    outside the skill documents, apply only the native lint and documentation
+    checks that actually cover the link.
 - In this repository's OKF bundle, `check-index.mjs` checks root-index
   reachability, frontmatter and nonempty concept types, allowing named untyped
   evidence. `check-references.mjs` checks local paths and Markdown fragments.
@@ -240,14 +244,16 @@ This is that list for this repository:
   covers both.
 - Lockfiles and generated files.
 
+AS101–AS106 produce advisories. Reviewers assess any concrete consequence
+for writing, routing or budget.
+
 Two [Repository Severity Floors](#repository-severity-floors) rows stay **fully
 in scope** for exactly the proxy reason above, and are called out so they are
 not mistaken for CI-covered:
 
 - **Malformed frontmatter that breaks discovery/loading.**
-  `check-skill-frontmatter.mjs`
-  checks presence, kebab-case, length caps, and the directory match — a narrow
-  subset of what a discovery runtime actually rejects at load time.
+  AS001 parses YAML and checks portable fields. A host can apply additional
+  discovery and loading requirements.
 - **A missing or wrong `user-invocable`.** CI stopped checking it: it is a host
   extension rather than an Agent Skills field, and the validator that ships to
   other projects cannot require what their host ignores. Nothing mechanical

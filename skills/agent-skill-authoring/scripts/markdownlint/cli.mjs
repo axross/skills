@@ -11,7 +11,7 @@ const HELP = `agent-skill-markdownlint --skill DIR | --collection DIR [options]
   --rule ID           focused custom rule IDs (repeatable; marks validation partial)
   --config FILE       explicit JSON standard-rule configuration; no automatic inheritance
   --audit-missing-guidelines  opt-in AS006 audit of explicit unlabelled RFC-keyword lists
-  --help              show usage
+  -h, --help          show usage
 Exits: 0 including advisories; 1 violations; 2 input/config/runtime/coverage failure.
 W1-full covers AS001–AS013, AS101–AS106 and standard checks, not all epic requirements or semantic quality.
 `;
@@ -20,7 +20,7 @@ try {
   const { values } = parseArgs({ options: {
     skill: { type: "string", multiple: true }, collection: { type: "string", multiple: true },
     file: { type: "string", multiple: true }, rule: { type: "string", multiple: true },
-    corpus: { type: "boolean" }, config: { type: "string" }, "audit-missing-guidelines": { type: "boolean" }, help: { type: "boolean" },
+    corpus: { type: "boolean" }, config: { type: "string" }, "audit-missing-guidelines": { type: "boolean" }, help: { type: "boolean", short: "h" },
   } });
   if (values.help) process.stdout.write(HELP);
   else {

@@ -2,13 +2,8 @@
 // report-obligation-burden.mjs — concurrent obligation burden reporter for this
 // repository and no other.
 //
-// answers a question no per-skill check can: "how many rules is an agent
-// holding right now?" check-skill-body.mjs measures one skill at a time, and
-// its advisory tier warns when a single SKILL.md crosses a byte budget. but the
-// quantity that governs whether an agent actually follows a rule is the
-// obligation count held concurrently across every skill a session has loaded —
-// and that depends on which reference files get read, a decision made at
-// runtime that no per-skill check can see.
+// measure the obligations across the skills a session loads. the total depends
+// on which reference files the session reads.
 //
 // so this reports a range, never a single number:
 //   * the floor   — the SKILL.md bodies alone, what loading those skills costs
@@ -26,17 +21,8 @@
 // reading. ship the number first; a threshold, if ever, comes after there is
 // something to calibrate it against.
 //
-// the obligation definition is imported rather than re-implemented here, from
-// guidelines.mjs, the same module check-skill-body.mjs reads for its `guidelines:`
-// failures and `placement:` advisories, so all three agree on what a rule is.
-// the three views partition the same bullets:
-//   obligations    in-block bullets with an RFC-2119 keyword  (counted here)
-//   guidelines:    in-block bullets without one               (a failure there)
-//   placement:     out-of-block bullets with one              (an advisory there)
-//
-// scanned per skill: SKILL.md and every references/*.md — the same file set
-// check-skill-body.mjs scans, and for the same reason. scripts/ and assets/ carry
-// payload rather than rule-bearing text.
+// guidelines.mjs counts top-level RFC-2119 bullets inside a Guidelines block.
+// both repository reports scan SKILL.md and references/*.md using that boundary.
 //
 // it lives at the repository root rather than inside a skill because it reports
 // on a tree rather than validating one, and because every script bundled in a
@@ -68,11 +54,7 @@
 //   2  bad invocation: an unknown flag, a name or path that resolves to no
 //      skill, or a selection that ends up empty
 //
-// token figures are a byte proxy, not a tokenizer count — the divisor and its
-// uncertainty are imported from token-estimate.mjs, the same module
-// check-skill-body.mjs's size advisory divides by, so the two can never report a
-// different estimate for the same file. the obligation counts are exact, and
-// they are the figure the instruction-following evidence actually concerns.
+// token-estimate.mjs supplies the byte divisor and uncertainty used by AS102.
 
 import { readdir, readFile, stat } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";

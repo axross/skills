@@ -6,10 +6,8 @@
 // toggle on any fence-looking line, so an inner ```ts block inverted the state
 // and exposed the enclosing block's content as body text.
 //
-// the rule now has a single implementation, in commonmark.mjs, which
-// tests/unit/commonmark.test.mjs covers directly. these cases stay because the
-// module being right is not the same claim as both CLIs reading it correctly:
-// each script still decides what to do with the lines it is handed.
+// the repository link checker and the protected rules parse fences independently.
+// these process cases check the behavior visible to callers of both commands.
 //
 // this repository relies on the CommonMark rule:
 // skills/code-review/references/evidence-and-reporting.md wraps a ```ts diff
@@ -32,7 +30,7 @@ import { SCRIPTS, repoPath, validator } from "../helpers/run.mjs";
 import { gate } from "../repository/gates.mjs";
 
 const checkLinks = validator(SCRIPTS.checkLinks);
-const checkSkill = validator(SCRIPTS.checkSkillReferences);
+const checkSkill = validator(SCRIPTS.skillMarkdownlint);
 
 const NESTED_FENCE_FILE = repoPath(
   "skills/code-review/references/evidence-and-reporting.md",
@@ -192,7 +190,7 @@ describe("CommonMark fence parsing", () => {
     });
   });
 
-  describe("check-skill-references.mjs", () => {
+  describe("protected routing diagnostics", () => {
     it("does not read a routing bullet nested inside a longer fence", async () => {
       const root = await tempDir();
       const dir = await writeSkill(root, "nested-fence-skill", {
@@ -213,7 +211,7 @@ describe("CommonMark fence parsing", () => {
         references: { "topic.md": "# Topic\n\nDetail.\n" },
       });
 
-      expect(checkSkill(dir)).toPassCleanly();
+      expect(checkSkill("--skill", dir, "--rule", "AS008", "--config", repoPath("markdownlint-rules.json"))).toPassCleanly();
     });
 
     it("still reads a routing bullet that follows the nested block", async () => {
@@ -239,9 +237,9 @@ describe("CommonMark fence parsing", () => {
       });
 
       expect(
-        checkSkill(dir),
+        checkSkill("--skill", dir, "--rule", "AS008", "--config", repoPath("markdownlint-rules.json")),
         "a real routing bullet must still be checked",
-      ).toReportFailure(/RFC-2119 keyword/);
+      ).toReportFailure(/error AS008 /);
     });
   });
 });

@@ -45,29 +45,34 @@ effective settings and host trust, see [Agent Sessions](./agent-sessions.md#the-
 
 ## Stop blocked completion
 
-The [Stop script](../../.claude/hooks/check.sh) checks for pending Markdown or
-JavaScript matching `.md` or `.js` in Git status and, when an upstream is
-configured, among changes from the upstream merge base to HEAD. It exits zero
-when npm is unavailable or neither source reports matching paths.
+The [Stop script](../../.claude/hooks/check.sh) checks Git status and, when
+an upstream is configured, changes from the upstream merge base to HEAD.
+Changes to `.md` or `.js` files, the protected package under
+`skills/agent-skill-authoring/scripts/markdownlint/`, `markdownlint-rules.json`
+or `.markdownlint-cli2.jsonc` trigger the check. It skips when npm is
+unavailable or neither source reports a matching path.
 
-When the check runs, it executes both commands from the repository root:
+When triggered, Stop runs these checks from the repository root:
 
 ```sh
 npm run lint
+node skills/agent-skill-authoring/scripts/markdownlint/cli.mjs \
+  --config markdownlint-rules.json \
+  --collection skills --collection .agents/skills --corpus
 node ./skills/agent-skill-authoring/scripts/check-links.mjs
 ```
 
-A failure prints the tail of their output on stderr and exits 2. Run the
-commands separately for the full findings, correct the file or its link
-destination, then rerun both. A successful check exits zero. Stop leaves
-all files as they are: a repair at completion could otherwise leave an
-already-pushed commit with the original violation.
+A failed command blocks completion with hook exit 2. Run the failing command
+separately for full diagnostics. The protected check uses the same declared
+roots, rules and corpus report as the suite. Its warning-only results allow
+completion. Stop performs read-only checks, so a finding in a pushed commit
+requires an author to correct it.
 [Claude exit-code contract](https://code.claude.com/docs/en/hooks#exit-code-2)
 
 The [hook fixtures](../../tests/repository/quality-hooks.test.mjs) exercise
 the shell commands, their selection rules and exit status. A live dispatch
 claim also needs the effective host registration and the event for that
-session. Stop checks lint and links. To establish delivery or review
+session. To establish delivery or review
 completion, use the evidence in [Development Workflow](./development-workflow.md).
 Local remote-tracking refs may be stale, and a synchronous `systemMessage`
 is displayed to the user.

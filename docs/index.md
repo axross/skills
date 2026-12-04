@@ -41,7 +41,8 @@ Normative requirements follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.
 - **Make and verify a change.** Start with [Development Setup](./operations/development-setup.md)
   for the toolchain and commands, then [Development Workflow](./operations/development-workflow.md)
   for the change loop. [GitHub Delivery](./operations/github-delivery.md) covers
-  tracking issues, pull requests and review evidence.
+  tracking issues, pull requests and review evidence. [Skill Validator Migration](./operations/skill-validator-migration.md)
+  records the structural gate cutover and where to find each former check.
 - **Start or troubleshoot an agent session.** [Agent Sessions](./operations/agent-sessions.md)
   covers provisioning, startup and telemetry. For a skipped edit repair or
   blocking Stop check, use [quality hooks](./operations/quality-hooks.md).

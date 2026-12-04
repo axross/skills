@@ -12,7 +12,7 @@ Skills authored here follow the agentskills.io format. For the host project's ac
 
 **Guidelines:**
 
-- MUST validate changes to skill frontmatter, body and reference linkage. Use the bundled CLI2 runner when adopting standard and skill-format checks. Where the project uses the three structure validators, run each one the change touches and all three when unsure. See the [audit checklist](./references/audit-checklist.md).
+- MUST validate changes to skill frontmatter, body and reference linkage. Run the bundled CLI2 checks over the affected skill or declared collections. See the [audit checklist](./references/audit-checklist.md).
 - SHOULD propose or implement a skill update when any task exposes a reusable convention, outdated guidance, a recurring review issue, or a missing project rule — skill maintenance happens when work reveals durable learning, not after every narrow fix.
 - SHOULD skip skill maintenance when the work produced no generalizable learning, and state that it was skipped, including in the skill-maintenance report where the project's skill-management practices require one.
 
@@ -125,7 +125,7 @@ See [skill-adoption-evaluation.md](./references/skill-adoption-evaluation.md) fo
 See [audit-checklist.md](./references/audit-checklist.md) for:
 
 - auditing multiple skills or reporting skill-tree quality
-- running the three bundled structure validators — `check-skill-frontmatter.mjs`, `check-skill-body.mjs`, and `check-skill-references.mjs` — and which kind of edit each one answers for
+- validating a skill collection and reporting findings, incomplete checks and editorial judgments
 - running the bundled link-freshness audit (`scripts/link-freshness/check.mjs`) on a schedule to catch a cited vendor URL that has gone 404, why only a confirmed-dead link fails it, and why a `pull_request` trigger on it is a request-forgery primitive
 - checking inventory, skill discovery, section anatomy, RFC-2119 bullets, topic-based cross-skill references, and relative links
 - auditing a changed route against a needed and a skippable case, its observed site and revision, and checking for overlap, stale assumptions or orphan references
@@ -146,7 +146,7 @@ See [markdownlint-execution.md](./references/markdownlint-execution.md) for:
 - checking YAML frontmatter, fence closure, local file boundaries, Markdown anchors and parent-to-reference links
 - applying the title, RFC and label profiles, parsed routing and example boundaries, and opt-in missing-Guidelines audit
 - distinguishing genuine advisories from loading/runtime failures and effective coverage gaps
-- extending shared rule/context execution while retaining the existing structure and network audits
+- extending shared rule/context execution and checking the reported document and rule coverage
 
 ## Interpreting Authoring Advisories
 

@@ -3,8 +3,7 @@
 Use the bundled `scripts/markdownlint/` package for actual YAML frontmatter
 checks, document anatomy, fence closure, local links and reference inventory.
 It runs AS001–AS013, [AS101–AS106 advisories](./markdownlint-advisories.md) and standard Markdown rules.
-The [audit checklist](./audit-checklist.md) covers the remaining structure
-validators, reports and network link-freshness audit.
+The [audit checklist](./audit-checklist.md) covers content review, reporting and the scheduled network link-freshness audit.
 
 ## Install the bundled package
 
@@ -13,9 +12,7 @@ supported versions, local archive installation, shipped configuration and
 commands for new or existing projects.
 
 This setup intentionally carries CLI2's complete runtime graph, including
-markdownlint's micromark parser and CLI2 configuration loaders. It is not a
-dependency-light replacement for the standard-library validators. The dependency
-choices preserve these boundaries:
+markdownlint's micromark parser and CLI2 configuration loaders. The package uses these dependencies:
 
 - CLI2 supplies the public custom-rule runner and warning-capable standard
   configuration. The older CLI2/markdownlint pair lacks this warning contract;
@@ -55,8 +52,8 @@ skill/reference kind; an unrelated file receives standard checks only.
 `--rule AS001` selects a focused custom-rule set. Both options label the run
 `partial`, never complete skill validation. `W1-full` means all selected root
 documents, mandatory AS001–AS013, advisory AS101–AS106 and configured standard checks.
-The existing structure gates still cover additional requirements. Output lists
-roots, document identities, selected rule IDs, missing-Guidelines audit status
+Source and installed collections retain separate paths and diagnostics even for
+identical files. Output lists roots, document identities, selected rule IDs, missing-Guidelines audit status
 and the aggregate exit for completed runs. Infrastructure failures emit
 diagnostics without a completion summary or `Checked` claims.
 
@@ -71,7 +68,6 @@ The supported exit contract is:
 **Guidelines:**
 
 - MUST use declared skill or collection roots for mandatory checks, not a glob whose passing subset hides a missing `SKILL.md`.
-- MUST retain the existing structure checks until the receiving project explicitly migrates their remaining responsibilities; `W1-full` alone does not satisfy them.
 - MUST treat only exit 0 as success, and retain a focused run's partial scope in reports.
 
 ## Separate standard configuration from mandatory checks
@@ -211,7 +207,7 @@ AS002 uses hyphen-delimited words, not an arbitrary title alias. Unknown words
 capitalize their first character; internal a/an/and/as/at/but/by/for/from/in/of/on/or/the/to/with
 remain lowercase, except at the start or end. Digits remain intact and `v2`
 becomes `V2`. The token map is api → API, cli → CLI, json → JSON, rfc → RFC,
-ui → UI, yaml → YAML, next → Next.js and tanstack → TanStack. The compounds
+ui → UI, yaml → YAML, github → GitHub, next → Next.js and tanstack → TanStack. The compounds
 end-to-end and high-fidelity become End-to-End and High-Fidelity. Thus
 `working-with-api-v2` becomes `Working with API V2`, and `review-of` becomes
 `Review Of`. Unknown words such as `constructor` use ordinary capitalization:
@@ -406,10 +402,6 @@ a singular label. Two quotes separated by a break still require a plural label.
 Contained breaks or code-literal breaks do not become direct examples, and the
 thematic break's routing-boundary role is unchanged.
 
-These rules do not implement advisory AS201–AS203, retire legacy CLIs or migrate
-consumer gates. Existing corpus differences are migration evidence, not automatic
-permission to rewrite sibling skills or claim semantic conformance.
-
 ## Interpret AS011–AS013
 
 The [audit checklist](./audit-checklist.md) covers local paths, targets and
@@ -418,15 +410,16 @@ the flat reference layout and leading-dot link convention.
 
 **AS011 checks file paths.** In skill and reference bodies, write a local file
 link with an explicit `./` or `../` prefix. Both the resolved path and its
-symlink target must lie inside the owning skill directory. This also applies to
-links to scripts and images used as ordinary link destinations. For a
-non-Markdown destination only the boundary is checked, so a passing link
+symlink target must lie inside the owning skill directory. This applies to both
+hyperlinks and embedded Markdown image sources. For a linked image, the checker
+examines the outer link and the image source separately. For a non-Markdown
+destination only the boundary is checked, so a passing link
 does not establish that the payload exists. URI and protocol-relative links
 are skipped. The checker uses links parsed from Markdown, including used
-reference definitions. Code, comments, HTML attributes, unused definitions
-and text in a link title do not supply file destinations.
+reference definitions for links and images. Code, comments, HTML attributes,
+unused definitions, image alt text and link titles do not supply file paths.
 
-**AS012 checks Markdown targets and fragments.** A link to a `.md` file requires
+**AS012 checks Markdown targets and fragments.** A `.md` link or image source requires
 a readable UTF-8 file with the exact directory and filename spelling. In a
 searchable directory that cannot be listed, the checker uses metadata lookups
 to verify spelling. An ambiguous spelling produces an AS012 finding.
@@ -445,7 +438,11 @@ File-qualified lookup splits the fragment and query before percent-decoding.
 Thus `./file%23one.md?raw#install` checks the heading `install` in
 `file#one.md`. Decode the path and fragment once each. Malformed UTF-8
 escapes in the path produce AS011 and those in a qualified Markdown fragment
-produce AS012. Native MD051 keeps its own comparison for bare fragments.
+produce AS012. Native MD051 keeps its own comparison for bare hyperlinks
+and reference definitions. For an inline image such as `![map](#diagram)`,
+AS012 uses the current Markdown document's heading lookup. A reference-style
+image with a bare-fragment definition leaves that check to MD051 at the
+definition line.
 
 For a file-qualified fragment, the checker uses rendered text and inline code
 in ATX and setext headings, including headings inside a list or blockquote.
@@ -457,7 +454,8 @@ headings shown in code examples do not generate slugs.
 
 **AS013 checks reference inventory.** Put each reference directly under
 `references/` and link to it from the owning `SKILL.md`. A parent can use an
-inline or reference-style link. An example in a code fence, an HTML comment
+hyperlink in inline or reference style. An embedded image alone cannot establish
+reachability; a hyperlink wrapping an image can. An example in a code fence, an HTML comment
 or an unused definition leaves the file orphaned. A real parent link with a
 bad prefix or fragment still establishes reachability. A link to a nested
 reference still produces a layout finding.

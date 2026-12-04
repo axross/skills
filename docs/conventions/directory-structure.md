@@ -100,8 +100,9 @@ context, parsed body and link analysis, protected CLI2 runner, mandatory AS001â€
 and AS101â€“AS106 advisories. Its manifest, modules and sample configurations
 travel with the skill. Follow the [consumer setup](../../skills/agent-skill-authoring/references/markdownlint-setup.md)
 to install them locally. [Protected Markdownlint Execution](../../skills/agent-skill-authoring/references/markdownlint-execution.md)
-defines the recognition profiles and scope. The workflow does not retire the existing
-structure validators or move their shared/report/network responsibilities.
+defines the recognition profiles and scope. [Development Setup](../operations/development-setup.md#commands)
+lists the repository invocation, the independent installed-copy comparison and
+the offline link check that also covers non-skill Markdown.
 
 A validator earns its place when an author cannot see the defect in the text
 being edited, for example because detection requires comparing files,

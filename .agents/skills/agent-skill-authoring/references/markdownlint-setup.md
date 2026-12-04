@@ -2,10 +2,11 @@
 
 Use the bundled `agent-skill-markdownlint` command to check standard Markdown
 and skill structure together. It runs markdownlint-cli2 with an inventory of
-the selected skills and reports which files it checked. The CLI2 workflow
-requires a local npm installation. If your project uses the three
-dependency-free Node structure validators, keep those gates until the project
-explicitly migrates their remaining responsibilities. [Protected execution scope](./markdownlint-execution.md#declare-inputs-and-scope)
+the selected skills and reports which files it checked. Install the bundled package locally in the project that receives the skill.
+When upgrading from the former frontmatter, body and reference scripts, replace
+their invocations with one protected command declaring every skill collection.
+Keep repository-wide link checks, installed-copy comparisons and scheduled
+external URL audits under their existing owners. [Protected execution scope](./markdownlint-execution.md#declare-inputs-and-scope)
 
 ## Install the bundled package
 
@@ -89,6 +90,8 @@ A skill directory under either root may be a symlink to the installed skill.
   --config .markdownlint.json
 ```
 
+Inspect the `Checked:` paths under each declared root. Identical copies produce
+separate entries, so a divergent installed copy has its own diagnostic path.
 For complete coverage every skill directory needs a readable `SKILL.md`.
 References are discovered recursively so AS013 can report a nested or orphaned
 file. Linked reference directories must resolve within the owning skill.
@@ -101,7 +104,9 @@ file. Linked reference directories must resolve within the owning skill.
 ```
 
 Each complete collection gets a `Corpus:` record with its parents and mean
-description size. An incomplete measurement exits 2. See the
+description size. A missing or invalid description produces an AS001 finding and
+a measurement failure. The command exits 2 and omits the completion summary
+and `Checked:` lines. See the
 [collection measurements](./markdownlint-advisories.md#measure-a-collection).
 
 ## Audit missing Guidelines labels

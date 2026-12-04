@@ -2,6 +2,8 @@ import { basename } from "node:path";
 
 import { isAlias, isMap, isScalar, LineCounter, parseDocument } from "yaml";
 
+const DESCRIPTION_MAX_BYTES = 1024;
+
 /** validate actual YAML and required discovery scalars without expanding alias graphs. */
 export function readFrontmatter(document, onError = () => {}) {
   const fields = {};
@@ -45,7 +47,7 @@ export function readFrontmatter(document, onError = () => {}) {
       report(`${key}: block and multiline scalars are not supported`, offset);
       continue;
     }
-    if (value.type === "PLAIN" && value.comment) {
+    if (value.type === "PLAIN" && value.srcToken.end?.find(token => token.type !== "space")?.type === "comment") {
       report(`${key}: inline comment truncates a plain scalar; quote the value`, offset);
       continue;
     }
@@ -54,8 +56,8 @@ export function readFrontmatter(document, onError = () => {}) {
       if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(value.value)) report("name: must be kebab-case", offset);
       if (value.value.length > 64) report("name: exceeds 64 characters", offset);
       if (value.value !== basename(document.skillDir)) report(`name: does not match directory ${basename(document.skillDir)}`, offset);
-    } else if (Buffer.byteLength(value.value, "utf8") > 1024) {
-      report("description: exceeds 1,024 decoded UTF-8 bytes", offset);
+    } else if (Buffer.byteLength(value.value, "utf8") > DESCRIPTION_MAX_BYTES) {
+      report(`description: exceeds ${DESCRIPTION_MAX_BYTES.toLocaleString("en-US")} decoded UTF-8 bytes`, offset);
     }
     fields[key] = { value: value.value, lineNumber: lineCounter.linePos(offset).line + 1, valid: errorCount === errorsBefore };
   }
