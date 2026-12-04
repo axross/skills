@@ -1,6 +1,6 @@
 # Plan Document Template
 
-Apply this reference as the starting skeleton for a product requirement document — the structure a spec or tracking-issue plan follows. It is self-contained: copy the skeleton, fill each slot per the sibling references, and delete the annotations (the italic notes) before publishing. Required sections appear in every document; a conditional section is omitted only with a one-line stated reason, never silently.
+Use this skeleton to draft or review a complete PRD or tracking-issue plan. Each section is required unless its annotation marks it conditional. For an omitted conditional section, give a one-line reason.
 
 **Guidelines:**
 

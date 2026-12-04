@@ -6,17 +6,7 @@ user-invocable: false
 
 # Product Requirement Document Authoring
 
-Use the references that match the sections or decisions in your task. For a complete document, use the following section order and nesting. Include every required section and give a one-line reason for each conditional section you omit.
-
-1. **Summary** _(required)_ — one standalone paragraph.
-2. **Todo** _(required)_ — a static, actionable list of the deliverables or change surfaces.
-3. **Background** _(required)_ — with an **Assumptions** subsection.
-4. **Goals and Non-goals** _(required)_ — one section, standardly a flat list whose opening verbs distinguish intended outcomes from deliberate exclusions.
-5. **Functional requirements** _(conditional)_ — with **UI design** _(conditional)_ and **System design** _(conditional, carrying **Alternatives considered** when a plausible competing approach exists)_ nested under it.
-6. **Non-functional requirements** _(conditional)_.
-7. **Acceptance criteria** _(required)_.
-8. **Verification strategy** _(required)_.
-9. **Open questions** _(required, may be "None")_.
+Choose the reference for the section or decision in your task. For a complete PRD or tracking-issue plan, start with the [plan document template](#plan-document-template).
 
 Design sections describe hierarchy, interaction states, accessibility and responsive intent for a UI, or data flow and shared-state ownership for a system. Verification strategy names coverage and checks. Follow the project's UI conventions for component structure, styling and markup, its architecture conventions for wiring and module placement, and its testing conventions for test names, structure, fixtures and locators.
 

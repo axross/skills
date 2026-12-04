@@ -8,7 +8,7 @@ A reviewer can check a criterion by observing the result under a stated precondi
 
 **Worked example:**
 
-- **Background.** A reader who finishes an article has to return to the article list to find related reading.
+- **Background.** A reader who finishes an article has to scan a long list of related articles to choose what to read next.
 - **Scope.** Limit the requirement to how many related articles appear at the end of the article. Leave their selection and order unspecified.
 - **Functional requirement.** A reader who reaches the end of an article sees up to three related articles.
 - **Acceptance criterion.** Given an article with four related articles available, when a reader reaches its end, at most three related articles are shown.
@@ -27,7 +27,7 @@ A reviewer can count the articles on the page. Three meet the upper bound and fo
 
 **Guidelines:**
 
-- MUST replace vague judgments with a checkable value or state, applying [Concrete, Checkable Language](./problem-and-scope.md#concrete-checkable-language).
+- MUST apply [Concrete, Checkable Language](./problem-and-scope.md#concrete-checkable-language) to each criterion.
 - SHOULD prefer a concrete number or threshold over a relative claim ("under 3 seconds" rather than "fast").
 
 ## Coverage: Happy Path, Edge Cases, Non-Effects
