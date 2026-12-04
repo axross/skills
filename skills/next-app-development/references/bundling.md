@@ -6,11 +6,10 @@ Apply this reference when a client bundle grows unexpectedly, a server package b
 
 `"use client"` marks an **entry point**, not a single component. Every module that file imports — and everything those import — joins the client graph. One directive on a component that imports a utility that imports a date library ships the date library.
 
-This is the mechanism behind almost every surprise in this reference.
+[Component Boundaries](./component-boundaries.md#choose-the-boundary) covers choosing the entry point when only one part of a page needs interaction.
 
 **Guidelines:**
 
-- MUST place `"use client"` at the interactive leaf, not at a page or layout that contains one.
 - MUST trace what a newly-marked client file imports transitively before accepting the directive; the import list is the bundle.
 - SHOULD split a mixed module — half browser logic, half shared helpers — so the client entry point pulls in only the browser half.
 

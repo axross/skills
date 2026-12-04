@@ -84,7 +84,7 @@ Whatever a server function returns crosses to the client, so an error object ret
 - MUST return only serializable, non-sensitive values; the return value crosses to the client.
 - MUST NOT return a raw error object or a stack trace; map failures to a controlled shape the UI can render.
 - MUST call `redirect()` **outside** a `try`/`catch`, or rethrow with `unstable_rethrow`. `redirect()` works by throwing a control-flow error, and a surrounding `catch` swallows it — the navigation silently does not happen.
-- SHOULD invalidate the cache entries the write affects before returning; see the caching reference for which API to use.
+- MUST account for server-cached reads affected by the write. [Caching](./caching.md#choose-what-to-refresh-after-a-write) covers which entries to invalidate and when.
 
 ## Encryption, Origins, and Render-Time Writes
 

@@ -105,46 +105,35 @@ That last part is where cardinality explodes. A cached helper defined inside a c
 - MUST keep arguments serializable: primitives, plain objects, arrays, dates, maps, sets, typed arrays. Class instances, functions, symbols, and `URL` instances are not.
 - MAY pass non-serializable values through as `children` or slot props, as long as the cached body never reads them.
 
-## Tagging and Invalidating
+## Choose What to Refresh After a Write
 
-`cacheTag()` labels an entry so it can be invalidated by name later. Three APIs then act on tags, and they are not interchangeable:
+A tag names cached data wherever it is used. A path names a page, layout, or Route Handler. A router refresh requests a new view and can return the same server-cached data. Choose by the result the caller needs.
 
-| API                           | Semantics                                                  | Callable from                    |
-| ----------------------------- | ---------------------------------------------------------- | -------------------------------- |
-| `revalidateTag(tag, profile)` | Marks stale; serves stale while revalidating in background | Server functions, route handlers |
-| `updateTag(tag)`              | Expires and refreshes immediately — read-your-writes       | Server functions only            |
-| `refresh()`                   | Refreshes the client router                                | Server functions only            |
+| Result needed                                            | Caller                         | Operation and effect                                                                                                                                                     |
+| -------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Writer sees their own change                             | Server Action only             | `updateTag(tag)` immediately expires tagged entries. The next read waits for fresh data.                                                                                 |
+| Stale tagged data is acceptable                          | Server Action or Route Handler | `revalidateTag(tag, "max")` marks the tag stale. The next visit can serve stale data while it revalidates in the background.                                             |
+| A webhook requires immediate tag expiry                  | Route Handler                  | `revalidateTag(tag, { expire: 0 })` expires the entry. The next read waits for fresh data.                                                                               |
+| Refresh data at a specific path                          | Server Action or Route Handler | `revalidatePath(path)` updates the affected view in an action if it is open. A handler marks the path for its next visit. Other paths sharing the data can remain stale. |
+| Refresh the router, keep server-cached data              | Server Action only             | `refresh()` from `next/cache` refreshes the client router.                                                                                                               |
+| Request the current route again, keep server-cached data | Client Component               | `router.refresh()` from the router returned by `useRouter()`. [Navigation](./navigation.md#imperative-navigation) covers calling it from the client.                     |
 
-`revalidateTag` **requires** a second argument in v16 naming a cache-life profile; `'max'` is the recommended value. The single-argument form is deprecated and produces a TypeScript error.
-
-**Guidelines:**
-
-- MUST pass the profile argument to `revalidateTag`; the one-argument form is deprecated.
-- MUST use `updateTag` when the user who performed the write must immediately see their own change; `revalidateTag` shows them stale data on the next read.
-- SHOULD use `revalidateTag(tag, 'max')` for content where a delay is acceptable — published articles, catalogues, documentation.
-- MAY pass `{ expire: 0 }` to `revalidateTag` from a route handler when an external system requires immediate expiry and `updateTag` is unavailable there.
-- SHOULD tag entries by the entity they contain (`article-${id}`), so a write invalidates exactly what it changed.
-- MUST keep a tag within 256 characters, and treat it as case-sensitive.
-
-## Path-Based Invalidation
-
-`revalidatePath` invalidates by route path rather than by tag. It is blunter — it invalidates the page or layout at that path — and it takes a value that must never come from the caller.
+Verified against Next.js 16.2.0: [updateTag](https://github.com/vercel/next.js/blob/v16.2.0/docs/01-app/03-api-reference/04-functions/updateTag.mdx), [revalidateTag](https://github.com/vercel/next.js/blob/v16.2.0/docs/01-app/03-api-reference/04-functions/revalidateTag.mdx), [revalidatePath](https://github.com/vercel/next.js/blob/v16.2.0/docs/01-app/03-api-reference/04-functions/revalidatePath.mdx), [refresh](https://github.com/vercel/next.js/blob/v16.2.0/docs/01-app/03-api-reference/04-functions/refresh.mdx), and [useRouter](https://github.com/vercel/next.js/blob/v16.2.0/docs/01-app/03-api-reference/04-functions/use-router.mdx).
 
 **Guidelines:**
 
-- SHOULD prefer tag-based invalidation; a tag names the data, a path names a page that happens to show it.
-- MUST NOT build a `revalidatePath` argument from user input; a caller-controlled path lets anyone invalidate arbitrary routes, which is a cache-eviction denial-of-service surface.
-- MUST pass the correct type when invalidating a layout path rather than a page path; the wrong one silently invalidates nothing.
+- MUST pass a cache-life profile or expiry object to `revalidateTag`. The one-argument form is deprecated and fails TypeScript checking.
+- SHOULD prefer a tag for data invalidation so every route sharing that data is covered. Use `cacheTag()` at the read and keep each case-sensitive tag within 256 characters.
+- MUST keep the path passed to `revalidatePath` under server control. Never build it from caller input, which could invalidate arbitrary routes. For a single URL, omit the type. For a dynamic route pattern, pass `"page"` for matching pages or `"layout"` to include the layout and its descendants.
 
 ## Wire Invalidation to the Write
 
-A cache with no invalidation is a bug with a delay on it. The invalidation belongs in the same function as the write, not in a separate cleanup path someone must remember to call.
+Publishing an article can change its detail view, its list, and its feed. Invalidating just the article leaves the other tagged entries stale. [Mutations](./mutations.md) covers implementing the write itself.
 
 **Guidelines:**
 
-- MUST invalidate the tags a mutation affects inside the server function that performs it, before it returns.
-- MUST invalidate every entry a write affects, not only the most obvious one — a published article usually invalidates the article, its list, and its feed.
-- SHOULD colocate the tag name with the read that sets it, so the write and the read cannot drift apart.
+- MUST invalidate every affected tag or path after the write succeeds and before its Server Action or Route Handler returns.
+- SHOULD tag entries by the entity or collection they contain (for example, `article-${id}` or `articles`). Keep tag names with the reads that set them so writers can reuse them.
 
 ## Limitations
 
@@ -165,4 +154,4 @@ The directive does not mean the same thing everywhere it runs. A cache that hits
 - `revalidateTag` called with one argument — **Critical**; it is deprecated and type-errors, failing the build gate.
 - `revalidatePath` called with a value derived from user input — **Critical**.
 - A cached function defined inside a component, capturing its props — **Major**; cardinality explodes and the cache stops hitting.
-- `updateTag` expected where `revalidateTag` was used after a user's own write — **Major**; the user sees stale data immediately after acting.
+- Stale-while-revalidate or a router-only refresh used when a tagged read must show the writer’s change immediately — **Major**.
