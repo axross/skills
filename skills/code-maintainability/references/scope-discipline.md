@@ -33,7 +33,7 @@ Suppose a quote and its invoice both cap a discount at the same contractual limi
 - MUST NOT couple blocks whose similarity is coincidental and whose concerns differ.
 - SHOULD apply the rule of three when judging repetition by count alone. The third occurrence signals a duplication smell. A second occurrence alone does not.
 
-For a proposed extraction, use the [cohesion test](./abstraction-boundaries.md#cohesion) to state what the cases have in common. If the extraction adds or moves a shared module, check its [directory tier](./naming-and-organization.md#directory-tier) and [cross-tier imports](./abstraction-boundaries.md#cross-tier-imports).
+When the blocks implement the same concern, use the [cohesion test](./abstraction-boundaries.md#cohesion) to state what the proposed abstraction's cases have in common. If the extraction adds or moves a shared module, check its [directory tier](./naming-and-organization.md#directory-tier) and [cross-tier imports](./abstraction-boundaries.md#cross-tier-imports).
 
 ## KISS
 
