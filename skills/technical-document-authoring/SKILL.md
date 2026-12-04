@@ -65,4 +65,4 @@ See [voice-tone-and-maintenance.md](./references/voice-tone-and-maintenance.md) 
 - Setting a document's tone, revising text that blames the reader, or choosing inclusive wording, dates, and units for an international audience
 - Checking general English against the CEFR C1 vocabulary ceiling or deciding whether a technical term is exempt
 - Checking document accessibility, including image descriptions, color cues, headings, link text, and code-block languages
-- Preparing a draft for publication or deciding who will verify, update, or retire a published document
+- Preparing a draft for publication, deciding which copy of a repeated instruction is authoritative, or assigning someone to verify, update, or retire a document

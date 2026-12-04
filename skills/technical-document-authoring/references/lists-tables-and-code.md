@@ -41,7 +41,7 @@ Give the reader a way to tell whether to continue or take another action.
 
 **Good Example:**
 
-> To check that Python 3 is available for the [service URL example](#code-examples):
+> Check that Python 3 is available before running the [service URL example](#code-examples):
 >
 > 1. Open a terminal.
 > 2. Run `python3 --version`. The output should start with `Python 3.`
@@ -93,7 +93,7 @@ Tables earn their cost when the comparison axis is real and every column holds a
 
 ## Code Examples
 
-Include the input and the call that produces the result. Readers can then try the example and compare their output.
+For a runnable example, include the input and the call that produces the result. Readers can then try the example and compare their output.
 
 **Good Example:**
 
