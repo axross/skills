@@ -14,7 +14,7 @@
     "amplitude-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "f9fd239c444f934fbd8d7507721b81426ecf15091dcff9a4533b7175ad51cdfe"
+      "computedHash": "a48f85ebd675a2318e73addc40b78c1d2f2c514893138b277e4ab4da9bfc4697"
     },
     "application-security": {
       "source": "./skills",
