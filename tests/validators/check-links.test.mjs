@@ -90,11 +90,27 @@ describe("check-links.mjs", () => {
     });
 
     it.each([
+      ["nested Setext heading", ["- parent", "  - before ``", "    ===", "    [real](./missing.md) ``"]],
+      ["email autolink", ["<foo``@example.com>", "[real](./missing.md) ``"]],
+    ])("checks the following link for %s", async (name, lines) => {
+      const root = await tempDir();
+      await writeFileIn(root, "source.md", lines.join(eol));
+      expect(checkLinks(root)).toReportFailure(/source\.md -> \.\/missing\.md/);
+
+      await writeFileIn(root, "missing.md", "");
+      const result = checkLinks(root);
+      expect(result).toPassCleanly();
+      expect(result.stdout).toMatch(/links OK \(1 links across 2 Markdown files/);
+    });
+
+    it.each([
       ["multiline example", ["before ``", "[fake](./missing.md)", "`` after"], 0, /links OK \(0 links/],
       ["quoted opener", ["before ``", "literal <!--", "`` after", "", "[real](./missing.md)", "-->"], 1, /source\.md -> \.\/missing\.md/],
       ["unmatched opener", ["before ``", "[real](./missing.md)", "` after"], 1, /source\.md -> \.\/missing\.md/],
       ["paragraph boundary", ["before ``", "", "[real](./missing.md)", "`` after"], 1, /source\.md -> \.\/missing\.md/],
       ["heading boundary", ["before ``", "## Next", "[real](./missing.md)", "`` after"], 1, /source\.md -> \.\/missing\.md/],
+      ["under-indented Setext marker", ["- parent", "  - before ``", "  ===", "    [fake](./missing.md) ``"], 0, /links OK \(0 links/],
+      ["over-indented Setext marker", ["- parent", "  - before ``", "        ===", "    [fake](./missing.md) ``"], 0, /links OK \(0 links/],
       ["list boundary", ["- before ``", "- [real](./missing.md)", "  `` after"], 1, /source\.md -> \.\/missing\.md/],
       ["fence boundary", ["before ``", "~~~", "hidden", "~~~", "[real](./missing.md)", "`` after"], 1, /source\.md -> \.\/missing\.md/],
       ["closed HTML boundary", ["<script>``</script>", "[real](./missing.md) ``"], 1, /source\.md -> \.\/missing\.md/],
@@ -114,6 +130,8 @@ describe("check-links.mjs", () => {
       ["single link title", ["[first](https://example.com/a 'title ``')", "[real](./missing.md) ``"], 1, /BROKEN LINKS \(1\)/],
       ["multiline link title", ['[first](https://example.com/a "title ``', 'continued")', "[real](./missing.md) ``"], 1, /BROKEN LINKS \(1\)/],
       ["URI autolink", ["<https://example.com/a``>", "[real](./missing.md) ``"], 1, /BROKEN LINKS \(1\)/],
+      ["invalid email domain", ["<foo``@-example.com>", "[fake](./missing.md) ``"], 0, /links OK \(0 links/],
+      ["unclosed email autolink", ["<foo``@example.com", "[fake](./missing.md) ``"], 0, /links OK \(0 links/],
       ["code opener in label", ["[first``](https://example.com/a)", "[fake](./missing.md) ``"], 0, /links OK \(0 links/],
       ["invalid link destination", ["[first](https://example.com/a(``)", "[fake](./missing.md) ``"], 0, /links OK \(0 links/],
       ["earlier code before link", ["before ``", "[first](https://example.com/a``)", "[real](./missing.md)"], 1, /BROKEN LINKS \(1\)/],

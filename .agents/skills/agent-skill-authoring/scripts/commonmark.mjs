@@ -176,10 +176,13 @@ export function unterminatedFenceLine(body) {
 const CODE_SPAN_RE = /(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/;
 const ESCAPE_RE = /\\[!-/:-@\[-`{-~]/;
 const RAW_HTML_RE = /<(?:[A-Za-z][A-Za-z0-9-]*(?:(?:[ \t]+(?:\n[ \t]*)?|\n[ \t]*)[A-Za-z_:][A-Za-z0-9_.:-]*(?:[ \t]*(?:\n[ \t]*)?=[ \t]*(?:\n[ \t]*)?(?:[^ \t\n\r"'=<>`]+|'[^']*'|"[^"]*"))?)*[ \t]*(?:\n[ \t]*)?\/?>|\/[A-Za-z][A-Za-z0-9-]*[ \t]*(?:\n[ \t]*)?>|!--(?:>|->|[\s\S]*?-->)|\?[\s\S]*?\?>|![A-Za-z][^>]*>|!\[CDATA\[[\s\S]*?\]\]>)/;
-const AUTOLINK_RE = /<[A-Za-z][A-Za-z0-9+.-]{1,31}:[^<>\x00-\x20]*>/;
+const URI_AUTOLINK_RE = /<[A-Za-z][A-Za-z0-9+.-]{1,31}:[^<>\x00-\x20]*>/;
+const DOMAIN_LABEL = /[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?/;
+const EMAIL_LOCAL_PART = /[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+/;
+const EMAIL_AUTOLINK_RE = new RegExp(`<${EMAIL_LOCAL_PART.source}@${DOMAIN_LABEL.source}(?:\\.${DOMAIN_LABEL.source})*>`);
 const LINK_TITLE_RE = /(?:"(?:\\[^\n]|[^"\\])*"|'(?:\\[^\n]|[^'\\])*'|\((?:\\[^\n]|[^()\\])*\))/;
 const LINK_SPACE_RE = /^[ \t]*(?:\n[ \t]*)?/;
-const INLINE_TOKEN_RE = new RegExp([ESCAPE_RE.source, CODE_SPAN_RE.source, RAW_HTML_RE.source, AUTOLINK_RE.source, "`+", "\\[|\\]"].join("|"), "g");
+const INLINE_TOKEN_RE = new RegExp([ESCAPE_RE.source, CODE_SPAN_RE.source, RAW_HTML_RE.source, URI_AUTOLINK_RE.source, EMAIL_AUTOLINK_RE.source, "`+", "\\[|\\]"].join("|"), "g");
 
 /** validated destination length, or -1; inline tails end at an unmatched ')'. */
 function linkDestinationLength(source, inline = false) {
@@ -417,7 +420,8 @@ export function extractProse(body, { preserveFenceBoundaries = false } = {}) {
     }
     const heading = /^[ \t]*#{1,6}(?:[ \t]|$)/.test(content) && startsBlock(content, listIndent);
     const thematic = isThematicBreak(content, listIndent);
-    const setext = paragraph.length > 0 && /^ {0,3}(?:=+|-+)[ \t]*$/.test(content);
+    const setext = paragraph.length > 0 && itemIndent >= listIndent && itemIndent <= listIndent + 3 &&
+      /^[ \t]*(?:=+|-+)[ \t]*$/.test(content);
     if (fence || content.trim() === "" || (previous && line !== previous.line + 1) || boundary || thematic || setext) flush();
     if (fence) continue;
     if (content.trim() === "") {

@@ -38,6 +38,7 @@ const routingBoundaries = [
   ["malformed ordered lookalike", ["1.No marker"], true],
   ["overlong ordered lookalike", ["0000000001. No marker"], true],
   ["paragraph after empty contained quote", ["  >", "independent"], false],
+  ["paragraph after quoted HTML child", ["  > <div>", "independent"], false],
   ["paragraph after empty contained list", ["", "  +", "independent"], false],
   ["paragraph after empty contained dash list", ["", "  -", "independent"], false],
   ["paragraph after contained declaration", ["  <!DOCTYPE html>", "independent"], false],
@@ -48,6 +49,10 @@ const routingBoundaries = [
   ["paragraph after separated contained HTML", ["  <div>", "  raw", "  </div>", "", "independent"], false],
   ["paragraph exits unterminated contained HTML", ["  <div>", "independent"], false],
   ["paragraph exits unterminated contained raw HTML", ["  <script>", "independent"], false],
+  ["paragraph after a contained custom opening tag", ["", "  <custom>", "independent"], false],
+  ["paragraph after a contained custom closing tag", ["", "  </custom>", "independent"], false],
+  ["custom opening tag in an open paragraph", ["  <custom>", "continued"], true],
+  ["custom closing tag in an open paragraph", ["  </custom>", "continued"], true],
   ["paragraph remains within unterminated HTML", ["  <div>", "  nested"], true],
   ["paragraph after indented code", ["", "      example", "independent"], false],
   ["paragraph after tab-indented code", ["", "  \t  example", "independent"], false],
@@ -100,6 +105,8 @@ const routingBoundaries = [
   ["matched inline example", ["", "``x``"], false],
   ["different-length run inside code", ["", "``x`y``"], false],
   ["independent heading", [" ## Independent"], false],
+  ["invisible reference definition", ["", "[label]: https://example.com"], true],
+  ["invalid reference definition", ["", "[label]: two unquoted words"], false],
 ];
 
 const linkBoundaries = [
