@@ -114,7 +114,7 @@
     "software-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "9b2ad3446b75c8ce8eaf95b1b778065d2565d6b367fee1a4a20262a5da7823f5"
+      "computedHash": "fbedbca5ba1f9b1b8a211593b49926f899535be82f84127f3f9f588926e294af"
     },
     "tanstack-query-development": {
       "source": "./skills",

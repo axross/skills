@@ -1,12 +1,12 @@
 ---
 name: software-instrumentation
-description: Choosing what an application should record about an operation, independent of the SDK. When it fails, use logs to reconstruct progress, metrics to monitor failure rates, and error handling and tracking to decide whether to report an incident. Use the installed vendor's guidance for package selection, collection options, source maps and build-time tokens. Covers log levels, catch blocks, error boundaries, breadcrumbs, trace sampling, product events, identity and consent.
+description: Choosing what an application should record about an operation, independent of the SDK. When it fails, use logs to reconstruct progress, metrics to monitor failure rates, and error handling and tracking to decide whether to report an incident. Use the installed vendor's guidance for package selection, collection options, source maps and build-time tokens. Covers log levels, metric label cardinality, exception capture and error boundaries, breadcrumbs, trace sampling, event naming, user identification, reset on logout and cookie consent.
 user-invocable: false
 ---
 
 # Software Instrumentation
 
-Map the examples to the project's structured logger, metrics wrapper, error tracker or analytics tool. The installed vendor's guidance covers SDK configuration.
+When adding or reviewing instrumentation, choose the signals that answer your production question. Map the examples to the project's tools and use the installed vendor's guidance for SDK configuration.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
@@ -18,7 +18,7 @@ One failed write can raise several production questions. Follow each question th
 flowchart TD
   Q{What do you need to know?} --> L[How far did the operation get, or why was a record skipped?]
   L --> LS[Structured milestones or a recoverable warning - Logging]
-  Q --> M[Which rate or latency does a dashboard or alert watch?]
+  Q --> M[Which system-health measure does a dashboard or alert watch?]
   M --> MS[Failure rate and other aggregates - Metrics]
   Q --> I[Does this unexpected failure warrant investigation?]
   I --> IS[Dedicated tracker - Error Tracking, Collection Contract]
