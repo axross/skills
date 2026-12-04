@@ -14,7 +14,8 @@
   },
   "files": [
     "*.mjs",
-    "package.json"
+    "package.json",
+    "examples/"
   ],
   "engines": {
     "node": ">=22"

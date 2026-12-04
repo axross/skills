@@ -23,7 +23,15 @@ A useful audit moves from inventory to mechanics to judgment. Mechanical checks 
 
 ## Runnable Structure Validator
 
-Mechanical structure checks should be automated so an audit spends its judgment on content, not on eyeballing frontmatter. This skill bundles three dependency-light Node validators (standard library only), each answering for one kind of edit: `scripts/check-skill-frontmatter.mjs` for the discovery contract, `scripts/check-skill-body.mjs` for the document-body rules, and `scripts/check-skill-references.mjs` for the wiring between a `SKILL.md` and its `references/`. There is deliberately no run-all command — an author who changed one reference file should not have to read findings about frontmatter — so an audit runs the ones its change touched, or all three.
+For new projects, use the [CLI2 setup](./markdownlint-setup.md) to run standard
+Markdown checks and skill-format rules over the declared roots. The protected
+runner reports standard and mandatory errors, advisory findings and incomplete
+checks separately. External link freshness and content review have their own
+steps below.
+
+Projects migrating from the three dependency-free Node validators can keep
+their existing gates alongside CLI2. The three scripts can also be run
+individually for frontmatter, body and reference edits.
 
 **Example:**
 
@@ -88,7 +96,12 @@ It exits 0 when no link was confirmed dead, 1 when one was, and 2 on a bad invoc
 
 ## Structural Checks
 
-Structural checks should be repeatable. The bundled validator above automates the frontmatter, naming, reference-linkage, routing-keyword, section-intro, guideline-bullet, link-scope, and anchor checks, and `check-links.mjs` resolves every relative link. Run both first, then use the list below for what they still cannot decide — whether frontmatter is valid YAML beyond the minimal `key: value` subset the validator parses, whether host extensions match the applicable project policy, whether a routing section uses the expected heading-and-`See` shape at all, whether a section that states rules carries a `**Guidelines:**` block, whether a nested bullet is really a rule in disguise, whether an in-skill cross-reference is topic-based rather than merely well-formed, and whether a stale plain label outside the three the `labels:` advisory matches has crept in — and when auditing by hand. All checks should ignore fenced code blocks so embedded examples do not create false positives.
+The protected runner parses YAML and checks document anatomy, recognized
+reference routes, local targets and anchors. Use the [rule coverage details](./markdownlint-execution.md)
+to interpret a finding. Reviewers still decide whether host extensions match
+project policy, whether a handoff sends an author to the right topic, whether
+an unlabelled or nested bullet states a rule, and whether an example teaches
+the point. The checklist also applies when reviewing by hand.
 
 **Example:**
 

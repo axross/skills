@@ -55,10 +55,10 @@ different error distribution.
 ## Measure a collection
 
 Pass repeatable collection roots and opt in to the report. From a project
-with the [bundled package installed](./markdownlint-execution.md#install-the-bundled-package):
+with the [package and sample configuration installed](./markdownlint-setup.md):
 
 ```bash
-node node_modules/agent-skill-markdownlint/cli.mjs --collection ./skills --corpus
+./node_modules/.bin/agent-skill-markdownlint --collection skills --corpus --config .markdownlint.json
 ```
 
 The equivalent JavaScript option is `corpus: true`:
