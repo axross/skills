@@ -64,8 +64,8 @@ See [logic-extraction.md](./references/logic-extraction.md) for:
 
 - keeping data fetching and persistence out of a component body
 - reserving effects for synchronizing with something outside React, and what each misuse should have been instead
-- choosing a helper for shared computation, a hook for shared state or effects, or a module-scope function for one caller's pure logic
-- deciding when a single component's effect has enough setup and cleanup to earn a named hook
+- choosing a helper for shared pure computation, a hook for reused logic that uses React state or effects, or a module-scope function for one caller's pure logic
+- extracting a single component's effect into a named hook when its setup and cleanup exceed a few lines
 - leaving a single-use presentational fragment unexported beside its only caller, and when an exclusive child may sit in a sibling file instead
 - splitting a component across platform-forked files without duplicating its prop contract
 
