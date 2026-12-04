@@ -116,6 +116,8 @@ Reviewers allocate scrutiny by risk. A description that flags the dangerous part
 
 A plan often tells the author to explain a choice in the description precisely because the diff makes that choice look like a mistake. The instruction is defensive: it exists so a reviewer does not report a deliberate choice as an oversight. Written with its polarity inverted it does the opposite — it hands a question the author already settled with a stakeholder to a reviewer who was never in that conversation, in a venue that stakeholder is not necessarily watching. The two phrasings read almost alike and behave very differently.
 
+Recording a decision as settled does not place it beyond review. It states what objecting is up against, so an objection arrives as new information rather than as a re-run of a conversation that already happened.
+
 **Bad Example:**
 
 > This sits outside our usual standard. If the reasoning does not hold up, it should go.
@@ -123,8 +125,6 @@ A plan often tells the author to explain a choice in the description precisely b
 **Good Example:**
 
 > This sits outside our usual standard, and it was settled with the maintainer while planning rather than left there by oversight. Overturning it wants a new argument, not a restatement of the standard it is already known to sit outside.
-
-Recording a decision as settled does not place it beyond review. It states what objecting is up against, so an objection arrives as new information rather than as a re-run of a conversation that already happened.
 
 **Guidelines:**
 

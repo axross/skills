@@ -13,9 +13,7 @@
 // numbers the tracking issue records, and a silent drift in them is exactly what
 // a reader of this report would want to be told about.
 //
-// the definition itself is tested in tests/unit/guidelines.test.mjs. what this
-// file adds is the claim that the reporter and check-skill-body.mjs read that shared
-// definition consistently — see the partition case.
+// the final fixtures compare the report and protected rules on the same text.
 
 import { access, readdir } from "node:fs/promises";
 
@@ -26,7 +24,7 @@ import { tempDir, writeSkill } from "../helpers/fixtures.mjs";
 import { repoPath, SCRIPTS, validator } from "../helpers/run.mjs";
 
 const report = validator(SCRIPTS.reportObligationBurden);
-const checkSkill = validator(SCRIPTS.checkSkillBody);
+const checkSkill = validator(SCRIPTS.skillMarkdownlint);
 
 /** the always-on set, mirroring the script's own MANDATED_SKILLS. */
 const MANDATED_SKILLS = [
@@ -767,14 +765,10 @@ describe("report-obligation-burden.mjs", () => {
     });
   });
 
-  describe("agreement with check-skill-body.mjs", () => {
+  describe("obligations and protected rule diagnostics", () => {
     it("partitions the same bullets the structure validator does", async () => {
-      // three readings of one definition, over a fixture built so each lands:
-      //   2 in-block bullets with a keyword     → obligations
-      //   1 in-block bullet without one         → a `guidelines:` failure
-      //   1 out-of-block bullet with a keyword  → a `placement:` warning
-      // If the reporter and the validator ever disagreed about where a block
-      // starts or ends, these three counts would stop adding up.
+      // compare the reporter’s obligation count with AS005 and AS103 on
+      // one block containing two obligations and a bullet without a keyword.
       const root = await tempDir();
       await writeSkill(root, "alpha-skill", {
         body: [
@@ -797,23 +791,23 @@ describe("report-obligation-burden.mjs", () => {
       const dir = `${root}/alpha-skill`;
 
       const reported = totalsOf(report(dir).stdout);
-      const structure = checkSkill(dir);
+      const structure = checkSkill("--skill", dir, "--config", repoPath("markdownlint-rules.json"), "--rule", "AS005", "--rule", "AS103");
 
-      const guidelineFailures = (structure.output.match(/^\s*- guidelines: /gm) ?? []).length;
-      const placementWarnings = (structure.output.match(/- placement: /g) ?? []).length;
+      const guidelineFailures = (structure.stdout.match(/ error AS005 /g) ?? []).length;
+      const placementWarnings = (structure.stdout.match(/ warning AS103 RFC-keyword list outside/g) ?? []).length;
 
+      expect(structure.code).toBe(1);
       expect.soft(reported.floorObligations).toBe(2);
       expect.soft(guidelineFailures).toBe(1);
       expect.soft(placementWarnings).toBe(1);
       // the partition: every in-block bullet is either an obligation or a
-      // `guidelines:` failure, and nothing is both.
+      // missing-keyword failure.
       expect(reported.floorObligations + guidelineFailures).toBe(3);
     });
 
     it("agrees with the structure validator across a fence", async () => {
-      // the edge the shared boundary exists for: a fenced block is continuation,
-      // so a rule after it is still in the block — and an example inside it is
-      // not a rule at all. both readers must see that identically.
+      // the reporting scanner carries the block across a fence. compare its
+      // count with the protected parser’s placement diagnostic on the same text.
       const root = await tempDir();
       await writeSkill(root, "alpha-skill", {
         body: [
@@ -838,9 +832,10 @@ describe("report-obligation-burden.mjs", () => {
       const dir = `${root}/alpha-skill`;
 
       expect(totalsOf(report(dir).stdout).floorObligations).toBe(2);
-      // still inside the block after the fence, so no bullet is misread as a
-      // stray keyword bullet outside one.
-      expect(checkSkill(dir).output).not.toMatch(/placement:/);
+      const structure = checkSkill("--skill", dir, "--config", repoPath("markdownlint-rules.json"), "--rule", "AS005", "--rule", "AS103");
+      expect(structure).toPassCleanly();
+      expect(structure.stdout).toContain("partial:");
+      expect(structure.stdout).not.toContain("warning AS103 RFC-keyword list outside");
     });
   });
 });

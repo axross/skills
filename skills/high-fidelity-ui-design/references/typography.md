@@ -43,14 +43,6 @@ Correct shaping does not establish correct language-specific forms: [CSS Fonts' 
 
 Judge text and roles against the same already-resolved effective language the app uses for translations, even when device language differs. For preference initialization, ordering, or late-completion verification, consult the project's component/app-state language-preference practices where present. Without that optional capability, the host application still resolves preference state before supplying this input; typography does not define the precedence policy.
 
-**Good Example:**
-
-> `body`, `caption`, and `chartLabel` use faces suited to the selected language and supported scripts. A `metricValue` role keeps its purpose-specific face for a documented, unchanged digit/symbol repertoire. Localized units use a suitable text role, and localized digits or mixed-script values require a covered variant or fallback rather than an assumed Latin-only face.
-
-**Bad Example:**
-
-> Switching language replaces every face with the prose font, losing the distinct rank-pair treatment. Another screen does the opposite: it labels every number language-independent, then renders localized digits and units through a face that cannot display them.
-
 Exercise the following cases when judging the role mapping:
 
 | Case                            | Content and state                                                                                       | Failure to look for                                                                                                                  |
@@ -62,6 +54,16 @@ Exercise the following cases when judging the role mapping:
 | Native large text               | Longest supported translations at default and largest accessibility text sizes supported by the OS      | Broken hierarchy, clipped line boxes, overlap, or essential content becoming unavailable                                             |
 
 Apple's [typography guidance](https://developer.apple.com/design/human-interface-guidelines/typography) calls for testing at the largest accessibility text sizes, including custom fonts. These checks preserve the readability floors below; fitting a translation by reducing text size or disabling accessibility scaling does not satisfy them.
+
+**Good Example:**
+
+> `body`, `caption`, and `chartLabel` use faces suited to the selected language and supported scripts. A `metricValue` role keeps its purpose-specific face for a documented, unchanged digit/symbol repertoire. Localized units use a suitable text role, and localized digits or mixed-script values require a covered variant or fallback rather than an assumed Latin-only face.
+
+**Bad Examples:**
+
+> Switching language replaces every face with the prose font, losing the distinct rank-pair treatment.
+
+> Another screen does the opposite: it labels every number language-independent, then renders localized digits and units through a face that cannot display them.
 
 **Guidelines:**
 

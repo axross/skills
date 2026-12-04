@@ -33,6 +33,14 @@ that a change did.
 folded inside `npm test` runs through it, so a small mismatch there breaks the
 verification gate outright rather than one test file.
 
+The `skill-markdownlint` gate in the suite declares `skills` and
+`.agents/skills` as separate collections, with corpus measurements and
+the repository's standard rules. A passing run accounts for the checked paths
+and collection membership of each root. The full-tree installed-copy comparison
+and the offline link check across repository Markdown run separately.
+For the legacy-to-current ownership map and the behavior differences
+verified at cutover, see [Skill Validator Migration](../operations/skill-validator-migration.md).
+
 Cold merge-check jobs MUST prepare dependencies with `npm ci`, as the
 evaluation aggregation job already does. A manifest/lockfile mismatch fails
 instead of repairing the committed lockfile before verification. The existing
@@ -101,7 +109,7 @@ never by default — each of the four below states its own.
 
 ## The Three Reporting Tools
 
-This repository ships the <!-- count:first-reporting-tool-ordinal -->fifteenth<!-- /count -->, the <!-- count:second-reporting-tool-ordinal -->sixteenth<!-- /count -->, and the <!-- count:third-reporting-tool-ordinal -->seventeenth<!-- /count --> scripts that report instead of judging. None belongs to a gate, an npm script, or a
+This repository ships the <!-- count:first-reporting-tool-ordinal -->twelfth<!-- /count -->, the <!-- count:second-reporting-tool-ordinal -->thirteenth<!-- /count -->, and the <!-- count:third-reporting-tool-ordinal -->fourteenth<!-- /count --> scripts that report instead of judging. None belongs to a gate, an npm script, or a
 hook, and `tests/repository/reporting-tools.test.mjs` keeps all three out of
 the enforced set on purpose, so wiring any of them into a gate has to be a
 deliberate act that breaks a test first.
@@ -122,9 +130,8 @@ Pass skills by path, by name, or via `--mandated` for the three cumulative
 tiers of a human-facing driver under the project entry in `AGENTS.md`:
 Professional Behavior, then Software Development for project work and Loop
 Engineering for changes. A delegated assignment has its own applicable set;
-use explicit names to measure that set. The reporter reads the obligation definition from the
-same module `check-skill-body.mjs` does, so the reporting tools never disagree
-about what a rule is.
+use explicit names to measure that set. The burden and duplication reports both read guideline obligations
+through [guidelines.mjs](../../skills/agent-skill-authoring/scripts/guidelines.mjs).
 
 It defines **no threshold** and never fails: it exits 0 on every valid
 invocation however large the numbers. There is no evidence for a defensible
@@ -148,9 +155,8 @@ changing the limit.
 
 ### `report-skill-duplication.mjs`
 
-Answers "which rule is stated in more than one skill?" — a question the
-skill-structure checks structurally cannot ask, because they validate one
-skill directory at a time and are host-agnostic.
+Answers "which rule is stated in more than one skill?" — a cross-skill
+comparison outside the document-level format rules.
 
 ```bash
 node scripts/report-skill-duplication.mjs
@@ -159,9 +165,7 @@ node scripts/report-skill-duplication.mjs --help
 
 Two rules are compared as sets of content words, cross-skill only, and every
 pair above the similarity floor is listed with both `file:line` sites and both
-rules in full. It reads the obligation definition from the same module
-`check-skill-body.mjs` does, so the three reporting tools never disagree about
-what a rule is.
+rules in full.
 
 Its reason for never gating is the strongest of the three, and it is not a
 missing threshold: **the defect is not decidable from the text.** The Portable

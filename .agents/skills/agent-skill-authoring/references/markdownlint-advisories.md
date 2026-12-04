@@ -9,8 +9,9 @@ exception.
 
 ## Trace a legacy warning
 
-The three structure scripts still run independently. When comparing their
-`WARN` lines with the protected report, use the signal and its source location.
+Use the signal and source location to map warnings from an older installation
+to the rule that now reports them. Plain Guidelines and Example labels moved
+from an advisory to a mandatory format check.
 
 | Structure-script warning                                         | Protected rule | What to review                                                                                                                                                                                                                                      |
 | ---------------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

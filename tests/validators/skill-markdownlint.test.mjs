@@ -10,7 +10,7 @@ import { createConfiguration, createRules } from "../../skills/agent-skill-autho
 import { runValidation } from "../../skills/agent-skill-authoring/scripts/markdownlint/run.mjs";
 import { tempDir, writeFileIn, writeSkill } from "../helpers/fixtures.mjs";
 import { lockedRuntimePackages } from "../helpers/markdownlint-consumer.mjs";
-import { repoPath, runScript, SCRIPTS } from "../helpers/run.mjs";
+import { repoPath, runScript } from "../helpers/run.mjs";
 
 const CLI = "skills/agent-skill-authoring/scripts/markdownlint/cli.mjs";
 const NO_STANDARD = { default: false };
@@ -115,6 +115,29 @@ notes: &cycle [*cycle]
 # Probe
 ` });
     expect(result).toMatchObject({ code: 0, findings: [], failures: [] });
+  });
+
+  it.each([
+    ["colon at end", "trailing:", 1],
+    ["tight colon", "version 10:2025", 0],
+    ["tight hash", "issue#197", 0],
+    ["leading hyphen", "-prefixed text", 0],
+    ["list opener", "- prefixed text", 1],
+    ["backslash", "\\path", 0],
+    ["tilde", "~approximately", 0],
+    ["embedded flow indicators", "brackets [here] and {there}", 0],
+    ["literal single-quoted backslash", "'\\d'", 0],
+    ["doubled apostrophe", "'it''s quoted'", 0],
+    ["short hex escape", "\"\\x1\"", 1],
+    ["unescaped interior quote", "\"a \"value\" here\"", 1],
+    ["unclosed single quote", "'unfinished", 1],
+    ["invalid regex escapes", "\"\\d\\s\\w\"", 1],
+    ["defined YAML escapes", "\"legal \\0\\a\\b\\t\\n\\v\\f\\r\\e\\ \\\"\\/\\\\\\N\\_\\L\\P \\x41\\u0041\\U00000041\"", 0],
+  ])("checks YAML scalar punctuation and escapes: %s", async (_name, description, code) => {
+    const result = await check({ frontmatter: { description } });
+    expect(result).toMatchObject({ code, failures: [] });
+    if (code === 0) expect(result.findings).toEqual([]);
+    else expect(result.findings).toContainEqual(expect.objectContaining({ ruleNames: ["AS001"] }));
   });
 
   it.each(["\n", "\r\n"])("reports scalar and opener lines in the original source (%j)", async (newline) => {
@@ -485,22 +508,23 @@ describe("explicit context and protected execution", () => {
     expect(failed.failures.join("\n")).toMatch(/runtime failure.*null/);
   });
 
-  it.each([
-    [{}, 0],
-    [{ frontmatter: { name: "other-name" } }, 1],
-    [{ frontmatter: { description: "a".repeat(1025) } }, 1],
-    [{ frontmatter: { description: '"bad\\d"' } }, 1],
-    [{ raw: "# Missing YAML\n" }, 1],
-  ])("agrees with covered legacy frontmatter fixtures without retiring their other responsibilities (%#)", async (options, code) => {
-    const dir = await writeSkill(await tempDir(), "probe-skill", options);
-    expect(runScript(SCRIPTS.checkSkillFrontmatter, [dir]).code).toBe(code);
-    expect((await runValidation(await createContext({ skills: [dir] }), W1_ONLY)).code).toBe(code);
+  it("prints the supported root selectors and exit meanings on help", () => {
+    const result = runScript(CLI, ["--help"]);
+    expect(result).toMatchObject({ code: 0, stderr: "" });
+    expect(result.stdout).toMatch(/--skill DIR \| --collection DIR/);
+    expect(result.stdout).toMatch(/0 including advisories; 1 violations; 2 input\/config\/runtime\/coverage failure/);
   });
 
-  it.each([["# Probe\n\n~~~\ntext\n", 1], ["# Probe\n\n~~~\ntext\n~~~~\n", 0]])("agrees with covered legacy body fence fixtures (%#)", async (body, code) => {
-    const dir = await writeSkill(await tempDir(), "probe-skill", { body });
-    expect(runScript(SCRIPTS.checkSkillBody, [dir]).code).toBe(code);
-    expect((await runValidation(await createContext({ skills: [dir] }), W1_ONLY)).code).toBe(code);
+  it("requires a directory for --skill and refuses a dangling collection entry", async () => {
+    const root = await tempDir();
+    const dir = await writeSkill(root, "probe-skill");
+    await symlink(join(root, "missing"), join(root, "unavailable"));
+    for (const args of [["--skill", join(dir, "SKILL.md")], ["--collection", root]]) {
+      const result = runScript(CLI, args);
+      expect(result.code).toBe(2);
+      expect(result.stderr).toMatch(/Not a skill directory|unavailable/);
+      expect(result.stdout).not.toMatch(/W1-full|Checked:/);
+    }
   });
 
   it("checks the source skill corpus without substituting for its existing repository gates", async () => {

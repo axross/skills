@@ -23,57 +23,43 @@ A useful audit moves from inventory to mechanics to judgment. Mechanical checks 
 
 ## Runnable Structure Validator
 
-For new projects, use the [CLI2 setup](./markdownlint-setup.md) to run standard
-Markdown checks and skill-format rules over the declared roots. The protected
-runner reports standard and mandatory errors, advisory findings and incomplete
-checks separately. External link freshness and content review have their own
-steps below.
-
-If your project uses the three dependency-free Node validators, keep their
-gates alongside CLI2 until the project explicitly migrates their remaining
-responsibilities. The [protected execution scope](./markdownlint-execution.md#declare-inputs-and-scope)
-defines what a complete CLI2 run covers. Each legacy script can also run
-individually for a frontmatter, body or reference edit.
+Install the [bundled CLI2 package](./markdownlint-setup.md) and declare the
+collections the project ships or reads. From a project with the sample standard
+rules installed, check both a source collection and an installed collection:
 
 **Example:**
 
 ```sh
-# One skill, several skills, or a whole skill root (globs expand to skill dirs).
-# Substitute the skill root the host reads (.claude/skills, .agents/skills, …).
-node skills/agent-skill-authoring/scripts/check-skill-frontmatter.mjs .claude/skills
-node skills/agent-skill-authoring/scripts/check-skill-body.mjs .claude/skills
-node skills/agent-skill-authoring/scripts/check-skill-references.mjs .claude/skills
+./node_modules/.bin/agent-skill-markdownlint --collection skills --collection .agents/skills \
+  --config .markdownlint.json --corpus
 ```
 
-It verifies, per skill's **frontmatter and layout**: the block parses; `name` is kebab-case, within 64 characters, and matches the directory; `description` is present and within 1,024 **bytes** — measured in bytes because that is the stricter reading and the one a host has been observed to apply, so a description of 1,024 characters carrying non-ASCII punctuation still fails to load; every `references/*.md` file is linked from `SKILL.md` (no orphan references); and no routing-section bullet begins with an RFC-2119 keyword.
+Every immediate skill needs a readable parent. The runner inventories those
+parents and every Markdown file below their `references/` directories.
+It reports each declared path, including both copies when the bytes match.
+Compare the checked paths and each collection's parent list with the intended
+inputs. Use a separate file comparison to confirm that installed scripts,
+assets and prose match their sources.
 
-It also reads `description` as the **YAML scalar** it is, which is a distinct failure class from the length cap. An unquoted value carrying a construct a parser reads as structure — a colon before a space or ending the value, a `#` at the start or after a space, or an opening ``[ { ] } , & * ! | > % @ ` " '``, or an opening `-`, `?`, or `:` before a space — fails, naming the construct and saying to quote the value. A quoted value is unwrapped first, so its quotes and escapes do not count against the byte cap, and a quoted value the reader cannot resolve fails with a message distinguishing it from the hazard case: unterminated, carrying an unpaired quote, or — inside double quotes — carrying a backslash sequence YAML does not define, since only its own escape set is legal there and `\d` is a parse error rather than a literal backslash. The hazard and escape sets were both derived by running each construct through a real YAML parser rather than from the specification's tables: the two disagree in both directions, and `\` and `~` lead a plain scalar legally despite appearing in the indicator table. This check exists because its absence is a **pass** — the validator reads frontmatter with a regex, so before it a skill no host could load merged with the gate green.
-
-Across each skill's **prose documents** — its `SKILL.md` and every `references/*.md`, but not `scripts/` or `assets/`, which carry payload rather than rules — it further verifies that no `##`+ heading is separated from its `**Guidelines:**` block by nothing but blank lines (a fenced block, table, list, or paragraph all count as the demonstration); that every top-level bullet inside a `**Guidelines:**` block opens with an RFC-2119 keyword, nested bullets exempt; that every relative link resolves inside its own skill directory; and that every `#fragment` matches a heading in its target file, using GitHub's slug rules. A fragment whose target file does not resolve is left to `check-links.mjs` rather than reported twice.
-
-In `SKILL.md`, the body validator also rejects any `**Guidelines:**` block introduced by a reference-routing list, including empty blocks and read-obligation-only blocks. Both `See ... for:` and `See ... when` are routing lead-ins. Fenced examples are ignored, and independent substantive blocks before routing or after explanatory prose or a new heading remain valid.
-
-It exits 0 when every skill passes, 1 when any check fails, and 2 on a bad invocation or an unrecognized option.
-
-A host-specific frontmatter extension such as Claude Code's `when_to_use` or `user-invocable` is neither required nor rejected: the Agent Skills specification defines neither, so requiring one would fail a correct skill on every host that ignores it. Whether a skill carries them is a project's own convention to enforce, not this validator's.
-
-Pointed at two paths holding the same skill — a source tree plus the generated copy installed from it — it reports that skill **once**, under whichever path came first on the command line, and notes the collapsed copies. Only an identical verdict collapses, so diverged copies are still reported separately. Listing the source tree first therefore makes every failure name the copy a fix belongs in.
-
-It also reports **advisory warnings**, which never change the exit code: each one surfaces a SHOULD-level rule, or a MUST whose stated exception a threshold cannot see, so a warned skill still passes. A `WARN` line names a document-style `name` suffix (`-guidelines`, `-best-practices`, `-principles`, `-conventions`, `-rules`, `-requirements`) or a `description` opening in document voice (`This skill …`, `Guidelines for …`), the mechanically detectable half of [capability-framing.md](./capability-framing.md); a `SKILL.md` over the ~5,000-token budget in [progressive-disclosure.md](./progressive-disclosure.md); a section over the guideline-bullet ceiling in [scoping-and-mece.md](./scoping-and-mece.md), reported both as it approaches ten and as it passes ten, since the rule permits exceeding ten with a stated reason; an RFC-2119 bullet outside any `**Guidelines:**` block, which [body-content-style.md](./body-content-style.md) asks for "usually"; a stale plain `Guidelines:`/`Example:` label or a fenced `text` example; and an adverbial hedge immediately after an RFC-2119 keyword. Every detector is deliberately narrow and stays silent on the judgment calls its prose rule owns — the hedging check reads adverbs only, because a volitional verb such as "MUST NOT attempt …" states the prohibited action rather than hedging the obligation.
-
-The size warning displays the document’s raw UTF-8 byte count and an estimate at 4.76 bytes per token. For borderline cases, use the [calibration and budget boundaries](./markdownlint-advisories.md#budget-measurements) to interpret the estimate.
+The [rule profiles](./markdownlint-execution.md) define AS001–AS013 for YAML,
+document anatomy, routes, examples, fences, local links and reference layout.
+AS006 checks the demonstration preceding an actual Guidelines block. Its
+optional missing-label audit also recognizes unlabelled lists with explicit
+RFC-keyword rules. Reviewers decide whether a section needs a rule and whether
+the demonstration teaches it. [AS101–AS106](./markdownlint-advisories.md)
+identify writing and budget questions for review.
 
 **Guidelines:**
 
-- MUST treat exit 1 as a blocker — a structural failure a discovery runtime depends on — and exit 2 as a bad invocation or a path holding no skill, to fix before trusting the result.
-- MUST run any script under a skill's `scripts/` that a change touches and confirm its documented exit codes, rather than assuming the edit preserved its behavior — a bundled script is a skill's output surface as much as its prose is.
-- SHOULD treat a `WARN` line as a recast prompt to weigh, not a blocker; framing is a SHOULD-level rule and an established name may be worth keeping.
-- MUST fix every reported failure, or record why the skill is a deliberate, documented exception.
-- MAY extend the validator when the project adopts a new mechanical rule, keeping it dependency-light so it runs anywhere the skill is installed.
+- MUST treat exit 1 as a completed run with standard or mandatory errors. Fix the reported violations.
+- MUST investigate exit 2 before claiming coverage. An invalid input, configuration or tool failure, or an incomplete requested corpus measurement can produce this exit even when rule findings are also present.
+- MUST identify the declared roots when reporting a full run and label file- or rule-focused results as partial.
+- MUST run any script under a skill's `scripts/` that a change touches and confirm its documented exit codes.
+- SHOULD review warning-only findings in context. Advisories allow exit 0.
 
 ## External Link Freshness Audit
 
-A skill that pins a version or mirrors a vendor's option surface should cite the upstream page rather than reproduce it, because a reproduced table goes stale where a reader can see it. The link that replaces the table rots the other way — silently — and neither the skill-structure validators nor `check-links.mjs` can see it: each resolves relative `.md` targets on disk and ignores `http(s)://` entirely. This skill bundles `scripts/link-freshness/check.mjs` to close that gap, a dependency-light Node audit (standard library only) that probes every external URL the tree cites.
+A skill that pins a version or mirrors a vendor's option surface should cite the upstream page rather than reproduce it, because a reproduced table goes stale where a reader can see it. The link that replaces the table rots the other way — silently — and the protected skill checks and the repository-wide `check-links.mjs` both work offline. This skill bundles `scripts/link-freshness/check.mjs` to close that gap, a dependency-light Node audit (standard library only) that probes every external URL the tree cites.
 
 **Example:**
 

@@ -3,8 +3,7 @@
 Use the bundled `scripts/markdownlint/` package for actual YAML frontmatter
 checks, document anatomy, fence closure, local links and reference inventory.
 It runs AS001–AS013, [AS101–AS106 advisories](./markdownlint-advisories.md) and standard Markdown rules.
-The [audit checklist](./audit-checklist.md) covers the remaining structure
-validators, reports and network link-freshness audit.
+The [audit checklist](./audit-checklist.md) covers content review, reporting and the scheduled network link-freshness audit.
 
 ## Install the bundled package
 
@@ -13,9 +12,7 @@ supported versions, local archive installation, shipped configuration and
 commands for new or existing projects.
 
 This setup intentionally carries CLI2's complete runtime graph, including
-markdownlint's micromark parser and CLI2 configuration loaders. It is not a
-dependency-light replacement for the standard-library validators. The dependency
-choices preserve these boundaries:
+markdownlint's micromark parser and CLI2 configuration loaders. The package uses these dependencies:
 
 - CLI2 supplies the public custom-rule runner and warning-capable standard
   configuration. The older CLI2/markdownlint pair lacks this warning contract;
@@ -55,8 +52,8 @@ skill/reference kind; an unrelated file receives standard checks only.
 `--rule AS001` selects a focused custom-rule set. Both options label the run
 `partial`, never complete skill validation. `W1-full` means all selected root
 documents, mandatory AS001–AS013, advisory AS101–AS106 and configured standard checks.
-The existing structure gates still cover additional requirements. Output lists
-roots, document identities, selected rule IDs, missing-Guidelines audit status
+Source and installed collections retain separate paths and diagnostics even for
+identical files. Output lists roots, document identities, selected rule IDs, missing-Guidelines audit status
 and the aggregate exit for completed runs. Infrastructure failures emit
 diagnostics without a completion summary or `Checked` claims.
 
@@ -71,7 +68,6 @@ The supported exit contract is:
 **Guidelines:**
 
 - MUST use declared skill or collection roots for mandatory checks, not a glob whose passing subset hides a missing `SKILL.md`.
-- MUST retain the existing structure checks until the receiving project explicitly migrates their remaining responsibilities; `W1-full` alone does not satisfy them.
 - MUST treat only exit 0 as success, and retain a focused run's partial scope in reports.
 
 ## Separate standard configuration from mandatory checks
@@ -211,7 +207,7 @@ AS002 uses hyphen-delimited words, not an arbitrary title alias. Unknown words
 capitalize their first character; internal a/an/and/as/at/but/by/for/from/in/of/on/or/the/to/with
 remain lowercase, except at the start or end. Digits remain intact and `v2`
 becomes `V2`. The token map is api → API, cli → CLI, json → JSON, rfc → RFC,
-ui → UI, yaml → YAML, next → Next.js and tanstack → TanStack. The compounds
+ui → UI, yaml → YAML, github → GitHub, next → Next.js and tanstack → TanStack. The compounds
 end-to-end and high-fidelity become End-to-End and High-Fidelity. Thus
 `working-with-api-v2` becomes `Working with API V2`, and `review-of` becomes
 `Review Of`. Unknown words such as `constructor` use ordinary capitalization:
@@ -405,10 +401,6 @@ One quote or standalone snippet with a break before or after remains valid under
 a singular label. Two quotes separated by a break still require a plural label.
 Contained breaks or code-literal breaks do not become direct examples, and the
 thematic break's routing-boundary role is unchanged.
-
-These rules do not implement advisory AS201–AS203, retire legacy CLIs or migrate
-consumer gates. Existing corpus differences are migration evidence, not automatic
-permission to rewrite sibling skills or claim semantic conformance.
 
 ## Interpret AS011–AS013
 

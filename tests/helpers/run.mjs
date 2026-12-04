@@ -27,11 +27,7 @@ export function repoPath(...segments) {
 
 /** repository-relative paths of the bundled validators, from their source tier. */
 export const SCRIPTS = {
-  checkSkillFrontmatter:
-    "skills/agent-skill-authoring/scripts/check-skill-frontmatter.mjs",
-  checkSkillBody: "skills/agent-skill-authoring/scripts/check-skill-body.mjs",
-  checkSkillReferences:
-    "skills/agent-skill-authoring/scripts/check-skill-references.mjs",
+  skillMarkdownlint: "skills/agent-skill-authoring/scripts/markdownlint/cli.mjs",
   checkLinks: "skills/agent-skill-authoring/scripts/check-links.mjs",
   checkCommitMessage:
     "skills/conventional-commits/scripts/check-commit-message.mjs",
@@ -53,13 +49,15 @@ export const SCRIPTS = {
  *
  * @param {string} scriptPath repository-relative path to a `.mjs` validator
  * @param {string[]} [args]
- * @param {{ input?: string, cwd?: string }} [options]
+ * @param {{ input?: string, cwd?: string, maxBuffer?: number, timeout?: number }} [options]
  * @returns {{ code: number, stdout: string, stderr: string, output: string }}
  */
-export function runScript(scriptPath, args = [], { input, cwd } = {}) {
+export function runScript(scriptPath, args = [], { input, cwd, maxBuffer, timeout } = {}) {
   const result = spawnSync(process.execPath, [repoPath(scriptPath), ...args], {
     cwd: cwd ?? REPO_ROOT,
     input: input ?? "",
+    maxBuffer,
+    timeout,
     encoding: "utf8",
   });
   if (result.error) throw result.error;

@@ -17,7 +17,7 @@
 set -uo pipefail
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
-cd "$PROJECT_DIR"
+cd "$PROJECT_DIR" || exit 2
 
 # make the project's toolchain available if a version manager is installed
 # (e.g. mise, asdf, nvm, volta). adapt or remove to match the project.
@@ -29,41 +29,38 @@ fi
 # nothing to verify without the package manager.
 command -v npm >/dev/null 2>&1 || exit 0
 
-# only run when this session has pending content changes, either uncommitted or
-# committed but not yet on the upstream branch. avoids checking on plain
-# conversational turns. CODE_GLOB below is the CODE_FILE_REGEX token, an
-# extended-regex of source extensions, e.g. '\.(md|js)$'.
-CODE_GLOB='\.(md|js)$'
+# Include untracked documents inside new skill directories and validator-only
+# changes. Git applies the same pathspecs to pending and committed work.
+paths=('*.md' '*.js' markdownlint-rules.json .markdownlint-cli2.jsonc skills/agent-skill-authoring/scripts/markdownlint)
 code_changed() {
-  if git status --porcelain 2>/dev/null | grep -qE "$CODE_GLOB"; then
+  if [ -n "$(git status --porcelain --untracked-files=all -- "${paths[@]}" 2>/dev/null)" ]; then
     return 0
   fi
   local upstream
-  upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}' 2>/dev/null || true)"
-  if [ -n "$upstream" ] && git diff --name-only "$upstream...HEAD" 2>/dev/null | grep -qE "$CODE_GLOB"; then
-    return 0
-  fi
-  return 1
+  upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}' 2>/dev/null)" || return 1
+  [ -n "$(git diff --name-only "$upstream...HEAD" -- "${paths[@]}" 2>/dev/null)" ]
 }
 
 code_changed || exit 0
 
-# run the checks, collecting output for the failure report.
-OUTPUT="$(mktemp)"
+OUTPUT="$(mktemp)" || exit 2
+trap 'rm -f "$OUTPUT"' EXIT
 STATUS=0
-if ! npm run lint >>"$OUTPUT" 2>&1; then STATUS=1; fi
-if ! node ./skills/agent-skill-authoring/scripts/check-links.mjs >>"$OUTPUT" 2>&1; then STATUS=1; fi
+run_check() {
+  if "$@" >"$OUTPUT" 2>&1; then return; fi
+  if [ "$STATUS" -eq 0 ]; then
+    echo "Pre-completion checks failed. Fix the errors below before completing the task:" >&2
+  fi
+  STATUS=2
+  echo "$*" >&2
+  # The protected report ends with hundreds of checked paths. Keep errors
+  # visible even when another command succeeds or emits a long report.
+  grep -vE '^(Checked: |Corpus: )| warning AS[0-9]{3} ' "$OUTPUT" | tail -n 100 >&2
+}
 
-if [ "$STATUS" -ne 0 ]; then
-  {
-    echo "Pre-completion checks failed (lint / relative-link check)."
-    echo "Fix the errors below before completing the task:"
-    echo
-    tail -n 100 "$OUTPUT"
-  } >&2
-  rm -f "$OUTPUT"
-  exit 2
-fi
+run_check npm run lint
+run_check node ./skills/agent-skill-authoring/scripts/check-links.mjs
+run_check node skills/agent-skill-authoring/scripts/markdownlint/cli.mjs \
+  --config markdownlint-rules.json --collection skills --collection .agents/skills --corpus
 
-rm -f "$OUTPUT"
-exit 0
+exit "$STATUS"

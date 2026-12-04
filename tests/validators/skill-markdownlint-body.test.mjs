@@ -31,6 +31,8 @@ describe("AS002 title profile", () => {
     ["fixture-skill", "Fixture Skill Rules", 1],
     ["end-to-end-testing", "End-to-End Testing", 0],
     ["high-fidelity-ui-design", "High-Fidelity UI Design", 0],
+    ["github-operation", "GitHub Operation", 0],
+    ["github-operation", "Github Operation", 1],
     ["next-app-development", "Next.js App Development", 0],
     ["tanstack-query-development", "TanStack Query Development", 0],
     ["working-with-api-v2", "Working with API V2", 0],
