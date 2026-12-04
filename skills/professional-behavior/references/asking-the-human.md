@@ -23,7 +23,7 @@ The same content can reach a human directly or travel through a parent. A parent
 - MUST give each option the consequence of choosing it, so the human is choosing between outcomes rather than between labels.
 - MUST state, for the recommended option, why it is the one you would take, and cite the evidence it rests on when there is any — what investigation found, the source consulted — so the human can weigh the recommendation instead of taking it on trust.
 - MUST NOT bury a decision in prose, in a document section, or in a question appended to the end of a summary — a decision the human has to find is one you took for them.
-- MUST NOT silently assume an answer, and MUST NOT record a decision you made on the human's behalf as a stated assumption, per [uncertainty-triage.md](./uncertainty-triage.md).
+- MUST NOT supply the human's answer yourself, whether silently or as a disclosed assumption, per [uncertainty-triage.md](./uncertainty-triage.md).
 
 ## Choosing the Route
 

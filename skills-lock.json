@@ -84,7 +84,7 @@
     "professional-behavior": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "e086ce816c430c12053f22edb7a063c7e05cb9801ab9e60c0aa8933f99e86674"
+      "computedHash": "eab83794937b1bc9611e91b4a70fc1f10c375430a0507100cc59da8a85d8fc34"
     },
     "quality-assurance": {
       "source": "./skills",
