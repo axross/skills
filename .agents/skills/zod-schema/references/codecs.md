@@ -6,11 +6,7 @@ Verified against `zod@4.4.3` — <https://zod.dev/codecs>. `z.invertCodec()` req
 
 ## What a Codec Is For
 
-`.transform()` is one-way. A schema carrying one can parse a wire value into a domain value and cannot go back — and a schema with a transform anywhere in it **throws at runtime** if encoding is attempted.
-
-That is fine for a read-only boundary. It is not fine for the common case where the same boundary is crossed both ways: a document read from a store and written back, a value serialized into a cache and revived, state encoded into a URL and decoded from it, a timestamp that arrives as a string and must leave as one.
-
-`z.codec(inputSchema, outputSchema, { decode, encode })` models that pair as one object, so the two directions cannot drift apart.
+`z.codec(inputSchema, outputSchema, { decode, encode })` pairs both directions of a boundary. For a timestamp, decoding validates the wire string and produces a validated `Date`. Encoding validates that date, serializes it and validates the resulting string.
 
 **Example:**
 
@@ -20,9 +16,12 @@ const IsoDatetimeToDate = z.codec(z.iso.datetime(), z.date(), {
   encode: (date) => date.toISOString(),
 });
 
-IsoDatetimeToDate.decode("2026-05-04T00:00:00.000Z"); // Date
-IsoDatetimeToDate.encode(new Date()); // ISO string
+const wire = "2026-05-04T00:00:00.000Z";
+const date = IsoDatetimeToDate.decode(wire);
+const encoded = IsoDatetimeToDate.encode(date); // "2026-05-04T00:00:00.000Z"
 ```
+
+The example starts with UTC text at millisecond precision. Other accepted spellings can encode differently because `toISOString()` uses that canonical form.
 
 **Guidelines:**
 
@@ -32,7 +31,7 @@ IsoDatetimeToDate.encode(new Date()); // ISO string
 
 ## Decoding and Encoding
 
-Each direction has four forms: throwing, safe, synchronous, and asynchronous.
+Choose the column from the caller’s failure contract and whether conversion is asynchronous.
 
 | Direction | Throwing    | Safe            | Async            | Safe + async         |
 | --------- | ----------- | --------------- | ---------------- | -------------------- |
@@ -41,32 +40,30 @@ Each direction has four forms: throwing, safe, synchronous, and asynchronous.
 
 Standalone equivalents exist as `z.decode(codec, value)` and `z.encode(codec, value)`, which is the form to use when the codec arrives as a parameter rather than as a known local.
 
-One property distinguishes these from `.parse()`: they accept a **strongly typed** argument rather than `unknown`, so passing the wrong side of the boundary is a compile error rather than a runtime failure.
+Decode and encode take typed arguments. For a wire value typed as `unknown`, `.parse()` and `.safeParse()` also run the forward conversion.
 
 `z.invertCodec(codec)` derives the reverse codec — swapping the input and output schemas and the two functions — so a pair needed in both orientations is written once.
 
 **Guidelines:**
 
-- MUST choose the safe or throwing form on the same basis as `parse` versus `safeParse` (see [parsing.md](./parsing.md)): use the safe form when the caller handles the failure, including when it must create a bounded diagnostic.
+- MUST choose the safe or throwing form on the same basis as `parse` versus `safeParse` (see [Throwing or Returning](./parsing.md#throwing-or-returning)). Use the safe form when the caller handles validation failure, including when it must create a bounded diagnostic.
 - MUST use the async forms when either function is asynchronous.
 - SHOULD use `z.invertCodec()` rather than hand-writing the mirrored pair.
 
 ## The Asymmetries
 
-Four behaviours apply in one direction only, and each is a live source of surprise:
+A working decode leaves these encode behaviours untested.
 
 - **`.default()` and `.prefault()` apply on decode only.** Encoding does not substitute a default for a missing value.
 - **`.catch()` applies on decode only.** An encode failure is not caught.
 - **`.transform()` anywhere in the chain makes encoding throw** a plain runtime error — not a `ZodError` — since a one-way function cannot be reversed. `.safeEncode()` does not contain it.
-- **Refinements run in both directions**, and encoding performs a two-pass validation — so a refinement that assumes it only ever sees decoded values will run against encoded ones too.
-
-The first three mean an encode path needs its own testing rather than inheriting confidence from a working decode path. The fourth means a refinement inside a codec must be valid on both sides of the boundary.
+- **Refinements run in both directions.** Encoding checks types before it runs refinements. A refinement on the date schema receives a date in either direction.
 
 **Guidelines:**
 
 - MUST NOT place a `.transform()` inside a schema that will be encoded; use `.overwrite()` for a type-preserving change or express the conversion as the codec itself.
-- MUST write refinements inside a codec so they hold in both directions, since encoding runs them too.
-- MUST test the encode direction explicitly rather than assuming a working decode implies it (see [testing-schemas.md](./testing-schemas.md)).
+- MUST write each refinement for the schema it checks in both directions.
+- MUST test the encode direction explicitly rather than assuming a working decode implies it (see [Round-Tripping a Codec](./testing-schemas.md#round-tripping-a-codec)).
 - SHOULD NOT rely on a default or a `.catch()` to apply during encoding; supply the value before encoding instead.
 
 ## The Documented Codec Templates

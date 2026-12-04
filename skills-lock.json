@@ -144,7 +144,7 @@
     "zod-schema": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "a32fbb02d4eec7701495c54439cbd5848d436c18c94b0534f093827f98f29ae3"
+      "computedHash": "348f02167e261e8ec5429318cfa728252c7d61c536be7849b3fc1b6c882db960"
     }
   }
 }

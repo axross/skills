@@ -1,6 +1,6 @@
 ---
 name: zod-schema
-description: Modelling data with Zod and enforcing validation where untrusted data enters — the schema layer, from one parse at the boundary to the type every caller downstream reads. Triggers on `z.object`, `z.infer`, `safeParse`, `z.codec`, `z.coerce`, `z.brand`, `z.discriminatedUnion`, `.refine`, `.transform`, `zodResolver`, `z.toJSONSchema`, `ZodError`, a schema module, or an unvalidated `fetch` or `JSON.parse` result. For whether an input is untrusted at all, use an application-security capability; for where the parse hook lives, the framework's own. Covers codecs, coercion traps, and what a passing parse still does not make safe.
+description: Modelling data with Zod at the schema boundary, including parsing string-valued inputs and decoding and encoding wire values. Triggers on `z.object`, `z.infer`, `safeParse`, `z.codec`, `z.coerce`, `z.brand`, `z.discriminatedUnion`, `.refine`, `.transform`, `zodResolver`, `z.toJSONSchema`, `ZodError`, a schema module, or an unvalidated `fetch` or `JSON.parse` result. Application security determines which inputs to trust, the framework supplies the parse hook, server-state practices own refetching, and component practices own rendering. Covers coercion traps and the limits of validation.
 user-invocable: false
 ---
 
@@ -119,8 +119,8 @@ See [transforms-and-pipes.md](./references/transforms-and-pipes.md) for:
 
 See [codecs.md](./references/codecs.md) for:
 
-- `z.codec(input, output, { decode, encode })` for a boundary `.transform()` cannot reverse
-- `.decode()` and `.encode()` with their `safe*` and `*Async` forms, plus `z.invertCodec()`
+- choosing a codec when a wire value must be decoded and the resulting domain value encoded again
+- selecting throwing, safe or async methods for each direction, and inverting a codec with `z.invertCodec()`
 - the documented `isoDatetimeToDate`, `json`, `stringToURL`, and `base64ToBytes` templates — copied, not imported
 - defaults and `.catch()` applying on decode only, and a `.transform()` making encode throw a non-`ZodError`
 - the total codec that cannot fail, and the shape guarantee it therefore does not give
@@ -129,9 +129,9 @@ See [codecs.md](./references/codecs.md) for:
 
 See [coercion-and-config.md](./references/coercion-and-config.md) for:
 
-- `z.coerce.number().parse("")` returning `0`, and `z.coerce.boolean().parse("false")` returning `true`
-- `z.stringbool()` as the construct that rejects a value in neither the truthy nor the falsy set
-- query strings, form data, and environment variables as the three string-valued sources
+- distinguishing an absent or blank required numeric query parameter from textual zero before coercion
+- parsing textual booleans with `z.stringbool()` when JavaScript truthiness would misread `"false"`
+- converting text from query parameters, form fields and environment variables
 - validating required startup configuration and applying each optional setting’s documented fallback
 - keeping secret configuration out of logs and out of a client bundle
 
