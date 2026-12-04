@@ -51,9 +51,10 @@ _(See problem-and-scope.md → Background.)_
 
 ## Functional requirements
 
-_(Conditional — include when the work changes or adds user-observable behavior; for
-behavior-preserving work, omit with a stated reason, e.g. "omitted: refactor, public
-behavior unchanged".)_
+_(Conditional — include when observable behavior changes or either design subsection
+is warranted. If this section only hosts a design subsection, state in one line that
+observable behavior is unchanged. If neither condition applies, omit with a one-line
+reason.)_
 
 - <A user-perspective requirement phrased as "what should be", not "what to do".>
   _(See functional-requirements.md.)_
