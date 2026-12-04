@@ -32,9 +32,11 @@ await expect(loadUser(1)).resolves.toMatchObject({ name: "Alice" });
 await expect(loadUser(-1)).rejects.toThrow("not found");
 ```
 
+The `expect` guide says an unawaited assertion fails in Vitest 4. In 4.1.10 a matching, unawaited `.resolves` assertion can pass with a [warning from the assertion tracker](https://github.com/vitest-dev/vitest/blob/db616d227b6e0cb07a94f5d1bba262ee95db7e46/packages/expect/src/utils.ts#L53-L68).
+
 **Guidelines:**
 
-- MUST await the matcher or return its promise from the test. Vitest waits for a returned promise, including a returned `.then(...)` chain. A detached chain can run after the test finishes, and even a matching, unawaited `.resolves` assertion can pass with a warning in 4.1.10.
+- MUST await the matcher or return its promise from the test. Vitest waits for a returned promise, including a returned `.then(...)` chain. A detached chain can run after the test finishes.
 - MUST NOT silence an unhandled rejection with `dangerouslyIgnoreUnhandledErrors`. Trace the rejected promise.
 
 ## Waiting for a Value

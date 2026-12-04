@@ -19,7 +19,7 @@ Browser Mode exercises a browser engine’s layout, computed styles, focus, and 
 
 **Guidelines:**
 
-- MUST set `test.browser.provider` to the result of an official or custom provider factory. For an official provider, install its package (`@vitest/browser-playwright`, `@vitest/browser-webdriverio`, or `@vitest/browser-preview`).
+- MUST configure an official or custom provider factory result for each browser instance. An instance inherits `test.browser.provider` unless its `test.browser.instances` entry supplies its own `provider`. For an official provider, install its package (`@vitest/browser-playwright`, `@vitest/browser-webdriverio`, or `@vitest/browser-preview`).
 - SHOULD use Playwright for parallel browser tests in CI. Playwright and WebdriverIO send input through their browser drivers. The preview provider simulates events and suits local preview.
 
 ## Locators and Interaction
