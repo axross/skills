@@ -1,9 +1,14 @@
 # Validators
 
+Run the project gates and follow affected routes in the checkout and each
+separately distributed manual. For an edit to a pre-OKF collection, use the
+[focused checks](#focused-checks) that apply to its layout. On OKF adoption,
+during migration or after editing a bundle, [check the whole documentation
+root](#check-the-whole-documentation-root) in each declared distribution.
+
 ## Check the whole documentation root
 
-Run `check-docs.mjs` on first adoption, during migration and after editing a
-bundle. It inventories visible Markdown even if every living page is untyped.
+`check-docs.mjs` inventories visible Markdown even if every living page is untyped.
 In a populated directory without a root index it reports the missing
 `index.md` and continues checking the available pages and links.
 
@@ -70,8 +75,9 @@ node "$skill_dir/scripts/check-docs.mjs" --validator "$validator" --source-root 
 ## Focused checks
 
 The individual Node commands default to `./docs` and accept another directory
-as a positional argument. They retain their existing root-index and OKF
-detection for callers using them during a targeted edit.
+as a positional argument. Without a root `index.md` they skip the tree.
+In a pre-OKF manual, the reference check verifies file paths. Open each
+affected fragment from its caller to verify the heading and its answer.
 
 For a checkout reference check, run
 `node "$skill_dir/scripts/check-references.mjs" --source-root . docs` from
@@ -103,7 +109,7 @@ branch, a missing file or a section that was renamed.
 
 **Guidelines:**
 
-- MUST run the whole-root check on the actual published or staged documentation outside the checkout without `--source-root` when the project distributes a separate manual.
+- MUST run the whole-root check on the actual published or staged documentation outside the checkout without `--source-root` when the project distributes a separate OKF manual.
 - MUST include all distributed evidence and linked assets in the export and compare their hashes with the originals.
 - MUST trace an index route and any moved fragment offline. For each external source citation, separately open the URL from the export as a recipient and verify its pinned revision, file and cited section. A moving revision, inaccessible file or missing section leaves the citation unresolved.
 - MUST record the export artifact and its source revision alongside the checkout results. Give the offline validation result and the independently verified citations, including any unresolved source and the reason.

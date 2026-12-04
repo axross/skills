@@ -52,5 +52,5 @@ See [cross-references.md](./references/cross-references.md) for:
 
 See [validators.md](./references/validators.md) for:
 
-- checking the whole documentation root against the project's declared distribution
+- choosing focused checks for a pre-OKF collection or whole-root checks for OKF adoption, migration and bundle edits
 - interpreting evidence warnings and type findings, diagnosing a single check or verifying an exported citation

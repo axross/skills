@@ -17,7 +17,7 @@ condition.
 
 **Guidelines:**
 
-- MUST identify the requested root or package and its entry points. Record in project guidance whether readers use only the checkout or also receive a separately distributed manual. For a separate manual, identify the project procedure that produces it. Use that declaration to select the [whole-root checks](./validators.md#check-the-whole-documentation-root).
+- MUST identify the requested root or package and its entry points. Record in project guidance whether readers use only the checkout or also receive a separately distributed manual. For a separate manual, identify the project procedure that produces it. Select the [checks for that format and distribution](./validators.md).
 - MUST preserve a working legacy layout until the project adopts migration. Follow its change gates, then carry an approved migration through to the owning pages and callers.
 
 ## Start with a reader

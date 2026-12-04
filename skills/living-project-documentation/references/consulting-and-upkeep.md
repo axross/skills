@@ -32,8 +32,9 @@ initial owners. Their preconditions and authority links reveal other readers.
 
 For a first operations guide in an established collection, start at its
 index. Keep its [established subjects and page types](./documentation-structure.md#engineering-defaults)
-and follow its placement rules, if any. For example, Scheduler's
-[index](../assets/docs-example/index.md) links its
+and follow its placement rules, if any. A pre-OKF manual with untyped pages
+can use the same format for its first operations guide. In Scheduler, the
+[index](../assets/docs-example/index.md) links the
 [placement convention](../assets/docs-example/contributing/documentation.md#choose-a-subject):
 Operating owns release steps and Contributing owns repository practices.
 Link the [Procedure](./conventions-and-operations.md#permission-and-execution)
@@ -47,7 +48,7 @@ runbook's link.
 
 **Guidelines:**
 
-- MUST use the affected reader’s question to choose the owner. Update a passage or add a section when that page already serves the decision. When it mixes independently changing decisions, move the affected material to its existing owner or create a typed page if the question needs an independent entry.
+- MUST use the affected reader’s question to choose the owner. Update a passage or add a section when that page already serves the decision. When it mixes independently changing decisions, move the affected material to its existing owner or give it its own page in the project's format if the question needs an independent entry.
 - MUST act on gaps and overlaps exposed by the edit. For a missing answer, verify what the implementation, tests, configuration or an adopted decision establishes. Put the [supporting evidence](./cross-references.md#portable-targets) at the answering passage. If it covers only part of the question, state the remaining uncertainty there and identify what would settle it.
 - MUST consolidate competing accounts at one owner, retaining unique cases and rationale. Retire an obsolete page or section once its supported decisions and routes are accounted for.
 - MUST make the structural changes needed to answer the in-scope question in the same edit. Update affected [indexes](./documentation-structure.md#the-index), [glossary entries](./documentation-structure.md#the-glossary) and editable callers. [Preserve supported bookmarks](./cross-references.md#preserve-the-reading-route). Stop when the affected readers can reach and apply the supported answer, including the case that changes their decision.
@@ -82,6 +83,6 @@ recorded previous revision compatible with the current schema.
 **Guidelines:**
 
 - SHOULD sample real tasks before and after a substantial move. Record the question, starting path and fragment, pages and sections opened, owning answer, limiting condition and stopping point for each route.
-- MUST exercise the root, the relevant subject index and representative callers such as a README, runbook or dependent concept. Follow the affected routes at the documentation revision in the checkout and in any separate manual the project distributes. A root shortcut can hide a missing choice at a subject index. Run the [checks for each declared distribution](./validators.md#check-the-whole-documentation-root).
+- MUST exercise the root, the relevant subject index and representative callers such as a README, runbook or dependent concept. Follow the affected routes at the documentation revision in the checkout and in any separate manual the project distributes. A root shortcut can hide a missing choice at a subject index. Run the [checks for the project’s format and distribution](./validators.md).
 - MUST open the link from the original caller, including a caller whose target path still exists. Check the first passage for the answer and its exceptions. Repair misleading text, a wrong fragment or a detour in the caller. If the owner moved, [preserve supported entries](./cross-references.md#preserve-the-reading-route). Follow a second link when the reader needs another owner's evidence or decision.
 - MAY compare hops, distinct files or bytes opened to diagnose a detour. Count a file once per question and starting point when measuring whole-file exposure. Use the decision and its limits to judge the change.

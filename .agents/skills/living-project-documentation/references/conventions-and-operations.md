@@ -22,7 +22,7 @@ migration removed data, the operator hands the restore to on-call.
 
 **Guidelines:**
 
-- SHOULD give a Procedure its operator, prerequisites, ordered actions, success signal and recovery path. Walk each branch from the operator's entry using inputs they can obtain, then run the [checks for the declared distribution](./validators.md#check-the-whole-documentation-root).
+- SHOULD give a Procedure its operator, prerequisites, ordered actions, success signal and recovery path. Walk each branch from the operator's entry using inputs they can obtain, then run the [checks for the project’s format and distribution](./validators.md).
 - SHOULD keep a task-specific permission with its steps. Extract a Policy when several entry points depend on a permission rule that changes independently.
 - MUST identify the adopted scope, exception authority and reopening conditions, and connect every affected entry point, including manual and emergency paths, to the actual authority.
 - SHOULD give operators separate procedures when their tasks have different prerequisites, success signals or recovery actions.
