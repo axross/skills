@@ -4,14 +4,13 @@ Apply this reference when a client bundle grows unexpectedly, a server package b
 
 ## The Boundary Is Transitive
 
-`"use client"` marks an **entry point**, not a single component. Every module that file imports — and everything those import — joins the client graph. One directive on a component that imports a utility that imports a date library ships the date library.
+`"use client"` marks an **entry point**, not a single component. Its runtime imports join the client graph transitively. Importing a utility that imports a date library ships the library. A Client Component can directly import a Server Function exported from a module with `"use server"` at the top. Only its callable reference ships. For an inline Server Function, a Server Component passes the reference to the client as a prop. [Next.js 16.2.0 server directive](https://github.com/vercel/next.js/blob/v16.2.0/docs/01-app/03-api-reference/01-directives/use-server.mdx)
 
-This is the mechanism behind almost every surprise in this reference.
+[Component Boundaries](./component-boundaries.md#choose-the-boundary) covers choosing the entry point when only one part of a page needs interaction.
 
 **Guidelines:**
 
-- MUST place `"use client"` at the interactive leaf, not at a page or layout that contains one.
-- MUST trace what a newly-marked client file imports transitively before accepting the directive; the import list is the bundle.
+- MUST trace runtime imports from a new client entry point, stopping at Server Function exports from modules marked with top-level `"use server"`.
 - SHOULD split a mixed module — half browser logic, half shared helpers — so the client entry point pulls in only the browser half.
 
 ## Server Packages Reaching the Client
@@ -76,8 +75,7 @@ v16 removed the `size` and `First Load JS` columns from `next build` output. The
 
 **Review checks:**
 
-- A `"use client"` file importing a server-only package, a database client, or a secret-reading module — **Critical**; a trust boundary is crossed.
-- `"use client"` added to a layout or page to satisfy one interactive child — **Major**; the subtree joins the client bundle.
+- A server-only package, database client, or secret-reading module in the client import graph — **Critical**. Dependencies behind a Server Function reference stay on the server.
 - A resolve-alias fallback added to silence a Node-built-in resolution error — **Major**; it hides client code reaching server code.
 - `ssr: false` on a component carrying indexable content — **Major**; it disappears from the HTML crawlers read.
 - A `next/dynamic` import with no `loading` fallback on an above-the-fold component — **Minor**; the page shifts on arrival.

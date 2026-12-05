@@ -1,6 +1,6 @@
 # Logic Extraction
 
-Apply this reference when a component body grows past rendering — when it fetches, transforms, branches on domain rules, or forks by platform.
+Apply this reference when deciding where component logic belongs, including data access, pure transformations, synchronization with an external system, single-use children and platform forks.
 
 ## Keep Data Access Out of the Component
 
@@ -31,24 +31,25 @@ The three that recur, and what each should have been:
 - MUST NOT use an effect to react to a user action a handler can own — the handler knows which action fired, whereas an effect only sees that a value changed and cannot tell why.
 - MUST NOT fetch in an effect where the host project has a server-state layer; route it there instead (see [state.md](./state.md)).
 - MUST return a cleanup from any effect that subscribes, opens, times, or listens, and MUST make that cleanup undo exactly what the effect set up.
-- SHOULD extract an effect into a named hook once its setup and cleanup exceed a few lines, or once a second component needs the same synchronization.
 
 ## Helpers, Hooks, and Module-Scope Functions
 
-Three destinations, chosen by what the logic needs:
+Whether the logic needs React and who uses it determine where it belongs.
 
-| The logic…                                 | Belongs in                        | Why                                             |
-| ------------------------------------------ | --------------------------------- | ----------------------------------------------- |
-| is pure, and reused                        | a helper module                   | testable without React, importable anywhere     |
-| uses React state or effects, and is reused | a hook                            | carries the lifecycle its callers need          |
-| is pure, and used by exactly one component | a module-scope function beside it | no indirection to chase, still unit-addressable |
+| Example                                                           | Where it belongs                             | Reason                                                                  |
+| ----------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------- |
+| Two screens map a job-list failure to copy and retryability       | A helper module                              | Both can call and test the same pure function without React.            |
+| Two components subscribe to job updates                           | A feature hook such as `useJobUpdates`       | Both need the same synchronization and cleanup.                         |
+| One component formats a job label                                 | A module-scope function beside the component | Its only caller and the pure function can stay together.                |
+| One component's subscription setup and cleanup exceed a few lines | A named hook such as `useJobUpdates`         | The component can name the synchronization even when it has one caller. |
 
 Naming the literals an extraction surfaces is owned by the project's code-maintainability practices, and is not restated here.
 
 **Guidelines:**
 
 - MUST extract pure logic reused by two or more components into a helper module owned by the feature, or the shared location when features cross.
-- MUST extract stateful logic reused by two or more components into a hook, named `use<Subject><Behavior>`, placed with the feature that owns it.
+- MUST extract shared logic that uses React state or effects into a feature-owned hook named `use<Subject><Behavior>` once a second component needs it.
+- SHOULD extract an effect into a named hook once its setup and cleanup exceed a few lines, even for a single caller.
 - SHOULD keep a single-use pure function at module scope in the component's own file, below the component, rather than creating a helper module for one caller.
 - MUST NOT wrap a pure function in a hook merely to place it; a hook that calls no React API is a helper with extra ceremony.
 - SHOULD move a module-scope function into a helper module the moment a second file needs it.

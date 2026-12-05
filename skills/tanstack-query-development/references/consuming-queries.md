@@ -4,16 +4,16 @@ Apply this reference when calling a factory from a component, rendering its stat
 
 ## Calling the Factory
 
-A component passes the factory's result straight to the hook. A per-call option is layered by spreading — which is how `enabled`, `select`, or a screen-specific staleness window get applied without the factory knowing about them.
+Pass the existing list factory to `useQuery` to subscribe to its cache entry. The factory supplies the user-scoped key and fetch function. Spread its options when the screen needs its own `enabled` condition:
 
 ```tsx
-const { data, isPending, isError, error, refetch } = useQuery({
-  ...getCollectionListQueryOptions({ userId }),
-  enabled: session !== null,
+const query = useQuery({
+  ...getCollectionListQueryOptions(scope),
+  enabled: isPanelOpen,
 });
 ```
 
-Spreading is also what lets the same factory serve `useQuery`, `useSuspenseQuery`, `prefetchQuery`, and a cache read — the reason the pattern exists.
+If the project needs a new query definition, see the [collection list factory](./option-factories.md#return-an-option-helper-not-a-bare-object). If a successful create leaves the mounted list stale, trace the [create mutation’s invalidation](./cache-invalidation.md#invalidating-the-collection-list).
 
 **Guidelines:**
 
@@ -21,34 +21,26 @@ Spreading is also what lets the same factory serve `useQuery`, `useSuspenseQuery
 - MUST gate a query that cannot run yet with `enabled` at the call site rather than making the factory return a half-built object.
 - SHOULD keep per-call options to what genuinely varies by call site; anything intrinsic to the operation belongs in the factory.
 
-## Two Status Fields
+## Rendering the List
 
-`status` describes the **data** — `pending`, `error`, `success`; `fetchStatus` describes the **function** — `fetching`, `paused`, `idle`. Both are defined in the [Queries guide](https://tanstack.com/query/latest/docs/framework/react/guides/queries), which also explains why they are separate fields. What that page does not say is that reading the wrong one is the most common loading-state bug.
+`status` describes the data result, and `fetchStatus` describes the request. A cached list can be ready to display while a refetch runs or after that refetch fails. With no cached data, a gated or paused first request can be pending without fetching. See the [Queries guide](https://tanstack.com/query/latest/docs/framework/react/guides/queries).
 
-A query can be `pending` **without fetching** — disabled, or paused with no network. Rendering a spinner on `isPending` alone therefore shows a spinner forever on a device that is offline. The derived flag `isLoading` (`isPending && isFetching`) is the one a first-load spinner should read.
+Read the rows in order for the collection query above:
 
-**Guidelines:**
-
-- MUST read `isLoading` rather than `isPending` for a first-load spinner wherever a query can be disabled or paused.
-- SHOULD use `isFetching` for a background-refresh indicator, distinct from the first-load surface.
-- SHOULD use `useIsFetching` or `useIsMutating` for an application-wide activity indicator rather than threading flags upward.
-
-## The Four Branches
-
-A data-backed component has four branches — loading, error, empty, loaded. That all four must exist, and how the surfaces behind them are built, belongs to a React component development capability. What this reference owns is **which query field selects which branch**, because reading the wrong one is how a branch becomes unreachable.
-
-| Branch  | Selected by                                          |
-| ------- | ---------------------------------------------------- |
-| loading | `isLoading`, not `isPending` — see the section above |
-| error   | `isError`, with `error` for the copy                 |
-| empty   | the resolved `data`, once success is established     |
-| loaded  | everything else                                      |
+| Query result                                     | What the component renders                                                                                                                  |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `query.data !== undefined`                       | The list, or its empty state if `data.length === 0`. Keep it visible during a refetch. `isFetching` can show refresh activity alongside it. |
+| `query.isLoading` (`isPending && isFetching`)    | A first-load spinner.                                                                                                                       |
+| `query.isError`                                  | The initial error, with a retry action for a retryable failure.                                                                             |
+| `query.fetchStatus === "paused"`                 | A waiting state until the first fetch can run.                                                                                              |
+| Pending and idle (for example, `enabled: false`) | The prerequisite or idle state until the query is enabled.                                                                                  |
 
 **Guidelines:**
 
-- MUST select the loading branch from `isLoading` and the empty branch from the resolved `data`, so neither becomes unreachable on a gated or offline query.
-- MUST drive the error branch's retry from `refetch`, and omit the control where the failure is not retryable — see [error-handling.md](./error-handling.md).
-- SHOULD map the error to user-facing copy outside the component body rather than branching on error kinds inline.
+- MUST select the empty or populated list from defined data, including during a background refetch.
+- MUST use `isLoading` for the first-load spinner so a disabled or paused first fetch can show its waiting state.
+- MUST drive a retryable error's retry control from `refetch`. For retry policy and user-facing copy, see [error-handling.md](./error-handling.md).
+- SHOULD use `useIsFetching` or `useIsMutating` for an application-wide activity indicator.
 
 ## What a Component Subscribes To
 

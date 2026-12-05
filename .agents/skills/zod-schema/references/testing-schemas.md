@@ -68,9 +68,7 @@ it("still rejects a cover image missing its Open Graph size", () => {
 
 ## Round-Tripping a Codec
 
-Whether a codec's encoded output is part of the public contract, and so earns a test, is a unit-testing capability's call. What Zod adds is a reason that call is easy to get wrong: a codec's read half is exercised by every read path, its write half usually is not, and the asymmetries in [codecs.md](./codecs.md) mean a passing decode implies nothing at all about encode.
-
-The Zod-specific shape of the test is a round trip through the codec's own two directions — `.encode()` over a `.decode()` result — which catches the field the decode side reads and the encode side forgets.
+For a boundary that writes encoded values, pass the decoded fixture back to the codec’s encoder and compare its output with the expected wire value. Use the original fixture for a lossless round trip or the expected canonical form when encoding normalizes it. The [timestamp example](./codecs.md#what-a-codec-is-for) shows both calls. The project’s unit-testing practices own coverage of the public contract.
 
 **Guidelines:**
 

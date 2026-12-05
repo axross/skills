@@ -1,6 +1,6 @@
 ---
 name: expo-app-development
-description: Working on an Expo app's framework layer — the shell around the components, covering routes, app config, config plugins, permissions, safe areas, assets, on-device storage, testing, SDK upgrades, running a development build on a simulator or emulator, and shipping a build or update. Triggers on "expo-router", "prebuild", "CNG", "EXPO_PUBLIC_", "splash screen", "deep link", "expo-updates", "runtime version", "EAS", "expo-doctor", "simulator", "emulator", "adb", "simctl". For a component's composition, state, or styling, use the React component capabilities. Derives no rules for `+api.ts` API routes, web or server output (beyond serving the web build for verification), native module authoring, brownfield integration, DOM components, or App Clips.
+description: Working on an Expo app's framework layer, covering routes, app config, config plugins, permissions, safe areas, assets (including launcher icons, splash artwork, and Metro-bundled images), on-device storage, testing, SDK upgrades, running a development build on a simulator or emulator, and shipping a build or update. Triggers on "expo-router", "prebuild", "CNG", "EXPO_PUBLIC_", "splash screen", "deep link", "expo-updates", "runtime version", "EAS", "expo-doctor", "simulator", "emulator", "adb", "simctl". For a component's composition, state, or styling, use the React component capabilities. Derives no rules for `+api.ts` API routes, web or server output (beyond serving the web build for verification), native module authoring, brownfield integration, DOM components, or App Clips.
 user-invocable: false
 ---
 
@@ -112,8 +112,8 @@ See [assets-and-images.md](./references/assets-and-images.md) for:
 
 - embedding a font at build time versus loading one at runtime, and loading only the faces used
 - importing vector graphics as components, and the bundler wiring that requires
-- registering extra asset extensions, and pre-loading a heavy asset
-- supplying the app icon, adaptive icon, and splash image
+- bundling an in-app image with Metro, registering extra extensions, and pre-loading an asset
+- configuring native launcher icons, adaptive icon layers, and splash artwork
 - rendering a remote image with a cache policy, placeholder, and stable recycling key
 
 ## Permissions
@@ -149,7 +149,7 @@ See [observability-wiring.md](./references/observability-wiring.md) for:
 
 See [development-builds.md](./references/development-builds.md) for:
 
-- deciding whether a change needs a new native build or only a reload
+- deciding whether to rebuild a development client or reload it during local development
 - choosing a development build over the general-purpose client app
 - registering custom entries in the developer menu
 - selecting which build the launcher opens by default
@@ -182,8 +182,8 @@ See [build-and-updates.md](./references/build-and-updates.md) for:
 - what the app must declare regardless of which pipeline builds it
 - treating a hosted service and a self-hosted native pipeline as two adapters
 - separating build profiles by distribution and by the channel they subscribe to
-- deciding whether a change can ship as an over-the-air update at all
-- keeping a runtime version and an update channel compatible
+- choosing a new native build or an over-the-air update for a change to code or assets
+- targeting installed builds by platform and runtime version, and checking the EAS Update channel’s branch
 
 ## Expo MCP
 

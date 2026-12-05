@@ -25,27 +25,20 @@ The same ordering applies across UI stacks:
 - MUST add a new test id to the component when no stable hook exists rather than reaching for a structural selector.
 - MAY scope a structural locator inside a test-id-anchored container as a last resort for third-party-rendered DOM the project cannot instrument; leave a comment naming why no stable hook was possible.
 
+The item summary opens a portaled menu. The application controls the portal container, but the menu library exposes its items only by role and name.
+
 **Example:**
 
 ```ts
-import { expect, type Locator, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
-test("Item summary section", async ({ page }) => {
-  const itemPage = page.getByTestId("page");
-  let summary: Locator;
+test("Opening item actions shows a Share option", async ({ page }) => {
+  await page.goto("/items/example");
+  const summary = page.getByTestId("item-page").getByTestId("summary");
+  await summary.getByTestId("open-actions").click();
 
-  await test.step("Verify the title", async () => {
-    summary = itemPage.getByTestId("summary");
-
-    await expect(summary.getByTestId("title")).toBeVisible();
-  });
-
-  await test.step("Verify the action links", async () => {
-    const actions = summary.getByTestId("actions");
-
-    // Portaled out of the component's markup: match by role, not a test id.
-    await expect(actions.getByRole("link", { name: "Share" })).toBeVisible();
-  });
+  const menu = page.getByTestId("actions-portal");
+  await expect(menu.getByRole("menuitem", { name: "Share" })).toBeVisible();
 });
 ```
 

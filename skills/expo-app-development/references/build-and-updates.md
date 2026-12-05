@@ -32,9 +32,9 @@ The distinction to keep sharp is between a build for developers, a build for tes
 
 ## Over-the-Air Updates
 
-An over-the-air update replaces the app's **JavaScript bundle and its bundled assets** on devices already carrying a compatible native binary. That boundary is the whole of the mechanism, and everything else follows from it.
+An over-the-air update replaces the **JavaScript bundle and its bundled assets**, including images Metro packages for use in a screen. If the project filters update assets, [verify that the export includes the changed image](https://docs.expo.dev/eas-update/asset-selection/#verifying-that-an-update-includes-all-required-app-assets). Metro also resolves images that the filter excludes. For an installed build configured to receive updates, check [runtime compatibility and delivery targeting](#runtime-versions-and-channels).
 
-An update **cannot** change: native dependencies, config-plugin output, permissions, entitlements, icons, the splash screen, identity keys, or the SDK. A change touching any of those needs a store release. Attempting to ship one over the air produces an update that installs and then crashes on the device it was meant to fix.
+Native dependencies, config-plugin output, permissions, entitlements, launcher icons, native splash artwork, identity keys, and the SDK are part of the binary. Changing any of them requires a new build and, for store distribution, a store release.
 
 **Guidelines:**
 
@@ -45,16 +45,16 @@ An update **cannot** change: native dependencies, config-plugin output, permissi
 
 ## Runtime Versions and Channels
 
-Two mechanisms decide which devices receive which update, and confusing them is the usual cause of an update that goes nowhere or reaches the wrong build.
+The update’s platform and runtime version must match the installed build, and the update service must target that build.
 
-The **runtime version** describes the native binary's capabilities. An update is only delivered to a binary whose runtime version matches — this is the compatibility guard. Its policy determines when the value changes, and a policy that changes it too rarely delivers updates to binaries that cannot run them; too often, and no binary is ever eligible.
+The **runtime version** identifies the native capabilities the bundle can use. Reusing a runtime version after those capabilities change can deliver an incompatible bundle. Changing it unnecessarily excludes builds that could still run the update.
 
-The **channel** describes an audience. A build subscribes to a channel, and an update is published to one. Channels route; runtime versions gate.
+On EAS Update, the build’s **channel** points to a branch. For example, if the production channel points to the release branch, publish the image update to that branch to reach eligible production builds. [How Expo matches updates and builds](https://docs.expo.dev/eas-update/how-it-works/)
 
 **Guidelines:**
 
 - MUST set a runtime-version policy deliberately, and change it whenever the native binary's capabilities change.
-- MUST publish an update to the channel the target builds subscribe to, and confirm the mapping rather than assuming it.
+- MUST confirm that the intended EAS Update channel maps to the branch containing the update.
 - MUST NOT publish to a production channel from a working branch; treat channel targeting with the care of a deployment target.
 - SHOULD verify an update against a build from the same runtime version before publishing it to users.
 - SHOULD align the update’s release tagging with the error tracker when update identity is an allowed report field.
