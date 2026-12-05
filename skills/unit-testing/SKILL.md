@@ -1,6 +1,6 @@
 ---
 name: unit-testing
-description: Writing, auditing, refactoring, reviewing, or running unit tests from the caller's point of view. Use for redundant cases or assertions, coverage gaps, regressions missed despite full coverage, declarative UI test boundaries, and guarantees a type checker can enforce. Runner-specific guidance owns configuration and mocking APIs, end-to-end testing owns browser or device journeys, and quality assurance owns verification-evidence adequacy. Covers named subtests and parameterized cases, fixtures, boundary fakes, schemas, async assertions, and focused snapshots.
+description: Writing, auditing, refactoring, reviewing, or running unit tests for caller-visible behavior. Use when a side effect needs an assertion, a fixture or boundary fake must expose it, or full coverage misses a regression. Runner-specific guidance owns configuration and mocking APIs, end-to-end testing owns browser or device journeys, and quality assurance owns verification-evidence adequacy. Covers redundant cases, coverage gaps, named subtests, parameterized cases, declarative UI, schemas, type-checker guarantees, async errors, and focused snapshots.
 user-invocable: false
 ---
 
@@ -8,7 +8,7 @@ user-invocable: false
 
 Use unit tests to exercise a small contract from a caller's point of view, independently of framework wiring, the data layer, or the browser. Follow the language and runner's conventions for discovery, grouping, assertions, and completion. Examples use JavaScript test blocks, Go subtests, and Python test methods.
 
-Where a project ships a capability for its specific runner, that capability owns the **mechanism** — the config file, pools and isolation, coverage providers, reporters, and the runner's own mocking and fake-timer API — and this skill owns what to assert, how a spec is shaped, and whether the behavior belongs in a unit test at all. Reach for the runner's capability when the question is which option or which call; reach for this one when the question is what the test should verify.
+For runner configuration, pools, isolation, coverage providers, reporters, or mocking and fake-timer APIs, use the project's runner-specific guidance where available.
 
 Start a suite audit with the caller's contracts and the existing tests. A question about one assertion, a type guarantee, or a declarative view can go directly to its own reference.
 
@@ -52,9 +52,8 @@ See [spec-structure-and-naming.md](./references/spec-structure-and-naming.md) fo
 
 See [behavior-and-implementation-details.md](./references/behavior-and-implementation-details.md) for:
 
-- avoiding tests that overfit private helpers, dependency internals, callback mechanics, or call shapes
-- keeping assertions focused on exported behavior from a caller's point of view
-- deciding when an implementation detail is actually part of the public contract
+- deciding whether a downstream request, its arguments, or its ordering is part of the caller's contract
+- recognizing tests coupled to private helpers, dependency internals, or callback mechanics
 - deciding whether several events reproduce one lifecycle fault
 - exact values promised by external specifications or project public contracts versus copied private literals
 
@@ -62,20 +61,20 @@ See [behavior-and-implementation-details.md](./references/behavior-and-implement
 
 See [fixtures-fakes-and-aha.md](./references/fixtures-fakes-and-aha.md) for:
 
-- creating fixtures, setup helpers, boundary fakes, mocks, spies, or shared constants
-- choosing raw malformed inputs for validation and representative valid fixtures elsewhere
-- choosing duplication over premature abstraction when test cases need local clarity
-- keeping reusable test helpers obvious, narrow, and behavior-oriented
+- choosing a representative valid input or preserving malformed input for rejection or recovery
+- building a fresh boundary fake that records the evidence an assertion needs
+- deciding when to share fixtures, helpers, or constants and when to keep setup local
+- choosing and restoring mocks or spies
 
 ## Assertions, Snapshots, and Side Effects
 
 See [assertions-snapshots-and-side-effects.md](./references/assertions-snapshots-and-side-effects.md) for:
 
-- choosing assertions for values, async errors, side effects, and mock calls
+- verifying a promised side effect after completion, including its payload or the absence of a write after rejection
+- choosing assertions for returned values and async errors
 - deriving an expected result independently of the implementation
 - choosing an assertion that distinguishes a branch, including a negative case where it adds evidence
 - deciding when snapshots are appropriate and how to keep them focused
-- verifying observable outcomes without relying on incidental implementation details
 
 ## Schemas and Types
 
