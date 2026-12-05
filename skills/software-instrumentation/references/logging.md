@@ -23,19 +23,16 @@ Levels are the filter operators reach for under pressure, so a message at the wr
 | `warn`  | Recoverable unexpected conditions — execution continues but something is worth investigating.                                                          | Shown                                                |
 | `error` | Reserved — see the rule below.                                                                                                                         | —                                                    |
 
-The flow below picks the level from the existing rules in order — an error with a dedicated tracker never routes to `logger.error()`, and an uncertain trace defaults to `debug`:
+Choose a level for a record the project permits. An actionable skip and a report of an incident serve different purposes.
 
 ```mermaid
 flowchart TD
-  A{What is this line?} --> B{An unexpected failure?}
-  B -->|Yes| C{Does the project have a dedicated error tracker?}
-  C -->|Yes| D[Apply the tracker collection contract]
-  C -->|No| E[logger.error - the sanctioned failure channel here]
-  B -->|No| F{Execution continues, but something is worth investigating?}
-  F -->|Yes| G[logger.warn]
-  F -->|No| H{A notable normal-progress milestone?}
-  H -->|Yes| I[logger.info]
-  H -->|No / unsure| J[logger.debug - cheap to promote later]
+  A{What are you recording?} -->|Recoverable skip worth investigating| W[logger.warn]
+  A -->|Notable progress milestone| I[logger.info]
+  A -->|Routine diagnostic step| D[logger.debug]
+  A -->|Unexpected failure for incident reporting| T{Does the project have a dedicated error tracker?}
+  T -->|Yes| C[Apply the tracker collection contract]
+  T -->|No| E[Use logger.error only if the sink and data are permitted]
 ```
 
 **Guidelines:**
@@ -43,7 +40,7 @@ flowchart TD
 - SHOULD use `logger.info()` for normal-progress milestones that stay valuable in production.
 - SHOULD use `logger.warn()` for recoverable unexpected conditions where execution continues.
 - SHOULD use `logger.debug()` for routine per-step lifecycle tracing, and prefer `debug` over `info` when unsure — a trace that turns out to matter is cheap to promote, whereas surplus production `info` is exactly the noise levels exist to filter.
-- MUST NOT use `logger.error()` for errors **when the project has a dedicated error tracker** — apply the tracker’s collection contract and follow the application recovery path (see [error-handling.md](./error-handling.md)). Only when there is **no** error tracker is `logger.error()` the sanctioned channel for an unexpected failure.
+- MUST NOT use `logger.error()` for errors **when the project has a dedicated error tracker** — a denied or unavailable capture leaves the original [recovery or rethrow](./error-handling.md) in place. Without a dedicated tracker, use `logger.error()` for an unexpected failure only when the project authorizes that sink and its fields.
 
 ## Logger Setup
 
