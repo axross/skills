@@ -6,15 +6,13 @@ Part of the research-grounded best-practices set for this skill (see the skill's
 
 ## Provide a visible, high-contrast focus indicator and a logical focus order
 
-Four failures recur here, and every one of them survives a review that only looks at the screen: outline: none set for aesthetics with nothing behind it, a ring so thin or low-contrast it disappears on a busy or dark surface, positive tabindex values that hijack the natural order, and boxes reordered visually while the source order stays untouched. A keyboard or switch user tracks their location on screen entirely through the focus indicator, so any one of the four makes the interface unusable for them even when every other pixel is polished.
+Show where keyboard focus actually is, including during a state change. A disabled button that loses focus clears its ring even if no blur callback fires. A control that intentionally keeps keyboard focus while unavailable keeps a visible indicator. Re-enabling it reflects the current focus location.
 
-Treat the ring as a real token rather than a browser default. Build it as a solid outline of at least 2px — doubled to ~4px if dashed or dotted, since the gaps eat into the contrasting area — driven by :focus-visible so it appears for keyboard traversal without flashing on every mouse click. Push it clear of the element with outline-offset so it reads as a distinct halo rather than a border tweak, and give it a shape that clears rounded corners. Because a single color cannot guarantee 3:1 on both light and dark grounds, the robust pattern pairs two contrasting layers — outline: 3px solid <ink> plus box-shadow: 0 0 0 6px <paper> — so one edge always contrasts ([designing conformant focus indicators](https://www.sarasoueidan.com/blog/focus-indicators/)).
-
-The measurable bar it has to clear: a contrasting area at least as large as a 2px-thick perimeter of the component (for a w×h element, roughly 4w+4h CSS px), a 3:1 change between the focused and unfocused states of those same pixels, and 3:1 against whatever the ring sits on ([SC 2.4.13](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)). Two further criteria finish the job. Keyboard traversal must follow the visual reading order and preserve meaning ([SC 2.4.3](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html)), which means DOM/source order has to match the layout you designed — CSS grid/flex order, absolute positioning, and visually-reordered two-column layouts each silently diverge the tab sequence from what the eye follows, so a user tabs from a field to something across the screen, then back. And sticky headers, bottom toolbars, and cookie bars must never cover the focused element ([SC 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)), so leave scroll padding for it.
+On the web, [Focus Visible (AA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) requires a visible keyboard focus indicator. Use a focus-ring token and measure the authored cue against its adjacent colors. This skill also targets [Focus Appearance (AAA)](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html): an area at least as large as a 2 CSS px perimeter where the same pixels change by at least 3:1 between unfocused and focused. Check these two comparisons separately in each theme and state where the ring appears. Two contrasting layers can help on mixed grounds. [Designing conformant focus indicators](https://www.sarasoueidan.com/blog/focus-indicators/)
 
 **Good Example:**
 
-> A primary button on a dark surface shows, on keyboard focus, a 2px solid ring offset 2px outside its rounded corners plus a thin contrasting inner halo (outline: 2px solid + box-shadow ring), driven by :focus-visible so it never flashes on mouse clicks — and its 3:1 contrast holds against both the button fill and the page behind it.
+> Tab to a button with a solid 2px ring offset onto the page. If it keeps focus while saving, mute the button fill and keep the ring visible around it. Check the [resolved ring and page colors](./color-and-contrast.md#meet-contrast-minimums-for-text-and-non-text-ui-per-theme) in each theme. Tab away before saving finishes and the ring follows focus to its new location.
 
 **Bad Example:**
 
@@ -22,10 +20,10 @@ The measurable bar it has to clear: a contrasting area at least as large as a 2p
 
 **Guidelines:**
 
-- MUST render a keyboard focus indicator on every interactive control via :focus-visible, and MUST NOT set outline: none without substituting an equivalent visible ring.
-- MUST specify the ring as a real token at least 2px thick (roughly 4px when dashed or dotted), offset outside the element with a shape that clears its rounded corners, so its contrasting area and 3:1 focused-versus-unfocused change meet SC 2.4.13.
-- SHOULD pair two contrasting layers — e.g. a solid outline plus an offset box-shadow halo — so the indicator holds 3:1 against both the component and the ground behind it on light and dark surfaces.
-- MUST match DOM/source order to the visual reading order and reserve positive tabindex values, and MUST leave scroll padding so sticky headers, toolbars, or banners never obscure the focused element.
+- MUST show a visible indicator wherever keyboard focus remains, including on an intentionally focusable disabled control. On the web, use `:focus-visible` and replace a removed default outline with an equivalent visible cue.
+- MUST specify an offset ring that clears rounded corners, at least 2px thick (roughly 4px for dashed or dotted rings). Check for a 3:1 visible edge against adjacent colors wherever focus appears. Verify its contrasting area and 3:1 focused-versus-unfocused pixel change against the Focus Appearance target.
+- SHOULD use two contrasting layers when a single ring cannot maintain a 3:1 visible edge across the surfaces it touches in both themes. Verify the rendered indicator, including any state opacity.
+- MUST align the tab sequence with the meaningful visual reading order and avoid positive `tabindex`. Leave scroll padding so sticky headers, toolbars, or banners keep the focused control in view. [Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html) · [Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)
 
 Sources: [Button States: Communicate Interaction — Nielsen Norman Group](https://www.nngroup.com/articles/button-states-communicate-interaction/)
 
