@@ -1,6 +1,6 @@
 ---
 name: next-app-development
-description: Writing or reviewing a Next.js App Router change — the version 16 framework layer, covering routing, rendering, caching, mutations, and deployment. Triggers on "app router", "server component", "use client", "use cache", "server action", "route handler", "proxy.ts", "middleware", "generateMetadata", "revalidateTag", "next/image", "next.config", "instrumentation", "cacheComponents", an auth interrupt, a hydration or serialization error, or a route rendering dynamically when it should be static. For a component's own composition, props, and state use a React component development capability; for CSS and themes a React component styling one. Pages Router out of scope.
+description: Writing or reviewing a Next.js 16 App Router change, including component placement and refreshing data or the router after a write. For a component's own composition, props, and state use a React component development capability. For CSS and themes use a React component styling capability. Pages Router is out of scope. Covers routing, rendering, caching, mutations, and deployment. Triggers on "app router", "server component", "use client", "use cache", "server action", "route handler", "proxy.ts", "middleware", "generateMetadata", "revalidateTag", "next/image", "next.config", "instrumentation", "cacheComponents", an auth interrupt, a hydration or serialization error, or an unexpectedly dynamic route.
 user-invocable: false
 ---
 
@@ -71,7 +71,7 @@ See [route-modules.md](./references/route-modules.md) for:
 
 See [navigation.md](./references/navigation.md) for:
 
-- linking between routes, and when an imperative navigation is the right tool
+- linking between routes, navigating imperatively, or calling `router.refresh()` from a Client Component
 - prefetching defaults, and turning prefetch down on a large or costly route
 - surfacing pending state on a link
 - the search-params hook that opts a route out of static rendering, and how to contain it
@@ -82,12 +82,10 @@ See [navigation.md](./references/navigation.md) for:
 
 See [component-boundaries.md](./references/component-boundaries.md) for:
 
-- the three categories a component can occupy, and the decision tree that picks one
-- universal components as the default, and the four constraints that define them
-- what belongs on the server as a positive catalogue, not just a prohibition
-- placing the client boundary as low as possible, and what crosses it
-- serializable props, interleaving, and why an async client component is invalid
-- the two composition patterns this skill recommends, with the hydration mistakes they avoid
+- placing a props-only component, a server data read, or an interactive leaf
+- splitting a component that needs both server data and browser interaction, including transitive imports
+- passing serializable props, Server Functions, promises, or server-rendered children to a Client Component
+- avoiding async Client Components and hydration mismatches
 
 ## Directives
 
@@ -150,9 +148,9 @@ See [caching.md](./references/caching.md) for:
 - declaring a cache lifetime explicitly instead of inheriting the default profile
 - why runtime request data cannot be read inside a cached scope, and the pattern that replaces it
 - how a cache key is built, and the cardinality trap in closure capture
-- tagging entries, and the three invalidation APIs and what distinguishes them
-- path-based invalidation and why user input must never reach it
-- wiring invalidation to the write that causes it
+- choosing tag expiry, stale-while-revalidate, path invalidation, or a router-only refresh after a write
+- matching the operation to its caller in a Server Action, Route Handler, or Client Component
+- wiring invalidation to the write and selecting a trusted path or tag
 
 ## Error Handling
 
@@ -243,7 +241,7 @@ See [observability-wiring.md](./references/observability-wiring.md) for:
 
 See [bundling.md](./references/bundling.md) for:
 
-- why the client boundary is transitive, and how a server-only package reaches a client bundle
+- tracing an unexpected dependency or server-only package in a client bundle
 - externalizing a server package, and transpiling one that ships untranspiled
 - barrels and namespace imports that defeat tree-shaking, and how `optimizePackageImports` rewrites them
 - dynamic imports, disabling server rendering on one, and the SEO trap that follows
