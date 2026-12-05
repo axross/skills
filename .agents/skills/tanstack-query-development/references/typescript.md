@@ -47,8 +47,7 @@ The Suspense hooks skip this entirely — `data` is guaranteed defined, which is
 
 **Guidelines:**
 
-- MUST narrow on `status` or a boolean flag before reading `data`, rather than asserting it is defined.
-- SHOULD order the branches loading → error → loaded so the loaded branch narrows naturally, which is also the render order in [consuming-queries.md](./consuming-queries.md).
+- MUST narrow the result or check that `data` is defined before using it. For a list that keeps cached data visible during a refetch, see [Rendering the List](./consuming-queries.md#rendering-the-list).
 
 ## Typing the Error
 
