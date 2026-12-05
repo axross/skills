@@ -124,7 +124,7 @@
     "technical-document-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "3c2627fd92be9505f7735ed99520908ae31c682465a9d1c416fdd991495fa57a"
+      "computedHash": "35512c27208613df0f723bdf2e000f2195cab7a7a85af3dab1494ebb386ac448"
     },
     "unit-testing": {
       "source": "./skills",

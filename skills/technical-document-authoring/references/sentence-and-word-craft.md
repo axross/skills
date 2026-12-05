@@ -119,13 +119,13 @@ The worst offenders in technical writing — `it`, `this`, `that`, and `they` �
 
 **Good Examples:**
 
-> …the request handler. The request handler then…
+> The handler calls the worker. The worker logs the error.
 
 > This behavior … This setting …
 
 **Bad Examples:**
 
-> …the request handler. It then… (referent unclear)
+> The handler calls the worker. It logs the error.
 
 > This is important. (bare pronoun referring to the previous sentence)
 
