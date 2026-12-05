@@ -6,12 +6,9 @@ When research, plan, or design output is about to cross a phase boundary, use [p
 
 ## Intake and Defaults
 
-A named tracking target enters planning; an existing delivery target enters recovery and addressing. A free-form change first needs a durable tracking target. The tracking target is the project's own—an issue in the repository's forge by default, or whichever tracker project policy names instead—and the loop needs to know only that it is durable and holds the plan. These defaults preserve the loop's tracking target → plan → draft delivery path when a project supplies no more-specific change policy. They are not permission to make an external write.
+Start a new change in the project's durable tracking target (a forge issue by default), where its plan is stored. For an existing issue, check the current plan, its approval and the pending phase. If execution is pending on the approved revision, go to [Execute and Verify](#execute-and-verify). An existing delivery target calls for [recovery](./resuming-and-handoff.md) and addressing.
 
-Choose the entry from actual target, canonical-plan and approval evidence. The
-following aid applies the existing [plan identity](./plan-document.md),
-[recovery](./resuming-and-handoff.md) and
-[operation-grant](./run-state-and-reporting.md#scoped-operation-grants) contracts:
+Use the evidence below to choose an entry under project policy. Check [plan identity](./plan-document.md#plan-revision-identity) and [operation grants](./run-state-and-reporting.md#scoped-operation-grants) separately before acting.
 
 | Available evidence                                                                                | Next permitted action                                                                                                                                                    | Boundary to preserve                                                                       |
 | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
@@ -32,20 +29,12 @@ identify that blocker under the intake rules below.
 
 **Contrasting Examples:**
 
-> **Named issue:** “Work on issue #42.” Load the change loop through the
-> project's entry before drafting or editing. Read #42 for its plan, approval
-> and any existing delivery target. Check the current default branch for an
-> adopted standing grant and verify its human evidence and scope. Suppose
-> the issue is new and the grant covers plan storage, branch pushes, draft
-> publication and the selected review request. Record the plan on #42, obtain
-> independent review of its current revision, then ask the human to approve
-> that revision. If the host requires an explicit request to start the reviewer,
-> ask for that effect at the same gate. After approval, implement, verify and
-> complete the pre-push checkpoint. Push the branch and open the draft.
-> Request review when authorized, continuing independent work if that request
-> still needs permission. Once review or CI is running, its result is pending.
-> With no independent work, subscription or explicitly permitted check-in,
-> report the awaited result and resume by checking its actual state on return.
+> **Named issue:** “Work on issue #42.” Read #42 for the plan, approval and
+> any delivery target. If the issue is new, check the default branch for a
+> human-adopted grant covering plan storage and the intended delivery effects.
+> With plan storage authorized, record the plan, obtain independent review of
+> its current revision, then ask the human to approve it. If the host needs an
+> explicit request to start the post-push reviewer, ask for it at the same gate.
 
 > **Fresh request:** “Combine the README's setup and development sections.”
 > The project requires a tracked plan and approval, and neither exists. Read
@@ -54,8 +43,8 @@ identify that blocker under the intake rules below.
 
 > **Approved continuation:** “Continue the README reorganization.” The tracked
 > plan's exact identity still matches actual human approval, the pending phase
-> is execution and its grants still cover the effects. Resume implementation
-> from the actual tree without asking for the same approval again.
+> is execution and its grants still cover the effects. Follow [Execute and Verify](#execute-and-verify)
+> from the actual tree.
 
 > **Read-only question:** “Where does this README explain development setup?”
 > Read the document and answer. Discovering a possible improvement does not

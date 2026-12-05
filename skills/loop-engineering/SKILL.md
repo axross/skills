@@ -1,6 +1,6 @@
 ---
 name: loop-engineering
-description: Driving a code change or document update through plan review, approval, execution, verification, pre-push review and post-push review — including review-route selection, how injected instructions meet gates, subscription-first waiting for pending CI and review, blocked verification, run recovery, and releasing a merged or closed change's local resources. Owns phase placement, approval revision, evidence, finding state, and recovery meaning—not generic deliverable-review method, check-failure diagnosis, host execution APIs, or delivery storage. Development practices own verification diagnosis; conduct practices own non-code deliverable review; project policy chooses gates and branches. Covers created-resource records and claims on shared simulators, emulators, devices and ports. Defer to a host project's own more-specific change loop where present. Not for standalone read-only questions, investigations, or reviews that change nothing.
+description: Driving a code or documentation change from plan review and approval through delivery, including implementing an approved plan and addressing pre-push or post-push review findings. Owns phase transitions, evidence, finding disposition and recovery. Project policy selects gates, branches and storage. Follow a more specific project change loop where present. Development practices diagnose failed checks, conduct practices review non-code deliverables, and the host supplies execution tools. Standalone read-only questions, investigations and reviews stay outside the loop. Covers review routes, injected instructions, subscription-first waiting for CI and review, claims on shared devices and ports, and release of recorded resources after merge or closure.
 user-invocable: false
 ---
 
@@ -37,7 +37,8 @@ See [plan-document.md](./references/plan-document.md) for:
 
 See [phase-progression.md](./references/phase-progression.md) for:
 
-- anchoring a new change in its tracking target, with a first progress update naming the phase, tracking issue and plan-approval state, and making its first edit or branch operation, under intake and the delivery defaults
+- [intake](./references/phase-progression.md#intake-and-defaults) for a new or existing change, the working branch and the first update naming the current phase, tracking issue (or its absence) and plan approval state
+- [executing a current approved plan](./references/phase-progression.md#execute-and-verify), from qualifying the implementation assignment before the first edit through verification, self-review and the first pre-push checkpoint
 - how an injected task instruction meets the gates, including a request to keep a subscription past the loop's stops
 - running verification for a changed surface and opening or addressing a delivery target, under project policy and post-push review
 - choosing available actions when verification fails or review/CI is pending, identifying concrete dependencies, and waiting by the subscription-first rule
@@ -83,7 +84,7 @@ See [finding-response.md](./references/finding-response.md) for:
 
 - choosing an author-side response to a pre-push or post-push review finding through feedback judgment and causal correction selection
 - the bounded response practice when conduct or development capabilities are absent
-- response reasoning distinct from finding disposition and fresh-review input
+- returning to the stage that raised the finding for disposition and fresh review, or amending the plan when a remedy changes approved scope
 
 See [pre-push-review.md](./references/pre-push-review.md) for:
 
