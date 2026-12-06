@@ -34,7 +34,7 @@
     "conventional-commits": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "a5e120796961da15fba0c360e3efdf81f703a78144ad95fc6834515e6d27c846"
+      "computedHash": "4c55bff458ca33b79f90a2cae12f6ff2e37260dcf66171fed3233c4ee9fdbcc4"
     },
     "end-to-end-testing": {
       "source": "./skills",
