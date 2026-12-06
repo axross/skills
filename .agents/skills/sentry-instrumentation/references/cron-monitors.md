@@ -6,7 +6,7 @@ Verified against `@sentry/nextjs` 10.69.0 and [Sentry's crons documentation](htt
 
 ## Reporting a Job's Outcome
 
-A monitor marks a run missed when its expected start check-in never arrives within the configured margin. A run that starts and exceeds the maximum runtime times out.
+A scheduled monitor marks a run missed when its expected start check-in never arrives within the configured margin. A run that starts and exceeds the maximum runtime times out.
 
 `Sentry.withMonitor(monitorSlug, runJob)` sends the start and reports `ok` when the callback returns or its promise resolves, and `error` when it throws or rejects. Return the job's promise for asynchronous work.
 
@@ -18,6 +18,8 @@ A monitor marks a run missed when its expected start check-in never arrives with
 - MUST guard each manual report separately. Attempt the start, then run the job exactly once even if reporting threw. If the start returned an ID, attempt the matching completion in its own error handler. Return the job's original result or propagate its original error even if completion reporting throws.
 
 ## Describing the Schedule
+
+Sentry needs the expected schedule to detect a missed run. Create the monitor in Sentry ahead of time, or pass its configuration as the third argument to `withMonitor` or the second argument to the initial `captureCheckIn`. Sentry creates or updates the monitor when it receives that check-in.
 
 Set `schedule` to the job's crontab expression or interval. The monitor measures `checkinMargin` from the scheduled start and `maxRuntime` from the actual start, both in minutes.
 
