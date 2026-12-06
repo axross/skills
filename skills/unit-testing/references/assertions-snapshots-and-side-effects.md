@@ -83,23 +83,33 @@ expect(fullRecordWithDatesAndRelations).toMatchSnapshot();
 
 ## Async, Errors, And Side Effects
 
-An async test can pass before a background operation has finished. Give the runner a completion signal that carries failures back to the test, then check the result, error, or promised side effect. In JavaScript, an assertion on a promise can itself return a promise.
+An async test can pass before a background operation has finished. Give the runner a completion signal that carries failures back to the test, then check the result, error, or promised side effect. In JavaScript, the assertion itself may need to be awaited, as in `await expect(loadValue()).resolves.toEqual({ ok: true })`.
 
-**Examples:**
-
-```ts
-await expect(validateReferences(repository, data)).rejects.toThrow(
-  /relation='media'/,
-);
-```
+A USD checkout promises one charge request for the purchase total and rejects a negative total with `InvalidTotalError` without requesting a charge. Its promise settles after its gateway work completes. Each case starts with a [fresh gateway fake](./fixtures-fakes-and-aha.md#framework-and-boundary-fakes) that records the requested amounts in cents.
 
 ```ts
-await expect(loadValue()).resolves.toEqual({ ok: true });
+describe("checkout()", () => {
+  it("requests a charge of 1,250 cents for a $12.50 purchase", async () => {
+    const { gateway, amounts } = createRecordingGateway();
+
+    await checkout(gateway, { totalUsd: 12.5 });
+
+    expect(amounts).toEqual([1250]);
+  });
+
+  it("rejects a negative total without requesting a charge", async () => {
+    const { gateway, amounts } = createRecordingGateway();
+
+    await expect(checkout(gateway, { totalUsd: -1 })).rejects.toThrow(
+      InvalidTotalError,
+    );
+
+    expect(amounts).toEqual([]);
+  });
+});
 ```
 
-```ts
-expect(wasUpdateCalled()).toBe(false);
-```
+A call flag suffices when the only promise is whether a request occurs. It would accept a charge of 125 cents in the first case. If it is unclear which request details the caller can rely on, use the [caller perspective checklist](./behavior-and-implementation-details.md#caller-perspective-checklist).
 
 **Guidelines:**
 
@@ -107,4 +117,4 @@ expect(wasUpdateCalled()).toBe(false);
 - SHOULD verify the expected failure through the caller's error channel, such as a returned error, a raised exception, or a rejected promise.
 - SHOULD verify mutation safety when a helper clones or transforms caller-owned objects.
 - SHOULD silence or fake logs in unit tests when logs are incidental to the behavior under test.
-- MUST assert observable side effects when the side effect is the behavior, such as a mocked `update` receiving a preserved status value or not being called after invalid input.
+- MUST assert the promised side effect, including any payload that distinguishes a correct request. Assert call counts or order only when the contract promises them.

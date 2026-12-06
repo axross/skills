@@ -1,6 +1,6 @@
 ---
 name: living-project-documentation
-description: Maintaining a project's engineering docs and migrating existing collections to the Open Knowledge Format (OKF). Use for requests to adopt OKF, set up a new bundle, repair stale runbooks, or update specs, glossary entries and settled decisions. Product requirement document authoring owns change plans, and technical writing owns sentence-level editing. Covers subject layout, missing answers, evidence, published paths and offline exports.
+description: Maintaining engineering docs when a project needs its first operations guide, a stale runbook link lands on the wrong instructions, or a collection needs migration to the Open Knowledge Format (OKF). Product requirement document authoring owns change plans, and technical writing owns sentence-level editing. Covers new bundles, specs, glossary entries, settled decisions, missing answers, evidence, published bookmarks and offline exports.
 user-invocable: true
 ---
 
@@ -22,18 +22,16 @@ The requirement keywords used in this skill and its references follow
 
 See [bootstrapping.md](./references/bootstrapping.md) for:
 
-- the migration workflow for a populated collection, including one that already passes OKF checks
-- the first reader question in an empty bundle, or a request limited to formatting
-
-The migration guide links the worked example and supporting references at
-the decisions they illustrate.
+- starting an empty root with [an index and its first guide](./references/bootstrapping.md#start-with-a-reader)
+- migrating a populated collection, including one that already passes OKF checks, or limiting adoption to formatting
 
 ## Consulting and maintaining docs
 
 See [consulting-and-upkeep.md](./references/consulting-and-upkeep.md) for:
 
-- finding which documented decisions a proposed change affects
-- choosing between a section edit, split, merger or new page and checking the reader's route after the edit
+- [placing the first operations guide](./references/consulting-and-upkeep.md#choose-the-home-for-an-edit) in an existing collection
+- repairing a stale link and [checking the answer from the original caller](./references/consulting-and-upkeep.md#verify-a-readers-route)
+- tracing affected claims and deciding whether to edit, split, merge or add a page
 
 ## Organizing a bundle
 
@@ -45,14 +43,14 @@ See [documentation-structure.md](./references/documentation-structure.md) for:
 See [conventions-and-operations.md](./references/conventions-and-operations.md) for:
 
 - distinguishing a team choice from a product guarantee or architectural boundary
-- placing shared authority, verification and recovery steps across procedures
+- writing a Procedure with [prerequisites, authority, success checks and recovery](./references/conventions-and-operations.md#permission-and-execution)
 
 See [cross-references.md](./references/cross-references.md) for:
 
-- deciding which published paths, fragments and record identities need to survive a move
+- updating editable callers and deciding which published paths, fragments and record identifiers need to survive a move
 - choosing a source citation for readers in the checkout or a separately distributed manual
 
 See [validators.md](./references/validators.md) for:
 
-- checking the whole documentation root against the project's declared distribution
+- choosing focused checks for a pre-OKF collection or whole-root checks for OKF adoption, migration and bundle edits
 - interpreting evidence warnings and type findings, diagnosing a single check or verifying an exported citation

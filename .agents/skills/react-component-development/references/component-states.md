@@ -1,6 +1,6 @@
 # Loading, Empty, and Error Surfaces
 
-Apply this reference when a data-backed component needs to render something other than its loaded content — a skeleton, an empty state, or a failure.
+Apply this reference when choosing what a data-backed component renders while pending, on failure, or after data arrives.
 
 ## One Shared Surface
 
@@ -50,7 +50,7 @@ What a failure _means_ to a user — is it retryable, is it a permission problem
 
 ## Selecting the Branch
 
-A data-backed component has four branches — loading, error, empty, loaded — and they are mutually exclusive. Selecting among them in one readable place beats scattering early returns through the body, because it keeps the component's single root and its wrapper markup in one spot.
+This job-list screen names its root and gives each branch a hook scoped to that root. A reusable component receives its root hook from its caller. The retry button's own hook lets a test verify that a terminal failure offers no retry. [Test hooks for state branches](./testability.md#one-hook-per-state-branch)
 
 **Example:**
 
@@ -58,17 +58,28 @@ A data-backed component has four branches — loading, error, empty, loaded — 
 let content: JSX.Element;
 
 if (isPending) {
-  content = <JobListSkeleton />;
+  content = <JobListSkeleton testID="loading" />;
 } else if (isError) {
-  content = <JobListError error={error} onRetry={refetch} />;
-} else if (data.length > 0) {
-  content = <JobListLoaded jobs={data} />;
+  const failure = mapJobListError(error);
+  content = (
+    <JobListError
+      testID="error"
+      title={failure.title}
+      subtitle={failure.subtitle}
+      tone={failure.tone}
+      action={
+        failure.retryable ? (
+          <RetryButton testID="retry" onPress={() => refetch()} />
+        ) : null
+      }
+    />
+  );
+} else if (data.length === 0) {
+  content = <JobListEmpty testID="empty" />;
 } else {
-  content = <JobListEmpty />;
+  content = <JobListLoaded testID="loaded" jobs={data} />;
 }
 
-// A screen-level root, so it names its own hook. A reusable component takes
-// that hook from its caller through the props spread — see testability.md.
 return (
   <View style={styles.root} testID="job-list">
     {content}
@@ -80,5 +91,4 @@ return (
 
 - MUST handle all four branches for any component backed by data that can be pending, failing, or empty; an unhandled empty branch that renders a bare container is a defect. Whether the pending branch shows a visible cue at all is a latency decision owned by the project's high-fidelity UI design practices — handle the branch structurally regardless, and let that capability decide the treatment.
 - MUST check the empty branch on the loaded data explicitly, rather than letting an empty collection render as an empty list.
-- SHOULD select the branch into one value and render it inside the component's single root, rather than returning early from several places. This narrows the general preference for early returns that the project's code-maintainability practices set, and applies only where there is a shared root and test hook to preserve.
-- SHOULD keep the root element — and its test hook — outside the branch, so a test can assert the component mounted regardless of which state it is in.
+- SHOULD select the branch into one value when the branches share a root and test hook. Rendering that value inside the stable root lets a test identify the mounted component in any state. This is the shared-root exception to the project's general preference for early returns.

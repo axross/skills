@@ -1,8 +1,6 @@
 # Error Handling
 
-Apply this reference when instrumenting or reviewing any code that might throw or receive an error. Error handling is an observability concern: an error that is swallowed, or reported without enough context, is an error nobody can see in production.
-
-In the examples, `reportIfPermitted(...)` is an application function. It checks the current consent state and failure class before touching a tracker, constructs only the permitted fields and isolates reporting failures so recovery can proceed. See the [collection contract](./error-tracking.md#collection-contract).
+The boundary that knows the outcome decides how to recover or rethrow. In the examples, `reportIfPermitted(...)` checks the failure class and current consent, constructs only the fields allowed for the destination, and contains failures from the reporter. See the [collection contract](./error-tracking.md#collection-contract).
 
 ## Deciding What a Caught Error Means
 
@@ -12,10 +10,12 @@ Classify a parse failure at the boundary that defines the input. If an optional 
 flowchart TD
   A[Caught an error] --> B{A known control-flow signal?}
   B -->|Yes| C[Rethrow untouched for the framework]
-  B -->|No| D{Does the collection contract permit this report now?}
-  D -->|Yes| E[Report allowed fields before an early exit]
-  D -->|No| F{Does a caller or boundary need to handle it?}
-  E --> F
+  B -->|No| D{Does this boundary own reporting for a qualifying failure?}
+  D -->|Yes| E{Does the contract permit this report here and now?}
+  E -->|Yes| R[Report allowed fields once]
+  D -->|No| F{Does the caller need to handle the error?}
+  E -->|No| F
+  R --> F
   F -->|Yes| G[Rethrow]
   F -->|No| H[Recover here]
 ```
@@ -30,6 +30,8 @@ Handle each operation where its outcome is known. The request handler owns recov
 - MUST NOT swallow errors silently in nested helpers; let them propagate up the call stack so the root call site can decide.
 - MUST rethrow a caught error when the `catch` exists only for a side effect such as logging — catching without rethrowing hides the error from the root call site.
 
+Here the lookup throws for a missing record or a storage outage. Both use the handler’s not-found fallback. Only the outage qualifies for investigation.
+
 ```typescript
 // CORRECT — nested helper lets errors propagate
 async function fetchRecord(id: string) {
@@ -42,7 +44,9 @@ export async function handleRequest(id: string) {
     return await fetchRecord(id);
   } catch (error) {
     if (isFrameworkControlFlow(error)) throw error;
-    reportIfPermitted("record_read_failed");
+    if (error instanceof StorageUnavailableError) {
+      reportIfPermitted("storage_unavailable");
+    }
     return notFound();
   }
 }

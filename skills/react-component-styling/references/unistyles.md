@@ -1,6 +1,6 @@
 # Unistyles (mobile native)
 
-Apply this reference to a mobile-native component that already uses Unistyles, and to a new one when Unistyles is the project's primary styling mechanism. The platform-neutral rules — composition, tokens, property order, adaptive behaviour — apply either way and are not restated here.
+Apply this reference to a mobile-native component that already uses Unistyles, and to a new one when Unistyles is the project's primary styling mechanism.
 
 This guidance covers mobile-native authoring. When those native styles are shared on web, verification also covers that web target. Web-only Unistyles authoring is outside scope.
 
@@ -73,11 +73,15 @@ const styles = StyleSheet.create((theme, rt) => ({
 
 ## Variants versus Dynamic Functions
 
-Choose the mechanism from the values a style accepts. Use variants for named options. For open runtime values, follow the project’s convention. In its absence, compose an independent dimension at the use site, or use a dynamic entry when the input determines several stylesheet properties. See [Variants](https://www.unistyl.es/v3/references/variants/), [Compound variants](https://www.unistyl.es/v3/references/compound-variants/), and [Dynamic functions](https://www.unistyl.es/v3/references/dynamic-functions/).
+Use [variants](https://www.unistyl.es/v3/references/variants/) for named options and [compound variants](https://www.unistyl.es/v3/references/compound-variants/) for combinations. A measured width or another continuous input belongs under [Open Runtime Values](#open-runtime-values).
 
-**Variants** declare a named group of options in the stylesheet; the component selects one. They support compound cases, are parsed in native code, and keep the JSX free of conditional style arrays.
+**Example — button frame with the Unistyles 3.9.0 Metro resolver and no Unistyles Babel transform:**
 
 ```tsx
+import type { ComponentPropsWithRef, JSX } from "react";
+import { View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
+
 const styles = StyleSheet.create((theme) => ({
   button: {
     borderRadius: theme.radius.md,
@@ -103,8 +107,29 @@ const styles = StyleSheet.create((theme) => ({
   },
 }));
 
-styles.useVariants({ tone, size });
+type FrameProps = ComponentPropsWithRef<typeof View> & {
+  tone?: "neutral" | "accent";
+  size?: "sm" | "md";
+};
+
+function ButtonFrame({ tone, size, style, ...props }: FrameProps): JSX.Element {
+  const selected = styles.useVariants({ tone, size });
+  return <View style={[selected.button, style]} {...props} />;
+}
 ```
+
+The [3.9.0 native implementation](https://unpkg.com/react-native-unistyles@3.9.0/cxx/core/HostUnistyle.cpp) returns a selected sheet. Read its entries on every render, including after changing `tone` from `"accent"` to unset so the button takes its `default` tone. The shipped [codemod](https://unpkg.com/react-native-unistyles@3.9.0/codemods/use-variants.js) makes those reads explicit when migrating standalone calls from the Babel integration. For a trailing interaction guard, see [Merging Styles](#merging-styles).
+
+**Guidelines:**
+
+- MUST express closed options such as intent, size and boolean state with variants and compound variants.
+- MUST call `styles.useVariants(...)` in the component body under the rules of hooks. With the 3.9.0 Metro resolver and no Unistyles Babel transform, read the selected entries from the returned sheet.
+- MUST declare a `default` option in each group. Pass `false` explicitly to select the boolean `false` option. An unset value selects `default`.
+- MUST repeat every option key in each style that declares the same variant group, using an empty object where a style has nothing to add, or the group's type becomes a mismatched union.
+
+### Open Runtime Values
+
+For open values, follow the project's convention. In its absence, compose an independent dimension at the use site, or use a [dynamic entry](https://www.unistyl.es/v3/references/dynamic-functions/) when the input determines several stylesheet properties.
 
 For example, a bar receives its parent's measured width and an optional caller `style`. Until measurement it has zero width. Both implementations keep its height and colour in the registered stylesheet and accept the same props.
 
@@ -157,12 +182,8 @@ If no applicable path refreshes that sheet, an uncalled entry can retain an old 
 
 **Guidelines:**
 
-- MUST express a closed set of options — a variant, an intent, a size, a boolean state — as variants and compound variants, not as a conditional style array or a chain of dynamic-function arguments.
 - MUST express an open runtime value with either a dynamic entry or a separate value composed with the registered style. Keep theme-derived properties in the stylesheet. Place the caller's style after the measured value so it can override the width. Follow [Merging Styles](#merging-styles) for the full array order. A project MAY restrict dynamic functions locally.
 - MUST NOT expect a single style to be both a dynamic function and a variant declaration; pick one per style.
-- MUST call `styles.useVariants(...)` in the component body under the rules of hooks. Variants are ignored entirely when it is never called, which fails silently as "the variant did nothing".
-- MUST declare a `default` option in each variant group so a component with no selection still renders a defined style, and MUST pass `false` explicitly for a boolean variant — `false` and "unset" are not the same.
-- MUST repeat every option key in each style that declares the same variant group, using an empty object where a style has nothing to add, or the group's type becomes a mismatched union.
 - MUST pass only serializable arguments to a dynamic function; they cross into native code.
 
 ### Verifying a Measured Style
@@ -201,9 +222,10 @@ const styles = StyleSheet.create((theme) => ({
 }));
 ```
 
-Select one branch from the current facts:
+In the component body, select one branch from the current facts. This example uses the Unistyles Babel transform, which rewrites subsequent `styles.frame` reads to use the selected sheet. For the 3.9.0 Metro resolver without that transform, use the [explicit return form](#variants-versus-dynamic-functions).
 
 ```tsx
+const { disabled, invalid, focused, style, ...props } = frameProps;
 let groove: "disabledError" | "disabled" | "error" | "focused" | "rest";
 
 if (disabled && invalid) {
@@ -218,6 +240,7 @@ if (disabled && invalid) {
   groove = "rest";
 }
 styles.useVariants({ groove });
+return <View style={[styles.frame, style]} {...props} />;
 ```
 
 This example chooses error over focus for the groove only, not for a complete focus indicator or a general state priority. A separate focus treatment or a combined branch still follows the design's retained-cue contract. Explicit compound variants are another option when each matching case has a deliberate resolution, not an assumption that arrays always replace.
@@ -246,7 +269,59 @@ Follow the [parent-size example](./fluid-and-responsive.md#parent-size-styling-o
 
 Array syntax is not a stylistic preference here: Unistyles tracks styles through a binding that spreading or flattening destroys, and the result is a style that silently stops updating when the theme or runtime changes. See [Merging styles](https://www.unistyl.es/v3/guides/merging-styles/).
 
-The consumer's `style` goes last with one bounded exception, the guard entry of [a component-owned interaction invariant](./style-composition.md#a-component-owned-interaction-invariant): a trailing stylesheet entry owned by the component, carrying a boolean variant, may follow the consumer's `style` so that a hidden pane's `pointerEvents: "none"` holds. The variant group follows [Variants versus Dynamic Functions](#variants-versus-dynamic-functions): it has a `default` option, `false` is passed explicitly, and the group may be declared in more than one style. The supplied Jest mock strips variants, so a semantic test never sees the guard, which needs the real-variant check on the supported native targets that the last guideline of [Resolve Shared Properties Before Selecting Variants](#resolve-shared-properties-before-selecting-variants) requires. The guard's `false` and `default` options carry no `pointerEvents` key, so the guard contributes it only while the boolean variant is true. The boolean variant satisfies the closed-set rule in [Variants versus Dynamic Functions](#variants-versus-dynamic-functions). This text claims no Unistyles runtime behaviour for the trailing entry.
+A mounted pane can promise that its hidden root ignores touches. Its appearance and the caller's `pointerEvents` prop precede the caller's style. Only the [interaction guard](./style-composition.md#a-component-owned-interaction-invariant) follows it.
+
+**Example — Unistyles 3.9.0 Metro resolver without the Unistyles Babel transform:**
+
+```tsx
+import type { ComponentPropsWithRef, JSX } from "react";
+import { View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
+
+const styles = StyleSheet.create({
+  pane: {
+    variants: { hidden: { true: { opacity: 0 }, false: {}, default: {} } },
+  },
+  callerEvents: {
+    variants: {
+      events: {
+        auto: { pointerEvents: "auto" },
+        none: { pointerEvents: "none" },
+        "box-only": { pointerEvents: "box-only" },
+        "box-none": { pointerEvents: "box-none" },
+        default: {},
+      },
+    },
+  },
+  guard: {
+    variants: {
+      hidden: { true: { pointerEvents: "none" }, false: {}, default: {} },
+    },
+  },
+});
+
+type PaneProps = ComponentPropsWithRef<typeof View> & { visible: boolean };
+
+export function Pane({
+  visible,
+  pointerEvents,
+  style,
+  ...props
+}: PaneProps): JSX.Element {
+  const selected = styles.useVariants({
+    hidden: !visible,
+    events: pointerEvents,
+  });
+  return (
+    <View
+      style={[selected.pane, selected.callerEvents, style, selected.guard]}
+      {...props}
+    />
+  );
+}
+```
+
+Hide the pane with caller style `{ pointerEvents: "auto" }`. The selected guard sets `"none"`. Show it again. The explicit `hidden: false` branch contributes no guard key, so the caller's `"auto"` wins. With the pane shown and the caller style removed, change the caller prop from `"none"` to unset. The `events` group returns to its empty `default` branch and leaves the platform default in effect. The [3.9.0 Jest mock](https://unpkg.com/react-native-unistyles@3.9.0/src/mocks.ts) returns the sheet with variant definitions stripped. Verify these exits with [real variants on the supported targets](#resolve-shared-properties-before-selecting-variants).
 
 **Guidelines:**
 

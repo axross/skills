@@ -10,14 +10,44 @@ condition.
 | Request                                          | Work and completion claim                                                                                                 |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
 | Start a new or empty bundle                      | Answer the [first reader question](#start-with-a-reader).                                                                 |
+| Add a first operations guide to an existing root | [Use the existing index and placement rules](./consulting-and-upkeep.md#choose-the-home-for-an-edit).                     |
 | Migrate a populated root or package              | [Assess the collection](#assess-the-collection), design its subject layout, then migrate and verify the covered subjects. |
 | Add frontmatter only                             | Make the requested format changes and report the format checks. Leave the editorial outcome open.                         |
 | Fix one page or keep docs current after a change | [Choose where the changed answer belongs](./consulting-and-upkeep.md#choose-the-home-for-an-edit) and update its callers. |
 
 **Guidelines:**
 
-- MUST identify the requested root or package and its entry points. Record in project guidance whether readers use only the checkout or also receive a separately distributed manual. For a separate manual, identify the project procedure that produces it. Use that declaration to select the [whole-root checks](./validators.md#check-the-whole-documentation-root).
+- MUST identify the requested root or package and its entry points. Record in project guidance whether readers use only the checkout or also receive a separately distributed manual. For a separate manual, identify the project procedure that produces it. Select the [checks for that format and distribution](./validators.md).
 - MUST preserve a working legacy layout until the project adopts migration. Follow its change gates, then carry an approved migration through to the owning pages and callers.
+
+## Start with a reader
+
+Identify the [root, its readers and how they receive it](#detect-before-proposing).
+If “How do I release safely?” is their first question, two files can be enough.
+For example, `docs/index.md` can point straight to the guide:
+
+```markdown
+---
+okf_version: "0.3"
+title: Scheduler engineering
+description: Release instructions for Scheduler operators.
+---
+
+# Scheduler engineering
+
+- [Deploy, verify or roll back Scheduler](./deployment.md)
+```
+
+Write `docs/deployment.md` as a [Procedure](./conventions-and-operations.md#permission-and-execution).
+An initial question about retry timing and exhaustion would instead call for
+a [Specification](../assets/docs-example/scheduling/outcomes.md#attempts-and-retries).
+As more questions arise, the [Scheduler subject index](../assets/docs-example/scheduling/index.md)
+shows when a Definition and a Specification belong together.
+
+**Guidelines:**
+
+- SHOULD answer the first question from implementation or an adopted decision, declare its primary type in [the page frontmatter](./documentation-structure.md#okf-v03-requirements) and link it from the root.
+- SHOULD add a page when a decision needs its own entry and link it where readers already look. When placement needs a convention, link human and agent entry points to the [same rule](../assets/docs-example/contributing/documentation.md#choose-a-subject).
 
 ## Assess the collection
 
@@ -111,49 +141,6 @@ with only that destination would give the reader another step.
 - MUST reconcile the edited tree and working questions with the initial inventory. Use the observations made while editing to identify covered subjects, unresolved questions, remaining owners and cross-package callers. Exercise any remaining in-scope routes or name them as pending. Limit the completion claim to routes actually exercised.
 - MUST fix each required finding from the [checks for the declared distribution](./validators.md) and rerun affected checks on the delivered tree. This includes retained compatibility pages. If a required check still fails or cannot run, report that scope as incomplete, with the finding or blocker.
 - MUST report editorial results separately. Replay representative questions from the root and callers. For a repaired defect, show the original failure, the edited owner and the route to the complete answer. For a retained layout, identify a working owner, its boundary case and the detour an extra split or directory would introduce.
-
-## Start with a reader
-
-One recurring question is enough to begin. For a new bundle the root index can
-begin with this frontmatter, followed by a topic heading and a link to the
-concept.
-
-```yaml
----
-okf_version: "0.3"
-title: Scheduler engineering
-description: Job execution and delivery guarantees for Scheduler contributors.
----
-```
-
-In a small library, the rest of that index can be a single link:
-`[When will a failed job run again?](./retries.md)`. The whole bundle is
-`index.md` and `retries.md`. The concept could read:
-
-```markdown
----
-type: Specification
-title: Job retries
-description: Retry timing, attempt limits and the state callers observe between attempts.
----
-
-# Job retries
-
-A failed job waits one minute for a second attempt and appears as queued.
-If the second attempt fails, the job ends as failed.
-```
-
-Here the retry contract owns both timing and exhaustion. When readers also
-need to count attempts, a growing project can group a Definition and a
-Specification under scheduling. The [Scheduler subject index](../assets/docs-example/scheduling/index.md)
-shows that choice in a larger service with its own retry limits. Link both
-the human contributor guide and agent instructions to the same maintained
-[placement convention](../assets/docs-example/contributing/documentation.md#choose-a-subject).
-
-**Guidelines:**
-
-- SHOULD answer the first question from the implementation or an adopted decision, give the answer a primary type, and link it from the index.
-- SHOULD let a new decision earn its own page. Link it from the flat root or from the subject where readers already seek it.
 
 ## Preserve evidence identity
 

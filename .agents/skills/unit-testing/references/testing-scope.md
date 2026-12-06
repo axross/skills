@@ -17,7 +17,9 @@ flowchart TD
   D -->|No| I[Exercise the needed integration or journey]
 ```
 
-For example, exercise `formatTags()` with a tag array and read its string result. To verify a page loads records selected by route metadata, exercise the router and data-layer integration that selects them. Extracting a reusable pure decision can make that decision easier to exercise. The integration still owns the mapping from a real route to the input of that decision.
+A fake repository can show which write a handler requests. To establish that a record was persisted, exercise the storage integration and read the record back.
+
+Exercise `formatTags()` with a tag array and read its string result. To verify a page loads records selected by route metadata, exercise the router and data-layer integration that selects them. Extracting a reusable pure decision can make that decision easier to exercise. The integration still owns the mapping from a real route to the input of that decision.
 
 **Guidelines:**
 

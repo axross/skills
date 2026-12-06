@@ -1,6 +1,6 @@
 ---
 name: react-component-development
-description: Building or reviewing a React component — how one is put together, from composition and props contracts through extracted logic, state, memoization, and testability, on web and mobile native alike. Triggers on "props", "spread props", "compound component", "variant prop", "empty state", "error state", "skeleton", "data-testid", "testID", "extract a hook", "useEffect", "where state lives", "language preference", "locale initialization", "memo", "virtualize", "FlatList", or a surface that re-renders or scrolls badly. For styling — CSS Modules, Unistyles, tokens — use a React component styling capability; for server state, a TanStack Query one.
+description: Building or reviewing a React component on web or mobile native, including rendering loading, error, empty and loaded states or deciding whether logic belongs in a helper or a hook. For styling (CSS Modules, Unistyles, tokens), use React component styling. For server state, follow project conventions or TanStack Query. Framework behavior follows host conventions, and UI design owns interaction design, latency treatment and error copy. Covers composition, spread props, compound components, variant props, skeletons, retry, data-testid, testID, useEffect, where state lives, language preference and locale initialization, memoization, and lists that re-render or scroll badly (virtualize, FlatList).
 user-invocable: false
 ---
 
@@ -64,7 +64,8 @@ See [logic-extraction.md](./references/logic-extraction.md) for:
 
 - keeping data fetching and persistence out of a component body
 - reserving effects for synchronizing with something outside React, and what each misuse should have been instead
-- choosing between a pure helper, a reusable hook, and a module-scope function
+- choosing among a helper module, a feature hook, and a colocated function based on reuse and whether the logic uses React state or effects
+- assessing an effect whose setup and cleanup exceed a few lines, even for one caller
 - leaving a single-use presentational fragment unexported beside its only caller, and when an exclusive child may sit in a sibling file instead
 - splitting a component across platform-forked files without duplicating its prop contract
 
@@ -72,8 +73,7 @@ See [logic-extraction.md](./references/logic-extraction.md) for:
 
 See [state.md](./references/state.md) for:
 
-- working down the state-placement table from local state outward
-- keeping local state in the smallest component that owns it
+- deciding where state lives, from its smallest owning component outward
 - separating keep-mounted interaction sessions from mount lifetime, including stale exit completion after reopen
 - sharing state through context by default, and what a context provider should expose
 - using the host project's store library when it has one, and exposing narrow selector hooks
@@ -97,8 +97,8 @@ See [component-states.md](./references/component-states.md) for:
 
 - factoring the shared shape behind empty, error, and placeholder screens into one surface component
 - wrapping that surface per feature so each keeps its own action control
-- mapping a failure to user-facing copy outside the component body
-- selecting among loading, error, empty, and loaded branches in one readable place
+- rendering a mapped failure and deciding whether to offer retry
+- selecting pending, error, empty, and loaded branches under a shared root and identifying the active branch
 
 ## Testable Components
 
@@ -106,7 +106,7 @@ See [testability.md](./references/testability.md) for:
 
 - placing a stable test hook on every element a test needs to reach
 - naming hooks scope-relative by default, and when a flat runner forces globally unique ones
-- giving each state branch its own hook so loading, error, empty, and loaded are separately assertable
+- naming distinct test hooks for state branches and their state-specific controls
 - propagating a caller-supplied hook through the props spread, including to a loading fallback
 - choosing the mocking seam so the component's real logic still runs under test
 - letting accessibility props serve as locators where no test hook fits

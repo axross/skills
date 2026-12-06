@@ -93,17 +93,13 @@ Looking interactive is necessary but not sufficient — a primary action that lo
 
 ## Design a complete, differentiated set of interaction states
 
-The recurring failure mode is shipping a mockup with only enabled and disabled, discovering during build that pressed, hover, and focus were never specified, and letting each engineer improvise — producing inconsistent cues, focus rings that fail contrast on half the surfaces, and buttons whose "did it work?" feedback arrives only after the screen transitions. Specify the full set as tokens up front, render them side by side, and the implementation becomes lookup rather than invention.
+Render enabled, hover (where supported), keyboard focus, pressed, and disabled together in each theme. Reuse the project's state layers across controls. [Material 3](https://m3.material.io/foundations/interaction/states) uses roughly 8% on-color for hover, 10% for focus and pressed, and 16% for dragged. Disabled content and container fills use separate opacities. These are starting values for a state treatment. The rendered result determines contrast.
 
-The mechanism that keeps them consistent is one reusable state layer — a semi-transparent overlay of the control's own on-color that composites over any background — so hover, focus, pressed, and disabled read the same on a primary button, a list row, and an icon button. [Material 3 codifies opacities](https://m3.material.io/foundations/interaction/states) worth reusing as defaults: roughly 8% hover, 10% focus and pressed, 16% dragged, with disabled expressed as ~38% on content and ~12% on the container fill. Reusing one scale is what makes the same cue mean the same thing everywhere; hand-tuning each control's states one by one is the fastest way to drift.
-
-Timing and distinctness carry the perceptual weight. Pressed feedback has to land inside roughly 100ms — [the limit below which a system feels instantaneous](https://www.nngroup.com/articles/response-times-3-important-limits/) — which makes the pressed state the acknowledgment that fires before navigation or a network call resolves; never gate that first cue on async work ([button states](https://www.nngroup.com/articles/button-states-communicate-interaction/)). Keep hover and focus visually separable, because they answer different questions (pointer proximity versus keyboard or AT position) and can co-occur, so collapsing them into one style leaves keyboard users unsure where they are. On touch-primary surfaces hover is largely irrelevant — budget the effort into pressed, focus, and disabled rather than faking hover states a phone will never show.
-
-Two states have traps of their own. The focus ring is an accessibility gate rather than decoration ([SC 2.4.13](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html), [what's new in WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)), so design it against your actual surface tokens in both themes and check it does not vanish on accent-colored or elevated backgrounds. Disabled is the other: mute it enough to read as non-interactive while keeping the label legible — the contrast targets are relaxed for disabled elements, but an unreadable disabled state is still a usability failure — and pair it with a reason or an inline path to enable, since a dead button with no explanation is a common dead end.
+Hover locates the pointer and focus locates the keyboard. A button can have both, so keep its focus indicator visible over the hover treatment. Show pressed feedback [within roughly 100ms](https://www.nngroup.com/articles/response-times-3-important-limits/), before navigation or a network response. Keep disabled labels legible and explain what makes the action available.
 
 **Good Example:**
 
-> Define a single state-layer overlay scale (hover 8%, focus 10%, pressed 10%, disabled = 38% content / 12% container) plus one focus-ring token at ≥3:1 against every surface, then render each control showing enabled, hover, focus, pressed, and disabled in both light and dark so the same cue is visibly consistent across button, list row, and icon button.
+> Tab to a button, then hover it. The hover layer changes its fill while the separate ring still marks keyboard focus. Move the pointer away and only the hover layer clears. Compare both renders in light and dark.
 
 **Bad Example:**
 
@@ -112,8 +108,8 @@ Two states have traps of their own. The focus ring is an accessibility gate rath
 **Guidelines:**
 
 - MUST define one reusable state-layer overlay scale (defaulting to ~8% hover, ~10% focus and pressed, ~38% content / ~12% container disabled) and apply the identical tokens to button, list row, and icon button so a state reads the same on every control.
-- MUST render each control's enabled, hover, focus, pressed, and disabled states side by side in both light and dark in the mockup, never shipping only the resting and disabled looks.
-- MUST size the focus-ring token to at least 3:1 contrast against every surface it composites over — including accent-colored and elevated backgrounds — and MUST NOT reuse the hover color as the focus indicator.
+- MUST render each control's enabled, supported hover, focus, pressed, and disabled states side by side in both light and dark in the mockup, never shipping only the resting and disabled looks.
+- MUST keep keyboard focus distinct from hover and check the [focus indicator](./accessibility-and-cognitive-load.md#provide-a-visible-high-contrast-focus-indicator-and-a-logical-focus-order) on every ground where it appears, including accent and elevated surfaces.
 - MUST NOT gate the pressed state on navigation or network completion, and MUST render it within roughly 100ms of the tap as the immediate acknowledgment.
 
 ## Resolve competing states and verify their exits
@@ -134,12 +130,12 @@ Build a small conflict matrix from combinations the control can reach, not the f
 
 State exits need their own expected results; a correct snapshot on entry does not prove cleanup. Static designs specify those results; an implementation or executable prototype verifies them against actual focus and live state:
 
-| Transition to exercise                              | Obsolete state to remove                                                                  | State to retain or recompute                                                                       |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Focus → disabled → enabled, without a blur callback | Local focus paint invalidated by disabling; it must not revive solely on re-enable        | Actual focus and any still-active error; intentionally retained focus follows the control's policy |
-| Error appears → error clears while still focused    | Error paint and obsolete error message                                                    | Focus indication, without requiring another focus event                                            |
-| Selected + focused → focus leaves                   | Focus paint on the old location                                                           | Selection under the control's selection model, including selection that persists after blur        |
-| Loading → success, failure, or cancellation         | Busy paint and repeat-activation blocking owned by that operation; obsolete pressed paint | Outcome feedback, selection, current focus, still-active errors, and independent disabling reasons |
+| Transition to exercise                              | Obsolete state to remove                                                                  | State to retain or recompute                                                                                    |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Focus → disabled → enabled, without a blur callback | Clear old focus paint if focus leaves, even without a blur event                          | Keep the indicator if focus stays. On re-enable, show focus only where it actually is. Retain any active error. |
+| Error appears → error clears while still focused    | Error paint and obsolete error message                                                    | Focus indication, without requiring another focus event                                                         |
+| Selected + focused → focus leaves                   | Focus paint on the old location                                                           | Selection under the control's selection model, including selection that persists after blur                     |
+| Loading → success, failure, or cancellation         | Busy paint and repeat-activation blocking owned by that operation; obsolete pressed paint | Outcome feedback, selection, current focus, still-active errors, and independent disabling reasons              |
 
 **Good Example:**
 
@@ -157,9 +153,23 @@ State exits need their own expected results; a correct snapshot on entry does no
 
 ## Prefer clear error surfacing over silently disabled controls
 
-The common failure mode is the "silently disabled submit": a form whose button greys out until every field validates, with no indication of which field or rule is unmet. It is worst on long or multi-section forms where the offending field is scrolled out of view, and it compounds when the disabling logic itself is buggy — a whitespace-trimming or format mismatch leaves the button dead with no error to react to, and no affordance to trigger the feedback that would explain it. Users are left to reverse-engineer the requirement: re-entering fields in different formats, retrying, opening new tabs, often abandoning. You cannot even see it happening, because a disabled button fires no event to instrument ([usability pitfalls of disabled buttons](https://www.smashingmagazine.com/2021/08/frustrating-design-patterns-disabled-buttons/)).
+Keep a form's submit action available so users can discover and correct validation errors. Disable an action when it is genuinely unavailable or while its submission is in flight. Show a perceivable reason and what allows it to resume. A tooltip that requires focusing a control removed from the tab order leaves keyboard users without that explanation. Use adjacent text they can reach independently.
 
-The accessibility cost hides a trap worth stating precisely. Disabled controls are typically removed from the tab order, so keyboard and screen-reader users cannot focus them to discover the blocker, and their greyed styling usually fails contrast — except that [SC 1.4.11](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html) explicitly exempts inactive components, so a low-contrast disabled state is technically conformant precisely because it is unreadable. That is the trap: the moment a control conveys required information, it should not be disabled.
+**Good Example:**
+
+> During submission, “Place order” blocks repeat activation and shows a spinner with “Placing order…”. An adjacent status tells users when they can try again if the request fails. A missing card number instead leaves the button enabled so submission can identify the field.
+
+**Bad Example:**
+
+> “Create account” stays disabled after a user types a trailing space. The only explanation is a tooltip on the disabled button.
+
+**Guidelines:**
+
+- MUST keep the primary submission control enabled for correctable input and surface validation errors on press.
+- MUST reserve disabling for an in-flight submission or a genuinely unavailable item. Show a perceivable reason and re-enable path, including a spinner and working-state label during submission.
+- SHOULD keep a temporarily unavailable action discoverable and hide an option only when it is permanently irrelevant to the user or context. [Hidden vs. disabled](https://www.smashingmagazine.com/2024/05/hidden-vs-disabled-ux/)
+
+### Associate validation errors and notify users on failed submission
 
 The stronger default for form submission is to keep the action enabled and validate on interaction: let the user press Submit, then surface what is wrong. Show a count of errors, link a single error straight to its field, and render a summary at the top for multiple errors, with each message inline next to the offending field and, on web, associated via [aria-describedby](https://www.w3.org/WAI/tutorials/forms/notifications/). For per-field feedback, validate on blur (when the user leaves the field) rather than on every keystroke — premature keystroke validation reads as accusatory and causes layout shift that pushes the submit target around on mobile — then re-validate live once a field has already shown an error, so the user watches it clear. Inline validation of this kind measurably helps: the classic study associated it with roughly 22% fewer errors, 42% faster completion, and higher satisfaction versus after-submit-only validation.
 
@@ -167,24 +177,20 @@ Native field information and submission notification are separate paths. Returni
 
 Verified against [React Native 0.86 accessibility documentation](https://reactnative.dev/docs/0.86/accessibility) and [v0.86.3 declarations](https://github.com/facebook/react-native/blob/v0.86.3/packages/react-native/Libraries/Components/View/ViewAccessibility.d.ts): `accessibilityLabelledBy` labels a control; `accessibilityLiveRegion` and `aria-live` notify changes. All three are Android-only, and labeling is not error-description association. `accessibilityHint` describes an action's result, not a universal description channel, and VoiceOver users can disable hints. A hint-only error therefore leaves required information unavailable in that setting. Source inspection, prop assertions and browser emulation do not establish either native path's delivery on real iOS VoiceOver or Android TalkBack.
 
-Reserve genuine disabling for the narrow cases where nothing the user can type will change the outcome right now: a submission already in flight (disable to prevent double-submit, and pair it with a spinner/loading label so the state reads as "working," not "blocked"), or an item that is truly, currently unavailable. Even then, explain the reason and the path to re-enable — via helper text, a tooltip, or an adjacent message — and keep the disabled element perceivable enough to be found. Choose disable-versus-hide by permanence and discoverability ([hidden vs. disabled](https://www.smashingmagazine.com/2024/05/hidden-vs-disabled-ux/)): disable (or better, keep active and explain) when the user should know the capability exists and could become available; hide only when the option is permanently irrelevant to this user or context, since hiding avoids the clutter of a control that will never apply but destroys discoverability for one that merely does not apply yet.
-
 **Good Example:**
 
-> A checkout form keeps "Place order" always tappable; pressing it with an invalid card scrolls to the card field, marks it with an inline message ("Card number looks incomplete"), and announces "1 error" — while a mid-submission press shows the button in a disabled loading state with a spinner labeled "Placing order…" to prevent a double charge.
+> Pressing “Place order” with an invalid card scrolls to the field, shows “Card number looks incomplete” beside it, and announces the failed submission. Returning to the field exposes its current error.
 
 **Bad Example:**
 
-> A sign-up screen greys out "Create account" until all fields pass validation, so a user who typed a trailing space in their email sees a permanently dead, low-contrast button, no error message, and no way to find out what is wrong.
+> Focus stays on Submit after validation. The app changes a field hint without announcing the failure, so the user has to navigate back through the form to discover what went wrong.
 
 **Guidelines:**
 
-- MUST keep the primary submission control enabled and validate its form on press, surfacing what is wrong instead of greying the control out until every field passes.
 - MUST render each validation message inline beside its offending field, associate it via aria-describedby on web, and precede multi-error forms with a top summary that states the error count and links to the first field.
 - MUST verify native field-revisit information on real iOS VoiceOver and Android TalkBack, including VoiceOver with hints enabled and disabled; required error information must remain discoverable with its field, not depend on accessibilityHint alone.
 - MUST verify failed-submit notification separately on both native screen readers at the actual accessibility-focus location: when focus stays on Submit, convey the failure and affected field without requiring a return to the field; when focus moves, check that path instead.
 - SHOULD validate a field on blur rather than on every keystroke, re-validating live only after that field has already shown an error so the user watches it clear.
-- MUST reserve a disabled state for an in-flight submission (paired with a spinner and a working-state label to block double-submit) or a genuinely unavailable item, and attach a perceivable reason and re-enable path in either case.
 
 ## Write clear, well-placed error and validation feedback
 

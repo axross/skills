@@ -2,7 +2,7 @@
 
 Apply this reference when a case awaits work, asserts on a rejection, tests a callback-based API, or times out for a reason that is not the code being slow.
 
-Verified against `jest` 30.4.2 — [Jest — Testing Asynchronous Code](https://jestjs.io/docs/asynchronous).
+Verified against `jest` 30.4.2 — [Jest — Testing Asynchronous Code](https://github.com/jestjs/jest/blob/v30.4.2/docs/TestingAsyncCode.md).
 
 ## The Four Forms
 
@@ -36,44 +36,43 @@ test("resolves", (done) => {
 });
 ```
 
-`await expect(p).resolves.toBe(x)` and `expect(await p).toBe(x)` differ in their failure reports: the first names the promise and its state, the second reports only the resolved value, and on rejection produces an unhandled rejection rather than a matcher failure.
+On fulfillment, the two async tests compare the value with `"ok"`. If the promise rejects, `.resolves` reports an unexpected rejection. In `expect(await fetchData()).toBe("ok")`, the rejection skips the matcher and rejects the async test function's own promise. Jest waits for that promise and fails the test with the original reason.
 
-The `done` form is the last resort because it requires the `try`/`catch` above — an assertion that throws inside the callback never reaches Jest, so the case times out instead of failing with the real message.
+For a callback API, Jest waits for `done`. Forward the API error or the thrown assertion error to `done(error)` so Jest reports the cause. Call `done()` after the assertion succeeds.
 
 **Guidelines:**
 
-- MUST use `async`/`await` for promise-based work, reserving `done` for a callback API that returns nothing awaitable.
-- MUST wrap assertions inside a `done` callback in `try`/`catch` and pass the error to `done`, or a failed assertion surfaces as a timeout.
+- MUST reserve `done` for a callback API that returns nothing awaitable.
+- MUST wrap assertions inside a `done` callback in `try`/`catch` and pass the error to `done`.
 - MUST NOT combine `done` with a returned promise; Jest rejects the case outright, because the combination leaks.
 - SHOULD prefer `await expect(p).resolves` over `expect(await p)` for the failure message it produces.
 - SHOULD promisify a callback API once in a helper rather than writing the `done` dance in every case.
 
 ## The Silent Pass
 
-Omitting `return` or `await` completes the case before the promise settles. The case passes, having asserted nothing. Nothing in the output distinguishes it from a case that genuinely verified something.
+If the test omits both `return` and `await`, Jest can finish it before the matcher settles. A later matcher failure can surface as an unhandled rejection.
 
 ```ts
-// Passes whatever fetchData does.
+// Jest can finish this test before the matcher settles.
 test("resolves", () => {
   expect(fetchData()).resolves.toBe("ok");
 });
 ```
 
-This is the highest-value thing a linter catches here: `valid-expect` and `valid-expect-in-promise` are both in `eslint-plugin-jest`'s recommended config and both find it.
-
 **Guidelines:**
 
 - MUST return or await every promise a case creates, including one produced by `.resolves` or `.rejects`.
-- MUST enable `eslint-plugin-jest`'s recommended config, whose `valid-expect` and `valid-expect-in-promise` rules catch this mechanically.
+- MUST enable `eslint-plugin-jest`'s recommended config. Its `valid-expect` rule flags the unawaited matcher above.
 - SHOULD treat a suspiciously fast async case as a missing `await` before believing it.
 
 ## Asserting a Rejection
 
-A rejection test that merely awaits can pass when the promise _resolves_, because nothing asserted that it did not. Two mechanisms prevent it: `.rejects`, which fails if the promise resolves, and `expect.assertions(n)` for the `try`/`catch` shape.
+An awaited or returned `.rejects` fails if the promise fulfills. If the promise rejects, the matcher checks the reason. In a `try`/`catch` test, fulfillment skips the assertion inside `catch`, so the assertion count must detect that path.
 
 ```ts
-// Fails if the promise resolves.
-await expect(load("missing")).rejects.toThrow("not found");
+test("rejects with a not-found error", async () => {
+  await expect(load("missing")).rejects.toThrow("not found");
+});
 
 // The catch shape needs the guard, or a resolution passes silently.
 test("rejects", async () => {
@@ -117,7 +116,7 @@ Source-checked against Jest 30.4.2: [Circus rejects its waiting promise on timeo
 
 ## Unhandled Rejections
 
-Jest 30 gives the event loop an extra turn before attributing an unhandled rejection, which reduces both false reports and rejections attributed to the wrong case. The `waitForUnhandledRejections` option controls it and **defaults to `false`** — the name reads like a safety feature that is on, and it is not. Enabling it costs measurable time on a fast suite.
+In Jest 30.4.2, `waitForUnhandledRejections` defaults to `false`. Enabling it gives the event loop an extra turn to handle rejection events, which can improve attribution at a cost to fast suites. [Jest defaults](https://github.com/jestjs/jest/blob/v30.4.2/packages/jest-config/src/Defaults.ts#L94) and [configuration reference](https://github.com/jestjs/jest/blob/v30.4.2/docs/Configuration.md#L2577-L2583).
 
 **Guidelines:**
 
