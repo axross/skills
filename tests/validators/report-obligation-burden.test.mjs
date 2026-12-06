@@ -13,9 +13,7 @@
 // numbers the tracking issue records, and a silent drift in them is exactly what
 // a reader of this report would want to be told about.
 //
-// the definition itself is tested in tests/unit/guidelines.test.mjs. what this
-// file adds is the claim that the reporter and check-skill-body.mjs read that shared
-// definition consistently — see the partition case.
+// the final fixtures compare the report and protected rules on the same text.
 
 import { access, readdir } from "node:fs/promises";
 
@@ -26,7 +24,7 @@ import { tempDir, writeSkill } from "../helpers/fixtures.mjs";
 import { repoPath, SCRIPTS, validator } from "../helpers/run.mjs";
 
 const report = validator(SCRIPTS.reportObligationBurden);
-const checkSkill = validator(SCRIPTS.checkSkillBody);
+const checkSkill = validator(SCRIPTS.skillMarkdownlint);
 
 /** the always-on set, mirroring the script's own MANDATED_SKILLS. */
 const MANDATED_SKILLS = [
@@ -251,7 +249,7 @@ describe("report-obligation-burden.mjs", () => {
       // not "the always-on set": two of the three mandated skills carry a
       // condition (the session touches the project, or changes something),
       // so only `professional-behavior` applies unconditionally.
-      expect(result.stdout).toMatch(/the set CLAUDE\.md mandates/);
+      expect(result.stdout).toMatch(/the human-facing driver baseline/);
       expect(result.stdout).not.toMatch(/always-on/);
       for (const name of MANDATED_SKILLS) {
         expect(result.stdout).toMatch(new RegExp(`^${name}\\s`, "m"));
@@ -356,7 +354,7 @@ describe("report-obligation-burden.mjs", () => {
 
       expect.soft(result.stdout).toMatch(/bytes/);
       expect.soft(result.stdout).toMatch(/~tokens/);
-      expect.soft(result.stdout).toMatch(/±5%/);
+      expect.soft(result.stdout).toMatch(/29 source SKILL\.md files at 7259ba3 vs o200k_base: signed error −15\.71% to \+10\.30%, mean absolute error 4\.54%/);
       expect.soft(result.stdout).toMatch(/4\.76/);
     });
 
@@ -630,23 +628,49 @@ describe("report-obligation-burden.mjs", () => {
       // Shared Runtime Targets, two in run-state-and-reporting.md; the grant
       // carve-out and the implementation-package.md contracts extend existing
       // bullets) and three in `software-development`'s Device Checks.
+      // issue #754 rewords Loop's same-turn preamble and adds one Guidelines
+      // bullet to that SKILL.md rule, so the floor moves by one; the ceiling
+      // moves by two, adding one reporting.md bullet in
+      // `professional-behavior`, which also lifts the every-session tier; its
+      // SKILL.md routing bullet widens by bytes, not obligations.
+      // issue #769 leaves the floor obligations unchanged; the token rise comes
+      // from the asking-the-human prose, the professional-behavior routing
+      // bullet and, in `loop-engineering`, three descriptive SKILL.md routing
+      // bullets (one added, two widened), which move bytes only. Its added
+      // unchecked-scope rule adds four Guidelines bullets to
+      // post-push-review.md's Review Completion Evidence, so the ceiling
+      // moves by four to 623; the two lighter tiers keep their obligation
+      // counts (their token pins moved). The review-workflow.md,
+      // run-state-and-reporting.md and post-push-review.md scope-class edits
+      // extend existing bullets, so they move bytes only, as do the later
+      // rewordings of existing bullets and one reference sentence.
+      // totals: 30,500 floor bytes and 310,643 ceiling bytes.
+      // the pinned figures cover the comment conventions' single verdict on
+      // whether a comment is owed. `software-development`'s code-quality.md
+      // gains five Guidelines bullets: two in Admissibility (remedy first and
+      // the recoverability scope), one in Doc-Comments (a project rule that
+      // governs presence), and two in the subsection for tests identified by a
+      // title or a function name (the summary and title, and throws). Its
+      // coverage, throws and deletion-protection bullets are reworded in place.
+      // Its `SKILL.md` Code Quality routing gains one bullet and rewords two,
+      // so floor tokens rise and floor obligations do not. `code-maintainability`
+      // is outside the mandated set.
+      // The asking-the-human reference adds two turn-output rules.
 
-      // the measured corpus contains 35,517 SKILL.md bytes and 301,011 bytes
-      // including references, at 4.76 bytes/token; Loop has 257 ceiling obligations.
       expect.soft(totals.floorObligations).toBe(22);
-      expect.soft(totals.floorTokens).toBe(7_462);
-      expect.soft(totals.ceilingObligations).toBe(603);
-      expect.soft(totals.ceilingTokens).toBe(63_238);
+      expect.soft(totals.floorTokens).toBe(6_744);
+      expect.soft(totals.ceilingObligations).toBe(655);
+      expect.soft(totals.ceilingTokens).toBe(71_849);
     });
 
-    it("reports the three tiers CLAUDE.md scopes the set to, cumulatively", async () => {
+    it("reports cumulative tiers for the human-facing driver", async () => {
       const tiers = tiersOf(report("--mandated").stdout);
 
-      // each tier is a session kind CLAUDE.md scopes the mandated set to,
+      // each tier is a driver responsibility the project entry names,
       // from the lightest a session can be to the heaviest — an ordinary
       // question-answering session carries only the first.
       expect(tiers.map((tier) => tier.condition)).toEqual([
-        "every session",
+        "human-facing session",
         "+ task touches the project",
         "+ task changes something",
       ]);
@@ -654,19 +678,19 @@ describe("report-obligation-burden.mjs", () => {
       // obligation counts alone miss changes to prose or to placement between
       // bodies and references, so each tier needs its token bounds pinned too.
       expect.soft(tiers[0].floorObligations).toBe(9);
-      expect.soft(tiers[0].floorTokens).toBe(2_706);
-      expect.soft(tiers[0].ceilingObligations).toBe(184);
-      expect.soft(tiers[0].ceilingTokens).toBe(17_464);
+      expect.soft(tiers[0].floorTokens).toBe(1_860);
+      expect.soft(tiers[0].ceilingObligations).toBe(187);
+      expect.soft(tiers[0].ceilingTokens).toBe(16_872);
 
-      expect.soft(tiers[1].floorObligations).toBe(14);
-      expect.soft(tiers[1].floorTokens).toBe(4_865);
-      expect.soft(tiers[1].ceilingObligations).toBe(346);
-      expect.soft(tiers[1].ceilingTokens).toBe(37_616);
+      expect.soft(tiers[1].floorObligations).toBe(13);
+      expect.soft(tiers[1].floorTokens).toBe(3_911);
+      expect.soft(tiers[1].ceilingObligations).toBe(372);
+      expect.soft(tiers[1].ceilingTokens).toBe(41_459);
 
       expect.soft(tiers[2].floorObligations).toBe(22);
-      expect.soft(tiers[2].floorTokens).toBe(7_462);
-      expect.soft(tiers[2].ceilingObligations).toBe(603);
-      expect.soft(tiers[2].ceilingTokens).toBe(63_238);
+      expect.soft(tiers[2].floorTokens).toBe(6_744);
+      expect.soft(tiers[2].ceilingObligations).toBe(655);
+      expect.soft(tiers[2].ceilingTokens).toBe(71_849);
 
       // the last tier is the total, by construction. asserting it rather than
       // trusting it is what would catch a tiering that silently dropped a skill
@@ -685,16 +709,9 @@ describe("report-obligation-burden.mjs", () => {
       // its total, and "what does the mandated set cost a session of each kind"
       // in its tiers. folding the extra selector into the tiers would destroy
       // the second answer, which is the one the tiers exist for.
-      //
-      // the lower bound below MUST track the tier figure directly above it,
-      // not a copy of it: the two assertions only discriminate as a pair,
-      // proving `code-review` added something on top of the mandated set
-      // alone. a bound left behind after the tier figure moves stops proving
-      // that — it would keep passing even if `code-review` contributed
-      // nothing at all, which is exactly the regression this pair exists to
-      // catch.
-      expect(tiersOf(stdout)[2].ceilingObligations).toBe(603);
-      expect(totalsOf(stdout).ceilingObligations).toBeGreaterThan(603);
+      const mandatedCeiling = tiersOf(stdout)[2].ceilingObligations;
+      expect(mandatedCeiling).toBe(655);
+      expect(totalsOf(stdout).ceilingObligations).toBeGreaterThan(mandatedCeiling);
     });
 
     it("prints no tier block without --mandated", async () => {
@@ -748,14 +765,10 @@ describe("report-obligation-burden.mjs", () => {
     });
   });
 
-  describe("agreement with check-skill-body.mjs", () => {
+  describe("obligations and protected rule diagnostics", () => {
     it("partitions the same bullets the structure validator does", async () => {
-      // three readings of one definition, over a fixture built so each lands:
-      //   2 in-block bullets with a keyword     → obligations
-      //   1 in-block bullet without one         → a `guidelines:` failure
-      //   1 out-of-block bullet with a keyword  → a `placement:` warning
-      // If the reporter and the validator ever disagreed about where a block
-      // starts or ends, these three counts would stop adding up.
+      // compare the reporter’s obligation count with AS005 and AS103 on
+      // one block containing two obligations and a bullet without a keyword.
       const root = await tempDir();
       await writeSkill(root, "alpha-skill", {
         body: [
@@ -778,23 +791,23 @@ describe("report-obligation-burden.mjs", () => {
       const dir = `${root}/alpha-skill`;
 
       const reported = totalsOf(report(dir).stdout);
-      const structure = checkSkill(dir);
+      const structure = checkSkill("--skill", dir, "--config", repoPath("markdownlint-rules.json"), "--rule", "AS005", "--rule", "AS103");
 
-      const guidelineFailures = (structure.output.match(/^\s*- guidelines: /gm) ?? []).length;
-      const placementWarnings = (structure.output.match(/- placement: /g) ?? []).length;
+      const guidelineFailures = (structure.stdout.match(/ error AS005 /g) ?? []).length;
+      const placementWarnings = (structure.stdout.match(/ warning AS103 RFC-keyword list outside/g) ?? []).length;
 
+      expect(structure.code).toBe(1);
       expect.soft(reported.floorObligations).toBe(2);
       expect.soft(guidelineFailures).toBe(1);
       expect.soft(placementWarnings).toBe(1);
       // the partition: every in-block bullet is either an obligation or a
-      // `guidelines:` failure, and nothing is both.
+      // missing-keyword failure.
       expect(reported.floorObligations + guidelineFailures).toBe(3);
     });
 
     it("agrees with the structure validator across a fence", async () => {
-      // the edge the shared boundary exists for: a fenced block is continuation,
-      // so a rule after it is still in the block — and an example inside it is
-      // not a rule at all. both readers must see that identically.
+      // the reporting scanner carries the block across a fence. compare its
+      // count with the protected parser’s placement diagnostic on the same text.
       const root = await tempDir();
       await writeSkill(root, "alpha-skill", {
         body: [
@@ -819,9 +832,10 @@ describe("report-obligation-burden.mjs", () => {
       const dir = `${root}/alpha-skill`;
 
       expect(totalsOf(report(dir).stdout).floorObligations).toBe(2);
-      // still inside the block after the fence, so no bullet is misread as a
-      // stray keyword bullet outside one.
-      expect(checkSkill(dir).output).not.toMatch(/placement:/);
+      const structure = checkSkill("--skill", dir, "--config", repoPath("markdownlint-rules.json"), "--rule", "AS005", "--rule", "AS103");
+      expect(structure).toPassCleanly();
+      expect(structure.stdout).toContain("partial:");
+      expect(structure.stdout).not.toContain("warning AS103 RFC-keyword list outside");
     });
   });
 });

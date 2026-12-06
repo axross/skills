@@ -8,26 +8,26 @@ Verified against `@sentry/react` and `@sentry/nextjs` 10.69.0 and `@sentry/react
 
 Everything Sentry can attach to an event falls into one of two classes, and they carry different risk.
 
-**Diagnostic context** describes the shape of a failure: who it happened to (by identifier), where it happened, what the request looked like structurally. It is what makes an issue actionable, and it is proportionate to send.
+**Diagnostic context** describes the shape of a failure: who it happened to (by identifier), where it happened, what the request looked like structurally. Even opaque identifiers, stack traces and build metadata require a place in the project’s collection contract.
 
-**User content** is the payload itself: request and response bodies, model prompts and completions, raw form input, the values inside a stack frame. Sending it copies private data into a third-party system, permanently, for a diagnostic benefit that is usually available another way.
+**User content** is the payload itself: request and response bodies, model prompts and completions, raw form input, the values inside a stack frame. Sending it discloses those values to the service.
 
-The default posture is therefore split rather than uniform: diagnostic context permitted, content denied. Enabling a content category is an exception that needs a stated reason, not a convenience.
+Check the project's consent state and allowed signals before selecting any categories. The [worked profiles](./consent-profiles.md) show two different choices for release information and failure details.
 
 **Guidelines:**
 
 - MUST leave content categories disabled by default — request and response bodies, generative-AI inputs and outputs, and raw user input.
 - MUST record a reason beside any content category that is enabled, naming what it buys that a diagnostic identifier does not.
-- SHOULD prefer sending an identifier that resolves to the content over the content itself, so the data stays in the system that owns it.
+- SHOULD use a permitted identifier when it answers the incident question without copying content.
 - MUST treat enabling a content category as a privacy-sensitive change, reviewed as one; a security and privacy capability owns that review.
 
 ## The Collection Options
 
 Current JavaScript SDKs express this through a structured `dataCollection` option with a field per category, each independently settable. The older single boolean — which turned on _every_ category at once, content included — is deprecated in its favour, and the structured option wins when both are present.
 
-That deprecation is not uniformly reflected in Sentry's own material: the quickstart snippets still show the boolean, and the React Native options page still documents it without a deprecation marker. Which option the installed SDK accepts is therefore a lookup, not a memory.
+React Native 8.20.0 omits `dataCollection` from its options because the React Native integrations and native SDKs do not fully implement it. Verify each runtime separately. [JavaScript 10.69.0 options](https://github.com/getsentry/sentry-javascript/blob/10.69.0/packages/core/src/types/options.ts), [React Native 8.20.0 options](https://github.com/getsentry/sentry-react-native/blob/8.20.0/packages/core/src/js/options.ts).
 
-**Example:**
+**Example:** A JavaScript project that permits user identifiers can configure these categories after grant. Omitted categories retain their platform defaults.
 
 ```ts
 Sentry.init({
@@ -61,14 +61,15 @@ Each is defensible as diagnostics and each can carry content — a query string 
 
 ## Scrubbing on the Way Out
 
-Each signal has a `beforeSend`-family hook that runs before it is sent, and each can modify the payload or drop it entirely by returning nothing. They are the last line inside the application, and [Sentry's filtering documentation](https://docs.sentry.io/platforms/javascript/guides/react/configuration/filtering/) names the one belonging to each signal.
+JavaScript `beforeSend` can modify an error event or drop it by returning `null`. Transactions and other signal types have different controls. Envelope headers and SDK metadata can be added later, and a native sender can operate independently. [JavaScript filtering](https://docs.sentry.io/platforms/javascript/guides/react/configuration/filtering/), [JavaScript 10.69.0 envelope construction](https://github.com/getsentry/sentry-javascript/blob/10.69.0/packages/core/src/envelope.ts).
 
 A hook is the right tool for a project-specific field that no option covers. It is the wrong tool for a whole category the options already express, because a hook is code that can be refactored away while an option is configuration that stays visible.
 
 **Guidelines:**
 
-- MUST scrub a project-specific sensitive field in the hook for the signal that carries it, rather than assuming a default covers it.
-- MUST keep every hook total — a throw inside one loses the event and can take the surrounding operation with it.
+- MUST prevent forbidden collection or storage at the source. Use a signal-specific filter for an approved event, then verify its final envelope.
+- MUST handle a sanitization failure inside the hook. In JavaScript `beforeSend`, return `null` if sanitization throws or rejects. Discard the original event, partial output and caught exception. Keep all three out of retries, `captureException` and fallback destinations, including local loggers and console bridges.
+- MUST use the installed SDK's signal-specific drop or disable mechanism for other signals. The error-event hook does not cover every sender.
 - SHOULD express a whole-category decision through the collection options rather than a hook, so it is configuration rather than logic.
 - MUST NOT use a hook to re-add content the collection options excluded.
 
@@ -88,13 +89,13 @@ It is a complement, not a substitute: server-side scrubbing means the data still
 
 Attaching a user makes an issue answerable — how many people hit this, is it one account or all of them. Attaching the wrong field makes the issue a copy of the user record.
 
-An internal, opaque identifier answers every operational question. An email address answers none of them better and is directly identifying.
+The strict envelope carries no application user identifier, so it cannot count affected accounts. A project that needs affected-account counts can choose an opaque identifier within its contract.
 
 **Guidelines:**
 
-- MUST identify a user by an internal identifier rather than an email address, username, or any directly identifying field.
+- MUST gate any user association on the contract, and use an internal identifier when it is permitted.
 - MUST clear the user from the scope on sign-out, so subsequent events are not attributed to someone who left.
-- SHOULD attach role, plan, or tenant as separate low-cardinality fields when they help triage, rather than encoding them into the identifier.
+- SHOULD attach role, plan, or tenant only when separately approved and useful for triage.
 
 ## Content That Arrives Sideways
 
@@ -107,8 +108,8 @@ The obvious channels are the ones people configure. The leaks come from the ones
 
 **Guidelines:**
 
-- MUST parameterize route and transaction names so a dynamic segment appears as a placeholder rather than a value.
-- MUST strip sensitive navigation parameters where a routing integration captures them automatically, either in the appropriate hook or through server-side rules.
+- MUST use only approved route or transaction names when routing instrumentation is enabled.
+- MUST prevent capture of forbidden navigation parameters or leave the routing integration disabled.
 - MUST apply the same content rules to breadcrumb messages and data as to event context; breadcrumbs ship with the event.
 - SHOULD treat free-text feedback as unscrubbable and account for it in the project's privacy documentation rather than trying to filter it.
 

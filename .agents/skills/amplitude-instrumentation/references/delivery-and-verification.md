@@ -1,6 +1,6 @@
 # Delivery and Verification
 
-Apply this reference when events are not arriving, when an ad blocker or a content security policy sits between the app and Amplitude, or when deciding what "this instrumentation works" should mean before a change ships. Verification is the step every inspected repository skipped: none of the three has a single test, assertion, or documented manual check covering its analytics.
+Use this reference to diagnose missing events, configure a proxy or content security policy, or verify instrumentation before release.
 
 Verified against [Amplitude's HTTP V2 API documentation](https://amplitude.com/docs/apis/analytics/http-v2) on **2026-08-02**.
 
@@ -48,6 +48,8 @@ Single-page applications have a related failure: an internal navigation can regi
 | `logLevel: Debug`        | What is the SDK doing locally?                                   |
 | The `.promise` interface | What status code did this specific call return?                  |
 
+Complete one checkout in a production-equivalent build pointed at the intended test project. Inspect the [browser SDK result](./browser.md#the-promise-interface) for that submission. Use the Ingestion Debugger to check ingestion errors, then find the test shopper in User Lookup. Confirm one `Checkout Completed` with the expected order total, identity, and app version. Repeat with a declined payment and check that it adds no completion event.
+
 **Guidelines:**
 
 - MUST confirm an event **arrived** rather than that the call was made; a `track` call returns without waiting, so local success proves nothing about delivery.
@@ -61,9 +63,9 @@ Analytics code is testable in exactly the way other side-effecting code is: mock
 
 ```typescript
 // Assert the fact, at the boundary the application owns.
-expect(track).toHaveBeenCalledWith("Checkout Completed", {
-  orderTotal: 42.5,
-  currency: "USD",
+expect(track).toHaveBeenCalledWith({
+  name: "Checkout Completed",
+  properties: { orderTotal: 42.5 },
 });
 ```
 

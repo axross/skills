@@ -2,7 +2,7 @@
 
 Apply this reference when preparing or approving the plan. A project with richer product-requirement practices owns section craft; this compact fallback keeps the loop independently installable.
 
-Before presenting a plan for approval or each visual-option round for selection, follow [reviewing-phase-deliverables.md](./reviewing-phase-deliverables.md). That review precedes, rather than supplies, human approval.
+Before presenting a plan for approval or each visual-option round for selection, follow [plan-review.md](./plan-review.md). That review precedes, rather than supplies, human approval.
 
 ## Canonical Structure
 
@@ -16,6 +16,14 @@ Use this order: Summary; Todo; Background with Assumptions; Goals and Non-goals;
 - MUST describe beneficiary-observable outcomes, not incidental implementation details; include required sections and state a reason for each omitted conditional section. Follow the project's product-requirement capability when present.
 - MUST separate decided assumptions from open questions and keep the approved Todo fixed rather than updating it as a progress log.
 - SHOULD publish evidence gathered to settle a plan or design choice in the same durable target as the plan, outside the canonical plan content (for example in a comment on it), so publishing it does not change the plan's identity.
+
+## Completion Conditions and Manual Handoffs
+
+For multi-part delivery, identify the observable completion condition and the authority for the next operation. If the consumer explicitly grants closure of the umbrella issue after all slices merge, the plan can say “Keep the umbrella open through delivery. After verifying the final slice merged, close the umbrella under the consumer's grant and verify its state.” A grant listing only issue creation and status or label edits leaves closure authority unresolved.
+
+**Guidelines:**
+
+- MUST name the source and scope of a consequential manual handoff when drafting the plan, such as the human's instruction to merge personally, a required manual acceptance, a host condition, or a missing grant for a specific effect. State what ends a conditional wait. Reserve an action to a person only when the source assigns that role.
 
 ## Verification Outside the Tree
 

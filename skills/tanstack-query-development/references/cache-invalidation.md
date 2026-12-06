@@ -2,63 +2,49 @@
 
 Apply this reference when a write should make other data refetch, when choosing between invalidating and writing directly, or when reviewing a list that stays stale after a mutation.
 
-## Evicting What a Write Made Stale
+## Invalidating the Collection List
 
-Invalidating marks matching entries stale and refetches the ones currently rendered. The key comes from the affected query's **factory**, never from a retyped array:
+A successful create changes the list for the user who owns the new collection. The [factory callback](./mutations.md#where-a-callback-belongs) invalidates the same key the [list component subscribes to](./consuming-queries.md#calling-the-factory):
 
 ```ts
-export function getCollectionCreateMutationOptions(scope: Scope) {
+export function getCollectionCreateMutationOptions(scope: CollectionListScope) {
   return mutationOptions({
-    mutationKey: ["users", scope.userId, "collections", "create"],
-    mutationFn: (input: CollectionInput) => createCollection(scope, input),
+    mutationKey: [...collectionsPath(scope.userId), "#create"],
+    mutationFn: (input: CollectionInput): Promise<Collection> =>
+      createCollection(scope, input),
     onSuccess: (_data, _variables, _onMutateResult, context) =>
       context.client.invalidateQueries({
         queryKey: getCollectionListQueryOptions(scope).queryKey,
+        exact: true,
       }),
   });
 }
 ```
 
-Every write needs this considered. A mutation that changes server state and invalidates nothing leaves the UI showing data it just made wrong — the single most common defect in this layer, and one that looks like a caching bug rather than a missing call.
+[`invalidateQueries`](https://tanstack.com/query/latest/docs/framework/react/reference/classes/QueryClient#invalidatequeries) flags matching entries as stale and retains their data. By default it refetches active matches (at least one enabled observer) in the background. Inactive entries keep their data for the next eligible read. A query with only disabled observers or with a `staleTime: "static"` observer skips this refetch.
 
 **Guidelines:**
 
 - MUST invalidate or directly update the queries a write affects, in the mutation's success path.
 - MUST target the key from the affected query's factory rather than retyping the array.
-- MUST place invalidation in the factory's callbacks, not at a call site — see [mutations.md](./mutations.md).
 - SHOULD list the affected queries deliberately when reviewing a new mutation; the omission is invisible until a user reports stale data.
 
 ## Choosing the Scope
 
-Matching is by **prefix** by default: `["users", userId, "collections"]` invalidates the list, every filtered variant of it, and everything nested beneath — each item and its sub-resources.
+In the create example, `exact: true` selects only the unfiltered list. When a write changes known filtered or sorted lists too, invalidate each affected list factory key exactly. The [update mutation](./mutations.md#defining-a-write) combines exact matches for the list and the edited detail.
 
-Three ways to narrow or widen:
-
-- **prefix** (default) — everything at or beneath the key.
-- **`exact: true`** — only the entry with precisely that key.
-- **`predicate`** — an arbitrary test against each entry, for anything the key shape cannot express.
-
-Too narrow leaves stale data on screen. Too broad refetches things the write did not touch — on a tenancy-rooted key, invalidating at the root after editing one record refetches the entire tenant.
+Dropping `exact` matches a prefix. With this [resource path](./query-keys.md#the-resource-path), the unfiltered list key also prefixes every filtered list, item, and nested record **for that user**. Use that prefix when all those entries are affected. For a variable set of affected lists where the prefix also matches unrelated details, narrow the filter with a `predicate`.
 
 **Guidelines:**
 
 - MUST choose the narrowest scope that still covers everything the write actually affected.
 - SHOULD use `exact: true` where nested entries are genuinely unaffected, rather than accepting the prefix's reach by default.
 - SHOULD reach for `predicate` only when the key shape cannot express the condition; a key that needs a predicate for a routine case is usually shaped wrong — see [query-keys.md](./query-keys.md).
-- MUST NOT invalidate at the tenancy root as a shortcut for identifying what changed; it refetches everything the session has loaded.
+- MUST NOT invalidate at the tenancy root as a shortcut for identifying what changed. It marks unrelated resources stale and refetches their eligible active queries.
 
 ## Holding the Mutation Until the Refetch Lands
 
-`invalidateQueries` returns a promise. **Returning** it from the callback keeps the mutation `pending` until the refetch completes, so a form's submitting state covers the whole round trip and the user does not see the old list for a frame.
-
-```ts
-onSuccess: (_d, _v, _r, context) =>
-  context.client.invalidateQueries({ queryKey: listKey }),
-```
-
-Dropping the `return` — using a statement body without returning — settles the mutation immediately and the UI flickers through stale data.
-
-Multiple invalidations combine with `Promise.all`.
+The create factory returns the invalidation promise from `onSuccess`. The mutation stays `pending` while the mounted list refetches. The promise can settle without fresh data if no eligible query refetches, the refetch starts paused, or it fails with the default error handling. A form that may close as soon as the write succeeds can start invalidation in a block-bodied callback and leave the promise unreturned.
 
 **Guidelines:**
 
@@ -68,12 +54,19 @@ Multiple invalidations combine with `Promise.all`.
 
 ## Writing the Response In
 
-When a mutation returns the updated record, writing it into the cache saves a round trip:
+A rename can return the complete collection while changing a name shown in the list. Use the response for the [detail entry for that user and slug](./mutations.md#defining-a-write), then refresh the list:
 
 ```ts
-onSuccess: (data, variables, _r, context) =>
-  context.client.setQueryData(getCollectionQueryOptions(variables.slug).queryKey, data),
+onSuccess: (data, _variables, _onMutateResult, { client }) => {
+  client.setQueryData(detail.queryKey, data);
+  return client.invalidateQueries({
+    queryKey: getCollectionListQueryOptions(scope).queryKey,
+    exact: true,
+  });
+},
 ```
+
+This callback assumes one unfiltered list. If the rename changes filtered or sorted views too, [include those lists in the invalidation](#choosing-the-scope).
 
 This is an optimization with a correctness cost: it trusts the response to be exactly what a fresh read would return. Where the server derives fields, applies defaults, or the record is shaped by another query's projection, the written value and the fetched one diverge silently.
 
@@ -91,19 +84,19 @@ Updates must be immutable — see [seeding-the-cache.md](./seeding-the-cache.md)
 
 Four `QueryClient` methods overlap enough to be picked wrongly. Each is specified in the [`QueryClient` reference](https://tanstack.com/query/latest/docs/reference/QueryClient); what no page there states is which one a given situation calls for.
 
-| Call                | Effect                                                  | Reach for it when                             |
-| ------------------- | ------------------------------------------------------- | --------------------------------------------- |
-| `invalidateQueries` | marks stale; refetches what is rendered                 | the default after a write                     |
-| `refetchQueries`    | refetches regardless of staleness                       | a deliberate refresh, like pull-to-refresh    |
-| `resetQueries`      | returns entries to their initial state, discarding data | a form or wizard restarting from scratch      |
-| `removeQueries`     | deletes entries outright, with no refetch               | data that must not persist — a session ending |
+| Call                | Effect                                                       | Reach for it when                             |
+| ------------------- | ------------------------------------------------------------ | --------------------------------------------- |
+| `invalidateQueries` | marks stale, retains data, refetches eligible active matches | the default after a write                     |
+| `refetchQueries`    | refetches eligible matches regardless of staleness           | a deliberate refresh, like pull-to-refresh    |
+| `resetQueries`      | returns entries to their initial state, discarding data      | a form or wizard restarting from scratch      |
+| `removeQueries`     | deletes entries outright, with no refetch                    | data that must not persist — a session ending |
 
 `removeQueries` is the one with a privacy dimension: it is the only one that leaves nothing behind.
 
 **Sign-out.** Clearing the session does not clear the cache. Entries stay resident until `gcTime` elapses — five minutes by default — so another account's data remains in memory after the user has signed out. With a tenancy root, one call removes exactly that tenant's entries; without one, `queryClient.clear()` is the blunt equivalent for a single-tenant app.
 
 ```ts
-queryClient.removeQueries({ queryKey: ["users", userId] });
+queryClient.removeQueries({ queryKey: userPath(userId) });
 ```
 
 **Guidelines:**
@@ -115,9 +108,9 @@ queryClient.removeQueries({ queryKey: ["users", userId] });
 
 **Review checks:**
 
-- A mutation that changes server state and invalidates nothing — **Major**, rising to **Critical** where the stale surface drives a further action.
+- A mutation that neither invalidates nor updates the queries it affects — **Major**, rising to **Critical** where the stale surface drives a further action.
 - A hand-written key array in an invalidation — **Major**; it silently stops matching when the factory changes.
-- Invalidation at the tenancy root after a single-record write — **Major**; it refetches the session's entire loaded surface.
+- Invalidation at the tenancy root after a single-record write — **Major**; it also invalidates unrelated resources.
 - A dropped `return` on an invalidation whose UI depends on staying pending — **Minor**; the surface flickers through stale data.
 - `setQueryData` from a response whose shape differs from the query's — **Major**; the divergence is silent until something reads the missing field.
 - No cache eviction on sign-out — **Major**; another account's data stays readable in memory.

@@ -8,23 +8,23 @@ Verified against `@sentry/react` and `@sentry/nextjs` 10.69.0 and `@sentry/react
 
 An error that only occurs for the ten percent of users behind a new flag looks, from the outside, like an error that occurs intermittently. Attaching evaluated flags to the event turns that into a visible correlation: the issue's events all share one flag state, and the cause is one line rather than a day.
 
-The value is entirely in the correlation, so partial coverage is worth little — a flag that is not recorded cannot be correlated against.
+Omitting a flag leaves its relationship to a failure unknown. Some flags reveal cohort membership even when their values are boolean.
 
 **Guidelines:**
 
-- MUST record flag evaluations wherever the application gates behaviour on flags, rather than instrumenting only some of them.
-- SHOULD treat flag context as diagnostic rather than content; a flag name and a boolean carry no user data.
+- MUST record only permitted flag names and values in consent states that allow evaluation tracking.
+- SHOULD check whether a flag name or its evaluated value reveals a sensitive condition or cohort.
 - MUST NOT encode a user identifier or segment membership into a flag name to make it more informative; that turns diagnostic context into an identifying value.
 
 ## Provider Integrations and the Generic Path
 
-Sentry ships integrations for several flag providers, each hooking that provider's evaluation callback so reads are captured automatically. Where a project uses one of those, the integration is strictly better than hand-rolling: it captures every evaluation including ones in library code.
+Sentry ships integrations for several flag providers, each hooking that provider's evaluation callback so reads are captured automatically. These callbacks can capture library evaluations as well as reads from application code.
 
 Where a project uses a provider without an integration — or its own flag mechanism, a configuration file, an environment variable — a generic integration accepts evaluations reported manually. That path requires the application to report each read, so it is only as complete as the calls placed.
 
 **Guidelines:**
 
-- MUST use the provider's own integration where one exists, rather than reporting evaluations manually alongside it.
+- MUST use an automatic provider integration only when its captured evaluations fit the allowlist. Otherwise report approved evaluations explicitly or omit flag tracking.
 - MUST report through the generic integration at the point of evaluation, not at flag definition, or the record says what exists rather than what was read.
 - SHOULD wrap a home-grown flag mechanism's read path once so reporting cannot be forgotten at a call site.
 

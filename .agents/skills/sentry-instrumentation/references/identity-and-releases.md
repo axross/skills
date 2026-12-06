@@ -19,31 +19,28 @@ A leaked DSN is not harmless, though — it lets a third party send events into 
 
 ## Environment
 
-`environment` is what keeps production signal separable from everything else. Without it every build reports into one undifferentiated stream, and the first thing anyone does during an incident — filter to production — is unavailable.
+`environment` is what keeps production signal separable from everything else. A profile that excludes this field gives up filtering its failures by deployment tier. Check the serialized event for SDK-supplied defaults, including when the application leaves the option unset.
 
 Derive it from something the build already knows rather than hard-coding it: a hosting platform's environment name, an over-the-air update channel, or the build profile that produced the binary. A derived value stays correct when a new preview environment appears; a hard-coded one does not.
 
 **Guidelines:**
 
-- MUST set `environment` explicitly rather than relying on a default.
-- MUST derive it from a build-supplied value — a platform environment variable, an update channel, or a build profile — rather than hard-coding a string per branch.
-- MUST distinguish at least development, preview, and production; a project with more deployment tiers distinguishes those too.
+- MUST send `environment` only when its key and value are permitted. For an enabled environment field, set it explicitly.
+- MUST derive an enabled environment field from an approved build value such as its deployment tier.
 - SHOULD keep development events out of the project entirely by disabling sending rather than by tagging them and filtering later.
 
 ## Release
 
-A report is only actionable if it says which build produced it. `release` is that identifier, and it does double duty: it groups events for regression tracking and release health, and it is the key a source-map upload is filed under.
+The event's `release` identifies the deployed version for regression tracking and release health. If the platform assigns that identifier during deployment, supply it to SDK initialization through deployment configuration. Artifacts matched by Debug ID can already have been uploaded before this value exists.
 
-That second job is why the value cannot be casual. The release the application reports at runtime and the release the upload is filed under must be the same string, produced from one source. When they diverge, events arrive and source maps arrive and Sentry has no way to connect them — a failure that surfaces as unreadable stack traces long after the deploy that caused it.
-
-Prefer an identifier the build already has and can hand to both sides: a commit SHA, a deployment identifier, or an application version. Which one matters less than that one value reaches both.
+Release-based source-map lookup also uses the event's release to select uploaded artifacts. Choose this mode when the uploader and the application can both consume the same identifier.
 
 **Guidelines:**
 
-- MUST set `release` explicitly at initialization, and pass the same value to the source-map upload from one shared source.
-- MUST derive it from a build-supplied identifier rather than reconstructing it separately in the application and in the pipeline.
+- MUST omit automatic release and distribution enrichment when those fields are excluded. When release is permitted, derive it from an authoritative build or deployment identifier.
+- MUST pass the same release to the upload when using release-based lookup.
 - SHOULD prefer an identifier that maps back to source without a lookup — a commit SHA, or a deployment identifier that resolves to one.
-- SHOULD enable session tracking so release health — crash-free sessions and users — is available per release; it is on by default on mobile.
+- MUST select session tracking separately from release attribution. Disable automatic sessions when excluded and expect no crash-free session rate from that profile.
 
 ## Dist
 
@@ -53,17 +50,17 @@ Prefer an identifier the build already has and can hand to both sides: a commit 
 - a mobile release built for more than one platform, where each platform's bundle has its own source map
 - any pipeline producing multiple build variants from one version
 
-Where none of those apply, `dist` earns nothing and can be left unset. Where any does, omitting it collapses distinct artifacts into one release and breaks source-map lookup for all but whichever uploaded last.
+With Debug IDs, each bundle and its map carry their own matching identifier. Set `dist` on events when the profile allows that identifier and operators need to distinguish variants within a release.
 
 **Guidelines:**
 
-- MUST set `dist` wherever one release can correspond to more than one artifact — over-the-air updates, multi-platform bundles, or multiple build variants.
-- MUST use the same `dist` at initialization and at upload, from the same source as the release.
+- MUST distinguish variants with `dist` when release-based lookup would otherwise select the same artifact name under the same release.
+- MUST pass the same optional `dist` to initialization and upload when using release-based lookup.
 - SHOULD derive it from the artifact's own identity — an update identifier, a build number, or a platform name — rather than an incrementing counter maintained by hand.
 
 ## Creating and Finalizing a Release
 
-Beyond tagging events, a release can be registered with Sentry so it carries commits, an author list, and a deploy record. Three mechanisms do this, and a project should use exactly one:
+Beyond tagging events, a release can be registered with Sentry so it carries commits, an author list, and a deploy record. When a project selects release registration, it chooses one mechanism:
 
 | Mechanism                          | Fits                                                                                    |
 | ---------------------------------- | --------------------------------------------------------------------------------------- |

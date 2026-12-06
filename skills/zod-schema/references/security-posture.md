@@ -82,13 +82,13 @@ A validation failure describes untrusted input, and everything it carries travel
 
 Three sources put the input itself into that path: the `reportInput` option, an `input` field on an issue added by `ctx.addIssue()`, and a message assembled by interpolating the value. At a login, payment, or profile boundary that is a credential, a card number, or personal data (see [errors.md](./errors.md) and [parsing.md](./parsing.md)).
 
-The field **name** and the issue **path** are what a caller needs to correct the input, and neither is sensitive.
+A record key in an issue path can be an email address or a private lookup term. A flattened error can repeat the same key, and a nested cause can retain it even if the outer message is fixed.
 
 **Guidelines:**
 
 - MUST NOT enable `reportInput`, interpolate the failing value into a message, or attach it to an issue at a boundary handling credentials, payment details, or personal data.
-- MUST return a generic failure to the client and keep detailed issues server-side at such a boundary.
-- SHOULD identify a failure by field name and path rather than by value.
+- MUST use only the field labels and fixed reasons authorized for each client, local logger or remote destination.
+- MUST map dynamic paths to a finite set of schema-owned labels or omit them.
 
 ## The Response Side
 
