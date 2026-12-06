@@ -2,14 +2,17 @@
 
 ## When to Include a System Design Section
 
-You MUST include **System design** under **Functional requirements** if either condition holds.
+Either condition calls for **System design** under **Functional requirements**.
 
 - **Architecture.** The change crosses a module, service, or team boundary, or would be expensive to reverse.
 - **Mechanics.** A diagram or illustrative snippet makes an intricate mechanism materially clearer than prose alone.
 
-For a straightforward change that meets neither condition, you MUST omit System design and state why.
-
 **Example.** A small, easily reversible change controls when one form shows validation errors. All state stays inside the form component. The first edit leaves errors hidden. Leaving an invalid field reveals its error, and subsequent edits update that error until the field is valid. Submitting reveals errors even on untouched fields. Only the mechanics condition applies. A short transition table keyed by field state and event shows why the same edit can produce different feedback before and after the first blur.
+
+**Guidelines:**
+
+- MUST include System design when either condition holds.
+- MUST omit System design and state why when a straightforward change meets neither condition.
 
 ## Data Flow, Mechanics, and Module Boundaries at Spec Level
 
