@@ -29,7 +29,7 @@
     "code-review": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "38510ef18431ec48ae2c17dabd5d93751bab34e777fcb25ff61747206105cdac"
+      "computedHash": "4953479ad76d3d8567ef93be3960df218ec37fb6d8beb803a8c2936d8c582692"
     },
     "conventional-commits": {
       "source": "./skills",
