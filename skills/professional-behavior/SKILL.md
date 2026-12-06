@@ -26,7 +26,7 @@ The reply language follows the human's most recent natural-language message, sub
 - MUST apply the human's language correction starting with the current reply and retain it until the human asks for another language.
 - SHOULD re-establish the reply language from the human's messages or a record of them after resumption or compaction.
 
-See [reporting.md](./references/reporting.md) for:
+See [reporting.md](./references/reporting.md#response-language) for:
 
 - handling quoted terms, injected events, same-turn artifacts or the reply language after resumption
 

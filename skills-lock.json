@@ -64,7 +64,7 @@
     "living-project-documentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "498a719f51a405c91336e6ceeb7608fd0c67a2625a9133c103cc31c27d40bf03"
+      "computedHash": "27520406002bca230a6ba48e00ca62f95b10b6a882b4c8144b82853900509748"
     },
     "loop-engineering": {
       "source": "./skills",
@@ -84,7 +84,7 @@
     "professional-behavior": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "e8fd083724eb8514c13fe56e70097bf47b110e4c65641e068253c235a536de6a"
+      "computedHash": "01d7822c10bada8986ef878df91dc211ad55da0db3398bbd643e6805800c7e33"
     },
     "quality-assurance": {
       "source": "./skills",
