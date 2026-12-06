@@ -43,7 +43,7 @@ See [phase-progression.md](./references/phase-progression.md) for:
 - running verification for a changed surface and opening or addressing a delivery target, under project policy and post-push review
 - choosing available actions when verification fails or review/CI is pending, identifying concrete dependencies, and waiting by the subscription-first rule
 - reevaluating remaining gates after a current machine result, including readiness without a source edit
-- releasing a merged or closed change's recorded branch, working copy, processes, port forwards and installs, entered when a human message or a fresh session shows the merge or close, with nothing armed to observe it
+- [releasing the run's recorded local branch, working copy, processes, port forwards and installs](./references/phase-progression.md#release-a-finished-change) when a human message or a fresh session shows the change merged or closed, without watching for either outcome
 
 See [plan-review.md](./references/plan-review.md) for:
 
