@@ -148,7 +148,7 @@ See [browser.md](./references/browser.md) for:
 
 See [react-native.md](./references/react-native.md) for:
 
-- AsyncStorage backing both storage slots, and what overriding only one degrades
+- Queue and identity persistence with a single storage override, and how to check both across a cold restart
 - Declaring it in `dependencies`, with the autolinking caveat that makes the mistake survivable
 - No autocapture, session events off by default, and the over-the-air native-code rule
 - Expo Go, the compatibility matrix, and the latest-only support policy

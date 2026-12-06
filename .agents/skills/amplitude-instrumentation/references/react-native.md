@@ -4,21 +4,20 @@ Apply this reference when wiring Amplitude into a React Native or Expo app. Two 
 
 Verified against [Amplitude's React Native SDK documentation](https://amplitude.com/docs/sdks/analytics/react-native/react-native-sdk) on **2026-08-02**.
 
-## AsyncStorage Backs Both Storage Slots
+## Event Queue and Identity Persistence
 
-The SDK depends on `@react-native-async-storage/async-storage`, and it uses it for **two** distinct things:
+On native builds, the SDK uses AsyncStorage by default for two purposes. `storageProvider` saves events awaiting upload so the next process can retry them. `cookieStorage` saves identity and session state, including the device ID, user ID, and session ID. The SDK reads the previous device ID from `cookieStorage` during initialization and selects the event queue provider independently. Either slot can be overridden on its own. [SDK initialization](https://github.com/amplitude/Amplitude-TypeScript/blob/835090a03f713b03d0e3aba3c6368ca304560c55/packages/analytics-react-native/src/config.ts#L243-L259)
 
-| Slot              | What it holds                                               |
-| ----------------- | ----------------------------------------------------------- |
-| `storageProvider` | The event queue — events awaiting flush                     |
-| `cookieStorage`   | Identity and session state — device id, user id, session id |
+The table assumes a fresh install with no legacy identity to migrate, an enabled custom provider, and working AsyncStorage for the default slot. Use the same configuration on both launches and let the SDK generate the device ID. A persistent provider must be able to read back the data it wrote before the process exited.
 
-Both are overridable. Overriding only one is the trap: replace `storageProvider` with an in-memory implementation and the queue stops surviving a restart; replace `cookieStorage` and **the device id regenerates on every launch**, so every app open is a new user.
+| Only override        | Unsent event after cold restart | Device ID after cold restart |
+| -------------------- | ------------------------------- | ---------------------------- |
+| Persistent queue     | Available for upload            | Same                         |
+| Memory-only queue    | Lost                            | Same                         |
+| Persistent identity  | Available for upload            | Same                         |
+| Memory-only identity | Available for upload            | Newly generated              |
 
-**Guidelines:**
-
-- MUST override both storage slots or neither; replacing one leaves either the queue or the identity unpersisted, and the identity case silently multiplies the user count.
-- MUST verify that identity survives an app restart when a custom storage implementation is in place, since a fresh device id per launch looks like growth rather than a defect.
+**Restart check:** Start offline with the chosen provider and record `getDeviceId()` after SDK initialization. Track one event with a unique marker. Before terminating, confirm that the queue contains the marker and identity storage contains the recorded ID, for example by reading both providers after their writes complete. Terminate the app process, then relaunch it offline with the same API key and app data. Compare the initialized device ID with the recorded value. Restore connectivity, flush, and check for the original marker in the test project's event stream. Emit the marker only on the first launch. Send a separately marked control event after restart to confirm delivery when the first marker is absent.
 
 ## Declaring AsyncStorage
 
