@@ -25,9 +25,9 @@ Client reports are the least obvious and the most useful during an investigation
 
 **Guidelines:**
 
-- MUST leave client reports enabled; without them a quiet project is indistinguishable from a broken integration.
-- SHOULD bound the offline cache deliberately on mobile rather than accepting the default without checking it against the application's storage budget.
-- MUST flush before a short-lived context ends, per the rules in [capture-and-scopes.md](./capture-and-scopes.md).
+- MUST enable client reports only when SDK health outcomes are permitted. Without them, Sentry cannot show why the client dropped an event. Check the native and JavaScript send paths separately.
+- MUST permit offline caching only for the data and retention window the profile allows. Check whether reopening the SDK drains persisted envelopes or cached native reports after withdrawal.
+- MUST check current permission before draining pending data, as described in [capture-and-scopes.md](./capture-and-scopes.md).
 - SHOULD check the SDK's own debug output before concluding events are being blocked; a misconfigured DSN presents identically.
 
 ## Bundle Footprint

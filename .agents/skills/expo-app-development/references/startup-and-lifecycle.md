@@ -4,9 +4,9 @@ Apply this reference when arranging what happens between process start and first
 
 ## The Entry Module
 
-The entry module runs before the router mounts and before any component renders. That makes it the only place for initialization that must be complete before the first render: configuring a style system, starting an error tracker so it captures errors during startup itself, and taking hold of the splash screen before the framework can hide it.
+The entry module runs before the router mounts and before any component renders. That makes it the only place for initialization that must be complete before the first render: configuring a style system and taking hold of the splash screen before the framework can hide it.
 
-Order within the module is real. The router entry is imported first; everything after it runs before the router's own render pass.
+Use a [custom entry point](https://docs.expo.dev/router/installation/) for setup that precedes the first render. Static imports evaluate before statements in the module body. For tracker startup relative to native launch and router evaluation, see [Observability Wiring](./observability-wiring.md).
 
 The illustration below chooses System-mode adaptation under [Unistyles v3 theming](https://www.unistyl.es/v3/guides/theming/); it is not a universal startup theme policy. When the app supports explicit preferences, consult the React component styling capability's native theme-selection practices. If that capability is absent, follow the consuming project's theme policy and the installed style system's documentation rather than assuming adaptive startup or a Dark fallback.
 
@@ -14,17 +14,13 @@ The illustration below chooses System-mode adaptation under [Unistyles v3 themin
 
 ```ts
 // main.ts
-import "expo-router/entry";
-
 import { preventAutoHideAsync, setOptions } from "expo-splash-screen";
 import { StyleSheet } from "react-native-unistyles";
-import { initializeErrorTracker } from "@/core/error-tracking";
 import { themes } from "@/theme";
+import "expo-router/entry";
 
 preventAutoHideAsync();
 setOptions({ fade: true });
-
-initializeErrorTracker();
 
 StyleSheet.configure({ themes, settings: { adaptiveThemes: true } });
 ```
@@ -32,7 +28,6 @@ StyleSheet.configure({ themes, settings: { adaptiveThemes: true } });
 **Guidelines:**
 
 - MUST put initialization that must precede the first render in the entry module, not in a component effect.
-- MUST start the error tracker in the entry module, so failures during startup are captured rather than lost.
 - MUST keep entry-module work synchronous and fast; anything awaited here delays the first frame with the splash still up.
 - MUST NOT let the entry module throw — there is no error boundary above it, and a throw is a launch crash.
 - SHOULD start an asynchronous initializer here and await its result behind the readiness gate, rather than blocking the module on it.
@@ -59,8 +54,7 @@ Compose the gate from named conditions so it is readable which prerequisite is o
 **Example:**
 
 ```tsx
-const isReady =
-  fontsLoaded && isDatabaseInitialized && isMigrationDone && isAnalyticsReady;
+const isReady = fontsLoaded && isDatabaseInitialized && isMigrationDone;
 
 useEffect(() => {
   if (isReady) {
@@ -81,7 +75,7 @@ return children;
 - MUST include in the gate every prerequisite the first screen genuinely depends on — at minimum the data layer's readiness and any migration it must apply.
 - MUST release the splash from an effect keyed on the composed condition, so it fires once when the condition flips.
 - SHOULD name each condition rather than composing anonymous booleans, so a stuck launch is diagnosable.
-- SHOULD report a failed prerequisite to the error tracker before falling through, since a swallowed failure here presents as a blank launch.
+- SHOULD surface a failed prerequisite through the app’s startup recovery path. Send a diagnostic only if the current consent state and failure class allow it.
 
 ## Provider Composition
 
@@ -110,7 +104,7 @@ Edge-to-edge rendering, where the app draws beneath the system bars, is the mode
 
 How the splash screen is configured has moved. A top-level `splash` key in the app config was the mechanism on SDK 51; the [splash-screen library's config plugin](https://docs.expo.dev/versions/latest/sdk/splash-screen/) is the mechanism on SDK 54 and 57. The exact release where the key stopped being honoured was not verified here — determine it from the installed SDK's own documentation rather than from this range.
 
-The practical risk is an app carrying the legacy key on a current SDK: it reads as configured while configuring nothing, and the symptom is a default splash rather than an error.
+The practical risk is an app carrying the legacy key on a current SDK: it reads as configured while configuring nothing, and the symptom is a default splash rather than an error. For image requirements and the build needed to ship new artwork, see [App Icons and Splash Images](./assets-and-images.md#app-icons-and-splash-images).
 
 **Guidelines:**
 

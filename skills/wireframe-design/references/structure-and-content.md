@@ -58,13 +58,11 @@ The common failure mode is reaching for boxes-and-arrows wireframing tools or fu
 
 [Breadboarding](https://basecamp.com/shapeup/1.3-chapter-04) exists because most disagreements a team has early on are about topology and sequence — what places exist, what a user can do in each, and where each action leads — not about where a button sits on screen. Three text primitives keep the discussion on that substance: places, the screens, dialogs, or menus a user can be in (written as underlined headings); affordances, the things a user acts on inside a place — buttons, fields, or specific pieces of copy (listed under the place); and connection lines, arrows showing which affordance moves the user to which place ([a worked walkthrough](https://sep.com/blog/breadboarding-a-simple-way-to-prototype/)). Everything is words and arrows on purpose, because words are cheap enough that nobody gets attached to a layout they then defend past its usefulness.
 
-The mechanism matters more than the notation. Having no pixels is what forces the functional debate — is this step even needed, does this action have a place to land, is there a dead end — while explicitly leaving the 2D arrangement to the designer later. It is also why the cheap conversation has to come first: jumping to a refined interface hides the structural problem you should be finding now, and tearing up finished code costs far more than discarding a sketch ([low vs. high fidelity](https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/)).
-
-The one explicit exception is the reason the principle names the fat-marker sketch. When the idea itself is spatial — a chart, a canvas, a drag-and-drop arrangement, a map, anything where the 2D placement of elements is the actual question — a breadboard "would just miss the point," and a few coarse strokes with a marker thick enough that you physically cannot add detail is the right tool. Choose by asking what the open question is: if it is flow and sequence, breadboard in words; if it is arrangement, sketch fat.
+This pass exposes missing steps while each place is still cheap to change ([low vs. high fidelity](https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/)). If the idea depends on placement, such as a chart, canvas, map, or drag-and-drop layout, sketch it with a marker too thick for detail.
 
 **Good Example:**
 
-> For a "share a document" feature, breadboard it as places and affordances: Doc page [Share button] → Share dialog [Email field, Permission dropdown, Send] → Confirmation toast [Undo]. The gap is instantly visible — there is no place the user lands if Send fails — and the team fixes the flow before anyone opens a design tool.
+> Under Document, [Share] → Share dialog. Under Share dialog, [Send invitation] → Sent confirmation on success. Tracing Send reveals the missing failure destination. Add [Send invitation] → Inline error on failure, [Edit invitation] → Share dialog under Inline error, and [Done] → Document under Sent confirmation.
 
 **Bad Example:**
 

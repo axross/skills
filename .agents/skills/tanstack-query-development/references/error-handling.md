@@ -117,7 +117,7 @@ declare module "@tanstack/react-query" {
 }
 
 queryOptions({
-  queryKey: ["users", userId, "collections"],
+  queryKey: collectionsPath(userId),
   queryFn: () => fetchCollections(scope),
   meta: { report: true },
 });

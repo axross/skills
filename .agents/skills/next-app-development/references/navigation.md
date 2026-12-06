@@ -1,6 +1,6 @@
 # Navigation
 
-Apply this reference when adding links between routes, wiring imperative navigation, tuning prefetch behaviour, reading search params, or building a modal route.
+Apply this reference when adding links between routes, wiring imperative navigation or a client-side refresh, tuning prefetch behaviour, reading search params, or building a modal route.
 
 ## Linking
 
@@ -22,12 +22,13 @@ import Link from "next/link";
 
 `useRouter` exists for navigation that follows an event rather than a click on a link — after a successful mutation, on a timer, or in response to a state change.
 
+In a Client Component, call `useRouter()` during render and `router.refresh()` from the event handler that needs a new view. Next.js merges the new Server Component payload while preserving unaffected client state and scroll position. Server-cached reads can return the same result. When the write changes cached data, [Caching](./caching.md#choose-what-to-refresh-after-a-write) covers selecting a tag or path operation. [Next.js 16.2.0 useRouter](https://github.com/vercel/next.js/blob/v16.2.0/docs/01-app/03-api-reference/04-functions/use-router.mdx)
+
 **Guidelines:**
 
 - MUST import `useRouter` from `next/navigation`, never from `next/router`, which is the Pages Router hook and does not work here.
 - SHOULD prefer `redirect()` in a Server Component or server function over routing from the client after a round trip; the redirect happens on the server and saves a render.
 - SHOULD use `router.back()` for a dismissal that should restore the previous entry, rather than pushing a new one and growing the history stack.
-- MUST NOT call `router.refresh()` as a substitute for cache invalidation after a mutation; invalidate the tag or path that changed instead (see the caching reference).
 
 ## Prefetching
 

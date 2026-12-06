@@ -4,15 +4,9 @@ Apply this reference when wiring Sentry into an Expo-managed application, instru
 
 Verified against `@sentry/react-native` 8.20.0, checked against [Sentry's Expo setup guide](https://docs.sentry.io/platforms/react-native/guides/expo/) on **2026-08-02**. Everything in the React Native reference applies here as well; this file covers what a managed Expo application adds.
 
-## Two Wirings, Neither Optional
+## Build Wiring for JavaScript Symbolication
 
-A managed Expo application needs **two** separate pieces of wiring, and each does a different job. Installing the package and doing one of them produces an integration that looks configured and is not.
-
-**The config plugin** — declared in the app config, or applied through its wrapper function in a dynamic config — performs the native-side setup and runs the upload during a native build. It carries the organization, project, and server URL.
-
-**The bundler-configuration wrapper** replaces the default bundler config factory. It is what causes source maps to be generated in the first place.
-
-The plugin without the wrapper uploads nothing useful, because there is nothing to upload. The wrapper without the plugin generates maps nobody sends. Neither failure produces an error at build time.
+For a managed app that sends JavaScript frames for symbolication, the config plugin wires native build steps and the Metro wrapper prepares the bundle and maps for upload. An upload during the build grants no permission to start the SDK on a device.
 
 **Example:**
 
@@ -26,22 +20,18 @@ const config = getSentryExpoConfig(__dirname);
 
 **Guidelines:**
 
-- MUST declare the config plugin in the app config and apply the bundler-configuration wrapper; each is necessary and neither is sufficient.
+- MUST configure both the Expo plugin and the matching Metro wrapper when using the SDK’s automated native-build source-map upload.
 - MUST layer project bundler customization on top of the wrapper's returned config rather than starting from the platform default.
 - MUST regenerate native projects after adding the plugin; the native side is unconfigured until then.
-- SHOULD verify a release build produces a resolved frame, since neither missing wiring fails the build.
+- SHOULD verify a release build produces a resolved frame when the profile includes symbolicated JavaScript stacks.
 
-## Where Initialization Goes
+## Runtime Initialization
 
-Sentry's own Expo documentation initializes in the root layout. Initialize in the **entry module** instead, so initialization runs before the application's own modules evaluate rather than after the tree has begun mounting.
-
-That placement buys less than it looks like it does: it does **not** precede the router's entry, because module imports are hoisted. The Expo framework capability owns that reasoning, the exact window entry-module placement covers, and the side-effect-module arrangement that closes the remaining gap — consult its error-tracker wiring rules before depending on initialization order.
+Use the Expo framework's observability wiring guidance for entry-module order and consent checks in generated native projects. For Sentry, the build plugin, the JavaScript initialization call and the root wrapper each have different effects.
 
 **Guidelines:**
 
-- MUST initialize in the entry module rather than the root layout, contrary to Sentry's own Expo snippet.
-- MUST consult the Expo framework capability's error-tracker wiring rules for what entry-module placement does and does not achieve relative to the router, rather than assuming it runs first.
-- MUST wrap the root layout's default export with the SDK's root wrapper, which is what installs the mobile instrumentation.
+- MUST limit `Sentry.init` and `Sentry.wrap` independently to the effects the project permits. A build-time source-map upload does not require wrapping the runtime root.
 
 ## Router Instrumentation
 
@@ -53,24 +43,25 @@ Some capabilities depend on a development build rather than the general-purpose 
 
 **Guidelines:**
 
-- MUST install the router integration rather than a generic navigation integration in an Expo Router application.
-- MUST wrap the router object where the application navigates imperatively, or those navigations produce no transaction.
+- MUST leave router instrumentation inactive when route context or its automatic spans are excluded. For permitted navigation tracing, use the integration matching Expo Router.
+- MUST gate the imperative router wrapper on the same permissions as declarative navigation instrumentation.
 - MUST gate any option unavailable in the general-purpose client application on a runtime check, rather than assuming a development build.
 - SHOULD confirm transaction names arrive as route patterns, and strip sensitive route parameters per the content rules in [data-collection.md](./data-collection.md).
 
 ## Update Context
 
-For an application shipping over-the-air updates, the SDK attaches an update context to every event automatically, carrying the running update's identifier, its channel, and its runtime version as searchable tags.
+An Expo Updates integration can enrich events with the update identifier, channel and runtime version. These fields can appear without an explicit capture at the call site.
 
-This is what makes an over-the-air deployment diagnosable at all: two devices on the same store version can be running different JavaScript, and the store version alone cannot distinguish them. It is also the natural source for the release and distribution values, per the rules in [identity-and-releases.md](./identity-and-releases.md).
+Two devices on the same store version can run different updates. Approved update identifiers can distinguish those bundles, as described in [identity-and-releases.md](./identity-and-releases.md).
 
-The SDK additionally reports a warning-level event on its own when the update mechanism fails to load the latest update and falls back to the embedded bundle. That event is worth alerting on — it is a class of degradation that otherwise leaves no trace, because the application keeps working on older code.
+The SDK can also emit a warning when an update fails to load and the app falls back to its embedded bundle. This is a separate event class even if the app continues to work.
 
 **Guidelines:**
 
-- MUST derive the distribution value from the update identity in an application shipping over-the-air updates, so each update's source maps resolve.
-- SHOULD alert on the emergency-fallback event; a silent reversion to the embedded bundle is invisible otherwise.
-- SHOULD use the update channel as the environment source, so preview and production updates separate without extra configuration.
+- MUST exclude unapproved update tags, context and fallback events on each sending path. Leave the integration off if its enrichment cannot be constrained.
+- MUST use an update-specific distribution when release-based lookup would otherwise reuse an artifact path across updates under one release. With Debug IDs, the update identity remains useful as event context.
+- SHOULD alert on an approved emergency-fallback event; a silent reversion to the embedded bundle is invisible otherwise.
+- SHOULD use an approved update channel as the environment source, so preview and production updates separate without extra configuration.
 
 ## Source Maps for an Update
 
@@ -80,8 +71,8 @@ Skipping it is a quiet failure: the store build's maps remain valid and resolve 
 
 **Guidelines:**
 
-- MUST upload source maps as part of publishing every over-the-air update, not only during native builds.
-- MUST use the same release and distribution values in that upload as the application reports at runtime.
+- MUST upload maps for each over-the-air update whose JavaScript frames are to be symbolicated.
+- MUST upload the maps for the exact update bundle. With release-based lookup, use the same release and optional distribution as the running update.
 - SHOULD make the upload part of the publish command rather than a separate step someone can forget.
 
 ## Build Pipeline and Tokens

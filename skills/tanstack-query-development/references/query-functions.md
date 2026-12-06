@@ -35,7 +35,7 @@ Most clients reject on an error response. The platform `fetch` does not: a 404 o
 
 ```ts
 queryFn: async () => {
-  const response = await fetch(`/collections/${slug}`);
+  const response = await fetch(`/collections/${encodeURIComponent(slug)}`);
   if (!response.ok) {
     throw new CollectionRequestError(response.status);
   }
@@ -69,7 +69,9 @@ The `signal` aborts when a query is cancelled — superseded by a newer fetch, e
 
 ```ts
 queryFn: async ({ signal }) => {
-  const response = await fetch(`/collections/${slug}`, { signal });
+  const response = await fetch(`/collections/${encodeURIComponent(slug)}`, {
+    signal,
+  });
   // …
 };
 ```
@@ -97,7 +99,7 @@ A response that arrives as an async iterable — a token stream, a progressive r
 import { experimental_streamedQuery as streamedQuery } from "@tanstack/react-query";
 
 queryOptions({
-  queryKey: ["users", userId, "chat", threadId],
+  queryKey: [...userPath(userId), "chat", encodeKeySegment(threadId)],
   queryFn: streamedQuery({ streamFn: fetchChunks }),
 });
 ```

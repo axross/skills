@@ -1,3 +1,9 @@
+---
+type: Convention
+title: Skill Portability
+description: Constraints on distributable skill content, host configuration and dependency changes.
+---
+
 # Skill Portability
 
 Every skill in this repository is a distributable skill: it installs into
@@ -21,12 +27,19 @@ as generic framing does not lower its priority; its actual source and priority
 determine how a conflict is resolved.
 
 An installing project receives the gates — a human-approved plan before edits,
-required verification, mandatory independent review, a ready state only after
+required verification, mandatory post-push review, a ready state only after
 convergence — within that hierarchy and the tool's usage conditions. Compatible
 gates remain applicable. A gate that cannot be satisfied without violating a
 higher-priority instruction or tool condition MUST be reported as unmet, not
 waived or resolved by declaring project policy superior. Placing a declaration
 in an entry file changes neither its authority nor the active host's rules.
+
+A skill may still state exactly two things about an injected instruction,
+without naming a host tool or ranking instruction sources: that it constrains
+mechanics and never skips or relaxes one of the skill's gates, and that it does
+not extend the skill's own stop conditions. [Injected Instructions and
+Gates](../../skills/loop-engineering/references/phase-progression.md#injected-instructions-and-gates)
+is the instance in this library and owns the conditions of each.
 
 Non-code deliverable review belongs to conduct's output-quality practice, including read-only requests. It does not by itself enroll those requests in the change loop; eligible reviewer mechanisms still follow host guidance.
 
@@ -39,10 +52,13 @@ mechanism, a delegation actor — follows the same split, which is why
 [Amp Execution](../operations/amp-execution.md) exist beside the skills rather
 than inside them.
 
-This repository's [`CLAUDE.md`](../../CLAUDE.md) and
-[session-start reminder](../../.claude/hooks/session-start.sh) still contain
-blanket project-over-runtime declarations. Their correction is separate and
-unresolved; they are not worked examples of this boundary.
+This repository's [`CLAUDE.md`](../../CLAUDE.md) imports the
+[project entry](../../AGENTS.md) and holds the Claude Code host mechanics, and
+the shared [session-start reminder](../../.claude/hooks/session-start.sh) routes
+to that entry too. The entry identifies the applicable Loop
+guidance. Loop defines which effects need an operation grant and how to verify it.
+[Agent Sessions](../operations/agent-sessions.md#the-session-start-hook)
+describes when the host can deliver the reminder and how to recover.
 
 ## The Description Byte Cap and Codex's Truncation
 
@@ -53,9 +69,8 @@ invisible to other hosts. The shared discovery trigger lives in `description`.
 Codex reads a skill's `name` and `description` and nothing else. Codex refuses to
 load a skill whose `description`
 exceeds 1,024 bytes, and
-[`check-skill-frontmatter.mjs`](../../skills/agent-skill-authoring/scripts/check-skill-frontmatter.mjs)
-enforces that cap in bytes rather than characters, matching what Codex actually
-counts. Codex also truncates per-skill descriptions to fit its whole listing
+[AS001](../../skills/agent-skill-authoring/references/markdownlint-execution.md#interpret-as001-and-as010)
+enforces that cap on the decoded YAML string. Codex also truncates per-skill descriptions to fit its whole listing
 into a context budget, so the front of a `description` is the part that
 reliably arrives — every skill here front-loads its trigger for that reason.
 
@@ -74,7 +89,7 @@ docs before editing one, per Fast-Moving Dependencies below:
 - `.claude/settings*.json` and the hooks under `.claude/hooks/` — these
   configure how every Claude Code session in this repository starts, not one
   skill's behavior.
-- `.markdownlint-cli2.jsonc`, `.prettierrc.json`, and `.prettierignore` — a
+- `markdownlint-rules.json`, `.markdownlint-cli2.jsonc`, `.prettierrc.json`, and `.prettierignore` — a
   change here changes what every Markdown file in the repository is checked
   and formatted against, skills included.
 
@@ -82,32 +97,22 @@ docs before editing one, per Fast-Moving Dependencies below:
 
 A dependency added here is a supply-chain decision before it is a technical
 one — which is why [AGENTS.md](../../AGENTS.md) singles this surface out for a
-human reviewer in addition to the independent review. Most bundled validators
-use only Node's standard library. The protected Markdownlint package is an
-explicit runtime-dependency exception: its portable
-[execution contract](../../skills/agent-skill-authoring/references/markdownlint-execution.md)
-pins CLI2, markdown-it and yaml and documents consumer installation. Its private
+human reviewer in addition to the post-push review. Most bundled validators
+use only Node's standard library. The protected Markdownlint package has pinned
+runtime dependencies. Its [consumer setup guide](../../skills/agent-skill-authoring/references/markdownlint-setup.md)
+lists supported versions and documents local installation. Its private
 package ships with the owning skill, not `node_modules` or author-checkout
 imports. Network access is needed only for dependency acquisition; subsequent
 validation runs offline. The repository lockfile records the qualified graph.
 Anything joining that graph is weighed on what it drags in rather than on how
 well known it is.
 
-That exception accepts a heavyweight graph, not just three small imports. Against
-the established base, W1 grows the lock from 120 to 173 package records: 55 added
-and two removed. Excluding the local package/link and yaml leaves 52 new external
-transitive records; the clean consumer's locked runtime closure has 88 external
-records. The CLI2/markdownlint upgrade brings most of this weight through
-micromark and configuration loaders. Downgrading loses the qualified warning
-contract; using markdownlint without CLI2 abandons the approved runner foundation.
-The portable contract explains the YAML/parser alternatives. This cost requires
-reassessment on upgrades, not a claim that popularity or a lockfile makes it safe.
-
-The qualified runtime manifests declare no preinstall/install/postinstall hooks.
-The transitive get-east-asian-width package does carry a `prepublish` Node build
-hook; the consumer setup disables lifecycle scripts and needs no such build.
-Exact pins and offline validation do not remove that supply-chain surface. The
-Owner accepted the graph and disabled-hook boundary in the approved W1 plan.
+Review the complete runtime graph on each upgrade. CLI2 and markdownlint
+bring in micromark and configuration loaders. A replacement must preserve
+the runner's warning and offline-execution contracts. Inspect the resolved
+packages for lifecycle hooks and exercise a clean consumer installation
+with scripts disabled. Record the dependency delta and the reviewer's decision
+in the pull request. The lockfile identifies the exact versions in use.
 
 The evaluation instrument's runtime dependency is another worked example.
 `@cfworker/json-schema`, pinned at 4.1.1, validates a scenario against
