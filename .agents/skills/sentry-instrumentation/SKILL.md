@@ -1,6 +1,6 @@
 ---
 name: sentry-instrumentation
-description: Wiring or reviewing a Sentry integration — the vendor layer, covering SDK choice, consent-gated startup, withdrawal, envelope verification, identity, source maps, and sampling for a project that already knows what it wants captured. Triggers on `Sentry.init`, `@sentry/nextjs`, `@sentry/react-native`, `withSentryConfig`, `getSentryExpoConfig`, a DSN, an auth token, `sendDefaultPii`, `tracesSampleRate`, `replaysOnErrorSampleRate`, `beforeSend`, `onRequestError`, a tunnel route, session replay, cron monitors, or an unsymbolicated stack trace. For log levels, catch placement, and which failures are worth capturing at all, use a software instrumentation capability. Lookup-first on versions.
+description: Wiring or reviewing the Sentry SDK layer, including capturing an exception with request context (`captureException`), monitoring a scheduled job with cron check-ins (`withMonitor`), or diagnosing an unsymbolicated stack trace. Use software instrumentation guidance for log levels, catch placement and which failures deserve capture, framework guidance for hook placement, and Sentry product documentation for organization settings. Covers SDK version lookup, `Sentry.init`, `@sentry/nextjs`, `@sentry/react-native`, `withSentryConfig`, `getSentryExpoConfig`, consent, withdrawal, envelope verification, DSNs, auth tokens, identity, source maps, `sendDefaultPii`, `beforeSend`, `onRequestError`, tunnel routes, trace sampling (`tracesSampleRate`) and session replay (`replaysOnErrorSampleRate`).
 user-invocable: false
 ---
 
@@ -27,7 +27,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 See [sdk-and-wrapper.md](./references/sdk-and-wrapper.md) for:
 
 - picking the package that matches the framework, and the lower-level ones that wire runtimes wrongly
-- confining the vendor import to one module, and what that module owes its callers
+- confining SDK imports to the project's wrapper when adding capture, monitor or other application-facing APIs
 - which files are exempt from that confinement, and why
 - replacing the wrapper in application unit tests
 - reading a rule's verified-against marker, and what to do when the installed SDK disagrees
@@ -64,7 +64,7 @@ See [consent-profiles.md](./references/consent-profiles.md) for:
 
 See [data-collection.md](./references/data-collection.md) for:
 
-- separating diagnostic context from user content, and which option expresses each
+- distinguishing permitted diagnostics such as a route template or opaque request ID from user content, and selecting collection options
 - what the SDK collects when nothing is configured
 - choosing a signal-specific scrubber and handling a sanitizer failure in `beforeSend`
 - scrubbing on the server when redeploying the app is too slow
@@ -75,10 +75,10 @@ See [data-collection.md](./references/data-collection.md) for:
 
 See [capture-and-scopes.md](./references/capture-and-scopes.md) for:
 
-- reporting an error with the context that makes it actionable
+- reporting a full exception with event-local request context or mapping a failure to an approved identifier
 - filtering noise that is not yours, and framework control flow that is not failure
 - reshaping or dropping an event before it leaves
-- choosing where a tag, a context, or an attribute belongs
+- choosing a tag or structured context for an error, an attribute for another signal, or an isolation scope for a request
 - overriding how events are grouped into issues
 - flushing before a process or a screen goes away
 
@@ -134,9 +134,9 @@ See [user-feedback.md](./references/user-feedback.md) for:
 
 See [cron-monitors.md](./references/cron-monitors.md) for:
 
-- reporting a scheduled job's start and outcome
-- describing the schedule the monitor should expect
-- the hosting-platform shortcut and the router it does not cover
+- choosing `withMonitor` or manual `captureCheckIn` calls for a scheduled job's start and outcome
+- setting the expected schedule, timezone, check-in margin and maximum runtime
+- choosing span-based or Webpack Pages Router monitoring for Vercel Cron Jobs
 
 ## Feature Flags
 
@@ -159,7 +159,7 @@ See [ai-instrumentation.md](./references/ai-instrumentation.md) for:
 See [delivery-and-footprint.md](./references/delivery-and-footprint.md) for:
 
 - getting events past a content blocker, and what that changes about the request
-- keeping events through an offline period, and flushing before shutdown
+- retaining permitted events offline or delivering pending telemetry before a short-lived process exits
 - shrinking what the SDK adds to a bundle
 - trading bundle size for legible component and function names
 
@@ -179,7 +179,7 @@ See [nextjs.md](./references/nextjs.md) for:
 
 - the initialization files, and which runtime each one serves
 - the hook that sees every server error, and the one that follows client navigation
-- the build wrapper's options, which of them the default bundler ignores, and the one framework-level replacement that exists for any of them
+- checking which build options apply to Webpack or Turbopack, and stripping SDK debug and tracing code with Next.js compiler flags
 - instrumenting server functions and route handlers
 - the tunnel route's interaction with request-matching configuration
 

@@ -10,14 +10,14 @@ This reference covers the **Sentry mechanism**. _Which_ failures deserve capture
 
 `captureException` takes the error and an optional second argument carrying context for this event alone. `captureMessage` takes a string for a condition that is worth reporting but never threw. Both return an event identifier, which is what links a later user-feedback submission to the event that prompted it.
 
-When the profile permits exceptions and stacks, passing a non-`Error` value produces a poor issue: Sentry has no stack to walk and groups by whatever it can stringify. Wrapping the value in an `Error` at the capture site costs a line and produces a usable trace.
+When the profile permits exceptions and stacks, wrap a non-`Error` value in an `Error` at capture so Sentry has a stack for grouping.
 
-For a profile permitting the exception and the listed context:
+If the [collection contract](./data-collection.md) permits the full exception, route template and opaque request ID, the template makes a low-cardinality tag. The ID belongs in structured context on this event.
 
 ```ts
 const eventId = captureException(error, {
-  tags: { subsystem: "sync" },
-  extra: { attempt, queueDepth },
+  tags: { route: "/orders/:orderId" },
+  contexts: { correlation: { request_id: requestId } },
 });
 ```
 
@@ -73,7 +73,7 @@ The failure mode is putting a high-cardinality value in a tag — a user identif
 
 **Guidelines:**
 
-- MUST attach request- or task-scoped data to the isolation scope on a server, never the global scope.
+- MUST use the server's isolation scope for data shared across events in one request or task. Keep request and task data off the global scope.
 - MUST NOT place a high-cardinality value in a tag; it belongs in context, or as an attribute where the signal supports one.
 - SHOULD use a temporary scope for a block that needs extra context, so the additions do not outlive it.
 - SHOULD set process-wide facts once at initialization rather than re-setting them per event.
