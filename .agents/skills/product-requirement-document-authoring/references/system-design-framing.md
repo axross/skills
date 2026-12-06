@@ -7,7 +7,7 @@ Either condition calls for **System design** under **Functional requirements**.
 - **Architecture.** The change crosses a module, service, or team boundary, or would be expensive to reverse.
 - **Mechanics.** A diagram or illustrative snippet makes an intricate mechanism materially clearer than prose alone.
 
-**Example.** A small, easily reversible change controls when one form shows validation errors. All state stays inside the form component. The first edit leaves errors hidden. Leaving an invalid field reveals its error, and subsequent edits update that error until the field is valid. Submitting reveals errors even on untouched fields. Only the mechanics condition applies. A short transition table keyed by field state and event shows why the same edit can produce different feedback before and after the first blur.
+**Example.** A small, easily reversible change controls when one form shows validation errors. All state stays inside the form component. Editing a field before its first blur or form submission keeps errors hidden. Blur enables feedback for that field. Submit enables feedback for every field, including untouched ones. Once feedback is enabled, each edit shows the current error or clears it when the field becomes valid. Only the mechanics condition applies. A short transition table keyed by field state and event shows why the same edit can produce different feedback before and after the first blur.
 
 **Guidelines:**
 
