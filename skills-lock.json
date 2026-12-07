@@ -29,7 +29,7 @@
     "code-review": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "4953479ad76d3d8567ef93be3960df218ec37fb6d8beb803a8c2936d8c582692"
+      "computedHash": "cf8e466d3940fe62a660945474a5ac84b4a707e6aacbdbd671264040af0d9538"
     },
     "conventional-commits": {
       "source": "./skills",
@@ -69,7 +69,7 @@
     "loop-engineering": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "29890bd29a0f3d38420b49bed3196d5b0e75709dcde92c6f43d546c72d7cb772"
+      "computedHash": "a33f3bf0d126d1092e049e95b1bc488a9f8da948c2cc928075ba3364a9bf3189"
     },
     "next-app-development": {
       "source": "./skills",
