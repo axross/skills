@@ -6,26 +6,28 @@ The project's own format and lint commands are what these rules run; find them w
 
 ## Check Sequence
 
-The order matters because the linter reports problems the formatter alone does not resolve, so a passing format step is not proof the code is clean.
+The formatter sets the layout. The linter checks code quality and, in some toolchains, also checks formatting. A lint fix can change code the formatter has already processed.
 
-- The format command applies auto-fixable formatting. The lint command enforces the lint rules — and, in toolchains where the linter also checks formatting (e.g. Biome), re-flags format issues the formatter missed. In toolchains where it does not (e.g. ESLint with `eslint-config-prettier`), both steps are still always required.
+For example, with ESLint's `eqeqeq` rule and Prettier handling layout, changing `left == right` to `left===right` satisfies the lint rule. Running Prettier again restores `left === right`, and ESLint checks that final expression.
 
 ```mermaid
 flowchart LR
   A[Change made] --> B[Format]
   B --> C[Lint]
   C --> D{Errors?}
-  D -->|yes| E[Fix errors] --> C
-  D -->|no| F[Clean]
+  D -->|yes| E[Fix errors] --> B
+  D -->|no| F{Did lint change files?}
+  F -->|yes| B
+  F -->|no| G[Clean]
 ```
 
 **Guidelines:**
 
 - MUST always run checks in this order after making any code change:
   1. **Format** (the project's format command) — auto-formats all modified files.
-  2. **Lint** (the project's lint command) — detects code quality and remaining format issues.
-  3. **Fix all reported errors.**
-  4. **Re-run lint** — confirm all errors are resolved.
+  2. **Lint** (the project's lint command) — checks the formatted files.
+  3. **Fix all reported errors.** After any manual lint fix or linter auto-fix, repeat from **Format**, even if the linter exits successfully.
+  4. **Finish** when lint passes on the formatted files without changing them.
 
 - MUST NOT skip or reorder these steps.
 
