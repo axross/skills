@@ -44,7 +44,7 @@ This is also the highest-value use of metadata in the library, and it interacts 
 
 OpenAI Structured Outputs with `strict: true` requires every object property to appear in `required`. When a value can be unknown, a required key can carry `null`. Check the documented subset for the provider and mode in use. Where omission is supported and meaningful to the caller, an optional field expresses it directly. [OpenAI Structured Outputs — All fields must be required](https://developers.openai.com/api/docs/guides/structured-outputs/#all-fields-must-be-required).
 
-Here a ticket has a priority only when its source specifies one. Both schemas use the same priority values and title field.
+Here a ticket has a priority only when its source specifies one. Both schemas use the same priority values and title field. Inspect their required keys in JSON Schema Draft 2020-12.
 
 ```ts
 import { z } from "zod";
@@ -64,8 +64,9 @@ const WireTicket = Ticket.extend({
   }),
 });
 
-z.toJSONSchema(Ticket).required; // ["title"]
-z.toJSONSchema(WireTicket).required; // ["title", "priority"]
+const options = { target: "draft-2020-12" } as const;
+z.toJSONSchema(Ticket, options).required; // ["title"]
+z.toJSONSchema(WireTicket, options).required; // ["title", "priority"]
 ```
 
 | JSON response                               | `Ticket` | `WireTicket` |

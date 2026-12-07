@@ -171,7 +171,7 @@ See [model-structured-output.md](./references/model-structured-output.md) for:
 
 - a schema as a `generateObject` or tool contract, and `satisfies z.ZodRawShape` where a raw shape is wanted
 - `.describe()` text reaching the model as instruction rather than as documentation
-- matching field presence to the provider's required-key rule and mapping a validated wire `null` to domain omission
+- OpenAI Structured Outputs requiring every key with `strict: true`, and when a validated `null` maps to an omitted domain key
 - reusing `.shape.field` so model output cannot drift from the domain type it feeds
 - bounded repair prompts using field labels and reasons approved for the model provider
 
