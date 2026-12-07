@@ -243,7 +243,7 @@ See [bundling.md](./references/bundling.md) for:
 
 - tracing an unexpected dependency or server-only package in a client bundle
 - externalizing a server package, and transpiling one that ships untranspiled
-- barrels and namespace imports that defeat tree-shaking, and how `optimizePackageImports` rewrites them
+- how static and dynamic namespace access and module side effects affect tree-shaking through a barrel, and when to consider `optimizePackageImports`
 - dynamic imports, disabling server rendering on one, and the SEO trap that follows
 - what the compiler changes about hand-written memoization
 - the build-output metrics that no longer exist, and what to measure instead
