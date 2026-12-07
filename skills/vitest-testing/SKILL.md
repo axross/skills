@@ -80,7 +80,7 @@ See [run-lifecycle.md](./references/run-lifecycle.md) for:
 
 See [test-api.md](./references/test-api.md) for:
 
-- test options in the **second** argument; the v3 third-argument form is removed and silently unread
+- test options in the **second** argument and the collection error raised by a third-argument options object
 - `skip`, `skipIf`, `runIf`, `only`, `todo`, `fails`, `concurrent`, and `sequential`'s deprecation
 - `test.each` spreading an array case while `test.for` does not, and `for` supplying the test context
 - `aroundEach`/`aroundAll` and the `runTest` call without which nothing inside runs
