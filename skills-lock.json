@@ -36,6 +36,11 @@
       "sourceType": "local",
       "computedHash": "4c55bff458ca33b79f90a2cae12f6ff2e37260dcf66171fed3233c4ee9fdbcc4"
     },
+    "dockerfile-authoring": {
+      "source": "./skills",
+      "sourceType": "local",
+      "computedHash": "ad5d87fdca02510744bcaa99dac5737e2d24adbca165c7f5010a69e6afaf9710"
+    },
     "end-to-end-testing": {
       "source": "./skills",
       "sourceType": "local",
@@ -45,6 +50,11 @@
       "source": "./skills",
       "sourceType": "local",
       "computedHash": "aa6145f5a500b117d1f1a8b2e3f31171f6d951cc2a6b7764657e9db8fff353d6"
+    },
+    "github-actions-workflow-authoring": {
+      "source": "./skills",
+      "sourceType": "local",
+      "computedHash": "c7f2a2fbbee365ecc65fc832a88245e02c79574d6b67f9ac0218e7db4ccff965"
     },
     "github-operation": {
       "source": "./skills",
@@ -105,6 +115,11 @@
       "source": "./skills",
       "sourceType": "local",
       "computedHash": "6b3a212fe213af123df5192abbae08710e4b1ec3e4f7bdbfbf20f171d5f9e242"
+    },
+    "shell-script-authoring": {
+      "source": "./skills",
+      "sourceType": "local",
+      "computedHash": "5c55be2880ec2e4141a593a0540bcfb00aaafe6b7206a1bc51273ab417a7561f"
     },
     "software-development": {
       "source": "./skills",
