@@ -18,7 +18,7 @@ A build can select a named target before the last stage. Within that target, a n
 
 - MUST identify the consumer's build context, selected stage and platform. State the expected output and the behavior the change should preserve.
 - MUST trace each affected input from its origin to its use. For a context file, check the applicable ignore rules. For a generated file, identify the stage and path that produce it. Follow inheritance and copies through to the shipped target.
-- MUST choose a check that can distinguish the expected output from the specific failure the change could cause. Use the project's documented commands, linter versions and runner trust boundaries.
+- MUST follow the project’s software development verification guidance when available. Otherwise choose a check that can distinguish the expected output from the specific failure the change could cause. Use the project's documented commands, linter versions and runner trust boundaries.
 - MUST compare the observed result with the expected behavior. Give the reviewer the target, invocation and evidence for that comparison, and identify any behavior assessed only by inspection.
 
 For changes involving credentials, base image provenance or privilege boundaries, consult the project's application security practices when available. For duplicated stages or names that obscure an artifact's source, consult its code maintainability practices when available. Without a specialist, identify the inputs and privileges involved or name the stage responsible for the artifact, then continue the trace.

@@ -18,7 +18,7 @@ A launcher that runs `sh task.sh` selects `sh` even if the shebang names Bash. S
 
 - MUST identify the launch command, interpreter, relevant options and execution context from the caller. Use the consuming project's runner policy and supported platforms.
 - MUST trace the changed inputs to the argument values the child receives, then follow success, failure and any cleanup back to the caller. Identify which status, output streams, files or shell state the caller relies on.
-- MUST choose the project's documented checks and linter versions. For a behavior change, select a case that distinguishes the intended result from the defect and a case that preserves existing behavior. Review the actual invocation and expected versus observed results, and identify untested paths.
+- MUST use the project's documented checks and linter versions. Follow its software development verification guidance when available. Otherwise select a case that distinguishes the intended result from the defect and a case that preserves existing behavior. Review the actual invocation and expected versus observed results, and identify untested paths.
 - SHOULD consult the project's application-security guidance when data crosses a trust boundary and its code-maintainability guidance when a change affects naming or shared structure. If those resources are absent, apply the project's policy and record any unresolved decision alongside the script evidence.
 
 ## POSIX shell and Bash
