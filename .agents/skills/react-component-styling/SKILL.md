@@ -78,7 +78,7 @@ See [feature-support.md](./references/feature-support.md) for:
 
 - authoring, keeping, or removing a fallback for a web platform feature
 - deciding a guard from the feature's interoperability across the project's own browser support matrix, rather than from its format or its age
-- the reachability test that separates a live fallback from dead code, and the outward direction it runs in
+- identifying which supported browser versions reach a surface through every enclosing gate and need the fallback
 - a block-gating feature such as `@scope` as a one-time adoption decision rather than a per-use guard
 - `@supports` for what the browser understands against `@media` for what the environment has
 - interoperability and consequence as the two axes a guard answers separately

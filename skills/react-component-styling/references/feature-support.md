@@ -20,20 +20,22 @@ Baseline moves without telling anyone. A feature's status is looked up when a ru
 
 ## A Fallback Needs a Reachable Audience
 
-A fallback earns its second code path only if some browser both fails the guarded feature **and** still renders the surface that fallback serves. Where a **less** interoperable feature already gates that surface, no such browser exists: everything that would have taken the fallback has already dropped the enclosing block, and what is left reads as diligence while behaving as dead code.
+Start with the engine versions in the project's browser support matrix. Keep the versions that pass every enclosing gate for the surface, then intersect that set with the versions that lack the proposed feature. Each version in the intersection has users the fallback can serve. An empty intersection means the fallback is unreachable on this surface.
 
-So the test runs outward rather than inward. Before authoring a fallback, find the least interoperable feature standing between the value and the rendered page. If that is the feature you were about to guard, the fallback has an audience. If something outside it fails first, the fallback never runs.
+For example, consider a component with two colour declarations inside `@scope`: an sRGB fallback followed by a declaration using the proposed colour syntax. Assume the following hypothetical project matrix.
 
-**Example — a colour fallback inside a scoped stylesheet:**
+| Supported browser       | Parses `@scope` | Parses proposed colour | Result inside the component   |
+| ----------------------- | --------------- | ---------------------- | ----------------------------- |
+| Engine A, newer version | Yes             | Yes                    | Uses the proposed colour      |
+| Engine B                | Yes             | No                     | Uses the sRGB fallback        |
+| Engine A, older version | No              | Yes                    | Drops the entire scoped block |
 
-> A project whose component styles are wrapped in `@scope`, as the module skeleton in [css-modules.md](./css-modules.md) prescribes, has made that at-rule the floor for every component rule it writes. A colour format supported more widely than `@scope` cannot then be the thing that fails first — a browser too old for the colour is already too old for the scope, and applies no component rule at all. An sRGB fallback for that colour buys a correctly coloured unstyled page, at the cost of a second declaration for every value in the ramp.
->
-> On **2026-08-20** that was the actual ordering: [`oklch()`](https://web-platform-dx.github.io/web-features-explorer/features/oklab/) widely available since 2025-11-09 with floors at Chrome and Edge 111, Firefox 113, and Safari 15.4, against [`@scope`](https://web-platform-dx.github.io/web-features-explorer/features/scope/) newly available since 2026-03-24 with floors at Chrome and Edge 143, Firefox 146, and Safari 26.4. Re-check both before relying on the conclusion; the ordering is what matters, and either one can move.
+Only Engine B users receive the fallback colour. They reach both declarations and their browser ignores the second. The older Engine A understands the proposed colour but never reaches either declaration. Each feature therefore has support in a browser version that lacks the other.
 
 **Guidelines:**
 
-- MUST identify the least interoperable feature standing between a value and the rendered page before authoring a fallback for that value, and MUST NOT author one where something outside it fails first.
-- MUST re-run that test when a surface gains a structural dependency; a fallback that was reachable when it was written stops being reachable the moment a less-supported feature is wrapped around it, and nothing reports the change.
+- MUST identify the supported browser versions that both reach the surface and lack the proposed feature before authoring a fallback for it.
+- MUST re-run that test when the project's support matrix or the surface's enclosing gates change.
 - MUST say which of the two a fallback actually serves when a value is declared outside the construct that gates its consumers — a token declared at the root survives a dropped component block, so the fallback protects the global surfaces that read it and nothing else.
 - SHOULD delete a fallback this test finds unreachable rather than keeping it as harmless redundancy: it costs a declaration per value at ramp scale, and it invites the next reader to trust a degradation path that does not exist.
 
@@ -46,7 +48,7 @@ That makes them the ones most worth checking rather than the least. They carry t
 **Guidelines:**
 
 - MUST check a block-gating feature against the project's own support matrix before adopting it, and MUST record that decision rather than leaving it implied by whichever stylesheet reached for it first.
-- MUST NOT write an inline fallback under a construct that gates its own block; a browser that drops the block never reaches anything inside it, so the alternative has to sit outside the block or not exist.
+- MUST place any fallback for an unsupported block-gating construct outside its block. A browser that drops the block skips every declaration inside it.
 - MUST treat a project whose matrix cannot accommodate such a feature as needing a different structure, not a degraded version of this one.
 
 ## Which Mechanism Answers Which Question

@@ -52,7 +52,7 @@ Both classes land on the same `header`. Within the same cascade layer, a caller'
 
 - MUST place every component rule inside `@layer components`, and MUST NOT leave a rule outside a layer — an unlayered rule outranks every layered one regardless of specificity.
 - MUST wrap a component's rules in `@scope (.<componentRoot>)` so its selectors cannot match another component's markup.
-- MUST check `@layer` and `@scope` against the project's own browser support matrix before adopting this skeleton, and record the decision. No fallback can be written inside either block — a browser that drops the block never reaches anything in it — so a matrix that cannot accommodate them needs a different structure rather than a degraded version of this one.
+- MUST check `@layer` and `@scope` against the project's own browser support matrix before adopting this skeleton, and record the decision. A fallback for either at-rule must sit outside its block — a browser that drops the block never reaches anything in it — so a matrix that cannot accommodate them needs a different structure rather than a degraded version of this one.
 - MUST declare the scope root through `:where(:scope)` rather than `:scope`. The bare form carries specificity, which defeats the consumer-override contract; a consumer's single class must be enough to win.
 - MUST import the module under one consistent local name across the project (`css`), so a reader recognises a module reference at a glance.
 - MUST NOT nest one `@scope` inside another.
