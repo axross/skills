@@ -69,6 +69,8 @@ z.toJSONSchema(Ticket, options).required; // ["title"]
 z.toJSONSchema(WireTicket, options).required; // ["title", "priority"]
 ```
 
+Parsing each decoded JSON response locally gives these results.
+
 | JSON response                               | `Ticket` | `WireTicket` |
 | ------------------------------------------- | -------- | ------------ |
 | `{"title":"Login fails"}`                   | Accept   | Reject       |
