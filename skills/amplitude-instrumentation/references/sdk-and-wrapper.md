@@ -2,7 +2,7 @@
 
 Apply this reference when choosing an Amplitude package, upgrading one, or deciding what your own code puts in front of it. The choice is load-bearing in a way most SDK choices are not: the package determines which Amplitude products you can reach without a second install, and the wrapper determines whether a naming mistake is a one-line fix or a migration.
 
-Everything here was verified against Amplitude's documentation and the npm and pub.dev registries on **2026-07-29**. Amplitude renames configuration surfaces between minors, so treat a concrete option name as _verified at that date_ rather than permanent, and look it up in the installed version's own documentation before relying on it.
+The package information here was checked against Amplitude's documentation and the npm and pub.dev registries on **2026-07-29**. Configuration options can change between minor releases.
 
 ## Choosing the Package
 
@@ -77,17 +77,11 @@ export async function track(event: Event): Promise<void> {
 
 ## Renamed and Moving Surfaces
 
-Two renames are worth knowing because both appear in live projects and neither fails loudly — the old key is simply ignored. The current names live in the [Browser SDK 2 reference](https://amplitude.com/docs/sdks/analytics/browser/browser-sdk-2); what that page does not carry is a deprecation record, which is why this one exists.
+**Verified migration.** Browser SDK **2.10.0** introduced `autocapture` as the replacement for `defaultTracking`. When upgrading across that version, move the existing tracking choices to `autocapture`. This migration was verified on **2026-08-02** against the [Browser SDK 2 reference](https://amplitude.com/docs/sdks/analytics/browser/browser-sdk-2).
 
-| Old surface         | Current surface                  | Verified                                           |
-| ------------------- | -------------------------------- | -------------------------------------------------- |
-| `defaultTracking`   | `autocapture`                    | Replaced as of Browser SDK **2.10.0**, 2026-08-02  |
-| `fetchRemoteConfig` | `remoteConfig.fetchRemoteConfig` | Browser SDK 2, 2026-07-29 — **unconfirmed**, below |
-
-The second row did not re-verify on 2026-08-02: the Browser SDK 2 reference still shows `fetchRemoteConfig` as a top-level `init` option in its own quickstart snippet, alongside a separate `remoteConfig` object documented for proxying. Whether the top-level key is deprecated, aliased, or current is not decidable from that page, so treat the row as a prompt to check the installed version rather than as a settled rename.
+**Remote configuration requires a version lookup.** The quickstart checked on **2026-08-02** used the top-level `fetchRemoteConfig` option. The same page documented a `remoteConfig` object for proxying, leaving support for `remoteConfig.fetchRemoteConfig` unresolved.
 
 **Guidelines:**
 
-- MUST treat a silently-ignored configuration key as the expected failure mode of an Amplitude rename, and verify an option still exists in the installed version rather than assuming a wrong key would error.
-- SHOULD grep for `defaultTracking` when picking up a web project on Browser SDK 2, since it still parses as an unknown key and quietly leaves autocapture at its defaults.
+- MUST keep the existing remote configuration until you verify the supported option path. Follow the `init` options parameter in the installed `@amplitude/analytics-browser` type declarations, including the type of `remoteConfig` if present, or consult the Browser SDK documentation for that exact version.
 - MUST look up per-feature minimum versions before enabling a feature — autocapture, remote configuration, and session replay each landed in a specific minor, and enabling one below its floor is a no-op rather than an error.

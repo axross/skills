@@ -34,7 +34,7 @@ On iOS and Android, sessions is enabled by default and app lifecycles, screen vi
 
 ## Remote Configuration
 
-Autocapture can be configured from the Amplitude UI rather than from code, and the SDK fetches that configuration at runtime — `remoteConfig.fetchRemoteConfig` defaults to `true`.
+When remote configuration is enabled, the Browser SDK fetches autocapture settings from the Amplitude UI at runtime. Check the default in the documentation for the installed version. Before changing the fetch option, use the [version lookup in SDK and Wrapper](./sdk-and-wrapper.md#renamed-and-moving-surfaces).
 
 For example, suppose the question is whether a shopper clicked **Pay**. Check the effective element-interaction settings, including remote configuration if enabled, then verify the captured click identifies that button. If it does, reuse the event. A declined payment can produce the same click. To count successful purchases, emit `Checkout Completed` from the confirmed purchase path and [verify its delivery](./delivery-and-verification.md#tools-for-confirming-an-event-arrived).
 

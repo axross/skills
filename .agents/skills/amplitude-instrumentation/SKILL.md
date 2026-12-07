@@ -17,7 +17,8 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 See [sdk-and-wrapper.md](./references/sdk-and-wrapper.md) for:
 
 - Choosing an SDK, loader, or second named client
-- Reviewing wrapper normalization, optional submission failures, or renamed SDK options
+- Reviewing wrapper normalization or optional submission failures
+- Migrating `defaultTracking` or checking where the installed Browser SDK accepts `fetchRemoteConfig`
 
 ## Initialization and Projects
 
