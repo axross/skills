@@ -21,7 +21,7 @@ if: ${{ !cancelled() }}
 
 The reviewer accepts this correction on graph inspection for the three cases above. The condition also excludes a workflow already cancelled when the job is evaluated.
 
-The summary can read `needs.build.result` because `build` is now a direct dependency. If the summary calls a script, pass that result to it and trace the input and exit status using the script-invocation procedure in the skill body. On the skipped path the script must be able to write its summary without a build artifact. [Needs context](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#needs-context)
+The summary can read `needs.build.result` because `build` is now a direct dependency. If the summary calls a script, pass that result to it and trace the input and exit status using the [script invocation procedure](./script-invocation.md). On the skipped path the script must be able to write its summary without a build artifact. [Needs context](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#needs-context)
 
 **Guidelines:**
 

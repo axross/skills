@@ -22,6 +22,8 @@ A path filter can prevent the entire workflow from starting. A job condition can
 - MUST establish the effective token permissions for each affected operation from the event, project settings, and workflow and job declarations. Match each operation to its required access under the project's runner trust policy.
 - SHOULD use the project's configured linter version and documented checks. Choose evidence that distinguishes the changed paths, such as a run's event and ref, job conclusions, step log, and resulting artifact. A reviewer compares that evidence with the predicted effects and identifies cases covered only by inspection.
 
+When a change crosses a trust boundary, consult application security guidance if available and inspect the affected data source and privileges. For duplicated job logic, consult code maintainability guidance if available and compare the repeated conditions and their consumers.
+
 ## Job dependencies and status conditions
 
 See [job-dependencies.md](./references/job-dependencies.md) for:
@@ -31,10 +33,7 @@ See [job-dependencies.md](./references/job-dependencies.md) for:
 
 ## Inspect a step that calls a script
 
-A workflow expression is evaluated before the runner invokes the shell. A workflow can supply the expected input while the invoked command still receives two arguments for a single path. [Workflow commands and shells](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsrun)
+See [script-invocation.md](./references/script-invocation.md) for:
 
-**Guidelines:**
-
-- MUST identify the effective shell, working directory, script path, arguments, and expected exit status for a changed script invocation. For quoting, failure propagation, or cleanup inside inline or called scripts, use the project's shell script authoring guidance when available.
-- MUST, when that guidance is absent, trace one representative value through the invocation to the receiving program and one failing command through the shell to the step conclusion, accounting for `continue-on-error`. Use the project's actual interpreter for an argument or exit-status check when the trace leaves either uncertain.
-- SHOULD route changes that cross a trust boundary to application security guidance and changes that obscure control flow or duplicate job logic to code maintainability guidance when available. Otherwise inspect the affected data source and privileges, or compare the repeated job conditions and their consumers, respectively.
+- checking the shell, arguments and exit status of an inline or called script
+- tracing a step on its own when no shell-specific guidance is installed

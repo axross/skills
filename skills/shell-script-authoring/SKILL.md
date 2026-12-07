@@ -1,6 +1,6 @@
 ---
 name: shell-script-authoring
-description: Writing or reviewing POSIX shell, Bash and PowerShell scripts that pass arguments to other programs, propagate failures or clean up resources. Use when a wrapper splits a path containing spaces, a pipeline hides a failure or a script leaves a temporary file behind. Workflow authoring owns job conditions and runner selection. Application security owns trust-boundary decisions, and code maintainability owns shared structure and naming. Covers interpreter selection, native process status and checks at the caller boundary.
+description: Writing or reviewing POSIX shell, Bash and PowerShell scripts that pass arguments to other programs, propagate failures or clean up resources. Use when a wrapper splits a path containing spaces, a pipeline hides a failure or a script leaves a temporary file behind. Workflow authoring owns job conditions. Application security owns trust-boundary decisions, and code maintainability owns shared structure and naming. Covers interpreter selection, native process status and checks at the caller boundary.
 user-invocable: false
 ---
 
