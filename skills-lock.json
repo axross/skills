@@ -39,7 +39,7 @@
     "end-to-end-testing": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "c4ed794b87f6ed5e68d2048258ad892fba14439bdcfbfc4759c8d1fcc1939a43"
+      "computedHash": "08ada0574580a0767f898823583c0e59ea351c0d1d1d51cf2afb4b3dd2379b81"
     },
     "expo-app-development": {
       "source": "./skills",
