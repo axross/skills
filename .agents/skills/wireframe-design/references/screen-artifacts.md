@@ -2,7 +2,7 @@
 
 ## How to Use the Kit
 
-The kit is a copy-and-fill starting point, not a library to import. Produce one page per wireframe you are presenting.
+The kit is a copy-and-fill starting point, not a library to import. Produce one self-contained HTML page for a standalone screen. When comparing alternatives, put the entire comparison set on one self-contained HTML page.
 
 **Guidelines:**
 
@@ -88,6 +88,14 @@ The kit ships assembled breadboards for common screens in **both canvases** — 
 ## Options-Comparison Layout
 
 When a wireframe is presented as a set of options to choose between, the comparison must let the reviewer weigh candidates side by side. The kit's `.grid-options` renders each option as a `.card` with a label, a mockup (in either canvas), a rationale, and its trade-offs; the recommended option gets `.card.rec` and a `.badge`.
+
+**Example**
+
+> To compare three layouts for hotel search results, show the shared search screen once above `.grid-options`. Fill one card per alternative on that page, assuming travelers choose primarily by price.
+>
+> - **List (Recommended)** — Sketch a list ordered by price. Travelers can compare rates at a glance, but need to open a hotel to see its location on a map. Give this card the `.rec` class and the recommendation `.badge`.
+> - **Map** — Sketch a map with price pins. Travelers can see which hotels are near their destination, but overlapping pins can hide rates.
+> - **Split view** — Sketch a map above a list of hotels. Travelers can check location and price together, but fewer hotels fit on screen.
 
 **Guidelines:**
 
