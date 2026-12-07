@@ -54,8 +54,9 @@ See [source-maps-and-tokens.md](./references/source-maps-and-tokens.md) for:
 
 ## Consent Profiles
 
-Both opt-in profiles require the [startup and withdrawal rules](./references/consent-profiles.md#consent-at-startup-and-withdrawal), including grant checks, cache recovery and cleanup on withdrawal. Choose the profile your grant permits:
+See [consent-profiles.md](./references/consent-profiles.md#consent-at-startup-and-withdrawal) for:
 
+- startup grant checks, cache recovery and withdrawal rules shared by both opt-in profiles
 - [Strict profile — count one JavaScript failure](./references/consent-profiles.md#strict-profile--count-one-javascript-failure) when only the named JS validation failure may be reported online.
 - [Broader Android profile — diagnose draft failures and screen latency](./references/consent-profiles.md#broader-profile--diagnose-draft-failures-and-screen-latency) when the grant also allows a selected Java failure, local screen timings and queue-overflow counts.
 
