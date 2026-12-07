@@ -56,9 +56,8 @@ a skill name in the catalog does not establish that the worker has the text.
 ## Ask the human through the question tool
 
 [Choosing the Route](../../skills/professional-behavior/references/asking-the-human.md#choosing-the-route)
-owns the rules — which decisions reach the human, how they are framed, when
-prose is the route, and what to do with a prompt that closed or errored. This
-section supplies only the instrument that carries them.
+covers tool eligibility and fallback. For an accepted submission awaiting a
+human answer, see [Awaiting a Reply](../../skills/professional-behavior/references/asking-the-human.md#awaiting-a-reply).
 
 Claude Code's dedicated question mechanism is **`AskUserQuestion`**. It renders
 the options as a selectable choice and returns the answer inline, so the run
@@ -88,11 +87,9 @@ on it to wait for a decision.
   defines. Where the tool is absent or its usage conditions are unmet, the plan
   approval and the confirmation's other questions go in turn output, and the gate
   ends the turn and waits for a resume. A prompt that errored or returned no
-  human answer is re-presented first, and the same turn-output fallback applies
-  once [Choosing the Route](../../skills/professional-behavior/references/asking-the-human.md#choosing-the-route)'s
-  re-present rule is exhausted. For Codex, the gate is a whole plan the
-  human reads at their own pace, so it ends the turn and waits for a resume until
-  its instrument is established.
+  human answer follows [Recovering an Unanswered Question](../../skills/professional-behavior/references/asking-the-human.md#recovering-an-unanswered-question).
+  For Codex, the gate is a whole plan the human reads at their own pace, so
+  it ends the turn and waits for a resume until its instrument is established.
 - `EnterPlanMode` and `ExitPlanMode` write a local plan file. Neither satisfies
   the plan-approval gate, because the artifact the human approves is the plan
   recorded in the tracking issue. Codex's equivalent local plan mode, where its
