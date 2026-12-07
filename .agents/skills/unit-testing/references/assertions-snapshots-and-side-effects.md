@@ -26,7 +26,28 @@ expect(decode(TagResponse, response)).toMatchSnapshot();
 - SHOULD assert only behavior relevant to the scenario, but include enough fields to catch the likely regression.
 - SHOULD use a partial-match assertion when partial object behavior is the contract and extra fields are intentionally irrelevant.
 - MUST NOT assert every incidental field merely because it exists in the returned object.
-- SHOULD assert stable error contracts, not every word of a third-party formatter unless the exact text is part of this project's API.
+
+## Stable Error Contracts
+
+A record lookup promises callers the error code `NOT_FOUND` for a missing record. A third-party formatter supplies diagnostic text that can vary. The first assertion catches a missing or changed code and still passes when the formatter rephrases the diagnostic.
+
+```ts
+await expect(loadRecord("missing")).rejects.toMatchObject({
+  code: "NOT_FOUND",
+});
+```
+
+The display API promises the exact English message “Record not found.” for the same failure. Even dropping the final period breaks that promise.
+
+```ts
+expect(recordErrorMessage({ code: "NOT_FOUND" }, "en")).toBe(
+  "Record not found.",
+);
+```
+
+**Guidelines:**
+
+- SHOULD assert the error details the public API guarantees. Match the full message when callers are promised its exact wording.
 
 ## Deriving an Expected Value
 
