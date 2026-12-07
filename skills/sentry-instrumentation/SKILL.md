@@ -1,6 +1,6 @@
 ---
 name: sentry-instrumentation
-description: Wiring or reviewing a Sentry integration — the vendor layer, covering SDK choice, init, identity, source maps, sampling, and data-collection posture for a project that already knows what it wants captured. Triggers on `Sentry.init`, `@sentry/nextjs`, `@sentry/react-native`, `withSentryConfig`, `getSentryExpoConfig`, a DSN, an auth token, `sendDefaultPii`, `tracesSampleRate`, `replaysOnErrorSampleRate`, `beforeSend`, `onRequestError`, a tunnel route, session replay, cron monitors, or an unsymbolicated stack trace. For log levels, catch placement, and which failures are worth capturing at all, use a software instrumentation capability. Lookup-first on versions.
+description: Wiring or reviewing the Sentry SDK layer, including capturing an exception with request context (`captureException`), monitoring a scheduled job with cron check-ins (`withMonitor`), or diagnosing an unsymbolicated stack trace. Use software instrumentation guidance for log levels, catch placement and which failures deserve capture, framework guidance for hook placement, and Sentry product documentation for organization settings. Covers SDK version lookup, `Sentry.init`, `@sentry/nextjs`, `@sentry/react-native`, `withSentryConfig`, `getSentryExpoConfig`, consent, withdrawal, envelope verification, DSNs, auth tokens, identity, source maps, `sendDefaultPii`, `beforeSend`, `onRequestError`, tunnel routes, trace sampling (`tracesSampleRate`) and session replay (`replaysOnErrorSampleRate`).
 user-invocable: false
 ---
 
@@ -9,6 +9,8 @@ user-invocable: false
 Use this capability whenever a change touches Sentry — its packages, its initialization, its build-time wiring, or the data it is allowed to collect. It owns the **vendor layer**: which package, which option, which file, which token, and what each one costs.
 
 It does **not** own what to instrument. Which failures deserve capture, where a `try`/`catch` belongs, what a log level means, and whether an event's context is appropriate belong to a software instrumentation capability, which is vendor-neutral and applies whatever tracker a project uses. This skill assumes those decisions are made and says how Sentry carries them out. Where a rule here has a counterpart there, this skill states the Sentry mechanism and names the other as owner.
+
+Use the project's collection contract to select the guidance below. A release build, an available SDK feature or an installed framework hook grants no collection permission. When the contract is undecided, consult the project's vendor-neutral software instrumentation practices before enabling a signal.
 
 It also does not own the **framework hook** an integration occupies. That there is a bundler config to wrap, a server-startup hook to register in, or a root component to wrap is a framework fact owned by that framework's own capability; what goes inside the hook is owned here.
 
@@ -25,9 +27,9 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 See [sdk-and-wrapper.md](./references/sdk-and-wrapper.md) for:
 
 - picking the package that matches the framework, and the lower-level ones that wire runtimes wrongly
-- confining the vendor import to one module, and what that module owes its callers
+- confining SDK imports to the project's wrapper when adding capture, monitor or other application-facing APIs
 - which files are exempt from that confinement, and why
-- keeping a test suite away from a real client
+- replacing the wrapper in application unit tests
 - reading a rule's verified-against marker, and what to do when the installed SDK disagrees
 
 ## Identity and Releases
@@ -36,7 +38,7 @@ See [identity-and-releases.md](./references/identity-and-releases.md) for:
 
 - what the DSN is safe to expose and what it is not
 - deriving an environment that separates production signal from everything else
-- deriving a release, and keeping the same value in the app and the upload
+- attributing events to a release and sharing that value for release-based artifact lookup
 - deciding when a build needs a distribution identifier as well
 - creating and finalizing a release, and attaching the commits that went into it
 
@@ -45,18 +47,26 @@ See [identity-and-releases.md](./references/identity-and-releases.md) for:
 See [source-maps-and-tokens.md](./references/source-maps-and-tokens.md) for:
 
 - how a minified frame is linked back to source, and the two mechanisms that do it
-- uploading from a web build, a native build, and an over-the-air update
+- uploading from web, native, and over-the-air builds, including a pinned web CLI pipeline
 - the build-time token, where it lives per pipeline, and the prefix that would leak it
 - the environment variables that disable, tolerate, or redirect an upload
 - confirming symbolication rather than assuming the upload worked
+
+## Consent Profiles
+
+See [consent-profiles.md](./references/consent-profiles.md#consent-at-startup-and-withdrawal) for:
+
+- startup grant checks, cache recovery and withdrawal rules shared by both opt-in profiles
+- the [strict profile — count one JavaScript failure](./references/consent-profiles.md#strict-profile--count-one-javascript-failure) when only the named JS validation failure may be reported online
+- the [broader Android profile — diagnose draft failures and screen latency](./references/consent-profiles.md#broader-profile--diagnose-draft-failures-and-screen-latency) when the grant also allows a selected Java failure, local screen timings and queue-overflow counts
 
 ## Data Collection and PII
 
 See [data-collection.md](./references/data-collection.md) for:
 
-- separating diagnostic context from user content, and which option expresses each
+- distinguishing permitted diagnostics such as a route template or opaque request ID from user content, and selecting collection options
 - what the SDK collects when nothing is configured
-- the hooks that scrub each signal on its way out
+- choosing a signal-specific scrubber and handling a sanitizer failure in `beforeSend`
 - scrubbing on the server when redeploying the app is too slow
 - identifying a user without sending their identity
 - content that arrives through a route name, a navigation parameter, or a query string
@@ -65,10 +75,10 @@ See [data-collection.md](./references/data-collection.md) for:
 
 See [capture-and-scopes.md](./references/capture-and-scopes.md) for:
 
-- reporting an error with the context that makes it actionable
+- reporting a full exception with event-local request context or mapping a failure to an approved identifier
 - filtering noise that is not yours, and framework control flow that is not failure
 - reshaping or dropping an event before it leaves
-- choosing where a tag, a context, or an attribute belongs
+- choosing a tag or structured context for an error, an attribute for another signal, or an isolation scope for a request
 - overriding how events are grouped into issues
 - flushing before a process or a screen goes away
 
@@ -124,9 +134,9 @@ See [user-feedback.md](./references/user-feedback.md) for:
 
 See [cron-monitors.md](./references/cron-monitors.md) for:
 
-- reporting a scheduled job's start and outcome
-- describing the schedule the monitor should expect
-- the hosting-platform shortcut and the router it does not cover
+- choosing `withMonitor` or manual `captureCheckIn` calls for a scheduled job's start and outcome
+- setting the expected schedule, timezone, check-in margin and maximum runtime
+- choosing span-based or Webpack Pages Router monitoring for Vercel Cron Jobs
 
 ## Feature Flags
 
@@ -149,7 +159,7 @@ See [ai-instrumentation.md](./references/ai-instrumentation.md) for:
 See [delivery-and-footprint.md](./references/delivery-and-footprint.md) for:
 
 - getting events past a content blocker, and what that changes about the request
-- keeping events through an offline period, and flushing before shutdown
+- retaining permitted events offline or delivering pending telemetry before a short-lived process exits
 - shrinking what the SDK adds to a bundle
 - trading bundle size for legible component and function names
 
@@ -157,7 +167,7 @@ See [delivery-and-footprint.md](./references/delivery-and-footprint.md) for:
 
 See [react.md](./references/react.md) for:
 
-- initializing before the application's own modules evaluate
+- choosing when initialization may precede application module evaluation
 - catching render errors, and the root-level handlers a modern React exposes
 - attributing spans and breadcrumbs to the component they came from
 - routing and bundler integrations, which are version-specific enough to look up
@@ -169,7 +179,7 @@ See [nextjs.md](./references/nextjs.md) for:
 
 - the initialization files, and which runtime each one serves
 - the hook that sees every server error, and the one that follows client navigation
-- the build wrapper's options, which of them the default bundler ignores, and the one framework-level replacement that exists for any of them
+- checking which build options apply to Webpack or Turbopack, and stripping SDK debug and tracing code with Next.js compiler flags
 - instrumenting server functions and route handlers
 - the tunnel route's interaction with request-matching configuration
 
@@ -178,19 +188,19 @@ See [nextjs.md](./references/nextjs.md) for:
 See [react-native.md](./references/react-native.md) for:
 
 - what the SDK covers beyond JavaScript, and the crash classes that implies
-- the two setup routes, and what each leaves you to do
-- the bundler wrapper without which no source map exists
+- what each setup route enables, and how to select permitted startup and capture paths
+- the bundler wrapper for builds that need Sentry source-map matching
 - uploading native symbols, and the build-tool conflict that blocks it
-- the automatic instrumentation a mobile app gets, and the documented failure modes
+- selecting native startup and automatic instrumentation under the collection contract
 
 ## Expo
 
 See [expo.md](./references/expo.md) for:
 
-- the two wirings a managed app needs, and why one does not substitute for the other
+- when a managed app needs runtime initialization, build plugins or both
 - where initialization goes, and what that placement does and does not achieve
-- instrumenting the router, including imperative navigation
-- the update context attached to every event, and the failure it reports on its own
+- gating router instrumentation, including imperative navigation
+- checking Expo update context and automatic update-error reporting against the allowed payload
 - what a build-service pipeline supplies, and what the general-purpose client app cannot do
 
 ## Agent Tooling
@@ -207,7 +217,8 @@ See [agent-tooling.md](./references/agent-tooling.md) for:
 
 See [verification.md](./references/verification.md) for:
 
-- proving an event arrives, symbolicated, tagged with the right build
-- keeping the SDK inert while tests run
-- asserting that application code reported what it should have
+- checking JS and native capture, cached reports, serialized envelopes and ordinary request headers across consent transitions
+- confirming receipt in the intended Sentry project, build attribution and symbolication with a production-like probe
+- asserting application reporting decisions with a wrapper mock
+- inspecting the installed SDK's serialized envelopes in memory with external writes blocked
 - what no amount of local checking can establish

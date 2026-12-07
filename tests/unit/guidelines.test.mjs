@@ -9,9 +9,7 @@
 // comment was warning about: a blank line and a fenced block are continuation,
 // and only a heading or an unindented non-bullet line closes the block.
 //
-// the counterpart claim — that check-skill-body.mjs and the reporter each read this
-// module correctly — is tests/validators/report-obligation-burden.test.mjs's
-// partition case, not this file's.
+// report-obligation-burden.test.mjs exercises the same inputs through the reporting CLI.
 
 import { describe, expect, it } from "vitest";
 

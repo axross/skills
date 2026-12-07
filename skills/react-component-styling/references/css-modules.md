@@ -1,12 +1,12 @@
 # CSS Modules (web)
 
-Apply this reference to a web component that already uses CSS Modules, and to a new web component when CSS Modules is the project's primary styling mechanism. The platform-neutral rules — composition, tokens, property order, adaptive behaviour — apply either way and are not restated here.
+Apply this reference to a web component that already uses CSS Modules, and to a new web component when CSS Modules is the project's primary styling mechanism.
 
 ## The Module Skeleton
 
 Every module has the same three-part frame: the cascade layer that fixes its precedence, the scope that stops its selectors reaching other components, and a zero-specificity scope root that a consumer's class can override with one class.
 
-Both at-rules in that frame gate their own contents: a browser that does not parse `@layer` or `@scope` drops the whole block rather than the one rule it did not understand, and renders the component unstyled. That makes the skeleton an adoption decision taken once against the project's browser support matrix — see [feature-support.md](./feature-support.md) — rather than something guarded per use, and it makes the two of them the floor every other feature in the module is measured against.
+A browser that cannot parse either `@layer` or `@scope` drops the entire block. When adopting or changing this skeleton, check the project's browser matrix and record the [adoption decision](./feature-support.md#a-feature-that-cannot-express-a-fallback-is-an-adoption-decision). Individual components can reuse the recorded decision.
 
 **Example:**
 
@@ -29,14 +29,30 @@ Both at-rules in that frame gate their own contents: a browser that does not par
 ```
 
 ```tsx
+import type { ComponentProps, JSX } from "react";
+import clsx from "clsx";
 import css from "./blog-post-header.module.css";
+
+export function BlogPostHeader({
+  className,
+  children,
+  ...props
+}: Omit<ComponentProps<"header">, "dangerouslySetInnerHTML">): JSX.Element {
+  return (
+    <header className={clsx(css.blogPostHeader, className)} {...props}>
+      <h1 className={css.title}>{children}</h1>
+    </header>
+  );
+}
 ```
+
+Both classes land on the same `header`. Within the same cascade layer, a caller's single class has higher specificity than `:where(:scope)`, regardless of its position in the class string. See [Accepting a Consumer’s Styles](./style-composition.md#accepting-a-consumers-styles) for the root prop contract.
 
 **Guidelines:**
 
 - MUST place every component rule inside `@layer components`, and MUST NOT leave a rule outside a layer — an unlayered rule outranks every layered one regardless of specificity.
 - MUST wrap a component's rules in `@scope (.<componentRoot>)` so its selectors cannot match another component's markup.
-- MUST check `@layer` and `@scope` against the project's own browser support matrix before adopting this skeleton, and record the decision. No fallback can be written inside either block — a browser that drops the block never reaches anything in it — so a matrix that cannot accommodate them needs a different structure rather than a degraded version of this one.
+- MUST check `@layer` and `@scope` against the project's own browser support matrix before adopting this skeleton, and record the decision. A fallback for either at-rule must sit outside its block — a browser that drops the block never reaches anything in it — so a matrix that cannot accommodate them needs a different structure rather than a degraded version of this one.
 - MUST declare the scope root through `:where(:scope)` rather than `:scope`. The bare form carries specificity, which defeats the consumer-override contract; a consumer's single class must be enough to win.
 - MUST import the module under one consistent local name across the project (`css`), so a reader recognises a module reference at a glance.
 - MUST NOT nest one `@scope` inside another.
@@ -78,7 +94,7 @@ Two uses are common: a **tier** the parent announces and children react to, and 
 
 **Guidelines:**
 
-- MUST declare a component-scoped custom property on the scope root when a value varies by context, and MUST resolve it either to a project token or to one of the literals the token-snapping rule permits — a ratio, a multiplier, or a fixed element dimension. A property that terminates in an off-scale colour, length, or duration is the leak the rule exists to prevent.
+- MUST declare a component-scoped custom property on the scope root when a value varies by context, and MUST resolve it to a project token, to one of the literals the token-snapping rule permits — a ratio, a multiplier, or a fixed element dimension — or, as a length meeting [Approved Local Geometry](./theming.md#approved-local-geometry), to a value named for the geometry and consumed only inside the component. A property that terminates in any other off-scale colour, length, or duration is the leak the rule exists to prevent.
 - MUST toggle the individual custom properties a composite value is built from, rather than re-authoring the whole composite per state; re-authoring detaches the state from every other branch that tunes the same value.
 - MUST treat a custom property read across a component boundary as a contract: name it distinctly, and change it in both files together.
 - SHOULD choose the propagation channel to match the axis — a style query on a custom property for a tier or scheme that many descendants read, a `data-*` attribute on the root for a discrete variant the component itself sets.

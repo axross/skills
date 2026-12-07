@@ -1,6 +1,6 @@
 ---
 name: zod-schema
-description: Modelling data with Zod and enforcing validation where untrusted data enters — the schema layer, from one parse at the boundary to the type every caller downstream reads. Triggers on `z.object`, `z.infer`, `safeParse`, `z.codec`, `z.coerce`, `z.brand`, `z.discriminatedUnion`, `.refine`, `.transform`, `zodResolver`, `z.toJSONSchema`, `ZodError`, a schema module, or an unvalidated `fetch` or `JSON.parse` result. For whether an input is untrusted at all, use an application-security capability; for where the parse hook lives, the framework's own. Covers codecs, coercion traps, and what a passing parse still does not make safe.
+description: Modelling data with Zod 4 at the schema boundary, including parsing string-valued inputs and decoding and encoding wire values. Triggers on `z.object`, `z.infer`, `safeParse`, `z.codec`, `z.coerce`, `z.brand`, `z.discriminatedUnion`, `.refine`, `.transform`, `zodResolver`, `z.toJSONSchema`, `ZodError`, a schema module, or an unvalidated `fetch` or `JSON.parse` result. Application security determines which inputs to trust, the framework supplies the parse hook, server-state practices own refetching, and component practices own rendering. Covers coercion traps and the limits of validation.
 user-invocable: false
 ---
 
@@ -119,8 +119,8 @@ See [transforms-and-pipes.md](./references/transforms-and-pipes.md) for:
 
 See [codecs.md](./references/codecs.md) for:
 
-- `z.codec(input, output, { decode, encode })` for a boundary `.transform()` cannot reverse
-- `.decode()` and `.encode()` with their `safe*` and `*Async` forms, plus `z.invertCodec()`
+- choosing a codec when a wire value must be decoded and the resulting domain value encoded again
+- selecting throwing, safe or async methods for each direction, and inverting a codec with `z.invertCodec()`
 - the documented `isoDatetimeToDate`, `json`, `stringToURL`, and `base64ToBytes` templates — copied, not imported
 - defaults and `.catch()` applying on decode only, and a `.transform()` making encode throw a non-`ZodError`
 - the total codec that cannot fail, and the shape guarantee it therefore does not give
@@ -129,21 +129,21 @@ See [codecs.md](./references/codecs.md) for:
 
 See [coercion-and-config.md](./references/coercion-and-config.md) for:
 
-- `z.coerce.number().parse("")` returning `0`, and `z.coerce.boolean().parse("false")` returning `true`
-- `z.stringbool()` as the construct that rejects a value in neither the truthy nor the falsy set
-- query strings, form data, and environment variables as the three string-valued sources
-- parsing configuration once at startup and terminating rather than surfacing `undefined` later
+- distinguishing an absent or blank required numeric query parameter from textual zero before coercion
+- parsing textual booleans with `z.stringbool()` when JavaScript truthiness would misread `"false"`
+- converting text from query parameters, form fields and environment variables
+- validating required startup configuration and applying each optional setting’s documented fallback
 - keeping secret configuration out of logs and out of a client bundle
 
 ## Parsing
 
 See [parsing.md](./references/parsing.md) for:
 
-- `.parse()` when a failure is a defect, `.safeParse()` when it is an outcome to branch on
+- choosing a throwing or branching parse from the boundary’s recovery contract
 - `.parseAsync()` being mandatory rather than optional once any check in the schema is async
 - the deep clone a parse returns, and the reference identity it therefore breaks
 - remapping `ZodError` to a domain error so Zod stays out of domain signatures
-- logging the boundary and the issue paths, never the input that failed
+- quiet optional probes, corrupt required state and bounded diagnostics for authorized destinations
 
 ## Errors
 
@@ -153,7 +153,7 @@ See [errors.md](./references/errors.md) for:
 - `z.treeifyError()`, `z.flattenError()`, and `z.prettifyError()`, chosen by consumer
 - the unified `error` parameter that replaced `message`, `invalid_type_error`, and `errorMap`
 - the precedence — schema, per-parse, `z.config({ customError })`, locale — that reversed in Zod 4
-- `reportInput` putting untrusted input into an error that travels to a tracker or a client
+- formatted issues retaining private record keys and input-derived messages even with `reportInput` disabled
 
 ## Metadata and JSON Schema
 
@@ -173,7 +173,7 @@ See [model-structured-output.md](./references/model-structured-output.md) for:
 - `.describe()` text reaching the model as instruction rather than as documentation
 - `.nullable()` surviving a provider's strict mode where `.optional()` and `.nullish()` are rejected
 - reusing `.shape.field` so model output cannot drift from the domain type it feeds
-- re-prompting from a `ZodError` under a bounded retry, rather than patching invalid output
+- bounded repair prompts using field labels and reasons approved for the model provider
 
 ## Forms
 

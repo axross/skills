@@ -8,7 +8,7 @@ The framework's own hooks — the server-startup registration file, the client i
 
 ## The Initialization Files
 
-Next.js runs code in more than one runtime, and each needs its own initialization. [Sentry's Next.js manual setup](https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/) names the files: a client instrumentation entry for the browser, a server configuration module for Node.js, an edge configuration module for the Edge runtime, and a server registration file that loads whichever of the last two applies.
+Next.js runs code in more than one runtime. Each runtime selected for reporting needs its own initialization and consent gate. [Sentry's Next.js manual setup](https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/) names the files: a client instrumentation entry for the browser, a server configuration module for Node.js, an edge configuration module for the Edge runtime, and a server registration file that loads whichever of the last two applies.
 
 The registration file is where the branch lives, and the branch has to be a dynamic import rather than a static one — a static import of a Node-targeting module evaluates before any runtime check can guard it, which breaks the other runtime outright.
 
@@ -31,7 +31,7 @@ export async function register() {
 - MUST place the instrumentation files where the framework looks for them relative to the application directory; elsewhere they never run.
 - MUST NOT put a secret in the client instrumentation entry; everything there ships to the browser. The DSN is fine, an auth token is not.
 
-What the registration function owes the server process, whatever runs inside it, is a property of the framework export rather than of Sentry: a **Next.js app development capability** owns it under its observability-wiring topic. Consult that capability alongside this section.
+What the registration function owes the server process, whatever runs inside it, is a property of the framework export rather than of Sentry: a **Next.js app development capability** owns it under its observability-wiring topic. Use that guidance to locate the hooks. Keep capture inert until the applicable grant. Forward only permitted route and request fields, and configure source maps or release attribution only for payloads that use them. An identifier-only client can send its permitted failure after opt-in without sending a stack or build identifier.
 
 ## The Two Framework Hooks
 
@@ -43,8 +43,8 @@ Two exports do most of the work, and both are easy to omit because the applicati
 
 **Guidelines:**
 
-- MUST export the server error hook in any application with Sentry configured; without it server errors go unreported.
-- MUST export the router transition hook so client navigation is scoped correctly.
+- MUST send through the server error hook only for permitted requests and failure classes. An enabled browser client grants no authority for server-side capture.
+- MUST install the router transition hook only when client navigation instrumentation is permitted.
 - MUST NOT report the framework's control-flow interrupts as errors, per the rules in [capture-and-scopes.md](./capture-and-scopes.md).
 
 What each hook owes the framework when the reporting inside it fails holds whichever tracker fills the role, so a **Next.js app development capability** owns it under its observability-wiring topic rather than this reference.
@@ -55,7 +55,7 @@ The build wrapper handles source maps, releases, and a set of behavioural option
 
 Options nested under the wrapper's webpack key — automatic instrumentation of server functions, middleware, and the application directory; route exclusion; the hosting platform's automatic monitors; component annotation; tree-shaking controls — apply **only** to a webpack build, as the wrapper's own option reference states ([build options](https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/build/)). On Next.js 16 the default is Turbopack, so unless the build explicitly opts back into webpack, that entire block is inert. It is accepted without complaint, the build succeeds, and nothing it asked for happens.
 
-Turbopack has its own, currently experimental, equivalents for a _small_ part of that surface, and the source-map upload path differs too. Of the groups above, only component annotation has one. Auto-instrumentation, route exclusion, the automatic monitors, and the tree-shaking controls have no Turbopack path at all, so for most of that block there is nothing to migrate to and the option simply goes unread.
+Turbopack has an experimental option for component annotation, and its source-map upload path differs. For Vercel Cron Jobs, see the [span-based monitor option](./cron-monitors.md#the-hosting-platform-shortcut). The Webpack options for automatic server instrumentation, route exclusion and tree-shaking still have no Turbopack equivalents in this SDK version.
 
 Tree-shaking is the case where that gap is easiest to miss, because the wrapper's bundle-size option looks like the bundler-agnostic substitute — it sits outside the webpack-scoped group — but on a Turbopack build it reaches only the hook that runs after compilation, which never applies it and by then could not.
 
@@ -81,7 +81,7 @@ Route handlers are instrumented automatically under webpack's auto-instrumentati
 
 - MUST subject anything the instrumentation wrapper records — headers, form data, the response — to the content rules; recording a response body sends user content by default.
 - SHOULD name a server function's instrumentation for the operation rather than the exported symbol, so the trace reads as behaviour.
-- SHOULD add explicit spans to route handlers where automatic instrumentation does not apply, rather than assuming coverage.
+- SHOULD add explicit spans to route handlers selected for tracing where automatic instrumentation does not apply.
 
 ## Error Boundaries
 
@@ -91,7 +91,7 @@ Per-route boundaries catch nearer the failure and keep the rest of the applicati
 
 **Guidelines:**
 
-- MUST report from the global error boundary explicitly; the framework does not report on its behalf.
+- MUST gate reporting from the global error boundary on the current collection policy.
 - MUST render something usable from every boundary, not only a report call.
 - SHOULD add per-route boundaries around independently failing surfaces rather than relying on the global one.
 
@@ -111,5 +111,5 @@ Requests the application makes to its own origin, and server functions invoked w
 
 **Guidelines:**
 
-- MUST forward headers where a server function's instrumentation accepts them, or the client and server halves of the trace are unlinked.
-- SHOULD verify a single trace spans browser and server after wiring, rather than assuming propagation.
+- MUST forward tracing headers only across permitted boundaries. Without propagation the client and server traces remain unlinked.
+- SHOULD verify trace continuity across each enabled boundary and the absence of Sentry headers where propagation is prohibited.

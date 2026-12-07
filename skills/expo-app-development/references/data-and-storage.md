@@ -36,8 +36,7 @@ export async function readSession(): Promise<Session | null> {
 
   try {
     return sessionSchema.parse(JSON.parse(raw));
-  } catch (error) {
-    reportError(error, { extra: { scope: "auth/session-storage.read" } });
+  } catch {
     await clearSession();
     return null;
   }
@@ -64,7 +63,7 @@ Migrations run at startup, before any screen queries the database, which makes m
 - MUST apply pending migrations at startup, and include their completion in the launch readiness gate.
 - MUST NOT edit a migration that has shipped; add a new one, since devices have already applied the old one.
 - SHOULD open the database once and share the handle, rather than opening it per query.
-- SHOULD report a migration failure to the error tracker with the schema version, because it presents to the user as a launch failure with no other signal.
+- SHOULD include the schema version in a migration failure report when the contract permits both the report and that field.
 
 ## Files
 

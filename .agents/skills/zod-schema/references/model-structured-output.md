@@ -78,9 +78,9 @@ const result = await generateObject({
 
 ## Recovering From Nearly Valid Output
 
-A model returning output that fails the schema is an expected outcome, not an exception. The recovery is to re-prompt with the validation failure, since the issue list names exactly what was wrong and where.
+A model returning output that fails the schema is an expected outcome, not an exception. A repair prompt can tell the model which field to fix and what the schema expects.
 
-`z.prettifyError()` produces a form suited to that (see [errors.md](./errors.md)). What does not work is hand-patching the output — filling a missing field with a guess, coercing a wrong type — which produces data that passes the schema and is wrong, with nothing recording that it was invented.
+A formatted issue can echo private values or dynamic keys to the provider. Use a fixed field label and correction, such as “title must be a string”, when the provider is authorized to receive them (see [errors.md](./errors.md)).
 
 A retry loop needs a bound. Without one, a model that cannot satisfy the schema produces an unbounded spend.
 
@@ -88,7 +88,7 @@ A retry loop needs a bound. Without one, a model that cannot satisfy the schema 
 
 - MUST bound the number of repair attempts, and surface a failure rather than looping.
 - MUST NOT patch invalid model output into a passing shape; re-prompt or fail.
-- SHOULD include the formatted validation failure in the repair prompt, rather than a generic instruction to try again.
+- SHOULD give the model a bounded correction built from schema-owned labels and fixed reasons permitted in the prompt.
 - SHOULD accept a caller-supplied schema generically (`<S extends z.ZodType>`) in a generation helper, so the repair loop is written once (see [interop-and-library-code.md](./interop-and-library-code.md)).
 
 ## Sanitizing What Goes Back Out

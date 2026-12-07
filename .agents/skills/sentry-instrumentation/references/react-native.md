@@ -6,16 +6,12 @@ Verified against `@sentry/react-native` 8.20.0, checked against [Sentry's React 
 
 ## One Package, Three Crash Classes
 
-The React Native SDK is not a JavaScript SDK with a mobile flavour. It bundles the native iOS and Android SDKs and reports three distinct classes of failure: JavaScript errors, native crashes, and platform-level terminations the process never sees — watchdog terminations, application hangs, and not-responding events.
-
-That last class is the reason the native side matters. A JavaScript-only integration reports nothing when the operating system kills the application, which is precisely the failure a user experiences as the app disappearing.
-
-Options exist to disable each piece. They are worth knowing so they are not disabled by accident while debugging and left that way.
+The React Native package bundles the JavaScript, iOS and Android SDKs. The native SDKs can report crashes and platform-specific failures such as watchdog terminations, hangs and application-not-responding events. A project selecting JavaScript failures alone gives up that coverage. A JavaScript consent check runs too late to govern a native SDK already started by the host.
 
 **Guidelines:**
 
-- MUST leave native crash handling enabled in release builds; disabling it removes the crash class users notice most.
-- MUST NOT ship a build with native reporting disabled because it was turned off during local debugging; verify it in the release configuration.
+- MUST check native launch code, generated configuration and cached-report handling on each release platform against the startup rule in [the selected collection profile](./consent-profiles.md). Keep native initialization off when native collection is excluded or a required grant has yet to be established.
+- MUST select the allowed native failure classes independently. The [8.20.0 options](https://github.com/getsentry/sentry-react-native/blob/8.20.0/packages/core/src/js/options.ts) distinguish native crash handling from native transport, device context and offline caching. Disabling the crash handler alone leaves other collection paths to check.
 - SHOULD confirm which platform-termination classes the installed SDK version reports, since coverage has expanded across majors.
 
 ## Setup: Wizard or Manual
@@ -27,24 +23,24 @@ Manual setup is documented for projects the tool cannot handle: an unusual nativ
 **Guidelines:**
 
 - MUST review what the setup tool changed before committing it, particularly in native build files.
-- MUST complete every manual step where the tool is not used; a partially wired integration reports events and resolves nothing.
+- MUST complete the manual setup for the capabilities the project selected. Review added startup hooks separately from build-time uploads.
 - SHOULD keep a properties file per scheme or variant where the project has more than one, rather than assuming a single configuration applies.
 
 ## The Bundler Wrapper
 
-The SDK provides a wrapper for the bundler configuration, and it is the step without which source maps are not generated at all. Everything downstream — the upload during the native build, the resolved frames in a report — depends on it.
+For a profile that includes JavaScript frames and their symbolication, the SDK’s Metro wrapper prepares the bundle and maps for upload. An identifier-only event has no frame to resolve.
 
 Its absence is invisible until an incident. The build succeeds, the application runs, events arrive, and every frame is minified.
 
 **Guidelines:**
 
-- MUST apply the SDK's bundler-configuration wrapper as the base of the project's bundler config, then layer project customization on top of it.
+- MUST apply the SDK’s bundler wrapper when using its Metro source-map pipeline, then layer project customization on the returned config.
 - MUST NOT replace the wrapper with the platform's default configuration factory while keeping the rest of the Sentry wiring; the two are not interchangeable.
-- SHOULD verify a resolved frame from a release build after any change to the bundler configuration, per the rules in [source-maps-and-tokens.md](./source-maps-and-tokens.md).
+- SHOULD verify a resolved JavaScript frame from a release build after changing a symbolication pipeline, per the rules in [source-maps-and-tokens.md](./source-maps-and-tokens.md).
 
 ## Native Symbols and the Build-Tool Conflict
 
-Native crashes need debug symbols, uploaded separately from source maps: an additional build phase on iOS, the build-tool plugin on Android.
+When the profile includes symbolicated native stacks, upload the symbols separately from JavaScript source maps using an iOS build phase or the Android build-tool plugin.
 
 The Android plugin carries a documented conflict. Its automatic dependency installation pulls a version of the native SDK that collides with the one the React Native SDK already bundles, producing a version mismatch. Disabling that automatic installation is the documented resolution, leaving the React Native SDK to manage its own native dependency.
 
@@ -53,9 +49,9 @@ Two further Android build settings interfere with uploads: an on-demand configur
 **Guidelines:**
 
 - MUST disable the Android build plugin's automatic dependency installation when the React Native SDK is present.
-- MUST upload obfuscation mappings wherever code shrinking is enabled.
+- MUST upload obfuscation mappings for permitted Android stacks that require deobfuscation.
 - SHOULD keep on-demand configuration off where it causes uploads to be skipped, rather than discovering the gap during an incident.
-- MUST configure a distinct distribution value per platform where one release ships both, or the platforms' source maps overwrite each other.
+- MUST use distinct distributions for release-based lookup when both platforms upload the same artifact path under one release. With Debug IDs, choose distributions for event attribution as described in [identity-and-releases.md](./identity-and-releases.md).
 
 ## Automatic Instrumentation
 
@@ -70,8 +66,7 @@ Wrapping the root component installs the SDK's own instrumentation. What it prov
 
 **Guidelines:**
 
-- MUST wrap the root component; without it most of the above does not exist and the SDK's error boundary is absent too.
-- MUST keep the application's own top-level error boundary regardless of the wrap, which reports rather than presenting a usable screen.
+- MUST use the SDK root wrapper only when its capture, interaction and performance effects fit the current consent state. Otherwise render the application root directly.
 - SHOULD filter development-server requests out of span creation, or a development build produces an unbounded stream of spans.
 - SHOULD verify interaction breadcrumbs carry legible names in a release build, per the rules in [delivery-and-footprint.md](./delivery-and-footprint.md) on name preservation.
 
@@ -83,15 +78,15 @@ Route parameters are the hazard here: the integration captures them automaticall
 
 **Guidelines:**
 
-- MUST install the navigation integration matching the navigation library in use.
-- MUST strip sensitive route parameters, in the transaction send hook or through server-side scrubbing, per the content rules in [data-collection.md](./data-collection.md).
+- MUST enable the matching navigation integration only when the profile permits its route context and transactions.
+- MUST omit unapproved route parameters before capture or transmission, according to the policy. Server-side scrubbing happens after transmission.
 - SHOULD confirm transaction names arrive as route patterns rather than concrete paths after wiring.
 
 ## Documented Failure Modes
 
 The SDK's troubleshooting documentation is unusually load-bearing for this platform, and the recurring themes are worth knowing before they cost a day:
 
-- **Unresolved frames** almost always trace to a release or distribution mismatch, a missing bundler wrapper, or a build that uploaded nothing.
+- **Unresolved frames** almost always trace to a missing bundler wrapper, missing uploads, or mismatched artifact identity. Check the Debug ID, or the release and optional distribution when using release-based lookup.
 - **Native toolchain conflicts** arise where another tool wraps the same build phase, or where a build system supplies its own build number rather than the one in the project file.
 - **Environment resolution** fails where a version-managed runtime is not on the path the native build sees.
 - **Unhandled promise rejections** may go uncaught depending on the platform version; the SDK warns when its handler did not attach.

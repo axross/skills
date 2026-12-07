@@ -61,7 +61,7 @@ As of 4.4.3, `.catch()` handling on an **absent object key** was restored, so a 
 
 - MUST NOT use `.catch()` on a field whose correctness the code depends on; it converts a detectable failure into silent wrong data.
 - MUST make a caught value distinguishable from a legitimately parsed one where the difference matters downstream, rather than substituting an indistinguishable fallback.
-- SHOULD log through the callback form when catching, so a producer's drift is observable rather than absorbed.
+- MUST keep a documented quiet fallback free of capture. When a fallback masks unexpected producer drift, preserve a fixed classification for an authorized channel or the responsible caller (see [parsing.md](./parsing.md)).
 - SHOULD prefer `.optional()` with an explicit downstream default over `.catch()` when the real situation is "this field may be absent", not "this field may be malformed".
 
 ## Normalising a Mixed Producer

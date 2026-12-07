@@ -43,20 +43,25 @@ src/
 - MUST group modules under the source root by domain, and name each directory after the domain rather than after a file kind.
 - MUST NOT introduce top-level `components/`, `hooks/`, `utils/`, or `screens/` directories as the app's primary organizing axis.
 - SHOULD keep a domain's screens, components, hooks, models, helpers, and stores in per-kind subdirectories inside that domain's directory.
-- MUST NOT import from one domain's internals into another when the owning domain exposes a public surface; cross-domain reuse is a signal to promote the code to `common/`.
+- MUST NOT import from one domain's internals into another when the owning domain exposes a public surface; cross-domain reuse is a signal to promote the code to `common/` (or, for a UI component a declared tier admits, to that tier).
 
 ## Cross-Cutting Tiers
 
 Two directories sit outside the domains, and what separates them is what each one knows. `common/` holds reusable UI and utility primitives that know nothing about the application — a button, a date formatter, a hook whose signature carries no domain vocabulary. `core/` holds app-wide infrastructure and the singletons the application is wired from — environment access, the HTTP or query client, the error tracker, storage. A `common/` module could be lifted into a different application unchanged; a `core/` module could not, because it encodes this one's configuration.
 
-Everything else earns a domain. A module reaches `common/` only once a second domain imports it — until then it belongs to the domain that uses it, where deleting that domain deletes it too.
+Everything else earns a domain. Unless a declared design-system tier admits it (below), a module reaches `common/` only once a second domain imports it — until then it belongs to the domain that uses it, where deleting that domain deletes it too.
+
+A project can also declare a design-system tier. It counts only when the project's contributor or convention documentation, an agent entry file, or a project-specific skill states all three of its location, what it admits (domain-neutral UI with no domain vocabulary), and its owner (a named person, team, or role). The tier may be `common/`, a part of it, or a separate location. A lint rule alone, a `common/` directory with no such statement, or a statement missing any of the three is no declaration. A React component development capability, where the project has one, owns the full placement rule for UI components; the declared-tier bullets below summarize it for a placement decision about a UI component the change adds or moves, and are the rule where that capability is absent.
 
 **Guidelines:**
 
 - MUST keep `common/` to primitives that carry no domain vocabulary and no application configuration.
 - MUST keep `core/` to app-wide infrastructure and singletons — environment access, clients, the error tracker, storage — rather than to shared UI.
-- SHOULD place a new module in the domain that uses it, and move it into `common/` only once a second domain imports it.
-- MUST NOT place a module in `common/` on first use in anticipation of reuse.
+- SHOULD place a new module in the domain that uses it, and move it into `common/` only once a second domain imports it, except a UI component that a declared design-system tier admits.
+- MUST place a domain-neutral UI component (a primitive or control with its own file and export, never an unexported fragment in its caller's file) that the change adds or moves, and that a declared design-system tier admits, in that tier whatever the number of domains that import it.
+- MUST keep a wrapper that binds such a component to one domain's entity or policy in that domain, and keep the second-domain rule for helpers, hooks, and formatters even when a declared tier would hold them.
+- MUST NOT place a module in `common/` on first use in anticipation of reuse; a UI component placed there because a declared tier admits it is placed by that declaration, not by anticipation.
+- MUST NOT let a component of a declared design-system tier import from a domain or route-local module.
 
 ## Path Aliases
 

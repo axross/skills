@@ -1,106 +1,159 @@
-# Bootstrapping docs/
+# Bootstrapping and Migrating Documentation
 
-Apply this reference when a project has no `docs/` tree of its own and one is
-being started.
+## Detect before proposing
 
-## Detect Before Proposing
+“Adopt OKF for our engineering docs” calls for reviewing the populated
+collection as it stands at checkout. Valid frontmatter can coexist with two
+answers to the same question or a release command separated from its stop
+condition.
 
-A project that already documents something has already made choices, and those
-choices are usually load-bearing for people who are not in the room. The default
-shape is what to propose in the absence of a convention, never what to impose
-over one.
-
-That default is not the same as an accident. A `docs/` directory naming
-`conventions/` or `operations/` as siblings of `specs/`, with an index that
-says as much, is
-[the shape documentation-structure.md names](./documentation-structure.md)
-when adopted on purpose, and detecting it means detecting all of `docs/`
-rather than stopping at `specs/` alone.
+| Request                                          | Work and completion claim                                                                                                 |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| Start a new or empty bundle                      | Answer the [first reader question](#start-with-a-reader).                                                                 |
+| Add a first operations guide to an existing root | [Use the existing index and placement rules](./consulting-and-upkeep.md#choose-the-home-for-an-edit).                     |
+| Migrate a populated root or package              | [Assess the collection](#assess-the-collection), design its subject layout, then migrate and verify the covered subjects. |
+| Add frontmatter only                             | Make the requested format changes and report the format checks. Leave the editorial outcome open.                         |
+| Fix one page or keep docs current after a change | [Choose where the changed answer belongs](./consulting-and-upkeep.md#choose-the-home-for-an-edit) and update its callers. |
 
 **Guidelines:**
 
-- MUST look for an existing convention first — a `docs/` directory, a wiki
-  export, a long `README` section, an `adr/` or `decisions/` directory — and
-  adopt its layout and naming where one exists.
-- MUST leave documentation that is out of scope exactly where it is,
-  distinguishing a `docs/` directory that merely shares its name — no
-  `conventions/` or `operations/` siblings, no index naming them — from a
-  `docs/` tree adopted on purpose. Where it merely shares the name: adding an
-  index beside it does not bring it into scope, and rewriting it is not this
-  capability's business.
-- MUST ask before relocating or restructuring anything that already exists.
-  Where `docs/` lives is a project decision with consequences for links,
-  bookmarks, and tooling nobody in the session can see.
-- MUST leave an existing decision log — `adr/`, `decisions/`, however it is
-  named or numbered — exactly where it is. This capability writes no such body
-  and converting one invalidates every reference already pointing into it,
-  which is a cost with no matching benefit; a constraint settled after
-  adoption goes to the document that governs it, per
-  [Settled Decisions](../SKILL.md#settled-decisions), rather than to the log.
+- MUST identify the requested root or package and its entry points. Record in project guidance whether readers use only the checkout or also receive a separately distributed manual. For a separate manual, identify the project procedure that produces it. Select the [checks for that format and distribution](./validators.md).
+- MUST preserve a working legacy layout until the project adopts migration. Follow its change gates, then carry an approved migration through to the owning pages and callers.
 
-## The Smallest `docs/` Worth Having
+## Start with a reader
 
-Adoption fails when it starts as a template to fill. A handful of files, each
-with real content, beat a complete tree of headings with nothing under them.
+Identify the [root, its readers and how they receive it](#detect-before-proposing).
+If “How do I release safely?” is their first question, two files can be enough.
+For example, `docs/index.md` can point straight to the guide:
 
-Write in this order:
+```markdown
+---
+okf_version: "0.3"
+title: Scheduler engineering
+description: Release instructions for Scheduler operators.
+---
 
-1. **`index.md`** — the adoption marker. Until it exists there is no `docs/`
-   the bundled validators recognize, and they stay silent.
-2. **`specs/<domain>.md` for one domain** — the one whose behaviour is most
-   often asked about, or most often got wrong. State the domain's boundary and
-   what it deliberately does not do alongside what it does; the boundary is
-   the part people disagree about, so it is worth settling in the first spec
-   rather than deferred to a document written later.
-3. **`glossary.md`** — seeded from that spec's own vocabulary.
-4. **`conventions/` or `operations/`** — from the first rule or procedure a
-   contributor actually needs, not backfilled from what the project imagines
-   it does.
+# Scheduler engineering
+
+- [Deploy, verify or roll back Scheduler](./deployment.md)
+```
+
+Write `docs/deployment.md` as a [Procedure](./conventions-and-operations.md#permission-and-execution).
+An initial question about retry timing and exhaustion would instead call for
+a [Specification](../assets/docs-example/scheduling/outcomes.md#attempts-and-retries).
+As more questions arise, the [Scheduler subject index](../assets/docs-example/scheduling/index.md)
+shows when a Definition and a Specification belong together.
 
 **Guidelines:**
 
-- MUST create `index.md` first, and add a line to it for each document as it is
-  written rather than afterwards.
-- MUST NOT scaffold empty files or heading-only documents. An empty document is
-  indistinguishable from a subject nobody has considered, and it makes the index
-  claim coverage `docs/` does not have.
-- MUST NOT backfill rationale for choices already made. Reconstructed
-  reasoning is a guess presented as history; a constraint whose reason nobody
-  in the room can state is written as the constraint alone, and the gap is
-  left visible rather than filled in.
-- SHOULD grow `docs/` one domain at a time, as changes touch each area, rather
-  than in a single documentation push that nobody has a reason to keep
-  current.
+- SHOULD answer the first question from implementation or an adopted decision, declare its primary type in [the page frontmatter](./documentation-structure.md#okf-v03-requirements) and link it from the root.
+- SHOULD add a page when a decision needs its own entry and link it where readers already look. When placement needs a convention, link human and agent entry points to the [same rule](../assets/docs-example/contributing/documentation.md#choose-a-subject).
 
-## Seeding the Glossary
+## Assess the collection
 
-The vocabulary already exists — in type names, table names, route segments, and
-the words the team uses in review. Writing it down is a matter of collecting and
-reconciling it, not inventing it.
+Before moving files, scan the requested tree, its entry points, and the
+questions in support handoffs and caller comments. Try the published root,
+an actual caller and a contributor placing a neighboring claim. Sketch the
+subjects that would let those readers choose. Keep each question beside its
+original starting address. Include questions in handoffs that have no link
+yet. “Can a cancelled job retry while an attempt is running?” loses its
+limiting case if recorded as “job lifecycle.”
 
 **Guidelines:**
 
-- MUST take terms from the code and the team's own usage, and record the term
-  the product actually uses even where it is imperfect.
-- MUST record a conflict rather than silently resolving it. Where the code says
-  `Account` and people say "workspace", that divergence is the single most
-  useful thing the glossary can surface, and picking one quietly hides it.
-- SHOULD stop at the terms a newcomer would have to infer. A glossary that
-  defines every noun is one nobody finishes reading.
+- MUST inventory the initial tree across the requested scope. Include indexes, glossaries, human and agent entry points, external callers, tools and boundaries such as generated pages with a separate producer or immutable evidence.
+- MUST [trace representative reader questions](./consulting-and-upkeep.md#verify-a-readers-route) in the existing collection before choosing a target layout. Carry every concrete in-scope question found during that assessment forward to a verified answer or an explicit gap.
+- SHOULD scan every subject at page level in a large corpus, then inspect suspect sections and decision-critical routes closely. Look for mixed decisions, conflicting or repeated rules, unfamiliar terms, claims without support, questions without an owner and prerequisites stranded on other pages.
 
-## What Not to Import
+## Design the target
 
-| Tempting to move in                          | Why it stays out                                                                                                          |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| README, setup, commands, deployment runbooks | Contributor documentation; belongs under `conventions/` or `operations/` if the project adopts that shape, never `specs/` |
-| Roadmap, upcoming work, deprecation plans    | A spec is the present tense; a plan owns the future                                                                       |
-| API reference generated from source          | Generated output goes stale differently and is better regenerated than restated                                           |
-| Meeting notes, incident timelines            | History, not steady state; the governing document carries the part that still constrains                                  |
+A root labeled “Specifications” and “Guides” asks a newcomer to predict
+which kind of document contains the answer. A reader who asks when a job
+becomes terminal can choose “Scheduling.” An operator deciding whether to
+roll back can choose “Operating a release.” Try both routes in the
+[worked Scheduler migration](../assets/scheduler-migration.md).
 
 **Guidelines:**
 
-- MUST keep a spec to the present tense of the product. Anything describing
-  what will change belongs to a plan.
-- SHOULD extract the constraint an incident or a long discussion settled into
-  the document that governs its subject, with the reason it holds, and leave
-  the narrative where it is.
+- SHOULD sketch the smallest tree that answers the observed questions. Name each subject in the project's language and say which decisions it owns. Choose [page types and local indexes](./documentation-structure.md#choose-the-subject) once the owners are clear.
+- SHOULD compare a minimal repair, such as a direct heading link, with a different grouping when ownership is ambiguous. Try a root lookup, [placing a new claim from a contributor entry point](./conventions-and-operations.md#contributor-routes) and the affected caller routes. Weigh the cost of maintaining old entries.
+- MUST account for each affected decision in working notes or the existing change record. Before retiring a page, follow each still-supported decision it alone answers to its owner in the edited tree, including rare exceptions and undo paths. Record the authority for any decision retired with the page.
+- MUST investigate missing answers in implementation, tests, configuration or an adopted decision. Write the rule and the case that distinguishes it from a plausible alternative at their owner. Where sources conflict or evidence runs out, tell the reader there what the source establishes, what remains unknown and which decision depends on it. A local observation may cover only one stage of a longer process.
+
+## Migrate one reading route
+
+After choosing the subject boundaries, make the first edit for one real
+question. The [cancellation example](../assets/scheduler-migration.md#complete-the-cancellation-answer)
+shows the README change, the answering passage and the excerpt that ships
+with it. Work on related questions together when they share an owner.
+
+1. **Write the owning passage while its sources are open.** Include the
+   condition that changes the answer. If one component produces a result
+   and another displays it, inspect both ends or a test covering the whole
+   path. Link the [evidence the recipient can inspect](./cross-references.md#portable-targets)
+   in that edit. When only an earlier event is observed, say which later
+   outcome is unknown and what evidence would settle it.
+2. **Find the entries for the decision you just edited.** Use the reader's
+   question and action to [find the affected claims](./consulting-and-upkeep.md#find-the-affected-claim).
+   When a specification and a runbook both suggest the action, read each
+   from the state its reader is in. Could a reader repeat an operation
+   that has already succeeded? Correct the advice at each affected entry.
+   Point each editable
+   entry at the passage that answers its own question. Preserve a supported
+   bookmark for the readers who still use it. A question from a handoff
+   may need its first link from the subject index.
+3. **Try the result from the original entry.** Read its first landing and
+   follow the citation in each supported distribution. For a procedure, walk the
+   branches using inputs the named operator can obtain from the stated
+   screen, command or record. When an input is missing, give its supported
+   source or tell the operator where to stop. As you finish the subject,
+   update the original question in your working notes with the old and new
+   landings, the answer or exception you found, and where you verified it.
+   If a route is still open, record what the reader lacks and what would
+   resolve it. These observations form the handoff as work progresses.
+
+A metric's formula, its result-buffer contract and its presentation can change
+independently. A sampled stage can compute values for several participants
+while returning a score for only one. A caller needs the result Specification
+to know whose score is available. By contrast, a configuration name, its
+requiredness and its failure behavior together tell the operator what to set.
+A testing convention and the counterexample that motivated it also belong
+together.
+
+**Guidelines:**
+
+- MUST trace the slice's claims to their owners, callers, paths and fragments, exported assets, metadata and supporting evidence before editing.
+- SHOULD split claims when they serve different decisions and can change independently. Keep facts that a reader must apply together on one page; page length and heading count alone do not justify a split.
+- MUST carry the claim's limits and rationale into its typed owner. Carry the supporting source or permitted, attributed excerpt with the claim when it moves.
+- MUST preserve established type names and metadata. Correct generated material at its producer. Replace editable duplicates with the local decision and a direct link to the owner. Retire obsolete material within the agreed scope.
+- MUST compare the published paths and fragments from before the edit with the [supported entries](./cross-references.md#preserve-the-reading-route) in the new bundle. Include old heading fragments on pages whose paths survive. Exercise each affected supported entry or identify the explicit retirement that covers it. Update indexes, glossary entries and [editable callers](./consulting-and-upkeep.md#verify-a-readers-route) for their own readers.
+- MUST keep the action, authority, cost and stop or recovery condition together. Walk every branch a reader could take, including fallbacks after the numbered steps. Starting from the observed state, name the effect of each action. Remove alternatives that would create an unintended second effect during recovery. If the same action is valid for a deliberate new change, keep that decision under its own entry condition.
+
+## Close the requested scope
+
+In a flat library, a retry page can already answer both “When is the next
+attempt?” and “What happens after the last one?” Opening that page from the
+root and exercising exhaustion can justify keeping the layout. A local index
+with only that destination would give the reader another step.
+
+**Guidelines:**
+
+- MUST reconcile the edited tree and working questions with the initial inventory. Use the observations made while editing to identify covered subjects, unresolved questions, remaining owners and cross-package callers. Exercise any remaining in-scope routes or name them as pending. Limit the completion claim to routes actually exercised.
+- MUST fix each required finding from the [checks for the declared distribution](./validators.md) and rerun affected checks on the delivered tree. This includes retained compatibility pages. If a required check still fails or cannot run, report that scope as incomplete, with the finding or blocker.
+- MUST report editorial results separately. Replay representative questions from the root and callers. For a repaired defect, show the original failure, the edited owner and the route to the complete answer. For a retained layout, identify a working owner, its boundary case and the detour an extra split or directory would introduce.
+
+## Preserve evidence identity
+
+An approval that names a file by SHA-256 binds to its bytes, including its first
+line and newline convention. When retiring a dated feasibility study, move any still-useful check into the
+operator's Procedure. Its next execution produces evidence for that change's
+pull request. A reader investigating the old result can open the original
+study at its commit.
+
+**Guidelines:**
+
+- MUST preserve any bytes an existing approval or distribution contract binds. If current guidance relies on that evidence, cite its pinned source and acceptance from the typed page that owns the claim. An existing Specification or Procedure can be its companion.
+- MUST distinguish implemented behavior, an adopted target awaiting implementation, a revision-specific observation and an unverified hypothesis in the wording of the claim. State which revision, environment and conditions the evidence supports. Preserve recorded provenance without inferring verification, authorship, ownership, approval or license from migration.
+- SHOULD remove superseded reports from the live tree once active evidence obligations and reader routes are accounted for. Direct historical lookups to the original commit or pull request.
+- MUST record hashes before migration and compare the evidence and linked assets in each supported distribution byte-for-byte with their originals.
+- MUST report intentional untyped evidence by path during verification so an accidental omission elsewhere remains visible.

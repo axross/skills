@@ -53,7 +53,7 @@ export async function publishArticle(id: string) {
 
 - MUST treat every `"use server"` export as a public, unauthenticated endpoint until it authenticates and authorizes inside its own body.
 - MUST use `"use server"` only on functions that genuinely need to be callable from the client — a mutation, or a client-initiated query that cannot be a route handler.
-- SHOULD prefer an inline `"use server"` inside a single function over a file-level directive, so exposure is opted into per function rather than per file.
+- SHOULD prefer an inline `"use server"` when a server parent can pass the function to a client as a prop. If client code needs a direct import, use a dedicated module with top-level `"use server"`. [Bundling](./bundling.md#the-boundary-is-transitive) covers tracing that import.
 - MUST NOT combine `"use server"` with `"use cache"` in the same module: the first exposes a callable endpoint, the second memoizes a return value, and a cached endpoint serves one caller's result to another.
 
 ## The Read-Only Repository Anti-Pattern

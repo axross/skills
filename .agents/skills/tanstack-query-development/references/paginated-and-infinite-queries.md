@@ -11,7 +11,7 @@ An infinite query — `useInfiniteQuery`, or `useSuspenseInfiniteQuery` under a 
 ```ts
 export function getCollectionRecordsInfiniteQueryOptions(scope: RecordsScope) {
   return infiniteQueryOptions({
-    queryKey: ["users", scope.userId, "collections", scope.slug, "records"],
+    queryKey: [...collectionPath(scope.userId, scope.slug), "records"],
     queryFn: ({ pageParam }) => fetchRecords(scope, pageParam),
     initialPageParam: 1,
     getPreviousPageParam: (firstPage) => firstPage.previousPage ?? undefined,

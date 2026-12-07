@@ -90,12 +90,11 @@ The names do not order themselves, and choosing wrongly produces a test that pas
 
 ## Typing a Mock
 
-`jest.mocked(source)` types an already-mocked value; `jest.Mocked<T>`, `jest.Spied<T>`, and `jest.Replaced<T>` type the corresponding handles. `jest.SpyInstance` was removed in Jest 30 in favour of `jest.Spied<T>`.
+`jest.mocked(source)` types an already-mocked value. Use `jest.Mocked<T>` for a mocked module's shape and `jest.Replaced<T>` for a replaced property. For a `jest.spyOn` handle or a Jest 30 spy-type migration, see [Typing a Method Spy](./typescript.md#typing-a-method-spy).
 
 Jest 30 also tightened `toHaveBeenCalledWith` inference, so an argument of the wrong type is now a compile error rather than a passing assertion.
 
 **Guidelines:**
 
 - MUST use `jest.mocked()` rather than an `as jest.Mock` cast, which discards the signature; `prefer-jest-mocked` enforces this.
-- MUST replace `jest.SpyInstance` with `jest.Spied<T>` when upgrading to Jest 30.
 - SHOULD let the tightened `toHaveBeenCalledWith` inference surface argument drift, rather than widening a mock's type to silence it.
