@@ -51,12 +51,10 @@ These pass type-check and change results:
 - Automocked getters return `undefined` instead of calling the original.
 - The `verbose` reporter prints a flat list; `tree` produces v3's nested shape.
 - Custom elements print shadow-root contents in snapshots unless `printShadowRoot: false` is set.
-- An unawaited `.resolves` / `.rejects` assertion **fails** the test rather than passing silently.
 
 **Guidelines:**
 
 - MUST review a mass snapshot rewrite after a v4 upgrade for the mock-name change specifically, rather than accepting or rejecting it wholesale.
-- MUST NOT treat a newly failing unawaited promise assertion as a v4 regression; it was a false pass before.
 
 ## Feature Gates
 

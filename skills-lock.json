@@ -4,147 +4,147 @@
     "agent-skill-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "400174ac28368c1e1c6d31353aa56a6aa7948fecab0a9711d5655760ee3cb922"
+      "computedHash": "5f86c956d5d43e0d3f882bf62b63228eeb895802a059fa50b16a4a0981d5d434"
     },
     "agent-skill-management": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "fe22dfae8abe34d21b643650536a83847fd033050740c4da08c14eef8c24c3c1"
+      "computedHash": "cebb086609c481736e21cca0f197e6237bfd59daba85718949664b333af314e1"
     },
     "amplitude-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "b642457d2d0059adeaffd16ed56a885355e99341d2eb5288e1e15a99ba4ff18b"
+      "computedHash": "ca7d198cabd9d3da8593850e68943e9c18ff06e4135056f8a8bc314476ee4327"
     },
     "application-security": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "f2148acd492cd864e947da8b20649655c8daa376aef99ec1321be51174fb7b38"
+      "computedHash": "6f642304be2083596c438bc4f02500f73aad953f568cf429006a358fedc32727"
     },
     "code-maintainability": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "0e58836b09fba0219eb0bd29ae605611f5b6f7a06211d27a421a6e3fe2bb6537"
+      "computedHash": "82797f2babf8294cd2ebc889e0e92e453c8939736422149ce7a4321caf275b1c"
     },
     "code-review": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "5230e49e32f590d54d7569dc3a92b66b6c0a611e45f1dee12035f7262abb3c90"
+      "computedHash": "4953479ad76d3d8567ef93be3960df218ec37fb6d8beb803a8c2936d8c582692"
     },
     "conventional-commits": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "d84711e66582ffd92dd0bd158843936aa6c9d9c91255b8c5564f357496950c72"
+      "computedHash": "4c55bff458ca33b79f90a2cae12f6ff2e37260dcf66171fed3233c4ee9fdbcc4"
     },
     "end-to-end-testing": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "99e8b4a4414816c6072606635f0a5720b5068e5f2a5a55a57abfa04803a1f881"
+      "computedHash": "6d82fbec85312c52e325f41e2abac30c72aee1832e1dc18a7c588e86bba94998"
     },
     "expo-app-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "e608531eb0fb32acdb2f2a7ee49e8d4915f4f69ef8f7b6707d9af2a5e8a004c6"
+      "computedHash": "60c90c478f31671663086e888dbf7d16487629b9b14f8921edcd9d3c76c1394e"
     },
     "github-operation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "fdcf39d4563841ee64ec927fdf1565bc2ea6dde5bf250a6b94bba97367acc5da"
+      "computedHash": "6916908ab3d1ac885063471557698c05707095e5d8aed2f1435bec6667dd7613"
     },
     "high-fidelity-ui-design": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "5be219d44daeb4b9f5701bed037ff3d343558340f3793ba98ed61645236c9f85"
+      "computedHash": "5bae68af4e99c2537eba5b4be0a842533fcba302e7e1b389e1a05c0f41efbaf1"
     },
     "jest-testing": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "73b97b935f13584b1a146962a89a15ef956dc0171e3fe10bd5be5047178aa727"
+      "computedHash": "ae5b9e596c62d65aee170c96c33d9fea148d4929fca11946b3eb5395090c6415"
     },
     "living-project-documentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "6e4db698fd762ca516e472394bf8a3238130f4152446cfb2a9c0adcea40adfa2"
+      "computedHash": "27520406002bca230a6ba48e00ca62f95b10b6a882b4c8144b82853900509748"
     },
     "loop-engineering": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "b9bafb97adde9202f52a1baec451c1ed71a6df5cdecdbbe1b72d6474068a918a"
+      "computedHash": "1ab6f291943bc5ee66f6de4e668779884f528de96283afc4cd7b7a452770e3bb"
     },
     "next-app-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "9c47a9e0aa2b0e512974ac2972d04251b9730a7042c2a2d8fc43d8071f313cbb"
+      "computedHash": "ecc62a450641352ced91ba70caa5e0a685afc89081b809918b13fee93a05e32e"
     },
     "product-requirement-document-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "98ff72e5eb6f82b5bbe8be965c3363ef1ea22690c817f6452a34c1c3ceac7592"
+      "computedHash": "8f3c693df8f5d6961ef6ea6e7ea3de4fd6380845bbcbe9909d234c00e06c41c2"
     },
     "professional-behavior": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "4f8392ab2774615640e146df0b0f02778e551ba8c1a21c80d68397fa2b28966a"
+      "computedHash": "01d7822c10bada8986ef878df91dc211ad55da0db3398bbd643e6805800c7e33"
     },
     "quality-assurance": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "7f3802fff967660fe2b6dfa7bf13f24e6e50172099423d158cb3ee12682adb32"
+      "computedHash": "5fc1d7f76ac846597a7c36b87a7671e0d25089c9bfb81ca18b870f7df6267062"
     },
     "react-component-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "971c313844df4b9746462defa4abaea2c25d3cc5e036c8ae7a90b64b1a53555a"
+      "computedHash": "0ef7da16b8ed0a2c1a09f81f0efb4b4c753d35a224ca7e32fedf1c799156aded"
     },
     "react-component-styling": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "dc2aee3053f9964d00a1e76ca3cff07ad57c12ea4b48c85b1f4ef9f34a6ebfb6"
+      "computedHash": "ae1781188dc7269349b25ec1a88d6b74dc81aac018c3ed0454b1189fbdd46d8d"
     },
     "sentry-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "31cdb02d740c8f07a638cb10ac513ded445b9dae7f5833c4d470070bdf55c51e"
+      "computedHash": "9ee7a19526071b93d0af836a2c5ace14f5eec0dacecb9c03bc467342361cae12"
     },
     "software-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "0f71b01c99b96fa89bb916508280b6883eb2283fb097b920388d98c629582a9e"
+      "computedHash": "6246a193497ddf66a23c03499540b1919bf21555f9aba929c17ada9e62124dc5"
     },
     "software-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "0fef530b05a2706b82158c1270ef82aa48002eeec39722d75d9da96698864133"
+      "computedHash": "fbedbca5ba1f9b1b8a211593b49926f899535be82f84127f3f9f588926e294af"
     },
     "tanstack-query-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "1d5db848c4ff33c94ca3e7a4598922c027163960c656c7e0aa127641d1ba1694"
+      "computedHash": "40ecca5aeb5d4c3be92a61ffe0cdb67cbdf59d19ebf26ca4a7068c685a1fdfce"
     },
     "technical-document-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "a6e369fedad14012f287444b5d4744cef9cd571314e5b598da0e3e9427af413b"
+      "computedHash": "d9d43cf22a67dbd686a97042b66f386b6c1c2b7db6b0698abe5f61179dd21fcd"
     },
     "unit-testing": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "4b83ac6e7d73cafd962dc9a2e046aed11901274dc5de6a5fe0cf5f16044487ef"
+      "computedHash": "815010e6960a844758d3d64258266fe09fae16980ac6ebc2be07a5374735415c"
     },
     "vitest-testing": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "8c46d73c8f3f1b6f2e8f937f854db1b1e8997ca26807fb14f7e1a28bd3fe2d40"
+      "computedHash": "21fbe3d2ef706ce230d887db969d4432d5295e74aac2284744eb29753e244807"
     },
     "wireframe-design": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "c49e5221488a0f5f666a449387f567c397ea59e51fead39476e28a6290dafa8f"
+      "computedHash": "02c766d1f9e6e64e401104f661266bc89e2350119c6f4ead3b35319f4253f16c"
     },
     "zod-schema": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "87cbd1add615d1fe343db4581c904ab8bc277f385ba38b4cdb121e41b84ee4d3"
+      "computedHash": "a1e0cc6f1b2925b54d501b733f80276f53cdee2c429ab04ef4288df0b56de0b0"
     }
   }
 }

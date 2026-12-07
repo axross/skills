@@ -8,15 +8,13 @@ Part of the research-grounded best-practices set for this skill (see the skill's
 
 The common failure mode is a wall of pretty, disconnected screens with no arrows and only the happy path drawn: it looks finished, hides every dead end, and defers the hard questions — what does the error say, where does Cancel go, what shows when the list is empty — to implementation, which is exactly where they are most expensive to answer.
 
-A single screen tells you what a moment looks like; a wireflow tells you whether the task actually completes, because navigation, feedback, and error handling live in the transitions between screens, not on any one canvas. So the unit of work is not the screen but the task: pick one concrete goal (log in, submit a photo, recover a password), then lay out every unique screen and every significant state that goal passes through, connected in reading order ([wireflows](https://www.nngroup.com/articles/wireflows/), [combining wireframes with user flows](https://slickplan.com/blog/wireflow)). The arrows carry the meaning, so each must originate from the exact clickable hotspot — the specific button, field, or row — that drives the transition, because complex screens have many actionable targets and an arrow from the whole frame is ambiguous.
+Pick one task such as resetting a password. Lay out its screens and significant states in reading order. Start each arrow at the button, field, or row that triggers the transition so a reviewer can distinguish actions on the same screen ([wireflows](https://www.nngroup.com/articles/wireflows/), [combining wireframes with user flows](https://slickplan.com/blog/wireflow)).
 
-Keep the nodes cheap. A response to an action does not need a whole new screen — draw only the region that changes (a modal, a validation message under a field, a swapped list state, an inline confirmation), which keeps the diagram legible and forces you to be precise about what the system says back ([a beginner's guide](https://balsamiq.com/blog/wireflows/)). Show that system response inline at the point of interaction rather than trusting the reader to imagine it. Then branch: for each decision point, draw where the alternative paths go — invalid input, empty results, network failure, the user tapping Back instead of Continue, permission denied. These edge and error paths are the whole reason to build a wireflow early, because they surface missing screens and undefined states while they are still free to fix ([tracing every affordance to a place](https://sep.com/blog/breadboarding-a-simple-way-to-prototype/)).
-
-Scope discipline matters as much as coverage. One wireflow equals one task; if a diagram sprouts three unrelated goals it has become a sitemap and stops being checkable ([wireframing](https://ixdf.org/literature/topics/wireframing)). Keep the fidelity low — boxes, labels, and arrows — so the artifact stays about flow and logic, not visual polish, and so teammates read it as a conversation piece rather than a spec.
+Draw the region that responds whenever that suffices: a modal, a validation message under a field, a swapped list, or an inline confirmation ([a beginner's guide](https://balsamiq.com/blog/wireflows/)). At each decision, follow the alternative to its destination as well ([tracing every affordance to a place](https://sep.com/blog/breadboarding-a-simple-way-to-prototype/)). Split unrelated goals into separate wireflows and keep the nodes at box-and-label fidelity ([wireframing](https://ixdf.org/literature/topics/wireframing)).
 
 **Good Example:**
 
-> A "reset password" wireflow: an arrow from the email field's Submit button leads to a "check your inbox" state, a second arrow from an unrecognized email leads to an inline "no account found" error on the same screen, and a third from an expired link leads to a "request a new link" screen — all three paths drawn, each arrow rooted on the exact control that triggers it.
+> On Address, the Submit button has two outgoing arrows. A solid arrow reaches Confirmation when validation succeeds. A dashed arrow from the same button reaches the inline address error when validation fails.
 
 **Bad Example:**
 
@@ -26,20 +24,19 @@ Scope discipline matters as much as coverage. One wireflow equals one task; if a
 
 - MUST scope each wireflow to one concrete task goal, splitting any diagram that spans unrelated goals into separate wireflows.
 - MUST root every transition arrow on the specific control that triggers it — a named button, field, or row — never on the whole frame.
-- MUST draw the alternative branch for each decision point — invalid input, empty results, network failure, permission denial, and Back — not only the success path.
+- MUST draw each decision's alternative paths with dashed arrows (the kit's `.flowarrow.alt`), including invalid input, empty results, network failure, permission denial, and Back where they occur.
+- SHOULD use a solid arrow for the primary path.
 - SHOULD render a system response as the single region that changes — a modal, inline error, or swapped list state — shown at the point of interaction rather than as a full new screen.
 
 ## Annotate intent as distinct, non-UI callouts
 
-The failure mode is real at both extremes: too few notes ship a wireframe that looks self-explanatory but hides a branch the engineer then guesses wrong, while too many bury the signal and turn the mockup into an unreadable thicket of red. So annotate selectively — restrict notes to what genuinely raises questions, meaning dynamic or conditional content, business logic and calculation rules, non-standard or unfamiliar patterns, edge and empty states, accessibility behavior such as keyboard order and screen-reader announcements, and the concrete outcome of every primary CTA. Skip anything a competent reader infers on sight; a labeled "Submit" button that navigates to an obvious next screen needs no callout.
+A reviewer can see the Submit button. A note earns its place when the reviewer must infer what happens next, such as an address check or the recovery from a failed submission. An obvious destination needs no further explanation.
 
-Annotations earn that space because a low-fidelity wireframe deliberately omits the very things a builder needs to get right: what happens on tap, where hidden logic branches, what an empty or error state looks like, and why a region is arranged the way it is. Keep that intent legible as a separate layer, never baked into the mockup where it could be mistaken for UI ([annotation guidelines](https://balsamiq.com/learn/annotations/), [a complete guide](https://decode.agency/article/wireframe-annotations/)). Render notes, numbered markers, and arrows in a single high-contrast color used nowhere else on the canvas — red is the industry-standard convention, though a distinct blue works if red would read as an error state — and reserve that color exclusively for the annotation layer so a reader can instantly separate "the thing" from "the note about the thing." Anchor callouts in the perimeter margins with leader arrows pointing inward, and number them so a distributed or asynchronous team can reference "note 3 on screen 2" without ambiguity; the numbers themselves must stand out in that same reserved color.
-
-Write annotations while you wireframe, not after ([how to use them](https://balsamiq.com/blog/wireframe-annotations/)). The act of documenting a screen forces you to think the interaction through, and capturing the rationale in the moment preserves the "why" that is otherwise lost by review time. Keep each note to the minimum words that carry the point — a scannable phrase, not a paragraph — and pitch it at what the reader must build or decide: state the expected behavior and, where it clarifies a choice, the user benefit behind it ([wireframing](https://ixdf.org/literature/topics/wireframe), [in practice](https://www.smashingmagazine.com/2016/11/wireframe-perfectionist-guide/)). A useful filter for whether a note earns its place is whether it does one of three jobs: show a flow, convey a thought, or indicate a removal. Distinguish visual technique by meaning where it helps — solid arrows for the primary flow, dashed for alternative or edge paths ([wireflows](https://www.nngroup.com/articles/wireflows/)) — so the annotation layer itself communicates structure at a glance.
+Use the perimeter for notes, with numbered markers and inward leaders in a color distinct from UI and error cues ([annotation guidelines](https://balsamiq.com/learn/annotations/), [a complete guide](https://decode.agency/article/wireframe-annotations/)). Write them as you draw, while the decision is fresh ([how to use them](https://balsamiq.com/blog/wireframe-annotations/)). State the expected behavior and include the user benefit when it explains a choice ([wireframing](https://ixdf.org/literature/topics/wireframe), [in practice](https://www.smashingmagazine.com/2016/11/wireframe-perfectionist-guide/)).
 
 **Good Example:**
 
-> A checkout screen with a numbered red marker in the right margin: "3 — On 'Place order', validate address async; on failure show inline error under the field, keep form data. Success → confirmation (screen 5)." A dashed red arrow traces the failure path back to the same screen.
+> On a checkout screen, marker 3 in the margin points to Place order. Its note reads “Check address on submit. On failure, keep entries and show the error below Postal code.” The wireflow carries the success arrow to Confirmation.
 
 **Bad Example:**
 
@@ -47,10 +44,10 @@ Write annotations while you wireframe, not after ([how to use them](https://bals
 
 **Guidelines:**
 
-- MUST render every annotation — notes, numbered markers, and leader arrows — in one high-contrast color reserved exclusively for the annotation layer and used nowhere else on the canvas.
+- MUST render every annotation — notes, numbered markers, and leader arrows — in one high-contrast color (the kit’s `--anno`) reserved exclusively for the annotation layer and used nowhere else on the canvas.
 - MUST anchor callouts in the perimeter margins with inward leader arrows and number them so a note is citable as "note 3 on screen 2".
 - MUST restrict notes to what raises questions — dynamic or conditional content, business logic, non-standard patterns, edge and empty states, accessibility behavior, and each primary CTA's outcome — and MUST NOT annotate elements a competent reader infers on sight.
-- SHOULD distinguish arrow style by meaning, using solid for the primary flow and dashed for alternative or edge paths, and keep each note to a scannable phrase stating the expected behavior.
+- MUST keep each note to a scannable phrase stating the expected behavior.
 
 ## Keep a consistent visual language and reuse components
 

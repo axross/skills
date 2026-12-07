@@ -34,8 +34,8 @@ export function trackEvent<Name extends keyof Events>(
 - MUST NOT expose a vendor type in a feature module's signature, so replacing the vendor never reaches a call site.
 - MUST give the wrapper a test double — a `__mocks__` companion or an injectable no-op — so no test reaches a real client.
 - SHOULD make the wrapper responsible for name and key normalisation, shared context, consent and environment gating, and failure isolation, rather than distributing those across call sites.
-- SHOULD keep initialization beside the wrapper and run it once from the entry module, so ordering is inspectable in one place.
-- SHOULD put a fan-out to a second sink — an event that is also a breadcrumb, or a log line that is also an event — inside the wrapper, so one call site cannot drift out of step with the other sink.
+- SHOULD keep initialization beside the wrapper and start it when the project’s consent and environment gates allow it.
+- SHOULD put a fan-out to a second sink — an event that is also a breadcrumb, or a log line that is also an event — inside the wrapper, applying the destination’s own collection contract, so one call site cannot drift out of step with the other sink.
 
 ## The Typed Event Schema
 

@@ -21,17 +21,16 @@ The script loader drops a `<script>` tag and enables autocapture for you. The np
 
 ## The Promise Interface
 
-Every asynchronous call exposes a promise, which is how you confirm an event actually reached Amplitude rather than merely being queued.
+In a debugging session, inspect the result of the original submission. A resolved promise can carry a failure code.
 
 ```typescript
 const result = await amplitude.track("Checkout Completed", props).promise;
-result.code; // HTTP status
-result.message; // response message
+console.debug(result.code, result.message);
 ```
 
 **Guidelines:**
 
-- SHOULD await the promise in a verification test or a debugging session to confirm delivery and read the status code.
+- SHOULD await the promise in a debugging session or manual release check to inspect the status code, then [verify the event in the project](./delivery-and-verification.md#tools-for-confirming-an-event-arrived).
 - MUST NOT await the tracking promise on a user-facing path; the point of the queue is that the user never waits for analytics.
 
 ## Cookies and Domains

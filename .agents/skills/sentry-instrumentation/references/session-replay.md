@@ -42,7 +42,7 @@ The two are independent, which means the cheap configuration is available: error
 
 **Guidelines:**
 
-- MUST keep error-linked capture at or near full rate even when session sampling is lowered; the failing session is the one worth having.
+- MUST permit buffering before enabling error-linked replay. When recording is excluded, leave the integration inactive even if session sampling is zero. For permitted recordings, choose each rate within the consent and quota limits.
 - SHOULD set session sampling low, or to zero, unless there is a specific product question that general recordings answer.
 - MUST account for replay in quota planning before enabling it broadly; replay payloads dwarf error events.
 - SHOULD record why each rate is what it is, so a later reader can tell a deliberate limit from an accident.
