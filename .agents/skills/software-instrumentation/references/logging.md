@@ -71,7 +71,7 @@ logger.info("Started fetching records.");
 // With context — an allowed operation name and timing
 logger.info({ operation: "read_record" }, "Started fetching record.");
 logger.info(
-  { operation: "read_record", duration: performance.now() - startedAt },
+  { operation: "read_record", durationMs: performance.now() - startedAt },
   "Completed fetching record.",
 );
 ```
@@ -79,7 +79,7 @@ logger.info(
 **Guidelines:**
 
 - SHOULD attach permitted identifiers as structured fields. Raw URLs, filenames and record IDs can reveal private content.
-- SHOULD include timing (`duration`) on "completed" lines for operations where latency matters.
+- SHOULD include elapsed time on completion logs when latency matters. Follow the project's established field name and unit. When the project has no timing convention, use `durationMs` for milliseconds.
 - MUST exclude sensitive user data, including passwords, tokens and PII. Allow only fields and values authorized for the local sink and gate each forwarding transport under its own contract (see [error-tracking.md](./error-tracking.md)).
 - SHOULD match the argument order your logger expects (some take `(context, message)`, others `(message, context)`); keep it consistent project-wide.
 
@@ -97,7 +97,7 @@ A consistent past-tense / gerund phrasing makes a log stream scannable — you c
 // CORRECT — bracket the operation
 logger.info("Started fetching external metadata.");
 // ... operation ...
-logger.info({ duration }, "Completed fetching external metadata.");
+logger.info({ durationMs }, "Completed fetching external metadata.");
 
 // CORRECT — warn on a recoverable skip
 logger.warn({ reason: "record_invalid" }, "Skipped an invalid stored record.");
