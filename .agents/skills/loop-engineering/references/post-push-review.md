@@ -45,6 +45,7 @@ For example, a reviewer whose checkout holds only the base revision reports the 
 - MUST NOT hold the gate on a reported item outside required review scope, such as tests the reviewer could not run on the delivered material; execution-dependent verification stays with required checks.
 - MUST treat a reported unchecked item of required material the route could reach, judged under the material-access qualification in [review-workflow.md](./review-workflow.md#post-push-review-route), as unchecked required scope, and re-request review once for that item.
   - Make the re-request within the round cap and the existing request grant; it is a review round and counts toward the cap.
+  - Apply the [Post-Push Review Route](./review-workflow.md#post-push-review-route) when re-requesting review. Naming the unchecked files in a fixed-prompt trigger comment establishes neither their assignment to the reviewer nor their coverage.
   - If the same item is reported again, stop re-requesting and report it as a blocker through the route-unavailable and human-decision path in [review-workflow.md](./review-workflow.md#select-each-checkpoints-route), without spending the remaining rounds.
   - Never substitute the route.
 - MUST treat unreachable required material as unchecked required scope unless a route exclusion covers it; cite the exclusion's default-branch locator, because an exclusion that exists only in the change's own edit does not count.
