@@ -83,16 +83,32 @@ A fixed sleep is the primary source of e2e flakiness: too short and the test rac
 
 **Example — a hydration gate and a polled computed style, both sleep-free:**
 
+The status marker starts at opacity 1. The animation fades it to 0, and `forwards` keeps it there so even a late poll can observe the result. If the fade never runs, opacity stays at 1 and the poll times out.
+
+```css
+[data-testid="status-code"]::before {
+  content: "•";
+  opacity: 1;
+  animation: fade-out 300ms forwards;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+```
+
 ```ts
 // Gate on an observable signal the app flips once ready, not on a delay.
 await expect(grid).toHaveAttribute("data-virtualized", "true");
 
-// Re-sample a value no native assertion covers, until it settles.
+const statusCode = grid.getByTestId("status-code");
 await expect
   .poll(() =>
-    statusCode.evaluate((el) => getComputedStyle(el, "::before").animationName),
+    statusCode.evaluate((el) => getComputedStyle(el, "::before").opacity),
   )
-  .toBe("none");
+  .toBe("0");
 ```
 
 ## Setup and Cleanup Hooks
