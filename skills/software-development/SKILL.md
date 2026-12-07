@@ -28,7 +28,7 @@ See [independent-operations.md](./references/independent-operations.md) for:
 
 See [code-quality.md](./references/code-quality.md) for:
 
-- running the format → lint → fix → re-lint loop after any change
+- running format and lint after a change and repeating both checks after a lint fix
 - language compliance and import hygiene
 
 ## Comments
