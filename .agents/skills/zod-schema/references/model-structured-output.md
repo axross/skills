@@ -51,15 +51,17 @@ import { z } from "zod";
 
 const Priority = z.enum(["low", "high"]);
 const Ticket = z.strictObject({
-  title: z.string().describe("Summarize the reported issue in one line."),
-  priority: Priority.optional().describe(
-    "Omit when the report gives no priority.",
-  ),
+  title: z
+    .string()
+    .meta({ description: "Summarize the reported issue in one line." }),
+  priority: Priority.optional().meta({
+    description: "Omit when the report gives no priority.",
+  }),
 });
 const WireTicket = Ticket.extend({
-  priority: Priority.nullable().describe(
-    "Use null when the report gives no priority.",
-  ),
+  priority: Priority.nullable().meta({
+    description: "Use null when the report gives no priority.",
+  }),
 });
 
 z.toJSONSchema(Ticket).required; // ["title"]
