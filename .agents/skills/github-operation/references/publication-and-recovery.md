@@ -119,13 +119,12 @@ Suppose the issue history confirms the driver's premature closure, the final sli
 
 ### Correct a Verified Body Difference
 
-An issue, pull request or comment with unexpected stored text can still be the object the write created. Its identity and subsequent edits determine where a correction can go.
+If the original write is uncertain, use the lookup procedure above. Once a faithful read confirms a difference on the original object, its current state determines whether a correction is still needed.
 
 **Guidelines:**
 
-- MUST locate the original write under the recovery rules above. Keep an uncertain create or comment publication outcome unknown while lookup is inconclusive, without creating a duplicate.
 - MUST check that the grant covers the corrective operation on the original target. Preserve append-only history where required, using a follow-up on that target only when its publication is authorized.
-- MUST re-read the current field faithfully before an edit, reconcile intervening changes and preserve unrelated content. If the intended text is already present, record that result and skip the write.
+- MUST re-read the current field faithfully and inspect relevant follow-ups before editing or posting a correction. Reconcile intervening changes, preserve unrelated content and skip publication if an edit or follow-up has already resolved the discrepancy.
 - MUST fit any correction within the remaining host and applicable change-loop recovery limits. Do not repeat the identical write that produced the difference. Verify the correction through a [separate read](./body-integrity.md#obtain-and-compare-stored-bytes).
 - MUST stop recovery and report the remaining difference or missing evidence when the budget is exhausted, the corrected text shows further unexplained drift, or the outcome remains uncertain.
 
