@@ -115,7 +115,18 @@ const styles = StyleSheet.create({
 });
 ```
 
-While hidden, the root resolves to `"none"` whatever the caller passes through either channel. The guard entry is the `hidden && styles.hiddenGuard` entry. While shown, it contributes no `pointerEvents` key, so the root resolves to the caller's style key when set, else the caller's prop when set, else no value; a caller's `"none"` is honoured through either channel unless the caller sets the other channel to a different value, and then the style key wins. The guard entry is the only entry after the consumer's `style`. The component destructures the caller's `pointerEvents` prop and folds it into the array instead of forwarding it with `{...props}`, and emits the prop entry only when the prop is set. The cited React Native pages do not define how an entry carrying an `undefined` value flattens against an earlier entry, so the component never emits one and the guidance relies on no such behaviour. A channel counts as unset when its key or prop is absent; the cited pages do not say how an explicit `undefined` value in the caller's `style` flattens, so the guidance does not rely on it either.
+Only the hidden guard follows the caller's style. The table shows the `pointerEvents` key that the static style array supplies to the root `View`.
+
+| Pane   | Caller prop   | Caller style key | Root style key |
+| ------ | ------------- | ---------------- | -------------- |
+| Hidden | Any or absent | Any or absent    | `"none"`       |
+| Shown  | `"none"`      | `"auto"`         | `"auto"`       |
+| Shown  | `"none"`      | Absent           | `"none"`       |
+| Shown  | Absent        | Absent           | No key         |
+
+When shown, the caller's style value wins if both channels supply a value. The prop supplies the fallback when the style key is absent. If both are absent, React Native applies its platform default of `"auto"`. [React Native 0.88 View defaults](https://github.com/facebook/react-native/blob/v0.88.0/packages/react-native/ReactCommon/react/renderer/components/view/BaseViewProps.h) and [pointer event modes](https://github.com/facebook/react-native/blob/v0.88.0/packages/react-native/ReactCommon/react/renderer/components/view/primitives.h).
+
+`Pane` skips the prop entry when the prop is `undefined`. “Absent” in the style column means the caller omitted the key. The React Native docs leave open how an explicit `pointerEvents: undefined` in the caller's style combines with an earlier entry.
 
 React Native 0.88 documents `none` as ["The View is never the target of touch events"](https://reactnative.dev/docs/view#pointerevents), and `box-none` as "never the target of touch events but its subviews can be". Against that contrast `none` implies that descendants cannot be touched either, but the documentation does not say so; the guard promises only that the root is never a touch target. The same documentation lists `pointerEvents` both as a [View prop](https://reactnative.dev/docs/view#pointerevents) and as a [View style prop](https://reactnative.dev/docs/view-style-props#pointerevents) and defines no precedence between the two, so placing the prop entry before the consumer's `style` is the component's own choice. For the same reason, setting the prop after the spread, as [the spread-order rule](./props.md#spread-order-and-override-capability) advises for a prop that must not be overridable, is not enough here. Destructuring `pointerEvents` out of the rest object leaves nothing spread to override the guard entry, which meets that rule's intent.
 
