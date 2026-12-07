@@ -54,7 +54,7 @@
     "github-actions-workflow-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "87b187fd8e9822a0feffa10909341e208c7f49f8bf7d6b9cce8ea3c6c235bb2e"
+      "computedHash": "d6dddae7121c3e5a54145c6ed9b99041ea830d1be4775037ba4fe1f035a37d62"
     },
     "github-operation": {
       "source": "./skills",

@@ -1,6 +1,6 @@
 ---
 name: github-actions-workflow-authoring
-description: Authoring or reviewing a GitHub Actions workflow when an event stops triggering CI, a job unexpectedly skips, or a step receives the wrong input or token scope. Trace execution from event filters through job conditions and dependencies to step inputs, outputs and observable effects. Shell script authoring owns interpreter behavior inside a step. Application security and code maintainability cover shared concerns. The project selects runner trust policy, linter versions and verification commands.
+description: Authoring or reviewing a GitHub Actions workflow when an event stops triggering CI, a job unexpectedly skips, or a step receives the wrong input or token scope. Shell script authoring owns interpreter behavior inside a step. Application security and code maintainability cover shared concerns. The project selects runner trust policy, linter versions and verification commands. Trace execution from event filters through job conditions and dependencies to step inputs, outputs and observable effects.
 user-invocable: false
 ---
 
@@ -19,7 +19,7 @@ A path filter can prevent the entire workflow from starting. A job condition can
 - MUST identify the event, activity type, ref, and changed paths that make a difference to the trigger. For a changed filter, trace both a matching event and one it excludes.
 - MUST follow the admitted event through job dependencies, job and step conditions, and the action or command that produces the result. Identify which downstream checks, outputs, artifacts, or side effects each path produces or skips.
 - MUST trace values used by a changed step from their source through expression evaluation into action inputs, environment variables, or command arguments. Check the receiving interface and what happens if an upstream producer skips or fails.
-- MUST establish the effective token permissions for each affected operation from the event, project settings, and workflow and job declarations. Match each operation to its required access under the project's runner trust policy.
+- MUST identify which credential each affected operation uses. For `GITHUB_TOKEN`, trace permissions through the project settings, event, and workflow and job declarations. For a separately supplied credential, check its issuer-defined grants and target resources, or record which grants are unknown. Compare that access with what the operation requires under the project's runner trust policy.
 - SHOULD use the project's configured linter version and documented checks. Choose evidence that distinguishes the changed paths, such as a run's event and ref, job conclusions, step log, and resulting artifact. A reviewer compares that evidence with the predicted effects and identifies cases covered only by inspection.
 
 When a change crosses a trust boundary, consult application security guidance if available and inspect the affected data source and privileges. For duplicated job logic, consult code maintainability guidance if available and compare the repeated conditions and their consumers.
