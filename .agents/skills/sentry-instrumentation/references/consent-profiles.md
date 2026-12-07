@@ -1,10 +1,10 @@
 # Worked Consent Profiles
 
-Apply these examples when translating a project's collection contract into Sentry behavior. Both projects require opt-in. They differ in what a grant permits. The fields below describe the serialized result, including enrichment after application hooks. Check the installed SDK and native dependencies before relying on any switch. [Sentry envelope specification](https://develop.sentry.dev/sdk/data-model/envelopes/), [JavaScript 10.69.0 envelope creation](https://github.com/getsentry/sentry-javascript/blob/10.69.0/packages/core/src/utils/envelope.ts), [React Native 8.20.0 native options](https://github.com/getsentry/sentry-react-native/blob/8.20.0/packages/core/src/js/options.ts).
+Apply these examples when translating a project's collection contract into Sentry behavior. Both projects require opt-in. They differ in what a grant permits. The fields below describe the serialized result, including enrichment after application hooks. [Sentry envelope specification](https://develop.sentry.dev/sdk/data-model/envelopes/), [JavaScript 10.69.0 envelope creation](https://github.com/getsentry/sentry-javascript/blob/10.69.0/packages/core/src/utils/envelope.ts), [React Native 8.20.0 native options](https://github.com/getsentry/sentry-react-native/blob/8.20.0/packages/core/src/js/options.ts).
 
 ## Consent at Startup and Withdrawal
 
-Both projects store the decision separately from telemetry. On migration they discard legacy or unclassified Sentry caches before any sender, including a native worker, may start. A grant has a local generation so an old retry cannot send under a later grant. Each sender checks the current decision and generation before starting a send.
+Check the installed SDK and native dependencies before relying on any switch. Both projects store the decision separately from telemetry. On migration they discard legacy or unclassified Sentry caches before any sender, including a native worker, may start. A grant has a local generation so an old retry cannot send under a later grant. Each sender checks the current decision and generation before starting a send.
 
 | State or transition                     | Strict JavaScript reporting                                                                                              | Broader Android reporting                                                                                                                                                                                                                                   |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -22,6 +22,8 @@ In both examples, serialize changes to consent with capture, retry and dispatch.
 - MUST repeat the [consumer verification procedure](./verification.md) for affected JavaScript and native paths after upgrading either SDK.
 
 ## Strict Profile — Count One JavaScript Failure
+
+Apply the [shared startup and withdrawal rules](#consent-at-startup-and-withdrawal) for strict JavaScript reporting before enabling this sender.
 
 The app answers “how often does loading the saved draft fail validation?” Only its own typed `DraftSchemaError` caught by the draft reader maps to `draft_schema_invalid`. The reporter accepts the identifier after consent. It never receives the thrown object, an arbitrary message, a component stack or a caller-supplied context object. Other failures still follow the app's normal recovery path.
 
@@ -42,6 +44,8 @@ The native SDK and native transport stay off on every launch. In React Native 8.
 - MUST map the permitted class at its owning call site and construct the event from allowed constants. Reject unknown types, keys, extra items and unexpected values at the last controllable send boundary.
 
 ## Broader Profile — Diagnose Draft Failures and Screen Latency
+
+Apply the [shared startup and withdrawal rules](#consent-at-startup-and-withdrawal) for broader Android reporting, including when a worker may recover a cached report and when it must discard it.
 
 An Android app also wants to identify which release produced a native failure and whether opening the draft screen is slow. Its JS failure maps to `draft_schema_invalid`. On Android, the only reportable native failure is an uncaught app-owned Java `DraftStorageException`, mapped to `draft_storage_failed`. Other JS exceptions, Java exceptions, NDK crashes, ANRs and OS terminations are excluded. Classify and sanitize before writing any report to the queue. If the native crash path writes an unrestricted dump first, leave that path off.
 
