@@ -115,7 +115,7 @@ See [function-mocks.md](./references/function-mocks.md) for:
 
 - a spy seeing only calls made after it is installed, so import-time work is invisible to it
 - `mockClear` keeping the implementation, `mockReset` restoring the original, `mockRestore` restoring the descriptor
-- `clearAllMocks`/`resetAllMocks`/`restoreAllMocks` not reaching automocked modules at all
+- clearing or resetting automocked functions, and how `restoreAllMocks` restores spied properties
 - `mockThrow`/`mockThrowOnce`, `withImplementation`, and the `Once` variants for a call sequence
 - `invocationCallOrder` starting at 1 in v4, and preferring the mock matchers over reading `mock.calls`
 - `vi.defineHelper` so a shared assertion helper reports the caller's line
