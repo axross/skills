@@ -36,8 +36,9 @@ describe("findRecordById()", () => {
 - MUST NOT mock the module under test or its internal helper imports to force a branch.
 - SHOULD choose inputs that naturally reach the branch or failure mode a caller cares about.
 - SHOULD assert call options only when the downstream call shape is part of the behavior, such as access flags, a selected collection or table, requested fields, or a preserved status value.
-- SHOULD assert stable error contracts, not every word of a third-party formatter unless the exact text is part of this project's API.
 - SHOULD keep the events that reproduce one lifecycle fault in a single scenario. For example, fail the first send, then retry and assert that the outgoing retry carries the original message. Splitting those events would lose the history that exposes a discarded draft.
+
+For error assertions, follow [Stable Error Contracts](./assertions-snapshots-and-side-effects.md#stable-error-contracts).
 
 ## Exact Values at a Public Boundary
 
