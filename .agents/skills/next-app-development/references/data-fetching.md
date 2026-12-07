@@ -47,14 +47,16 @@ export async function getPublishedArticle(
 
 ## Removing Waterfalls
 
-Two sequential awaits that do not depend on each other cost the sum of their latencies for no reason.
+**Sequential reads.** The related-articles query starts after the article query finishes.
 
 ```tsx
-// Waterfall: the second query waits for the first.
 const article = await getArticle(slug);
 const related = await getRelatedArticles(slug);
+```
 
-// Parallel: both start immediately.
+**Parallel reads.** Use `Promise.all` only when neither read needs the other's result. Here both queries take `slug`, so they can start together. The results are assigned in input order, even if the related articles arrive first.
+
+```tsx
 const [article, related] = await Promise.all([
   getArticle(slug),
   getRelatedArticles(slug),
