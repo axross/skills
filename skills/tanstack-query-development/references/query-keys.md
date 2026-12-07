@@ -16,13 +16,37 @@ A key is an array, hashed deterministically. Object property order inside a key 
 ["todos", page, status];
 ```
 
-Everything in a key must survive `JSON.stringify`. A `Date`, `Map`, or class instance in a key hashes unreliably and silently splits or merges entries.
+The default hash uses JSON serialization. A valid `Date` serializes to its ISO string, so these keys share a cache entry:
+
+```ts
+const iso = "2026-01-01T00:00:00.000Z";
+JSON.stringify(["items", new Date(iso)]); // '["items","2026-01-01T00:00:00.000Z"]'
+JSON.stringify(["items", iso]); // '["items","2026-01-01T00:00:00.000Z"]'
+```
+
+Use `date.toISOString()` when the instant identifies the data. If the query can also look up arbitrary text, distinguish the two lookups with keys such as `["items", "instant", iso]` and `["items", "text", iso]`.
+
+A plain `Map` stores its entries outside its enumerable object properties. Its entries disappear during serialization:
+
+```ts
+const open = new Map([["state", "open"]]);
+const closed = new Map([["state", "closed"]]);
+JSON.stringify(["items", open]); // '["items",{}]'
+JSON.stringify(["items", closed]); // '["items",{}]'
+```
+
+For unordered `Map<string, string>` filters, sort the entry pairs by key and serialize the pairs to a single string. Equal filters then share a key regardless of insertion order, and changing a value changes the key. If entry order affects the result, serialize the pairs in their original order.
+
+```ts
+const entries = [...open].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+const queryKey = ["items", { filters: JSON.stringify(entries) }];
+```
 
 **Guidelines:**
 
 - MUST make every key an array at the top level, containing only JSON-serializable values.
 - MUST treat array position as significant and object property order as insignificant when reasoning about whether two keys match.
-- MUST NOT put a non-serializable value — a `Date`, `Map`, `Set`, or class instance — in a key; convert it to a primitive first.
+- MUST convert domain values such as `Date`, `Map`, `Set`, and class instances to primitives that preserve the distinctions the query uses.
 
 ## The Tenancy Root
 
@@ -129,4 +153,4 @@ declare module "@tanstack/react-query" {
 - A hand-written key array at a call site instead of the factory's — **Major**; it silently stops matching when the factory changes.
 - A list key carrying the identifier of the item it lists — **Major**; the list and the item share one entry.
 - Filters spread across positional segments rather than a trailing object — **Minor**.
-- A non-serializable value in a key — **Major**; hashing is unreliable.
+- A raw domain value or a key encoding that loses a query-relevant distinction — **Major**; different reads can share one cache entry.
