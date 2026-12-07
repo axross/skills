@@ -4,18 +4,18 @@ Apply this reference when enabling tracing, choosing a sample rate, connecting a
 
 Verified against `@sentry/react` and `@sentry/nextjs` 10.69.0 and `@sentry/react-native` 8.20.0, checked against [Sentry's tracing documentation](https://docs.sentry.io/platforms/javascript/guides/react/tracing/) on **2026-08-02**.
 
-## Sampling Is a Cost Decision
+## Selecting and Sampling Traces
 
 `tracesSampleRate` is a flat proportion; `tracesSampler` is a function receiving the sampling context and returning a rate, so different routes can be sampled differently.
 
-There is no correct default. Full sampling is entirely reasonable for a low-traffic application and ruinous for a hot endpoint, and the right value depends on traffic and quota rather than on principle. What is not reasonable is a rate nobody chose — an inherited `1.0` on a service that has since grown, or a rate lowered incidentally during unrelated work, which makes a project look healthy when it has actually gone blind.
+Choose a rate only after the project permits tracing. Full sampling is entirely reasonable for a low-traffic application and ruinous for a hot endpoint, and the right value depends on traffic and quota rather than on principle. What is not reasonable is a rate nobody chose — an inherited `1.0` on a service that has since grown, or a rate lowered incidentally during unrelated work, which makes a project look healthy when it has actually gone blind.
 
 **Guidelines:**
 
-- MUST set the sample rate explicitly, with a comment stating the reasoning — traffic level, quota, or a specific noisy path.
+- MUST configure sampling for permitted traces and record the reason for the rate. When tracing is excluded, disable the instrumentation that creates spans and transactions.
 - MUST NOT change a sample rate as an incidental side effect of unrelated work; a quieter project reads as healthier and is not.
 - SHOULD use a sampler function once any single route needs a different rate from the rest, rather than lowering the flat rate for everything.
-- SHOULD keep tracing enabled at some rate rather than off entirely; a trace that was never sampled cannot be reconstructed after an incident.
+- MUST distinguish disabling tracing from sampling zero events. On [JavaScript SDK 10.69.0](https://github.com/getsentry/sentry-javascript/blob/10.69.0/packages/core/src/types/options.ts), setting either sampling option enables tracing, including a rate of zero. Check the installed SDK and each framework integration.
 
 ## Propagation Across Boundaries
 
@@ -29,8 +29,8 @@ Widening the list on the web is therefore a two-sided change: the receiving serv
 
 - MUST confirm the receiving service accepts Sentry's trace headers before adding its origin to the propagation targets on the web.
 - MUST NOT widen propagation to a third-party API you do not control; the headers leak trace identifiers and may break the request.
-- SHOULD keep the mobile default rather than narrowing it without cause; the CORS constraint that motivates the web default does not apply.
-- SHOULD enable the standards-based trace header alongside Sentry's own where a receiving service expects it.
+- MUST restrict propagation to destinations approved for trace headers, including on mobile. If none are approved, disable automatic and manual injection. Exercise ordinary API requests and inspect outgoing headers even when no transaction is sent.
+- MUST check `sentry-trace`, Sentry entries in `baggage`, and any enabled `traceparent` injection against the header policy. Preserve unrelated application headers.
 
 ## Custom Spans
 

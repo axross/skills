@@ -35,18 +35,36 @@ The choice is usually already made: a project that virtualizes anywhere has paid
 
 Mobile native inverts the web default: the platform ships virtualized list components, so the decision is which container to render into, not whether to add a dependency.
 
-| The content is…                                                 | Render it in                 |
-| --------------------------------------------------------------- | ---------------------------- |
-| bounded by the design — a settings screen, a form, a fixed menu | a scroll container           |
-| data-driven and unbounded                                       | a flat virtualized list      |
-| data-driven and grouped under headings                          | a sectioned virtualized list |
+| The content is…                                                 | Render it in                                               |
+| --------------------------------------------------------------- | ---------------------------------------------------------- |
+| bounded by the design — a settings screen, a form, a fixed menu | a scroll container                                         |
+| data-driven and unbounded                                       | a flat virtualized list                                    |
+| data-driven and grouped under headings                          | a sectioned list, or typed rows under the conditions below |
 
 **Guidelines:**
 
 - MUST render data-driven, unbounded content in a virtualized list rather than mapping it inside a scroll container.
 - MUST render design-bounded content in a plain scroll container; a virtualized list for a five-row settings group adds recycling machinery for nothing.
-- MUST use a sectioned list when rows group under headings, rather than flattening groups into one list and faking headers as rows.
+- SHOULD prefer the selected virtualizer's section API when it supports the group's layout and behavior.
+- MAY use typed header and item rows when the selected virtualizer lacks a suitable section API and all of the following hold:
+  - Each item retains its group association.
+  - Header and item keys stay stable when rows are reordered.
+  - Screen readers recognize each header as a heading and encounter it before its items.
+  - Headers stick or scroll with their items as the design requires.
+  - The virtualizer can recycle each item independently.
 - SHOULD derive section grouping inside the list component and memoize it, so a re-render does not rebuild the section array.
+
+**Example — typed rows in a contacts list**
+
+> A contacts list can emit a header row keyed `header:team-7`, then one item row per contact, each carrying its team ID and keyed by its stable contact ID (such as `item:contact-42`). Expose the team name with the platform's accessibility heading role. In screen-reader order, the last contact in one team is followed by the next team's heading and then its first contact. If the design pins team names, pin only the current header until the next team's header replaces it. Otherwise, let it scroll with the contacts.
+
+**Counterexamples**
+
+> A bold team name rendered as ordinary text looks like a header, but a screen reader's heading navigation skips it.
+
+> Putting every contact in a team inside one virtualized cell also loses per-contact recycling: the whole team mounts as a unit.
+
+Measure scrolling or rendering on representative group sizes before claiming either list representation is faster.
 
 ### Choosing a Mobile List Component
 

@@ -57,7 +57,7 @@ A check sent to a human is reported as a skipped check with its residual risk, u
 
 #### Leaving the Target as Found
 
-A simulator, emulator or attached device is shared by every session on the machine, and builds of one app commonly share an app id across checkouts. An exercise that leaves a device-wide setting changed, or a build installed, hands the next session a state it did not choose. When an exercise turned the network off and the check then failed, the network is still turned back on before the target is released.
+A simulator, emulator or attached device is shared by every session on the machine, and builds of one app commonly share an app id across checkouts. An exercise that leaves a device-wide setting changed, or a build installed, hands the next session a state it did not choose. If a network check starts with one connection enabled and another disabled, turn off only the enabled one. Even if the check fails, restore that connection and verify both settings against their starting values.
 
 Coordinating who may change a target at all — claiming it before a change and what to do when another session holds it — belongs to the project's change-loop writing-coordination practices where present, and is not restated here. Uninstalling discards the app's data, such as a sign-in or a local database; what that costs is the project's call.
 
@@ -140,9 +140,9 @@ Static inspection, web rendering, a simulator or emulator exercise and a physica
 
 - MUST identify the material revision, inspected obligation and scope, platform, check route, independent expected result, observed stage and actual result needed to interpret each claim, using existing permitted evidence destinations rather than a new schema.
 - MUST recheck affected claims after relevant integration changes; evidence for an earlier contribution is not current merely because that contribution was accepted.
-- MUST distinguish the four tiers — static inspection, web rendering, simulator or emulator exercise, physical-device exercise — and external-review completion; none establishes an unobserved property or platform by implication.
+- MUST distinguish the four tiers — static inspection, web rendering, simulator or emulator exercise, physical-device exercise — and the completion of post-push review (review of the opened pull request by someone other than the author); none establishes an unobserved property or platform by implication.
 
-When evidence sufficiency is in question, consult the project's verification-evidence assessment practices where present. Without that optional owner, retain these claim limits rather than invent a QA gate. When preparing fresh review input or assessing posted completion, consult the project's review and change-loop practices where present; contributor observations do not replace original material and requirements with an author verdict map, or require external reviewers to enumerate successful skill loads or checks.
+When evidence sufficiency is in question, consult the project's verification-evidence assessment practices where present. Without that optional owner, retain these claim limits rather than invent a QA gate. When preparing fresh review input or assessing posted completion, consult the project's review and change-loop practices where present; contributor observations do not replace original material and requirements with an author verdict map, or require post-push reviewers to enumerate successful skill loads or checks.
 
 ## Contrasting Checks
 

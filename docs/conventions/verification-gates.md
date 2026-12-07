@@ -1,11 +1,19 @@
+---
+type: Convention
+title: Verification Gates
+description: Criteria for merge gates, advisory reports and scheduled audits and where each is enforced.
+---
+
 # Verification Gates
 
-A check on this repository is exactly one of three things: a **merge gate**
-that blocks a pull request, a **reporting tool** that never blocks anything, or
-a **scheduled audit** that can fail but runs only against already-merged text.
+Apart from one advisory check, a check on this repository is exactly one of
+three things: a **merge gate** that blocks a pull request, a **reporting tool**
+that never blocks anything, or a **scheduled audit** that can fail but runs only
+against already-merged text.
 `docs/glossary.md` defines all three; this document states which is which here,
 why the boundary sits where it does, and the traps a change to any of them can
-fall into.
+fall into. One check sits outside the three, and
+[The Review-Workflow Check](#the-review-workflow-check) says why.
 
 ## The Enforced-Gate Set Lives in Four Places
 
@@ -24,6 +32,14 @@ that a change did.
 `vitest.config.mjs` is part of the same fragility one level down: every gate
 folded inside `npm test` runs through it, so a small mismatch there breaks the
 verification gate outright rather than one test file.
+
+The `skill-markdownlint` gate in the suite declares `skills` and
+`.agents/skills` as separate collections, with corpus measurements and
+the repository's standard rules. A passing run accounts for the checked paths
+and collection membership of each root. The full-tree installed-copy comparison
+and the offline link check across repository Markdown run separately.
+For the legacy-to-current ownership map and the behavior differences
+verified at cutover, see [Skill Validator Migration](../operations/skill-validator-migration.md).
 
 Cold merge-check jobs MUST prepare dependencies with `npm ci`, as the
 evaluation aggregation job already does. A manifest/lockfile mismatch fails
@@ -93,7 +109,7 @@ never by default — each of the four below states its own.
 
 ## The Three Reporting Tools
 
-This repository ships the <!-- count:first-reporting-tool-ordinal -->fourteenth<!-- /count -->, the <!-- count:second-reporting-tool-ordinal -->fifteenth<!-- /count -->, and the <!-- count:third-reporting-tool-ordinal -->sixteenth<!-- /count --> scripts that report instead of judging. None belongs to a gate, an npm script, or a
+This repository ships the <!-- count:first-reporting-tool-ordinal -->twelfth<!-- /count -->, the <!-- count:second-reporting-tool-ordinal -->thirteenth<!-- /count -->, and the <!-- count:third-reporting-tool-ordinal -->fourteenth<!-- /count --> scripts that report instead of judging. None belongs to a gate, an npm script, or a
 hook, and `tests/repository/reporting-tools.test.mjs` keeps all three out of
 the enforced set on purpose, so wiring any of them into a gate has to be a
 deliberate act that breaks a test first.
@@ -110,16 +126,12 @@ node scripts/report-obligation-burden.mjs --mandated
 node scripts/report-obligation-burden.mjs --help
 ```
 
-Pass skills by path, by name, or via `--mandated` for the set `CLAUDE.md`
-requires — reported in the **three cumulative tiers** its Response Approach
-actually scopes that set to, because only one of the three skills applies to
-every session: `professional-behavior` always, `software-development` once a
-task touches the project, and `loop-engineering` once it changes something.
-The first tier is what a question-answering session carries and the last is
-what a change-delivering one does; reading the last as the always-on cost
-overstates it several times over. It reads the obligation definition from the
-same module `check-skill-body.mjs` does, so the reporting tools never disagree
-about what a rule is.
+Pass skills by path, by name, or via `--mandated` for the three cumulative
+tiers of a human-facing driver under the project entry in `AGENTS.md`:
+Professional Behavior, then Software Development for project work and Loop
+Engineering for changes. A delegated assignment has its own applicable set;
+use explicit names to measure that set. The burden and duplication reports both read guideline obligations
+through [guidelines.mjs](../../skills/agent-skill-authoring/scripts/guidelines.mjs).
 
 It defines **no threshold** and never fails: it exits 0 on every valid
 invocation however large the numbers. There is no evidence for a defensible
@@ -128,56 +140,23 @@ either a rule people route around or a warning people stop reading.
 
 ### Skill evaluation, as a reporting tool
 
-`tools/evaluation`'s one instrument — `probe.mjs`, `evaluate.mjs`, and
-`derive.mjs` — answers "does holding a skill change what the agent does,
-and does the agent reach for it unprompted?" — the checks here that measure
-a skill outcome rather than a textual property. It cannot gate for three
-independent reasons: it is non-deterministic, it costs real money per
-probe, and a reasoning factor's judge needs a credential this repository
-does not hand to a fork's pull request.
+[Skill Evaluation](../specs/skill-evaluation.md) measures how a skill changes
+what an agent does in a project and whether the agent reaches for the skill.
+The results are advisory. Probe outcomes vary between runs, each live probe
+costs money, and reasoning judgments need a credential unavailable to a
+fork's pull request. These properties rule out running live measurements as
+a merge gate. The instrument's own deterministic checks still run in the test
+suite.
 
-**A probe works inside a real project, which is the whole point.** Each
-scenario declares a mock project and a task stated in the words of whoever
-has the problem — no path, no library, no vendor — so the model has to open
-the workspace to route and to work, exactly as it would for a real request.
-`probe.mjs` materializes that project as a real Git repository, installs
-the condition's skills into it, and runs the model with the tools it needs
-to open that workspace and change it, because one probe's transcript,
-workspace diff, and skill invocations are what all three evaluation phases
-are judged from afterward. Two things bound a probe. Its declared turn cap
-— <!-- count:probe-turn-cap -->100<!-- /count --> assistant events by
-default, which is not the turn count a probe's own record stores — was put
-there as a runaway guard rather than as a budget control, and the one
-measurement that has tested that premise did not bear it out: each of the
-three probes it truncated had finished editing the files its task was about
-early and spent the rest of its budget trying to look at the result, against a
-real fault in the workspace — a dev server whose proxy did not serve the route
-the frontend asked for. The repetition in those stretches was retry with
-variation, not a probe grinding on a check that had already passed. **A probe
-the cap truncates is therefore read as an unfinished measurement rather than
-as a runaway**: its stored remains under-describe what it did, and scaffolding
-it never reached the point of reverting is not evidence about the skill under
-test. What the cap should be, and whether a turn count is the right thing to
-stop on at all, stay open questions that reading does not prejudge.
-And a denied tool set keeps a probe's effect attributable to the skill
-under test; what that set denies, and what every probe records about the
-surface the CLI actually gave it, are in [Evaluation
-Dispatch](../operations/evaluation-dispatch.md) rather than restated here,
-so the two cannot drift apart. There is one probe shape, not the two the
-deleted instrument used, and nothing here evaluates a pull request's own
-changed text.
-
-**Spending is bound by refusal rather than by exhaustion, and a refusal is
-a finding rather than a prompt to raise the limit.** A run refuses before
-any probe starts when its exact probe count exceeds the limit it was given
-— never a projected dollar figure. How that bound works, and how to run
-the instrument, are in [Evaluation Dispatch](../operations/evaluation-dispatch.md).
+Use the [evaluation guides](../evaluation/index.md) to run a measurement or
+interpret an incomplete result. A refusal on the planned probe count is itself
+a finding. Review the selected scenarios, conditions and repetitions before
+changing the limit.
 
 ### `report-skill-duplication.mjs`
 
-Answers "which rule is stated in more than one skill?" — a question the
-skill-structure checks structurally cannot ask, because they validate one
-skill directory at a time and are host-agnostic.
+Answers "which rule is stated in more than one skill?" — a cross-skill
+comparison outside the document-level format rules.
 
 ```bash
 node scripts/report-skill-duplication.mjs
@@ -186,9 +165,7 @@ node scripts/report-skill-duplication.mjs --help
 
 Two rules are compared as sets of content words, cross-skill only, and every
 pair above the similarity floor is listed with both `file:line` sites and both
-rules in full. It reads the obligation definition from the same module
-`check-skill-body.mjs` does, so the three reporting tools never disagree about
-what a rule is.
+rules in full.
 
 Its reason for never gating is the strongest of the three, and it is not a
 missing threshold: **the defect is not decidable from the text.** The Portable
@@ -231,8 +208,9 @@ its own — a consuming project inherits the argument, not just the code.
 `link-freshness.yaml` MUST NOT gain a `pull_request` trigger, and MUST NOT have
 its token broadened beyond read-only. It dereferences every URL in the tree —
 triggered by a pull request, it would dereference URLs an outside contributor
-just wrote, which is the mirror of `@claude review`'s
-`--disallowedTools "WebFetch,WebSearch,Task"` denial (see
+just wrote, which is the mirror of the web-tool denial in the deny list of the
+workflow that `@claude review` runs,
+[`claude-review.yaml`](../../.github/workflows/claude-review.yaml) (see also
 [Code Review](../operations/code-review.md)). Scheduled, it only ever probes
 text already merged. `tests/repository/scheduled-audit-tools.test.mjs` holds
 all of that mechanically — the trigger shape, the read-only token, and its
@@ -251,6 +229,25 @@ Because scheduled workflows run only from the default branch, the audit does
 not run on the pull request that changes it. `--dry-run` is the offline
 preview, and it is what `npm test` exercises — no test in this repository
 probes a live URL.
+
+## The Review-Workflow Check
+
+`bash .github/scripts/tests/test-read-head.sh` guards the Claude CI reviewer's
+workflow and its head reader. It is none of the three kinds: it is not in
+`merge-checks.yaml`, so it blocks nothing; it is not in the four-place enforced
+set above, so no document enumerates it as a gate; its workflow,
+[`review-workflow-check.yaml`](../../.github/workflows/review-workflow-check.yaml),
+is path-filtered, so it cannot be a required status check; and it is not an npm
+script or part of `npm test`. It is an advisory check.
+[Claude CI Reviewer Controls](../operations/review-automation.md#check-the-review-workflow)
+owns how it runs, what it checks and what it does not establish, and
+[Development Setup](../operations/development-setup.md#commands) lists it as a
+non-gate command.
+
+`REVIEW.md`'s do-not-report list does not cover it, so a reviewer reports a
+change that breaks it. A pull request can edit the check, so a change to the
+review workflow or its scripts gets human review as CI and secret-handling
+infrastructure.
 
 ## The Naive-Directory-Walk Trap
 

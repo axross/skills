@@ -2,18 +2,25 @@
 
 Apply this reference when creating, reading, or changing a project's Jest configuration — choosing where it lives, adopting a preset, splitting a repository into several suites, or resolving a value two tools both need.
 
-Verified against `jest` 30.4.2 — [Jest — Configuring Jest](https://jestjs.io/docs/configuration).
+Verified against `jest` 30.4.2 — [Jest — Configuring Jest](https://github.com/jestjs/jest/blob/v30.4.2/docs/Configuration.md).
 
 ## Where the Configuration Lives
 
-Jest reads its configuration from a `jest` key in `package.json`, from a `jest.config` file in several extensions, or from an explicit `--config` path. One project should use exactly one of these; two sources that disagree produce a configuration nobody can read off the page.
+Jest can discover a `jest` key in `package.json` or a `jest.config` file. If it finds multiple configs, automatic discovery fails. Use `--config <path>` to select one explicitly.
 
-The extension matters more than it looks. A package declaring `"type": "module"` makes every `.js` file an ES module, so a `jest.config.js` using `module.exports` throws. The `.cjs` extension is the usual escape hatch, and is why a modern ESM project's configuration is conventionally `jest.config.cjs` even when nothing else in the repository is CommonJS.
-
-**Example:**
+When the nearest `package.json` declares `"type": "module"`, use `export default` in `jest.config.js`. The same example works in `jest.config.mjs`, which explicitly selects ESM.
 
 ```js
-// jest.config.cjs — an ESM package whose Jest configuration stays CommonJS.
+/** @type {import("jest").Config} */
+export default {
+  testEnvironment: "node",
+  clearMocks: true,
+};
+```
+
+To keep the config in CommonJS within that package, use `jest.config.cjs`.
+
+```js
 /** @type {import("jest").Config} */
 module.exports = {
   testEnvironment: "node",
@@ -23,8 +30,9 @@ module.exports = {
 
 **Guidelines:**
 
-- MUST keep one configuration source per project; a `jest` key in `package.json` alongside a config file is a defect even when the two currently agree.
-- MUST choose a config file extension that matches the package's module type, rather than discovering the mismatch as a parse error.
+- MUST give Jest a single configuration source when relying on automatic discovery.
+- MUST match the export syntax to the file's module format.
+- SHOULD inspect the effective settings with `--showConfig` when checking which values Jest loaded, including those supplied by a preset. For changes affecting which files Jest runs, verify the selection with `--listTests` as described in [Proving What Is Selected](./test-discovery.md#proving-what-is-selected).
 - SHOULD annotate a plain-object configuration with `/** @type {import("jest").Config} */` so an unknown or misspelled option is caught by the editor.
 - SHOULD keep the configuration free of values derived at run time; a configuration that behaves differently per machine is one nobody can reproduce.
 

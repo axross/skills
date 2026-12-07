@@ -83,7 +83,7 @@ The suite runs on every merge, so a dependency on a live third-party site makes 
 
 - MUST NOT depend on a live external website or third-party service in the automated suite; a single outage elsewhere should never redden this build.
 - SHOULD exercise failure paths with deterministic inputs — reserved-TLD hostnames (`.invalid`, RFC 2606) for unresolvable-host journeys, guard-blocked addresses for refusal journeys — rather than real endpoints.
-- MUST cover a journey that truly requires the external network as a `manual` catalog entry (see [scenario-coverage.md](./scenario-coverage.md)) verified by hand, not as an automated test that flakes.
+- MUST verify journeys that require the external network by hand. When tracking [scenario coverage](./scenario-coverage.md), mark those catalog entries as `manual`.
 - MUST NOT weaken a security guard (an SSRF check, a test-only bypass) to make a fixture reachable when the guard's behavior is part of what the suite verifies.
 
 ## Reuse One Authenticated Session

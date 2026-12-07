@@ -8,14 +8,14 @@ Where the application is built on Next.js, that framework's own reference owns i
 
 ## Initializing Before the Application
 
-The SDK has to be initialized before the modules it instruments evaluate, which in a bundled application means before the application's own entry module runs. The conventional arrangement is a dedicated initialization module imported first from the entry point, so its side effect runs ahead of everything else.
+To observe a permitted startup failure, the SDK must initialize before the instrumented modules evaluate. An opt-in application deliberately gives up faults that precede the grant. The conventional arrangement is a dedicated initialization module imported first from the entry point, so its side effect runs ahead of everything else.
 
-Placing initialization inside a component — a root effect, a provider's body — is the common mistake. It is late by definition: anything that fails during module evaluation or before the first render happens with nothing listening, and startup is exactly when unrecoverable failures occur.
+A root effect runs after module evaluation and the first render. If the application grants consent there, earlier startup failures are outside its reporting window.
 
 **Guidelines:**
 
-- MUST initialize in a dedicated module imported first from the entry point, before the application's own imports.
-- MUST NOT initialize inside a component, an effect, or a provider; those run after the window in which startup failures occur.
+- MUST initialize at the point the policy permits. For permitted startup capture, use a dedicated module imported first from the entry point.
+- MUST leave import-time Sentry initialization inactive if consent is unknown or denied and the policy requires opt-in.
 - SHOULD keep that module free of anything but initialization, so its import order is obviously load-bearing.
 
 ## Catching Render Errors
@@ -24,14 +24,14 @@ React does not surface a render error to a global handler — an uncaught one un
 
 Modern React additionally accepts error handlers when the root is created, covering uncaught errors, errors a boundary caught, and recoverable errors. These are complementary to a boundary rather than a replacement: the handlers report, and a boundary is still what renders something usable in place of the broken subtree.
 
-A project that has its own boundary component does not need to adopt Sentry's — it can report from its own, using the SDK's React-specific capture call so the component stack is attached.
+A project that has its own boundary component does not need to adopt Sentry's — it can report permitted failures from its own boundary. The React-specific capture call is appropriate when the component stack is allowed.
 
 **Guidelines:**
 
-- MUST report render errors, through Sentry's boundary, through the root's error handlers, or from the project's own boundary using the React-specific capture call.
+- MUST gate reporting independently of the application's fallback UI. Use a Sentry boundary or a root error hook only when its automatic error and context capture fits the profile.
 - MUST keep a boundary that renders a usable fallback regardless of reporting; a reported error the user cannot recover from is still a broken screen.
 - SHOULD place boundaries around subtrees that can fail independently rather than only at the root, so one failure does not blank the application.
-- SHOULD pass the component stack when reporting from a custom boundary; without it the report loses the React context that makes it legible.
+- SHOULD pass the component stack when reporting from a custom boundary and stacks are permitted; without it the report loses the React context that makes it legible.
 
 ## Component Attribution
 
@@ -49,7 +49,7 @@ Render-timing instrumentation is worth adding around a specific suspected subtre
 
 Two surfaces here are deliberately not enumerated in this skill, because both are version-specific enough that a written-down API name is a liability.
 
-**Routing integration** is what produces parameterized transaction names — one transaction for a route pattern rather than one per concrete URL. Every router needs one, the SDK ships a family of them, and the correct export depends on both the router and its major version, with several routers supporting more than one wiring style.
+**Routing integration** is what produces parameterized transaction names — one transaction for a route pattern rather than one per concrete URL. The SDK ships several integrations. The correct export depends on the router and its major version.
 
 **Source-map upload** is done by a bundler plugin, and the SDK ships one per bundler, plus a command-line path for toolchains without a plugin.
 
@@ -57,9 +57,9 @@ For both, the rule is the shape rather than the symbol.
 
 **Guidelines:**
 
-- MUST install a routing integration matching the router and its major version, looked up in the SDK's documentation for the installed versions rather than copied from a snippet of unknown vintage.
+- MUST install routing instrumentation only when the profile permits it. Look up the integration for the installed router and SDK versions.
 - MUST confirm transaction names arrive parameterized after wiring routing; an unparameterized name is the symptom of the wrong integration or the wrong wiring style, and it also leaks path content.
-- MUST upload source maps through the plugin for the bundler in use, per the rules in [source-maps-and-tokens.md](./source-maps-and-tokens.md).
+- MUST use the appropriate bundler upload path when JavaScript frames are to be symbolicated, per the rules in [source-maps-and-tokens.md](./source-maps-and-tokens.md).
 - SHOULD re-check the routing integration after a router major upgrade; it is a routine casualty of one.
 
 ## Non-Standard Environments
@@ -68,10 +68,10 @@ Three situations change the rules, and each has a documented path:
 
 - **A shared page** — a browser extension, an embedded widget, an application rendered into someone else's document — where a default client would capture errors the host page caused. The SDK's guidance is to avoid installing global handlers and scope capture to your own code.
 - **A worker**, which has its own global scope and needs its own arrangement.
-- **A test run**, where the SDK should not reach the network at all.
+- **An automated test suite**, where a component test can observe a reporting call and an isolated SDK test can inspect the serialized browser request.
 
 **Guidelines:**
 
 - MUST NOT install a default global client in a shared page or extension; scope capture to the code you own.
-- MUST keep the SDK inert during tests, per the rules in [verification.md](./verification.md).
+- MUST mock the wrapper in application unit tests and block external writes when exercising the installed SDK in an [isolated transport test](./verification.md#inspect-serialized-envelopes-with-the-installed-sdk).
 - SHOULD consult the SDK's documented path for workers rather than initializing a second client ad hoc.

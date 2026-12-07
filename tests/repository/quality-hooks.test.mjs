@@ -5,8 +5,10 @@ import { spawnSync } from "node:child_process";
 import {
   chmod,
   copyFile,
+  cp,
   mkdir,
   readFile,
+  rm,
   symlink,
   lstat,
 } from "node:fs/promises";
@@ -14,8 +16,9 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { tempDir, writeFileIn } from "../helpers/fixtures.mjs";
+import { tempDir, writeFileIn, writeSkill } from "../helpers/fixtures.mjs";
 import { repoPath } from "../helpers/run.mjs";
+import { gate } from "./gates.mjs";
 
 const DIRTY =
   "---\nvalue:   [one,two]\n---\n\n# Heading\n\nThis has ** spaced emphasis **.\n";
@@ -37,6 +40,7 @@ async function fixture() {
     ".prettierrc.json",
     ".prettierignore",
     ".markdownlint-cli2.jsonc",
+    "markdownlint-rules.json",
     ".gitignore",
   ]) {
     await copyFile(repoPath(name), join(root, name));
@@ -83,6 +87,10 @@ async function stopFixture() {
   for (const name of ["check-links.mjs", "commonmark.mjs"]) {
     await copyFile(repoPath(scripts, name), join(root, scripts, name));
   }
+  await cp(repoPath(scripts, "markdownlint"), join(root, scripts, "markdownlint"), { recursive: true });
+  for (const tier of ["skills", ".agents/skills"]) {
+    await writeSkill(join(root, tier), "agent-skill-authoring", { body: "# Agent Skill Authoring\n" });
+  }
   git(root, "init", "-b", "main");
   git(root, "config", "user.name", "Hook fixture");
   git(root, "config", "user.email", "fixture@example.invalid");
@@ -90,6 +98,122 @@ async function stopFixture() {
   git(root, "commit", "-m", "fixture baseline");
   return root;
 }
+
+describe("registered SessionStart commands", () => {
+  const claude = ".claude/settings.json";
+  const codex = ".codex/hooks.json";
+
+  it.each([
+    [claude, true, 0],
+    [claude, true, 17],
+    [codex, true, 0],
+    [codex, true, 17],
+    [claude, false, 17],
+  ])(
+    "%s with opt-in %s and install exit %i",
+    async (settings, optedIn, installExit) => {
+      const base = await tempDir();
+      const root = join(base, "project with spaces");
+      const config = JSON.parse(await readFile(repoPath(settings), "utf8"));
+      const script = ".claude/hooks/session-start.sh";
+      const commands = config.hooks.SessionStart.flatMap(
+        (group) => group.hooks,
+      ).filter(
+        ({ type, command }) => type === "command" && command.includes(script),
+      );
+      const isReminder = ({ command }) =>
+        command.split(/\s+/).includes("--remind");
+      const reminders = commands.filter(isReminder);
+      const bootstraps = commands.filter((hook) => !isReminder(hook));
+      expect(reminders).toHaveLength(1);
+      expect(bootstraps).toHaveLength(1);
+      await mkdir(join(root, ".claude/hooks"), { recursive: true });
+      await copyFile(repoPath(script), join(root, script));
+      git(root, "init");
+      await writeFileIn(root, ".env.example", "EXAMPLE=1\n");
+      const localEnv = join(root, ".env.local");
+      const bin = join(base, "bin");
+      const npm = await writeFileIn(
+        bin,
+        "npm",
+        '#!/bin/sh\nprintf "%s\\n" "$*" >> "$INSTALL_LOG"\nexit "$INSTALL_EXIT"\n',
+      );
+      const mise = await writeFileIn(bin, "mise", "#!/bin/sh\nexit 0\n");
+      await chmod(npm, 0o755);
+      await chmod(mise, 0o755);
+      const installLog = await writeFileIn(base, "install.log", "");
+      const env = {
+        HOME: base,
+        PATH: `${bin}:/usr/bin:/bin`,
+        INSTALL_LOG: installLog,
+        INSTALL_EXIT: String(installExit),
+      };
+      if (settings === claude) {
+        env.CLAUDE_PROJECT_DIR = root;
+        if (optedIn) env.CLAUDE_CODE_REMOTE = "true";
+      }
+      const run = ({ command }) => {
+        const result = spawnSync("sh", ["-c", command], {
+          cwd: settings === claude ? base : root,
+          env,
+          encoding: "utf8",
+        });
+        if (result.error) throw result.error;
+        return result;
+      };
+
+      const reminder = run(reminders[0]);
+      expect(reminder.status, reminder.stderr).toBe(0);
+      if (optedIn) {
+        expect(reminder.stdout).toMatch(
+          /^Read [^\n]*AGENTS\.md[^\n]*Loop Engineering[^\n]*\n$/,
+        );
+      } else {
+        expect(reminder.stdout).toBe("");
+      }
+      expect(await readFile(installLog, "utf8")).toBe("");
+      await expect(lstat(localEnv)).rejects.toMatchObject({ code: "ENOENT" });
+
+      const bootstrap = run(bootstraps[0]);
+      expect(bootstrap.status, bootstrap.stderr).toBe(
+        optedIn ? installExit : 0,
+      );
+      expect(bootstrap.stdout).toBe("");
+      expect(await readFile(installLog, "utf8")).toBe(
+        optedIn ? "install\n" : "",
+      );
+      if (optedIn) {
+        expect(await readFile(localEnv, "utf8")).toBe("EXAMPLE=1\n");
+      } else {
+        await expect(lstat(localEnv)).rejects.toMatchObject({ code: "ENOENT" });
+      }
+    },
+  );
+});
+
+describe("native repository markdownlint configuration", () => {
+  it("keeps the OKF visible-H1 override for docs and example assets alongside the shared baseline", async () => {
+    const root = await fixture();
+    const paths = [
+      "docs/example.md",
+      "skills/living-project-documentation/assets/docs-example/example.md",
+      ".agents/skills/living-project-documentation/assets/docs-example/example.md",
+      ".claude/skills/living-project-documentation/assets/docs-example/example.md",
+    ];
+    // metadata titles count as H1s in ordinary Markdown. in OKF pages only
+    // the second visible H1 violates MD025. a long line witnesses shared MD013.
+    const contents = `---\ntitle: Display title\n---\n\n# One\n\n# Two\n\n${"ordinary prose ".repeat(10).trim()}\n`;
+    for (const path of [...paths, "ordinary.md"]) await writeFileIn(root, path, contents);
+    const result = spawnSync("npm", ["run", "lint"], { cwd: root, encoding: "utf8" });
+    expect(result.status, result.stderr).toBe(1);
+    for (const path of paths) {
+      expect(result.stderr).toContain(`${path}:7 error MD025`);
+      expect(result.stderr).not.toContain(`${path}:5 error MD025`);
+    }
+    expect(result.stderr).toContain("ordinary.md:5 error MD025");
+    expect(result.stderr).not.toContain("error MD013");
+  });
+});
 
 describe("format.sh", () => {
   it("repairs both independent defect classes without changing dirty siblings", async () => {
@@ -378,6 +502,33 @@ describe("check.sh", () => {
       expect(await readFile(target, "utf8")).toBe(content);
     },
   );
+
+  it("blocks an installed-only skill violation and shows its diagnostic before the checked-path listing", async () => {
+    const root = await stopFixture();
+    const dir = await writeSkill(join(root, ".agents/skills"), "agent-skill-authoring", { body: "# Wrong Title\n" });
+    // more Checked lines than Stop's 100-line tail would bury the finding.
+    await Promise.all(Array.from({ length: 100 }, (_, i) =>
+      writeSkill(join(root, "skills"), `example-${i}`, { body: `# Example ${i}\n` }),
+    ));
+    const result = runHook("check.sh", root);
+    expect(result.status, result.stderr).toBe(2);
+    expect(result.stderr).toContain(`${join(dir, "SKILL.md")}:7 error AS002`);
+    expect(result.stderr).not.toContain("Checked: ");
+  });
+
+  it("blocks a missing rule module even when the only change is to the validator", async () => {
+    const root = await stopFixture();
+    const { script, args } = gate("skill-markdownlint");
+    await rm(join(root, "skills/agent-skill-authoring/scripts/markdownlint/rules.mjs"));
+    const cli = spawnSync(process.execPath, [script, ...args], { cwd: root, encoding: "utf8" });
+    expect(cli.status, cli.stderr).toBe(2);
+    expect(cli.stderr).toMatch(/Validation infrastructure failure: .*rules\.mjs/);
+    expect(cli.stdout).not.toMatch(/^(W1-full:|Checked:)/m);
+
+    const result = runHook("check.sh", root);
+    expect(result.status, result.stderr).toBe(2);
+    expect(result.stderr).toMatch(/Validation infrastructure failure: .*rules\.mjs/);
+  });
 
   it("exits silently with no pending content", async () => {
     const root = await stopFixture();

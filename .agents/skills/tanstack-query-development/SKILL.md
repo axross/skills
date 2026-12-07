@@ -1,26 +1,18 @@
 ---
 name: tanstack-query-development
-description: Writing or reviewing anything that reads or writes server state through TanStack Query — the v5 server-state layer, owning cache identity, refetch timing, invalidation, and how a failure surfaces. Triggers on "useQuery", "useMutation", "queryOptions", "queryKey", "staleTime", "invalidateQueries", "setQueryData", "optimistic update", "infinite scroll", "QueryClient", a stale list after a write, a colliding cache entry, or a refetch that fires too often or never. For a component's own composition, props, and state use a React component development capability; for routing and rendering the matching app-framework one.
+description: Writing or reviewing TanStack Query v5 server-state code in React, from subscribing to a cached list with useQuery to checking invalidateQueries when a useMutation write leaves a stale list. For component composition, props and local state use a React component development capability, and for framework routing and rendering use the matching app-framework capability. Covers queryOptions, queryKey collisions, staleTime and unexpected or missing refetches, setQueryData, optimistic updates, infinite scroll, and QueryClient.
 user-invocable: false
 ---
 
 # TanStack Query Development
 
-Use this capability whenever you write or review code that reads or writes **server state** — data another system owns, which the client holds only as a cache. It owns how that data is organized: where a query or mutation is defined, what identifies it in the cache, when it refetches, what invalidates it, how a failure surfaces, and how all of it is tested.
-
-Server state is not application state. It goes stale on its own, it can be refetched, and two components asking for it should get one request. That is the whole reason this layer exists, and the rules below follow from it.
+Use this capability to define, consume, and review queries and mutations in the React adapter on web and React Native. **The host project's existing convention wins.** Follow its choices for factory layout, key structure, retries, and error reporting. The guidance here supplies defaults where the project has none.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
 ## Baseline and Scope
 
 **TanStack Query v5 is the baseline**, verified against **5.101.4** on **2026-08-02** against the [React adapter's documentation](https://tanstack.com/query/latest/docs/framework/react/overview). React 18 and TypeScript 5.4 are the minimums. Types ship as **patch** releases rather than majors, so a project should pin the patch version and expect type changes between them.
-
-**The React adapter is the only one in scope.** The Vue, Svelte, Solid, Angular, Lit, and Preact adapters version independently of it and are out of scope entirely — no rule, no comparison.
-
-**Both web and React Native are in scope.** Native needs wiring the browser gets for free; [react-native.md](./references/react-native.md) covers it, and skipping it silently disables two defaults rather than failing loudly.
-
-**Two references are conditional.** [server-rendering.md](./references/server-rendering.md) applies only where the host renders on a server or uses React Server Components; [offline-persistence.md](./references/offline-persistence.md) applies only where the host's requirements call for offline continuity. Load neither by default.
 
 **Version-sensitive claims name their version.** Behaviour has moved inside v5 — the mutation callback signatures gained an `onMutateResult` and a `context` argument, and `staleTime: 'static'`, `subscribed`, and `environmentManager` are all recent additions. Treat an unversioned claim about this library, here or anywhere else, as suspect and check it against the installed version's documentation.
 
@@ -34,7 +26,14 @@ This skill stops where another capability owns the subject:
 - **Log levels, capture semantics, breadcrumbs, and PII boundaries** belong to a software instrumentation capability. This skill owns only where a failure is caught, surfaced, and **declared** — see the `meta` channel in [error-handling.md](./references/error-handling.md) — not what a logger or error tracker does with it afterwards.
 - **Assertion design, fixture quality, and coverage judgment** belong to unit-testing and quality-assurance capabilities. [testing.md](./references/testing.md) owns only what is specific to testing this library.
 
-**The host project's existing convention wins.** Every rule states a default for a project that has not decided yet. Where the surrounding codebase already answers a question — the directory layout, the retry count, the error channel — match what is there rather than migrating the codebase as a side effect of an unrelated change.
+## Consuming a Query
+
+See [consuming-queries.md](./references/consuming-queries.md) for:
+
+- subscribing a component to an existing list with `useQuery` and the query factory
+- keeping cached data visible during a refetch and choosing a first-load, waiting, or error state when there is no data
+- narrowing subscriptions with `select`, avoiding rest destructuring, and choosing hook dependencies
+- using Suspense when a component can delegate loading and errors to boundaries
 
 ## Server-State Boundary
 
@@ -58,7 +57,7 @@ See [option-factories.md](./references/option-factories.md) for:
 See [query-keys.md](./references/query-keys.md) for:
 
 - putting the tenant at the root of a key when more than one can exist at a time
-- shaping the resource path beneath it, and distinguishing a list from a single item
+- shaping list and item paths, and encoding IDs that can contain the mutation action prefix
 - placing filters, sorting, and pagination in the key
 - deciding which inputs belong in the key and which deliberately stay out
 - deriving every cache read and invalidation from the factory rather than retyping the array
@@ -73,17 +72,6 @@ See [query-functions.md](./references/query-functions.md) for:
 - what the function receives, and reading a store or singleton without a hook
 - threading the abort signal, cancelling manually, and where the teardown trigger is owned
 - streaming a response that arrives in chunks
-
-## Consuming a Query
-
-See [consuming-queries.md](./references/consuming-queries.md) for:
-
-- calling a factory from a component, and layering a per-call option onto it
-- telling the two status fields apart, and picking the one a spinner should read
-- rendering the loading, error, empty, and loaded branches
-- narrowing what a component subscribes to, and the two destructuring habits that defeat it
-- reading a query result inside a React hook dependency array
-- the Suspense variants, what they give up, and what to do when the key changes
 
 ## Cache Lifetime
 
@@ -129,9 +117,9 @@ See [paginated-and-infinite-queries.md](./references/paginated-and-infinite-quer
 
 See [mutations.md](./references/mutations.md) for:
 
-- defining a write, typing its variables, and keying it
-- triggering it, and choosing between the callback form and the promise form
-- deciding whether a callback belongs to the operation or to the screen that fired it
+- defining a write with a prefixed mutation key and typed variables
+- choosing between `mutate` and `mutateAsync` when triggering the write
+- reviewing a successful write for factory-owned cache updates and screen-owned navigation or feedback
 - the callback signatures and the property order inference depends on
 - clearing a finished mutation's state, and serializing writes that must not interleave
 
@@ -139,9 +127,9 @@ See [mutations.md](./references/mutations.md) for:
 
 See [cache-invalidation.md](./references/cache-invalidation.md) for:
 
-- evicting what a write made stale, at the narrowest scope that is still correct
-- matching by prefix, exactly, or by predicate
-- holding a mutation pending until the refetch it triggered finishes
+- refreshing a list after a successful write with the affected query factory's key
+- matching one exact list, several filtered lists, or an entire resource prefix
+- keeping a mutation pending while active queries refetch
 - writing a response straight into the cache instead of refetching it
 - choosing among invalidate, refetch, reset, and remove
 - clearing a session's entries when it ends
@@ -211,18 +199,15 @@ See [tooling-and-versions.md](./references/tooling-and-versions.md) for:
 
 See [react-native.md](./references/react-native.md) for:
 
-- connecting the two managers that the browser populates automatically
-- what silently stops working when they are not connected
+- wiring focus and connectivity to `focusManager` and `onlineManager` on React Native
 - refetching when a screen regains focus, and unsubscribing one that loses it
 - fetching on a device whose network drops more often than a browser's
 
 ## Server Rendering
 
-Load only where the host renders on a server or uses React Server Components.
-
 See [server-rendering.md](./references/server-rendering.md) for:
 
-- creating a client per request on the server and one for the browser session
+- scoping the query client per request when the host renders on a server or uses React Server Components
 - the defaults that change when rendering starts on a server
 - moving cache entries across the boundary, and what is excluded or redacted
 - fetching in a server component and consuming the result in a client one
@@ -230,11 +215,9 @@ See [server-rendering.md](./references/server-rendering.md) for:
 
 ## Offline Persistence
 
-Load only where the host's requirements call for offline continuity.
-
 See [offline-persistence.md](./references/offline-persistence.md) for:
 
-- choosing how the layer behaves with no connection, and the state a paused fetch reports
+- choosing a network mode when reads or writes must continue offline
 - writes that queue while offline and resume in order
 - persisting the cache, restoring it, and rendering while a restore is in flight
 - why persistence here is not the hand-rolled cache an app-framework capability forbids
