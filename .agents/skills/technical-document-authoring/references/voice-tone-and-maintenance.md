@@ -43,7 +43,7 @@ The [Common European Framework of Reference for Languages (CEFR)](https://www.co
 
 When checking a word, start with the [Oxford 3000 and 5000 word lists](https://www.oxfordlearnersdictionaries.com/about/wordlists/cefr). If the entry is absent, record it as **unlisted** and name the list you checked. If you report a CEFR level, cite an entry that explicitly rates the word in the same sense and part of speech as your sentence. A headword with no rating for that sense leaves the sense ungraded.
 
-For example, suppose your list has no entry for `ascertain` in “ascertain whether the migration has started.” Record `ascertain — unlisted` for that list. “Find out whether the migration has started” gives the reader the same task in familiar words. In a dashboard guide, keep `CPU utilization` if that is the metric the reader needs to find. The label lets the reader match the instruction to the dashboard even when the list has no entry for it.
+For example, suppose you check the Oxford 3000 and find no entry for `ascertain` in “ascertain whether the migration has started.” Record `ascertain — unlisted in the Oxford 3000`. “Find out whether the migration has started” gives the reader the same task in familiar words. In a dashboard guide, keep `CPU utilization` if that is the metric the reader needs to find. The label lets the reader match the instruction to the dashboard even when the list has no entry for it.
 
 **Guidelines:**
 
