@@ -15,10 +15,12 @@ flowchart LR
   A[Change made] --> B[Format]
   B --> C[Lint]
   C --> D{Errors?}
-  D -->|yes| E[Fix errors] --> B
+  D -->|yes| E[Fix errors] --> H{Same edits recurring?}
   D -->|no| F{Did lint change files?}
-  F -->|yes| B
+  F -->|yes| H
   F -->|no| G[Clean]
+  H -->|yes| I[Stop and report conflicting rules]
+  H -->|no| B
 ```
 
 **Guidelines:**
@@ -26,7 +28,7 @@ flowchart LR
 - MUST always run checks in this order after making any code change:
   1. **Format** (the project's format command) — auto-formats all modified files.
   2. **Lint** (the project's lint command) — checks the formatted files.
-  3. **Fix all reported errors.** After any manual lint fix or linter auto-fix, repeat from **Format**, even if the linter exits successfully.
+  3. **Fix all reported errors.** After any manual lint fix or linter auto-fix, repeat from **Format**, even if the linter exits successfully. If formatting and lint fixes keep undoing the same edits, stop and report the conflicting rules.
   4. **Finish** when lint passes on the formatted files without changing them.
 
 - MUST NOT skip or reorder these steps.
