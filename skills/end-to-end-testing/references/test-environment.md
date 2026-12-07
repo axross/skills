@@ -57,7 +57,7 @@ export async function setup() {
   const id = randomUUID();
   const server = spawn("node", ["./server", "--port", String(PORT)], {
     env: { ...process.env, TEST_SERVER_ID: id },
-    stdio: "inherit",
+    stdio: ["ignore", "inherit", "inherit"],
   });
   const startup = new AbortController();
   server.once("error", (error) => startup.abort(error));
