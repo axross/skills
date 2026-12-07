@@ -99,8 +99,8 @@ See [mock-functions.md](./references/mock-functions.md) for:
 - `mockReturnValue`, `mockResolvedValue`, `mockRejectedValue`, their `Once` variants, and `withImplementation`
 - `jest.spyOn` including its `"get"`/`"set"` form, and why an assigned `jest.fn()` cannot be restored
 - `jest.replaceProperty` for a non-function property such as one on `process.env`
-- `mockClear` versus `mockReset` versus `mockRestore`, and why `mockRestore` does nothing to a bare `jest.fn()`
-- `jest.mocked()`, `jest.Mocked<T>`, and `jest.Spied<T>` replacing the removed `jest.SpyInstance`
+- [when to use `mockClear`, `mockReset`, or `mockRestore`](./references/mock-functions.md#the-three-reset-levels)
+- `jest.mocked()` and [typing or migrating a method spy](./references/typescript.md#typing-a-method-spy)
 - the type safety a bare `jest.fn()` gives up that an injected fake keeps
 
 ## Module Mocking
@@ -156,7 +156,7 @@ See [typescript.md](./references/typescript.md) for:
 - `ts-jest` versus `@swc/jest` versus `babel-jest`, and that only the first type-checks
 - pairing a stripping transformer with a separate `tsc --noEmit`
 - `isolatedModules`, which trades cross-file analysis for speed and makes `import type` necessary
-- `jest.mocked`, `jest.Mocked<T>`, `jest.Spied<T>`, `jest.Replaced<T>`
+- `jest.mocked`, `jest.Mocked<T>`, [`jest.Spied<T>` for method spies](./references/typescript.md#typing-a-method-spy), `jest.Replaced<T>`
 - Jest 30's stricter `toHaveBeenCalledWith` inference, which surfaces real argument drift as a build error
 
 ## Transforms and Module Resolution

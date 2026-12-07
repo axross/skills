@@ -34,21 +34,37 @@ Type-checking inside the transformer is the expensive part, and it is also redun
 
 ## Typing Mocks
 
-| Need                                   | Use                  |
-| -------------------------------------- | -------------------- |
-| Type an already-mocked module or value | `jest.mocked(value)` |
-| Type a mocked module's shape           | `jest.Mocked<T>`     |
-| Type a `jest.spyOn` handle             | `jest.Spied<T>`      |
-| Type a `jest.replaceProperty` handle   | `jest.Replaced<T>`   |
+| Need                                   | Use                                     |
+| -------------------------------------- | --------------------------------------- |
+| Type an already-mocked module or value | `jest.mocked(value)`                    |
+| Type a mocked module's shape           | `jest.Mocked<T>`                        |
+| Type a `jest.spyOn` handle             | [`jest.Spied<T>`](#typing-a-method-spy) |
+| Type a `jest.replaceProperty` handle   | `jest.Replaced<T>`                      |
 
-`jest.SpyInstance` was **removed** in Jest 30; `jest.Spied<T>` replaces it. A cast such as `fn as jest.Mock` discards the signature entirely, which is what `jest.mocked` exists to avoid.
+A cast such as `fn as jest.Mock` discards the signature entirely, which is what `jest.mocked` exists to avoid.
 
 **Guidelines:**
 
 - MUST use `jest.mocked()` rather than an `as jest.Mock` cast, so the mock keeps its signature.
-- MUST replace `jest.SpyInstance` with `jest.Spied<T>` when upgrading to Jest 30.
 - MUST type a `jest.mock` factory's return, or the factory can return a shape the module never had; `no-untyped-mock-factory` enforces this.
 - SHOULD import types from `@jest/globals` rather than installing `@types/jest` alongside it.
+
+### Typing a Method Spy
+
+In `jest.Spied<T>`, `T` is the original method's type. For `Date.now`, use `typeof Date.now`. [Jest — Mock Function API](https://jestjs.io/docs/mock-function-api#jestspiedsource)
+
+**Example:**
+
+```ts
+import { jest } from "@jest/globals";
+
+const nowSpy: jest.Spied<typeof Date.now> = jest.spyOn(Date, "now");
+nowSpy.mockRestore();
+```
+
+**Guidelines:**
+
+- MUST replace the removed `jest.SpyInstance` type with `jest.Spied<T>` when migrating a method spy to Jest 30. [Jest — Upgrading to Jest 30](https://jestjs.io/docs/upgrading-to-jest30)
 
 ## Tightened Inference in Jest 30
 

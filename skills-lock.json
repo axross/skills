@@ -59,7 +59,7 @@
     "jest-testing": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "ae5b9e596c62d65aee170c96c33d9fea148d4929fca11946b3eb5395090c6415"
+      "computedHash": "47f545b66d3d1519623fd46745675d3a86824a197110a2261b15218a31987a7c"
     },
     "living-project-documentation": {
       "source": "./skills",
