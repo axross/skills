@@ -88,13 +88,12 @@ Case-insensitive filesystems make a case-only rename invisible locally and break
 
 ## Barrel Files
 
-A barrel — an `index.ts` re-exporting a directory — reads well and costs real money: it defeats tree-shaking, expands the module graph a bundler must walk, and turns one changed file into a rebuild of everything that imported the barrel.
+A barrel such as an `index.ts` that re-exports a directory can expand the module graph a bundler traverses and increase the work it repeats when a re-exported module changes. To check which code reaches the browser, follow [Barrels and Namespace Imports](./bundling.md#barrels-and-namespace-imports).
 
 **Guidelines:**
 
-- SHOULD NOT add barrel files by default; import from the defining module directly.
+- SHOULD NOT add barrel files by default.
 - MUST follow the host repository's convention where barrels are already established, rather than introducing a mixed style.
-- SHOULD import from the defining module even inside a repository that uses barrels, when the import crosses into a large third-party package (see the bundling reference for the tree-shaking consequences).
 
 ## Root-Level Files
 
