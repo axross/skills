@@ -78,7 +78,9 @@ An app that already has an alias keeps it. The rule is that exactly one alias co
 
 ```js
 // jest.config.cjs — the same mapping, in the test runner's own syntax
-moduleNameMapper: { "^@/(.*)$": "<rootDir>/src/$1" }
+module.exports = {
+  moduleNameMapper: { "^@/(.*)$": "<rootDir>/src/$1" },
+};
 ```
 
 **Guidelines:**
