@@ -31,15 +31,17 @@ By default `initialData` is treated as **just fetched**. With the default `stale
 `initialDataUpdatedAt` supplies the real timestamp, so staleness is measured from when the data was actually produced:
 
 ```ts
+// For scope.userId = "alice" and slug = "shared":
+// ["users", "alice", "collections"]
+const listKey = getCollectionListQueryOptions(scope).queryKey;
+// ["users", "alice", "collections", "shared"]
+const detailOptions = getCollectionQueryOptions(scope, slug);
+
 useQuery({
-  ...getCollectionQueryOptions(slug),
+  ...detailOptions,
   initialData: () =>
-    queryClient
-      .getQueryData(getCollectionListQueryOptions(scope).queryKey)
-      ?.find((c) => c.slug === slug),
-  initialDataUpdatedAt: () =>
-    queryClient.getQueryState(getCollectionListQueryOptions(scope).queryKey)
-      ?.dataUpdatedAt,
+    queryClient.getQueryData(listKey)?.find((c) => c.slug === slug),
+  initialDataUpdatedAt: () => queryClient.getQueryState(listKey)?.dataUpdatedAt,
 });
 ```
 
