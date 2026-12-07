@@ -9,7 +9,7 @@
     "agent-skill-management": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "cebb086609c481736e21cca0f197e6237bfd59daba85718949664b333af314e1"
+      "computedHash": "f0134b125dcf4111134bd7d08ab075888b7fb31217727a24abf6887e10e98962"
     },
     "amplitude-instrumentation": {
       "source": "./skills",

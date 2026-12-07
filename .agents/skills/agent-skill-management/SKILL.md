@@ -94,7 +94,6 @@ A distributable skill is authored under `skills/<name>/SKILL.md` (with its `refe
   ```
 
 - List installed skills: `npx skills list`
-- Remove an installed skill: `npx skills remove <name>` (then delete its `skills/<name>/` source, and update the host's written skill index where it keeps one).
 
 **Guidelines:**
 
@@ -107,6 +106,13 @@ A distributable skill is authored under `skills/<name>/SKILL.md` (with its `refe
 - MUST read a `No matching skills found` response — the CLI answering with the source's available-skill list where an install summary belongs — as a run that installed nothing: no skill reaches the skill root and no lockfile is written. A comma-separated `--skill a,b,c` is the usual cause, since the CLI does not split the value and so matches no skill at all, and that available-skill list reads like ordinary help rather than a failure.
 - SHOULD run `npx skills add` from the repository root so `./skills` resolves and `skills-lock.json` is written there.
 - SHOULD confirm the install summary lists every expected skill as `copied` before committing — the check that catches a run which matched nothing and installed nothing.
+
+## Uninstall or Retire a Distributable Skill
+
+See [uninstall-or-retire.md](./references/uninstall-or-retire.md) for:
+
+- removing one consumer's installation or host link while preserving the source and other consumers
+- retiring an owned distributable from its source, managed installations, lockfile and catalog
 
 ## Discovery and Active Loading
 
