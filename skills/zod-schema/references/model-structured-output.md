@@ -40,17 +40,51 @@ This is also the highest-value use of metadata in the library, and it interacts 
 - MUST verify descriptions survive into the generated JSON Schema after any derivation, since metadata binds to an instance.
 - SHOULD state the expected value for the unknown or not-applicable case in the description, rather than relying on the model to infer it.
 
-## Strict Mode Rejects Some Optionality
+## Omitted Keys and Required Nullable Fields
 
-A provider's strict structured-output mode supports a subset of JSON Schema. The recurring incompatibility is optionality: `.optional()` and `.nullish()` generate constructs that a strict mode rejects, and the request fails — often reported as a content filter or a generic schema error rather than as the optionality problem it is.
+OpenAI Structured Outputs with `strict: true` requires every object property to appear in `required`. When a value can be unknown, a required key can carry `null`. Check the documented subset for the provider and mode in use. Where omission is supported and meaningful to the caller, an optional field expresses it directly. [OpenAI Structured Outputs — All fields must be required](https://developers.openai.com/api/docs/guides/structured-outputs/#all-fields-must-be-required).
 
-`.nullable()` is the construct that survives. A field that may have no value is modelled as nullable rather than optional, and the absent case becomes an explicit `null` in the output.
+Here a ticket has a priority only when its source specifies one. Both schemas use the same priority values and title field.
 
-Which subset is supported is provider-specific and changes, so the rule is a lookup against the provider's current documentation rather than a fixed list. The symptom is worth recognising: a schema that parses fine locally and is rejected at the API.
+```ts
+import { z } from "zod";
+
+const Priority = z.enum(["low", "high"]);
+const Ticket = z.strictObject({
+  title: z.string().describe("Summarize the reported issue in one line."),
+  priority: Priority.optional().describe(
+    "Omit when the report gives no priority.",
+  ),
+});
+const WireTicket = Ticket.extend({
+  priority: Priority.nullable().describe(
+    "Use null when the report gives no priority.",
+  ),
+});
+
+z.toJSONSchema(Ticket).required; // ["title"]
+z.toJSONSchema(WireTicket).required; // ["title", "priority"]
+```
+
+| JSON response                               | `Ticket` | `WireTicket` |
+| ------------------------------------------- | -------- | ------------ |
+| `{"title":"Login fails"}`                   | Accept   | Reject       |
+| `{"title":"Login fails","priority":null}`   | Reject   | Accept       |
+| `{"title":"Login fails","priority":"high"}` | Accept   | Accept       |
+
+The caller validates the decoded provider response before mapping it to the domain. A missing wire key fails the parse. A validated `null` produces a ticket with no own `priority` property.
+
+```ts
+function toTicket(response: unknown): z.infer<typeof Ticket> {
+  const { priority, ...ticket } = WireTicket.parse(response);
+  return priority === null ? ticket : { ...ticket, priority };
+}
+```
 
 **Guidelines:**
 
-- MUST model an absent value as `.nullable()` rather than `.optional()` or `.nullish()` in a schema used with a provider's strict structured-output mode.
+- MUST use a required nullable wire field when the provider requires every key and the contract represents an unknown value with `null`. Both `.optional()` and `.nullish()` permit omission.
+- MUST convert a wire `null` to omission only after successful wire validation and only when the domain represents that case with an absent key.
 - MUST check the provider's current JSON Schema subset when a structured-output request is rejected, before investigating the prompt.
 - SHOULD generate and inspect the JSON Schema (see [metadata-and-json-schema.md](./metadata-and-json-schema.md)) when diagnosing a rejected schema, rather than reasoning about it from the Zod source.
 
