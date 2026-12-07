@@ -97,8 +97,8 @@ That work-item grant does not include secret or
 variable creation, workflow enablement, bot allowlisting, fork/private policy,
 spend or retention settings, release or deployment unless the human
 separately names the effect; no grant covers merge, which stays with the human.
-Apply Loop's Waiting Bound and the
-[Claude Code watching exception](./agent-skills.md#deviation--watching-conditioned-on-the-humans-confirmation)
+Apply Loop's [Waiting Bound](../../skills/loop-engineering/references/post-push-review.md#waiting-bound) and, in Claude Code,
+[the project's watch confirmation](../../CLAUDE.md#confirming-delivery-at-the-plan-gate)
 when deciding whether to subscribe. Record an authorized subscription among
 the work item's effects so recovery can re-verify it, and end the subscription
 at Loop's stops. How a scheduled check-in's permission is recorded, and which
