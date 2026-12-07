@@ -5,7 +5,7 @@ An opinionated library of agent skills.
 These are **agent skills** in the [agentskills.io](https://agentskills.io/home)
 format — self-contained capabilities you install into a coding agent so it
 plans, builds, reviews, and verifies work the way you want it done.
-The <!-- count:distributable-skills -->twenty-nine<!-- /count --> here cover the
+The <!-- count:distributable-skills -->thirty-two<!-- /count --> here cover the
 whole arc: handling what the agent does not know, turning a request into a spec,
 driving that spec to a reviewed pull request, keeping the code maintainable and
 secure, testing it, designing and building its UI, standing up the application
@@ -210,6 +210,23 @@ See [`SKILL.md`](./skills/application-security/SKILL.md).
 Makes behavior visible once it is running: structured logs at the right
 level, errors caught where they can be handled, and events worth tracking.
 See [`SKILL.md`](./skills/software-instrumentation/SKILL.md).
+
+### Building images and automating tasks
+
+#### `dockerfile-authoring`
+
+Follow a build artifact into the final image and check that the configured
+user can start it. See [`SKILL.md`](./skills/dockerfile-authoring/SKILL.md).
+
+#### `shell-script-authoring`
+
+Trace arguments, exit status, and cleanup through POSIX shell, Bash, and
+PowerShell scripts. See [`SKILL.md`](./skills/shell-script-authoring/SKILL.md).
+
+#### `github-actions-workflow-authoring`
+
+Trace an event through job conditions, dependencies, permissions, and step
+inputs to determine what runs. See [`SKILL.md`](./skills/github-actions-workflow-authoring/SKILL.md).
 
 ### Testing
 
