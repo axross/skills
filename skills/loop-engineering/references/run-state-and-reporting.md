@@ -12,7 +12,14 @@ Keep [checkpoint qualifications](./subagent-delegation.md#checkpoint-qualificati
 
 For research, plan, or design deliverables, [plan-review.md](./plan-review.md) integrates plan-review identity, consumed rounds, and latest reviewed revision into this existing state; its conduct owner defines the retained review evidence and completion boundary.
 
-Record the selected review route and its instruction grounds. For each attempt, preserve its round, how the reviewer’s return or post was verified against the assignment and material, the coverage and limitations, and whether required publication was verified. Keep a permitted public result locator with the result and a permitted durable private child handle only on the approved private surface. If no durable identifier is permissible, retain the permitted observations and identify what a resumed driver can still verify.
+Record the selected review route and its instruction grounds. Keep the following evidence for each review attempt.
+
+- The review round
+- The evidence linking the reviewer’s return or post to the assignment and reviewed material
+- The review’s coverage and limitations
+- The outcome of any required publication check
+
+Keep a permitted public result locator with the result and a permitted durable private child handle only on the approved private surface. If no durable identifier is permissible, retain the permitted observations and identify what a resumed driver can still verify.
 
 Record the child’s observed lifecycle outcome separately under [Review Session and Thread Cleanup](./review-workflow.md#review-session-and-thread-cleanup), including any pending operation, permission request or human handoff. For a documented absence of a close operation, retain the observed completion or stop and the documentation locator so recovery leaves the child unused. After an interruption, reconcile actual effects before retrying. Repeated role, round, revision or status cannot identify an instance or prove closure. Carry verified results forward while a required post, exact-child operation or handoff is pending. A verified private return and documented lifecycle outcome can complete pre-push review once its other gates are met.
 
