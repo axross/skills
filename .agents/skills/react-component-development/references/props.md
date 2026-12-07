@@ -145,10 +145,30 @@ Detect the controlled mode by testing against `undefined` specifically. A nullis
 **Example:**
 
 ```tsx
-const [stateValue, setStateValue] = useState(defaultValue ?? []);
-const isControlled = value !== undefined;
-const resolvedValue = isControlled ? value : stateValue;
+// Inside a selection component, value and defaultValue accept string | null.
+const [isControlled] = useState(value !== undefined);
+const [localValue, setLocalValue] = useState(defaultValue ?? null);
+
+if (isControlled !== (value !== undefined)) {
+  throw new Error("Selection cannot switch modes after mount.");
+}
+
+function onOptionChange(next: string | null) {
+  if (!isControlled) setLocalValue(next);
+  onChange?.(next);
+}
+
+return (
+  <OptionPicker
+    value={value === undefined ? localValue : value}
+    onChange={onOptionChange}
+  />
+);
 ```
+
+- **Controlled:** Mount with `value={null}`. The picker shows a cleared selection. Choosing `"red"` calls `onChange("red")`. The picker stays cleared until the parent passes `value="red"`.
+- **Uncontrolled:** Mount with `defaultValue="blue"` and omit `value`. Choosing `"red"` updates the local selection and calls `onChange("red")`. A later render with `defaultValue="green"` still shows red.
+- **Mode switch:** Removing `value` from the controlled instance or supplying it to the uncontrolled instance (even as `null`) throws before the picker renders.
 
 **Guidelines:**
 
