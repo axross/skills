@@ -134,7 +134,7 @@
     "vitest-testing": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "21fbe3d2ef706ce230d887db969d4432d5295e74aac2284744eb29753e244807"
+      "computedHash": "efff705be2e3a087cac8d2bd4da155bdbda62b939face05a51b33e9b539cac0b"
     },
     "wireframe-design": {
       "source": "./skills",
