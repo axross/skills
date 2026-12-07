@@ -240,7 +240,6 @@ Each entry's status and the index follow the
 
 ### Index of Active entries
 
-- [Deviation — watching conditioned on the human's confirmation](#deviation--watching-conditioned-on-the-humans-confirmation)
 - [Deviation — Claude App token and the Actions token trial](#deviation--claude-app-token-and-the-actions-token-trial)
 - [Deviation — Claude Code host mechanics restated in CLAUDE.md](#deviation--claude-code-host-mechanics-restated-in-claudemd)
 
@@ -288,27 +287,19 @@ Each entry's status and the index follow the
 
 ### Deviation — watching conditioned on the human's confirmation
 
-- **Rule:** Loop Engineering's [Waiting Bound](../../skills/loop-engineering/references/post-push-review.md#waiting-bound)
-  (checked at [8b6a526](https://github.com/axross/skills/blob/8b6a5263c096351dbe33d3e12631b73b01dc4d1d/skills/loop-engineering/references/post-push-review.md#waiting-bound)) gives an available, permitted subscription priority. A check-in requires
-  explicit authority covering the target and waiting bound.
-- **Counterexample:** the verified standing grant covers subscribing to this PR,
-  but the maintainer has not yet answered the current run’s watch question.
-  Claude Code still needs that per-run decision.
-- **What this repository does instead:** [Claude Code's confirmation](../../CLAUDE.md#confirming-delivery-at-the-plan-gate)
-  requires an affirmative answer before watching. A decline leaves the PR
-  unwatched, including when a scheduling tool is available. A delegated
-  worker's completion notification still returns its result.
-- **Why:** the maintainer chose a per-run watch decision for this host.
-- **Scope:** Claude Code PR watching. If no subscription route exists and a
-  bounded check-in is foreseeable, the question identifies that check-in so
-  the maintainer can decide its use at the plan gate.
-- **Adoption evidence:** the maintainer's approval at #770's plan gate
-  (provenance), confirmed by the maintainer's merge of the pull request that
-  resolves #770 for the subscription opt-in. The additional check-in scope
-  depends on the maintainer’s merge of [PR #828](https://github.com/axross/skills/pull/828) for #823. Origin only, not evidence here: `axross/claude-loop-template#80`.
-- **Reassess when:** the skill's section changes, or `CLAUDE.md` changes the
-  watching question.
-- **Status:** Active.
+- **Local policy.** The maintainer requires [per-run confirmation in Claude Code](../../CLAUDE.md#confirming-delivery-at-the-plan-gate)
+  before watching a PR, even when the standing grant covers the subscription.
+- **Former rule.** [Waiting Bound at 8b6a526](https://github.com/axross/skills/blob/8b6a5263c096351dbe33d3e12631b73b01dc4d1d/skills/loop-engineering/references/post-push-review.md#waiting-bound)
+  gave an available, permitted subscription priority without addressing an
+  unanswered project watch question.
+- **Adoption evidence.** The maintainer approved the subscription opt-in at
+  #770's plan gate and adopted it by merging [PR #774](https://github.com/axross/skills/pull/774).
+  The merge of [PR #828](https://github.com/axross/skills/pull/828) for #823
+  extended the question to a bounded check-in when no subscription route exists.
+  The watch question originated in `axross/claude-loop-template#80`.
+- **Status.** Resolved. [Waiting Bound](../../skills/loop-engineering/references/post-push-review.md#waiting-bound)
+  now allows the project to require consent for each run. Reassess if that rule
+  or the local watch policy changes.
 
 <a id="deviation--the-ci-reviewer-runs-with-the-claude-app-token"></a>
 
