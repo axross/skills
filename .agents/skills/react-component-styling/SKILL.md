@@ -33,14 +33,16 @@ See [style-composition.md](./references/style-composition.md) for:
 
 See [theming.md](./references/theming.md) for:
 
-- adding or renaming a token, the token families a project declares, and the shape of each
-- composite named text roles, and why family, size, leading, and weight travel together
-- resolving complete roles from the app's already-resolved effective language/script and synchronizing affected appearance mappings when language changes
-- separating web content-language and independent writing-direction metadata on the document and text runs from theme font selection
-- px-keyed spacing steps, named radius and border-width tiers, and a platform-defined native hairline constant rather than a stylesheet-creation API
-- duration and role-named easing tokens
-- writing a literal colour, spacing, radius, border-width, type, duration, or easing value — nearest-step snapping, unconditional literal categories, and approved local geometry, including how a component-scoped custom property carries it
-- reading a token outside a stylesheet — icon colour and size, navigator options, animated values
+- [adding or renaming a token](./references/theming.md#token-families) and choosing the shape for its family
+- [applying a composite text role](./references/theming.md#composite-text-roles) with its family, size, leading, and weight
+- [classifying a native font family at registration](./references/theming.md#classify-a-font-family-for-native-text-roles) from its OpenType name table and applying a per-face token in a text role
+- [resolving text roles for the effective language or script](./references/theming.md#resolve-roles-for-the-effective-language) and synchronizing affected appearance mappings when the app's language changes
+- [setting web content language and writing direction](./references/theming.md#resolve-roles-for-the-effective-language) on the document and text runs independently of theme font selection
+- [changing a px-keyed spacing step](./references/theming.md#spacing-radius-and-border-width) and [snapping ordinary off-scale spacing to the nearest step](./references/theming.md#snapping-to-the-scale)
+- [declaring named radius and border-width tiers](./references/theming.md#spacing-radius-and-border-width), including how a token module reads the platform-defined native hairline constant
+- [choosing a duration or a role-named easing token](./references/theming.md#duration-and-easing)
+- [checking a literal colour, spacing, radius, border-width, type, duration, or easing value](./references/theming.md#snapping-to-the-scale) against the permitted categories, [assessing off-scale local geometry](./references/theming.md#approved-local-geometry), and [expressing an approved length in a component-scoped custom property](./references/theming.md#expressing-an-approved-local-length)
+- [reading a token outside a stylesheet](./references/theming.md#reading-a-token-outside-a-stylesheet) for icon colour and size, navigator options, or animated values
 
 ## Colour and Gamut
 
