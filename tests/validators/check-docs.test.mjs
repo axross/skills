@@ -528,32 +528,65 @@ describe("check-docs.mjs", () => {
     },
   );
 
-  it("runs the copied installation offline and identifies its missing Node dependencies", async () => {
+  it("loads parser dependencies from temporary scripts and preserves the installed skill", async () => {
     const root = await tempDir();
-    const installed = join(root, "living-project-documentation");
-    await cp(repoPath(skill), installed, {
+    const sourceRoot = join(root, "source");
+    const source = join(sourceRoot, "living-project-documentation");
+    const project = join(root, "project");
+    const installedRoot = join(project, ".agents/skills");
+    const installed = join(installedRoot, "living-project-documentation");
+    await cp(repoPath(skill), source, {
       recursive: true,
       filter: (path) => !path.endsWith("node_modules"),
     });
-    const script = relative(
-      repoPath(),
-      join(installed, "scripts/check-docs.mjs"),
+    await cp(source, installed, { recursive: true });
+    await cp(
+      join(installed, "assets/type-review-example"),
+      join(project, "docs"),
+      {
+        recursive: true,
+      },
     );
-    const example = join(installed, "assets/type-review-example");
-    const args = ["--validator", pinned ?? join(root, "missing.py"), example];
-    const missing = runScript(script, args, { cwd: root });
+    const compare = () =>
+      runScript(SCRIPTS.checkInstalledCopies, [sourceRoot, installedRoot]);
+    expect(compare()).toPassCleanly();
+    const args = [
+      "--validator",
+      pinned ?? join(root, "missing.py"),
+      "--source-root",
+      ".",
+      "docs",
+    ];
+    const check = (scripts) =>
+      runScript(relative(repoPath(), join(scripts, "check-docs.mjs")), args, {
+        cwd: project,
+      });
+    const installedScripts = join(installed, "scripts");
+    const missing = check(installedScripts);
     expect(missing.code).toBe(2);
-    expect(missing.stderr).toContain("npm ci --ignore-scripts");
+    expect(missing.stderr).toContain(
+      "references/validators.md#set-up-the-node-checks",
+    );
+    const scripts = join(await tempDir(), "scripts");
+    await cp(installedScripts, scripts, { recursive: true });
     const install = spawnSync(
       "npm",
-      ["ci", "--offline", "--ignore-scripts", "--no-audit", "--no-fund"],
+      [
+        "ci",
+        "--prefix",
+        scripts,
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+      ],
       {
-        cwd: join(installed, "scripts"),
+        cwd: project,
         encoding: "utf8",
       },
     );
     expect(install.status, install.stderr).toBe(0);
-    const result = runScript(script, args, { cwd: root });
+    const result = check(scripts);
     expect(result.code, result.stderr).toBe(pinned ? 0 : 2);
     expect(result.stdout).toContain(review);
     expect(result.stdout).toContain('REVIEW delivery-notes.md — "Description"');
@@ -562,6 +595,7 @@ describe("check-docs.mjs", () => {
     const [file, anchor] = review.split("#");
     const guidance = await readFile(join(installed, file), "utf8");
     expect(readMarkdown(guidance).anchors.has(anchor)).toBe(true);
+    expect(compare()).toPassCleanly();
   });
 
   it.skipIf(!pinned)(
