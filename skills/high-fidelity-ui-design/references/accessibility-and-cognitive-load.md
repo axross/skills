@@ -118,13 +118,27 @@ Each series totals 100%, with the same point count, series count, and band names
 
 ## Reduce and structure choices to lower cognitive load
 
-The failure mode is designing for yourself. Designers sit in roughly the top 5% for the domain and routinely underestimate real users' spare capacity — the top quartile performs about 2.4× better than the bottom — so a screen that feels clean to the team reads as a wall of equal-weight choices to a first-time user. The tells in a real-token comp are specific: five buttons of identical visual weight, a settings screen exposing every toggle at once, dense forms with no grouping, three competing calls-to-action. Verify that a stranger can find the one intended action, or, on a screen without a principal forward action (defined below), the control or content they came for, within a couple of seconds.
+The failure mode is designing for yourself. Designers sit in roughly the top 5% for the domain and routinely underestimate real users' spare capacity — the top quartile performs about 2.4× better than the bottom — so a screen that feels clean to the team reads as a wall of equal-weight choices to a first-time user. The tells in a real-token comp are specific: five buttons of identical visual weight, a settings screen exposing every toggle at once, dense forms with no grouping, three competing calls-to-action. Verify that a stranger can find the one intended action, or, on a screen without a [principal forward action](#decide-whether-a-screen-needs-a-filled-primary-action), the control or content they came for, within a couple of seconds.
 
 The mechanism is [Hick's Law](https://lawsofux.com/hicks-law/) — decision time rises with the number and complexity of options — so reduce the count of live choices, sequence the rest, and make the recommended path visually obvious. It hides one real tension worth stating: Hick's Law is about choices per decision, not raw item count. A long but scannable list the user filters by search, category, or recognition is fine; a handful of genuinely ambiguous, equal-weight options is not. [Jakob's Law](https://lawsofux.com/) compounds it — users spend most of their time in other apps, so matching platform conventions (iOS/Android navigation, standard control shapes, expected gesture affordances) lets recognition do the work instead of forcing users to learn your invention, and the burden of proof sits on any deviation.
 
-The concrete levers are chunking, progressive disclosure, and a defaulted path. Working memory holds only about 4±1 chunks reliably — the older "7±2" figure is the outer, recognition-aided bound — and they fade in roughly 20 seconds ([short-term memory and usability](https://www.nngroup.com/articles/short-term-memory-and-web-usability/)), so group related fields, actions, and metadata into small labeled clusters rather than one flat list, and never make a user hold state in their head across a page load or step. Hide advanced or rarely-used options behind a secondary surface — an accordion, a "more options" toggle, a settings screen — so the primary screen shows only what most users need most of the time. Pre-select sensible defaults, give a screen's principal forward action the only filled button while every other action stays secondary or tertiary, and prefer recognition over recall throughout ([usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)): every extra element, divider, icon, and sentence competes for attention with the ones that matter.
+The concrete levers are chunking, progressive disclosure, and a defaulted path. Working memory holds only about 4±1 chunks reliably — the older "7±2" figure is the outer, recognition-aided bound — and they fade in roughly 20 seconds ([short-term memory and usability](https://www.nngroup.com/articles/short-term-memory-and-web-usability/)), so group related fields, actions, and metadata into small labeled clusters rather than one flat list, and never make a user hold state in their head across a page load or step. Hide advanced or rarely-used options behind a secondary surface — an accordion, a "more options" toggle, a settings screen — so the primary screen shows only what most users need most of the time. Pre-select sensible defaults and prefer recognition over recall throughout ([usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)): every extra element, divider, icon, and sentence competes for attention with the ones that matter.
 
-The filled primary belongs to what the screen does, not to the screen as such. A principal forward action is a submit or commit operation, which applies pending input or completes a flow step (Save, Submit, Pay, Confirm, Search on a search form), or a button that performs the screen's main task (Add to cart, Play, Follow). A wizard step's Continue and a confirmation dialog's Confirm are commit operations and Add to cart is a main-task button, so each of those screens carries one filled primary. Classification follows what the action does, not its label: a "Done" that applies pending input is a commit, while a "Done" that only closes a sheet is a dismiss action. An input control that sets its own value and applies it immediately, such as a switch, a checkbox, or a stepper, is not a principal forward action, unlike a button that performs the screen's main task. A screen made of such controls (an instant-save settings screen) and a read-only screen with no main-task button therefore have none and need no filled primary; a filled "Save" added to one implies a pending change that does not exist. Such a screen carries at most one filled action, an entry or dismiss action such as "Edit" or a sheet's close. On a mixed screen, a form section with its own explicit submit beside instant-save switches, the filled primary is that submit.
+**Bad Example:**
+
+> A settings screen renders 14 toggles and 4 equal-weight outline buttons in one ungrouped column with no defaults and no visual hierarchy, forcing the user to read and weigh every option before doing the one thing they came to do.
+
+**Guidelines:**
+
+- MUST group related fields, actions, and metadata into small labeled clusters rather than one flat equal-weight column, and pre-select the most common value for every defaultable control.
+- SHOULD move advanced or rarely-used options behind a secondary surface such as an accordion, "more options" toggle, or settings screen so the primary screen shows only what most users need most of the time.
+- MUST match iOS and Android platform conventions for navigation, control shapes, and gesture affordances, deviating only where the mockup documents a justification for the invented pattern.
+
+## Decide whether a screen needs a filled primary action
+
+A screen has a **principal forward action** when a button submits or commits pending input (Save, Submit, Pay, or Search on a search form), completes a flow step (a wizard’s Continue or a dialog’s Confirm), or performs the screen’s main task (Add to cart, Play, or Follow). On a mixed screen with instant-save switches and a form that has its own submit button, that submit gets the filled treatment.
+
+On an instant-save settings screen, each switch, checkbox, or stepper applies its own value. If those are the only controls, the screen has no principal forward action. A read-only view without a main-task button also needs no filled primary. Check what “Done” does before assigning emphasis. If it applies pending input, it is the commit. If it only closes a sheet, it is a dismiss action.
 
 **Good Examples:**
 
@@ -134,9 +148,7 @@ The filled primary belongs to what the screen does, not to the screen as such. A
 
 > A read-only order summary leads with its title and totals and has no principal forward action, so it needs no filled primary; its "Edit" entry action may be filled or secondary, with at most one filled action on the screen.
 
-**Bad Examples:**
-
-> A settings screen renders 14 toggles and 4 equal-weight outline buttons in one ungrouped column with no defaults and no visual hierarchy, forcing the user to read and weigh every option before doing the one thing they came to do.
+**Bad Example:**
 
 > An instant-save settings screen, where every switch applies on change, ends in a filled "Save" button that does nothing: users hesitate over whether their changes are pending, and tap it to be sure.
 
@@ -146,9 +158,6 @@ The filled primary belongs to what the screen does, not to the screen as such. A
 - MUST NOT add a filled button that implies a pending change, such as "Save", to a screen on which every input control applies its own change immediately.
 - MUST NOT require a filled primary on a screen without a principal forward action.
 - MUST limit the filled actions on a screen without a principal forward action to one entry or dismiss action, with every other action secondary or tertiary.
-- MUST group related fields, actions, and metadata into small labeled clusters rather than one flat equal-weight column, and pre-select the most common value for every defaultable control.
-- SHOULD move advanced or rarely-used options behind a secondary surface such as an accordion, "more options" toggle, or settings screen so the primary screen shows only what most users need most of the time.
-- MUST match iOS and Android platform conventions for navigation, control shapes, and gesture affordances, deviating only where the mockup documents a justification for the invented pattern.
 
 ## Invest in visual quality, but never let it mask usability failures
 
