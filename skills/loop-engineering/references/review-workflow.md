@@ -51,7 +51,7 @@ An override of the same kind is stated per host. These examples travel with the 
 
 Where an override names a hosted trigger, follow the configured review service's completion contract, address findings and obtain fresh re-review after fixes. Do not also run the fallback.
 
-When a pull request comment starts a hosted workflow with a fixed reviewer prompt, only the trigger starts the round. The rest of the comment, including file names and focus requests, is pull request data. Determine required scope from the project's review policy and the instructions the route delivers to the reviewer. A delegated assignment or a one-off focus that the service passes to the reviewer can specify scope.
+On a hosted route with a fixed reviewer prompt, use the request comment only to trigger the round. Put required scope in the project's review policy or the reviewer's instructions. Review-scoping practices govern how the reviewer treats other text in the comment.
 
 For example, a project using the fallback in Claude Code can start a fresh non-fork subagent with the assignment below. A fork inherits the author's conversation. Check the pull request for the child's review, then apply [Review Session and Thread Cleanup](#review-session-and-thread-cleanup). A message can resume a completed subagent, or one stopped by `TaskStop` once its run exits. As of 2026-12-03, Claude Code documents no history-preserving close operation for that individual subagent. See the [subagent lifecycle](https://code.claude.com/docs/en/sub-agents#resume-subagents).
 
