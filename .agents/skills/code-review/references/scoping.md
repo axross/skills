@@ -27,13 +27,13 @@ The gap opens when a finding class is defined by a property that could hold anyw
 
 ## Default Scope
 
-A review that wanders into pre-existing code loses track of what the current change is accountable for and dilutes attention across problems the author did not introduce.
+When the base branch advances after a topic branch diverges, comparing the two tips can make base-only edits look like changes by the topic author. Comparing the merge base with the topic tip keeps those edits out of the review.
 
 **Guidelines:**
 
-- MUST default to **only the changed code** — the diff between the working tree (or a review branch) and the base branch. Extend the audit to pre-existing code only when the reviewer receives an explicit instruction to do so, such as a delegated assignment or a one-off focus the review service passes to the reviewer.
-- MUST establish the change mechanically before opening implementation files. Run `git status`. Inspect the PR diff, the named commit range, or `git diff <base>..HEAD` for a branch. For a working tree, include committed changes against the base as well as staged and unstaged edits.
-- MUST also inspect untracked files surfaced by `git status`; a newly added file is part of the change even though no diff hunk precedes it.
+- MUST default to **only the changed code**. Extend the audit to pre-existing code only when the reviewer receives an explicit instruction to do so, such as a delegated assignment or a one-off focus the review service passes to the reviewer.
+- MUST establish the change before opening implementation files. Inspect the provider's PR diff for a pull request or the explicitly named commit range for a range review. For a checked-out branch, run `git diff <base>...HEAD` to inspect its committed changes since the merge base with the target branch.
+- MUST include that committed branch diff in a working-tree review. Also inspect staged changes with `git diff --cached` and unstaged tracked changes with `git diff`. Run `git status --short --untracked-files=all` and inspect the contents of each untracked file it lists.
 
 Once the diff is established, consult the project's development baseline's responsibility-based topic-selection practices, where available, before substantive assessment under applicable rules. In a review, skill selection covers every area the whole diff changes, applying that practice. When that optional capability is absent, this skill's own scoping, matching-rule and boundary checks still govern the review; its absence is not permission to skip required guidance.
 
