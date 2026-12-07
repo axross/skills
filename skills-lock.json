@@ -39,7 +39,7 @@
     "dockerfile-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "ad5d87fdca02510744bcaa99dac5737e2d24adbca165c7f5010a69e6afaf9710"
+      "computedHash": "33227e36729c9ab6542c6ddbcb1f77b15f74014441168ea2c057580b57978585"
     },
     "end-to-end-testing": {
       "source": "./skills",

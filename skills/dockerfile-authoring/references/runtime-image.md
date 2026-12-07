@@ -10,12 +10,12 @@ An exec-form `ENTRYPOINT` receives the arguments from an exec-form `CMD`. Argume
 
 - MUST resolve the executable and argument list from the effective `ENTRYPOINT`, `CMD` and supported caller overrides. Account for the working directory, search path and shell where applicable.
 - MUST locate the executable and its dependencies in the target filesystem. For a script, include its interpreter. For a dynamically linked binary, include its loader and required libraries for the selected platform.
-- MUST check access under the effective runtime identity. On Linux, check directory traversal, executable mode, readable inputs and writable state paths against file ownership and modes. Include runtime mounts that replace any affected paths.
+- MUST check access under the effective runtime identity. On Linux, account for capabilities that can bypass file permissions. Check directory traversal, executable mode, readable inputs and writable state paths against file ownership and modes. Include runtime mounts that replace any affected paths.
 - SHOULD exercise the shipped target with the configured user and entry point. Match the check to the change, such as observing a startup response, passing a supported argument, or writing to a required directory.
 
 ## Walkthrough for a Multi-Stage Copy
 
-A Linux service builds a static binary at `/out/worker` in the `build` stage. Its published image uses `FROM scratch` and used to copy that binary to `/worker`. Its version check starts the image with the argument `--version` and expects a version string and exit status zero.
+A Linux service builds a static binary at `/out/worker` in the `build` stage. Its published image uses `FROM scratch` and used to copy that binary to `/worker`. Its version check drops all Linux capabilities and starts the image with the argument `--version` and expects a version string and exit status zero.
 
 The proposed destination change leaves these final-stage instructions:
 
@@ -26,7 +26,7 @@ USER 10001:10001
 ENTRYPOINT ["/worker"]
 ```
 
-Reject the change. The configured process is `/worker --version`, but the only binary in the image is `/worker-bin`. Updating the entry point alone still fails because mode `0700` grants execute access only to its owner, UID 0.
+Reject the change. The configured process is `/worker --version`, but the only binary in the image is `/worker-bin`. Updating the entry point alone still fails because UID 10001 has no capability to bypass permissions and mode `0700` grants execute access only to its owner, UID 0.
 
 ```dockerfile
 FROM scratch
