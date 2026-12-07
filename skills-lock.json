@@ -139,7 +139,7 @@
     "technical-document-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "d9d43cf22a67dbd686a97042b66f386b6c1c2b7db6b0698abe5f61179dd21fcd"
+      "computedHash": "cd1e22a757cd0c5e36532055bf52bf0717b73bc72ef4fe6b1efaaa1731f2a793"
     },
     "unit-testing": {
       "source": "./skills",
