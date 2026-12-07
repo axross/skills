@@ -44,7 +44,7 @@
     "expo-app-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "60c90c478f31671663086e888dbf7d16487629b9b14f8921edcd9d3c76c1394e"
+      "computedHash": "b364a005e89fed5fa99dfddfc5684764fd7f0526662778d236ef49176b405abd"
     },
     "github-operation": {
       "source": "./skills",
