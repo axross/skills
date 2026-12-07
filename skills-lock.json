@@ -69,7 +69,7 @@
     "loop-engineering": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "29890bd29a0f3d38420b49bed3196d5b0e75709dcde92c6f43d546c72d7cb772"
+      "computedHash": "fe3d46e1249fabf414e19151b9e9f71871367909a904e0202c9cabd6897107ab"
     },
     "next-app-development": {
       "source": "./skills",
