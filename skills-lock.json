@@ -4,7 +4,7 @@
     "agent-skill-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "5f86c956d5d43e0d3f882bf62b63228eeb895802a059fa50b16a4a0981d5d434"
+      "computedHash": "e0fc0667d575e4b63d212c0d88e42e7992e71a7266a6fbef96bb7b5bd1d5ad63"
     },
     "agent-skill-management": {
       "source": "./skills",
@@ -29,7 +29,7 @@
     "code-review": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "4953479ad76d3d8567ef93be3960df218ec37fb6d8beb803a8c2936d8c582692"
+      "computedHash": "cf8e466d3940fe62a660945474a5ac84b4a707e6aacbdbd671264040af0d9538"
     },
     "conventional-commits": {
       "source": "./skills",
@@ -69,7 +69,7 @@
     "loop-engineering": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "b9e04137571073a07ebc2a29fd0339d8211ade5dac39c4bb797f81e1f4afad19"
+      "computedHash": "eda5aea4ecdb7b7a6565f8d7a747643cde2cacbf46e106848ea8eeb309e79b64"
     },
     "next-app-development": {
       "source": "./skills",

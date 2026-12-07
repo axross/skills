@@ -50,6 +50,8 @@ Request the service through the mechanism the project selects. For a comment-tri
 | Claude Code    | `@claude review`             |
 | Codex          | `@codex review`              |
 
+On a hosted route with a fixed reviewer prompt, use the request comment only to trigger the round. Put required scope in the project's review policy or the reviewer's instructions. Review-scoping practices govern how the reviewer treats other text in the comment.
+
 Verify the service's posted result under the [common route requirements](#post-push-review-route) and the configured service's completion contract. Address findings and request fresh re-review after each fix batch. If the configured trigger fails or is unavailable, record the unmet gate and seek resolution through the [checkpoint blocker guidance](#select-each-checkpoints-route).
 
 The Codex example was verified against [Codex's GitHub review documentation](https://developers.openai.com/codex/integrations/github/) on 2026-11-05.
