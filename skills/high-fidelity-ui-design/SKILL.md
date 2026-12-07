@@ -24,6 +24,7 @@ See [tokens-and-theming.md](./references/tokens-and-theming.md) for:
 See [layout-and-spacing.md](./references/layout-and-spacing.md) for:
 
 - arranging or reviewing a screen's hierarchy and groups, including the squint test, proximity, and whitespace
+- deciding [whether the screen needs a filled primary action](./references/accessibility-and-cognitive-load.md#decide-whether-a-screen-needs-a-filled-primary-action) before choosing its focal elements
 - choosing grid spacing, responsive columns, or safe-area insets across device sizes, and checking [reflow at a viewport width of 320 CSS pixels](./references/layout-and-spacing.md#respect-safe-areas-and-design-adaptively-across-device-sizes)
 - deciding whether a measured off-scale length qualifies as approved local geometry, or belongs to the type ramp or icon artwork
 
@@ -60,4 +61,5 @@ See [accessibility-and-cognitive-load.md](./references/accessibility-and-cogniti
 - specifying or reviewing [keyboard focus visibility and order](./references/accessibility-and-cognitive-load.md#provide-a-visible-high-contrast-focus-indicator-and-a-logical-focus-order), including a button that retains focus while disabled
 - adding or reviewing motion, native semantics, or labels for assistive technology
 - checking [chart information equivalence](./references/accessibility-and-cognitive-load.md#provide-task-relevant-chart-information-beyond-identification) separately from identification
+- choosing [which action, if any, gets a filled button](./references/accessibility-and-cognitive-load.md#decide-whether-a-screen-needs-a-filled-primary-action) on a form, instant-save settings screen, or read-only view
 - reducing cognitive load and investing in visual quality without masking usability
