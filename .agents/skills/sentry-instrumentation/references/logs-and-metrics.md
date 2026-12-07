@@ -27,17 +27,24 @@ Sending every line as both is defensible when the two destinations serve genuine
 
 When enabled, the SDK exposes a logger with six severity levels — trace, debug, info, warn, error, and fatal — each taking a message and optional structured attributes.
 
-A template helper turns interpolated values into searchable attributes rather than baking them into the message string, which is what keeps messages aggregatable. `"User 4821 purchased Widget"` is a unique string; the same line through the helper is one template with two queryable parameters.
-
-**Example:**
+A project permits Sentry Logs to record a retry decision and its outcome, either `scheduled` or `exhausted`.
 
 ```ts
-Sentry.logger.info(Sentry.logger.fmt`User ${userId} purchased ${productName}`);
+const outcome = shouldRetry ? "scheduled" : "exhausted";
+Sentry.logger.info(Sentry.logger.fmt`Retry ${outcome}`);
+```
+
+For a scheduled retry, the rendered message is `Retry scheduled`. The helper preserves a common template for grouping both outcomes and records the outcome as a searchable parameter.
+
+If another project's profile permits logging the retry decision but excludes the outcome, use a static message and omit the outcome from the attributes as well.
+
+```ts
+Sentry.logger.info("Retry decision recorded");
 ```
 
 **Guidelines:**
 
-- MUST use the template helper for any message with an interpolated value, so the message aggregates and the value stays queryable.
+- MUST interpolate only values the project permits in Sentry Logs and use the template helper for those values.
 - MUST keep log messages and attributes within the content rules in [data-collection.md](./data-collection.md); logs ship to a third party like any other signal.
 - SHOULD map the project logger's levels onto Sentry's explicitly rather than passing a level string through and hoping they align.
 - SHOULD reserve the two highest levels for conditions that genuinely warrant waking someone, so severity keeps its meaning.
