@@ -19,15 +19,16 @@ Writing assignments additionally name permitted paths or effects, protected chan
 
 **Example:**
 
-> “Work on issue 42.” The issue names the exact README heading to rename.
-> Before sending “rename it locally and leave it uncommitted,” check the
-> tracked plan, its current revision, human approval and pending phase.
-> Without approval, a reader can locate the heading while the driver follows
-> [intake](./phase-progression.md#intake-and-defaults) to prepare or recover
-> the tracked plan and present its reviewed revision for approval. If the
-> rename already exists, [inspect and preserve the diff](./writer-ownership-and-recovery.md#append-only-recovery)
+> Issue 18 asks for the activity report to show newest entries first.
+> Before asking a writer to change the sort order locally, check the tracked
+> plan, its current revision, human approval and pending phase. Without
+> approval, a reader can locate the sort logic and its tests. The driver
+> follows [intake](./phase-progression.md#intake-and-defaults) to prepare or
+> recover the tracked plan and present its reviewed revision for approval.
+> If someone already changed the sort order, [inspect and preserve the diff](./writer-ownership-and-recovery.md#append-only-recovery)
 > before returning to that gate. When approval matches and execution is due,
-> send the writer the approved plan and evidence with the scoped assignment.
+> send the writer the approved plan and its approval evidence to change and
+> test the activity report’s ordering.
 
 **Guidelines:**
 
