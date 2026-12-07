@@ -17,6 +17,18 @@ An assignment says what work is requested and what the executor can rely on. Eve
 
 Writing assignments additionally name permitted paths or effects, protected changes, conflict coordination, verification, self-review expectations and applicable policy, whether commits or another delivery form are expected (the [delegation matrix](./subagent-delegation.md#delegation-matrix) sets the default), and any shared runtime target the executor may claim and resources it may create. Read-only assignments omit writing permissions rather than granting empty ones.
 
+**Example:**
+
+> “Work on issue 42.” The issue names the exact README heading to rename.
+> Before sending “rename it locally and leave it uncommitted,” check the
+> tracked plan, its current revision, human approval and pending phase.
+> Without approval, a reader can locate the heading while the driver follows
+> [intake](./phase-progression.md#intake-and-defaults) to prepare or recover
+> the tracked plan and present its reviewed revision for approval. If the
+> rename already exists, [inspect and preserve the diff](./writer-ownership-and-recovery.md#append-only-recovery)
+> before returning to that gate. When approval matches and execution is due,
+> send the writer the approved plan and evidence with the scoped assignment.
+
 **Guidelines:**
 
 - MUST include scope, acceptance criteria, non-goals, decision boundary, required verification, return expectations, and every applicable source, revision, diff, file, and material locator.
