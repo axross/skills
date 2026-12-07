@@ -10,7 +10,7 @@ A test change is incomplete without proof that the code still passes the local c
 
 - MUST verify the project's runner discovers the changed tests and executes their assertions, including those that depend on async completion. For an async test, check how the runner observes [completion or failure](./assertions-snapshots-and-side-effects.md#async-errors-and-side-effects).
 - MUST verify the project's unit-test command passes or report the exact blocker.
-- MUST run the project's format and lint commands after adding or changing unit tests, plus the type-check command when the project has one.
+- MUST verify that the evidence for each applicable command in [Project Defaults](../SKILL.md#project-defaults) shows the observed result or identifies the concrete blocker that prevented the run.
 - MUST report skipped commands with a concrete reason and residual risk.
 - MUST verify the changed contract at a boundary capable of observing it and run all checks the project requires. For a UI change, a component check can cover the application behavior. Use [Declarative UI](./declarative-ui.md) when deciding what additional platform evidence the claim requires.
 
