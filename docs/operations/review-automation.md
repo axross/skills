@@ -227,11 +227,15 @@ result:
 
 ## Qualify the posting token after merge
 
-The issue-comment trigger uses the default-branch workflow. Keep
-[#773](https://github.com/axross/skills/issues/773) open for the next authorized
-Claude review of a same-repository PR after rollout. The maintainer or an
-authorized Claude Code session posts that PR's normal request. Record the
-following non-sensitive evidence on the issue:
+The issue-comment trigger uses the default-branch workflow.
+[#773](https://github.com/axross/skills/issues/773) closed as completed after
+the rollout with only the summary path confirmed. Keep
+[#1033](https://github.com/axross/skills/issues/1033) open until a pull request
+resolves the [register entry](./agent-skills.md#deviation--claude-app-token-and-the-actions-token-trial),
+or records a blocker or an adopted App-token fallback confirmed by a real
+review. Use #1033 for each authorized Claude review of a same-repository PR.
+The maintainer or an authorized Claude Code session posts that PR's normal
+request. Record the following non-sensitive evidence on #1033:
 
 1. Link the request, target PR and reviewed head, run and attempt. Record the
    effective workflow commit, resolved Claude action commit and job token
@@ -243,7 +247,7 @@ following non-sensitive evidence on the issue:
    the posts to the request, head and run.
 3. Use the evidence for a separate closeout plan. When both paths work, confirm
    the attribution, resolve the [deviation register entry](./agent-skills.md#deviation--claude-app-token-and-the-actions-token-trial)
-   and record the outcome on #773. If the run demonstrates a credential or scope
+   and record the outcome on #1033. If the run demonstrates a credential or scope
    blocker, record the failed operation, evidence and reassessment condition.
    Returning to the Claude App token requires maintainer adoption of its
    contents-write exception. Keep that exception active and confirm the restored
