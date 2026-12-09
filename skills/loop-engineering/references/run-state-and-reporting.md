@@ -54,7 +54,7 @@ A **standing grant** is an operation grant a human recorded ahead of the run in 
 
 ## Phase Reporting
 
-For a run with delegated roles, include the installed orchestration practice’s role reporting in this report. Report the result state—complete, partial, decision-waiting, authorization-waiting, unavailable, failed, or outcome-unknown—and the evidence supporting it. Exact commands and outcomes matter more than a generic success claim.
+Record each review’s target, result and limitations. If Multiagent Orchestration is installed and the run delegated work, also include its role reporting. Report the result state—complete, partial, decision-waiting, authorization-waiting, unavailable, failed, or outcome-unknown—and the evidence supporting it. Exact commands and outcomes matter more than a generic success claim.
 
 **Guidelines:**
 

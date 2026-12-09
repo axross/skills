@@ -79,7 +79,7 @@
     "loop-engineering": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "bca1d5fc83354ffe40c46f4de0989748fa3bdbb41326bd8b3a21fa4031a7e871"
+      "computedHash": "8cea704fc924699a7ff3d7fb11b5ccd2e138fb90e69cb4c54cd2f0f5b79d4688"
     },
     "multiagent-orchestration": {
       "source": "./skills",

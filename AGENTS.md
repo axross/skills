@@ -47,9 +47,11 @@ Load [Multiagent Orchestration](./skills/multiagent-orchestration/SKILL.md)
 when selecting or coordinating actors, including for read-only assignments.
 This file is the maintainer's standing request that every change run delegate
 as its [delegation matrix](./skills/multiagent-orchestration/references/subagent-delegation.md#delegation-matrix)
-sets out. The matrix grants no authorization. Qualify each implementation or
-review assignment at its Loop checkpoint. Use the selected review route once
-per requested assessment.
+sets out. The matrix grants no authorization. For a Loop-managed change, qualify each
+assignment at its selected checkpoint. For a standalone review, qualify the
+assignment as a standalone task under Multiagent Orchestration’s
+[Checkpoint Qualification](./skills/multiagent-orchestration/references/subagent-delegation.md#checkpoint-qualification).
+Use the selected review route once per requested assessment.
 
 - MUST read [README.md](./README.md) and the
   [Development Setup](./docs/operations/development-setup.md) guide it links
