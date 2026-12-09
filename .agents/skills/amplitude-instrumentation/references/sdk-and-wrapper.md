@@ -2,7 +2,7 @@
 
 Apply this reference when choosing an Amplitude package, upgrading one, or deciding what your own code puts in front of it. The choice is load-bearing in a way most SDK choices are not: the package determines which Amplitude products you can reach without a second install, and the wrapper determines whether a naming mistake is a one-line fix or a migration.
 
-Everything here was verified against Amplitude's documentation and the npm and pub.dev registries on **2026-07-29**. Amplitude renames configuration surfaces between minors, so treat a concrete option name as _verified at that date_ rather than permanent, and look it up in the installed version's own documentation before relying on it.
+The package information here was checked against Amplitude's documentation and the npm and pub.dev registries on **2026-07-29**. Configuration options can change between minor releases.
 
 ## Choosing the Package
 
@@ -42,7 +42,7 @@ Amplitude's default client is a module-level singleton named `$default_instance`
 
 ## What the Wrapper Owns
 
-Every inspected repository put a hand-written module in front of the SDK, and each one used it to normalise something. That is the right instinct: the wrapper is the only place a naming rule can be enforced mechanically, and the only place a vendor swap stays cheap.
+Putting a hand-written module in front of the SDK to normalise something is the right instinct: the wrapper is the only place a naming rule can be enforced mechanically, and the only place a vendor swap stays cheap.
 
 The tool-agnostic rules for that module — the one-module SDK boundary, the typed event schema, event naming, property discipline, and where the call site goes — belong to the product-event-tracking guidance in a software-instrumentation capability. This skill owns what is Amplitude-specific about it.
 
@@ -55,33 +55,33 @@ type Event =
   | { name: "Preset Loaded"; properties: { count: number } }
   | { name: "Checkout Completed"; properties: { orderTotal: number } };
 
-export function track<E extends Event>(event: E) {
-  if (!enabled) return; // no key configured — inert, not crashing
-  amplitude.track(event.name, event.properties);
+export async function track(event: Event): Promise<void> {
+  if (!enabled) return;
+  try {
+    await amplitude.track(event.name, event.properties).promise;
+  } catch {
+    // optional delivery can be lost without affecting checkout
+  }
 }
 ```
 
 **Guidelines:**
 
 - MUST normalise event names and property keys inside the wrapper rather than at each call site, so one casing rule holds across the codebase instead of drifting per file.
-- MUST NOT let the wrapper's own diagnostics reach production output — a `console.log` inside the track function ships to every user's console and leaks the payload.
+- MUST handle both a throw from `track` and rejection of its [Browser SDK completion promise](https://amplitude.com/docs/sdks/analytics/browser/browser-sdk-2) inside the wrapper. Callers can use `void track(event)` and proceed. For delivery verification, inspect the SDK result as described in [Delivery and Verification](./delivery-and-verification.md).
+- MUST keep the business operation and required privacy changes outside this optional-submission handler. For example, a failed queue purge must reach the withdrawal owner while tracking stays disabled.
+- MUST keep event properties and SDK errors out of wrapper diagnostics. For a diagnostic in an authorized independent sink, use the software instrumentation guidance on limiting diagnostics and containing sink failures. If that guidance or sink is unavailable, end the attempt in the handler. Never submit another Amplitude event from it.
 - SHOULD keep the wrapper's signature typed against a closed event schema, so adding an event is a deliberate edit and renaming one is a compile error.
 - MUST keep the wrapper inert rather than throwing when no API key is configured, and make that state visible in development instead of silently disabling tracking.
 - SHOULD send to one vendor per wrapper; a dual-sink wrapper that normalises names differently per vendor produces two taxonomies that cannot be reconciled later.
 
 ## Renamed and Moving Surfaces
 
-Two renames are worth knowing because both appear in live projects and neither fails loudly — the old key is simply ignored. The current names live in the [Browser SDK 2 reference](https://amplitude.com/docs/sdks/analytics/browser/browser-sdk-2); what that page does not carry is a deprecation record, which is why this one exists.
+**Verified migration.** Browser SDK **2.10.0** introduced `autocapture` as the replacement for `defaultTracking`. When upgrading across that version, move the existing tracking choices to `autocapture`. This migration was verified on **2026-08-02** against the [Browser SDK 2 reference](https://amplitude.com/docs/sdks/analytics/browser/browser-sdk-2).
 
-| Old surface         | Current surface                  | Verified                                           |
-| ------------------- | -------------------------------- | -------------------------------------------------- |
-| `defaultTracking`   | `autocapture`                    | Replaced as of Browser SDK **2.10.0**, 2026-08-02  |
-| `fetchRemoteConfig` | `remoteConfig.fetchRemoteConfig` | Browser SDK 2, 2026-07-29 — **unconfirmed**, below |
-
-The second row did not re-verify on 2026-08-02: the Browser SDK 2 reference still shows `fetchRemoteConfig` as a top-level `init` option in its own quickstart snippet, alongside a separate `remoteConfig` object documented for proxying. Whether the top-level key is deprecated, aliased, or current is not decidable from that page, so treat the row as a prompt to check the installed version rather than as a settled rename.
+**Remote configuration requires a version lookup.** The quickstart checked on **2026-08-02** used the top-level `fetchRemoteConfig` option. The same page documented a `remoteConfig` object for proxying, leaving support for `remoteConfig.fetchRemoteConfig` unresolved.
 
 **Guidelines:**
 
-- MUST treat a silently-ignored configuration key as the expected failure mode of an Amplitude rename, and verify an option still exists in the installed version rather than assuming a wrong key would error.
-- SHOULD grep for `defaultTracking` when picking up a web project on Browser SDK 2, since it still parses as an unknown key and quietly leaves autocapture at its defaults.
+- MUST keep the existing remote configuration until you verify the supported option path. Follow the `init` options parameter in the installed `@amplitude/analytics-browser` type declarations, including the type of `remoteConfig` if present, or consult the Browser SDK documentation for that exact version.
 - MUST look up per-feature minimum versions before enabling a feature — autocapture, remote configuration, and session replay each landed in a specific minor, and enabling one below its floor is a no-op rather than an error.

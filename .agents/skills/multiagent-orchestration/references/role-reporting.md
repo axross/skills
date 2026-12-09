@@ -9,7 +9,8 @@ An unavailable purpose and an explicit human refusal can produce the same direct
 **Guidelines:**
 
 - MUST record the actor and route used or considered, the checkpoint, the determination, and what it rested on. Quote the stated condition with its actual instruction source and priority or record what the session observed when there was no stated condition. Say whether a question reached the human and record only the answer actually given.
-- MUST keep each qualification, attempt and result identifiable. Report who implemented, who reviewed, whether a selected review ran, the actual target, policy, required-material coverage and limitations. Preserve an earlier determination when conditions change and record the new one against the affected assignment.
+- MUST keep each qualification and attempt distinguishable through permitted evidence. Report who implemented, who reviewed, whether a selected review ran, the actual target, policy, required-material coverage and limitations. Preserve an earlier determination when conditions change and record the new one against the affected assignment.
+- MUST respect the disclosure rules on each surface. Keep permitted evidence linking the return or post to its attempt and reviewed material, the required publication outcome, and any observed child lifecycle. Record a durable private handle only on an approved private surface. Where none is permissible, retain the observations and what can still be verified.
 - MUST report missing, prohibited, skipped, failed and unknown work distinctly. Link the result to the actual checks or deliverables and include unresolved decisions, authority, resources or processes where applicable.
 
 ## Model and Effort Certainty

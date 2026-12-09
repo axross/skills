@@ -55,7 +55,7 @@ These are removals, not deprecations: the call no longer exists. Every alias bel
 | `lastReturnedWith`, `nthReturnedWith`             | `toHaveLastReturnedWith`, `toHaveNthReturnedWith`                   |
 | `toThrowError`                                    | `toThrow`                                                           |
 | `jest.genMockFromModule`                          | `jest.createMockFromModule`                                         |
-| `jest.SpyInstance` (type)                         | `jest.Spied<T>`                                                     |
+| `jest.SpyInstance` (type)                         | [Typing a Method Spy](./typescript.md#typing-a-method-spy)          |
 | `jest --init`                                     | `npm init jest@latest`                                              |
 | `--testPathPattern`                               | `--testPathPatterns` (now variadic)                                 |
 

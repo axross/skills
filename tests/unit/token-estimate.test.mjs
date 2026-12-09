@@ -1,15 +1,3 @@
-// the shared byte→token proxy, tested directly.
-//
-// the divisor is deliberately re-measurable — its own header says "re-measure
-// before moving it" — so these cases pin the proxy's contract rather than its
-// current calibration: that it divides UTF-8 bytes, rounds to a whole token,
-// and exposes the same figure every caller displays. a case asserting 4.76
-// itself would turn a sanctioned re-calibration into a test failure, which is
-// how a constant ends up frozen by accident.
-//
-// the one thing worth pinning by value is the uncertainty string, because two
-// callers interpolate it into user-facing reports.
-
 import { describe, expect, it } from "vitest";
 
 import {
@@ -25,17 +13,14 @@ describe("token-estimate.mjs", () => {
       expect(BYTES_PER_TOKEN).toBeGreaterThan(0);
     });
 
-    it("sits in the range the calibration measured", () => {
-      // the header records a per-file spread of 4.55–4.98 over this corpus. a
-      // divisor outside it would not be a re-calibration but a mistake.
-      expect(BYTES_PER_TOKEN).toBeGreaterThanOrEqual(4.55);
-      expect(BYTES_PER_TOKEN).toBeLessThanOrEqual(4.98);
+    it("uses the divisor selected for the 29-parent calibration", () => {
+      expect(BYTES_PER_TOKEN).toBe(4.76);
     });
   });
 
   describe("PROXY_UNCERTAINTY", () => {
     it("is the display string both reports interpolate", () => {
-      expect(PROXY_UNCERTAINTY).toBe("±5%");
+      expect(PROXY_UNCERTAINTY).toBe("29 source SKILL.md files at 7259ba3 vs o200k_base: signed error −15.71% to +10.30%, mean absolute error 4.54%");
     });
   });
 

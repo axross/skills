@@ -1,6 +1,6 @@
 ---
 name: multiagent-orchestration
-description: Assigning investigations, implementation, and reviews to qualified agents, choosing direct execution when delegation is unavailable, and integrating their results. Use for read routing, context separation, bounded subagent assignments, review sessions, or recovering a partial handoff. The requesting task or change workflow determines required approvals, checkpoints, and delivery evidence. Host guidance supplies actual roles, tools, and permission conditions. Covers material fidelity, writer coordination, retry safety, and reporting each delegated role's model and effort.
+description: Assigning investigations, implementation and selected reviews to qualified agents, choosing direct execution, and integrating their results. Use for the driver, reader, writer and reviewer delegation matrix, bounded subagent briefs, material fidelity, context separation and recovering partial handoffs. The task or change workflow determines approvals, checkpoints, review routes and delivery evidence. Host guidance supplies roles, tools and permission conditions. Covers writer coordination, retry safety, and reporting each delegated role's model and effort.
 user-invocable: false
 ---
 
@@ -24,14 +24,14 @@ The caller supplies the task and any governing workflow. For changes governed by
 
 See [subagent-delegation.md](./references/subagent-delegation.md) for:
 
-- choosing between an exact read, a bounded investigation, delegated implementation, and direct implementation
+- applying the delegation matrix to exact lookups, large-input investigations, implementation, reviews and edits whose brief would be longer than the diff
 - qualifying each implementation or review assignment under current purpose, access, context, and authority
 - separating planning, implementation, and reviewer context and checking the recipient's capabilities before effects
 
 See [review-sessions.md](./references/review-sessions.md) for:
 
-- creating a fresh context for an independently posted review on a delivery target
-- recording the result and closing a created review session or handing off its cleanup
+- briefing a fresh reviewer when the selected route creates a child, for a private return or an identified post on a delivery target
+- connecting the result to the attempt and returning the child's observed lifecycle to the caller
 
 ## Assignments and Results
 
@@ -39,7 +39,7 @@ See [implementation-package.md](./references/implementation-package.md) for:
 
 - handing off source, revision, uncommitted work, applicable authority, and verbatim, visual, or prose material
 - distinguishing a contribution from an independently owned change or transfer, including one-shot communication and required decisions
-- accepting a writing result, delivering or relying on a substantive investigation, plan or design, receiving internal findings, or assessing a posted independent review
+- accepting a writing result, delivering or relying on a substantive investigation, plan or design, receiving internal findings, or checking a posted review under its governing workflow
 
 See [coordination-and-recovery.md](./references/coordination-and-recovery.md) for:
 

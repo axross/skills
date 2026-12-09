@@ -49,16 +49,21 @@ export default async function Page(props: PageProps<"/articles/[slug]">) {
 - MUST group modules under the source root by domain and name each directory for that domain — an `article/` directory beats parallel `components/`, `queries/`, and `types/` trees that force a three-directory edit per change.
 - MUST NOT introduce top-level `components/`, `hooks/`, `utils/`, or `queries/` directories as the application's primary organizing axis.
 - SHOULD keep a domain's components, helpers, hooks, models, and stores in per-kind subdirectories inside that domain's directory.
-- MUST NOT reach into another domain's internals from outside it; when a second domain needs the code, promote it to `common/` rather than importing across the boundary.
+- MUST NOT reach into another domain's internals from outside it; when a second domain needs the code, promote it to `common/` (or, for a UI component a declared tier admits, to that tier) rather than importing across the boundary.
 
 ## Cross-Cutting Tiers
 
 Two directories sit outside the domains. `common/` holds reusable primitives that know nothing about this application — a button, a date formatter. `core/` holds the app-wide infrastructure it is wired from — environment access, the query client, the error tracker. The test is portability: a `common/` module lifts into another application unchanged, a `core/` module does not, because it encodes this one's configuration.
 
+A project can also declare a design-system tier. It counts only when the project's contributor or convention documentation, an agent entry file, or a project-specific skill states all three of its location, what it admits (domain-neutral UI with no domain vocabulary), and its owner (a named person, team, or role). The tier may be `common/`, a part of it, or a separate location. A lint rule alone, a `common/` directory with no such statement, or a statement missing any of the three is no declaration. A React component development capability, where the project has one, owns the full placement rule for UI components; the declared-tier bullets below summarize it for a placement decision about a UI component the change adds or moves, and are the rule where that capability is absent.
+
 **Guidelines:**
 
 - MUST keep `common/` to primitives carrying no domain vocabulary and no application configuration, and `core/` to app-wide infrastructure rather than to shared UI.
-- SHOULD start a module in the domain that uses it and move it into `common/` only once a second domain imports it, never on first use in anticipation of reuse.
+- SHOULD start a module in the domain that uses it and move it into `common/` only once a second domain imports it, never on first use in anticipation of reuse; a UI component that a declared design-system tier admits is placed by that declaration instead.
+- MUST place a domain-neutral UI component (a primitive or control with its own file and export, never an unexported fragment in its caller's file) that the change adds or moves, and that a declared design-system tier admits, in that tier whatever the number of domains that import it.
+- MUST keep a wrapper that binds such a component to one domain's entity or policy in that domain, and keep the second-domain rule for helpers, hooks, and formatters even when a declared tier would hold them.
+- MUST NOT let a component of a declared design-system tier import from a domain or route-local module.
 
 ## Import Alias
 
@@ -83,13 +88,12 @@ Case-insensitive filesystems make a case-only rename invisible locally and break
 
 ## Barrel Files
 
-A barrel — an `index.ts` re-exporting a directory — reads well and costs real money: it defeats tree-shaking, expands the module graph a bundler must walk, and turns one changed file into a rebuild of everything that imported the barrel.
+A barrel such as an `index.ts` that re-exports a directory can expand the module graph a bundler traverses and increase the work it repeats when a re-exported module changes. To check which code reaches the browser, follow [Barrels and Namespace Imports](./bundling.md#barrels-and-namespace-imports).
 
 **Guidelines:**
 
-- SHOULD NOT add barrel files by default; import from the defining module directly.
+- SHOULD NOT add barrel files by default.
 - MUST follow the host repository's convention where barrels are already established, rather than introducing a mixed style.
-- SHOULD import from the defining module even inside a repository that uses barrels, when the import crosses into a large third-party package (see the bundling reference for the tree-shaking consequences).
 
 ## Root-Level Files
 

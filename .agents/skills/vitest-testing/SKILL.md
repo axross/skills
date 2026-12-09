@@ -1,18 +1,14 @@
 ---
 name: vitest-testing
-description: Working on Vitest itself — the 4.x runner layer rather than the tests' content, covering config, the `vi` API, pools, coverage, and Browser Mode, plus driving it without hanging a session. Triggers on `vitest.config`, `vi.mock`, `vi.useFakeTimers`, `expect.poll`, `toMatchInlineSnapshot`, `test.extend`, `projects`, `pool`, `browser.instances`, `toMatchScreenshot`, `*.test-d.ts`, `import.meta.vitest`, or a config key Vitest 4 silently ignores. For what to assert and how a spec is shaped, use a unit-testing capability; for journeys and server lifecycle, an end-to-end one. Lookup-first where the option surface moved from v3.
+description: Configuring, running, or debugging the Vitest 4 runner, including checking one promise's fulfillment or rejection with `.resolves` or `.rejects` and testing real browser layout or input in Browser Mode with `expect.element`. Use unit-testing guidance for what to assert, end-to-end guidance for journeys and server lifecycle, and component guidance for test-hook attributes. Covers `vitest.config`, ignored config keys, `vi.mock`, `vi.useFakeTimers`, `expect.poll`, `toMatchInlineSnapshot`, `test.extend`, `projects`, `pool`, `browser.instances`, `toMatchScreenshot`, `*.test-d.ts`, `import.meta.vitest`, coverage, and non-interactive runs.
 user-invocable: false
 ---
 
 # Vitest Testing
 
-This skill equips you to configure, run, debug, and review a Vitest suite: the runner's own surface — its config file, its `vi` API, its pools and reporters, its coverage providers, and its Browser Mode — plus the operational rules an agent needs to drive it without hanging a session or burning a context window.
+Use this skill for Vitest runner mechanics, including assertions, mocks, project configuration, coverage, reporters, and non-interactive runs. Unit-testing guidance covers what to assert, which dependencies to mock, and when a snapshot earns its place. End-to-end guidance covers journeys, locator selection, server lifecycle, and scenario coverage. Component guidance owns test-hook conventions such as `data-testid` and `testID`.
 
-It is the **runner-specific layer**. A tool-agnostic unit-testing capability owns what to assert, how to name a spec, what makes a fixture good, and whether a behavior deserves a unit test at all; those questions have the same answers whatever runner executes them. This skill owns the mechanism underneath: which option, which file, which `vi` call, which flag. Where a rule here touches judgment — which dependency is worth mocking, how much of a payload to pin, whether a snapshot earns its place — it points at the tool-agnostic owner rather than answering it.
-
-Two neighbours are disclaimed explicitly. An end-to-end capability owns user journeys, the locator fallback hierarchy, server lifecycle, and scenario coverage **even when the runner underneath is Vitest**; this skill owns the runner configuration that suite runs on. A component-development capability owns test-hook conventions such as `data-testid` and `testID`; this skill owns the Browser Mode machinery that queries them. A project on a different runner should reach for that runner's own capability, not this one.
-
-**Version posture is lookup-first.** Rules are verified against **Vitest 4.1.10** (Node >= 20, Vite >= 6) and name the release they were checked against. Vitest 4 moved or removed roughly two dozen configuration options and **silently ignores the old names rather than erroring**, so a v3-era answer copied off the open web fails invisibly — the suite runs, the option does nothing. Wherever a surface is known to have moved, consult the installed version's own documentation at <https://vitest.dev> rather than recalling an option name; each reference below names the upstream page it was verified against.
+These references use **Vitest 4.1.10**. When migrating or diagnosing an ignored option, check the documentation for the installed version. Each reference links the relevant [Vitest documentation](https://vitest.dev).
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
@@ -58,7 +54,7 @@ See [test-projects.md](./references/test-projects.md) for:
 - the `vitest.config.*` / `vitest.<name>.config.*` naming rule a file must match to be picked up at all
 - projects not inheriting the root config — `extends: true` or `mergeConfig`, or shared setup files are simply absent
 - `coverage`, `reporters`, and `resolveSnapshotPath` being process-wide and therefore illegal in a project
-- splitting a `node` project from a browser one, or unit from integration with different isolation
+- adding a browser project alongside existing Node tests with separate file patterns and a project-scoped provider, or separating unit and integration tests by isolation
 
 ## Test Environment
 
@@ -84,7 +80,7 @@ See [run-lifecycle.md](./references/run-lifecycle.md) for:
 
 See [test-api.md](./references/test-api.md) for:
 
-- test options in the **second** argument; the v3 third-argument form is removed and silently unread
+- test options in the **second** argument and the collection error raised by a third-argument options object
 - `skip`, `skipIf`, `runIf`, `only`, `todo`, `fails`, `concurrent`, and `sequential`'s deprecation
 - `test.each` spreading an array case while `test.for` does not, and `for` supplying the test context
 - `aroundEach`/`aroundAll` and the `runTest` call without which nothing inside runs
@@ -105,10 +101,11 @@ See [fixtures-and-context.md](./references/fixtures-and-context.md) for:
 
 See [assertions-and-async.md](./references/assertions-and-async.md) for:
 
-- `toEqual` and `toStrictEqual` disagreeing exactly on a present-`undefined` key and a sparse array
+- awaiting `.resolves` or `.rejects` for one promise, and how a returned promise signals test completion
+- structural equality with `toEqual` or `toStrictEqual` when object types, present-`undefined` keys, or sparse array slots matter
 - `expect.objectContaining`, `expect.stringMatching`, `expect.closeTo`, and `expect.schemaMatching` for Standard Schema
-- `.resolves`/`.rejects` failing the test in v4 when unawaited, where v3 passed silently
-- `vi.waitFor` vs `vi.waitUntil` vs `expect.poll`, and `expect.poll` rejecting snapshots, `.rejects`, and `toThrow`
+- polling a changing value with `expect.poll`, which excludes snapshots, `.resolves`, `.rejects`, and `toThrow`
+- waiting for a callback to stop throwing with `vi.waitFor` or to return a truthy value with `vi.waitUntil`
 - `expect.hasAssertions()` for a test whose assertions sit inside a callback
 - `expect.extend`'s `MatcherResult`, and why branching `pass` on `isNot` cancels out
 
@@ -118,7 +115,7 @@ See [function-mocks.md](./references/function-mocks.md) for:
 
 - a spy seeing only calls made after it is installed, so import-time work is invisible to it
 - `mockClear` keeping the implementation, `mockReset` restoring the original, `mockRestore` restoring the descriptor
-- `clearAllMocks`/`resetAllMocks`/`restoreAllMocks` not reaching automocked modules at all
+- clearing or resetting automocked functions, and how `restoreAllMocks` restores spied properties
 - `mockThrow`/`mockThrowOnce`, `withImplementation`, and the `Once` variants for a call sequence
 - `invocationCallOrder` starting at 1 in v4, and preferring the mock matchers over reading `mock.calls`
 - `vi.defineHelper` so a shared assertion helper reports the caller's line
@@ -211,11 +208,9 @@ See [reporters-and-ci.md](./references/reporters-and-ci.md) for:
 
 See [browser-mode.md](./references/browser-mode.md) for:
 
-- CSS layout, computed style, and real event dispatch as the bug class a DOM shim cannot produce
-- v4 providers being objects from `@vitest/browser-playwright`, `-webdriverio`, or `-preview`, not strings
-- imports moving to `vitest/browser` from the removed `@vitest/browser/context`
-- `await expect.element(...)` as the retrying assertion, where the synchronous `expect` does not
-- `userEvent` from `vitest/browser` driving real input, distinct from Testing Library's synthetic events
+- testing layout, computed style, focus, or input that needs a real browser
+- choosing a Playwright, WebdriverIO, or preview provider for a browser project, or replacing a v3 provider string
+- migrating `@vitest/browser/context` imports to `vitest/browser`, driving input with `userEvent`, and retrying locator assertions with `await expect.element(...)`
 - `alert`/`confirm` blocking the thread, and sealed ESM namespaces needing `{ spy: true }` to observe an export
 
 ## Visual Regression

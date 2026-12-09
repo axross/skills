@@ -47,20 +47,24 @@ Property spelling alone does not decide ownership. A relative root that anchors 
 
 ## Accepting a Consumer's Styles
 
-> **Twin section.** This section's three obligations — accept, never drop, merge last — and the override-versus-variant split in [When a Consumer Overrides](#when-a-consumer-overrides) are deliberately restated, in shorter form, by a React component development capability's styling-props reference, so that skill stands alone where this one is not installed. Both copies are maintained; a change to either belongs in the other, and a difference in what they **require** is a defect in whichever was edited alone, not a distinction to preserve. This copy owns the topic and governs wherever both are installed, naming the project's concrete tooling where the other names mechanisms generically.
+> **Twin section.** This section's three obligations — accept, never drop, merge last — and the override-versus-variant split in [When a Consumer Overrides](#when-a-consumer-overrides) are deliberately restated, in shorter form, by a React component development capability's styling-props reference, so that skill stands alone where this one is not installed. [A Component-Owned Interaction Invariant](#a-component-owned-interaction-invariant) is a separate section here, and it is restated there as well. Both copies are maintained; a change to either belongs in the other, and a difference in what they **require** is a defect in whichever was edited alone, not a distinction to preserve. This copy owns the topic and governs wherever both are installed, naming the project's concrete tooling where the other names mechanisms generically.
 
-Every component that renders a styled root accepts the consumer's styles and merges them **last**. Ordinary static native styles then give the caller precedence; web overrides also depend on the cascade and selector specificity. Array position does not outrank an animation runtime — see [composed-style precedence](./style-property-order.md#order-of-composed-styles).
+Every component that renders a styled root accepts the consumer's styles and merges them **last**, with one bounded exception: the guard entry of [a component-owned interaction invariant](#a-component-owned-interaction-invariant) follows them and contributes a `pointerEvents` value only while its state holds. Ordinary static native styles then give the caller precedence; web overrides also depend on the cascade and selector specificity. Array position does not outrank an animation runtime — see [composed-style precedence](./style-property-order.md#order-of-composed-styles).
 
 Internal animation may own an appearance property, but cannot defeat promised external placement or size control. A composition boundary is effective only when it separates the conflicting property: an outer placement surface and inner animated visual can do that, while forwarding both conflicting declarations to the same animated root cannot. Components without that conflict need no extra wrapper.
 
 **Example — web:**
 
 ```tsx
+import type { ComponentProps, JSX } from "react";
+import clsx from "clsx";
+import css from "./snippet.module.css";
+
 export function Snippet({
   className,
-  children,
+  ...props
 }: ComponentProps<"pre">): JSX.Element {
-  return <div className={clsx(css.snippet, className)}>{children}</div>;
+  return <pre className={clsx(css.snippet, className)} {...props} />;
 }
 ```
 
@@ -78,10 +82,81 @@ export function Card({
 **Guidelines:**
 
 - MUST accept `className` on every web component that renders a styled root, and `style` on every mobile-native one.
-- MUST merge the incoming value **last** and keep the published consumer-controlled placement and size overrides effective; when internal animation conflicts, separate that control rather than promising that array order resolves it.
+- MUST merge the incoming value **last**, except for the guard entry of [the interaction invariant](#a-component-owned-interaction-invariant), and keep the published consumer-controlled placement and size overrides effective; when internal animation conflicts, separate that control rather than promising that array order resolves it.
 - MUST NOT destructure the prop and then fail to apply it — a silently dropped `style` breaks the contract for every caller and is invisible at the type level.
 - MUST merge Unistyles styles with array syntax (`[styles.root, style]`) and MUST NOT spread them or pass them through `StyleSheet.flatten`; both destroy the binding Unistyles updates through, so the style silently stops reacting to theme and runtime changes ([Merging styles](https://www.unistyl.es/v3/guides/merging-styles/)).
-- MUST keep the component's own root selector at zero specificity on web (see the CSS Modules rules) so a single incoming class is enough to override it.
+- MUST keep the component's own root selector at zero specificity on web (see [the CSS Module skeleton](./css-modules.md#the-module-skeleton)) so a single incoming class is enough to override it.
+
+## A Component-Owned Interaction Invariant
+
+Merging the consumer's style last hands the caller control of the component's published appearance, placement and size. One narrow case runs the other way: a component can promise an interaction behaviour that no caller styling may break. A pane that stays mounted while hidden must not receive touch input even when a caller passes `pointerEvents: "auto"`, yet a shown pane must honour a caller's `"none"`. An unconditional `"auto"` or `"none"` placed last breaks one of the two states, and a wrapper added to carry the value can change the node the caller's ref and hit testing reach. This section covers mobile native and pointer touch input only, not assistive-technology or other input. It rests on React Native 0.88 and Reanimated 4.x documentation, cited where used. The project's React Native version must accept `pointerEvents` as a style key; the cited pages document no minimum version, so confirm it rather than assume one.
+
+**Admission test.** A value is a component-owned interaction invariant only when component-owned state determines it and it affects neither published appearance, placement nor size. Component-owned state is state fixed by the component's own contract, such as a published `visible` prop or internal state, as opposed to the caller's styling channels, the `style` prop and the `pointerEvents` prop. The test is necessary, not sufficient: the only admitted value is `pointerEvents` with the value `"none"`, and the list is closed, so a property that passes the test is not admitted by it. `opacity`, `display`, `visibility`, `transform` and sizing are excluded by name. How the hidden pane looks is the component's own entry before the consumer's style, so the caller can still override it.
+
+**Example — one root, hidden and shown:**
+
+```tsx
+type PaneProps = ComponentPropsWithRef<typeof View> & { visible: boolean };
+
+export function Pane({
+  visible,
+  pointerEvents,
+  style,
+  ...props
+}: PaneProps): JSX.Element {
+  const hidden = !visible;
+
+  return (
+    <View
+      style={[
+        styles.pane,
+        hidden && styles.hiddenLook,
+        pointerEvents !== undefined && { pointerEvents },
+        style,
+        hidden && styles.hiddenGuard,
+      ]}
+      {...props}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  pane: { flexDirection: "column" },
+  hiddenLook: { opacity: 0 },
+  hiddenGuard: { pointerEvents: "none" },
+});
+```
+
+| State  | Caller `style` key | Caller prop  | Resolved `pointerEvents`       |
+| ------ | ------------------ | ------------ | ------------------------------ |
+| Hidden | any or unset       | any or unset | `"none"`                       |
+| Shown  | `"none"`           | unset        | `"none"`                       |
+| Shown  | unset              | `"none"`     | `"none"`                       |
+| Shown  | `"auto"`           | `"none"`     | `"auto"`, the style key wins   |
+| Shown  | unset              | unset        | no value, the platform default |
+
+The array is the base entry, the hidden look while hidden, the caller's prop only when it is set, the consumer's `style`, and the guard entry, the `hidden && styles.hiddenGuard` entry, while hidden. The guard entry is the only entry after the consumer's `style`, and while the pane is shown it contributes no `pointerEvents` key, so a shown pane resolves to the caller's style key when set, else the caller's prop when set, else no value. The component destructures the caller's `pointerEvents` prop and folds it into the array instead of forwarding it with `{...props}`, so no prop channel competes with the style array. The prop entry is emitted only when the prop is set. The cited React Native pages do not define how an entry carrying an `undefined` value flattens against an earlier entry, so the component never emits one and the guidance relies on no such behaviour. In the table, "unset" means the key or prop is absent; the cited pages do not say how an explicit `undefined` value in the caller's `style` flattens, so the guidance does not rely on it either.
+
+React Native 0.88 documents `none` as ["The View is never the target of touch events"](https://reactnative.dev/docs/view#pointerevents), and `box-none` as "never the target of touch events but its subviews can be". Against that contrast `none` implies that descendants cannot be touched either, but the documentation does not say so; the guard promises only that the root is never a touch target. The same documentation lists `pointerEvents` both as a [View prop](https://reactnative.dev/docs/view#pointerevents) and as a [View style prop](https://reactnative.dev/docs/view-style-props#pointerevents) and defines no precedence between the two. Putting the prop entry before the consumer's `style` is therefore the component's own choice, which makes the style key win when a caller sets both.
+
+**Two readings of a style dependency update.** Keep them apart.
+
+- _The state changes._ When `visible` flips, the composed array is recomputed and the hidden look and the guard entry begin or stop contributing on the same root; no other node is involved. A composition memoized by hand lists the state, the consumer's `style` and the `pointerEvents` prop as dependencies, because leaving one out returns a stale array.
+- _A stylesheet dependency updates._ Styles recompute when a theme or runtime value changes (see [the stylesheet signature](./unistyles.md#the-stylesheet-signature)). The values inside the entries change but the entries keep their order, so the guard entry stays last on the same root. That is a property of this composition, not a claim about Unistyles runtime behaviour beyond that page.
+
+The example uses plain React Native. For a Unistyles pane, [Merging Styles](./unistyles.md#merging-styles) shows the hidden appearance, folded caller prop and trailing guard as entries on the selected stylesheet.
+
+**What composed styles cannot guarantee.** Array order governs ordinary static styles only. [Reanimated 4.x](https://docs.swmansion.com/react-native-reanimated/docs/core/useAnimatedStyle/#remarks) gives animated styles precedence over static ones regardless of array position, and the most recently updated animated style wins; the same remarks say a `useAnimatedStyle` value applies only to `Animated` components, so a caller-supplied animated writer can reach this root only where the root is, or is wrapped as, an animated component, and the example's root is a plain `View`. A value from [`setNativeProps`](https://reactnative.dev/docs/the-new-architecture/direct-manipulation-new-architecture) is overridden when the component re-renders and that property changes (React Native 0.88), and the documentation describes the API as one to reach for rarely. The documentation implies, as an inference and not a separate documented fact, that an imperative write is not overridden by a render in which the guard's value does not change, so a re-render does not heal it. A caller-supplied animated style or imperative write that sets `pointerEvents` on the same root therefore escapes the guarantee, and the component's published contract says so.
+
+**Guidelines:**
+
+- MUST admit a value as this invariant only when it passes the admission test and is `pointerEvents` with the value `"none"`; MUST keep merge-last caller precedence for `opacity`, `display`, `visibility`, `transform`, sizing and every other published appearance, placement and size property.
+- MUST carry the invariant with one guard entry after the consumer's `style`, contributing a `pointerEvents` key only while the state holds and none otherwise; MUST NOT place an unconditional `"auto"` or `"none"` there.
+- MUST destructure the caller's `pointerEvents` prop and fold it into the array before the consumer's `style`, only when it is set; MUST NOT forward it through the props spread.
+- MUST put the hiding appearance in the component's own entry before the consumer's `style`, never in the guard entry.
+- MUST keep the guard entry last across state changes and stylesheet updates, and list the state, the consumer's `style` and the prop as the dependencies of a hand-memoized composition.
+- MUST state in the published contract that a caller-supplied animated style or imperative write on the same root is not covered; for a writer the component controls, MUST make the component the sole writer of `pointerEvents` or separate the conflicting writer onto another property or an inner node, with the guard entry on the published root.
+- SHOULD NOT add a wrapper only to carry the invariant, because it can change which node the caller's ref and hit testing reach (a reasoned consequence, not a documented fact); the ref-forwarding rule of the React component development practices applies, and a wrapper for another purpose, such as the placement surface above, stays allowed.
 
 ## When a Consumer Overrides
 

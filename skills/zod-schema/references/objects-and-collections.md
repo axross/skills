@@ -102,7 +102,19 @@ Validating a list means parsing the **array schema once**, not calling an item s
 
 ## Records, Maps, and Sets
 
-`z.record(keySchema, valueSchema)` takes **both** a key schema and a value schema in Zod 4. The single-argument form does not error — it silently defaults the key type to `z.string()` and uses the one schema given only as the **value** type, so `z.record(z.string())` accepts `{ a: "x" }` and rejects `{ a: 1 }`. Anyone carrying over the Zod 3 habit of writing the value schema alone gets a record whose keys are never checked against the schema they passed, with no construction-time complaint to point at.
+Use `z.record(keySchema, valueSchema)` in Zod 4. For example, this string-keyed record accepts numeric values:
+
+```ts
+const counts = z.record(z.string(), z.number());
+counts.parse({ a: 1 }); // => { a: 1 }
+```
+
+In both 4.1.12 and 4.4.3, TypeScript reports a missing argument (TS2554) for `z.record(z.string())`. In JavaScript, the same call constructs a schema in both versions. The difference appears when parsing a non-empty record:
+
+- In 4.1.12, the value schema is missing, so even `.safeParse({ a: "x" })` throws a `TypeError`.
+- In 4.4.3, the runtime supplies string keys and treats the argument as the value schema. Here `.safeParse({ a: "x" })` succeeds and `.safeParse({ a: 1 })` returns `success: false`.
+
+See the [record API](https://zod.dev/api#records) and the classic constructor in [4.1.12](https://github.com/colinhacks/zod/blob/v4.1.12/packages/zod/src/v4/classic/schemas.ts) and [4.4.3](https://github.com/colinhacks/zod/blob/v4.4.3/packages/zod/src/v4/classic/schemas.ts).
 
 Two further behaviours follow from the key schema:
 
@@ -115,7 +127,7 @@ Also as of 4.4, a transform on the key schema actually runs, so a record whose k
 
 **Guidelines:**
 
-- MUST pass both a key schema and a value schema to `z.record()`; a single argument is accepted and reused as the value type, which fails silently rather than at construction.
+- MUST pass both a key schema and a value schema to `z.record()`.
 - MUST use `z.partialRecord()` when an enum-keyed record does not require every member; `z.record()` with an enum key demands all of them.
 - SHOULD prefer an object schema to a record when the key set is known and small, so each value can be typed independently.
 

@@ -19,7 +19,7 @@ This is the single most consequential fact in the reference, because it inverts 
 
 The option is `autocapture`; `defaultTracking` is the deprecated name it replaced in Browser SDK **2.10.0**. Each sub-option and its default is listed in the [Browser SDK 2 reference](https://amplitude.com/docs/sdks/analytics/browser/browser-sdk-2).
 
-Two things that list does not tell you. The defaults split into an **on** group — attribution, page views, sessions, form interactions, file downloads, page-URL enrichment — and an **off** group led by `elementInteractions`, and the split is not arbitrary: what is off is what is high-volume or high-cardinality. And the defaults differ per platform, so a project reading the web list and assuming it holds elsewhere is wrong twice over.
+On web, attribution, page views, sessions, form interactions, file downloads, and page-URL enrichment default to on. Element interactions default to off and can generate many events with high-cardinality properties.
 
 The events these emit — `Page viewed`, `Start session`, `End session`, `Form started`, `Form submitted`, `File downloaded`, `Element clicked`, `Element changed`, `Network request`, `Web vitals` — occupy the project's 2,000-event-type ceiling and appear in the taxonomy alongside hand-written events.
 
@@ -34,9 +34,9 @@ On iOS and Android, sessions is enabled by default and app lifecycles, screen vi
 
 ## Remote Configuration
 
-Autocapture can be configured from the Amplitude UI rather than from code, and the SDK fetches that configuration at runtime — `remoteConfig.fetchRemoteConfig` defaults to `true`.
+When remote configuration is enabled, the Browser SDK fetches autocapture settings from the Amplitude UI at runtime. Check the default in the documentation for the installed version. Before changing the fetch option, use the [version lookup in SDK and Wrapper](./sdk-and-wrapper.md#renamed-and-moving-surfaces).
 
-This is a genuine trade. It lets a non-engineer change collection without a release, and it means **the repository is no longer the source of truth for what the app collects**. A code review cannot tell you what an app is capturing.
+For example, suppose the question is whether a shopper clicked **Pay**. Check the effective element-interaction settings, including remote configuration if enabled, then verify the captured click identifies that button. If it does, reuse the event. A declined payment can produce the same click. To count successful purchases, emit `Checkout Completed` from the confirmed purchase path and [verify its delivery](./delivery-and-verification.md#tools-for-confirming-an-event-arrived).
 
 **Guidelines:**
 

@@ -38,10 +38,16 @@ collectCoverageFrom: [
 `coverageThreshold` fails a run below the stated figures. It accepts a `global` entry and per-path entries, and a **negative** number means something different: it caps the number of uncovered units rather than setting a percentage floor.
 
 ```js
-coverageThreshold: {
-  global: { branches: 80, functions: 80, lines: 80, statements: -10 },
+// jest.config.cjs
+module.exports = {
+  collectCoverageFrom: ["src/**/*.js"],
+  coverageThreshold: {
+    global: { branches: 80, functions: 80, lines: 80, statements: -10 },
+  },
 };
 ```
+
+If branches, functions, and lines each reach at least 80% coverage, ten uncovered statements pass the `statements: -10` threshold. Eleven uncovered statements fail it.
 
 That a threshold is a deliberate project decision rather than a number to loosen when a run goes red is owned by a unit-testing capability, which owns it runner-agnostically. What Jest adds is the shape of the option.
 

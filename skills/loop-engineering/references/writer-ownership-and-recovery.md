@@ -4,7 +4,7 @@ Apply this reference when an assignment writes, a run changes a runtime target o
 
 ## Writing Coordination
 
-When Multiagent Orchestration is installed, use its coordination and permission handoffs.
+Use Multiagent Orchestration’s writer coordination and permission handoffs when delegating with that skill installed. The driver verifies the workspace and protected changes in either execution arrangement.
 
 **Guidelines:**
 
@@ -24,7 +24,7 @@ Simulators, emulators, attached devices, ports and the app installed on them are
 **Guidelines:**
 
 - MUST, where the project provides a claim mechanism, claim a target before installing, uninstalling, launching, changing or restoring a setting on, or stopping an app on it, and release the claim when the exercise ends.
-- MUST NOT change a target another session holds; report the held target and end the turn, or ask the human, and arm no poll, subscription or wake to watch the claim.
+- MUST NOT change a target another session holds; report the held target and end the turn, or ask the human, and arm no poll, subscription or check-in to watch the claim.
 - MUST NOT break another session's claim without the human, including one whose owner looks finished.
 - MUST, where the project provides no claim mechanism, state that the target is shared, limit the exercise to what the check needs, and report its observation as taken on a target another session could have changed rather than assume exclusive use.
 - MUST treat a claim as a cooperative convention, never as proof that no other session touched the target.
@@ -37,22 +37,22 @@ A clarification explains the approved plan without changing scope, acceptance cr
 
 - MUST pause affected work, collect its actual partial state, revise the plan, obtain fresh approval, and issue a fresh assignment after a plan revision.
 - MUST NOT consume results produced for the superseded plan as current results; explicitly audit any reusable work against the new revision.
-- MUST reread the new approved revision and audit existing changes before direct execution. When handing off a revised plan, apply the installed orchestration practice for a fresh assignment context.
+- MUST reread the new approved revision and audit existing changes before direct execution. If a writer is assigned, provide the revised plan in a fresh context under the orchestration practice, including prior results, reusable and potentially obsolete changes and the revision reason.
 - MUST checkpoint only work valid independently of an unresolved decision; leave decision-dependent changes uncommitted and identify them rather than manufacturing a clean workspace.
 
 ## Retry Budget
 
 Each approved plan revision and task phase allows one initial execution plus **2** retries. Exhaustion leaves recovery with the current loop driver; it does not authorize another delegated attempt.
 
-When the effect requests a new assessment of a phase deliverable, [reviewing-phase-deliverables.md](./reviewing-phase-deliverables.md) routes to the separate artifact-review budget; an execution retry does not replenish it.
+When the effect requests a new plan review, [plan-review.md](./plan-review.md) routes to the separate plan-review budget; an execution retry does not replenish it.
 
 **Guidelines:**
 
 - MUST count runtime failure, lost response, unexplained stall, and unexpected executor disappearance as attempts.
 - MUST inspect actual files, commits, processes, and external effects before retrying, especially when the prior result is `outcome-unknown`.
-- MUST NOT infer permission to schedule, poll, or spawn from the retry budget.
+- MUST NOT infer permission to poll or spawn from the retry budget; any waiting follows [Waiting Bound](./post-push-review.md#waiting-bound).
 - MUST also count transient API or recoverable tool failures. A newly approved plan, human-requested scope change, new review round, or separate addressing task starts its own budget rather than consuming an earlier phase's retries.
-- MUST continue from established state on exhaustion. A handoff for a permitted retry includes the prior attempt, partial changes, failure, remaining processes and confirmed stop state.
+- MUST recover the actual effects, partial changes, failure, remaining processes and confirmed stop state for any permitted retry. On exhaustion the current loop driver continues from established state without another delegated attempt.
 
 ## Append-Only Recovery
 
@@ -63,4 +63,4 @@ Recovery preserves evidence. Rewriting or resetting away partial work destroys t
 - MUST preserve history append-only: no destructive reset, amend, squash of distinct stages, or force-push as a recovery shortcut.
 - MUST compare every execution result with actual repository and process state before accepting it.
 - MUST continue from established state, correcting through new changes, and surface conflicts requiring human judgment.
-- MUST inspect unexpected paths and targeted diffs when build, dependency, lock, CI, security, or review-policy surfaces changed; checks failed or were skipped; the receipt disagrees with files; acceptance evidence is thin; or uncertainty or size exceeds the assignment. Acceptance of a receipt never certifies independent review.
+- MUST inspect unexpected paths and targeted diffs when build, dependency, lock, CI, security, or review-policy surfaces changed; checks failed or were skipped; the receipt disagrees with files; acceptance evidence is thin; or uncertainty or size exceeds the assignment. Acceptance of a receipt never certifies post-push review.

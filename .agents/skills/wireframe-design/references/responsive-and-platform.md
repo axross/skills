@@ -6,7 +6,7 @@ Part of the research-grounded best-practices set for this skill (see the skill's
 
 ## Wireframe mobile-first at real device scale
 
-The common failure mode is designing the phone screen last — laying out a spacious desktop composition and then reflowing it down — which produces cramped tap targets, primary actions marooned in the top red zone, and more content than the fold can hold. Wireframing mobile-first at real scale catches all three while they are still cheap to move.
+For a mobile target, start with the smallest supported phone at real scale. Its available space, reachable actions, and fold constrain the layout before you widen it.
 
 True device scale is what removes the biggest lie of desktop-drawn mobile screens: a phone comp shrunk to fit a laptop canvas hides how little vertical room exists and how far a thumb actually has to stretch. Drawing inside a 1:1 device frame (or on a printed phone-sized template) forces you to confront the real budget — a single narrow column, a handful of visible rows above the fold, and one truly prominent action — before you commit ink ([sketching and wireframing templates](https://www.smashingmagazine.com/2012/09/free-download-ux-sketching-wireframing-templates-mobile/), [practical tips](https://balsamiq.com/blog/practical-tips-for-better-wireframes/)). Starting from the smallest viewport is the mobile-first discipline: the tightest frame strips a screen down to its essential content and one primary path, and layouts that survive that constraint scale up to tablet and desktop far more cleanly than desktop layouts scale down ([content wireframes](https://www.smashingmagazine.com/2016/02/create-content-wireframes-for-responsive-design/)). This stays a wireframe-stage decision, not a visual-polish one — grey boxes and placeholder labels, never brand color or final type.
 
@@ -37,7 +37,7 @@ So anchor each breakpoint to the line where a layout stops reading well. For bod
 
 Navigation adapts on the same width axis, and in a wireframe you show it as a labeled region, not a finished control. Keep primary destinations visible: on compact/mobile, a bottom bar or tab bar carries 3–5 top-level destinations, each persistently visible and one tap away, since both platforms cap around five before crowding ([navigation bar](https://m3.material.io/components/navigation-bar/guidelines), [tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars), [mobile navigation patterns](https://www.nngroup.com/articles/mobile-navigation-patterns/)). As width crosses into medium, promote that same set to a vertical [navigation rail](https://m3.material.io/components/navigation-rail/guidelines); in expanded widths, promote again to a full sidebar or persistent left nav, which scales to more items and is easy to scan ([left-side vertical navigation](https://www.nngroup.com/articles/vertical-nav/)). The destinations stay the same across breakpoints — only the container changes — so a user's mental model of the app survives the resize.
 
-In a low-fidelity wireframe, annotate each breakpoint with the content reason ("second pane appears here because the list + detail both fit above ~840dp") rather than a device name, and sketch the compact, medium, and expanded states as separate frames so the reflow is explicit.
+A screen in a wireflow can change layout without changing destination. Its perimeter note identifies the affected region and the constraint: “Stack City above Postal code once the longest city name no longer fits beside the code.”
 
 **Good Example:**
 
@@ -49,7 +49,8 @@ In a low-fidelity wireframe, annotate each breakpoint with the content reason ("
 
 **Guidelines:**
 
-- MUST set each breakpoint at the width where a content column stops reading well — collapsing below roughly 45 characters per line and adding a pane or breakpoint before body text exceeds about 66 (Bringhurst's measure), never past the 80-character WCAG AAA ceiling.
+- SHOULD note how each screen adapts when its layout materially differs across widths.
+- MUST set breakpoints where the content stops fitting or reading well. For body text, collapse columns below roughly 45 characters per line, and add a pane or breakpoint before the measure exceeds about 66 characters (Bringhurst's measure), never past the 80-character WCAG AAA ceiling.
 - MUST sketch the compact, medium, and expanded states as separate frames starting single-column at the smallest width, and annotate each transition with the content reason ("second pane fits above ~840dp") rather than a device name.
 - MUST keep the 3-5 primary destinations persistently visible across breakpoints — a bottom or tab bar on compact, a navigation rail on medium, a labeled sidebar on expanded — changing only the container, not the destination set.
 - MUST NOT hide primary navigation behind a hamburger on medium or expanded widths, reserving it for genuinely compact frames where the destinations cannot stay visible.

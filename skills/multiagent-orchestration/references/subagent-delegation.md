@@ -1,33 +1,40 @@
 # Selecting and Qualifying Actors
 
-Choose the route by the work the recipient must perform and the context it needs. Consult the active host's applicable execution guidance. When that guidance is absent, use the defaults here within current tool conditions, consulting official host documentation where needed.
-
-## Read Routing and Context Separation
-
-An exact lookup can return one line directly. A question spanning many files may need extensive intermediate reads, with only the conclusion and supporting citations entering the caller's context. An implementation assignment can start from settled requirements without inheriting the planning conversation. A fresh reviewer needs the artifact and governing criteria without the author's reasoning history.
-
-**Guidelines:**
-
-- SHOULD read exact paths, symbols, or bounded extracts directly. Use an eligible search route for broad discovery or a qualified investigator for a bounded question whose intermediate material benefits from isolation. When no investigator qualifies, use a permitted direct read.
-- MUST give an investigator the question, constraints, source identity, evidence to return, and read-only boundary. Request cited findings, material limitations, and unresolved questions. A concise return leaves the investigator free to read as much as the question needs within actual host limits.
-- MUST supply the implementer with the settled task and necessary discussion at its required fidelity. Keep unrelated conversation and private planning history outside the assignment. Choose a route with the context separation the task requires.
-- MUST give a selected independent reviewer a fresh context separate from every author or reviser, an exact stable target, original requirements, applicable policy and access to necessary evidence. For a selected research, plan or design deliverable review, use a separate eligible subagent by default, or an equivalent fresh non-author context selected by applicable host guidance. For deliverable and advisory reviews, exclude author receipts, asserted verdicts, prior findings, dispositions and revision narratives. For a posted external round, follow the project's independent-review input policy. Preserve reasoning that forms part of the artifact being reviewed.
+Use applicable host guidance and actual tool conditions to choose the route. When host guidance is absent, apply the defaults here, consulting official host documentation where needed. Qualify the assignment before applying the delegation matrix.
 
 ## Checkpoint Qualification
 
-The same host may permit an investigator, prohibit implementation delegation and still provide an eligible reviewer. A role name and a model choice establish neither permission nor independence.
+The same host may permit a reader, prohibit implementation delegation and still provide an eligible reviewer. A configured role establishes neither permission nor access to the required material.
 
 **Guidelines:**
 
-- MUST qualify the assignment at the point of use. Identify its purpose, proposed route, applicable eligibility conditions, actual role, material access, return channel and required authorization. For a review, check freshness, author independence and access to the current review policy and stable material.
-- MUST follow the applicable host's actor choices within those conditions. For implementation, the portable default is to assign eligible work to a qualified subagent. The responsible actor implements directly when delegation is unavailable or disallowed, provided direct work is permitted. Direct implementation preserves the same verification and review requirements.
-- MUST qualify implementation delegation, phase-deliverable review and implementation pre-flight separately when the workflow selects them. An earlier refusal, eligible reader, or direct implementation settles none of the later assignments. Use the already selected review route when eligible.
-- MUST record the determination, grounds and failed condition for each proposed assignment, including whether a reviewer actually ran, the current target, required-material coverage, policy, result and limitations. Requalify after relevant changes to purpose, material, policy or capabilities, retaining previous evidence, authority limits and consumed budgets.
-- MUST respect a prohibited purpose. Do not re-ask for unchanged permission, contrive parallel tasks, or substitute another invocation mechanism to evade it. If required independent review cannot run, report the specific cause and unreviewed scope to the governing workflow. The author cannot supply that review.
+- MUST identify the checkpoint or standalone task, purpose, proposed route, eligibility conditions, actor, material access, return channel and required authorization. For a review, check author independence, freshness and access to the current policy and stable target.
+- MUST qualify implementation delegation, plan review and pre-push review separately when Loop Engineering selects them. Direct or delegated implementation reaches the same review checkpoints. For post-push review, qualify the route the workflow selected. If an explicitly selected route is unavailable or fails, report the unmet checkpoint to its owner.
+- MUST record the determination and its grounds, including the failed condition, whether a selected review actually ran, its target, policy, required-material coverage, result and limitations. Requalify after relevant changes to purpose, material, policy or capability. Retain earlier evidence, authority limits and consumed budgets.
+- MUST respect a prohibited purpose. Do not repeat an unchanged permission request, contrive parallel tasks or substitute another mechanism to evade a restriction. If a required fresh reviewer cannot run, disclose the cause and unreviewed scope. The author cannot provide that review.
+
+## Delegation Matrix
+
+The driver applies this division to work already qualified for delegation. A reader, writer or reviewer executes its own bounded assignment and returns it to the caller. Receiving a contribution assignment is no reason to delegate that same work again. An actor taking ownership of a separate change or explicitly taking over an existing one acts as its driver. For a standalone assignment, perform only the roles and operations the task needs.
+
+| Actor    | Assignment when applicable                                                                                                                                                                                                                                  |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Driver   | Own intake, plan authorship, questions to the human, obtaining approval, finding triage, the push and pull request, the final check of the integrated diff, and reporting. Make exact lookups and edits whose brief would be longer than the diff directly. |
+| Reader   | Reduce a large input to a small conclusion and precise source locators. Suitable inputs include a wide search, CI failure log, long pull request thread or history.                                                                                         |
+| Writer   | Take eligible implementation, after approval when the workflow requires it. Run the checks, self-review, and commit locally by default. Return the result to the driver for integration and publication.                                                    |
+| Reviewer | Carry out the selected assessment in a fresh instance each round. A post-push reviewer or selected service posts its own review.                                                                                                                            |
+
+**Guidelines:**
+
+- MUST assign qualified work according to the matrix and applicable host guidance. The portable default for implementation is the eligible writer. The driver implements directly when delegation is unavailable or disallowed, or the brief would be longer than the diff, if direct work is permitted. Preserve required checks and review in every case.
+- MUST bound briefs and handbacks by shape and necessary evidence. Give a reader a question, constraints, source identity and a read-only assignment. Have it read as far as settling that question requires, with no arbitrary read, token or tool-call cap. Return the conclusion and precise locators, quoting only where exact wording is necessary, or identify what remains unresolved.
+- MUST use direct reads for an exact lookup or bounded extract and an eligible read-only route for a large-input reduction. Use the active host's search or investigator guidance for broad discovery and bounded investigation. If no reader qualifies, use a permitted direct route for the question.
+- MUST supply a writer with settled requirements and necessary discussion at the required fidelity, excluding unrelated conversation and accumulated planning history. The writer returns the [execution result](./implementation-package.md#execution-result). The driver reruns the final check on the integrated diff.
+- MUST preserve the selected review route and context boundary. For review of a substantive investigation, plan or design, follow applicable conduct review practices: by default use a separate eligible subagent, or an equivalent fresh non-author context under host guidance. A newly requested assessment uses a fresh reviewer and excludes earlier findings. An unchanged valid assessment can be reused under its governing criteria.
 
 ## Compatibility Preflight
 
-The sender may see a local diff or image unavailable in the recipient's workspace. A configured actor may lack a command, a read channel, or a way to deliver the result.
+The sender may see a local diff or image unavailable in the recipient's workspace. A configured actor may lack a command, read channel or way to deliver the result.
 
 **Guidelines:**
 

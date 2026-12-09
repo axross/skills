@@ -1,18 +1,18 @@
 ---
 name: expo-app-development
-description: Working on an Expo app's framework layer — the shell around the components, covering routes, app config, config plugins, permissions, safe areas, assets, on-device storage, testing, SDK upgrades, running a development build on a simulator or emulator, and shipping a build or update. Triggers on "expo-router", "prebuild", "CNG", "EXPO_PUBLIC_", "splash screen", "deep link", "expo-updates", "runtime version", "EAS", "expo-doctor", "simulator", "emulator", "adb", "simctl". For a component's composition, state, or styling, use the React component capabilities. Derives no rules for `+api.ts` API routes, web or server output (beyond serving the web build for verification), native module authoring, brownfield integration, DOM components, or App Clips.
+description: Working on the Expo framework layer. Triggers on "expo-router", "prebuild", "CNG", "EXPO_PUBLIC_", "splash screen", "deep link", "expo-updates", "runtime version", "EAS", "expo-doctor", "simulator", "emulator", "adb", "simctl". For component composition, state, or styling, use the React component capabilities. Consult Expo documentation for the installed SDK when working on `+api.ts` API routes, web or server output (except serving the web build for verification), native module authoring, brownfield integration, DOM components, or App Clips. Covers routing, app config, config plugins, permissions, safe areas, assets (including launcher icons, splash artwork, and Metro-bundled images), on-device storage, testing, SDK upgrades, development builds on a simulator or emulator, and shipping builds or updates.
 user-invocable: false
 ---
 
 # Expo App Development
 
-Use this capability whenever you work on the **framework layer** of an Expo app — the part that decides where files live, how a URL becomes a screen, what the native binary contains, what happens between launch and first paint, and how the app reaches a device. It owns the app; it does not own the components inside it.
+Use this skill for the Expo framework layer. For work that crosses into another capability:
 
-It does **not** own what a component is. Composition, props contracts, extracted hooks, state placement, memoization, loading and error surfaces, list virtualization, and test-hook naming belong to a React component development capability. It does **not** own how a surface looks: design tokens, colour, typography, spacing, themes, and stylesheet structure belong to a React component styling capability. Log levels, error-handling structure, and capture semantics belong to a software instrumentation capability — this skill covers only the Expo **wiring** of an error tracker. End-to-end test authoring belongs to an end-to-end testing capability — this skill covers only the Expo prerequisites for a run. Where a rule here has a counterpart in one of those, this skill states the Expo-layer mechanic and names the owner rather than restating its reasoning.
+- Route component composition and state to React component development, and component styles to React component styling.
+- Use software instrumentation for error capture policy and [Observability Wiring](./references/observability-wiring.md) to connect the tracker to Expo.
+- Use end-to-end testing to author flows and [What Needs a Native Build](./references/testing.md#what-needs-a-native-build) for Expo run prerequisites.
 
 **Version discipline.** Expo breaks between SDK releases, and an API surface frozen into a rule rots within one of them. Every version-sensitive statement in this skill names the SDK it was verified against, and where a surface is known to move, the rule is a **lookup** — consult the installed SDK's versioned documentation — rather than a fixed import path or component name. Treat an unversioned claim about Expo, in this skill or anywhere else, as suspect.
-
-**Scope of the routing sections.** Expo also ships surfaces this skill deliberately excludes, because no rule here was derived for them: API routes (`+api.ts`), server output and web deployment (serving the web build on a chosen port for verification aside), native module authoring, brownfield integration, DOM components, and App Clips. Where a task reaches one of those, say so rather than extrapolating from the rules below.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
@@ -22,7 +22,7 @@ See [project-layout.md](./references/project-layout.md) for:
 
 - choosing a source root, and keeping configuration files outside it
 - organizing by domain with per-kind subdirectories, and the by-kind top level to avoid
-- separating the `common/` and `core/` cross-cutting tiers, and when a module earns a place in `common/`
+- separating the `common/` and `core/` cross-cutting tiers, when a module earns a place in `common/`, and when a declared design-system tier takes a UI component regardless of how many domains import it
 - declaring a path alias and mirroring it into the test runner's module mapper
 - forking a module per platform, and the extension-free base file a fork requires
 - pointing the package entry at a module that runs before the router
@@ -112,8 +112,8 @@ See [assets-and-images.md](./references/assets-and-images.md) for:
 
 - embedding a font at build time versus loading one at runtime, and loading only the faces used
 - importing vector graphics as components, and the bundler wiring that requires
-- registering extra asset extensions, and pre-loading a heavy asset
-- supplying the app icon, adaptive icon, and splash image
+- bundling an in-app image with Metro, registering extra extensions, and pre-loading an asset
+- configuring native launcher icons, adaptive icon layers, and splash artwork
 - rendering a remote image with a cache policy, placeholder, and stable recycling key
 
 ## Permissions
@@ -139,17 +139,17 @@ See [data-and-storage.md](./references/data-and-storage.md) for:
 
 See [observability-wiring.md](./references/observability-wiring.md) for:
 
-- installing an error tracker's config plugin and bundler wrapper
-- wrapping the root component so unhandled errors are captured
-- tagging events with a release and an environment the build can identify
+- checking a tracker plugin’s native startup and wiring Metro for permitted symbolication
+- gating entry, root-wrapper and router integrations while retaining the app's error boundary
+- applying permitted release, environment and update enrichment
 - keeping an upload token to build time, and out of the app
-- disabling reporting in development without deleting the wiring
+- exercising allowed reporting in development and production-like builds
 
 ## Development Builds
 
 See [development-builds.md](./references/development-builds.md) for:
 
-- deciding whether a change needs a new native build or only a reload
+- deciding whether to rebuild a development client or reload it during local development
 - choosing a development build over the general-purpose client app
 - registering custom entries in the developer menu
 - selecting which build the launcher opens by default
@@ -182,8 +182,8 @@ See [build-and-updates.md](./references/build-and-updates.md) for:
 - what the app must declare regardless of which pipeline builds it
 - treating a hosted service and a self-hosted native pipeline as two adapters
 - separating build profiles by distribution and by the channel they subscribe to
-- deciding whether a change can ship as an over-the-air update at all
-- keeping a runtime version and an update channel compatible
+- choosing a new native build or an over-the-air update for a change to code or assets
+- targeting installed builds by platform and runtime version, and checking the EAS Update channel’s branch
 
 ## Expo MCP
 

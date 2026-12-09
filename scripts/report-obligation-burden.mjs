@@ -2,13 +2,8 @@
 // report-obligation-burden.mjs — concurrent obligation burden reporter for this
 // repository and no other.
 //
-// answers a question no per-skill check can: "how many rules is an agent
-// holding right now?" check-skill-body.mjs measures one skill at a time, and
-// its advisory tier warns when a single SKILL.md crosses a byte budget. but the
-// quantity that governs whether an agent actually follows a rule is the
-// obligation count held concurrently across every skill a session has loaded —
-// and that depends on which reference files get read, a decision made at
-// runtime that no per-skill check can see.
+// measure the obligations across the skills a session loads. the total depends
+// on which reference files the session reads.
 //
 // so this reports a range, never a single number:
 //   * the floor   — the SKILL.md bodies alone, what loading those skills costs
@@ -26,17 +21,8 @@
 // reading. ship the number first; a threshold, if ever, comes after there is
 // something to calibrate it against.
 //
-// the obligation definition is imported rather than re-implemented here, from
-// guidelines.mjs, the same module check-skill-body.mjs reads for its `guidelines:`
-// failures and `placement:` advisories, so all three agree on what a rule is.
-// the three views partition the same bullets:
-//   obligations    in-block bullets with an RFC-2119 keyword  (counted here)
-//   guidelines:    in-block bullets without one               (a failure there)
-//   placement:     out-of-block bullets with one              (an advisory there)
-//
-// scanned per skill: SKILL.md and every references/*.md — the same file set
-// check-skill-body.mjs scans, and for the same reason. scripts/ and assets/ carry
-// payload rather than rule-bearing text.
+// guidelines.mjs counts top-level RFC-2119 bullets inside a Guidelines block.
+// both repository reports scan SKILL.md and references/*.md using that boundary.
 //
 // it lives at the repository root rather than inside a skill because it reports
 // on a tree rather than validating one, and because every script bundled in a
@@ -52,13 +38,13 @@
 //             then its `.claude/skills` root — so `code-review` works from
 //             anywhere without typing a path.
 //     --mandated
-//             the set CLAUDE.md mandates, reported in the three tiers it is
-//             actually scoped to — every session, tasks that touch the project,
+//             the set the project entry mandates, reported in the three tiers it is
+//             scoped to for a human-facing driver — baseline, project work,
 //             and tasks that change something — cumulatively, so the first row
 //             is what a question-answering session carries and the last is what
 //             a change-delivering one does. combines with further paths or
-//             names, so `--mandated code-review` reports what a review round
-//             actually carries; extra selectors land in the total, not in the
+//             names, so `--mandated code-review` reports the baseline with review skills
+//             added; extra selectors land in the total, not in the
 //             tiers, which describe the mandated set alone.
 //
 //   with no arguments it reports every skill in the repository.
@@ -68,11 +54,7 @@
 //   2  bad invocation: an unknown flag, a name or path that resolves to no
 //      skill, or a selection that ends up empty
 //
-// token figures are a byte proxy, not a tokenizer count — the divisor and its
-// uncertainty are imported from token-estimate.mjs, the same module
-// check-skill-body.mjs's size advisory divides by, so the two can never report a
-// different estimate for the same file. the obligation counts are exact, and
-// they are the figure the instruction-following evidence actually concerns.
+// token-estimate.mjs supplies the byte divisor and uncertainty used by AS102.
 
 import { readdir, readFile, stat } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
@@ -90,44 +72,12 @@ const SOURCE_ROOT = join(REPO_ROOT, "skills");
 const INSTALLED_ROOT = join(REPO_ROOT, ".claude", "skills");
 
 /**
- * the mandated set, in the three tiers CLAUDE.md's Response Approach actually
- * scopes it to, rather than one always-on set, which is what this constant used
- * to claim and what the report used to print.
- *
- * each tier states the condition under which a session carries it, and the
- * tiers are cumulative: a session that changes something carries all three, a
- * session that only touches the project carries the first two, and a session
- * that does neither carries the first alone. reporting the sum of all three as
- * "every session" overstates what an ordinary question-answering session holds
- * by the whole of the last two tiers.
- *
- * the scoping is quoted rather than invented. `professional-behavior` is
- * required "in every session, before anything else … they apply to a task that
- * changes nothing as fully as to a delivered change". `software-development` is
- * required "at the start of every task that touches the project", and its own
- * description adds "Not for a session that touches nothing".
- * `loop-engineering` governs "any code change or document update", and the same
- * section says "Tasks that change nothing stay outside the loop". Change work
- * also loads multiagent-orchestration. For a read-only investigation that needs
- * an actor, include that skill in the selected set for the particular task.
- *
- * CLAUDE.md's Response Approach is the authority for all of it; this constant is
- * a convenience copy, and the coupling is by convention rather than by parse —
- * for the tier boundaries exactly as for the membership. that is a deliberate
- * limit, not an oversight: a prose parse cannot identify the full set.
- * `professional-behavior` appears in CLAUDE.md as a literal hyphenated name and
- * `loop-engineering` as a link path, but `software-development` is named only
- * descriptively — "the project's baseline development practices" — so a parser
- * would silently undercount the set and look like it worked. a parse of the
- * conditions would fail the same way, and less visibly.
- *
- * what is pinned mechanically: a test asserts every name here resolves to a real
- * skill, so renaming or deleting one fails loudly rather than silently dropping
- * it from the floor. claiming a stronger pin than that would be worse than
- * documenting this one.
+ * cumulative baseline for a human-facing driver under the project entry in
+ * AGENTS.md, imported by CLAUDE.md. A delegated job selects guidance by its
+ * assignment, so these rows do not estimate its context.
  */
 const MANDATED_TIERS = [
-  { condition: "every session", skills: ["professional-behavior"] },
+  { condition: "human-facing session", skills: ["professional-behavior"] },
   { condition: "+ task touches the project", skills: ["software-development"] },
   { condition: "+ task changes something", skills: ["loop-engineering", "multiagent-orchestration"] },
 ];
@@ -367,8 +317,8 @@ function render(measurements, selectionLabel, tiers = null) {
     "",
     ...(tiers ? tierBlock(tiers) : []),
     "Obligation counts are exact. Token figures divide UTF-8 bytes by",
-    `${BYTES_PER_TOKEN} and are good to ${PROXY_UNCERTAINTY}; the raw byte counts are shown so the`,
-    "division can be redone. No threshold is defined — this reports a",
+    `${BYTES_PER_TOKEN}. Calibration on ${PROXY_UNCERTAINTY}.`,
+    "Raw byte counts are shown. No threshold is defined — this reports a",
     "range, it never passes or fails.",
   ];
   return lines.join("\n");
@@ -382,7 +332,7 @@ references/*.md read too). With no arguments, reports every skill.
 
   <path>      a skill directory, or a directory whose subdirectories are skills
   <name>      a skill name, resolved against this repository's skill roots
-  --mandated  the set CLAUDE.md mandates, in its three cumulative tiers
+  --mandated  the human-facing driver baseline in three cumulative tiers
 
 Exit codes: 0 a report was produced (always), 2 bad invocation.
 No threshold is defined — this never fails on the numbers it reports.`;
@@ -419,7 +369,7 @@ async function main() {
       const resolved = await resolveArgument(name);
       if (resolved.length === 0) {
         fail2(
-          `The mandated skill "${name}" resolves to no skill under "${SOURCE_ROOT}" or "${INSTALLED_ROOT}". CLAUDE.md's Response Approach owns this set and its per-tier scoping; update MANDATED_TIERS to match it — MANDATED_SKILLS is derived from it, not edited directly.`,
+          `The mandated skill "${name}" resolves to no skill under "${SOURCE_ROOT}" or "${INSTALLED_ROOT}". AGENTS.md's Response Approach owns this set and its per-tier scoping; update MANDATED_TIERS to match it — MANDATED_SKILLS is derived from it, not edited directly.`,
         );
       }
       resolved.forEach(add);
@@ -444,9 +394,9 @@ async function main() {
 
   const selectionLabel =
     mandated && selectors.length === 0
-      ? "the set CLAUDE.md mandates, tiered by session kind below"
+      ? "the human-facing driver baseline, tiered by session kind below"
       : mandated
-        ? "the set CLAUDE.md mandates, plus the skills named"
+        ? "the human-facing driver baseline, plus the skills named"
         : selectors.length === 0
           ? "every skill in the repository"
           : "the skills named";

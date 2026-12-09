@@ -1,36 +1,43 @@
+---
+type: Procedure
+title: Code Review
+description: How to invoke a reviewer on each host and verify that the reviewer received repository policy.
+---
+
 # Code Review
 
-This repository selects post-PR independent review by the authoring session's
-host. Codex and Claude Code request hosted reviews; Amp uses a fresh review
-child thread that publishes to the PR. Every route works from the created PR.
-[`REVIEW.md`](../../REVIEW.md) owns the review policy and the output
-contract; this document owns invocation, setup, and failure handling.
+[AGENTS.md](../../AGENTS.md#code-review-rules) states which post-push review
+route each session host uses. [`REVIEW.md`](../../REVIEW.md) owns the review
+policy and the output contract; this document owns each provider's invocation, setup, and failure
+handling. For the Claude reviewer, its setup requirements, the runner
+controls, the read limits and the diagnosis of a missing review are in
+[Claude CI Reviewer Controls](./review-automation.md).
 
-| Session host | Trigger                   | Answers as                                                            | Runs from                                                               |
-| ------------ | ------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Claude Code  | `@claude review`          | `claude[bot]`                                                         | [`claude-review.yaml`](../../.github/workflows/claude-review.yaml) here |
-| Codex        | `@codex review`           | `chatgpt-codex-connector[bot]`                                        | The Codex GitHub integration, configured outside this repository        |
-| Amp          | Fresh review child thread | The review thread's permitted GitHub identity, with agent attribution | A separately qualified Amp thread                                       |
+| Session host | Answers as                                                            | Runs from                                                               |
+| ------------ | --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Claude Code  | `github-actions[bot]` (expected during the posting-token trial)       | [`claude-review.yaml`](../../.github/workflows/claude-review.yaml) here |
+| Codex        | `chatgpt-codex-connector[bot]`                                        | The Codex GitHub integration, configured outside this repository        |
+| Amp          | The review thread's permitted GitHub identity, with agent attribution | A separately qualified Amp thread                                       |
 
-A route that fails or is unavailable grants no automatic fallback to another.
-If the route the session's host selects cannot be obtained and no human
-explicitly replaces it, record the unmet independent-review gate.
+A route that fails or is unavailable leaves the post-push review gate unmet, as
+[Review Terms](../../skills/loop-engineering/references/review-workflow.md#review-terms)
+defines.
 
 ## Run the Amp reviewer
 
 After creating the draft PR, start a fresh review child thread through the
 qualified [Amp thread route](./amp-execution.md).
 Apply Loop's [review-workflow contract](../../skills/loop-engineering/references/review-workflow.md)
-for the selected route, review target, and evidence of direct PR publication.
-Use Multiagent Orchestration's [review session guidance](../../skills/multiagent-orchestration/references/review-sessions.md)
-to run and close that child.
+for context independence, required materials, direct PR publication and cleanup.
 The assignment selects `REVIEW.md` and the applicable review practices. The
-thread's workspace starts on the project's default branch, so direct it to fetch
-the PR's base/head material rather than review that initial checkout.
+thread's workspace starts on the project's default branch, so direct it to read
+the PR's head material as data by retrieving it at the head revision, without
+checking out or executing the head, rather than review that initial checkout.
+That is an instruction to the child; this repository does not enforce it.
 
 Publication uses the qualified GitHub channel and REVIEW.md's Amp arrangement:
 a non-gating `COMMENT` review with the repository's agent attribution.
-After posting, Amp's thread menu supplies **Archive**, which retains the
+For Loop's cleanup, Amp's thread menu supplies **Archive**, which retains the
 thread URL and history; use an equivalent permitted lifecycle tool when the
 active session exposes one. The [thread documentation](https://ampcode.com/docs/threads)
 describes that operation. No hosted bot trigger is posted for this route.
@@ -42,24 +49,33 @@ Comment `@claude review` on a pull request to run
 is that pull request, and the reviewer reads `REVIEW.md` as its
 highest-priority review policy. Completion consists of severity-tagged inline
 findings with `file:line` evidence and concrete fixes, plus one summary comment.
-The review is advisory and never posts an approval or request-changes verdict.
+The review never posts an approval or request-changes verdict; the posted
+review gates the loop's ready transition, and merge stays with the maintainer.
 
 The workflow answers repository owners, members, and collaborators only. An
 outside contributor's request is a no-op. The trigger uses phrase containment,
 so a comment carrying the phrase alongside other text still fires it — which is
 why the request is posted as a comment of its own.
 
-The Claude route is inert until an operator installs the
-[Claude GitHub App](https://github.com/apps/claude) and adds the
-`CLAUDE_CODE_OAUTH_TOKEN` repository secret. Generate that token with
-`claude setup-token`. Pay-as-you-go operation instead requires an
-`ANTHROPIC_API_KEY` secret and the corresponding workflow input change.
-
 Optional telemetry requires both the
 `CLAUDE_OTEL_EXPORTER_OTLP_ENDPOINT` repository variable and the
 `CLAUDE_OTEL_EXPORTER_OTLP_HEADERS` repository secret. If the endpoint is
 unset, the workflow disables telemetry. Scope the ingestion token to writing
-metrics and logs only because the reviewer has broad `Bash` access.
+metrics and logs only, because the commands the reviewer may run inherit the
+job's environment, and the telemetry headers are in it.
+
+The workflow's job scopes, its fixed head reader and its strict tool list, its
+setup requirements, its advisory check and the diagnosis of a review that never
+arrives are in [Claude CI Reviewer Controls](./review-automation.md). A review
+that does not arrive starts at its
+[missing-review diagnosis](./review-automation.md#diagnose-a-missing-review).
+The check is not a required status and a pull request can edit it; see
+[what it establishes](./review-automation.md#check-the-review-workflow).
+The Claude App route previously posted as `claude[bot]`. With the repository's
+Actions token, expect `github-actions[bot]`, an account shared by workflows.
+Identify the Claude result by matching the request, PR head, workflow run and
+published summary or inline finding. Record the observed login and result
+links using the [qualification procedure](./review-automation.md#qualify-the-posting-token-after-merge).
 
 ## Run the Codex reviewer
 
@@ -81,14 +97,11 @@ identifies `## Code Review Rules` in `AGENTS.md` as its repository-rules hook.
 The root [`AGENTS.md`](../../AGENTS.md) uses that heading to route to
 [`REVIEW.md`](../../REVIEW.md) and the existing methodology, rather than copy
 their checks. A resolvable route is not evidence that the connector traversed
-it. The provider documents a native P0/P1-only report (see
-[Codex with GitHub](https://learn.chatgpt.com/codex/third-party/github), checked
-2026-10-06). REVIEW.md explicitly accepts native presentation and reporting
-scope. Neither that documented filter nor absent lower-priority completeness
-proof blocks this route. This acceptance does not establish the connector's
-current configuration or exhaustive coverage; historical P2/P3 output likewise
-does not establish the current filter setting. Any actual finding still needs
-disposition under Loop and Delivery.
+it. Consult the provider's [Codex with GitHub](https://learn.chatgpt.com/codex/third-party/github)
+guidance for its current priority filter. REVIEW.md accepts the native
+presentation and reporting scope. A result alone cannot establish the
+connector's configured filter or exhaustive coverage. Every reported finding,
+including P2 and P3, needs a disposition under Loop and Delivery.
 
 ## Qualify Codex policy delivery
 
@@ -126,7 +139,7 @@ For a representative authorized draft review, maintainers MUST:
    successful CI or trigger reaction alone is not a completed review.
 3. Inspect original findings, explicit limitations and result correlation
    against REVIEW.md's adopted arrangement. Apply
-   [Loop Engineering's review-completion boundary](../../skills/loop-engineering/references/independent-review.md)
+   [Loop Engineering's review-completion boundary](../../skills/loop-engineering/references/post-push-review.md#review-completion-evidence)
    rather than requiring affirmative assertions for every successful check,
    custom labels, a formal review object, a zero tally or a boilerplate-free
    summary. Do not translate priorities or manufacture a compliant tally.
@@ -164,8 +177,10 @@ or live report-conformance checks.
 
 ## Review a change to the review arrangement through the session's own route
 
-A change to this document, to [`REVIEW.md`](../../REVIEW.md), to
-[`claude-review.yaml`](../../.github/workflows/claude-review.yaml), or to the
+A change to this document, to [Claude CI Reviewer Controls](./review-automation.md),
+to [`REVIEW.md`](../../REVIEW.md), to
+[`claude-review.yaml`](../../.github/workflows/claude-review.yaml), to the
+scripts under [`.github/scripts/`](../../.github/scripts), or to the
 skills a selected route reads is reviewed the same way anything else is: through
 whichever route the session's host selects. A proposed change to the review
 arrangement still needs review outside the author's context; selecting a route

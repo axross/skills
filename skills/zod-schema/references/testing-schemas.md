@@ -19,7 +19,7 @@ What is worth asserting is the part the schema's author chose — an optionality
 
 ## Fixtures Are Input
 
-A fixture is what goes **into** a parse, so it is typed with `z.input<typeof Schema>`, not `z.infer` (see [transforms-and-pipes.md](./transforms-and-pipes.md)).
+A valid fixture supplied to a parse takes the input type, `z.input<typeof Schema>` (see [transforms-and-pipes.md](./transforms-and-pipes.md)).
 
 Typing a fixture with the output type works until the schema gains a transform, at which point every fixture fails to compile — or, worse, keeps compiling because the two types happen to coincide and silently stops representing what a producer sends.
 
@@ -36,11 +36,11 @@ const baseBlogPost: BlogPostInput = {
 };
 ```
 
-A branded schema (see [schema-modules.md](./schema-modules.md)) adds a wrinkle: a branded value cannot be written as a literal, so a fixture holding one must be produced by parsing. That is the cost of branding, and it is paid in the fixtures.
+Type a valid raw fixture with `z.input` and pass it to the owning parser to produce a branded value. [Closed Test Fixtures](./schema-modules.md#closed-test-fixtures) shows when a fixture can choose its own vocabulary and when to narrow the production schema.
 
 **Guidelines:**
 
-- MUST type a fixture with `z.input<typeof Schema>`.
+- MUST type valid fixture input with `z.input<typeof Schema>`. For a rejection case, pass the deliberately invalid raw value as `unknown` to the boundary that must reject it.
 - MUST build a fixture from a real observed payload where one is available, rather than from the schema's own field list — a fixture derived from the schema cannot detect that the schema is wrong.
 - SHOULD construct variant fixtures by spreading a base fixture, so a new required field breaks one declaration rather than twenty.
 
@@ -68,9 +68,7 @@ it("still rejects a cover image missing its Open Graph size", () => {
 
 ## Round-Tripping a Codec
 
-Whether a codec's encoded output is part of the public contract, and so earns a test, is a unit-testing capability's call. What Zod adds is a reason that call is easy to get wrong: a codec's read half is exercised by every read path, its write half usually is not, and the asymmetries in [codecs.md](./codecs.md) mean a passing decode implies nothing at all about encode.
-
-The Zod-specific shape of the test is a round trip through the codec's own two directions — `.encode()` over a `.decode()` result — which catches the field the decode side reads and the encode side forgets.
+For a boundary that writes encoded values, pass the decoded fixture back to the codec’s encoder and compare its output with the expected wire value. Use the original fixture for a lossless round trip or the expected canonical form when encoding normalizes it. The [timestamp example](./codecs.md#what-a-codec-is-for) shows both calls. The project’s unit-testing practices own coverage of the public contract.
 
 **Guidelines:**
 

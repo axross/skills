@@ -1,6 +1,6 @@
 ---
 name: jest-testing
-description: Working on Jest itself — the runner layer rather than the tests' content, covering its config, API, CLI, and transform and isolation mechanics. Triggers on a Jest config, `jest.fn`, `jest.spyOn`, `jest.mock`, `unstable_mockModule`, `useFakeTimers`, `toMatchSnapshot`, `moduleNameMapper`, `transformIgnorePatterns`, `next/jest`, `jest-expo`, a `--runInBand` or `--detectOpenHandles` run, or `Cannot use import statement outside a module`. For what is worth testing and the unit-versus-e2e call, use a unit-testing capability; for browser or device suites, an end-to-end-testing one. Baseline Jest 30.4.2.
+description: Writing Jest promise assertions with `.resolves` or `.rejects`, choosing a Jest config file for an ESM package, or debugging how the runner executes a suite. Use a unit-testing capability to decide what to test and an end-to-end-testing capability for browser or device suites. Covers Jest's API, configuration, and CLI, including `jest.fn`, `jest.spyOn`, `jest.mock`, `unstable_mockModule`, `useFakeTimers`, `toMatchSnapshot`, `moduleNameMapper`, `transformIgnorePatterns`, `next/jest`, `jest-expo`, `--runInBand`, `--detectOpenHandles`, or `Cannot use import statement outside a module`. Baseline Jest 30.4.2.
 user-invocable: false
 ---
 
@@ -21,7 +21,6 @@ It also does not own the **framework** an integration sits inside. That Next.js 
 **Guidelines:**
 
 - MUST resolve a version-sensitive question against the installed Jest's own documentation rather than from memory, and state the version the answer came from.
-- MUST ask Jest itself — `--listTests`, `--showConfig` — what a configuration actually selects, rather than reasoning about the pattern; its glob and regex matching does not read off the page.
 - SHOULD type every mock against the interface it replaces; a bare `jest.fn()` accepts and returns anything, so it survives a signature change that should have broken the test.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
@@ -40,7 +39,8 @@ See [boundary-and-versions.md](./references/boundary-and-versions.md) for:
 
 See [configuration.md](./references/configuration.md) for:
 
-- where the config may live, and why `"type": "module"` forces a `jest.config.cjs`
+- choosing between `export default` in `jest.config.js` or `jest.config.mjs` and `module.exports` in `jest.config.cjs` for a `"type": "module"` package
+- inspecting effective settings with `--showConfig` after changing a config or adopting a preset
 - adopting a preset without discarding the `transform` it already set
 - `projects` and `displayName` for suites needing different environments or timeouts
 - `rootDir`, `<rootDir>`, `roots`, and deriving `moduleNameMapper` from `tsconfig.json` paths
@@ -54,7 +54,7 @@ See [test-discovery.md](./references/test-discovery.md) for:
 - colocated specs versus a `__tests__/` directory
 - separating a Jest suite from a Playwright suite by extension, so neither collects the other's files
 - discovery ignores versus file-map exclusion, and why `modulePathIgnorePatterns` does not block every relative import
-- `--listTests`, and why `--passWithNoTests` turns the worst misconfiguration into a pass
+- checking which files Jest selects with `--listTests` after changing discovery options, and why `--passWithNoTests` can hide an empty suite
 
 ## The Test API
 
@@ -83,9 +83,10 @@ See [matchers.md](./references/matchers.md) for:
 
 See [asynchronous.md](./references/asynchronous.md) for:
 
-- the four await forms, and why `done` needs a `try`/`catch` or a failed assertion surfaces as a timeout
-- the missing `await` that makes a test pass asserting nothing, and `valid-expect` which catches it
-- `.rejects` and `expect.assertions(n)`, so a resolution cannot satisfy a rejection test
+- testing a promise's fulfilled value or rejection reason with an awaited or returned `.resolves` or `.rejects` matcher
+- guarding a rejection assertion inside `catch` with `expect.assertions(n)` when fulfillment would skip it
+- forwarding callback and assertion errors with `done(error)` when the API returns nothing awaitable
+- spotting a missing `await` or `return` with `valid-expect`
 - the 5000 ms default, and setting `testTimeout` at the narrowest scope that needs it
 - a timeout that rejects Jest's wait while the async body continues beyond `afterEach`
 - `waitForUnhandledRejections`, which defaults to `false` despite what its name suggests
@@ -98,8 +99,8 @@ See [mock-functions.md](./references/mock-functions.md) for:
 - `mockReturnValue`, `mockResolvedValue`, `mockRejectedValue`, their `Once` variants, and `withImplementation`
 - `jest.spyOn` including its `"get"`/`"set"` form, and why an assigned `jest.fn()` cannot be restored
 - `jest.replaceProperty` for a non-function property such as one on `process.env`
-- `mockClear` versus `mockReset` versus `mockRestore`, and why `mockRestore` does nothing to a bare `jest.fn()`
-- `jest.mocked()`, `jest.Mocked<T>`, and `jest.Spied<T>` replacing the removed `jest.SpyInstance`
+- [when to use `mockClear`, `mockReset`, or `mockRestore`](./references/mock-functions.md#the-three-reset-levels)
+- `jest.mocked()` and [typing or migrating a method spy](./references/typescript.md#typing-a-method-spy)
 - the type safety a bare `jest.fn()` gives up that an injected fake keeps
 
 ## Module Mocking
@@ -155,7 +156,7 @@ See [typescript.md](./references/typescript.md) for:
 - `ts-jest` versus `@swc/jest` versus `babel-jest`, and that only the first type-checks
 - pairing a stripping transformer with a separate `tsc --noEmit`
 - `isolatedModules`, which trades cross-file analysis for speed and makes `import type` necessary
-- `jest.mocked`, `jest.Mocked<T>`, `jest.Spied<T>`, `jest.Replaced<T>`
+- `jest.mocked`, `jest.Mocked<T>`, [`jest.Spied<T>` for method spies](./references/typescript.md#typing-a-method-spy), `jest.Replaced<T>`
 - Jest 30's stricter `toHaveBeenCalledWith` inference, which surfaces real argument drift as a build error
 
 ## Transforms and Module Resolution
