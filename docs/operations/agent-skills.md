@@ -326,16 +326,27 @@ Each entry's status and the index follow the
   identifies how to verify the maintainer’s adoption. The job token still reaches
   the reviewer’s environment and the checkout’s Git configuration. For its
   lifetime and remaining permissions, see the [review runbook](./review-automation.md).
-- **Evidence pending.** Keep [#773](https://github.com/axross/skills/issues/773)
-  open through an eligible, authorized review of a same-repository PR after
-  merge. Record the effective workflow and action revisions, job permissions,
-  request, PR head, run and result links there. Verify the author on the
+- **Evidence pending.** [#773](https://github.com/axross/skills/issues/773) was
+  closed as completed on 2026-12-07 (UTC) after the rollout merged. Evidence
+  recorded on #773 for
+  [the PR #777 review](https://github.com/axross/skills/issues/773#issuecomment-7424096216),
+  [the PR #778 review](https://github.com/axross/skills/issues/773#issuecomment-7424560685)
+  and [the PR #783 review](https://github.com/axross/skills/issues/773#issuecomment-7425489962)
+  confirmed the summary path as `github-actions[bot]`; none of those reviews
+  reported a finding on a diff line. Keep
+  [#1033](https://github.com/axross/skills/issues/1033) open until a pull
+  request resolves this entry, or records a blocker or an adopted App-token
+  fallback confirmed by a real review. Record the effective workflow and action
+  revisions, job permissions, request, PR head, run and result links there for
+  each eligible, authorized review of a same-repository PR on the merged route.
+  Verify the author on the
   summary and on a genuine inline finding. A clean review leaves the inline
   path pending. Resolve the exception after both paths and their authors are
   confirmed on the merged route.
 - **Status and fallback.** Active pending qualification. If a failed operation
   establishes a credential or scope blocker, record the failing step, its
-  non-sensitive evidence and the condition for reassessment on #773. Recovery
+  non-sensitive evidence and the condition for reassessment on
+  [#1033](https://github.com/axross/skills/issues/1033). Recovery
   requires maintainer adoption of the App-token fallback and confirmation from
   a real review on that route. Keep the exception Active in that case.
   Reassess if the action’s token handling, the workflow or the App’s grant
