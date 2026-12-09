@@ -9,7 +9,7 @@ const { load: parseYaml } = createRequire(
   import.meta.resolve("markdownlint-cli2"),
 )("js-yaml");
 const TRUSTED_VERSION_TAG =
-  /^(?:actions\/(?:checkout|setup-node|upload-artifact|download-artifact)@v4|actions\/github-script@v7|anthropics\/claude-code-action@v1)(?:\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))?$/;
+  /^(?:actions\/(?:checkout|setup-node|upload-artifact|download-artifact)@v4|actions\/github-script@v7)(?:\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))?$/;
 const PIN_WITH_RELEASE =
   /^[\w.-]+\/[\w./-]+@[a-f0-9]{40}\s+#\s+v\d+\.\d+\.\d+\S*$/;
 
@@ -61,8 +61,6 @@ describe("CI action references", () => {
     "actions/upload-artifact@v4",
     "actions/download-artifact@v4",
     "actions/github-script@v7",
-    "anthropics/claude-code-action@v1",
-    "anthropics/claude-code-action@v1.0.244",
   ])("accepts a trusted publisher's version tag without a SHA label: %s", (value) => {
     expect(() =>
       checkActionPins(`jobs:\n  gate:\n    steps:\n      - uses: ${value}\n`),
@@ -144,6 +142,8 @@ describe("CI action references", () => {
     "actions/checkout@v999",
     "actions/setup-node@v3.4.0",
     "actions/github-script@v4",
+    "anthropics/claude-code-action@v1",
+    "anthropics/claude-code-action@v1.0.296",
     "anthropics/claude-code-action@v42",
     "actions/checkout@main",
     "anthropics/claude-code-action@main # v1.0.244",
