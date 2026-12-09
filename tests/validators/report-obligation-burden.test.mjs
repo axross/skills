@@ -33,6 +33,7 @@ const MANDATED_SKILLS = [
   "professional-behavior",
   "software-development",
   "loop-engineering",
+  "multiagent-orchestration",
 ];
 
 /** a skill body stating `count` obligations under one Guidelines block. */
@@ -248,7 +249,7 @@ describe("report-obligation-burden.mjs", () => {
       const result = report("--mandated");
 
       expect(result).toPassCleanly();
-      // not "the always-on set": two of the three mandated skills carry a
+      // not "the always-on set": the project-specific mandated skills carry a
       // condition (the session touches the project, or changes something),
       // so only `professional-behavior` applies unconditionally.
       expect(result.stdout).toMatch(/the set CLAUDE\.md mandates/);
@@ -290,7 +291,7 @@ describe("report-obligation-burden.mjs", () => {
       const result = report("--mandated", "code-review", "quality-assurance");
 
       expect(result).toPassCleanly();
-      expect(result.stdout).toMatch(/Obligation burden for 5 skill\(s\)/);
+      expect(result.stdout).toMatch(/Obligation burden for 6 skill\(s\)/);
     });
 
     it("counts a skill once when it is selected twice", async () => {
@@ -333,13 +334,13 @@ describe("report-obligation-burden.mjs", () => {
 
     it("resolves every mandated skill name to a real skill", async () => {
       // the one mechanical pin available on MANDATED_SKILLS: CLAUDE.md's prose
-      // owns the set, and a prose parse cannot see all three (software-development
+      // owns the set, and a prose parse cannot see the complete set (software-development
       // is never named by its skill name there), so a rename or deletion is what
       // this catches. `--mandated` exits 2 when a name resolves to nothing.
       const result = report("--mandated");
 
       expect(result).toExitWith(0);
-      expect(result.stdout).toMatch(/Obligation burden for 3 skill\(s\)/);
+      expect(result.stdout).toMatch(/Obligation burden for 4 skill\(s\)/);
     });
   });
 
@@ -631,12 +632,12 @@ describe("report-obligation-burden.mjs", () => {
       // carve-out and the implementation-package.md contracts extend existing
       // bullets) and three in `software-development`'s Device Checks.
 
-      // the measured corpus contains 35,517 SKILL.md bytes and 301,011 bytes
-      // including references, at 4.76 bytes/token; Loop has 257 ceiling obligations.
-      expect.soft(totals.floorObligations).toBe(22);
-      expect.soft(totals.floorTokens).toBe(7_462);
-      expect.soft(totals.ceilingObligations).toBe(603);
-      expect.soft(totals.ceilingTokens).toBe(63_238);
+      // after the split, the change tier includes both the development flow and
+      // orchestration. Refresh these fixtures from the four-skill report.
+      expect.soft(totals.floorObligations).toBe(25);
+      expect.soft(totals.floorTokens).toBe(8_167);
+      expect.soft(totals.ceilingObligations).toBe(623);
+      expect.soft(totals.ceilingTokens).toBe(66_116);
     });
 
     it("reports the three tiers CLAUDE.md scopes the set to, cumulatively", async () => {
@@ -663,10 +664,10 @@ describe("report-obligation-burden.mjs", () => {
       expect.soft(tiers[1].ceilingObligations).toBe(346);
       expect.soft(tiers[1].ceilingTokens).toBe(37_616);
 
-      expect.soft(tiers[2].floorObligations).toBe(22);
-      expect.soft(tiers[2].floorTokens).toBe(7_462);
-      expect.soft(tiers[2].ceilingObligations).toBe(603);
-      expect.soft(tiers[2].ceilingTokens).toBe(63_238);
+      expect.soft(tiers[2].floorObligations).toBe(25);
+      expect.soft(tiers[2].floorTokens).toBe(8_167);
+      expect.soft(tiers[2].ceilingObligations).toBe(623);
+      expect.soft(tiers[2].ceilingTokens).toBe(66_116);
 
       // the last tier is the total, by construction. asserting it rather than
       // trusting it is what would catch a tiering that silently dropped a skill
@@ -693,8 +694,8 @@ describe("report-obligation-burden.mjs", () => {
       // that — it would keep passing even if `code-review` contributed
       // nothing at all, which is exactly the regression this pair exists to
       // catch.
-      expect(tiersOf(stdout)[2].ceilingObligations).toBe(603);
-      expect(totalsOf(stdout).ceilingObligations).toBeGreaterThan(603);
+      expect(tiersOf(stdout)[2].ceilingObligations).toBe(623);
+      expect(totalsOf(stdout).ceilingObligations).toBeGreaterThan(623);
     });
 
     it("prints no tier block without --mandated", async () => {

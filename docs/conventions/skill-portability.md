@@ -20,7 +20,7 @@ authority to define or override it. A project's description of an instruction
 as generic framing does not lower its priority; its actual source and priority
 determine how a conflict is resolved.
 
-An installing project receives the gates — a human-approved plan before edits,
+A project that adopts Loop Engineering receives the gates — a human-approved plan before edits,
 required verification, mandatory independent review, a ready state only after
 convergence — within that hierarchy and the tool's usage conditions. Compatible
 gates remain applicable. A gate that cannot be satisfied without violating a
@@ -28,7 +28,11 @@ higher-priority instruction or tool condition MUST be reported as unmet, not
 waived or resolved by declaring project policy superior. Placing a declaration
 in an entry file changes neither its authority nor the active host's rules.
 
-Non-code deliverable review belongs to conduct's output-quality practice, including read-only requests. It does not by itself enroll those requests in the change loop; eligible reviewer mechanisms still follow host guidance.
+Professional Behavior requires independent review of substantive non-code
+deliverables, including read-only investigations. Multiagent Orchestration can
+qualify the actor and carry the materials for that review independently of
+Loop Engineering. When both skills apply to a change, Loop selects the
+checkpoint and Multiagent Orchestration carries out its selected assignment.
 
 The skill states its own constraints; host entry or operations guidance explains
 their application using the actual host instructions. This keeps host-specific

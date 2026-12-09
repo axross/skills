@@ -1,6 +1,6 @@
 ---
 name: loop-engineering
-description: Driving a code change or document update through reviewed research, plan, and design outputs → approval → execution → verification → independent review, including review-route selection, blocked verification, pending review/CI, run recovery, and releasing a merged or closed change's local resources. Owns phase placement, approval revision, evidence, finding state, and recovery meaning—not generic deliverable-review method, check-failure diagnosis, host execution APIs, or delivery storage. Development practices own verification diagnosis; conduct practices own non-code deliverable review; project policy chooses gates and branches. Covers created-resource records and claims on shared simulators, emulators, devices and ports. Defer to a host project's own more-specific change loop where present. Not for standalone read-only questions, investigations, or reviews that change nothing.
+description: Driving a code change or document update through reviewed research, plan, and design outputs → approval → execution → verification → independent review, including review-route selection, blocked verification, pending review/CI, run recovery, and releasing a merged or closed change's local resources. Apply Multiagent Orchestration when installed to staff the existing checkpoints. Owns phase placement, approval revision, evidence, finding state, and recovery meaning—not generic deliverable-review method, check-failure diagnosis, host execution APIs, or delivery storage. Development practices own verification diagnosis; conduct practices own non-code deliverable review; project policy chooses gates and branches. Covers created-resource records and claims on shared simulators, emulators, devices and ports. Defer to a host project's own more-specific change loop where present. Not for standalone read-only questions, investigations, or reviews that change nothing.
 user-invocable: false
 ---
 
@@ -12,9 +12,9 @@ Project policy owns which change-delivery gates apply, external code-review inde
 
 This skill does not assign priority between runtime-injected instructions and project mandates. Host entry guidance explains how to apply the active host's actual instruction hierarchy; it cannot redefine that hierarchy. Resolve conflicts using each instruction's actual source and priority, respect tool usage conditions, and report any project gate that cannot be satisfied within those boundaries.
 
-The loop driver is the actor currently responsible for advancing a change against its approved plan and required evidence. When that driver delegates a contribution, it is the parent for that assignment. Launching a separately owned change does not make its launcher that change's driver. Receiving a result does not by itself transfer the loop, human decision authority, or operation grants.
+The loop driver advances the change against its approved plan. Identify the driver from ownership and explicit handoffs. Returning a contribution does not transfer the loop, human decision authority, or operation grants.
 
-Read-only work that changes nothing does not enter change gates. Implementation delegation, phase-deliverable review, and implementation pre-flight each need their own current qualification. An earlier available or unavailable route decides none of the others. Applicable host guidance owns actor and read routing; this skill keeps checkpoint evidence and progression. Driver execution never makes the driver its own independent reviewer.
+When **Multiagent Orchestration** is installed, apply it to investigation, implementation and review assignments at their existing checkpoints. It selects and qualifies actors under current host instructions and integrates their results. Run each checkpoint once. Without that skill, the driver may investigate and implement directly. Select a qualified fresh non-author reviewer through the project or host for each independent judgment, and apply the checkpoint's existing gap rules if none is available.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
@@ -30,7 +30,7 @@ Every other phase rule lives in the reference that governs it, including the pla
 
 - MUST treat read-only work as outside the change gates unless it produces a project change.
 - MUST identify the loop driver and any contribution responsibilities from the assigned work and established handoff, not from execution ancestry.
-- MUST qualify implementation delegation, phase-deliverable review, and implementation pre-flight independently at their own checkpoints under current host conditions; direct implementation and prior role availability or unavailability neither skip nor qualify another checkpoint, and weaken no gate.
+- MUST qualify the implementation arrangement, phase-deliverable review, and implementation pre-flight independently at their own checkpoints under current host conditions; direct implementation and prior role availability or unavailability neither skip nor qualify another checkpoint, and weaken no gate.
 - MUST distinguish plan approval, operation authorization, execution capability, and permitted tool use. Carry forward valid authorization within its original scope, including a verified standing grant a human adopted into project guidance, which is actual authorization; but never infer a grant, or a broader one, from tool availability, project policy that records none, plan approval, or a previous operation.
 
 See [phase-progression.md](./references/phase-progression.md) for:
@@ -55,18 +55,12 @@ See [reviewing-phase-deliverables.md](./references/reviewing-phase-deliverables.
 - current artifact and required-material identity, reusable unchanged reviews, and recovery of consumed rounds through existing handoff state
 - the conduct-owned completion boundary, the fallback when that review practice is absent even from an installed older conduct skill, and separation from implementation pre-flight and external code review
 
-## Execution Handoffs
+## Execution Evidence
 
 See [implementation-package.md](./references/implementation-package.md) for:
 
-- assigning work or accepting an execution or review result through the five prose-compatible contracts
-- repository identity, material fidelity, authorization, and result states
-
-See [subagent-delegation.md](./references/subagent-delegation.md) for:
-
-- qualifying an implementation assignment or a selected review checkpoint, including direct execution and a previously unavailable route
-- assignment-specific grounds, relevant requalification changes, and conditional host-guidance defaults
-- material-access preflight and integration of returned evidence without transferring whole-change responsibility
+- identifying the approved revision and current execution or review material at each checkpoint
+- assessing the evidence, coverage and limitations of a result before using it to advance the change
 
 See [writer-ownership-and-recovery.md](./references/writer-ownership-and-recovery.md) for:
 
@@ -79,8 +73,8 @@ See [writer-ownership-and-recovery.md](./references/writer-ownership-and-recover
 See [review-workflow.md](./references/review-workflow.md) for:
 
 - selecting pre-flight and independent-review routes from applicable instructions or skills, including ordinary trigger directives
-- the context-independent review default and qualified host examples, while preserving pre-flight and the project's delivery mechanism
-- closing created review sessions/threads after posting, recovery, and permission requests or concrete human cleanup handoffs when closure fails
+- the context-independent review default and host-selected publication route, while preserving pre-flight and the project's delivery mechanism
+- recording posted completion, separate cleanup outcomes and unresolved handoffs
 
 See [finding-response.md](./references/finding-response.md) for:
 
@@ -114,7 +108,7 @@ See [run-state-and-reporting.md](./references/run-state-and-reporting.md) for:
 
 - persisting recoverable semantic run state independent of storage format, including separate checkpoint qualifications, actual review coverage, and their grounds
 - evaluating a recovered or standing operation grant against a proposed effect across phases and sessions
-- writing the evidence-backed ready-to-merge brief, which lists agent-performed checks with their evidence links and leaves only the remainder as human steps, and reporting a spawned role's model and effort as `verified`, `declared`, or `unknown`
+- writing the evidence-backed ready-to-merge brief, which lists agent-performed checks with their evidence links and leaves only the remainder as human steps
 - recording the branches, working copies, processes, port forwards and installs a run creates, by identity a later release can check, and why releasing them needs no separate grant
 
 What follows is the rule itself, not a further reading obligation. It binds every turn this loop takes rather than some narrower situation, so it stands here under the same unconditional-scope carve-out [Phase Progression](#phase-progression) invokes, instead of behind a pointer an agent might not yet have opened. An observation and the action it justifies belong in the same turn. A turn that carries text and calls no tool is not a turn taken while the work continues — the run has not stopped, so reporting first and acting next merely splits one turn's cost across two turns instead of doing the work in the one that already had it.

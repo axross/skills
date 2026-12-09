@@ -5,7 +5,7 @@ An opinionated library of agent skills.
 These are **agent skills** in the [agentskills.io](https://agentskills.io/home)
 format — self-contained capabilities you install into a coding agent so it
 plans, builds, reviews, and verifies work the way you want it done.
-The <!-- count:distributable-skills -->twenty-nine<!-- /count --> here cover the
+The <!-- count:distributable-skills -->thirty<!-- /count --> here cover the
 whole arc: handling what the agent does not know, turning a request into a spec,
 driving that spec to a reviewed pull request, keeping the code maintainable and
 secure, testing it, designing and building its UI, standing up the application
@@ -56,8 +56,9 @@ land as real directories instead of links.
 required. But discovery makes a skill _available_, not _binding_ — if you want
 one to govern how work happens rather than merely inform it, say so in your own
 agent instructions. This repository is a worked example:
-[`AGENTS.md`](./AGENTS.md) makes `loop-engineering` the mandatory change loop for
-every change rather than one option among several. That mandate applies within
+[`AGENTS.md`](./AGENTS.md) requires `loop-engineering` for changes and
+`multiagent-orchestration` when choosing who investigates, implements, or
+reviews. Either skill can be installed separately. Those instructions apply within
 the active host's instruction hierarchy and tool usage conditions; see
 [Skill Portability](./docs/conventions/skill-portability.md#what-a-skill-deliberately-does-not-carry)
 for that boundary and its rationale.
@@ -103,8 +104,8 @@ sign-off before it writes any code. Places non-code deliverable review before
 research, plan, and design handoffs, then retains separate implementation
 pre-flight and independent review. Applicable instructions or skills
 select each review route; otherwise, the independent-review default uses a fresh reviewer
-context through the host's supported tools. Includes Codex, Claude Code and Amp
-examples and review-session cleanup. See
+context through the host's supported tools. The driver can implement directly
+when using this skill on its own. See
 [`SKILL.md`](./skills/loop-engineering/SKILL.md).
 
 `loop-engineering` drives long, many-turn runs, so set
@@ -114,6 +115,16 @@ configuration the skill requires, but a way to cut what a long run spends on
 carrying context and on per-turn work around the session. [Agent
 Sessions](./docs/operations/agent-sessions.md#recommended-environment-variables)
 gives the reasoning and where to set them.
+
+#### `multiagent-orchestration`
+
+Choose who handles an investigation, implementation, or review. The skill
+checks what each actor may do and can actually read, packages the assignment,
+and checks the work that comes back. Use it on its own for a bounded task or
+with `loop-engineering` to qualify each implementation and review assignment
+at the checkpoint the change has reached. Includes Codex, Claude Code, and Amp
+examples for fresh review sessions and cleanup. See
+[`SKILL.md`](./skills/multiagent-orchestration/SKILL.md).
 
 #### `product-requirement-document-authoring`
 

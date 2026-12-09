@@ -110,16 +110,13 @@ node scripts/report-obligation-burden.mjs --mandated
 node scripts/report-obligation-burden.mjs --help
 ```
 
-Pass skills by path, by name, or via `--mandated` for the set `CLAUDE.md`
-requires — reported in the **three cumulative tiers** its Response Approach
-actually scopes that set to, because only one of the three skills applies to
-every session: `professional-behavior` always, `software-development` once a
-task touches the project, and `loop-engineering` once it changes something.
-The first tier is what a question-answering session carries and the last is
-what a change-delivering one does; reading the last as the always-on cost
-overstates it several times over. It reads the obligation definition from the
-same module `check-skill-body.mjs` does, so the reporting tools never disagree
-about what a rule is.
+Pass skills by path, by name, or via `--mandated` for the three cumulative
+tiers in [AGENTS.md](../../AGENTS.md). Every session loads
+`professional-behavior`. Project work adds `software-development`, and
+changes add `loop-engineering` and `multiagent-orchestration`. For a read-only
+investigation that selects an actor, pass `professional-behavior`,
+`software-development`, and `multiagent-orchestration` by name. The reporter
+uses the same obligation definition as `check-skill-body.mjs`.
 
 It defines **no threshold** and never fails: it exits 0 on every valid
 invocation however large the numbers. There is no evidence for a defensible

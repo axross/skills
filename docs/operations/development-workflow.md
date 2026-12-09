@@ -2,9 +2,10 @@
 
 How a maintainer carries a change through this repository's required gates.
 [Loop Engineering](../../skills/loop-engineering/SKILL.md) owns phase meaning
-and evidence contracts; this document records the repository's choices and
-the configured actors. Naming an actor here does not make it available or
-permitted — a session qualifies each against what it actually exposes, through
+and evidence contracts. [Multiagent Orchestration](../../skills/multiagent-orchestration/SKILL.md)
+owns assignment qualification, handoff, and integration. This document records
+the repository's choices and configured actors. A session qualifies each actor
+against the capabilities and permissions it actually exposes, through
 [Claude Code Execution](./claude-code-execution.md) or
 [Amp Execution](./amp-execution.md). Apply the gates below within the active
 host's actual instruction hierarchy and tool usage conditions. Host entry
@@ -77,10 +78,12 @@ A Claude Code session uses the matching configured actor when that assignment
 qualifies under its actual permitted capabilities; parent implementation is the
 fallback when delegation is unavailable or disallowed. Amp roles and invocation
 conditions follow [Amp Execution](./amp-execution.md), not these Claude
-definitions. Apply Loop's [checkpoint qualification](../../skills/loop-engineering/references/subagent-delegation.md#checkpoint-qualification)
+definitions. Apply Multiagent Orchestration's
+[checkpoint qualification](../../skills/multiagent-orchestration/references/subagent-delegation.md#checkpoint-qualification)
 separately to implementation delegation, phase-deliverable review, and
-implementation pre-flight; mandatory verification and external review remain
-unchanged.
+implementation pre-flight. For a selected review, qualify its actor and
+deliver the result through that route once. Loop owns verification and the
+separate external-review gate.
 
 The project's advisory review applies after every verified initial
 implementation, whether the parent or a child implemented it, before the first

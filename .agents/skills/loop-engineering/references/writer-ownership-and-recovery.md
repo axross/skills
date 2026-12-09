@@ -4,17 +4,12 @@ Apply this reference when an assignment writes, a run changes a runtime target o
 
 ## Writing Coordination
 
-The assignment, not this skill, states the workspace arrangement. Concurrent writers are safe only when the host or project provides explicit isolation and integration rules.
+When Multiagent Orchestration is installed, use its coordination and permission handoffs.
 
 **Guidelines:**
 
-- MUST name permitted writes, protected changes, conflict coordination, and commit delivery in every writing assignment.
-- MUST prevent competing writes to the same surface unless explicit isolation and integration make them safe.
-- MUST account for write-capable background processes before transferring responsibility or accepting completion.
-- MUST NOT require a shared checkout, worktree, branch prefix, or commit creation unless project policy or the assignment requires it.
-- MUST triage a permission request a delegated executor raises by what it asks for: apply the current host permission policy to an approved-scope operation the assignment already covers; deny an out-of-scope or destructive one and ask that executor for a safe alternative; and return a product, security, privacy, or platform decision to the human instead of answering it on their behalf.
-- MUST surface a required human authorization rather than manufacturing one, and leave writing responsibility with the executor while its request is pending.
-- MUST verify actual workspace identity before writing: shared workspaces require coordination; separated workspaces require explicit material transfer, retrieval, integration, and verification. A message is not a file transfer, and a behavioral ownership contract is not an enforced lock.
+- MUST establish actual workspace identity, permitted writes, protected surfaces and which actor or background process can still write. Under concurrent execution use the project's isolation and integration rules.
+- MUST preserve unrelated changes and check actual workspace and process state before takeover or completion.
 
 ### Shared Runtime Targets
 
@@ -42,7 +37,7 @@ A clarification explains the approved plan without changing scope, acceptance cr
 
 - MUST pause affected work, collect its actual partial state, revise the plan, obtain fresh approval, and issue a fresh assignment after a plan revision.
 - MUST NOT consume results produced for the superseded plan as current results; explicitly audit any reusable work against the new revision.
-- MUST use a fresh delegated execution context after plan revision, never resume a child carrying superseded requirements. Include still-valid and potentially obsolete changes, prior results, and the reason for the revision in its assignment; a loop driver implementing directly rereads and audits against the new approved revision.
+- MUST reread the new approved revision and audit existing changes before direct execution. When handing off a revised plan, apply the installed orchestration practice for a fresh assignment context.
 - MUST checkpoint only work valid independently of an unresolved decision; leave decision-dependent changes uncommitted and identify them rather than manufacturing a clean workspace.
 
 ## Retry Budget
@@ -57,7 +52,7 @@ When the effect requests a new assessment of a phase deliverable, [reviewing-pha
 - MUST inspect actual files, commits, processes, and external effects before retrying, especially when the prior result is `outcome-unknown`.
 - MUST NOT infer permission to schedule, poll, or spawn from the retry budget.
 - MUST also count transient API or recoverable tool failures. A newly approved plan, human-requested scope change, new review round, or separate addressing task starts its own budget rather than consuming an earlier phase's retries.
-- MUST reuse a still-valid executor only where permitted and supported; otherwise provide a new executor the complete assignment plus previous attempt, partial changes, failure, processes, and confirmed stopped state. On exhaustion the current loop driver continues from established state, not from a destructive reset.
+- MUST continue from established state on exhaustion. A handoff for a permitted retry includes the prior attempt, partial changes, failure, remaining processes and confirmed stop state.
 
 ## Append-Only Recovery
 

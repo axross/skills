@@ -107,16 +107,18 @@ const INSTALLED_ROOT = join(REPO_ROOT, ".claude", "skills");
  * required "at the start of every task that touches the project", and its own
  * description adds "Not for a session that touches nothing".
  * `loop-engineering` governs "any code change or document update", and the same
- * section says "Tasks that change nothing stay outside the loop".
+ * section says "Tasks that change nothing stay outside the loop". Change work
+ * also loads multiagent-orchestration. For a read-only investigation that needs
+ * an actor, include that skill in the selected set for the particular task.
  *
  * CLAUDE.md's Response Approach is the authority for all of it; this constant is
  * a convenience copy, and the coupling is by convention rather than by parse —
  * for the tier boundaries exactly as for the membership. that is a deliberate
- * limit, not an oversight: a prose parse cannot see all three skills.
+ * limit, not an oversight: a prose parse cannot identify the full set.
  * `professional-behavior` appears in CLAUDE.md as a literal hyphenated name and
  * `loop-engineering` as a link path, but `software-development` is named only
  * descriptively — "the project's baseline development practices" — so a parser
- * would silently report two of three and look like it worked. a parse of the
+ * would silently undercount the set and look like it worked. a parse of the
  * conditions would fail the same way, and less visibly.
  *
  * what is pinned mechanically: a test asserts every name here resolves to a real
@@ -127,7 +129,7 @@ const INSTALLED_ROOT = join(REPO_ROOT, ".claude", "skills");
 const MANDATED_TIERS = [
   { condition: "every session", skills: ["professional-behavior"] },
   { condition: "+ task touches the project", skills: ["software-development"] },
-  { condition: "+ task changes something", skills: ["loop-engineering"] },
+  { condition: "+ task changes something", skills: ["loop-engineering", "multiagent-orchestration"] },
 ];
 
 /** flat membership in tier order, for resolution and for the resolves-to-a-real-skill test. */

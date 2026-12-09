@@ -28,6 +28,10 @@ by task rather than importing every change gate into read-only work:
   planning or making any code or document change, then follow
   [Development Workflow](./docs/operations/development-workflow.md) for this
   repository's required gates. Read-only work stays outside the change loop.
+- MUST load [Multiagent Orchestration](./skills/multiagent-orchestration/SKILL.md)
+  when selecting or coordinating an investigator, implementer, or reviewer,
+  including for read-only work. Qualify each Loop implementation or review
+  assignment at its checkpoint and use the selected review route once.
 - MUST read [README.md](./README.md) and the
   [Development Setup](./docs/operations/development-setup.md) guide it links
   before repository commands. Software Development owns the procedure when a

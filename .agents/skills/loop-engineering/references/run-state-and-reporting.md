@@ -8,7 +8,7 @@ Durable state is whatever a fresh executor cannot safely derive: target, phase, 
 
 **Created resources** are what the run makes outside the delivered material and must later free under [Release a Finished Change](./phase-progression.md#release-a-finished-change): each branch, working copy, process, port forward and install on a shared runtime target, plus the open changes in the same series that still need them. A record names each by an identity release can check against what is there, never by an absolute local path: a branch by name, a working copy by its name relative to the repository, a process by its role, port and the working copy it served, and an install by its target and a build identity. Processes and port forwards end with the session that started them; branches, working copies, installs and series dependencies outlast it.
 
-Keep [checkpoint qualifications](./subagent-delegation.md#checkpoint-qualification) separate for implementation delegation, phase-deliverable review, and implementation pre-flight. Each review record identifies whether it ran, actual target and required-material coverage, policy, result, and limitations. A relevant change prompts requalification, not rewriting the old determination or restarting its budget.
+Keep [checkpoint qualifications](./implementation-package.md#checkpoint-qualification) separate for the implementation arrangement, phase-deliverable review, and implementation pre-flight. Each review record identifies whether it ran, actual target and required-material coverage, policy, result, and limitations. A relevant change prompts requalification, not rewriting the old determination or restarting its budget.
 
 For research, plan, or design deliverables, [reviewing-phase-deliverables.md](./reviewing-phase-deliverables.md) integrates artifact-review identity, consumed rounds, and latest reviewed revision into this existing state; its conduct owner defines the retained review evidence and completion boundary.
 
@@ -51,21 +51,6 @@ Report the result state—complete, partial, decision-waiting, authorization-wai
 - MUST report the approved revision, changed files or delivered content, verification evidence, review evidence, unresolved work, residual risk, remaining processes, and blockers where relevant.
 - MUST distinguish skipped, unavailable, denied, failed, and unknown work.
 - MUST NOT report child completion, self-review, or missing evidence as whole-change readiness.
-
-## Model and Effort Certainty
-
-Whether an actor is _capable_ and which model it _ran_ are separate questions, and a host may answer the second only partially. Reporting a configured value as a confirmed one turns an unverified assumption into a claim the human cannot audit, so each is classified rather than asserted:
-
-- `verified` — a runtime, transcript, or telemetry reading confirms the actual value
-- `declared` — configuration or a spawn argument states the value, but what ran could not be independently confirmed
-- `unknown` — the session exposes too little to say
-
-**Guidelines:**
-
-- MUST classify model and effort with one of those three values, independently of each other, for every role the run delegates to, and MUST NOT report a `declared` value as `verified`.
-- MUST treat a spawn-time model argument that overrides an actor definition's pinned value as discarding that pin, and MUST NOT report the pinned value as what that run used — it is not even `declared` for that run. Record the override and its reason.
-- MUST NOT require a runtime-verified value before delegating; a stricter policy than this belongs to a project or host that wants it.
-- MUST fold the classification into the completion report for every role the run delegated to, rather than into a separate activity log beside it.
 
 ## Ready-to-Merge Handoff
 
