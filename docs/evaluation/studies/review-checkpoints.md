@@ -20,7 +20,7 @@ reads and outcomes in the matched cases are unknown.
 The comparison used predecessor commit `3eac48d9839fdc462571fe762a2ba331bc61a1a8`
 and these candidate Git trees under `skills/`:
 
-- `agent-skill-authoring` at `ca7d50740c82182bc5f4afadd8e4d35b7f67f1d2`
+- `agent-skill-authoring` at `e6e19fe6e4547f0ba333d4e97f37e973784ccfaf`
 - `professional-behavior` at `2df9518b1798eeac7165f6030036879275802a55`
 - `loop-engineering` at `c153ccdfa85506ecb9ba9b798f93dffbc9cf1e65`
 
@@ -139,7 +139,7 @@ The candidate source and installed copies matched byte for byte across all
 | File delivered                                    |     Predecessor → candidate bytes | Cases using it at this decision                                                                      |
 | ------------------------------------------------- | --------------------------------: | ---------------------------------------------------------------------------------------------------- |
 | Authoring entry                                   |                   12,737 → 10,079 | A, M                                                                                                 |
-| `progressive-disclosure.md`                       |                   12,098 → 10,408 | A on predecessor or existing general placement entry path                                            |
+| `progressive-disclosure.md`                       |                   12,098 → 10,431 | A on predecessor or existing general placement entry path                                            |
 | `checkpoint-placement.md`                         |                    absent → 2,116 | A on candidate                                                                                       |
 | `frontmatter-and-naming.md`                       |                     9,407 in both | M                                                                                                    |
 | `body-content-style.md` / `audit-checklist.md`    | 10,309 → 10,334 / 12,846 → 12,619 | Existing routing-format and audit paths. The direct A and M routes skip both.                        |
@@ -168,8 +168,8 @@ unnecessary material was already present on both paths.
   selector identifies the decision that reader can skip. For A the old general
   file also exposed size and splitting advice (100–122, 1,145 bytes). The new
   direct route exposes no such section. On the existing general placement path,
-  `progressive-disclosure.md` 57–64 (572 bytes) illustrates a load-bearing
-  review order and requires enough information to select its owner in time.
+  `progressive-disclosure.md` 57–64 (595 bytes) illustrates a load-bearing
+  review order and points to the existing rule for selecting its owner in time.
   Neither M nor the direct A route needs this file. For a changed-route audit,
   its line 174 and `audit-checklist.md` 123 point to the same paired comparison
   in `checkpoint-placement.md` 28–36 (694 bytes). That read delivers the full

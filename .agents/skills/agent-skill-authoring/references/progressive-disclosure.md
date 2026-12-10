@@ -61,7 +61,7 @@ A draft can look identical whether it was reviewed before or after handoff. If r
 **Guidelines:**
 
 - MUST treat a rule as load-bearing when missing it changes what the actor must do or produce, including a required sequence, a closed set of outputs or a constraint invisible in the output.
-- MUST give the parent route the condition the actor needs to select a reference that owns a load-bearing rule before the dependent decision.
+- MUST apply [Triggering Conditions on Reference Links](#triggering-conditions-on-reference-links) to the parent route of a reference that owns a load-bearing rule.
 
 ## The Unconditional-Scope Carve-Out
 
