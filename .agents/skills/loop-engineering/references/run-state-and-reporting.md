@@ -1,6 +1,6 @@
 # Run State and Reporting
 
-Apply this reference when persisting recoverable state or reporting a phase result. Storage and publication mechanics belong to the host and project; the loop owns the meaning that must survive.
+Apply this reference when persisting recoverable state or writing the ready-to-merge handoff. Storage and publication mechanics belong to the host and project; the loop owns the meaning that must survive.
 
 ## Semantic Run State
 
@@ -8,7 +8,7 @@ Durable state is whatever a fresh executor cannot safely derive: target, phase, 
 
 **Created resources** are what the run makes outside the delivered material and must later free under [Release a Finished Change](./phase-progression.md#release-a-finished-change): each branch, working copy, process, port forward and install on a shared runtime target, plus the open changes in the same series that still need them. A record names each by an identity release can check against what is there, never by an absolute local path: a branch by name, a working copy by its name relative to the repository, a process by its role, port and the working copy it served, and an install by its target and a build identity. Processes and port forwards end with the session that started them; branches, working copies, installs and series dependencies outlast it.
 
-Keep [checkpoint qualifications](./implementation-package.md#checkpoint-qualification) separate for implementation delegation, plan review, and pre-push review. Each review record identifies whether it ran, actual target and required-material coverage, policy, result, and limitations. A relevant change prompts requalification, not rewriting the old determination or restarting its budget.
+Keep [checkpoint qualifications](./implementation-package.md#checkpoint-qualification) separate for the implementation arrangement, plan review, and pre-push review. Each review record identifies whether it ran, actual target and required-material coverage, policy, result, and limitations. A relevant change prompts requalification, not rewriting the old determination or restarting its budget.
 
 For research, plan, or design deliverables, [plan-review.md](./plan-review.md) integrates plan-review identity, consumed rounds, and latest reviewed revision into this existing state; its conduct owner defines the retained review evidence and completion boundary.
 
@@ -54,13 +54,7 @@ A **standing grant** is an operation grant a human recorded ahead of the run in 
 
 ## Phase Reporting
 
-Record each review’s target, result and limitations. If Multiagent Orchestration is installed and the run delegated work, also include its role reporting. Report the result state—complete, partial, decision-waiting, authorization-waiting, unavailable, failed, or outcome-unknown—and the evidence supporting it. Exact commands and outcomes matter more than a generic success claim.
-
-**Guidelines:**
-
-- MUST report the approved revision, changed files or delivered content, verification evidence, review evidence, unresolved work, residual risk, remaining processes, and blockers where relevant.
-- MUST distinguish skipped, unavailable, denied, failed, and unknown work.
-- MUST NOT report child completion, self-review, or missing evidence as whole-change readiness.
+The driver reports each phase result under [Phase Reporting](./phase-reporting.md).
 
 ## Ready-to-Merge Handoff
 

@@ -4,7 +4,7 @@ Apply this reference when an assignment writes, a run changes a runtime target o
 
 ## Writing Coordination
 
-Use Multiagent Orchestration’s writer coordination and permission handoffs when delegating with that skill installed. The driver verifies the workspace and protected changes in either execution arrangement.
+When delegating writing, use Multiagent Orchestration’s writer coordination and permission handoffs. Without that practice, the driver implements directly. If the project requires a delegated writer, stop before editing and report the unmet requirement.
 
 **Guidelines:**
 

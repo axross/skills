@@ -31,17 +31,18 @@ response that a maintainer can inspect when resuming the change.
 
 ## Choose the installation
 
-- **Loop Engineering alone.** The driver may implement the approved plan
-  directly. Loop requires review of the current plan deliverables,
-  verification of the implementation, pre-push review and post-push review.
-  It defines review independence, unavailable-review outcomes and recovery.
+- **Loop Engineering alone.** The driver implements the approved plan directly. If project
+  policy requires a delegated writer, the driver stops before editing and reports
+  the unmet requirement. Loop defines plan review, implementation verification,
+  pre-push and post-push review, including independence and recovery when a
+  reviewer is unavailable.
 - **Multiagent Orchestration alone.** Start from the caller's actual task.
   A reader can investigate a long log, a writer can make a scoped change,
   and a reviewer can return findings. The caller supplies any required plan,
   approval or delivery workflow. Applicable conduct guidance still governs a
   substantive deliverable.
 - **Both skills.** The compatibility baseline is
-  [`3eac48d`](https://github.com/axross/skills/commit/3eac48d). At each Loop
+  [`ce2f59c`](https://github.com/axross/skills/commit/ce2f59cb7a14adaac4a7fc69d142f00e775614a7). At each Loop
   checkpoint, use the selected assignment and result once. The table locates
   the two parts of that decision.
 
@@ -50,9 +51,9 @@ response that a maintainer can inspect when resuming the change.
 | Intake and investigation       | Loop identifies the tracked change, current phase, approval and grants. The [delegation matrix](../../skills/multiagent-orchestration/references/subagent-delegation.md#delegation-matrix) gives the driver exact lookups and a qualified reader large inputs with small conclusions. Read-only investigations stay outside change delivery.                                                                                                                                                                                                                     |
 | Plan review and approval       | [Plan review](../../skills/loop-engineering/references/plan-review.md) applies to substantive investigation, plan and design outputs before reliance. Review the exact current material in a fresh non-author context, up to three rounds without extension. Reuse valid current review evidence. Ordinary findings return to the driver. Human approval identifies the reviewed revision.                                                                                                                                                                       |
 | Implementation and integration | Qualify the writer separately. The driver implements when delegation is unavailable or disallowed, or the brief would exceed the diff. Send a Loop writer the approved plan first, verbatim, approval evidence, and the discussion at declared fidelity. Verify the writer's local commits and self-review and rerun the final check on the integrated diff. [Loop assignment](../../skills/loop-engineering/references/implementation-package.md#assignment) · [Assignment handoff](../../skills/multiagent-orchestration/references/implementation-package.md) |
-| Pre-push review                | [Pre-push review](../../skills/loop-engineering/references/pre-push-review.md) applies before the first push after direct or delegated implementation. Qualify a fresh reviewer separately for each round. Private findings go to the driver, with up to three rounds and no extension. An unavailable reviewer leaves an unmet gate. A draft may proceed with the gap disclosed only if project policy permits the exception and draft publication is separately authorized.                                                                                    |
+| Pre-push review                | [Pre-push review](../../skills/loop-engineering/references/pre-push-review.md) applies before the first push after direct or delegated implementation unless project policy explicitly excludes it. Qualify a fresh reviewer separately for each round. Private findings go to the driver, with up to three rounds and no extension. An unavailable reviewer leaves an unmet gate. A draft may proceed with the gap disclosed only if project policy permits the exception and draft publication is separately authorized.                                       |
 | Post-push review               | [Review workflow](../../skills/loop-engineering/references/review-workflow.md) selects the override or fallback, owns child cleanup, and preserves the selected route on failure. [Post-push review](../../skills/loop-engineering/references/post-push-review.md) verifies the reviewer or provider's own post against the request and material. Each fix batch needs a fresh round within the four-round cap.                                                                                                                                                  |
-| Recovery and reporting         | Loop recovers the pending checkpoint, revision, grants, consumed rounds and effects, including an uncertain write. Multiagent distinguishes a partial contribution, separately owned work and transfer to a successor driver. It reports [model and effort certainty](../../skills/multiagent-orchestration/references/role-reporting.md#model-and-effort-certainty) per delegated role.                                                                                                                                                                         |
+| Recovery and reporting         | Loop recovers the pending checkpoint, revision, grants, consumed rounds and effects, including an uncertain write. Its [phase reports](../../skills/loop-engineering/references/phase-reporting.md) state the status of plan, pre-push and post-push review. Multiagent distinguishes a partial contribution, separately owned work and transfer to a successor driver. It reports [model and effort certainty](../../skills/multiagent-orchestration/references/role-reporting.md#model-and-effort-certainty) per delegated role.                               |
 
 The [project entry](../../AGENTS.md) owns this repository's standing request,
 GitHub delivery grant and host review overrides. [Claude Code](../../CLAUDE.md)

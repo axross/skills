@@ -21,7 +21,9 @@ The earlier terms "independent review", "external review", "advisory pre-flight"
 
 ## Select Each Checkpoint's Route
 
-An installing project can choose a route in ordinary prose in the project's agent entry files (such as `AGENTS.md`), project documents or an applicable skill. When Multiagent Orchestration is installed, give it this selected assignment. Its actor qualification does not start a second review or choose a different route. No special configuration file or schema is needed. Resolve instructions through their actual source, scope and priority; a skill does not automatically outrank project instructions or vice versa. [Post-Push Review Route](#post-push-review-route) leads to examples for the selected host and route.
+An installing project can choose a route in ordinary prose in the project's agent entry files (such as `AGENTS.md`), project documents or an applicable skill. No special configuration file or schema is needed. Resolve instructions through their actual source, scope and priority; a skill does not automatically outrank project instructions or vice versa. [Post-Push Review Route](#post-push-review-route) leads to examples for the selected host and route.
+
+When Multiagent Orchestration is installed, give it this selected assignment. Its actor qualification does not start a second review or choose a different route.
 
 **Guidelines:**
 

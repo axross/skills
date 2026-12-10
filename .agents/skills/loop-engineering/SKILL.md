@@ -1,6 +1,6 @@
 ---
 name: loop-engineering
-description: Driving a code or documentation change from plan review and approval through delivery, including approved implementation and pre-push or post-push findings. Owns phase transitions, evidence, finding disposition and recovery. Project policy selects gates, branches and storage. Follow a more specific project change loop where present. Multiagent Orchestration staffs checkpoints when installed. Development practices diagnose failed checks, conduct practices review non-code deliverables, and the host supplies execution tools. Standalone read-only questions, investigations and reviews stay outside the loop. Covers review routes, injected instructions, subscription-first waiting for CI and review, claims on shared devices and ports, and release of recorded resources after merge or closure.
+description: Driving a code or documentation change from plan review and approval through delivery, including implementing an approved plan and addressing pre-push or post-push review findings. Owns phase transitions, evidence, finding disposition and recovery. Project policy selects gates, branches and storage. Follow a more specific project change loop where present. Multiagent Orchestration staffs checkpoints when installed. Development practices diagnose failed checks, conduct practices review non-code deliverables, and the host supplies execution tools. Standalone read-only questions, investigations and reviews stay outside the loop. Covers review routes, injected instructions, subscription-first waiting for CI and review, claims on shared devices and ports, and release of recorded resources after merge or closure.
 user-invocable: false
 ---
 
@@ -14,7 +14,7 @@ Runtime- or harness-injected task instructions constrain mechanics only and neve
 
 The loop driver is the actor currently responsible for advancing a change against its approved plan and required evidence. When that driver delegates a contribution, it is the parent for that assignment. Launching a separately owned change does not make its launcher that change's driver. Receiving a result does not by itself transfer the loop, human decision authority, or operation grants.
 
-When Multiagent Orchestration is installed, use its actor qualification and delegation matrix for investigations and implementation under the active host’s rules. For plan, pre-push and post-push review, apply it once to the selected route. Recover the pending request or valid result for that checkpoint before considering a new review. Without orchestration, the driver may investigate and implement directly. For each review qualify a fresh non-author route under [Selecting Review Workflows](./references/review-workflow.md) and record an unmet checkpoint if no eligible route exists.
+When Multiagent Orchestration is installed, use its actor qualification and delegation matrix for investigations and implementation under the active host’s rules. For plan, pre-push and post-push review, apply it once to the selected route. Recover the pending request or valid result for that checkpoint before considering a new review. Without orchestration, the driver can investigate directly and handles writing under [Writing Coordination](./references/writer-ownership-and-recovery.md#writing-coordination). For each review qualify a fresh non-author route under [Selecting Review Workflows](./references/review-workflow.md) and record an unmet checkpoint if no eligible route exists.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
@@ -47,11 +47,10 @@ See [phase-progression.md](./references/phase-progression.md) for:
 
 See [plan-review.md](./references/plan-review.md) for:
 
-- investigation conclusions before planning, plans before approval, and each low- then high-fidelity visual-option round before human selection or dependent work
-- current deliverable and required-material identity, reusable unchanged reviews, and recovery of consumed rounds through existing handoff state
-- the conduct-owned completion boundary, the fallback when that review practice is absent even from an installed older conduct skill, and separation from pre-push review and post-push review
+- fresh independent review required before using an investigation conclusion for planning, presenting a plan for approval or a visual-option round for selection, or passing the selected output to dependent work
+- reusing a review that still covers the deliverable or recovering an incomplete review, including when the conduct review practice is unavailable
 
-## Execution Handoffs
+## Change Evidence Contracts
 
 See [implementation-package.md](./references/implementation-package.md) for:
 
@@ -81,13 +80,13 @@ See [finding-response.md](./references/finding-response.md) for:
 
 See [pre-push-review.md](./references/pre-push-review.md) for:
 
-- the driver entering pre-push review after initial implementation and before the first push, or recovering a pending assessment
+- pre-push review required before the first push unless project policy explicitly excludes it, including how the driver handles a missing assessment
 - pre-push findings, terminal states, deferred human handoffs, dismissal authority, and durable parks
 - the initial implementation plus three review/fix rounds, and the disposition of findings still open after round three
 
 See [post-push-review.md](./references/post-push-review.md) for:
 
-- the driver requesting post-push review, addressing its findings, evaluating the posted result or publishing readiness
+- requesting review of the opened pull request, addressing findings and verifying the completed, posted review required before readiness
 - where post-push review starts, fresh rounds after each fix batch, and the four-round address cap
 - identifiable posted completion under the project's adopted presentation and reporting scope, without affirmative per-check assertions, distinct from explicit limitations and contributor evidence
 - classifying a reviewer-reported unchecked item as outside required scope, reachable (one re-request, then a blocker) or unreachable, and the route exclusion that alone removes unreachable material from required scope
@@ -109,6 +108,10 @@ See [run-state-and-reporting.md](./references/run-state-and-reporting.md) for:
 - evaluating a recovered or standing operation grant against a proposed effect across phases and sessions
 - writing the evidence-backed ready-to-merge brief, which lists agent-performed checks with their evidence links and leaves only the remainder as human steps
 - recording the branches, working copies, processes, port forwards and installs a run creates, by identity a later release can check, and why releasing them needs no separate grant
+
+See [phase-reporting.md](./references/phase-reporting.md) for:
+
+- classifying the result, citing evidence and stating the required status of all three reviews in the loop driver's phase and completion reports
 
 A text-only handoff ends the turn. The same-turn action rule applies throughout the run, including after a contribution or machine result arrives.
 

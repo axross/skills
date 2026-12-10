@@ -57,24 +57,16 @@ An execution result uses exactly one state: **complete**, **partial**, **decisio
 
 **Guidelines:**
 
-- MUST compare the approved revision, actual changed and uncommitted files, commits, checks, residual risks, remaining processes and [created resources](./run-state-and-reporting.md#semantic-run-state) with the observed workspace. Record self-review material, governing policy, coverage, findings and limitations for that revision. When integrating a writer's contribution, the driver reruns the final check on the integrated diff. When integration changes the diff, the driver self-reviews it again. Missing or stale self-review gives a non-complete result.
+- MUST compare the approved revision, actual changed and uncommitted files, commits, checks, residual risks, remaining processes and [created resources](./run-state-and-reporting.md#semantic-run-state) with the observed workspace. Record self-review material, governing policy, coverage, findings and limitations for that revision. For a delegated writer, use the orchestration practice’s integration boundary to establish that evidence. Missing or stale self-review gives a non-complete result.
 - MUST retain, for a non-complete result, the failed stage and operation, partial effects, skipped checks, unresolved decisions or permissions, and whether continuation is safe. A prohibited purpose is unavailable. Report verification still blocked after a safe alternative as incomplete. Apply [recovery](./writer-ownership-and-recovery.md) before retrying an unknown effect.
 
 ## Review Result
 
-For an internal review, use the installed Multiagent Orchestration review-result contract once. Without it, apply the internal handoff requirements below. In either case the loop owns the completion decision at its checkpoint.
-
-An internal review handoff identifies the reviewed source, target revision or content identifier, actual diff and files, policy applied, evidence inspected, and every finding. A clean result requires a complete review of the current required scope and materials under the applicable policy. Historical completion and present coverage are distinct: stale coverage is unusable, not a new result state or a clean current review.
-
-For a plan review of an investigation, plan, or design deliverable, [plan-review.md](./plan-review.md) binds this result to the current deliverable and places it before phase reliance; the conduct practice owns the review method and budget.
-
-For a posted post-push review, [Review Completion Evidence](./post-push-review.md#review-completion-evidence) owns completion instead. The loop driver records observable request/result correlation metadata; that record is not a demand for the reviewer to enumerate passed checks or assert policy consumption. Unobserved inspection details are not the same as missing required review material.
+Use Multiagent Orchestration’s review-result contract for an internal handoff when installed. The loop driver decides whether the evidence satisfies the checkpoint. [Plan Review](./plan-review.md) governs reliance on a reviewed deliverable. For a posted post-push review, apply [Review Completion Evidence](./post-push-review.md#review-completion-evidence) to the reviewer’s posted result.
 
 **Guidelines:**
 
-- MUST give every internal handoff finding a stable identifier, severity, precise citation, claim, and suggested correction; preserve posted post-push findings in their project's adopted form rather than imposing this handoff shape.
-- MUST use the same seven result states as execution when classifying a review result, with missing required review material or explicitly unchecked required scope producing `unavailable` or another non-complete state rather than zero findings; assess posted post-push review completion under the reference above.
-- MUST preserve unavailable, incomplete, failed, stale, and unknown review evidence with its actual target, materials, policy, coverage, and limitations; none establishes a clean current review. A later correction or successful check is not fresh reviewer confirmation.
+- MUST bind an internal review to the target revision, required material and applicable policy. Record findings and coverage limits. Only complete, current coverage supports a clean result.
 
 ## Recovery
 

@@ -4,12 +4,12 @@
     "agent-skill-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "e0fc0667d575e4b63d212c0d88e42e7992e71a7266a6fbef96bb7b5bd1d5ad63"
+      "computedHash": "5a4a741559e96f0a78592f50b9c0e6ecb69c69004275e59a60704a0ffc231a6b"
     },
     "agent-skill-management": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "6ec52e63e216e9b3035f5c1b839c7fa9f3f7fb7916826cdacab42f7eb8070d18"
+      "computedHash": "b2ea09bfaea0f07fc0adb7684026514dd4f8f9fb47b41bbd741778df32b8140b"
     },
     "amplitude-instrumentation": {
       "source": "./skills",
@@ -79,12 +79,12 @@
     "loop-engineering": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "8cea704fc924699a7ff3d7fb11b5ccd2e138fb90e69cb4c54cd2f0f5b79d4688"
+      "computedHash": "7951d5af9aabb2ffa0fb591b30143eccb0bbacb1eba9d4ba7c2b49889632ad8c"
     },
     "multiagent-orchestration": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "765fb84b1458e26dc630a7717c32edc3092c9398669502a17ade66ac74c5a15c"
+      "computedHash": "7a64c5756013c267b2f90597af4c472ab7280dde5edaeb7b5b675c491e4fc872"
     },
     "next-app-development": {
       "source": "./skills",
@@ -99,7 +99,7 @@
     "professional-behavior": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "c9ca41efb8bb29c100cec91b6c1acbcfaee9d105bbb300bd68023c4f5dce84b3"
+      "computedHash": "ba330cbd675569e3eeb7fb53db446a6fdbcbcb7b30486a5ef9c888fb517e6173"
     },
     "quality-assurance": {
       "source": "./skills",
