@@ -9,7 +9,12 @@ description: Matched source traces and fault controls for the placement of requi
 ## Frozen comparison
 
 The predecessor is `3eac48d9839fdc462571fe762a2ba331bc61a1a8`. Compare the
-same tasks below against the proposed authoring, conduct and loop guidance.
+same tasks below against these candidate Git trees under `skills/`:
+
+- `agent-skill-authoring` at `eff254b0634615bc307cca5cb8a1a2fd9ed9bf97`
+- `professional-behavior` at `2df9518b1798eeac7165f6030036879275802a55`
+- `loop-engineering` at `2c270e8cbe4152b4560f5f7f70d90b760edae4a4`
+
 An independent consumer receives the installed skill bodies and its stated
 policy. The repository consumer also receives its AGENTS.md, README and
 development workflow. For the reported decisions (plan approval and first
@@ -102,6 +107,15 @@ own sequence, selected phase reference and the policy/default distinction
 above supply the result. Historical nonperformance is not a failure of a
 current route already giving that instruction.
 
+A stopped route also tests the reporting default. At ordinary plan approval,
+P can report later reviews as not yet due. When the maintainer selects
+“Neither” in [the project’s Claude Code delivery choices](../../../CLAUDE.md#confirming-delivery-at-the-plan-gate),
+the project records both reviews as unmet, even though no pull request opens.
+When the review route is declined for a draft, post-push review is likewise unmet.
+The project entry already settles both outcomes on the predecessor; the candidate
+phase report takes the recorded disposition before applying its future-phase default.
+All three cases can skip the later review procedure.
+
 ## Whole-file exposure
 
 Sizes below are UTF-8 bytes, including line endings. Each number counts from
@@ -130,7 +144,7 @@ source and installed inventories matched (37 Authoring files, 9 Conduct,
 | `pre-push-review.md`                              |                 12,210 → 12,204 | F+, F0, YY, YN, NY, NN; F− skips it                                                                  |
 | `post-push-review.md`                             |                  17,016 in both | Q, H; earlier phases skip it                                                                         |
 | `run-state-and-reporting.md`                      |                 13,689 → 13,169 | Original phase reports; both ready briefs or a separately needed state/grants read                   |
-| `phase-reporting.md`                              |                  absent → 1,162 | Candidate driver reports at P, F, draft and readiness                                                |
+| `phase-reporting.md`                              |                  absent → 1,206 | Candidate driver reports at P, F, draft and readiness                                                |
 | Project AGENTS.md / README / Development Workflow | 10,942 / 17,963 / 9,389 in both | Additional repository context for P and F+                                                           |
 
 The following passage comparisons test _newly_ avoidable exposure, not net
@@ -173,7 +187,7 @@ length. Shared procedural text can remain avoidable on a given task.
   reproduces its ready conditions. The separate 157-byte phase-report route
   (118–120) exposes no budget, posting or findings procedure to other roles.
   At P, reading only the old reporting anchor delivered the whole 13,689-byte
-  file, including the 981-byte Ready-to-Merge Handoff. The new 1,162-byte
+  file, including the 981-byte Ready-to-Merge Handoff. The new 1,206-byte
   phase-report owner carries evidence classifications and command outcomes;
   zero bytes of its contents are later-stage procedures. The detailed ready
   brief remains available to H. F− and P can classify the excluded or future

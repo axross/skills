@@ -6,7 +6,7 @@ The loop driver reports the result state—complete, partial, decision-waiting, 
 
 - MUST report the approved revision, changed files or delivered content, verification evidence, review evidence, unresolved work, residual risk, remaining processes, and blockers where relevant.
 - MUST state the status of plan review, pre-push review and post-push review in each phase or completion report. Use the current phase, project policy and recorded evidence.
-- MUST report a future review as not yet due and an explicitly excluded review as inapplicable. The phase or policy supplies the grounds without opening that review’s procedure.
+- MUST report a known refusal or terminal review disposition first. Otherwise, use the phase or policy to report a future review as not yet due or an explicitly excluded review as inapplicable without opening its procedure.
 - MUST identify an applicable review reached without completion evidence as a gap and give its actual status. Cite the result and the material it covers when reporting completion.
 - MUST distinguish pending, skipped, unavailable, denied, failed, and unknown work.
 - MUST NOT report child completion, self-review, or missing evidence as whole-change readiness.
