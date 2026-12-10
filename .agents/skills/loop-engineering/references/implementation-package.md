@@ -45,11 +45,11 @@ The change driver retains responsibility until an explicit takeover.
 
 ## Material Fidelity
 
-Each required material declares one fidelity: **verbatim** for exact bytes, **visual** for an image the actor actually sees, or **prose** for a faithful meaning-preserving summary. Access available to a sender is not evidence that a recipient has access.
+The checkpoint determines which materials and revisions the decision needs. When Multiagent Orchestration is installed, use its Material Fidelity procedure to establish what the judging actor inspected.
 
 **Guidelines:**
 
-- MUST identify each required material's locator, revision, states or frames and fidelity. Require the judging actor to inspect the actual object and applicable rules at that fidelity before accepting its result. Missing required material makes the assignment unavailable. Use the project's actor-local acquisition practices where present and disclose unassessed acquisition when absent.
+- MUST, for Loop alone, bind each required source, revision and relevant state or frame to the evidence the judging actor actually inspected: exact bytes for verbatim material, the rendered image for visual material, or a faithful summary for prose. Record unavailable required material as an unmet checkpoint. Use applicable project acquisition checks and disclose any unassessed access.
 
 ## Execution Result
 
