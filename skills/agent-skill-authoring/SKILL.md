@@ -69,7 +69,7 @@ See [body-content-style.md](./references/body-content-style.md) for:
 
 ## Progressive Disclosure
 
-Agent Skill Tree-shaking lets an actor skip passages and whole files outside the current task, role and phase. The entry identifies the capability, states rules that apply throughout its scope, and helps the reader choose what to open.
+Progressive disclosure enables Agent Skill Tree-shaking by letting an actor skip passages and whole files outside the current task, role and phase. The entry identifies the capability, states rules that apply throughout its scope, and helps the reader choose what to open.
 
 See [checkpoint-placement.md](./references/checkpoint-placement.md) for:
 
@@ -79,7 +79,7 @@ See [progressive-disclosure.md](./references/progressive-disclosure.md) for:
 
 - choosing a single file or independent references, including size thresholds
 - distinguishing load-bearing rules from elaboration and placing unconditional rules in the body
-- writing descriptive routes that name the decision, the fact it depends on and a case that can skip the reference
+- writing descriptive routes that name the decision and the fact it depends on, even when a required element is missing
 - keeping RFC-2119 bullets and Guidelines blocks separate from routing
 
 ## Cross-Referencing and Discovery

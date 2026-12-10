@@ -120,11 +120,7 @@ Content review asks whether each skill owns one coherent responsibility and supp
 
 > Does the skill explain a local command, fragile behavior, or convention that affects real work?
 
-For a changed route, trace the same task and a [skippable case](./progressive-disclosure.md#triggering-conditions-on-reference-links) before and after the change:
-
-- Can the actor recognize the decision that needs this route and any prerequisite before acting, even when a required element is missing?
-- Does the entry repeat the procedure? Which passages can each role skip, including unrelated material delivered with a required file?
-- Which site, role, phase and revision did you actually observe? Label unobserved reads and outcomes unknown.
+For a changed route, apply [Check What Each Reader Receives](./checkpoint-placement.md#check-what-each-reader-receives). Record the site, role, phase and revision you observed. Label unobserved reads and outcomes unknown.
 
 **Guidelines:**
 

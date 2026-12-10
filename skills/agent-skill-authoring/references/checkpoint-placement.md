@@ -27,10 +27,10 @@ The instruction to record the round belongs there. Including it in the entry mak
 
 ## Check What Each Reader Receives
 
-Compare a task that needs the checkpoint with one that can skip it. For each, inspect the visible entry and the actual passages delivered by every required read. A link to an anchor may deliver a whole file, including procedures for other phases.
+A link to an anchor may deliver a whole file, including procedures for other phases.
 
 **Guidelines:**
 
-- MUST check whether the actor can take the action with the prerequisite still hidden, or whether an entry repeats detail the actor can skip.
+- MUST trace a task that needs the route and one that can skip it. Check whether the actor can act with a prerequisite still hidden or the entry repeats detail the actor can skip.
 - MUST keep independently selectable procedures separately readable when loading one would expose the other unnecessarily. Preserve valid entry paths or update their consumers.
-- MUST compare the newly exposed passages themselves. A shorter entry or fewer files can still make an early-phase reader load unrelated procedures.
+- MUST compare the passages delivered by the entry and each required read before and after the change. A shorter entry or fewer files can still make an early-phase reader load unrelated procedures.

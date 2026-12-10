@@ -56,7 +56,12 @@ AS008 rejects the Guidelines label introduced by the routing list, regardless of
 
 ## The Load-Bearing Test
 
-A rule is **load-bearing** if missing it changes what an actor must do or produce. A fixed order, a closed set of outputs and a constraint invisible in the final output are typical examples. The reference that governs the procedure states its rules and carries their elaboration, including examples, rationale and edge cases. Use the parent route to supply any information needed to choose that reference in time.
+A draft can look identical whether it was reviewed before or after handoff. If review is required before handoff, the order is load-bearing. A worked example of that handoff elaborates the rule.
+
+**Guidelines:**
+
+- MUST treat a rule as load-bearing when missing it changes what the actor must do or produce, including a required sequence, a closed set of outputs or a constraint invisible in the output.
+- MUST give the parent route the condition the actor needs to select a reference that owns a load-bearing rule before the dependent decision.
 
 ## The Unconditional-Scope Carve-Out
 
@@ -157,7 +162,6 @@ A bullet that gestures at a fact — announcing that one exists without saying w
 - MUST name a condition the assigned actor can recognize before the dependent decision, including the affected surface when a required element may be missing. A reviewer can see a new public type even when its required documentation is absent.
 - MUST state the fact a routing bullet points at, not that a fact exists — name the flag, limit, file, or rule, rather than writing "the flag", "the limit", or "the rules that apply".
 - MUST NOT use empty labels such as "details" or "more information" as the only routing clue.
-- SHOULD check the route against a concrete task that can skip the reference and one that would miss a needed rule without it.
 
 **Transfer example:** A reviewer must judge whether a test detects a missing retry.
 A test that only asserts that the faked request function was called would still
@@ -166,6 +170,8 @@ the change adds no new assertion. The expected finding is the missing check for
 the retried outcome. A developer who already has that assertion and needs the
 installed runner's fake-timer API can go directly to the runner-specific
 mechanism. If both questions arise, both owners apply.
+
+To test a changed route on both tasks, see [Check What Each Reader Receives](./checkpoint-placement.md#check-what-each-reader-receives).
 
 ## Anti-Patterns
 

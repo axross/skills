@@ -86,7 +86,7 @@ See [finding-response.md](./references/finding-response.md) for:
 
 See [pre-push-review.md](./references/pre-push-review.md) for:
 
-- pre-push review required before the first push unless project policy excludes it, including how the driver handles a missing assessment
+- pre-push review required before the first push unless project policy explicitly excludes it, including how the driver handles a missing assessment
 - pre-push findings, terminal states, deferred human handoffs, dismissal authority, and durable parks
 - the initial implementation plus three review/fix rounds, and the disposition of findings still open after round three
 
@@ -117,7 +117,7 @@ See [run-state-and-reporting.md](./references/run-state-and-reporting.md) for:
 
 See [phase-reporting.md](./references/phase-reporting.md) for:
 
-- the status of all three reviews required in the loop driver's phase and completion reports
+- classifying the result, citing evidence and stating the required status of all three reviews in the loop driver's phase and completion reports
 
 A text-only handoff ends the turn. The same-turn action rule applies throughout the run, including after a contribution or machine result arrives.
 
