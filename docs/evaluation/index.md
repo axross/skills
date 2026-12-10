@@ -17,3 +17,4 @@ Choose the procedure that matches what you have in hand.
 - [Documentation change](./studies/documentation-only.md) uses Workshop Notes to test approval, continuation and recovery decisions.
 - [Late verification](./studies/late-verification.md) uses Shelf Navigation to test what happens when a required check fails after an edit.
 - [Actor and checkpoint routing](./studies/actor-routing.md) pairs each proposed task with observations of the guidance delivered to its actor.
+- [Review checkpoints](./studies/review-checkpoints.md) traces review requirements and whole-file exposure at each affected handoff.
