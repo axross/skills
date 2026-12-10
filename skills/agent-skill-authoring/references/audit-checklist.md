@@ -101,7 +101,7 @@ find .claude/skills -name '*.md' -print | sort  # or .agents/skills
 
 - MUST check that every skill's frontmatter parses as YAML.
 - MUST assess any invocation-control fields under [frontmatter-and-naming.md](./frontmatter-and-naming.md#invocation-control-and-discovery-fields); missing host extensions are not portable-format failures.
-- MUST check parent reference routes against the descriptive-only contract in `SKILL.md`: a topic heading, a `See ... for:` or `See ... when` link, descriptive bullets without RFC-2119-style requirement keywords, and no routing Guidelines block.
+- MUST check parent reference routes against the [routing format](./progressive-disclosure.md#wiring-reference-files-from-the-index): a topic heading, a `See ... for:` or `See ... when` link, descriptive bullets without RFC-2119-style requirement keywords, and no routing Guidelines block.
 - MUST check that every substantive rule section has a `**Guidelines:**` block after its explanation or demonstration.
 - MUST check that every guideline bullet begins with an RFC-2119 keyword.
 - MUST check that relative Markdown links outside fenced code blocks resolve; this skill's `scripts/check-links.mjs` automates the check (see [cross-referencing.md](./cross-referencing.md)).
@@ -120,11 +120,11 @@ Content review asks whether each skill owns one coherent responsibility and supp
 
 > Does the skill explain a local command, fragile behavior, or convention that affects real work?
 
-For a changed reference route, use the [paired routing example](./progressive-disclosure.md#triggering-conditions-on-reference-links) to ask:
+For a changed route, trace the same task and a [skippable case](./progressive-disclosure.md#triggering-conditions-on-reference-links) before and after the change:
 
-- Which assigned task can skip this file and still meet its output obligations?
-- Which decision needs it, and what can the actor recognize before that decision, even if a required element is missing?
-- Which observed site, role, checkpoint and material revision support a usage-based conclusion? Record the limits if delivery or outcome is unknown.
+- Can the actor recognize the decision that needs this route and any prerequisite before acting, even when a required element is missing?
+- Does the entry repeat the procedure? Which passages can each role skip, including unrelated material delivered with a required file?
+- Which site, role, phase and revision did you actually observe? Label unobserved reads and outcomes unknown.
 
 **Guidelines:**
 

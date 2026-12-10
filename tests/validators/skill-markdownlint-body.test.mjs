@@ -604,6 +604,15 @@ describe.each(["\n", "\r\n"])("body contracts under %j", (eol) => {
     expect((await check("AS008", body, { eol })).code).toBe(0);
   });
 
+  it("accepts a prerequisite in a descriptive route and rejects attached requirements", async () => {
+    const cue = ROUTE + "- fresh independent review required before handing over a substantive deliverable or using it for a decision\n";
+    expect((await check("AS007", cue, { eol })).code).toBe(0);
+    expect((await check("AS008", cue, { eol })).code).toBe(0);
+    for (const addition of ["- Writers MUST open the review procedure.\n", "\n**Guidelines:**\n"]) {
+      expect((await check("AS008", cue + addition, { eol })).code).toBe(1);
+    }
+  });
+
   it.each([
     [ROUTE + "- condition\n", 0],
     [ROUTE.replace("for:", "when:") + "* condition\n", 0],

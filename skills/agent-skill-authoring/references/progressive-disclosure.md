@@ -4,13 +4,11 @@ Apply this reference when deciding whether to split a `SKILL.md` into reference 
 
 ## The Role Contract
 
-`SKILL.md` states the contract itself — the three things a body carries, and the "needed before the routing decision" test for keeping a rule in it — as a rule, which is where a contract belongs; this section elaborates it rather than repeating it.
-
-This test subsumes, rather than competes with, the load-bearing test and the unconditional-scope carve-out `SKILL.md` already states. A rule that fails the carve-out — one whose triggering condition is narrower than "every turn within the skill's scope" — is also a rule the reader does not need before every routing decision, so it moves to a reference regardless of how important it is. The two tests agree on every case in this corpus; the role contract is the frame that explains why they agree, not a third, competing rule.
+A skill entry identifies the capability, carries unconditional rules and routes the reader to the applicable detail. A descriptive route can name a prerequisite as well as a topic. For a conditional obligation the actor could miss before selecting its procedure, use [checkpoint placement](./checkpoint-placement.md).
 
 ### Where a Body-Resident Rule Goes
 
-A rule that passes the contract's test takes one of two positions relative to the section's routing list. Its substantive `**Guidelines:**` block remains separate from routing; the routing list has no block of its own.
+An unconditional rule in the body can precede or follow the section's routing list. It has its own substantive `**Guidelines:**` block.
 
 **Before the routing list**, when the rule stands on its own:
 
@@ -58,13 +56,7 @@ AS008 rejects the Guidelines label introduced by the routing list, regardless of
 
 ## The Load-Bearing Test
 
-`SKILL.md` states the test itself, as a rule, so this section elaborates it rather than repeating it. Both sides of the table live in the reference. The parent routing names the conditions under which missing a load-bearing rule would produce wrong output, without repeating those conditions as normative read obligations.
-
-| Load-bearing — its selection conditions belong in routing        | Elaboration — stays in the reference under the same selection conditions |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| the rule statement itself, and its RFC-2119 bullets              | worked examples, and the code that shows the rule applied                |
-| a fixed order, list, or closed set the output must match         | rationale, and what was rejected                                         |
-| a constraint whose violation is not self-evident from the output | edge cases, platform adapters, and per-option tables consulted on demand |
+A rule is **load-bearing** if missing it changes what an actor must do or produce. A fixed order, a closed set of outputs and a constraint invisible in the final output are typical examples. The reference that governs the procedure states its rules and carries their elaboration, including examples, rationale and edge cases. Use the parent route to supply any information needed to choose that reference in time.
 
 ## The Unconditional-Scope Carve-Out
 
@@ -78,7 +70,7 @@ A conditional route costs a read only when its condition applies. A rule whose c
 
 ## References Directory Pattern
 
-Progressive disclosure keeps discovery cheap and detail available. The standard split layout is a parent `SKILL.md` plus Markdown topic files directly under a `references/` subdirectory. The parent routes agents through descriptive selection conditions; each reference carries a load-bearing rule's own statement together with what elaborates it — worked examples, edge cases, rationale — per the test above.
+The standard split layout places topic files directly under a `references/` subdirectory. The parent routes the reader to each topic.
 
 ```
 skill-name/
@@ -94,7 +86,7 @@ skill-name/
 - MUST use `references/` as the subdirectory name for split Markdown topic files unless the host project explicitly establishes a different convention.
 - MUST keep reference files directly under `references/`; do not create deeper reference nesting such as `references/security/input-validation.md`.
 - SHOULD keep parent `SKILL.md` focused on scope, unconditional rules, and descriptive reference routing.
-- MUST move a topic's full content — both sides of the load-bearing test above — into reference files once progressive disclosure is introduced; the parent names selection conditions rather than stating the rule, except under the carve-out above.
+- MUST keep the procedure and its elaboration in its reference. A route carries only the facts needed for selection.
 - SHOULD keep examples, edge cases, lengthy checklists, and topic-specific procedures in reference files rather than in the parent `SKILL.md`.
 
 ## Size Thresholds
@@ -138,10 +130,10 @@ See [input-validation.md](./references/input-validation.md) for:
 
 **Guidelines:**
 
-- MUST use the descriptive-only routing contract stated in `SKILL.md`; `See ... when:` is an alternative lead-in to `See ... for:` under the same contract.
+- MUST use a `See ... for:` or `See ... when:` lead-in followed by descriptive bullets for a parent reference route.
 - MUST use a stable leading-dot relative link that resolves from the parent file, such as `./references/input-validation.md`.
 - MUST use the reference file name as the link label in parent routing sections, such as `[input-validation.md](./references/input-validation.md)`.
-- MUST keep parent routing bullets descriptive; do not use RFC-2119-style requirement keywords such as MUST, SHOULD, MAY, REQUIRED, RECOMMENDED, or OPTIONAL in these routing bullets.
+- MUST keep routing bullets descriptive and free of RFC-2119-style requirement keywords. Keep Guidelines labels, including empty or read-obligation-only blocks, separate from routing.
 - MUST preserve any distinct selection condition from a removed read-obligation block in descriptive routing bullets, rather than moving that obligation into prose or another Guidelines block.
 - SHOULD name reference files in kebab-case.
 - SHOULD order parent sections by likely consultation order.
@@ -190,6 +182,6 @@ Anti-patterns are useful when they name the failure mode and the cost. They shou
 **Guidelines:**
 
 - MUST NOT split a skill for visual symmetry alone.
-- MUST NOT state the same normative rule in both the index and a reference file — name which side wins rather than allowing both. A rule is stated once, in the reference that governs it. The one exception is the unconditional-scope carve-out above, where the rule is stated once in `SKILL.md` and the reference does not restate it.
+- MUST keep one owner for a rule. Remove repeated requirements from the entry once its selection cue identifies the applicable procedure.
 - MUST NOT create nested reference directories unless the host project has explicitly adopted that structure.
 - SHOULD remove or merge over-fragmented references before adding more.
