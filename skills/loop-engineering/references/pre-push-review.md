@@ -33,11 +33,10 @@ The driver discloses missing evidence in its [phase report](./phase-reporting.md
 
 - MUST report this stage's result as private to the driver's triage rather than as post-push review, and MUST NOT present any row above as recovered outright — a partial recovery is reported as partial, and absence visibility as not recovered.
 - MUST NOT cite this stage, or post-push review's existence, as the reason a finding may go unaddressed; what post-push review still gates states what a decision did not weaken, never why it was allowed.
-- MUST NOT describe a reader as read-only while a general-purpose shell remains available to it, since reading a change requires one. State which part of the constraint the host actually enforces and which part the reader is asked to honour.
 
 ## Review Input
 
-Review the actual target revision and uncommitted diff, not an implementation receipt. Include the approved plan, applicable project review policy, required artifacts, and source/workspace identity. Run state is neither review evidence nor part of the verdict; disclose encountering it and exclude it from judgment. Findings return privately to the driver, which triages them under the finding ledger below.
+The gate requires a private review of the actual target revision and uncommitted diff against the approved plan and applicable project policy. The driver triages findings under the finding ledger below. With Multiagent Orchestration installed, use its pre-push review child procedure. With Loop alone, give a fresh non-author the directive, policy, approved plan and diff in that order, with source identity and required artifacts. Exclude the implementer's receipt and summaries. Disclose encountered run state and actual tool limits. Follow [Review Session and Thread Cleanup](./review-workflow.md#review-session-and-thread-cleanup) after the return.
 
 **Guidelines:**
 
@@ -45,7 +44,6 @@ Review the actual target revision and uncommitted diff, not an implementation re
 - MUST use a fresh reviewer instance each round, never a resumed one, and re-review after every fix batch within the round cap.
 - MUST NOT present loop-driver self-review or an unavailable pre-push review as post-push review.
 - MUST review correctness against the approved criteria, maintainability, security, and test coverage; use Critical, Major, Minor, and Nit severities, honoring any stricter project policy.
-- MUST build input from the review directive, current project policy, approved plan, and actual diff, in that order, excluding the implementer's receipt and summaries derived from it. Reading encountered run state is disclosed, not claimed mechanically impossible.
 - MUST review only a stable target without a competing writer. A plan change abandons the current round and requires approval and fresh review, not transfer of its findings into a new plan's verdict.
 
 ## Finding Ledger

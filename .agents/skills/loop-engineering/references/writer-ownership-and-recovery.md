@@ -4,12 +4,12 @@ Apply this reference when an assignment writes, a run changes a runtime target o
 
 ## Writing Coordination
 
-When delegating writing, use Multiagent Orchestration’s writer coordination and permission handoffs. Without that practice, the driver implements directly. If the project requires a delegated writer, stop before editing and report the unmet requirement.
+With Multiagent Orchestration installed, use its Writing Coordination for both direct and delegated writes, including permission requests from an executor. With Loop alone, the driver implements directly under the fallback below unless the project requires a delegated writer. In that case, stop before editing and report the unmet requirement.
 
 **Guidelines:**
 
-- MUST establish actual workspace identity, permitted writes, protected surfaces and which actor or background process can still write. Under concurrent execution use the project's isolation and integration rules.
-- MUST preserve unrelated changes and check actual workspace and process state before takeover or completion.
+- MUST, for Loop alone, establish actual workspace identity, permitted writes, protected surfaces and which actor or background process can still write. Under concurrent execution use the project's isolation and integration rules.
+- MUST, for Loop alone, preserve unrelated changes and check actual workspace and process state before takeover or completion.
 
 ### Shared Runtime Targets
 
@@ -37,7 +37,7 @@ A clarification explains the approved plan without changing scope, acceptance cr
 
 - MUST pause affected work, collect its actual partial state, revise the plan, obtain fresh approval, and issue a fresh assignment after a plan revision.
 - MUST NOT consume results produced for the superseded plan as current results; explicitly audit any reusable work against the new revision.
-- MUST reread the new approved revision and audit existing changes before direct execution. If a writer is assigned, provide the revised plan in a fresh context under the orchestration practice, including prior results, reusable and potentially obsolete changes and the revision reason.
+- MUST reread the new approved revision and audit existing changes before direct execution. For a delegated assignment, follow the installed orchestration practice for the replacement writer.
 - MUST checkpoint only work valid independently of an unresolved decision; leave decision-dependent changes uncommitted and identify them rather than manufacturing a clean workspace.
 
 ## Retry Budget
@@ -52,7 +52,7 @@ When the effect requests a new plan review, [plan-review.md](./plan-review.md) r
 - MUST inspect actual files, commits, processes, and external effects before retrying, especially when the prior result is `outcome-unknown`.
 - MUST NOT infer permission to poll or spawn from the retry budget; any waiting follows [Waiting Bound](./post-push-review.md#waiting-bound).
 - MUST also count transient API or recoverable tool failures. A newly approved plan, human-requested scope change, new review round, or separate addressing task starts its own budget rather than consuming an earlier phase's retries.
-- MUST recover the actual effects, partial changes, failure, remaining processes and confirmed stop state for any permitted retry. On exhaustion the current loop driver continues from established state without another delegated attempt.
+- MUST have the current loop driver recover from established state after retry exhaustion without another delegated attempt. For a permitted retry involving a delegated executor, use Multiagent Orchestration’s executor reuse and replacement handoff.
 
 ## Append-Only Recovery
 

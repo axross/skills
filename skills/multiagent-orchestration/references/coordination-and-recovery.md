@@ -4,35 +4,36 @@ Coordinate actual workspaces, processes and shared runtime targets before concur
 
 ## Writing Coordination
 
-Two agents with different filenames can still compete through a formatter, generator, Git operation, test, port or installed app. A different session may share a checkout, while a separate checkout may lack the uncommitted files an assignment names.
+The assignment, not this skill, states the workspace arrangement. Concurrent writers are safe only when the host or project provides explicit isolation and integration rules.
 
 **Guidelines:**
 
-- MUST establish actual workspace identity before writes. Name protected changes, permitted effects, conflict coordination and commit delivery. Prevent overlapping writes unless explicit isolation and integration make them safe. Account for write-capable background processes before transferring responsibility or accepting completion.
-- MUST NOT require a shared checkout, worktree or branch prefix unless project policy or the assignment requires it.
-- MUST use the project's arrangements for shared runtime targets and resources. Shared claims and behavioral write ownership require cooperation. A separate checkout requires explicit material transfer, retrieval, integration and verification. A message naming files does not transfer them.
-- MUST triage an executor's permission request by its effect. Apply current host permission policy to approved-scope work already assigned. Deny out-of-scope or destructive requests and seek a safe alternative. Return product, security, privacy or platform decisions to the human. Leave write responsibility with the executor while required authorization is pending.
+- MUST name permitted writes, protected changes, conflict coordination, and commit delivery in every writing assignment.
+- MUST prevent competing writes to the same surface unless explicit isolation and integration make them safe.
+- MUST account for write-capable background processes before transferring responsibility or accepting completion.
+- MUST NOT require a shared checkout, worktree or branch prefix unless project policy or the assignment requires it. Commit delivery defaults to the [delegation matrix](./subagent-delegation.md#delegation-matrix) unless project policy or the assignment says otherwise.
+- MUST triage a permission request a delegated executor raises by what it asks for: apply the current host permission policy to an approved-scope operation the assignment already covers; deny an out-of-scope or destructive one and ask that executor for a safe alternative; and return a product, security, privacy, or platform decision to the human instead of answering it on their behalf.
+- MUST surface a required human authorization rather than manufacturing one, and leave writing responsibility with the executor while its request is pending.
+- MUST verify actual workspace identity before writing: shared workspaces require coordination; separated workspaces require explicit material transfer, retrieval, integration, and verification. A message is not a file transfer, and a behavioral ownership contract is not an enforced lock.
 
 ## Changed Instructions and Retries
 
-A clarification can stay within the assignment. A material change to the target, scope, criteria, design, or sensitive behavior can invalidate work already in progress. A missing response leaves the effect uncertain until inspected.
+The governing task or workflow determines the necessary approval, retry limits and recovery evidence. A clarification leaving the plan unchanged may continue under the current assignment.
 
 **Guidelines:**
 
-- MUST pause affected work, convey the changed instruction and recover the actual partial state. Use a permitted interruption mechanism where available. If interruption cannot be confirmed, keep competing writes stopped and record possible continuing effects.
-- MUST issue a fresh assignment to a fresh delegated context after a plan revision and any required reapproval. Supply the revision reason, prior results, still-valid and possibly obsolete changes. A driver implementing directly rereads the revised plan and audits reusable work against it. A clarification leaving the plan unchanged may continue in the existing assignment.
-- MUST checkpoint only work valid independently of an unresolved decision, identifying decision-dependent changes left uncommitted. Preserve history and partial evidence. Avoid destructive resets, amending away stages, squashing distinct stages or force-pushing as a recovery shortcut.
-- MUST check actual files, commits, processes and external effects before retrying, especially after a lost response, unexplained stall, tool or runtime failure, or disappearance. Verify the outcome of a potentially non-idempotent operation before repeating it. Retain `outcome-unknown` if inspection cannot settle it.
-- MUST use the governing task or workflow’s rules to count execution attempts and new review requests. Retrieving a pending result continues the existing request. Without a retry policy, report the observed attempt and its effects before deciding whether a further attempt is warranted and permitted.
-- MUST reuse an executor only while its context remains valid and the host permits it. Give a replacement the complete assignment, previous attempt and failure, actual partial changes, processes and confirmed stop state. After retry exhaustion the responsible actor recovers from established state without launching an extra delegated attempt.
+- MUST pause affected work and collect its actual partial state when the plan changes. Use a fresh delegated execution context after plan revision and any required reapproval. Include still-valid and potentially obsolete changes, prior results and the reason for the revision.
+- MUST inspect actual files, commits, processes and external effects before retrying an operation whose outcome is unknown. Recover the actual effects before repeating a potentially non-idempotent operation.
+- MUST reuse a still-valid executor only where permitted and supported. Otherwise, provide a new executor the complete assignment plus the previous attempt, partial changes, failure, processes and confirmed stopped state. After retry exhaustion the driver continues from established state.
 
 ## Integration Boundary
 
-A complete contribution closes that assignment. The integrating actor still owns the combined result, including changes made while integrating it. A callback from an independently owned change reaches its recipient without assigning integration responsibility to the launcher.
+This boundary applies when an actor assigns a contribution and retains responsibility for the whole change. The contribution's `complete` result closes only that assignment; the responsible actor still verifies integrated evidence and advances any governing workflow.
+
+Before accepting an investigation conclusion or using a returned plan or design in dependent work, apply the governing deliverable-review practice under the [review result contract](./implementation-package.md#review-result).
 
 **Guidelines:**
 
-- MUST check the result against the assigned task or approved revision and the evidence it requires. For a writing contribution, compare the actual workspace, commits, changes, checks, outstanding processes and delivery evidence. Inspect uncommitted changes, deletions, omitted files and unexpected paths before integration.
-- MUST verify a writer’s self-review against the material being integrated, including its identity, applicable policy, outcome, findings and limitations. Rerun the final check on the integrated diff in the destination. When integration changes the diff, the driver also self-reviews that integrated material. Treat missing, stale or mismatched evidence as a gap.
-- MUST apply the governing workflow’s additional inspection criteria before accepting a contribution. For a standalone assignment, inspect the relevant diff when the returned evidence leaves a mismatch unexplained. Preserve partial work and return genuine conflicts of judgment to the human.
-- MUST route substantive investigation, plan and design outputs and posted reviews through the applicable [review result](./implementation-package.md#review-result) boundary before dependent use. Resume the governing workflow at its pending checkpoint with actual integrated evidence.
+- MUST compare the contribution with its actual material and the assigned task or approved revision before accepting it. For a writing result, check its self-review material, policy, outcome, findings and limitations against changed files, uncommitted state, commits, checks and processes.
+- MUST NOT accept missing, outdated, or mismatched required self-review evidence as clean. When integrating a writer’s changes, the driver reruns the final check on the integrated diff and performs a current self-review if integration changes that diff.
+- MUST inspect the integrated result rather than treating a receipt as proof that the whole change is ready.

@@ -129,9 +129,9 @@ node scripts/report-obligation-burden.mjs --help
 Pass skills by path, by name, or via `--mandated` for the three cumulative
 tiers of a human-facing driver under the project entry in `AGENTS.md`:
 Professional Behavior, then Software Development for project work, then Loop
-Engineering and Multiagent Orchestration for changes. A read-only driver
-selecting an actor also loads Multiagent Orchestration. Use explicit names to
-measure that combination or the skills a delegated assignment requires. The burden and duplication reports both read guideline obligations
+Engineering and Multiagent Orchestration for changes. A delegated assignment
+has its own applicable set. Use explicit names to measure that set. The burden
+and duplication reports both read guideline obligations
 through [guidelines.mjs](../../skills/agent-skill-authoring/scripts/guidelines.mjs).
 
 It defines **no threshold** and never fails: it exits 0 on every valid

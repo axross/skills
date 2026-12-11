@@ -57,8 +57,8 @@ required. But discovery makes a skill _available_, not _binding_ — if you want
 one to govern how work happens rather than merely inform it, say so in your own
 agent instructions. This repository is a worked example:
 [`AGENTS.md`](./AGENTS.md) requires `loop-engineering` for changes and
-`multiagent-orchestration` when choosing who investigates, implements, or
-reviews. You can install either skill on its own. How an injected instruction
+`multiagent-orchestration` to assign work at the change’s checkpoints.
+You can install either skill on its own. How an injected instruction
 meets those gates is stated in
 [Injected Instructions and Gates](./skills/loop-engineering/references/phase-progression.md#injected-instructions-and-gates).
 
@@ -121,9 +121,10 @@ gives the reasoning and where to set them.
 
 Choose a reader for a wide investigation, a writer for implementation, or a
 fresh reviewer for a selected review. Check what the actor may do, which
-materials it can inspect, and what work came back. Use this skill on its own
-for an assignment, or alongside `loop-engineering` to qualify each assignment
-at the checkpoint the change has reached. See
+materials it can inspect, and what work came back. On its own, the skill
+applies its delegation matrix to standalone tasks. With a change loop
+installed, it applies the matrix at change checkpoints. The host selects
+the route for work outside the loop. See
 [`SKILL.md`](./skills/multiagent-orchestration/SKILL.md).
 
 #### `product-requirement-document-authoring`

@@ -12,7 +12,7 @@ it does not grant tool access or replace the current tool definitions.
 [Development workflow](./development-workflow.md) owns project gates,
 [Loop Engineering](../../skills/loop-engineering/SKILL.md) owns transitions and
 evidence, [Multiagent Orchestration](../../skills/multiagent-orchestration/SKILL.md)
-owns actor selection and handoffs, and [Professional Behavior](../../skills/professional-behavior/SKILL.md)
+maps change checkpoints to assignments, and [Professional Behavior](../../skills/professional-behavior/SKILL.md)
 owns decisions and question content. Direct and delegated changes keep the same
 approval, verification, and review requirements for plan review, pre-push review
 and post-push review.
@@ -31,7 +31,8 @@ Require the child to confirm the source, revision, required material and return
 path before editing; missing access returns a non-complete result.
 
 Use Multiagent Orchestration's [assignment and result contracts](../../skills/multiagent-orchestration/references/implementation-package.md)
-for delegated work, including read-only investigations. For a Loop
+once Amp selects a delegated route, including for read-only investigations.
+[Select a route by purpose](#select-a-route-by-purpose) governs standalone work. For a Loop
 implementation, include [the approved plan and discussion](../../skills/loop-engineering/references/implementation-package.md#assignment)
 at their required fidelities. In this repository, identify `axross/skills`, the checkout and base/head revisions,
 and any uncommitted files or patches with content identifiers. Local `main`
@@ -124,7 +125,7 @@ critique where eligible; use a matching configured Reviewer when qualified.
 Do not substitute Task, Oracle or another specialist when its purpose excludes
 that assignment, or solicit an Oracle exception to bypass it. An independently
 eligible narrow Oracle consultation is not a full review checkpoint. Freeze competing
-writers before supplying the actual target under the Loop review contract.
+writers before supplying the actual target under the [pre-push review child procedure](../../skills/multiagent-orchestration/references/review-sessions.md#pre-push-review-child).
 
 If no route qualifies, record whether the cause is a missing capability,
 prohibited purpose or missing material and identify the failed qualification.

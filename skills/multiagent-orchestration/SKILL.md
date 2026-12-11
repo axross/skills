@@ -1,12 +1,12 @@
 ---
 name: multiagent-orchestration
-description: Assigning investigations, implementation and selected reviews to qualified agents, choosing direct execution, and integrating their results. Use for the driver, reader, writer and reviewer delegation matrix, bounded subagent briefs, material fidelity, context separation and recovering partial handoffs. The task or change workflow determines approvals, checkpoints, review routes and delivery evidence. Host guidance supplies roles, tools and permission conditions. Covers writer coordination, retry safety, and reporting each delegated role's model and effort.
+description: Assigning investigations, implementation and selected reviews at change-loop checkpoints, or on standalone tasks when no change-loop capability is installed. Use for the driver, reader, writer and reviewer delegation matrix, bounded subagent briefs, material fidelity, context separation and recovering partial handoffs. The task or change workflow determines approvals, checkpoints, review routes and delivery evidence. Host guidance supplies roles, tools and permission conditions. Covers writer coordination, retry safety, and reporting each delegated role's model and effort.
 user-invocable: false
 ---
 
 # Multiagent Orchestration
 
-Choose who can do the work, give that actor the material and authority the assignment requires, and check the result against what actually happened. This applies to a read-only investigation, a writing assignment, or a selected review. An assignment can stand alone or contribute to a larger change.
+Choose who can do the work, give that actor the material and authority the assignment requires, and check the result against what actually happened. With a change-loop capability installed, apply the delegation matrix at its checkpoints. For standalone tasks outside that loop, including read-only investigations and reviews, use the host’s actor and read routing. Without a change-loop capability, apply the matrix directly to standalone tasks under the host’s tool conditions.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
@@ -18,7 +18,7 @@ The caller supplies the task and any governing workflow. For changes governed by
 
 - MUST apply the actual host instruction hierarchy and tool-use conditions to each proposed assignment. A visible tool, a configured role, or the ability to execute supplies no operation grant.
 - MUST distinguish a bounded contribution, a separately owned outcome, and an explicit transfer of responsibility. Preserve the human's decisions and the original scope of each authorization across actor boundaries.
-- MUST apply orchestration once at the checkpoint the governing workflow selects. Preserve an existing review selection, pending request, or valid current result. Assigning work alone introduces no plan-approval, review, branch, pull-request, or publication gate.
+- MUST, in a change loop, qualify implementation delegation, plan review and pre-push review separately at their respective checkpoints. Preserve the selected review route and any valid current result or pending request.
 
 ## Selecting an Actor
 
@@ -48,4 +48,4 @@ See [coordination-and-recovery.md](./references/coordination-and-recovery.md) fo
 
 See [role-reporting.md](./references/role-reporting.md) for:
 
-- recording the execution arrangement and reporting the model and effort of each delegated role
+- reporting the model and effort of each delegated role in the completion report

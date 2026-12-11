@@ -4,12 +4,12 @@ Use this evidence to advance a change under direct execution or after a handoff.
 
 ## Checkpoint Qualification
 
-Qualification identifies the route that can supply evidence for this checkpoint.
+When Multiagent Orchestration is installed, use its Checkpoint Qualification for the selected assignment. For Loop alone, qualify the route that can supply evidence for the checkpoint as follows.
 
 **Guidelines:**
 
 - MUST record the current purpose, route, eligibility, material access and authorization for the implementation arrangement and each selected review, including the grounds for an unavailable route.
-- MUST recheck after a relevant change while retaining prior outcomes and consumed rounds. Verify reviewer independence from every author and reviser, and access to the current material and applicable policy. Preserve any valid current result or pending request.
+- MUST recheck after a relevant change while retaining prior outcomes and consumed rounds. Verify that the reviewer is a fresh non-author with access to the current material and applicable policy. Preserve any valid current result or pending request.
 
 ## Approval Target
 
@@ -22,7 +22,7 @@ Approval identifies the exact plan artifact and revision the human considered, t
 
 ## Assignment
 
-The change driver retains responsibility until an explicit takeover.
+The driver follows [Execute and Verify](./phase-progression.md#execute-and-verify) under either implementation arrangement and retains responsibility until an explicit takeover. For a delegated assignment use Multiagent Orchestration’s assignment contract and include the change-specific plan and transfer evidence below.
 
 **Example:**
 
@@ -39,7 +39,6 @@ The change driver retains responsibility until an explicit takeover.
 
 **Guidelines:**
 
-- MUST identify the current driver, scope, acceptance criteria, source, revision and actual uncommitted material. For a writing assignment, record permitted writes, protected surfaces, conflict coordination, verification and self-review policy.
 - MUST supply the approved plan first at verbatim fidelity, its approval evidence, and its discussion thread at a declared fidelity in an implementation handoff.
 - MUST limit a contribution to its assigned result. A transfer identifies the successor and takeover boundary under [resuming-and-handoff.md](./resuming-and-handoff.md).
 
@@ -57,7 +56,7 @@ An execution result uses exactly one state: **complete**, **partial**, **decisio
 
 **Guidelines:**
 
-- MUST compare the approved revision, actual changed and uncommitted files, commits, checks, residual risks, remaining processes and [created resources](./run-state-and-reporting.md#semantic-run-state) with the observed workspace. Record self-review material, governing policy, coverage, findings and limitations for that revision. For a delegated writer, use the orchestration practice’s integration boundary to establish that evidence. Missing or stale self-review gives a non-complete result.
+- MUST compare the approved revision, actual changed and uncommitted files, commits, checks, residual risks, remaining processes and [created resources](./run-state-and-reporting.md#semantic-run-state) with the observed workspace. For a writing result, record the self-reviewed material, policy, coverage, findings and limitations for that revision. Missing or stale required self-review leaves the writing result non-complete. For a delegated writer, use the orchestration practice’s integration boundary to verify that evidence.
 - MUST retain, for a non-complete result, the failed stage and operation, partial effects, skipped checks, unresolved decisions or permissions, and whether continuation is safe. A prohibited purpose is unavailable. Report verification still blocked after a safe alternative as incomplete. Apply [recovery](./writer-ownership-and-recovery.md) before retrying an unknown effect.
 
 ## Review Result

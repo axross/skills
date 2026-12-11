@@ -5,7 +5,7 @@ and read its scoped AGENTS.md directly. For a change, acquire the
 [Loop Engineering](./skills/loop-engineering/SKILL.md) guidance it routes before
 planning, assigning change work or editing. Use the entry's
 [Multiagent Orchestration](./skills/multiagent-orchestration/SKILL.md) guidance
-when selecting or coordinating actors.
+when assigning work at a change checkpoint.
 
 ## Project gates within Claude Code
 
@@ -139,8 +139,8 @@ The maintainer's adoption of this conditional prompt is recorded in
 
 ### Reviewer Instances
 
-`loop-engineering` requires each review child to be closed after its round
-(Review Session and Thread Cleanup). On this host:
+Apply [Review Session and Thread Cleanup](./skills/multiagent-orchestration/references/review-sessions.md#review-session-and-thread-cleanup)
+at the end of each review child’s round. On this host:
 
 - The run never messages or resumes a reviewer instance.
 - The agent id is the durable identity of an instance; a task id is transient.

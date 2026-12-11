@@ -1,24 +1,16 @@
-# Reporting the Execution Arrangement
-
-The completion report should let its recipient reconstruct who did the work, what the route permitted, what evidence came back and what remains uncertain. Use the task's existing report or permitted record.
-
-## Assignment and Qualification Evidence
-
-An unavailable purpose and an explicit human refusal can produce the same direct implementation. Only the second establishes that the human was asked and declined.
-
-**Guidelines:**
-
-- MUST record the actor and route used or considered, the checkpoint, the determination, and what it rested on. Quote the stated condition with its actual instruction source and priority or record what the session observed when there was no stated condition. Say whether a question reached the human and record only the answer actually given.
-- MUST keep each qualification and attempt distinguishable through permitted evidence. Report who implemented, who reviewed, whether a selected review ran, the actual target, policy, required-material coverage and limitations. Preserve an earlier determination when conditions change and record the new one against the affected assignment.
-- MUST respect the disclosure rules on each surface. Keep permitted evidence linking the return or post to its attempt and reviewed material, the required publication outcome, and any observed child lifecycle. Record a durable private handle only on an approved private surface. Where none is permissible, retain the observations and what can still be verified.
-- MUST report missing, prohibited, skipped, failed and unknown work distinctly. Link the result to the actual checks or deliverables and include unresolved decisions, authority, resources or processes where applicable.
+# Reporting Delegated Roles
 
 ## Model and Effort Certainty
 
-A runtime may confirm the model while exposing only a configured effort level. Classification is per value, per delegated role. A cost or quality difference between routes needs measurement beyond a run's mere choice of actor.
+Whether an actor is _capable_ and which model it _ran_ are separate questions, and a host may answer the second only partially. Reporting a configured value as a confirmed one turns an unverified assumption into a claim the human cannot audit, so each is classified rather than asserted:
+
+- `verified` — a runtime, transcript, or telemetry reading confirms the actual value
+- `declared` — configuration or a spawn argument states the value, but what ran could not be independently confirmed
+- `unknown` — the session exposes too little to say
 
 **Guidelines:**
 
-- MUST classify each delegated role's model and effort independently as `verified` when runtime, transcript or telemetry confirms the actual value, `declared` when configuration or a spawn argument supplies it without independent confirmation, and `unknown` when the session supplies insufficient evidence.
-- MUST record a spawn override and its reason. The overridden configuration value no longer qualifies even as declared for that run. Report the effective declared value unless evidence verifies what actually ran.
-- MUST include the classifications for every delegated role in the completion report. Runtime verification is unnecessary for delegation unless project or host policy requires it. Avoid attributing cost savings or additional findings to context separation without evidence.
+- MUST classify model and effort with one of those three values, independently of each other, for every role the run delegates to, and MUST NOT report a `declared` value as `verified`.
+- MUST treat a spawn-time model argument that overrides an actor definition's pinned value as discarding that pin, and MUST NOT report the pinned value as what that run used — it is not even `declared` for that run. Record the override and its reason.
+- MUST NOT require a runtime-verified value before delegating; a stricter policy than this belongs to a project or host that wants it.
+- MUST fold the classification into the completion report for every role the run delegated to, rather than into a separate activity log beside it.

@@ -79,12 +79,12 @@
     "loop-engineering": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "79587e902a9904ae54c2a6a3e0f1dd1df5afbe7f061c5999b0069c556757d7e0"
+      "computedHash": "bb8a7edd05e0e084fa14990bcfbedd2fca5eaf92a9e65800bdc7a83b0cff4501"
     },
     "multiagent-orchestration": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "7a64c5756013c267b2f90597af4c472ab7280dde5edaeb7b5b675c491e4fc872"
+      "computedHash": "5f2c199ba194fb30d74aad6c89fe81b42849d092937a0142ac14258db3aed6be"
     },
     "next-app-development": {
       "source": "./skills",

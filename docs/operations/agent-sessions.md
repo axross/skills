@@ -40,7 +40,7 @@ requested repository), verify its remote and root with `git remote -v` and
 `git rev-parse --show-toplevel`, then start the host there. Read its scoped
 [project entry](../../AGENTS.md) and, for a change, acquire its routed Loop
 guidance before drafting a change plan, assigning change work or editing. The
-entry routes actor selection and coordination to Multiagent Orchestration.
+entry routes assignments at change checkpoints to Multiagent Orchestration.
 Codex normally gathers project instructions along the path from the project
 root to the starting directory. A checkout beneath a parent launch directory
 is outside that path. [Codex instruction discovery](https://developers.openai.com/codex/guides/agents-md/)
@@ -52,7 +52,7 @@ checkout.
 > Locate the intended axross/skills checkout and confirm its root and remote.
 > Read its scoped AGENTS.md and, for a change, the Loop Engineering guidance it
 > routes to before drafting a change plan, assigning change work or editing.
-> Use its Multiagent Orchestration guidance when selecting or coordinating actors.
+> Use its Multiagent Orchestration guidance when assigning work at a change checkpoint.
 
 Use the same direct reads when a startup hook is missing, disabled or fails.
 If the entry or required guidance is inaccessible, identify the blocked action

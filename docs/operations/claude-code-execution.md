@@ -13,7 +13,7 @@ those hosts' operations; it grants no tool access and replaces no tool
 definition. [Development Workflow](./development-workflow.md)
 owns this repository's gates, [Loop Engineering](../../skills/loop-engineering/SKILL.md)
 owns transitions and evidence, [Multiagent Orchestration](../../skills/multiagent-orchestration/SKILL.md)
-owns actor selection and handoffs, and [Professional Behavior](../../skills/professional-behavior/SKILL.md)
+maps change checkpoints to assignments, and [Professional Behavior](../../skills/professional-behavior/SKILL.md)
 owns decisions and question content. How an injected instruction interacts with
 a gate is stated in
 [Injected Instructions and Gates](../../skills/loop-engineering/references/phase-progression.md#injected-instructions-and-gates).
@@ -155,9 +155,10 @@ policy for Claude Code.
 
 ## Route a read, and task an investigator
 
-Use Multiagent Orchestration's
-[assignment and material-fidelity contracts](../../skills/multiagent-orchestration/references/implementation-package.md)
-for a delegated investigation. This section supplies the configured Claude Code
+The active host selects the route for a standalone investigation or review.
+For a delegated investigation, use Multiagent Orchestration's
+[assignment and material-fidelity contracts](../../skills/multiagent-orchestration/references/implementation-package.md).
+This section supplies the configured Claude Code
 actors. Amp uses its own routes, and Codex must establish its capabilities
 from its current session.
 
@@ -184,9 +185,9 @@ from its current session.
 
 The session's actual instruction sources and priorities, together with its tool
 usage conditions, determine whether a proposed spawn is permitted.
+At a change checkpoint, record the determination and its grounds under
 [Checkpoint Qualification](../../skills/multiagent-orchestration/references/subagent-delegation.md#checkpoint-qualification)
-requires recording the determination and its grounds. For a change, carry that
-evidence into [Loop run state](../../skills/loop-engineering/references/run-state-and-reporting.md).
+and carry that evidence into [Loop run state](../../skills/loop-engineering/references/run-state-and-reporting.md).
 Check the following sources in the current session:
 
 - Whether the `Agent` tool appears in the session's own tool list, and which
