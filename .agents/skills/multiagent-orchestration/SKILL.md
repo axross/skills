@@ -18,7 +18,7 @@ The caller supplies the task and any governing workflow. For changes governed by
 
 - MUST apply the actual host instruction hierarchy and tool-use conditions to each proposed assignment. A visible tool, a configured role, or the ability to execute supplies no operation grant.
 - MUST distinguish a bounded contribution, a separately owned outcome, and an explicit transfer of responsibility. Preserve the human's decisions and the original scope of each authorization across actor boundaries.
-- MUST, in a change loop, qualify implementation delegation, plan review and pre-push review separately at their respective checkpoints. Preserve the selected review route and any valid current result or pending request.
+- MUST qualify each change-loop assignment at the checkpoint its governing loop selects. Preserve the selected review route and any valid current result or pending request.
 
 ## Selecting an Actor
 

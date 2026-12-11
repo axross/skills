@@ -661,9 +661,9 @@ describe("report-obligation-burden.mjs", () => {
       // Revised review routes in the two skill bodies change their byte counts.
 
       expect.soft(totals.floorObligations).toBe(25);
-      expect.soft(totals.floorTokens).toBe(7_211);
+      expect.soft(totals.floorTokens).toBe(7_201);
       expect.soft(totals.ceilingObligations).toBe(670);
-      expect.soft(totals.ceilingTokens).toBe(73_480);
+      expect.soft(totals.ceilingTokens).toBe(73_499);
     });
 
     it("reports cumulative tiers for the human-facing driver", async () => {
@@ -691,9 +691,9 @@ describe("report-obligation-burden.mjs", () => {
       expect.soft(tiers[1].ceilingTokens).toBe(40_021);
 
       expect.soft(tiers[2].floorObligations).toBe(25);
-      expect.soft(tiers[2].floorTokens).toBe(7_211);
+      expect.soft(tiers[2].floorTokens).toBe(7_201);
       expect.soft(tiers[2].ceilingObligations).toBe(670);
-      expect.soft(tiers[2].ceilingTokens).toBe(73_480);
+      expect.soft(tiers[2].ceilingTokens).toBe(73_499);
 
       // the last tier is the total, by construction. asserting it rather than
       // trusting it is what would catch a tiering that silently dropped a skill
