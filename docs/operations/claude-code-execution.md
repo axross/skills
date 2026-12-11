@@ -12,7 +12,8 @@ whose _meaning_ another owner already fixed. It maps the portable contracts onto
 those hosts' operations; it grants no tool access and replaces no tool
 definition. [Development Workflow](./development-workflow.md)
 owns this repository's gates, [Loop Engineering](../../skills/loop-engineering/SKILL.md)
-owns transitions and evidence, [Professional Behavior](../../skills/professional-behavior/SKILL.md)
+owns transitions and evidence, [Multiagent Orchestration](../../skills/multiagent-orchestration/SKILL.md)
+maps change checkpoints to assignments, and [Professional Behavior](../../skills/professional-behavior/SKILL.md)
 owns decisions and question content. How an injected instruction interacts with
 a gate is stated in
 [Injected Instructions and Gates](../../skills/loop-engineering/references/phase-progression.md#injected-instructions-and-gates).
@@ -154,10 +155,12 @@ policy for Claude Code.
 
 ## Route a read, and task an investigator
 
-Applicable host guidance owns general read routing. Loop retains
-[assignment and material-fidelity contracts](../../skills/loop-engineering/references/implementation-package.md),
-not an Investigator route. This section supplies Claude Code's configured
-actors; none of them is an Amp mapping or an established Codex capability:
+The active host selects the route for a standalone investigation or review.
+For a delegated investigation, use Multiagent Orchestration's
+[assignment and material-fidelity contracts](../../skills/multiagent-orchestration/references/implementation-package.md).
+This section supplies the configured Claude Code
+actors. Amp uses its own routes, and Codex must establish its capabilities
+from its current session.
 
 - [`.claude/agents/investigator.md`](../../.claude/agents/investigator.md) remains the configured reader for a bounded
   investigation question, invoked through the `Agent` tool as
@@ -182,9 +185,10 @@ actors; none of them is an Amp mapping or an established Codex capability:
 
 The session's actual instruction sources and priorities, together with its tool
 usage conditions, determine whether a proposed spawn is permitted.
-[Run State and Reporting](../../skills/loop-engineering/references/run-state-and-reporting.md)
-requires the determination and its grounds to be recorded. What is observable
-here:
+At a change checkpoint, record the determination and its grounds under
+[Checkpoint Qualification](../../skills/multiagent-orchestration/references/subagent-delegation.md#checkpoint-qualification)
+and carry that evidence into [Loop run state](../../skills/loop-engineering/references/run-state-and-reporting.md).
+Check the following sources in the current session:
 
 - Whether the `Agent` tool appears in the session's own tool list, and which
   `subagent_type` values it accepts. An absent tool is a missing capability,
@@ -200,7 +204,7 @@ here:
 
 ## Classify a spawned role's model and effort
 
-[Run State and Reporting](../../skills/loop-engineering/references/run-state-and-reporting.md)
+[Model and Effort Certainty](../../skills/multiagent-orchestration/references/role-reporting.md#model-and-effort-certainty)
 requires every spawned role's model and effort to be classified `verified`,
 `declared`, or `unknown`, and forbids reporting a declared value as verified.
 In Claude Code:

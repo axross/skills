@@ -43,10 +43,12 @@ added scope and operation grants;
 repository's gates, and [GitHub Delivery](./docs/operations/github-delivery.md)
 owns where plan and delivery state are stored.
 
-This file is the maintainer's standing request that every change run delegate as
-Loop Engineering's
-[delegation matrix](./skills/loop-engineering/references/subagent-delegation.md#delegation-matrix)
-sets out; the matrix grants no authorization.
+This file is the maintainer's standing request that every change run delegate
+as [Multiagent Orchestration](./skills/multiagent-orchestration/SKILL.md)'s
+[delegation matrix](./skills/multiagent-orchestration/references/subagent-delegation.md#delegation-matrix)
+sets out. Apply the matrix at the change's checkpoints. The matrix grants no
+authorization. For a standalone investigation or review, follow the active
+host's [execution guidance](#host-and-delivery-routing).
 
 - MUST read [README.md](./README.md) and the
   [Development Setup](./docs/operations/development-setup.md) guide it links

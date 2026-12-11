@@ -79,7 +79,7 @@ const INSTALLED_ROOT = join(REPO_ROOT, ".claude", "skills");
 const MANDATED_TIERS = [
   { condition: "human-facing session", skills: ["professional-behavior"] },
   { condition: "+ task touches the project", skills: ["software-development"] },
-  { condition: "+ task changes something", skills: ["loop-engineering"] },
+  { condition: "+ task changes something", skills: ["loop-engineering", "multiagent-orchestration"] },
 ];
 
 /** flat membership in tier order, for resolution and for the resolves-to-a-real-skill test. */

@@ -8,9 +8,10 @@ description: Required change and review gates from issue intake to a mergeable t
 
 How a maintainer carries a change through this repository's required gates.
 [Loop Engineering](../../skills/loop-engineering/SKILL.md) owns phase meaning
-and evidence contracts; this document records the repository's choices and
-the configured actors. Naming an actor here does not make it available or
-permitted — a session qualifies each against what it actually exposes, through
+and evidence contracts. [Multiagent Orchestration](../../skills/multiagent-orchestration/SKILL.md)
+owns assignment qualification, handoff and integration. This document records
+the repository's gates and configured actors. Qualify each actor against the
+capabilities and permissions the session actually exposes, through
 [Claude Code Execution](./claude-code-execution.md) or
 [Amp Execution](./amp-execution.md). How an injected instruction interacts with
 a gate below is stated in
@@ -90,11 +91,13 @@ only through a deliberate change here.
 These are configured candidates, not a portable ranking or permission grant.
 A Claude Code session uses the matching configured actor when that assignment
 qualifies under its actual permitted capabilities; parent implementation is the
-fallback when delegation is unavailable or disallowed. Amp roles and invocation
-conditions follow [Amp Execution](./amp-execution.md), not these Claude
-definitions. Apply Loop's [checkpoint qualification](../../skills/loop-engineering/references/subagent-delegation.md#checkpoint-qualification)
-separately to implementation delegation, plan review, and pre-push
-review; mandatory verification and post-push review remain unchanged.
+fallback when delegation is unavailable or disallowed. The driver also makes
+an edit whose brief would be longer than the diff. Amp roles and invocation
+conditions follow [Amp Execution](./amp-execution.md). Apply Multiagent
+Orchestration's [checkpoint qualification](../../skills/multiagent-orchestration/references/subagent-delegation.md#checkpoint-qualification)
+separately to implementation delegation, plan review and pre-push review.
+For post-push review, use the host route selected below. Each review runs once
+per requested round.
 
 Pre-push review applies after every verified initial
 implementation, whether the parent or a child implemented it, before the first

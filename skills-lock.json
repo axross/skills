@@ -9,7 +9,7 @@
     "agent-skill-management": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "6ec52e63e216e9b3035f5c1b839c7fa9f3f7fb7916826cdacab42f7eb8070d18"
+      "computedHash": "b2ea09bfaea0f07fc0adb7684026514dd4f8f9fb47b41bbd741778df32b8140b"
     },
     "amplitude-instrumentation": {
       "source": "./skills",
@@ -79,7 +79,12 @@
     "loop-engineering": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "bdff367ae8bc6c56b20ffa5eb2b3dcbec09757f9f1451fb16b86d02aabea2a26"
+      "computedHash": "f38e53894adf26442b7a4e7838a0f1ff167c629350e30704f0860f44a5e3868f"
+    },
+    "multiagent-orchestration": {
+      "source": "./skills",
+      "sourceType": "local",
+      "computedHash": "0f9a57f936db754090cf181183bccfd070944199e9402b6f19dda85af44e6942"
     },
     "next-app-development": {
       "source": "./skills",

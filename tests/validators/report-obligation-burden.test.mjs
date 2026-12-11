@@ -31,6 +31,7 @@ const MANDATED_SKILLS = [
   "professional-behavior",
   "software-development",
   "loop-engineering",
+  "multiagent-orchestration",
 ];
 
 /** a skill body stating `count` obligations under one Guidelines block. */
@@ -246,7 +247,7 @@ describe("report-obligation-burden.mjs", () => {
       const result = report("--mandated");
 
       expect(result).toPassCleanly();
-      // not "the always-on set": two of the three mandated skills carry a
+      // not "the always-on set": the project-specific mandated skills carry a
       // condition (the session touches the project, or changes something),
       // so only `professional-behavior` applies unconditionally.
       expect(result.stdout).toMatch(/the human-facing driver baseline/);
@@ -288,7 +289,7 @@ describe("report-obligation-burden.mjs", () => {
       const result = report("--mandated", "code-review", "quality-assurance");
 
       expect(result).toPassCleanly();
-      expect(result.stdout).toMatch(/Obligation burden for 5 skill\(s\)/);
+      expect(result.stdout).toMatch(/Obligation burden for 6 skill\(s\)/);
     });
 
     it("counts a skill once when it is selected twice", async () => {
@@ -337,7 +338,7 @@ describe("report-obligation-burden.mjs", () => {
       const result = report("--mandated");
 
       expect(result).toExitWith(0);
-      expect(result.stdout).toMatch(/Obligation burden for 3 skill\(s\)/);
+      expect(result.stdout).toMatch(/Obligation burden for 4 skill\(s\)/);
     });
   });
 
@@ -659,10 +660,10 @@ describe("report-obligation-burden.mjs", () => {
       // The three review-status rules live in Loop’s phase-reporting reference.
       // Revised review routes in the two skill bodies change their byte counts.
 
-      expect.soft(totals.floorObligations).toBe(22);
-      expect.soft(totals.floorTokens).toBe(6_350);
-      expect.soft(totals.ceilingObligations).toBe(659);
-      expect.soft(totals.ceilingTokens).toBe(70_958);
+      expect.soft(totals.floorObligations).toBe(25);
+      expect.soft(totals.floorTokens).toBe(7_201);
+      expect.soft(totals.ceilingObligations).toBe(670);
+      expect.soft(totals.ceilingTokens).toBe(73_499);
     });
 
     it("reports cumulative tiers for the human-facing driver", async () => {
@@ -689,10 +690,10 @@ describe("report-obligation-burden.mjs", () => {
       expect.soft(tiers[1].ceilingObligations).toBe(372);
       expect.soft(tiers[1].ceilingTokens).toBe(40_021);
 
-      expect.soft(tiers[2].floorObligations).toBe(22);
-      expect.soft(tiers[2].floorTokens).toBe(6_350);
-      expect.soft(tiers[2].ceilingObligations).toBe(659);
-      expect.soft(tiers[2].ceilingTokens).toBe(70_958);
+      expect.soft(tiers[2].floorObligations).toBe(25);
+      expect.soft(tiers[2].floorTokens).toBe(7_201);
+      expect.soft(tiers[2].ceilingObligations).toBe(670);
+      expect.soft(tiers[2].ceilingTokens).toBe(73_499);
 
       // the last tier is the total, by construction. asserting it rather than
       // trusting it is what would catch a tiering that silently dropped a skill
@@ -712,7 +713,7 @@ describe("report-obligation-burden.mjs", () => {
       // in its tiers. folding the extra selector into the tiers would destroy
       // the second answer, which is the one the tiers exist for.
       const mandatedCeiling = tiersOf(stdout)[2].ceilingObligations;
-      expect(mandatedCeiling).toBe(659);
+      expect(mandatedCeiling).toBe(670);
       expect(totalsOf(stdout).ceilingObligations).toBeGreaterThan(mandatedCeiling);
     });
 

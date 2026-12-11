@@ -26,7 +26,7 @@ authority to define or override it. A project's description of an instruction
 as generic framing does not lower its priority; its actual source and priority
 determine how a conflict is resolved.
 
-An installing project receives the gates — a human-approved plan before edits,
+A project that adopts Loop Engineering receives the gates — a human-approved plan before edits,
 required verification, mandatory post-push review, a ready state only after
 convergence — within that hierarchy and the tool's usage conditions. Compatible
 gates remain applicable. A gate that cannot be satisfied without violating a

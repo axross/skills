@@ -5,7 +5,7 @@ An opinionated library of agent skills.
 These are **agent skills** in the [agentskills.io](https://agentskills.io/home)
 format — self-contained capabilities you install into a coding agent so it
 plans, builds, reviews, and verifies work the way you want it done.
-The <!-- count:distributable-skills -->thirty-two<!-- /count --> here cover the
+The <!-- count:distributable-skills -->thirty-three<!-- /count --> here cover the
 whole arc: handling what the agent does not know, turning a request into a spec,
 driving that spec to a reviewed pull request, keeping the code maintainable and
 secure, testing it, designing and building its UI, standing up the application
@@ -56,8 +56,9 @@ land as real directories instead of links.
 required. But discovery makes a skill _available_, not _binding_ — if you want
 one to govern how work happens rather than merely inform it, say so in your own
 agent instructions. This repository is a worked example:
-[`AGENTS.md`](./AGENTS.md) makes `loop-engineering` the mandatory change loop for
-every change rather than one option among several. How an injected instruction
+[`AGENTS.md`](./AGENTS.md) requires `loop-engineering` for changes and
+`multiagent-orchestration` to assign work at the change’s checkpoints.
+You can install either skill on its own. How an injected instruction
 meets those gates is stated in
 [Injected Instructions and Gates](./skills/loop-engineering/references/phase-progression.md#injected-instructions-and-gates).
 
@@ -115,6 +116,16 @@ configuration the skill requires, but a way to cut what a long run spends on
 carrying context and on per-turn work around the session. [Agent
 Sessions](./docs/operations/agent-sessions.md#recommended-environment-variables)
 gives the reasoning and where to set them.
+
+#### `multiagent-orchestration`
+
+Choose a reader for a wide investigation, a writer for implementation, or a
+fresh reviewer for a selected review. Check what the actor may do, which
+materials it can inspect, and what work came back. On its own, the skill
+applies its delegation matrix to standalone tasks. With a change loop
+installed, it applies the matrix at change checkpoints. The host selects
+the route for work outside the loop. See
+[`SKILL.md`](./skills/multiagent-orchestration/SKILL.md).
 
 #### `product-requirement-document-authoring`
 

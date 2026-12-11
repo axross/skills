@@ -60,7 +60,7 @@ change — they are tracked artifacts, not build output to leave uncommitted.
 
 ## Keeping the Symlink Root in Step
 
-Claude Code's `.claude/skills/` root contains <!-- count:claude-skill-symlinks -->32<!-- /count -->
+Claude Code's `.claude/skills/` root contains <!-- count:claude-skill-symlinks -->33<!-- /count -->
 symlinks into `.agents/skills/`. Claude Code follows each skill directory link
 to its `SKILL.md`; the installed bytes remain in one root.
 
@@ -378,8 +378,8 @@ Each entry's status and the index follow the
      the Plan Gate" record in run state, which restate Run State and Reporting's
      recording rule;
   5. the "Reviewer Instances" subsection, which pairs the agent id, `/tasks` and
-     the host's task-stop tool with Loop Engineering › Selecting Review
-     Workflows › Review Session and Thread Cleanup.
+     the host's task-stop tool with the [review child cleanup procedure](../../skills/multiagent-orchestration/references/review-sessions.md#review-session-and-thread-cleanup).
+     Loop Engineering owned that procedure when the maintainer adopted this exception.
 - **Why:** each passage names the host instrument that carries the rule, which a
   skill may not name, and this repository places Claude Code guidance in
   `CLAUDE.md`. Keeping the passages as the template has them keeps later syncs

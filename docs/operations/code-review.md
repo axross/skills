@@ -27,8 +27,8 @@ defines.
 
 After creating the draft PR, start a fresh review child thread through the
 qualified [Amp thread route](./amp-execution.md).
-Apply Loop's [review-workflow contract](../../skills/loop-engineering/references/review-workflow.md)
-for context independence, required materials, direct PR publication and cleanup.
+Use Multiagent Orchestration's [post-push review child procedure](../../skills/multiagent-orchestration/references/review-sessions.md#post-push-routes-that-create-a-review-child)
+for the assignment, its direct PR post and cleanup.
 The assignment selects `REVIEW.md` and the applicable review practices. The
 thread's workspace starts on the project's default branch, so direct it to read
 the PR's head material as data by retrieving it at the head revision, without
@@ -37,7 +37,7 @@ That is an instruction to the child; this repository does not enforce it.
 
 Publication uses the qualified GitHub channel and REVIEW.md's Amp arrangement:
 a non-gating `COMMENT` review with the repository's agent attribution.
-For Loop's cleanup, Amp's thread menu supplies **Archive**, which retains the
+To close the reviewer, Amp's thread menu supplies **Archive**, which retains the
 thread URL and history; use an equivalent permitted lifecycle tool when the
 active session exposes one. The [thread documentation](https://ampcode.com/docs/threads)
 describes that operation. No hosted bot trigger is posted for this route.
