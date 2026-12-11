@@ -350,7 +350,9 @@ Each entry's status and the index follow the
   requires maintainer adoption of the App-token fallback and confirmation from
   a real review on that route. Keep the exception Active in that case.
   Reassess if the action’s token handling, the workflow or the App’s grant
-  changes.
+  changes. The change that [#1037](https://github.com/axross/skills/issues/1037)
+  tracks pinned the action and narrowed the reviewer's tools, changed no
+  credential, token handling or job scope, and leaves the status unchanged.
 
 ### Deviation — Claude Code host mechanics restated in CLAUDE.md
 

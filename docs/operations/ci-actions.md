@@ -18,14 +18,13 @@ The following official distributions are trusted here. Their major tags allow
 compatible updates without requiring maintainers to resolve and record a new SHA
 for each release. This repository does not require full SHAs for these actions:
 
-| Original repository                                                               | Selected ref |
-| --------------------------------------------------------------------------------- | ------------ |
-| [actions/checkout](https://github.com/actions/checkout)                           | `v4`         |
-| [actions/setup-node](https://github.com/actions/setup-node)                       | `v4`         |
-| [actions/upload-artifact](https://github.com/actions/upload-artifact)             | `v4`         |
-| [actions/download-artifact](https://github.com/actions/download-artifact)         | `v4`         |
-| [actions/github-script](https://github.com/actions/github-script)                 | `v7`         |
-| [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) | `v1`         |
+| Original repository                                                       | Selected ref |
+| ------------------------------------------------------------------------- | ------------ |
+| [actions/checkout](https://github.com/actions/checkout)                   | `v4`         |
+| [actions/setup-node](https://github.com/actions/setup-node)               | `v4`         |
+| [actions/upload-artifact](https://github.com/actions/upload-artifact)     | `v4`         |
+| [actions/download-artifact](https://github.com/actions/download-artifact) | `v4`         |
+| [actions/github-script](https://github.com/actions/github-script)         | `v7`         |
 
 Trust is attached to these action repositories, not every repository under a
 similarly named account. Maintainers MUST assess a newly introduced action
@@ -35,6 +34,11 @@ that trust decision has been made. Local actions are outside this requirement.
 
 Tags remain mutable, even when the publisher is trusted. Use a full SHA when
 immutable selection is needed; a trusted tag does not claim the same guarantee.
+
+`anthropics/claude-code-action` is not in the trusted set. The review-workflow
+check also requires a full commit for it, as
+[Check the review workflow](./review-automation.md#check-the-review-workflow)
+says.
 
 ## Update a reference
 
@@ -48,7 +52,7 @@ not a fork, release title or copied example. For instance:
 
 ```bash
 git ls-remote https://github.com/anthropics/claude-code-action.git \
-  refs/tags/v1.0.244 'refs/tags/v1.0.244^{}'
+  refs/tags/v1.0.296 'refs/tags/v1.0.296^{}'
 ```
 
 An annotated tag reports a tag object and a peeled `^{}` commit. Maintainers
@@ -87,7 +91,7 @@ Checkout defaults to `github.token` and persisted Git credentials. The Claude
 review job disables checkout persistence and supplies its repository-scoped job
 token to the action for GitHub reads and PR comments. The model credential is
 separate. See [Claude CI Reviewer Controls](./review-automation.md#the-tool-list-and-the-reader)
-for token handling at the inspected action revision. Artifact upload/download
+for token handling at the pinned commit. Artifact upload/download
 use runner runtime credentials. Evaluation's `permissions: {}` jobs can
 produce artifacts consumed by write-enabled `land`.
 Pinning the transport action does not admit the payload. The concrete evaluation

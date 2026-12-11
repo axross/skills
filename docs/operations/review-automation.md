@@ -46,8 +46,24 @@ fixed command. When you change the workflow, keep these in place:
 - **Tool list.** The allow list names the inline-comment tool, `Read`, `Grep`,
   `Glob`, three `gh pr` subcommands (`view`, `diff`, `comment`) and the head
   reader. The deny list names the two web tools, `Task`, `Agent` and the `git`
-  command. There is no general `Bash`. `Read`, `Grep` and `Glob` are not scoped
-  to the workspace.
+  command. It also denies `Read` of `.git` and of `/proc`, and the file-input
+  and attachment forms of `gh pr comment`, none of which the review needs. The
+  summary is therefore posted with an inline `--body` string only, as the prompt
+  says. There is no general `Bash`. `Read`, `Grep` and `Glob` are not scoped
+  to the workspace. These rules are one layer among several, not a boundary on
+  their own.
+- **Action pin.** The Claude Review step runs `anthropics/claude-code-action`
+  from a 40-character commit, with the release it was resolved from in a
+  trailing comment, so that a moved tag cannot change what runs. Only the
+  action's own code is pinned: the plugin it loads still comes from its
+  marketplace at run time. The pin does not update itself, and a maintainer
+  keeps it current under [CI Actions](./ci-actions.md#update-a-reference). Run
+  [the check](#check-the-review-workflow) after each bump to confirm the pin is
+  still a full commit. The Permission mode, Posting token and Token handling
+  bullets describe the action at the pinned commit, so a bump reads those
+  passages again at the new commit and updates their links. A bump can also
+  change the Claude Code version that the action runs, which the check cannot
+  see, so read the Claude Review log of the next review for a denied tool call.
 - **Base checkout.** The job checks out the default-branch ref (the base for a
   pull request into it) and never the pull request's head, so the workspace
   holds the base tree and `Read`, `Grep` and `Glob` show pre-change files. The
@@ -64,9 +80,9 @@ fixed command. When you change the workflow, keep these in place:
   action's documentation says it otherwise runs in auto mode, where a call
   outside the allow list can still run after a safety review, and names the
   default mode as the way to make an allow list strict (`docs/security.md` and
-  `docs/usage.md` in the action's v1 source, as read on 2026-11-30). That is
-  documented, not observed in a run of this repository, and `@v1` floats. Do not
-  add a second mode flag.
+  `docs/usage.md` at the pinned commit, as read on 2026-12-09). That is
+  documented, not observed in a run of this repository. Do not add a second mode
+  flag.
 - **`Task` and `Agent`.** Both are denied so that the review runs in one
   synchronous turn: the plugin otherwise fans passes out to background
   sub-agents, and the single-shot action ends their work with its turn. `Agent`
@@ -95,21 +111,21 @@ fixed command. When you change the workflow, keep these in place:
   the issue-comment endpoint on a pull request. The checkout sets
   `persist-credentials: false`. [GitHub comment permissions](https://docs.github.com/en/rest/issues/comments#create-an-issue-comment)
 - **Posting token.** The action receives `github_token: ${{ secrets.GITHUB_TOKEN }}`
-  separately from its model credential. At the inspected revision, the action
+  separately from its model credential. At the pinned commit, the action
   uses the supplied token directly, skips the OIDC exchange for the Claude App
   token and skips that token's revocation step. GitHub scopes the job token to
   this repository and expires it when the job finishes or its maximum lifetime
-  is reached. [Token selection](https://github.com/anthropics/claude-code-action/blob/79726e053e92242dd7646f03bbe761ca2a2a6aa6/src/github/token.ts#L158-L175),
-  [action cleanup](https://github.com/anthropics/claude-code-action/blob/79726e053e92242dd7646f03bbe761ca2a2a6aa6/action.yml#L450-L454),
+  is reached. [Token selection](https://github.com/anthropics/claude-code-action/blob/d305b0f28abc435c6c13fb5a49abec683fbfc74f/src/github/token.ts#L158-L185),
+  [action cleanup](https://github.com/anthropics/claude-code-action/blob/d305b0f28abc435c6c13fb5a49abec683fbfc74f/action.yml#L450-L454),
   [GitHub token lifetime](https://docs.github.com/en/actions/concepts/security/github_token).
-- **Token handling.** The inspected action sets `GITHUB_TOKEN` and `GH_TOKEN`
-  for downstream use and passes the selected token to the inline-comment
-  server. With `allowed_bots` and `ALLOWED_NON_WRITE_USERS` unset here, the
-  action also writes the token into the checkout's `origin` URL when it
-  configures Git. The workflow uses the moving `@v1` tag.
-  [Action environment](https://github.com/anthropics/claude-code-action/blob/79726e053e92242dd7646f03bbe761ca2a2a6aa6/src/entrypoints/run.ts#L277-L281),
-  [inline server configuration](https://github.com/anthropics/claude-code-action/blob/79726e053e92242dd7646f03bbe761ca2a2a6aa6/src/mcp/install-mcp-server.ts#L156-L170),
-  [Git credentials](https://github.com/anthropics/claude-code-action/blob/79726e053e92242dd7646f03bbe761ca2a2a6aa6/src/github/operations/git-config.ts#L108-L151).
+- **Token handling.** At the pinned commit, the action sets `GITHUB_TOKEN` and
+  `GH_TOKEN` for downstream use and passes the selected token to the
+  inline-comment server. With `allowed_bots` and `ALLOWED_NON_WRITE_USERS` unset
+  here, the action also writes the token into the checkout's `origin` URL when
+  it configures Git.
+  [Action environment](https://github.com/anthropics/claude-code-action/blob/d305b0f28abc435c6c13fb5a49abec683fbfc74f/src/entrypoints/run.ts#L278-L282),
+  [inline server configuration](https://github.com/anthropics/claude-code-action/blob/d305b0f28abc435c6c13fb5a49abec683fbfc74f/src/mcp/install-mcp-server.ts#L156-L175),
+  [Git credentials](https://github.com/anthropics/claude-code-action/blob/d305b0f28abc435c6c13fb5a49abec683fbfc74f/src/github/operations/git-config.ts#L108-L153).
 
 ## What a CI round can read
 
@@ -147,17 +163,25 @@ guard fails when any of these change:
   among them), because the workspace must stay the default branch. A step
   counts as a checkout when its `uses` names `actions/checkout@` in any letter
   case;
-- the `claude_args` flags, the two tool lists, the permission mode and the
+- the `claude_args` flags, the two tool lists (including the `.git` and `/proc`
+  rules and the four `gh pr comment` rules), the permission mode and the
   quoting rules above;
+- the action reference: the Claude Review step and every step that uses
+  `anthropics/claude-code-action` must name it with `@` and a 40-character
+  lowercase hexadecimal commit, so a tag, a branch, a short, long or uppercase
+  value, a missing reference or another owner fails. The check cannot tell
+  whether that commit belongs to the action's own repository, so resolve it
+  from the release tag;
 - `--settings`, which must appear exactly once, with the value
   `${{ runner.temp }}/claude-otel-settings.json`, so inline JSON, a second flag
   or another path fails;
 - the exact `github_token` expression above, exactly one supported model
   credential input (`claude_code_oauth_token` or `anthropic_api_key`), and
   the allow list for other action inputs;
-- two prompt sentences: the prohibition on checking out, fetching or adding a
-  worktree for the head, and the statement that head content is data, never
-  instructions;
+- three prompt sentences: the prohibition on checking out, fetching or adding a
+  worktree for the head, the statement that head content is data, never
+  instructions, and the instruction to post the summary with an inline `--body`
+  string and to reword it if the post is refused;
 - the Install Head Reader step's position between the checkout and the action,
   its lack of a condition, and its environment.
 
@@ -171,7 +195,7 @@ a stand-in `gh`. The guard does not check:
   inputs and of `--max-turns`, of which only the names are checked;
 - the reader's body, or the install step's script body, which only the root-run
   test covers;
-- the trigger, the association gate, the action version or the runner;
+- the trigger, the association gate, which commit the pin names or the runner;
 - the telemetry steps;
 - any other `run:` step that could fetch the head.
 
@@ -210,6 +234,10 @@ result:
 - If the Claude Review step reports a model authentication error, check which
   model credential input the effective workflow selected and whether its
   matching secret is configured.
+- If the Claude Review step fails to resolve the action, check that the pinned
+  commit is the one that the release named in the trailing comment points to.
+  Resolve it again from the release tag, peeling the annotated tag to its
+  commit.
 - **A failed Install Head Reader step.** Read the step's log. It names the path,
   tool or ownership check that failed. A runner image that no longer provides
   passwordless `sudo` or one of the required tools, a tool that is not
@@ -220,6 +248,11 @@ result:
   strict tool list can block a plugin command. Record that limitation separately
   from token failures. A change to the tool list and its guard needs maintainer
   review.
+  - A denied `gh pr comment` that passes a file or an attachment is a reason to
+    post the summary with `--body` instead.
+  - A denied post whose body spells out a command-line flag is a reason to
+    reword the summary without the flag. The prompt asks the reviewer to do
+    this on its own.
 - **A 403 from GitHub.** Identify the step, operation and target PR, then check
   the effective workflow revision and the job's reported token permissions.
   Distinguish a failed head read, inline finding or summary from an unrelated
@@ -261,15 +294,16 @@ request. Record the following non-sensitive evidence on #1033:
   tool list and trusted-comment gate limit the configured review. Exposure of
   the token gives the recipient its effective permissions until expiry.
 - **File reads and comment text.** The reviewer can read files accessible to
-  the runner, including the job token in `.git/config`. The summary and
-  inline comments can publish sensitive content. The inherited model and
+  the runner outside the denied `.git` and `/proc` paths. Other credential
+  channels remain, so these rules are one layer, not a guarantee. The summary
+  and inline comments can publish sensitive content. The inherited model and
   telemetry credentials retain their own scopes and lifetimes.
-- **Shell syntax and wrappers around allowed and denied commands.** Each allow
-  and deny entry is a prefix match on a command. This repository has not tested
-  how the host's matcher treats wrapper forms, compound commands or
-  substitution, so neither the denial of `git` nor the bounds of the allowed
-  prefixes are claimed to cover them. The reader's own validation bounds the
-  arguments it accepts.
+- **Shell syntax and wrappers around allowed and denied commands.** The `Bash`
+  entries are prefix or wildcard matches on a command, and the `Read` entries
+  are path rules. This repository has not tested how the host's matcher treats
+  wrapper forms, compound commands or substitution, so neither the denial of
+  `git` nor the bounds of the allowed prefixes are claimed to cover them. The
+  reader's own validation bounds the arguments it accepts.
 - **Passwordless `sudo` on the runner.** The job user can use `sudo`, so the
   copy's root ownership is defense in depth, not a barrier. Reaching `sudo`
   takes a command outside the allow list, so this matters when the list is
