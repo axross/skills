@@ -72,8 +72,9 @@ to push, review requests and thread replies.
 
 - **Approval declined or deferred.** Hold implementation and publication.
   A revised plan needs its own approval.
-- **PR deferred.** Keep the branch local. Continue eligible implementation,
-  verification and private pre-push review. Delivery remains incomplete.
+- **PR deferred.** Keep the branch local and continue
+  [eligible local work](./skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants).
+  Delivery remains incomplete.
 - **Subagents declined.** Implement and address findings directly where
   permitted. Report any unavailable review as unmet. For a pre-push gap
   follow the [draft-only exception](./docs/operations/development-workflow.md#configured-actors)
