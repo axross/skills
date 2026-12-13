@@ -59,7 +59,7 @@ response that a maintainer can inspect when resuming the change.
 | Post-push review               | [Review workflow](../../skills/loop-engineering/references/review-workflow.md) selects the override or fallback and preserves the route on failure. When the route creates a child, [Multiagent Orchestration](../../skills/multiagent-orchestration/references/review-sessions.md) governs the brief, tool restrictions and cleanup. [Post-push review](../../skills/loop-engineering/references/post-push-review.md) verifies the reviewer or provider's own post against the request and material. The initial limit is four rounds.                          |
 | Recovery and reporting         | Loop recovers the pending checkpoint, revision, grants, consumed rounds and effects, including an uncertain write. Its [phase reports](../../skills/loop-engineering/references/phase-reporting.md) state the status of plan, pre-push and post-push review. Multiagent distinguishes a partial contribution, separately owned work and transfer to a successor driver. It reports [model and effort certainty](../../skills/multiagent-orchestration/references/role-reporting.md#model-and-effort-certainty) per delegated role.                               |
 
-At a [review limit](../../skills/loop-engineering/references/review-workflow.md#review-limits)
+At a [review limit](../../skills/loop-engineering/references/review-limits.md)
 without convergence, the maintainer can request up to two further rounds
 or accept the disclosed risks for the next step. Deferring publication leaves
 [eligible local work](../../skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants)

@@ -90,6 +90,6 @@ The initial implementation allows **3** review/fix rounds. Execution retries hav
 
 **Guidelines:**
 
-- MUST finish normally when review covers the verified revision and all findings have terminal dispositions. At the limit without convergence, including fixes still awaiting review, apply [Review Limits](./review-workflow.md#review-limits).
+- MUST finish normally when review covers the verified revision and all findings have terminal dispositions. At the limit without convergence, including fixes still awaiting review, apply [Review Limits](./review-limits.md).
 - MUST frame the proceed option as ending review to **push for draft delivery** with explicit acceptance of any unreviewed fixes and named deferrals. Show each finding’s ID, severity, citation, risk and reason. Preserve the [ledger’s dismissal rules](#finding-ledger).
 - MUST record every finding the human declines to fix as `deferred` and preserve the [deferred handoff](#deferred-handoff). Push when authorized and all other prerequisites hold. Keep delivery draft pending post-push review.

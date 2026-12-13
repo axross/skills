@@ -38,26 +38,27 @@ where permitted and report any unavailable required review as unmet.
 
 ## Confirming Delivery at the Plan Gate
 
-Use `AskUserQuestion` for the applicable items below. Combine up to four
-items per call. Show which choices depend on approval or delivery. Omit
-settled and inapplicable items, including any spawn the host forbids or
-cannot perform. When a
-[review limit](./skills/loop-engineering/references/review-workflow.md#review-limits)
+Use one `AskUserQuestion` call for up to four applicable items.
+Show which choices depend on approval or delivery. Omit settled and
+inapplicable items, including any spawn the host forbids or cannot perform.
+When a
+[review limit](./skills/loop-engineering/references/review-limits.md)
 decision includes plan approval, use it for item 1.
 
 1. “Do you approve this revision of the plan for implementation?” Offer
    approval, revision and decline at ordinary approval.
-2. “If you approve, do you request subagents for these roles?” Ask only if
-   Claude Code requires a request still missing. Name the eligible roles,
-   including any PR-only role and its condition. Offer a decline and explain
-   that missing pre-push review keeps the PR draft.
-3. “If you approve, do you request a draft pull request?” Offer to keep
-   the branch local. Obtain any required explicit PR request.
-4. “If you request a pull request, do you request post-push review through
+2. “If you approve, do you request a draft pull request and do you request
+   subagents for these roles?” Ask only for requests still required by Claude
+   Code. If both are missing, offer a draft PR with or without subagents
+   and local work with or without subagents. If only one is missing, ask
+   about that one alone and offer a decline. Name the eligible roles and
+   identify any that depend on a PR. Explain that missing pre-push review
+   keeps a PR draft.
+3. “If you request a pull request, do you request post-push review through
    [the configured route](./AGENTS.md#code-review-rules)?” Name the actual
    reviewer or trigger and offer a decline. A fallback reviewer needs
    subagent permission.
-5. “If you request a pull request, may I watch its activity until Ready or a
+4. “If you request a pull request, may I watch its activity until Ready or a
    reported stop?” Require a yes for this run before watching. Offer no.
    If no subscription route exists and a bounded check-in is foreseeable,
    identify that PR-specific check-in and its bound in the opt-in.

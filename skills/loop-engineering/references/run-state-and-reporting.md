@@ -10,7 +10,7 @@ Durable state is whatever a fresh executor cannot safely derive: target, phase, 
 
 Keep [checkpoint qualifications](./implementation-package.md#checkpoint-qualification) separate for the implementation arrangement, plan review, and pre-push review. Each review record identifies whether it ran, actual target and required-material coverage, policy, result, and limitations. A relevant change prompts requalification, not rewriting the old determination or restarting its budget.
 
-Recover [review limits](./review-workflow.md#review-limits) separately for each stage and each plan deliverable. For example, resuming after the first of two additional rounds leaves at most one.
+Recover [round counts](./review-workflow.md#counting-review-rounds) separately for each stage and each plan deliverable. For example, resuming after the first of two additional rounds leaves at most one.
 
 Record the selected review route and its instruction grounds. Keep the following evidence for each review attempt.
 

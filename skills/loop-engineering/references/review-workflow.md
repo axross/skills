@@ -18,19 +18,14 @@ This section is the single owner of the three definitions; every other file uses
 
 The earlier terms "independent review", "external review", "advisory pre-flight" and "phase-deliverable review" are retired; read each as the matching term above (plan review for a phase deliverable, pre-push review for pre-flight, post-push review for the others).
 
-## Review Limits
+## Counting Review Rounds
 
-Each stage sets an initial limit. An extension changes only how many fresh assessments that stage can request. For example, after round four of post-push review, a grant covering four requests leaves both the extra rounds and their hosted usage to the human.
+Plan, pre-push and post-push review have separate budgets.
 
 **Guidelines:**
 
 - MUST count each new assessment request before sending it, even a failed or replacement request. Collect a pending result first without counting it again. For unavailable routes or unknown outcomes or counts, stop dependent work and [recover](./resuming-and-handoff.md#reconstructing-state).
-- MUST stop reviewing on convergence, even on the last round. At each verified limit without convergence, pause autonomous review and addressing. Ask the human to choose between the options below. End any watch under [Waiting Bound](./post-push-review.md#waiting-bound).
-- MUST show the stage, count, reviewed and current material, coverage gaps, unresolved findings, unreviewed corrections, consequences and other blockers. Use the project’s conduct practice for asking the human when available. Without it, use an eligible dedicated question tool or, if none qualifies, permitted turn output. Recommend an option with reasons and allow another answer.
-- MUST offer **up to two more fresh rounds** for this stage. Include any missing request or authorization for the named route, usage cost and publication in that option. Resume fresh review on that choice within the approved increase, using only permitted, authorized effects. Ask again at the new limit if still unresolved.
-- MUST offer **end review and proceed** with the current stage’s specific action. Include only missing, obtainable permissions. Name each risk and proposed disposition with its reason. Respect earlier refusals. Make explicit any remaining conditions that would still block that action.
-- MUST wait for a matching human answer before dependent work. Carry out the chosen action once without another confirmation when prerequisites hold. Silence, a receipt, an ambiguous continuation or acceptance of different material leaves the decision open.
-- MUST limit risk acceptance to ending further review of the disclosed revision, including its listed corrections. A changed target invalidates that acceptance. Retain the actual verdict, incomplete coverage and human decisions. Never claim clean review or waive missing required review evidence, verification, approval of changed scope, project restrictions or unrelated gates.
+- MUST stop reviewing on convergence, even on the last round. At each verified limit without convergence, pause autonomous review and addressing for the [human decision](./review-limits.md).
 
 ## Select Each Checkpoint's Route
 

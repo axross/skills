@@ -249,11 +249,11 @@ Each entry's status and the index follow the
   required separate prompts for dependent choices. The delivery choice
   determines whether review and watching apply.
 - **Adopted practice and scope:** only Claude Code's plan gate uses
-  [the conditional questions](../../CLAUDE.md#confirming-delivery-at-the-plan-gate).
-  The prompt separates PR creation from local roles and collects only
-  outstanding requests at the approval exchange. The host entry owns the
-  current wording. The merge resolving #770 confirmed adoption of the
-  original combined prompt from `axross/claude-loop-template#79` and `#80`.
+  [the four conditional questions](../../CLAUDE.md#confirming-delivery-at-the-plan-gate).
+  This collects the explicit requests for PR creation and subagent use at the
+  approval exchange. The host entry owns the wording. The maintainer adopted it
+  at #770's plan gate, confirmed by the merge resolving #770. The template
+  examples `axross/claude-loop-template#79` and `#80` identify its origin.
 - **Status:** Resolved. [Decisions in One Prompt](../../skills/professional-behavior/references/asking-the-human.md#decisions-in-one-prompt),
   revised for [#810](https://github.com/axross/skills/issues/810), now covers
   this adopted practice. Reassess if the questions, their dependencies or the
@@ -269,8 +269,8 @@ Each entry's status and the index follow the
 - **Counterexample and local practice:** Claude Code may require an explicit
   request to open a PR or spawn a subagent in the current conversation even
   when the grant for the same effect is recorded. Secure that request for the
-  pending operation. Ask at the first required pre-gate spawn or at plan
-  approval for later roles only if the applicable request is missing. On plan revision
+  pending operation. Before the plan gate, ask at the first required spawn.
+  At plan approval, ask for the roles needed after the gate. On plan revision
   or resumption, [the host entry](../../CLAUDE.md#confirming-delivery-at-the-plan-gate)
   identifies which requests are due. A revised plan needs its own approval.
 - **Why and scope:** reopening a session can leave its conversation without

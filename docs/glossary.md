@@ -68,7 +68,7 @@ description: Terms used across the skill library, its agent runtimes, change wor
 
 ## The Change Loop
 
-**Change loop** — the process every change to this repository runs through, with [review limits](../skills/loop-engineering/references/review-workflow.md#review-limits) at which the maintainer can request up to two more rounds or accept disclosed risks for the next step.
+**Change loop** — the process every change to this repository runs through, with [review limits](../skills/loop-engineering/references/review-limits.md) at which the maintainer can request up to two more rounds or accept disclosed risks for the next step.
 
 **Plan-approval gate** — the stop in the **change loop** where a human reads the recorded plan, before any code is written against it.
 

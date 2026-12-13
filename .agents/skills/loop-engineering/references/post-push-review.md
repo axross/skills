@@ -87,7 +87,7 @@ Post-push review starts with **4** rounds. A pending check alone does not call f
 
 **Guidelines:**
 
-- MUST apply [Review Limits](./review-workflow.md#review-limits) when review has not converged at the current limit. Preserve the one-retry rule for unchecked required scope.
+- MUST apply [Review Limits](./review-limits.md) when review has not converged at the current limit. Preserve the one-retry rule for unchecked required scope.
 - MUST frame the proceed option as ending review to **mark the pull request Ready** once all other conditions hold. Include acceptance of the listed unreviewed fixes and each proposed human dismissal with its reason. Record only explicit, authorized dismissals under [Addressing Findings](#addressing-findings).
 - MUST require [completed posted review](#review-completion-evidence) of the underlying change. Acceptance can replace only the further round for disclosed fixes. It cannot supply missing scope, settle outstanding findings or waive unmet approved criteria.
 

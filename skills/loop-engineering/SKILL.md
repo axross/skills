@@ -69,9 +69,13 @@ See [writer-ownership-and-recovery.md](./references/writer-ownership-and-recover
 See [review-workflow.md](./references/review-workflow.md) for:
 
 - the definitions of plan review, pre-push review and post-push review
-- [asking at a non-converged limit](./references/review-workflow.md#review-limits) for up to two more rounds or a decision to proceed on the disclosed revision
+- counting review requests and collecting pending results
 - selecting each checkpoint's route from applicable instructions or skills, including ordinary trigger directives
 - [selecting the project's post-push override or the fallback](./references/review-workflow.md#post-push-review-route) and verifying the reviewer's posted result against the request and reviewed material
+
+See [review-limits.md](./references/review-limits.md) for:
+
+- asking at a non-converged limit for up to two more rounds or a decision to proceed on the disclosed revision
 
 See [finding-response.md](./references/finding-response.md) for:
 
