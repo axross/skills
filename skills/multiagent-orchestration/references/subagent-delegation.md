@@ -4,15 +4,19 @@ When a change-loop capability is installed, apply the matrix at its checkpoints.
 
 ## Checkpoint Qualification
 
-Qualify one proposed assignment at its checkpoint, or for the standalone task when the matrix applies there. A configured role or visible tool alone establishes neither permitted purpose nor access to current material.
+Qualify one proposed assignment at its checkpoint, or for the standalone task when the matrix applies there. A configured role or visible tool alone establishes neither permitted purpose nor access to current material. Permission to start a subagent grants no additional authority for its work.
+
+For a wide search, send an eligible reader the query directly. If a rule requires an explicit request, “Use readers for this investigation” can cover several searches. An outright ban in the user's global instructions rules out the reader wherever it applies.
 
 **Guidelines:**
 
 - MUST identify the checkpoint or standalone task, assignment purpose, proposed invocation route, applicable eligibility conditions, role and material access, and required authorization before relying on that route.
+- MUST delegate without asking when the task calls for an available, eligible subagent, even if the user never mentioned subagents.
+- MUST reuse any request that satisfies the applicable rule for this assignment. Ask about starting the subagent only if the rule still requires a decision the user can supply. Wait for an answer that permits the assignment.
+- MUST skip a prohibited, refused or unavailable assignment. Use a permitted fallback or report the unmet requirement without asking for an override or inventing work to appear eligible.
 - MUST record the determination and its grounds for that assignment, including which condition failed when no route qualifies. Distinguish missing capability, prohibited purpose, missing material, missing authorization, failed execution, and unknown outcome through [the handoff result contract](./implementation-package.md).
 - MUST record whether each selected review ran and which actual current artifact, required materials, and policy it covered; qualify completion under [the review-result contract](./implementation-package.md#review-result), not from a role name or zero findings alone.
 - MUST requalify after a relevant purpose, material, policy, or capability change, preserving earlier results and the applicable retry and review budgets. Requalification does not renew authorization or make stale coverage current.
-- MUST NOT repeat permission requests for an unchanged prohibited purpose or manufacture assignments to make an otherwise ineligible invocation appear eligible.
 
 ## Conditional Host Defaults
 
