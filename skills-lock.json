@@ -79,7 +79,7 @@
     "loop-engineering": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "f38e53894adf26442b7a4e7838a0f1ff167c629350e30704f0860f44a5e3868f"
+      "computedHash": "6ad1c88d55ede5d47489e54ae51237cdc8bec604906902060db1cd0e1e9690cd"
     },
     "multiagent-orchestration": {
       "source": "./skills",
@@ -99,7 +99,7 @@
     "professional-behavior": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "ba330cbd675569e3eeb7fb53db446a6fdbcbcb7b30486a5ef9c888fb517e6173"
+      "computedHash": "40c9051c9e7ec47b633c9b2013fe6f383567c72c7337d5a41c466d7b3673cc5c"
     },
     "quality-assurance": {
       "source": "./skills",

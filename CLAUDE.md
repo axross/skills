@@ -26,82 +26,58 @@ prohibition.
 
 **Guidelines:**
 
-- MUST, where the host conditions an operation a gate needs, such as opening a
-  pull request or spawning a subagent, on the user's explicit request, obtain
-  that request as the next two sections describe. The standing request in
-  `AGENTS.md` says what is wanted; this file secures the explicit form the host
-  asks for.
+- MUST check [Scoped Operation Grants](./skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants) before asking. Reuse any explicit request that satisfies Claude Code’s current conditions, including the standing request in `AGENTS.md` where it qualifies.
 
 ## Subagents Before the Plan Gate
 
-A run can need a subagent before the plan gate: an investigator for a wide read,
-or a reviewer for plan review. Where the host conditions that spawn on the
-user's explicit request, ask once, at the first such need, through
-`AskUserQuestion`. The answer covers every subagent role the run needs before
-the plan gate and is recorded in run state.
-
-- A declined request means the investigation runs single-agent and the plan
-  review gate is reported unmet. The plan-approval question then offers
-  "approve with plan review unmet", "revise", or "decline". The answer is
-  recorded as the human's disposition of the unmet review, never as a clean
-  review.
-- The answer carries forward unless the human changes it. When a pre-gate answer
-  exists, the plan-gate confirmation below still asks its subagent item, but only
-  for the roles that come after the gate: the implementer and the pre-push and
-  post-push reviewers.
+A wide investigation or private plan review can need a subagent before plan
+approval. If Claude Code still requires the user’s explicit request, ask once
+through `AskUserQuestion` at the first such need. Name the pre-gate roles
+and record the answer and its scope. Honor a refusal. Investigate directly
+where permitted and report any unavailable required review as unmet.
 
 ## Confirming Delivery at the Plan Gate
 
-Use one `AskUserQuestion` call with up to four items at the plan gate. Show the
-conditions in the questions themselves:
+Use `AskUserQuestion` for the applicable items below. Combine up to four
+items per call. Show which choices depend on approval or delivery. Omit
+settled and inapplicable items, including any spawn the host forbids or
+cannot perform. When a
+[review limit](./skills/loop-engineering/references/review-workflow.md#review-limits)
+decision includes plan approval, use it for item 1.
 
 1. “Do you approve this revision of the plan for implementation?” Offer
-   approval, revision and decline, including the review disposition when needed.
-2. “If you approve this revision, do you request a draft pull request with
-   subagents, a draft pull request without subagents, or neither?” Name the
-   implementer and review roles that need spawning. Explain that without
-   subagents the pre-push review is unmet and the pull request stays draft.
-3. “If you request a pull request, do you request post-push review through
+   approval, revision and decline at ordinary approval.
+2. “If you approve, do you request subagents for these roles?” Ask only if
+   Claude Code requires a request still missing. Name the eligible roles,
+   including any PR-only role and its condition. Offer a decline and explain
+   that missing pre-push review keeps the PR draft.
+3. “If you approve, do you request a draft pull request?” Offer to keep
+   the branch local. Obtain any required explicit PR request.
+4. “If you request a pull request, do you request post-push review through
    [the configured route](./AGENTS.md#code-review-rules)?” Name the actual
-   reviewer or trigger and offer a decline. A fallback reviewer needs subagent
-   permission.
-4. “If you request a pull request, may I watch its activity until Ready or a
-   reported stop?” Offer yes or no. If no subscription route exists and a
-   bounded check-in is foreseeable, identify that PR-specific check-in and
-   its bound in the opt-in.
+   reviewer or trigger and offer a decline. A fallback reviewer needs
+   subagent permission.
+5. “If you request a pull request, may I watch its activity until Ready or a
+   reported stop?” Require a yes for this run before watching. Offer no.
+   If no subscription route exists and a bounded check-in is foreseeable,
+   identify that PR-specific check-in and its bound in the opt-in.
 
-Read approval first, then delivery, then the applicable review and watch
-answers. Discard answers on a branch the human did not choose. If an applicable
-answer is missing or incompatible, keep only the affected choice and its
-dependents pending. Clarify it when needed. Selecting a reviewer alone
-authorizes neither a subscription nor a timer.
+Apply approval first. With approval, evaluate local roles independently of
+delivery. Apply PR-only answers only when delivery applies. Discard
+inapplicable answers and clarify missing or conflicting ones only for
+affected operations. Apply the verified conversational or
+[standing grant](./AGENTS.md#standing-grant-for-github-delivery)
+to push, review requests and thread replies.
 
-A "pull request with subagents" answer is the user's explicit request for that
-run's pull request and for the subagents the run spawns after the gate, and the
-run then follows the change loop to ready without asking again for either, within
-the host's explicit-request conditions. For push, review requests and thread
-replies, apply the run's verified conversational or
-[standing grant](./AGENTS.md#standing-grant-for-github-delivery).
-Loop's ready gate supplies its own warrant. The other answers narrow the request
-as follows.
-
-- **Approval declined or deferred.** Leave implementation and publication
-  pending, whatever the downstream answers. If a revision is requested, present
-  the revised plan for approval.
-- **Pull request without subagents.** Implementation runs single-agent and the
-  pre-push review gate is reported unmet, with the gap named under the pull
-  request body's risks section. Open the draft, request post-push review if
-  an authorized, compatible route was selected, and address findings
-  single-agent. The pull request stays draft and the run never marks it ready:
-  it ends with the pre-push review gate reported unmet, and readying the pull
-  request is then the human's own act. Where the fallback reviewer is the
-  selected route, no post-push reviewer can be spawned, so that gate is reported
-  unmet as well.
-- **Neither.** No pull request opens and no subagent runs after the gate.
-  Implementation runs single-agent, the pre-push review gate and the post-push
-  review gate are reported unmet, and the loop is not complete. The branch stays
-  local; pushing it is the human's own act. Review route and watching are
-  inapplicable.
+- **Approval declined or deferred.** Hold implementation and publication.
+  A revised plan needs its own approval.
+- **PR deferred.** Keep the branch local. Continue eligible implementation,
+  verification and private pre-push review. Delivery remains incomplete.
+- **Subagents declined.** Implement and address findings directly where
+  permitted. Report any unavailable review as unmet. For a pre-push gap
+  follow the [draft-only exception](./docs/operations/development-workflow.md#configured-actors)
+  and disclose it under PR risks. A permitted hosted review can still run,
+  but the PR stays draft. Only the maintainer may mark it Ready with that gap.
 - **Route declined.** The pull request stays draft and the post-push review gate
   is reported unmet.
 - **Watching declined.** Leave the subscription and any replacement check-in
@@ -112,17 +88,11 @@ as follows.
 
 **Guidelines:**
 
-- MUST obtain approval for every revised plan. Include the applicable
-  explicit requests for opening a pull request and spawning subagents when
-  Claude Code requires them for that revision.
-- MUST, on resume, verify the current plan, scoped grants and actual delivery
-  state. Where Claude Code requires the user's request in this conversation
-  for a pending PR creation or spawn and that request is absent, ask for it
-  before that operation. Continue other independently authorized work. A new
-  session alone does not require replaying the four questions.
-- MUST record the confirmation and the disposition of each answer in run state.
+- MUST record each answer and its scope in run state. On resume, verify
+  the plan, grants and delivery state. Ask only for outstanding requests
+  Claude Code requires in this conversation.
 
-The maintainer's adoption of this conditional prompt is recorded in
+Adoption of the original combined prompt is recorded in
 [the register](./docs/operations/agent-skills.md#deviation--combined-plan-gate-confirmation).
 
 ## Host Mechanics

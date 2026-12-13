@@ -6,18 +6,31 @@ Name each review checkpoint once, select the invocation route for each without c
 
 This section is the single owner of the three definitions; every other file uses the terms as defined here.
 
-- **Plan review** is review of every pre-approval deliverable (investigation conclusions, plans and design options) by a reviewer in a fresh, non-author context. It runs at most 3 rounds, with no extension. [plan-review.md](./plan-review.md) owns it.
-- **Pre-push review** is review of the initial implementation after it is verified and before the first `git push`, and only then. Each round uses a fresh reviewer instance. The autonomous envelope is the initial implementation plus at most 3 rounds, with no extension. Findings return privately to the driver, which triages them. Fixes made once the pull request exists go to post-push re-review. [pre-push-review.md](./pre-push-review.md) owns it.
+- **Plan review** is review of every pre-approval deliverable (investigation conclusions, plans and design options) by a reviewer in a fresh, non-author context. [plan-review.md](./plan-review.md) owns it.
+- **Pre-push review** is review of the initial implementation after it is verified and before the first `git push`, and only then. Each round uses a fresh reviewer instance. Findings return privately to the driver, which triages them. Fixes made once the pull request exists go to post-push re-review. [pre-push-review.md](./pre-push-review.md) owns it.
 - **Post-push review** is review of the pull request after it is opened. Follow the [Post-Push Review Route](#post-push-review-route) for the project and host. Whatever the route, post-push review has these properties:
   - It uses a fresh non-author context: non-fork, not resumed, and given no pre-push findings.
   - The reviewer, or the review service, posts its own result; the posted review is the completion evidence.
-  - It allows 4 rounds, and every fix batch gets a fresh round of re-review.
   - It gates the ready transition.
   - An unavailable selected route leaves the gate unmet; no substitute route replaces it.
 
   [post-push-review.md](./post-push-review.md) owns its rounds, completion evidence, waiting and ready gate.
 
 The earlier terms "independent review", "external review", "advisory pre-flight" and "phase-deliverable review" are retired; read each as the matching term above (plan review for a phase deliverable, pre-push review for pre-flight, post-push review for the others).
+
+## Review Limits
+
+Each stage sets an initial limit. An extension changes only how many fresh assessments that stage can request. For example, after round four of post-push review, a grant covering four requests leaves both the extra rounds and their hosted usage to the human.
+
+**Guidelines:**
+
+- MUST count each new assessment request before sending it, even a failed or replacement request. Collect a pending result first without counting it again. For unavailable routes or unknown outcomes or counts, stop dependent work and [recover](./resuming-and-handoff.md#reconstructing-state).
+- MUST stop reviewing on convergence, even on the last round. At each verified limit without convergence, pause autonomous review and addressing. Ask the human to choose between the options below. End any watch under [Waiting Bound](./post-push-review.md#waiting-bound).
+- MUST show the stage, count, reviewed and current material, coverage gaps, unresolved findings, unreviewed corrections, consequences and other blockers. Use the project’s conduct practice for asking the human when available. Without it, use an eligible dedicated question tool or, if none qualifies, permitted turn output. Recommend an option with reasons and allow another answer.
+- MUST offer **up to two more fresh rounds** for this stage. Include any missing request or authorization for the named route, usage cost and publication in that option. Resume fresh review on that choice within the approved increase, using only permitted, authorized effects. Ask again at the new limit if still unresolved.
+- MUST offer **end review and proceed** with the current stage’s specific action. Include only missing, obtainable permissions. Name each risk and proposed disposition with its reason. Respect earlier refusals. Make explicit any remaining conditions that would still block that action.
+- MUST wait for a matching human answer before dependent work. Carry out the chosen action once without another confirmation when prerequisites hold. Silence, a receipt, an ambiguous continuation or acceptance of different material leaves the decision open.
+- MUST limit risk acceptance to ending further review of the disclosed revision, including its listed corrections. A changed target invalidates that acceptance. Retain the actual verdict, incomplete coverage and human decisions. Never claim clean review or waive missing required review evidence, verification, approval of changed scope, project restrictions or unrelated gates.
 
 ## Select Each Checkpoint's Route
 
@@ -54,7 +67,7 @@ Request the service through the mechanism the project selects. For a comment-tri
 
 On a hosted route with a fixed reviewer prompt, use the request comment only to trigger the round. Put required scope in the project's review policy or the reviewer's instructions. Review-scoping practices govern how the reviewer treats other text in the comment.
 
-Verify the service's posted result under the [common route requirements](#post-push-review-route) and the configured service's completion contract. Address findings and request fresh re-review after each fix batch. If the configured trigger fails or is unavailable, record the unmet gate and seek resolution through the [checkpoint blocker guidance](#select-each-checkpoints-route).
+Verify the service's posted result under the [common route requirements](#post-push-review-route) and the configured service's completion contract. Apply [Start and Rounds](./post-push-review.md#start-and-rounds) to fix batches. If the configured trigger fails or is unavailable, record the unmet gate and seek resolution through the [checkpoint blocker guidance](#select-each-checkpoints-route).
 
 The Codex example was verified against [Codex's GitHub review documentation](https://developers.openai.com/codex/integrations/github/) on 2026-11-05.
 
