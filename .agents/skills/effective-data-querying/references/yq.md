@@ -55,4 +55,4 @@ yq can read the frontmatter of a Markdown file with `--front-matter=extract`, bu
 
 **Guidelines:**
 
-- MUST NOT read Markdown frontmatter with `yq --front-matter=extract`; use treemd's `.fm` query as [markdown.md](./markdown.md) describes.
+- MUST NOT read Markdown frontmatter with `yq --front-matter=extract`; [markdown.md](./markdown.md) gives the remedy with treemd and without it.

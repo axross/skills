@@ -44,7 +44,7 @@
     "effective-data-querying": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "c9458aaf279edd394d2687e52e47bd38211e0c797c3200b49026049d9661c91d"
+      "computedHash": "5f25d9736b6d076f6f51b7e4e4c1ecd11b6bacead69ffe0544606b0979ec76a5"
     },
     "end-to-end-testing": {
       "source": "./skills",

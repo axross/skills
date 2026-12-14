@@ -80,6 +80,7 @@ Use the session's scratch or temporary directory for these files, not the reposi
 
 - MUST send the output of a test run, build or CI log of unknown length to a file and read it through its exit status, a search, its tail or a reporter's JSON, rather than printing it.
 - SHOULD run only the failing test or target again, with its own output, once a full run has located the failure.
+- MUST apply these rules in whichever actor reads the log: when the host hands a long log to a separate reader, that reader queries it the same way. Whether to delegate the read is the host's or the delegating practice's decision, not this skill's.
 
 ## Listings
 

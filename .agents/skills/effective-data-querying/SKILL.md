@@ -19,26 +19,26 @@ Before each read, name the question it answers. When the answer is a value, a co
 - MUST check the size of a file or of a saved output before printing it, unless it is known to be small (`wc -c`, `wc -l`), and choose a query or a ranged read when it is not.
 - MUST ask a command whose output is not known to be small for a summary form (`--stat`, `--name-only`) or machine-readable output (`--json`, `--format`, `--porcelain`) and select from it, rather than printing its human-oriented report and reading the answer out of it.
 - SHOULD filter where the data is produced — an API query parameter, a `--limit`, a field list — and save the output of a slow, paid or rate-limited command once to a file in a temporary or scratch directory, not the repository, then query the file as often as needed.
-- MUST bound what a query prints in bytes as well as lines (`head -c`, truncating long strings inside the query) unless the answer is known to be small: one minified or compact line can be megabytes.
+- MUST bound what a query prints in bytes as well as lines (`head -c`, truncating long strings inside the query) unless the answer is known to be small: one minified or compact line can be megabytes. A capped, limited or truncated result is partial; widen it when the task is exhaustive or judges full content.
 - SHOULD answer several questions about one input in one invocation, and MUST NOT launch a tool once per item in a shell loop when the tool can iterate itself.
 - MUST NOT read absence from empty output or `null`; test presence explicitly with an exit status (`rg -q`, `treemd -s … > /dev/null`) or a predicate (`has("key")` in jq), keeping stderr visible so that an error is not read as absence, unless the tool's reference names empty output as its only test.
-- MUST read in full a document whose rules you are to follow — an agent instruction file, a skill, a reference its routing selects — or, when a link or route names one section of it, that whole section; query such a document only to locate that part.
+- MUST read in full a document whose rules you are to follow — an agent instruction file, a skill, a reference its routing selects — or, when a link or route names one section of it, that whole section; query such a document only to locate that part. Likewise never truncate or project content that a write-back, a stored-body or plan-identity comparison, or a byte comparison depends on; the owning practice's fidelity rules govern it.
 
 ## Choosing a route
 
 Match the route to what you were about to read, and use the first tool in its row that runs. A tool runs when its version command succeeds in the shell that will run the query, and, for `yq`, names mikefarah. `command -v` is not enough: a version manager's shim exists even when no version is configured for the current directory, and a host can provide a tool, such as a bundled `rg`, as a function of its own top-level shell that scripts, `bash -c` and `xargs` cannot see.
 
-| About to read                               | Use when it runs                                                 | Otherwise                                                     |
-| ------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------- |
-| JSON, JSON Lines, an API response           | `jq`                                                             | a search with `rg` or `grep`, then a ranged read              |
-| YAML or TOML                                | `yq` (mikefarah)                                                 | a ranged read, located with a search                          |
-| A Markdown document or documentation tree   | `treemd`                                                         | a frontmatter or heading search with `rg`, then a ranged read |
-| Files in a tree, to find where something is | `rg`                                                             | `git grep`; `grep -rIn` with exclusions                       |
-| Any other format (XML, HTML, CSV, …)        | `rg` to locate, then a ranged read                               | `grep -n`, then a ranged read                                 |
-| A report from `gh`, `git`, `npm`, …         | the command's own summary form, structured output and selection  | —                                                             |
-| A directory tree or file listing            | a count first (`git ls-files \| wc -l`), then a capped list      | `find` with `-maxdepth`                                       |
-| A long log, test run, build or CI output    | save it to a file, then search, tail or count it                 | —                                                             |
-| A file, in order to change part of it       | the owning tool's command, or `yq -i` if its preview stays local | a text edit of a range located with a search or outline       |
+| About to read                               | Use when it runs                                                                      | Otherwise                                                     |
+| ------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| JSON, JSON Lines, an API response           | `jq`                                                                                  | a search with `rg` or `grep`, then a ranged read              |
+| YAML or TOML                                | `yq` (mikefarah)                                                                      | a ranged read, located with a search                          |
+| A Markdown document or documentation tree   | `treemd`                                                                              | a frontmatter or heading search with `rg`, then a ranged read |
+| Files in a tree, to find where something is | `rg`                                                                                  | `git grep`; `grep -rIn` with exclusions                       |
+| Any other format (XML, HTML, CSV, …)        | `rg` to locate, then a ranged read                                                    | `grep -n`, then a ranged read                                 |
+| A report from `gh`, `git`, `npm`, …         | the command's own summary form, structured output and selection                       | —                                                             |
+| A directory tree or file listing            | a count first (`git ls-files \| wc -l`), then a capped list                           | `find` with `-maxdepth`                                       |
+| A long log, test run, build or CI output    | save it to a file, then search, tail or count it                                      | —                                                             |
+| A file, in order to change part of it       | the owning tool's command, or `yq -i` if its diff preview changes only the edited key | a text edit of a range located with a search or outline       |
 
 **Guidelines:**
 
