@@ -5,7 +5,7 @@ An opinionated library of agent skills.
 These are **agent skills** in the [agentskills.io](https://agentskills.io/home)
 format — self-contained capabilities you install into a coding agent so it
 plans, builds, reviews, and verifies work the way you want it done.
-The <!-- count:distributable-skills -->thirty-three<!-- /count --> here cover the
+The <!-- count:distributable-skills -->thirty-four<!-- /count --> here cover the
 whole arc: handling what the agent does not know, turning a request into a spec,
 driving that spec to a reviewed pull request, keeping the code maintainable and
 secure, testing it, designing and building its UI, standing up the application
@@ -79,6 +79,8 @@ records the trade-off.
 
 `professional-behavior` applies to human-facing work, including read-only
 questions. Delegated work follows the conduct guidance its assignment requires.
+`effective-data-querying` applies to how it reads what it is given, so a large
+file or a long command output costs only the part the task needs.
 
 #### `professional-behavior`
 
@@ -88,6 +90,14 @@ instead of deciding for you, and reporting back so you can tell which is
 which. Adds bounded author-independent review before investigation, plan, or
 design deliverables are handed back or relied on, including read-only work.
 See [`SKILL.md`](./skills/professional-behavior/SKILL.md).
+
+#### `effective-data-querying`
+
+Reads only what a task needs from a file or a command's output. It asks `jq`,
+`yq`, `treemd` or `rg` for the answer — one value, one file name, one section —
+instead of printing everything, and falls back to `git grep`, `grep` and a
+line-ranged read when those tools are not installed. See
+[`SKILL.md`](./skills/effective-data-querying/SKILL.md).
 
 ### Delivering a change
 
