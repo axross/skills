@@ -1,6 +1,6 @@
 # Markdown
 
-Apply this reference before reading a Markdown document or a tree of them — a README, a spec, an Agent Skill and its references, a documentation bundle whose concept documents carry YAML frontmatter — when you need one document, one section, one row or one link rather than everything. Use [treemd](https://github.com/Epistates/treemd) when `treemd --version` runs; otherwise use the `rg` searches and ranged reads in [Fallbacks](#fallbacks). Examples were run on treemd 0.12.0 and 0.13.0; its [query language](https://github.com/Epistates/treemd/blob/main/docs/QUERY_LANGUAGE.md) is the authority for the installed version.
+Apply this reference before reading a Markdown document or a tree of them — a README, a spec, an Agent Skill and its references, a documentation bundle whose concept documents carry YAML frontmatter — when you need one document, one section, one row or one link rather than everything. For a document whose rules you are to follow, such as a skill or one of its references, the read-in-full rule in this skill's entry decides how much to read; the queries here only locate that material. Use [treemd](https://github.com/Epistates/treemd) when `treemd --version` runs; otherwise use the `rg` searches and ranged reads in [Fallbacks](#fallbacks). Examples were run on treemd 0.12.0 and 0.13.0; its [query language](https://github.com/Epistates/treemd/blob/main/docs/QUERY_LANGUAGE.md) is the authority for the installed version.
 
 **Guidelines:**
 
