@@ -84,7 +84,7 @@
     "multiagent-orchestration": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "0f9a57f936db754090cf181183bccfd070944199e9402b6f19dda85af44e6942"
+      "computedHash": "d0f85a209409f319d12642a7eba624ae787c8e33704963c78179fb051285f064"
     },
     "next-app-development": {
       "source": "./skills",
