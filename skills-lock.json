@@ -41,6 +41,11 @@
       "sourceType": "local",
       "computedHash": "4efda1ac1b5a8645905d67e691d079fdd2167b2ac2f56488e016fa18f1e2bb18"
     },
+    "effective-data-querying": {
+      "source": "./skills",
+      "sourceType": "local",
+      "computedHash": "b0a11a8ad0ebed301f6d55af5fcdf3697d1dc30ab97e66966b4c6ad8dafc5675"
+    },
     "end-to-end-testing": {
       "source": "./skills",
       "sourceType": "local",
