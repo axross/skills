@@ -49,7 +49,7 @@ npm pkg get version
 **Guidelines:**
 
 - MUST request only the fields the task uses when a CLI takes a field list, and truncate free-text fields such as bodies and descriptions inside the filter.
-- MUST NOT truncate or project a body, description or file that a later write-back, stored-body or plan-identity comparison, or byte comparison depends on; read it in full under the owning skill's fidelity rules.
+- MUST NOT truncate or filter out part of a body, description or file that a later write-back, stored-body or plan-identity comparison, or byte comparison depends on, since the owning skill's fidelity rules govern it; read it in full, or save both sides to files and compare them with `cmp` or `shasum` without printing them.
 - SHOULD prefer a filter the server applies (an API query parameter, a search qualifier, `--limit`) to one applied after the transfer.
 
 ## An exit status is an answer
