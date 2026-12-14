@@ -659,10 +659,8 @@ describe("report-obligation-burden.mjs", () => {
       // The asking-the-human reference adds two turn-output rules.
       // The three review-status rules live in Loop’s phase-reporting reference.
       // Revised review routes in the two skill bodies change their byte counts.
-      // #1043 keeps the floor at 25 and raises the ceiling from 670 to 682.
-      // Loop adds 7 rules in review-limits, 2 in review-workflow and 3 in
-      // run-state-and-reporting. Post-push gains one and pre-push loses one.
-      // Professional Behavior changes only the token estimates.
+      // the seven review-limit rules belong only in the ceiling because
+      // the driver can skip the decision procedure when review converges.
 
       expect.soft(totals.floorObligations).toBe(25);
       expect.soft(totals.floorTokens).toBe(7_224);
