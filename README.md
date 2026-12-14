@@ -79,8 +79,8 @@ records the trade-off.
 
 `professional-behavior` applies to human-facing work, including read-only
 questions. Delegated work follows the conduct guidance its assignment requires.
-`effective-data-querying` applies to how it reads what it is given, so a large
-file or a long command output costs only the part the task needs.
+`effective-data-querying` applies to how the agent reads what it is given, so a
+large file or a long command output costs only the part the task needs.
 
 #### `professional-behavior`
 
@@ -96,7 +96,7 @@ See [`SKILL.md`](./skills/professional-behavior/SKILL.md).
 Reads only what a task needs from a file or a command's output. It asks `jq`,
 `yq`, `treemd` or `rg` for the answer — one value, one file name, one section —
 instead of printing everything, and falls back to `git grep`, `grep` and a
-line-ranged read when those tools are not installed. See
+line-ranged read when those tools do not run. See
 [`SKILL.md`](./skills/effective-data-querying/SKILL.md).
 
 ### Delivering a change
