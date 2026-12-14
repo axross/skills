@@ -34,7 +34,7 @@ Fresh context reduces author anchoring; faithful source material keeps that sepa
 
 > Review artifact revision [identity] against the original task [locator] and constraints [locator]. Use evidence [locators]; identify unsupported claims, omissions, contradictions, and defects relevant to its intended use. Return findings with location, consequence, severity, evidence, and correction, or state no findings. Name required material you could not inspect. Do not edit or delegate further.
 
-## Improvement and the Hard Limit
+## Improvement and the Round Limit
 
 A round begins with a request for a fresh assessment of the current revision, followed by the author's response and any corrections when a result is available. The initial draft is not a round. A later review checks the full current artifact independently, not only whether old comments disappeared.
 

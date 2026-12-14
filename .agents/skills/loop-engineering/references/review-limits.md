@@ -8,7 +8,7 @@ Use the next action for [plan review](./plan-review.md), [pre-push review](./pre
 
 **Guidelines:**
 
-- MUST end any watch under [Waiting Bound](./post-push-review.md#waiting-bound).
+- MUST end any watch under [Waiting Bound](./post-push-review.md#waiting-bound). If resuming a watch requires renewed consent, ask for it explicitly in the extension option. Honor prior refusals.
 - MUST ask through the project’s conduct practice when available. Without it, use an eligible dedicated question tool or, if none qualifies, permitted turn output. Recommend an option with reasons and allow another answer.
 - MUST include these details in the question:
   - The stage, rounds used and authorized, reviewed material and current material
@@ -24,4 +24,4 @@ The decision covers one stage and the material identified in the question.
 **Guidelines:**
 
 - MUST wait for a matching human answer before dependent work. Carry out the chosen action once without another confirmation when prerequisites hold. Silence, a receipt, an ambiguous continuation or acceptance of different material leaves the decision open.
-- MUST limit risk acceptance to ending further review of the disclosed revision, including its listed corrections. A changed target invalidates that acceptance. Retain the actual verdict, incomplete coverage and human decisions. Never claim clean review or waive missing required review evidence, verification, approval of changed scope, project restrictions or unrelated gates.
+- MUST limit risk acceptance to ending further review of the disclosed revision, including its listed corrections. A changed target invalidates acceptance. After push, retain it when the only change is a base merge requiring [verification alone](./post-push-review.md#mergeability-and-conflict-remediation) and that verification passes. Retain the actual verdict, incomplete coverage and human decisions. Never claim clean review or waive missing required review evidence, verification, approval of changed scope, project restrictions or unrelated gates.

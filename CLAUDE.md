@@ -26,7 +26,7 @@ prohibition.
 
 **Guidelines:**
 
-- MUST check [Scoped Operation Grants](./skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants) before asking. Reuse any explicit request that satisfies Claude Code’s current conditions, including the standing request in `AGENTS.md` where it qualifies.
+- MUST check [Scoped Operation Grants](./skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants) before asking. Reuse any explicit request that still satisfies Claude Code’s conditions. When the host requires a request in this conversation, the standing request in `AGENTS.md` cannot satisfy it.
 
 ## Subagents Before the Plan Gate
 

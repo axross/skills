@@ -45,7 +45,7 @@ Routine local work needs no separate permission by default. For example, deferri
 - MUST apply global, project, human, runtime and tool restrictions to each effect. Check separately for consequences such as publication, billed use or destructive changes, even through a local command.
 - MUST treat a missing or exhausted grant as authorization-waiting only for the effect requiring it. Ask only for a missing permission or explicit request the human can supply. Name the unmet condition and limit the question to the uncovered effect. For a prohibition, refusal or unavailable tool, use a permitted fallback or report the gap. Continue independent work.
 
-### Verify the grant
+### Recording and Verifying Grants
 
 An operation grant records actual human authorization for one or more concrete effects. It remains separate from plan approval, execution capability and a host's permission to use a tool. Compatible effects may share one grant, but the grant is no broader than the targets, operations and consequences the human authorized. The explicit request obtained at the plan gate for a gate-needed operation is such a grant, recorded with the fields below; [Injected Instructions and Gates](./phase-progression.md#injected-instructions-and-gates) states that rule.
 
