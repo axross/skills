@@ -91,8 +91,11 @@ currency evidence stays separate from authorization scope.
 
 For a post-push review request, the authorization record MUST name the exact
 trigger or review-thread creation and direct PR-publication effects, and its
-limit — either one request or the remaining requests through Loop's four-round
-[post-push round cap](../../skills/loop-engineering/references/post-push-review.md#round-cap).
+limit. The standing grant covers requests only within the first four rounds. Record
+any [extension](../../skills/loop-engineering/references/post-push-review.md#round-cap)
+and its separate authorization for usage and publication. Keep consumed and
+authorized rounds under `Review`, and the pending question or decision
+locator under `Waiting` or `Recovery`.
 That work-item grant does not include secret or
 variable creation, workflow enablement, bot allowlisting, fork/private policy,
 spend or retention settings, release or deployment unless the human
@@ -130,7 +133,7 @@ self-review handoff.
 
 ## Publish deferred pre-push handoffs
 
-The human's informed decision after pre-push round 3 to decline to fix a finding
+The human's informed decision at the pre-push limit to decline to fix a finding
 ends pre-push review with risks still open, and Loop's
 [Deferred Handoff](../../skills/loop-engineering/references/pre-push-review.md#deferred-handoff)
 contract requires that record to reach the human. It goes on the delivery
@@ -142,7 +145,7 @@ that now, and one record the human can read beats two neither is complete.
 
 **Guidelines:**
 
-- MUST publish one marked PR comment per post-round-3 disposition, covering every finding the human declined, when that effect is authorized, identifying it as deferred pre-push handoff evidence rather than canonical requirements or review input.
+- MUST publish one marked PR comment per decision to defer, covering every finding the human declined, when that effect is authorized, identifying it as deferred pre-push handoff evidence rather than canonical requirements or review input.
 - MUST retain in that comment the pre-push round and reviewed material identity; each finding's ID, severity, citation, substance, suggested fix and `deferred` disposition; the decision reason and supporting evidence; and locators for the human decision and the tracking Issue.
 - MUST preserve corrections in later marked comments rather than overwriting the evidence the human already received.
 - MUST keep compact handoff status and locators in the PR's state block, so a resumed run finds the record without reading every comment.

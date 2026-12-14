@@ -68,17 +68,17 @@ description: Terms used across the skill library, its agent runtimes, change wor
 
 ## The Change Loop
 
-**Change loop** — the process every change to this repository runs through, ending in a pull request that has passed a **post-push review**.
+**Change loop** — the process that takes a change through completed **post-push review** to a ready pull request. At [review limits](../skills/loop-engineering/references/review-limits.md), the maintainer can request up to two more rounds or accept disclosed risks for the next step.
 
 **Plan-approval gate** — the stop in the **change loop** where a human reads the recorded plan, before any code is written against it.
 
-**Plan review** — review of every pre-approval deliverable (investigation conclusions, plans and design options) by a reviewer in a fresh, non-author context, for at most 3 rounds with no extension. Distinct from **pre-push review** and **post-push review**. Owned by [Review Terms](../skills/loop-engineering/references/review-workflow.md#review-terms).
+**Plan review** — review of every pre-approval deliverable (investigation conclusions, plans and design options) by a reviewer in a fresh, non-author context, initially up to 3 rounds per deliverable. Distinct from **pre-push review** and **post-push review**. Owned by [Review Terms](../skills/loop-engineering/references/review-workflow.md#review-terms).
 
-**Post-push review** — review of the pull request after it is opened, by a fresh, non-author reviewer that posts its own result, which is the completion evidence. It allows 4 rounds and gates the ready transition. Its route is an explicit override in the project's instructions, else a code-review-capable subagent reviewing per `REVIEW.md`. Owned by [Review Terms](../skills/loop-engineering/references/review-workflow.md#review-terms).
+**Post-push review** — review of the pull request after it is opened, by a fresh, non-author reviewer that posts its own result, which is the completion evidence. It starts with a limit of 4 rounds and gates the ready transition. Its route is an explicit override in the project's instructions, else a code-review-capable subagent reviewing per `REVIEW.md`. Owned by [Review Terms](../skills/loop-engineering/references/review-workflow.md#review-terms).
 
 **Plan amendment** — a plan, at its own approval gate, changing a different issue's already-approved plan, distinct from a plan revising its own run's plan under its own revision identity. The amending plan's own approval carries the amendment's approval under three stated conditions, and falls back to a separate approval against the amended plan's own revision identity otherwise.
 
-**Pre-push review** — review of the initial implementation after it is verified and before the first `git push`, and only then, by a fresh reviewer instance per round: the initial implementation plus at most 3 rounds, with no extension. Findings return privately to the driver, and it is never reported as the **post-push review**. Owned by [Review Terms](../skills/loop-engineering/references/review-workflow.md#review-terms).
+**Pre-push review** — review of the initial implementation after it is verified and before the first `git push`, and only then, by a fresh reviewer instance per round. The initial limit is 3 rounds. Findings return privately to the driver, and it is never reported as the **post-push review**. Owned by [Review Terms](../skills/loop-engineering/references/review-workflow.md#review-terms).
 
 The earlier terms "independent review", "external review", "advisory pre-flight" and "phase-deliverable review" are retired; read each as the matching term above (**plan review** for a phase deliverable, **pre-push review** for pre-flight, **post-push review** for the others).
 
@@ -88,7 +88,7 @@ The earlier terms "independent review", "external review", "advisory pre-flight"
 
 **Do-not-report list** — the findings a **posted review** leaves unsaid because an automated check already owns them.
 
-**Address round** — one pass of fixing what the **post-push review** and CI reported, followed by re-requesting that review.
+**Address round** — one pass of fixing what the **post-push review** and CI reported, followed by a fresh review request unless the maintainer ends review at the limit.
 
 **Agent-comment marker** — the fixed HTML comment opening every comment an agent authors, which is what distinguishes agent output from human input where the two share one login.
 
