@@ -8,8 +8,10 @@ Use this reference when you first write or review a soul skill. It covers
 content and ownership, excluding installation and delivery.
 You need Markdown and YAML for the [charter](#charter), and a POSIX search
 tool for [prohibited terms](#prohibited-terms). The [Phase 2 catalog](#phase-2-catalog)
-defines each perspective. You need the original sources for the
-[inventory audit](#inventory-audit) and the [migration record](#migration-record).
+defines each perspective. The [migration record](#migration-record) maps
+original sources to their owners. The [inventory audit](#inventory-audit)
+is a separate how-to for contributors amending the list of prohibited terms.
+It requires Git access to the original sources.
 
 ## Charter
 
@@ -60,8 +62,9 @@ examples or diagrams. Exclude hidden instructions and product-specific samples.
 
 ### Files and size limits
 
-Use only regular UTF-8 text files. Exclude symlinks, binary payloads and
-executable content. Every tracked path under `skills/**` uses only characters
+Use only regular UTF-8 text files. Symlinks and binary payloads are forbidden.
+Keep executable content out of text files too.
+Every tracked path under `skills/**` uses only characters
 in `[A-Za-z0-9._/-]`. Spaces are invalid.
 
 The entry stays short for the common case. Worked cases and reusable data
@@ -76,11 +79,17 @@ bytes per soul skill. Only the following files are allowed:
 
 ## Prohibited terms
 
-Keep product-specific advice out of every distributed path and line, even
-when the product goes unnamed. The prohibition includes framework and
-library details, software development kit (SDK) and vendor specifics,
-version pins and local repository mechanics. It covers frontmatter and
-references as well as diagrams and assets. Ordinary domain language is welcome.
+Keep every distributed path and line free of the following specifics,
+even when the product goes unnamed:
+
+- Framework and library details
+- Software development kit (SDK) and vendor details
+- Product details
+- Version pins
+- Local repository mechanics
+
+Check the entry, including its frontmatter. Check references and assets
+too, including any diagrams. Ordinary domain language is welcome.
 This contributor reference records the prohibited names for review.
 
 **Allowed prohibited terms in assets — none.**
@@ -135,27 +144,42 @@ Use `grep -E` for the second block.
 
 ### Inventory audit
 
-The minimum inventory covers all product, vendor and framework names in
-`skills/` at `42795d6`. Candidate extraction alone cannot prove
-completeness. Repeat the following comparison for amendments:
+**How-to for inventory amendments.** The inventory must cover every product
+and vendor name in `skills/` at `42795d6`, including all framework names.
+Candidate extraction alone cannot prove completeness. Repeat this comparison
+for each amendment:
 
 1. Enumerate the 416 blobs with `git ls-tree -rl 42795d6 skills/`.
-   Read each with `git show 42795d6:<path>`, including scripts and examples,
-   manifests and lockfiles, and the wireframe kit. Expect 3,180,067 bytes.
-2. Collect capitalized and mixed-case tokens, acronyms and code spans.
-   Include import and package names, identifiers, paths and version forms.
+   Read each with `git show 42795d6:<path>`. Expect 3,180,067 bytes across
+   the full tree, including these sources:
+   - Scripts and examples
+   - Manifests and lockfiles
+   - The wireframe kit
+2. Collect candidates from each of these groups:
+   - Capitalized and mixed-case tokens
+   - Acronyms and code spans
+   - Import and package names
+   - Identifiers and paths
+   - Version forms
 3. Extract hosts with `https?://([\w.-]+)` (126 distinct strings).
    Collect owner and package segments from URLs too.
-4. Inspect context for aliases and lowercase names. Include fonts,
-   metadata keys and attribution.
+4. Inspect the surrounding text for names a token search can miss:
+   - Aliases and lowercase names
+   - Font names
+   - Metadata keys
+   - Names in attribution
 5. Test each candidate separately. A URL or another match on the same
    line can hide a missing name.
 
 ## Phase 2 catalog
 
 Only P11 ships an asset. Its `assets/components.md` uses plain-text diagrams
-of low-fidelity controls, groups and lists. It illustrates empty, busy and
-error states. All other rows have no assets.
+to illustrate the following low-fidelity elements and states:
+
+- Controls
+- Groups and lists
+- Empty and busy states
+- Error states
 
 The IDs in the last column refer to the exact names in the catalog.
 Each row assigns one soul skill to one Phase 2 child task:
