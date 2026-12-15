@@ -64,9 +64,12 @@ fixed command. When you change the workflow, keep these in place:
   passages again at the new commit and updates their links. A bump can also
   change the Claude Code version that the action runs, which the check cannot
   see, so read the Claude Review log of the next review for a denied tool call.
-- **Base checkout.** The job checks out the default-branch ref (the base for a
-  pull request into it) and never the pull request's head, so the workspace
-  holds the base tree and `Read`, `Grep` and `Glob` show pre-change files. The
+- **Base checkout.** The job checks out the default-branch ref and never the
+  pull request's head. The workspace is the pull request's base only when the
+  pull request targets the default branch, and then `Read`, `Grep` and `Glob`
+  show pre-change files. A rebuild pull request into `souls` or
+  `souls-release` has a different base, which [`REVIEW.md`](../../REVIEW.md#soul-skill-rebuild-pull-requests)
+  directs the reviewer to read through the reader at `baseRefOid`. The
   prompt tells the reviewer to read head files only through the reader, never to
   check out, fetch or add a worktree for the head, and never to execute fetched
   content. Those sentences are instructions; the tool list and the reader are the
@@ -101,8 +104,10 @@ fixed command. When you change the workflow, keep these in place:
   `.github/scripts/read-head.sh` to `/usr/local/libexec/claude-review/read-head`,
   root-owned with mode 555, and fails the job unless the copy, its directories
   and the tools it runs are root-owned and not writable by others. The reader
-  takes the head commit SHA from `gh pr view --json headRefOid`, a path and an
-  optional line range, prints a file, a line range or a directory listing
+  takes a commit SHA, a path and an optional line range, and accepts any
+  40-character lowercase SHA, not only the head's. The prompt supplies the head SHA from
+  `gh pr view --json headRefOid`, and `REVIEW.md` directs a rebuild pull
+  request's base reads at `baseRefOid`. The reader prints a file, a line range or a directory listing
   through the contents API, refuses a path outside `[A-Za-z0-9._/-]` and writes
   no files.
 - **Job permissions.** The workflow grants nothing by default. Its one job
@@ -134,16 +139,19 @@ Engineering's [review-completion rules](../../skills/loop-engineering/references
 sort that into three cases: material outside required scope never blocks,
 reachable required material gets one re-request, and unreachable required
 material blocks unless a human-adopted route exclusion on the default branch
-covers it. This repository adopts no route exclusion for the limits below.
+covers it. This repository adopts one route exclusion for the limits below:
+`REVIEW.md`'s [rebuild fallback](../../REVIEW.md#adopted-review-arrangements),
+for the final soul skill rebuild pull request's unservable diff. It adopts none
+for any other limit or pull request.
 
-| Limit                                                                                                                      | Case                                                                                                                                                                                        |
-| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A path with a character outside `[A-Za-z0-9._/-]`. List them with `git ls-files \| grep -v '^[A-Za-z0-9._/-]*$'`.          | Not readable at the head through the reader. Required only when the change touches it. Today these are evaluation mock files, which the base checkout and the diff can usually reconstruct. |
-| `.claude/skills/*`, which the contents API returns as symlinks.                                                            | Reachable at `.agents/skills/*`.                                                                                                                                                            |
-| No head-wide search: `Grep` and `Glob` run on the base checkout.                                                           | Reachable file by file.                                                                                                                                                                     |
-| No Git history.                                                                                                            | Outside required scope.                                                                                                                                                                     |
-| A diff that `gh pr diff` cannot serve. The earlier `gh api` fallback through the pull request's files endpoint is removed. | Unreachable.                                                                                                                                                                                |
-| A fork's head, which this repository's contents endpoint may not serve.                                                    | Unreachable.                                                                                                                                                                                |
+| Limit                                                                                                                                                       | Case                                                                                                                                                                                                                                                                                                                        |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A path with a character outside `[A-Za-z0-9._/-]`. List them with `git ls-files \| grep -v '^[A-Za-z0-9._/-]*$'`.                                           | Not readable at the head through the reader. Required only when the change touches it. Today these are evaluation mock files, which the base checkout and the diff can usually reconstruct.                                                                                                                                 |
+| `.claude/skills/*`, which the contents API returns as symlinks.                                                                                             | Reachable at `.agents/skills/*`.                                                                                                                                                                                                                                                                                            |
+| No head-wide search: `Grep` and `Glob` run on the default-branch checkout, which is not the base of a rebuild pull request into `souls` or `souls-release`. | Reachable file by file, at the head and, for such a pull request, at `baseRefOid` through the reader.                                                                                                                                                                                                                       |
+| No Git history.                                                                                                                                             | Outside required scope.                                                                                                                                                                                                                                                                                                     |
+| A diff that `gh pr diff` cannot serve. The earlier `gh api` fallback through the pull request's files endpoint is removed.                                  | Unreachable, except for the final soul skill rebuild pull request (HTTP 406 at GitHub's 300-file limit). There `REVIEW.md`'s rebuild fallback excludes the paths unchanged between the `souls` tip that `souls-release` was cut from and its head, and assigns the required scope to a fallback reviewer reading local git. |
+| A fork's head, which this repository's contents endpoint may not serve.                                                                                     | Unreachable.                                                                                                                                                                                                                                                                                                                |
 
 ## Check the review workflow
 

@@ -1,15 +1,15 @@
 ---
 type: Procedure
 title: Agent Skills
-description: Install and refresh distributed skills, check discovery, source identity and active content across hosts, and register adopted deviations from a skill rule.
+description: Install and refresh distributed skills, check discovery, source identity and active content across hosts, and register adopted deviations from a skill rule or from this repository's process documents.
 ---
 
 # Agent Skills
 
 Installing and refreshing a skill in this repository, checking discovery in
 Codex and Claude Code, inspecting the active source and content in Claude Code
-and Amp, and keeping the register of departures from a skill rule that the
-maintainer adopted.
+and Amp, and keeping the register of departures that the maintainer adopted,
+from a skill rule or from this repository's own process documents.
 [Directory Structure](../conventions/directory-structure.md)
 covers where the source and the two installed roots live;
 [agent-skill-management](../../skills/agent-skill-management/SKILL.md) covers
@@ -207,17 +207,28 @@ moving to it is a deliberate, separately scoped change rather than a fallback.
 
 ## Register
 
-This register lists the departures from a skill rule that this repository's
-maintainer adopted and that travel with its Claude Code files and review
-workflow. Each entry follows management's
+This register lists the departures that this repository's maintainer adopted,
+from a skill rule or from this repository's own process documents. Each entry follows management's
 [deviation register format](../../skills/agent-skill-management/references/installed-rule-changes.md#deviation-register).
 It names the rule by its heading path and the commit the rule was re-read at,
 a counterexample, what this repository does instead, why, the scope, the
 adoption evidence, and when to reassess it. An entry does not quote the skill,
 because the skill's text changes with each refresh.
 
+The rebuild entries record departures from this repository's own process
+documents as well as from skill rules. The maintainer adopted them for the soul
+skill rebuild in [#1057](https://github.com/axross/skills/issues/1057). They
+use the same fields. Each names
+[#1058](https://github.com/axross/skills/issues/1058) as its adoption evidence
+and takes effect only from the maintainer's merge of the pull request resolving
+it. An entry records a departure and grants no operation: #1057's recorded
+grant authorizes the operations. The rebuild's changes are named as in
+[`REVIEW.md`](../../REVIEW.md#soul-skill-rebuild-pull-requests): C1 (the charter
+and catalog in `CONTRIBUTING.md`), C2 (the build and test teardown) and C-final
+(the entry-file rewrite).
+
 The register is not exhaustive. This repository has not audited its other
-documents for departures from a skill rule, and declaring the register
+documents for departures from a skill rule or a process document, and declaring the register
 exhaustive without that audit would turn every unlisted departure into a
 finding. A departure no entry lists is judged under the validity rules in
 management's [installed-rule change guidance](../../skills/agent-skill-management/references/installed-rule-changes.md#distinguish-addition-exception-and-proposal),
@@ -242,6 +253,12 @@ Each entry's status and the index follow the
 
 - [Deviation — Claude App token and the Actions token trial](#deviation--claude-app-token-and-the-actions-token-trial)
 - [Deviation — Claude Code host mechanics restated in CLAUDE.md](#deviation--claude-code-host-mechanics-restated-in-claudemd)
+- [Deviation — Codex-hosted rebuild children use the Claude review route](#deviation--codex-hosted-rebuild-children-use-the-claude-review-route)
+- [Deviation — the orchestration session squash-merges rebuild pull requests](#deviation--the-orchestration-session-squash-merges-rebuild-pull-requests)
+- [Deviation — rebuild children do not regenerate installed copies](#deviation--rebuild-children-do-not-regenerate-installed-copies)
+- [Deviation — the final rebuild pull request's first round covers a required scope](#deviation--the-final-rebuild-pull-requests-first-round-covers-a-required-scope)
+- [Deviation — #1057's step 7 merge commit is pushed without a pull request](#deviation--1057s-step-7-merge-commit-is-pushed-without-a-pull-request)
+- [Deviation — C2 changes the gate set without updating REVIEW.md](#deviation--c2-changes-the-gate-set-without-updating-reviewmd)
 
 ### Deviation — combined plan-gate confirmation
 
@@ -397,4 +414,155 @@ Each entry's status and the index follow the
   and `axross/claude-loop-template#80`, where the template adopted the same file.
 - **Reassess when:** the entry-file contract or any of the skill sections the
   five passages restate changes, or `CLAUDE.md` changes one of the passages.
+- **Status:** Active.
+
+### Deviation — Codex-hosted rebuild children use the Claude review route
+
+- **Rule:** [AGENTS.md](../../AGENTS.md#code-review-rules) › Code Review Rules
+  names the Codex route for Codex sessions, and Loop Engineering › Selecting
+  Review Workflows › Post-Push Review Route applies that per-host override.
+  Both were read at 42795d6.
+- **Counterexample:** a rebuild child running in Codex opens a pull request
+  into `souls`. The rule sends its post-push review to the Codex route.
+- **What this repository does instead:** Codex-hosted rebuild children request
+  post-push review through the Claude review route, the one the review trigger
+  phrase starts, as Claude Code children do.
+- **Why:** #1057 records the maintainer's choice of one review route for every
+  rebuild child, Codex-hosted ones included, overriding the Codex route for
+  that project only.
+- **Scope:** post-push review requests on rebuild pull requests whose base is
+  `souls` or `souls-release`, up to four rounds per pull request. Every other
+  Codex session keeps the Codex route.
+- **Adoption evidence:** the maintainer's decision recorded in #1057's approved
+  plan (provenance), confirmed by the maintainer's merge of the pull request
+  resolving #1058.
+- **Reassess when:** C-final rewrites `AGENTS.md`, or at the final merge.
+- **Status:** Active.
+
+### Deviation — the orchestration session squash-merges rebuild pull requests
+
+- **Rule:** Loop Engineering › Phase Progression › Delivery Defaults, which
+  leaves merging to the human, and [AGENTS.md](../../AGENTS.md#project-overview)
+  › Project overview, which leaves merging to the maintainer. Both were read at
+  42795d6.
+- **Counterexample:** a child pull request into `souls` reaches Ready. The rule
+  leaves its merge to the maintainer.
+- **What this repository does instead:** on the maintainer's instruction, the
+  orchestration session squash-merges a Ready pull request whose base is
+  `souls` or `souls-release`. Ready here means its post-push review converged
+  and its CI passes.
+- **Why:** #1057 records the maintainer's instruction that the orchestration
+  session merges Ready child pull requests into the integration branches, while
+  only the maintainer merges into `main`.
+- **Scope:** pull requests whose base is `souls` or `souls-release` and whose
+  head is a `souls-<slug>` branch. Merging into `main` stays with the
+  maintainer.
+- **Adoption evidence:** the maintainer's decision recorded in #1057's approved
+  plan (provenance), confirmed by the maintainer's merge of the pull request
+  resolving #1058.
+- **Reassess when:** the final pull request merges, or the maintainer withdraws
+  the instruction.
+- **Status:** Active.
+
+### Deviation — rebuild children do not regenerate installed copies
+
+- **Rule:** Agent Skill Management › Distributable Skills: Install and Refresh
+  and › Uninstall or Retire a Distributable Skill, and this document's
+  [Installing and Refreshing](#installing-and-refreshing),
+  which keep the installed copies and `skills-lock.json` in step with the
+  source in the same change. Both were read at 42795d6.
+- **Counterexample:** a rebuild child adds `skills/<name>-soul/`, or deletes a
+  current skill's source. The rules ask it to refresh or retire the installed
+  copy and its `skills-lock.json` entry in the same pull request.
+- **What this repository does instead:** rebuild children do not regenerate
+  or edit `.agents/skills/` or `skills-lock.json`, which stay as they were at
+  42795d6. C-final removes both.
+- **Why:** the installed copies are the pinned process skills every child
+  follows, so regenerating them mid-rebuild would change the process under the
+  children's feet.
+- **Scope:** pull requests whose base is `souls` or `souls-release`.
+- **Adoption evidence:** the maintainer's decision recorded in #1057's approved
+  plan (provenance), confirmed by the maintainer's merge of the pull request
+  resolving #1058.
+- **Reassess when:** C-final removes the installed copies, or at the final
+  merge.
+- **Status:** Active.
+
+### Deviation — the final rebuild pull request's first round covers a required scope
+
+- **Rule:** Loop Engineering › Post-Push Review and Readiness › Start and
+  Rounds, which gives the first round the whole change. Also
+  [AGENTS.md](../../AGENTS.md#code-review-rules) › Code Review Rules' single
+  named route per host, and [CLAUDE.md](../../CLAUDE.md#host-mechanics) › Host
+  Mechanics' one fresh fallback reviewer instance per round. All were read at
+  42795d6.
+- **Counterexample:** the final pull request from `souls-release` to `main`
+  exceeds GitHub's 300-file diff limit. The named route cannot be served its
+  diff, so the first round cannot cover the whole change on that route, and a
+  required scope too large for one context needs several reviewer instances in
+  one round.
+- **What this repository does instead:** `REVIEW.md`'s
+  [rebuild fallback](../../REVIEW.md#adopted-review-arrangements) applies:
+  - its route exclusion removes unchanged content from the named route
+  - its fallback reviewer covers the required scope from local git
+  - each round, the first included, covers that required scope on the fallback
+    route
+  - a partitioned round uses one fresh instance per reviewer
+- **Why:** the excluded content already passed a converged post-push review in
+  its child pull request. The required scope holds what the final pull request
+  adds: the merge resolution, the review fixes, and the files that govern the
+  repository.
+- **Scope:** the final pull request, while `gh pr diff` returns HTTP 406 for it.
+- **Adoption evidence:** the maintainer's decision recorded in #1057's approved
+  plan and #1058's plan approval (provenance), confirmed by the maintainer's
+  merge of the pull request resolving #1058.
+- **Reassess when:** the final pull request merges or closes, or GitHub serves
+  its diff.
+- **Status:** Active.
+
+### Deviation — #1057's step 7 merge commit is pushed without a pull request
+
+- **Rule:** Loop Engineering › Phase Progression › Deliver and Address, under
+  which a change is delivered through its own draft pull request and post-push
+  review. Also the [standing grant](../../AGENTS.md#standing-grant-for-github-delivery),
+  which covers one topic branch and its pull request. Both were read at
+  42795d6.
+- **Counterexample:** #1057's Todo step 7 merges `main` into `souls-release`
+  with a real merge commit, and repeats it if `main` moves after the final pull
+  request is open. The rule would deliver each merge through a pull request and
+  post-push review of its own.
+- **What this repository does instead:** the step 7 child pushes the merge
+  commit, and any repeat of it, directly to `souls-release` after its pre-push
+  review. The commit is reviewed post-push only through the final pull
+  request's required scope, which contains it.
+- **Why:** #1057 records the maintainer's approval of its plan as the
+  instruction for this merge, and routes the resolution's post-push review
+  through the final pull request's required scope.
+- **Scope:** merges of `main` into `souls-release` under #1057's Todo step 7.
+  No other push to `souls-release` bypasses a pull request.
+- **Adoption evidence:** the maintainer's decision recorded in #1057's approved
+  plan (provenance), confirmed by the maintainer's merge of the pull request
+  resolving #1058.
+- **Reassess when:** the final pull request merges or closes.
+- **Status:** Active.
+
+### Deviation — C2 changes the gate set without updating REVIEW.md
+
+- **Rule:** [Verification Gates](../conventions/verification-gates.md#the-enforced-gate-set-lives-in-four-places)
+  › The Enforced-Gate Set Lives in Four Places, which requires the four records
+  of the enforced-gate set to agree. Read at 42795d6.
+- **Counterexample:** C2 reduces `package.json`'s `check` chain,
+  `merge-checks.yaml` and the commands table to the Prettier format check. The
+  rule requires `REVIEW.md`'s do-not-report list to change with them.
+- **What this repository does instead:** C2 changes the gate set on `souls`
+  without updating `REVIEW.md`. `REVIEW.md`'s default do-not-report list stays
+  unchanged on `main` until C-final, and its rebuild paragraph states the
+  reduced set for rebuild pull requests only. C-final restores agreement.
+- **Why:** `REVIEW.md` is in the frozen process set that rebuild children follow
+  and do not edit until C-final.
+- **Scope:** C2's pull requests, until C-final.
+- **Adoption evidence:** the maintainer's decision recorded in #1057's approved
+  plan (provenance), confirmed by the maintainer's merge of the pull request
+  resolving #1058.
+- **Reassess when:** C-final rewrites `REVIEW.md`.
 - **Status:** Active.

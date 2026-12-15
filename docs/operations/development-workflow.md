@@ -55,10 +55,13 @@ The Claude Code definitions remain under `.claude/agents/`:
   model and effort. Local results return to the parent; publication is not
   delegated merely by choosing this actor.
 - `reviewer.md` supplies the plan reviewer and the pre-push reviewer. It
-  supplies the post-push reviewer only on the fallback route, which the per-host
-  overrides in [`AGENTS.md`](../../AGENTS.md#code-review-rules) leave unused
-  here, as [Select the post-push review route](#select-the-post-push-review-route)
-  records. Its tool denial covers editing tools and nested spawning, not every
+  supplies the post-push reviewer only on a fallback route. The per-host
+  overrides in [`AGENTS.md`](../../AGENTS.md#code-review-rules) leave that route
+  unused here, as [Select the post-push review route](#select-the-post-push-review-route)
+  records, except for the final soul skill rebuild pull request. That pull
+  request uses `REVIEW.md`'s [rebuild fallback](../../REVIEW.md#adopted-review-arrangements),
+  which the [deviation register](./agent-skills.md#deviation--the-final-rebuild-pull-requests-first-round-covers-a-required-scope)
+  records. `reviewer.md`'s tool denial covers editing tools and nested spawning, not every
   possible shell write.
 - `investigator.md` supplies a reader for bounded investigation questions.
   It is not required for an exact local lookup or when the host prohibits
