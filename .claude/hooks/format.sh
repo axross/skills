@@ -52,14 +52,6 @@ fi
 # without the toolchain provisioned).
 command -v npm >/dev/null 2>&1 || exit 0
 
-# ordinary globs preserve lint ignores; colon-literal input bypasses them.
-# --no-globs prevents configured positive globs from adding repair targets.
-case "$CANONICAL_REL" in
-  *.md)
-    npm run lint:fix -- --no-globs "./$CANONICAL_REL" >/dev/null 2>&1 || true
-    ;;
-esac
-
 # the manual format script carries an all-files glob. use the installed CLI
 # instead, honoring formatter exclusions at both path identities.
 PRETTIER="./node_modules/.bin/prettier"

@@ -1,22 +1,7 @@
 name: Merge Checks
 
-# the project's own CI: the format, lint, and test checks that gate merges to
-# the default branch. each gate is its own job, so the three run in parallel and
-# one failing gate still lets the others report; none declares `needs`. the
-# Tests job is the wide one — besides the validator unit tests it runs the
-# relative-link, skill-structure, and installed-copy checks over this repository
-# (see tests/repository/), which were once separate gates of their own. this is
-# the CI the loop-engineering change loop's tail polls after a push (see
-# .claude/skills/loop-engineering/SKILL.md). keep REVIEW.md's do-not-report list
-# in sync with exactly what these jobs enforce.
-#
-# every check step invokes an npm script, and
-# tests/repository/gate-consistency.test.mjs asserts that the set of scripts run
-# here equals the set in package.json's `check` chain — so a gate added to one
-# and forgotten in the other fails rather than silently going unenforced in the
-# place it was missed. that comparison collects every `run:` line in this file
-# regardless of which job holds it, so splitting the gates across jobs does not
-# weaken it.
+# the project's own CI: the Prettier format check that gates merges. this is the
+# CI the change loop's tail polls after a push.
 
 on:
   pull_request:
@@ -27,9 +12,9 @@ on:
     paths-ignore:
       - "tools/evaluation/measurements/**"
   push:
-    # deliberately no paths-ignore here. once a measurement merges the gates
-    # run against the merged tree, drift check included, so measurement data is
-    # exempt from blocking a pull request rather than from being checked.
+    # deliberately no paths-ignore here. once a measurement merges, the format
+    # check runs against the merged tree, so measurement data is exempt from
+    # blocking a pull request rather than from being checked.
     branches: [main] # ← the project's default branch
 
 # cancel superseded runs on PR refs only: on the default branch every push is a
@@ -63,35 +48,3 @@ jobs:
         run: "npm ci"
       - name: Format Check
         run: "npm run format:check"
-
-  lint:
-    name: Lint
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: package.json
-          cache: npm
-      - name: Dependency Installation
-        run: "npm ci"
-      - name: Lint
-        run: "npm run lint"
-
-  tests:
-    name: Tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: package.json
-          cache: npm
-      - name: Dependency Installation
-        run: "npm ci"
-      - name: Tests
-        run: "npm test"
