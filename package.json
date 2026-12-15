@@ -13,8 +13,7 @@
     "living-project-documentation-checks": "file:skills/living-project-documentation/scripts",
     "markdownlint-cli2": "0.23.3",
     "micromark": "4.0.2",
-    "prettier": "^3.4.2",
-    "vitest": "^4.1.10"
+    "prettier": "^3.4.2"
   },
   "engines": {
     "node": "26"
