@@ -474,9 +474,9 @@ Each entry's status and the index follow the
 - **Counterexample:** a rebuild child adds `skills/<name>-soul/`, or deletes a
   current skill's source. The rules ask it to refresh or retire the installed
   copy and its `skills-lock.json` entry in the same pull request.
-- **What this repository does instead:** rebuild children change only
-  `skills/`. They leave `.agents/skills/` and `skills-lock.json` as they were at
-  42795d6, and C-final removes both.
+- **What this repository does instead:** rebuild children do not regenerate
+  or edit `.agents/skills/` or `skills-lock.json`, which stay as they were at
+  42795d6. C-final removes both.
 - **Why:** the installed copies are the pinned process skills every child
   follows, so regenerating them mid-rebuild would change the process under the
   children's feet.
@@ -498,7 +498,9 @@ Each entry's status and the index follow the
   42795d6.
 - **Counterexample:** the final pull request from `souls-release` to `main`
   exceeds GitHub's 300-file diff limit. The named route cannot be served its
-  diff, so the first round cannot cover the whole change on that route.
+  diff, so the first round cannot cover the whole change on that route, and a
+  required scope too large for one context needs several reviewer instances in
+  one round.
 - **What this repository does instead:** `REVIEW.md`'s
   [rebuild fallback](../../REVIEW.md#adopted-review-arrangements) applies:
   - its route exclusion removes unchanged content from the named route
@@ -520,14 +522,15 @@ Each entry's status and the index follow the
 
 ### Deviation — #1057's step 7 merge commit is pushed without a pull request
 
-- **Rule:** Loop Engineering › Post-Push Review and Readiness › Start and
-  Rounds, under which post-push review covers a change through its own pull
-  request. Also the [standing grant](../../AGENTS.md#standing-grant-for-github-delivery),
+- **Rule:** Loop Engineering › Phase Progression › Deliver and Address, under
+  which a change is delivered through its own draft pull request and post-push
+  review. Also the [standing grant](../../AGENTS.md#standing-grant-for-github-delivery),
   which covers one topic branch and its pull request. Both were read at
   42795d6.
 - **Counterexample:** #1057's Todo step 7 merges `main` into `souls-release`
-  with a real merge commit. The rule would deliver that commit through a pull
-  request of its own.
+  with a real merge commit, and repeats it if `main` moves after the final pull
+  request is open. The rule would deliver each merge through a pull request and
+  post-push review of its own.
 - **What this repository does instead:** the step 7 child pushes the merge
   commit, and any repeat of it, directly to `souls-release` after its pre-push
   review. The commit is reviewed post-push only through the final pull

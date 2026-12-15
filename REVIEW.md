@@ -39,9 +39,9 @@ elsewhere still applies to them unless a rebuild paragraph says otherwise.
 - A **rebuild pull request** is a same-repository pull request
   (`gh pr view --json isCrossRepository` reports `false`) whose base or head is
   `souls`, `souls-release` or a `souls-<slug>` branch, except a pull request
-  into `main` other than the final pull request. A fork pull request with such
-  a branch name, and a pull request into `main` that amends this file from a
-  `souls-<slug>` branch, are reviewed under the default rules.
+  into `main` other than the final pull request (such as one that amends this
+  file). A fork pull request with such a branch name is reviewed under the
+  default rules as well.
 - The **final pull request** is the rebuild pull request from `souls-release`
   to `main`.
 - **Skill content** is any file under `skills/`.
@@ -56,7 +56,8 @@ The rubric for skill content is `CONTRIBUTING.md`, which works as follows:
 - Read it at the base commit. On the CI route, use the head reader with that
   SHA. Locally, use `git show <base commit>:CONTRIBUTING.md`. There are three
   exceptions:
-  - **A pull request that adds or changes `CONTRIBUTING.md`**, C1 and later
+  - **A pull request other than the final one that adds or changes
+    `CONTRIBUTING.md`**, C1 and later
     charter or catalog amendments among them. Check the changed text against
     that pull request's approved plan, as its **Acceptance criteria** section
     quotes the plan. A body that does not quote the plan falls under the
@@ -101,14 +102,22 @@ Reviewers read neighbor skills and other repository state as follows:
 - **The final pull request:** read at the `souls-release` head, as
   `CONTRIBUTING.md` is. This includes the workflow files the
   [Do Not Report](#do-not-report) rebuild paragraph consults.
-- **Files the pull request changes:** read at the head, as for any review.
+- **Files the pull request changes:** read at the head, as for any review,
+  except `merge-checks.yaml` when the [Do Not Report](#do-not-report) rebuild
+  paragraph consults it, which is read as the two bullets above state.
+
+This reading rule governs evidence about the reviewed repository: neighbor soul
+skills, `CONTRIBUTING.md`, workflows and link targets. The reviewer's
+instructions, including this file, Code Review and the other policy skills,
+still come from the reviewer's own workspace.
 
 **Guidelines:**
 
-- MUST apply this section, the rebuild paragraphs below and the rebuild
-  fallback in [Adopted Review Arrangements](#adopted-review-arrangements) to
-  every rebuild pull request; where they differ from a rule elsewhere in this
-  file, they prevail for that pull request.
+- MUST apply this section and the rebuild paragraphs below to every rebuild
+  pull request, and the rebuild fallback in
+  [Adopted Review Arrangements](#adopted-review-arrangements) to the final pull
+  request; where they differ from a rule elsewhere in this file, they prevail
+  for that pull request.
 
 ## Adopted Review Arrangements
 
@@ -166,7 +175,8 @@ defaults throughout this file and Code Review's posted-review policy:
     - **Policy source.** It applies this file as read from `origin/main`
       (`git show origin/main:REVIEW.md`). It treats the head's `REVIEW.md` and
       entry files as reviewed content.
-    - **Retrieval.** It reads the head only through `git diff` and `git show`.
+    - **Retrieval.** Its workspace is a checkout of `origin/main`, as the CI
+      route's is. It reads the head only through `git diff` and `git show`.
       It follows the retrieval rule in
       [Reading Beyond the Diff](#reading-beyond-the-diff), and only its own
       workspace's instruction files.
@@ -305,8 +315,8 @@ For skill content in a rebuild pull request, Skill conformance checks against
   within its scope, with Skill conformance checked against `CONTRIBUTING.md`
   for skill content in a rebuild pull request.
 - MUST walk all five subtractive lenses above on every review of a
-  content-adding change, except on skill content in a rebuild pull request, recording each lens's outcome in the internal
-  review report; a finding under one lens discharges none of the others,
+  content-adding change other than skill content in a rebuild pull request,
+  and record each lens's outcome in the internal review report; a finding under one lens discharges none of the others,
   and each such finding is reported like any other finding — anchored
   inline and counted in the tally — with nothing written in a posted
   summary about a lens that found nothing.
@@ -333,10 +343,9 @@ The former entry-file review reminders route to their existing detailed owners:
 [rebuild pull request](#soul-skill-rebuild-pull-requests), the reminders above
 change as follows:
 
-- Read neighbors and repository state as
+- Read neighbors and repository state where
   [Soul Skill Rebuild Pull Requests](#soul-skill-rebuild-pull-requests)
-  states: at the base commit for a rebuild pull request other than the final
-  one, and at the `souls-release` head for the final pull request.
+  states.
 - Drift between a `skills/<name>/` source and its copy under `.agents/skills/`
   or `.claude/skills/` is not a finding.
 - A change to `skills-lock.json`, or its absence, is not a finding. The
@@ -383,7 +392,8 @@ owns the no-checkout, no-execution rule).
 [Posted and CI Reviews](.claude/skills/code-review/SKILL.md#posted-and-ci-reviews)
 section requires a posted review's do-not-report list to be enumerated rather
 than generalized, with each entry coextensive with the finding it excludes.
-This is that list for this repository:
+This is that list for this repository; the rebuild paragraph below adds a
+group excluded by decision rather than by CI:
 
 - The format and lint checks run by the project's merge-checks workflow.
 - Relative links to missing Markdown targets caught by the offline repository
@@ -425,16 +435,12 @@ AS101–AS106 produce advisories. Reviewers assess any concrete consequence
 for writing, routing or budget.
 
 **Rebuild pull requests.** For a
-[rebuild pull request](#soul-skill-rebuild-pull-requests), this paragraph
-replaces the list above. C2 reduces the enforced gates to the Prettier format
-check. Read `merge-checks.yaml` where
-[Soul Skill Rebuild Pull Requests](#soul-skill-rebuild-pull-requests) reads
-repository state: at the base commit, or at the `souls-release` head for the
-final pull request.
-
-- While it still runs the lint and test jobs, the list above applies to the
-  checks it runs.
-- Once it runs only the Prettier check, the following apply.
+[rebuild pull request](#soul-skill-rebuild-pull-requests), C2 reduces the
+enforced gates to the Prettier format check. Read `merge-checks.yaml` at the
+base commit, even when the pull request changes it, or at the `souls-release`
+head for the final pull request. While that file still runs the lint and test
+jobs, the list above applies. Once it runs only the Prettier check, this
+paragraph replaces the list above.
 
 Not reported, because CI or generation covers it:
 
@@ -447,10 +453,11 @@ pull requests:
 - drift between `skills/` and its copies under `.agents/skills/` and
   `.claude/skills/`, which rebuild children do not regenerate
 - `skills-lock.json` changes
-
 - the `skill-markdownlint` rules on RFC declarations, rule-section labels and
   openers
-- native Markdown lint style
+- native Markdown lint style rules that do not change how a document parses
+  or renders, such as line length, heading punctuation, emphasis style and
+  fence language
 - the `docs/` bundle checks
 - a marked count in a marker the pull request does not edit, including
   `README.md`'s skill-count marker until C-final
@@ -462,25 +469,24 @@ pull requests:
 - a link from `README.md` to a deleted skill, until C-final rewrites
   `README.md`
 
-Reported, because nothing enforces them any longer. These are structural
-defects, judged as `CONTRIBUTING.md` requires for skill content:
+Reported as **Important**, because nothing enforces them any longer. These
+are structural defects, which change how a document parses, renders or
+resolves, judged as `CONTRIBUTING.md` requires for skill content:
 
 - a broken relative link or fragment in a file the pull request changes, or in
   a file outside the frozen process set that the pull request breaks, other
   than the links excluded above. A link that a deletion breaks elsewhere is
-  reported when the reviewer finds it. No reviewer is
-  asked to scan the base for inbound links, so a scan not made is outside
+  reported when the reviewer finds it. No reviewer is asked to scan the base for inbound links, so a scan not made is outside
   required scope.
-- a frontmatter defect in skill content, against `CONTRIBUTING.md`'s
-  frontmatter requirements
-- a structural Markdown defect, such as an unclosed fence
+- a structural Markdown defect, such as an unclosed fence, a skipped heading
+  level that breaks the outline, or a malformed table
 
 The fully-in-scope rows below, and the guideline that keeps them reported,
 apply to rebuild skill content as follows:
 
-- Frontmatter and `user-invocable` are judged against `CONTRIBUTING.md`, not
-  against the host-extension rule below, and are reported where they depart
-  from it.
+- Frontmatter, `user-invocable` included, is judged against
+  `CONTRIBUTING.md`'s frontmatter requirements, not against the host-extension
+  rule below, and is reported where it departs from them.
 - A `description` that no longer matches its content stays reported.
 
 Two [Repository Severity Floors](#repository-severity-floors) rows stay **fully
