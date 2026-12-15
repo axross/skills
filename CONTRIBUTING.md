@@ -161,7 +161,9 @@ for each amendment:
    - Import and package names
    - Identifiers and paths
    - Version forms
-3. Extract hosts with `https?://([\w.-]+)` (126 distinct strings).
+3. Extract the host from the first capture group of `https?://([\w.-]+)`
+   in JavaScript. For POSIX extended regular expressions, use
+   `https?://([[:alnum:]_.-]+)` with `LC_ALL=C`. Expect 126 distinct hosts.
    Collect owner and package segments from URLs too.
 4. Inspect the surrounding text for names a token search can miss:
    - Aliases and lowercase names
