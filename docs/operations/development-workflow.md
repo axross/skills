@@ -61,7 +61,7 @@ The Claude Code definitions remain under `.claude/agents/`:
   records, except for the final soul skill rebuild pull request. That pull
   request uses `REVIEW.md`'s [rebuild fallback](../../REVIEW.md#adopted-review-arrangements),
   which the [deviation register](./agent-skills.md#deviation--the-final-rebuild-pull-requests-first-round-covers-a-required-scope)
-  records. Its tool denial covers editing tools and nested spawning, not every
+  records. `reviewer.md`'s tool denial covers editing tools and nested spawning, not every
   possible shell write.
 - `investigator.md` supplies a reader for bounded investigation questions.
   It is not required for an exact local lookup or when the host prohibits

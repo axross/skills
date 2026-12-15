@@ -207,9 +207,8 @@ moving to it is a deliberate, separately scoped change rather than a fallback.
 
 ## Register
 
-This register lists the departures from a skill rule that this repository's
-maintainer adopted and that travel with its Claude Code files and review
-workflow. Each entry follows management's
+This register lists the departures that this repository's maintainer adopted,
+from a skill rule or from this repository's own process documents. Each entry follows management's
 [deviation register format](../../skills/agent-skill-management/references/installed-rule-changes.md#deviation-register).
 It names the rule by its heading path and the commit the rule was re-read at,
 a counterexample, what this repository does instead, why, the scope, the
@@ -229,7 +228,7 @@ and catalog in `CONTRIBUTING.md`), C2 (the build and test teardown) and C-final
 (the entry-file rewrite).
 
 The register is not exhaustive. This repository has not audited its other
-documents for departures from a skill rule, and declaring the register
+documents for departures from a skill rule or a process document, and declaring the register
 exhaustive without that audit would turn every unlisted departure into a
 finding. A departure no entry lists is judged under the validity rules in
 management's [installed-rule change guidance](../../skills/agent-skill-management/references/installed-rule-changes.md#distinguish-addition-exception-and-proposal),
@@ -428,9 +427,9 @@ Each entry's status and the index follow the
 - **What this repository does instead:** Codex-hosted rebuild children request
   post-push review through the Claude review route, the one the review trigger
   phrase starts, as Claude Code children do.
-- **Why:** one reviewer and one policy bootstrap (`REVIEW.md`'s rebuild rules)
-  for every child keep rebuild reviews comparable. The maintainer chose this
-  route for the whole rebuild.
+- **Why:** #1057 records the maintainer's choice of one review route for every
+  rebuild child, Codex-hosted ones included, overriding the Codex route for
+  that project only.
 - **Scope:** post-push review requests on rebuild pull requests whose base is
   `souls` or `souls-release`, up to four rounds per pull request. Every other
   Codex session keeps the Codex route.
@@ -452,9 +451,9 @@ Each entry's status and the index follow the
   orchestration session squash-merges a Ready pull request whose base is
   `souls` or `souls-release`. Ready here means its post-push review converged
   and its CI passes.
-- **Why:** the rebuild lands dozens of child pull requests into an integration
-  branch. The maintainer reviews the integrated result once, through the final
-  pull request.
+- **Why:** #1057 records the maintainer's instruction that the orchestration
+  session merges Ready child pull requests into the integration branches, while
+  only the maintainer merges into `main`.
 - **Scope:** pull requests whose base is `souls` or `souls-release` and whose
   head is a `souls-<slug>` branch. Merging into `main` stays with the
   maintainer.
@@ -467,13 +466,14 @@ Each entry's status and the index follow the
 
 ### Deviation — rebuild children do not regenerate installed copies
 
-- **Rule:** Agent Skill Management › Distributable Skills: Install and Refresh,
-  and this document's [Installing and Refreshing](#installing-and-refreshing),
+- **Rule:** Agent Skill Management › Distributable Skills: Install and Refresh
+  and › Uninstall or Retire a Distributable Skill, and this document's
+  [Installing and Refreshing](#installing-and-refreshing),
   which keep the installed copies and `skills-lock.json` in step with the
   source in the same change. Both were read at 42795d6.
-- **Counterexample:** a rebuild child deletes a skill under `skills/`. The rule
-  asks it to regenerate `.agents/skills/` and `skills-lock.json` in the same
-  pull request.
+- **Counterexample:** a rebuild child adds `skills/<name>-soul/`, or deletes a
+  current skill's source. The rules ask it to refresh or retire the installed
+  copy and its `skills-lock.json` entry in the same pull request.
 - **What this repository does instead:** rebuild children change only
   `skills/`. They leave `.agents/skills/` and `skills-lock.json` as they were at
   42795d6, and C-final removes both.
@@ -532,9 +532,9 @@ Each entry's status and the index follow the
   commit, and any repeat of it, directly to `souls-release` after its pre-push
   review. The commit is reviewed post-push only through the final pull
   request's required scope, which contains it.
-- **Why:** a pull request for a merge of `main` would show the whole rebuild
-  again and exceed the diff limit, while the final pull request already reviews
-  the resolution.
+- **Why:** #1057 records the maintainer's approval of its plan as the
+  instruction for this merge, and routes the resolution's post-push review
+  through the final pull request's required scope.
 - **Scope:** merges of `main` into `souls-release` under #1057's Todo step 7.
   No other push to `souls-release` bypasses a pull request.
 - **Adoption evidence:** the maintainer's decision recorded in #1057's approved

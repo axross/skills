@@ -38,10 +38,10 @@ elsewhere still applies to them unless a rebuild paragraph says otherwise.
 
 - A **rebuild pull request** is a same-repository pull request
   (`gh pr view --json isCrossRepository` reports `false`) whose base or head is
-  `souls`, `souls-release` or a `souls-<slug>` branch. A fork pull request with
-  such a branch name is reviewed under the default rules. A rebuild pull
-  request into `main` other than the final one, such as the one adopting this
-  section, is also reviewed under the default rules.
+  `souls`, `souls-release` or a `souls-<slug>` branch, except a pull request
+  into `main` other than the final pull request. A fork pull request with such
+  a branch name, and a pull request into `main` that amends this file from a
+  `souls-<slug>` branch, are reviewed under the default rules.
 - The **final pull request** is the rebuild pull request from `souls-release`
   to `main`.
 - **Skill content** is any file under `skills/`.
@@ -94,26 +94,21 @@ In their place, Skill conformance checks skill content against
 
 Reviewers read neighbor skills and other repository state as follows:
 
-- **A rebuild pull request into `souls` or `souls-release`:** read at the base
+- **A rebuild pull request other than the final one:** read at the base
   commit, through the head reader on the CI route or with `git show` locally,
   never from the default-branch workspace, which is not that pull request's
   base.
 - **The final pull request:** read at the `souls-release` head, as
-  `CONTRIBUTING.md` is.
+  `CONTRIBUTING.md` is. This includes the workflow files the
+  [Do Not Report](#do-not-report) rebuild paragraph consults.
 - **Files the pull request changes:** read at the head, as for any review.
 
 **Guidelines:**
 
 - MUST apply this section, the rebuild paragraphs below and the rebuild
   fallback in [Adopted Review Arrangements](#adopted-review-arrangements) to
-  every rebuild pull request, and the default rules to every other pull
-  request.
-- MUST judge skill content a rebuild pull request adds or modifies against
-  `CONTRIBUTING.md`, read where this section states, and report a departure
-  from a requirement it states as **Important**.
-- MUST NOT apply Skill conformance against `agent-skill-authoring` or the
-  other current skill-form rules, the Subtractive pass or the Repository
-  Severity Floors to rebuild skill content.
+  every rebuild pull request; where they differ from a rule elsewhere in this
+  file, they prevail for that pull request.
 
 ## Adopted Review Arrangements
 
@@ -253,7 +248,8 @@ apply to skill content in a rebuild pull request
 **Guidelines:**
 
 - MUST classify each listed category at no lower than its minimum severity in
-  internal self-review triage.
+  internal self-review triage, except for skill content in a rebuild pull
+  request.
 - MAY raise severity above the floor when the concrete impact is worse.
 
 ## Mandatory Checks
@@ -267,10 +263,7 @@ section; the refactoring check uses its review lenses, and the subtractive pass
 makes the subtractive principle in
 [What to Flag: Review Lenses](.claude/skills/code-review/SKILL.md#what-to-flag-review-lenses)'s
 maintainability lens mandatory and unconditional here, walking this
-repository's own fixed lens list. For skill content in a rebuild pull request,
-Skill conformance checks against `CONTRIBUTING.md` and the subtractive pass
-does not apply
-([Soul Skill Rebuild Pull Requests](#soul-skill-rebuild-pull-requests)):
+repository's own fixed lens list:
 
 - **Skill conformance** — the "project rule" the skill's mandatory checks
   require verifying against is, in this repository, **every skill** whose
@@ -302,12 +295,17 @@ does not apply
   enumeration without changing the check's shape, and a defect matching none of
   them is still a finding.
 
+For skill content in a rebuild pull request, Skill conformance checks against
+`CONTRIBUTING.md` and the subtractive pass does not apply, as
+[Soul Skill Rebuild Pull Requests](#soul-skill-rebuild-pull-requests) states.
+
 **Guidelines:**
 
 - MUST run every mandatory check above on every review and report findings
-  within its scope.
+  within its scope, with Skill conformance checked against `CONTRIBUTING.md`
+  for skill content in a rebuild pull request.
 - MUST walk all five subtractive lenses above on every review of a
-  content-adding change, recording each lens's outcome in the internal
+  content-adding change, except on skill content in a rebuild pull request, recording each lens's outcome in the internal
   review report; a finding under one lens discharges none of the others,
   and each such finding is reported like any other finding — anchored
   inline and counted in the tally — with nothing written in a posted
@@ -337,8 +335,8 @@ change as follows:
 
 - Read neighbors and repository state as
   [Soul Skill Rebuild Pull Requests](#soul-skill-rebuild-pull-requests)
-  states: at the base commit for a pull request into `souls` or
-  `souls-release`, and at the `souls-release` head for the final pull request.
+  states: at the base commit for a rebuild pull request other than the final
+  one, and at the `souls-release` head for the final pull request.
 - Drift between a `skills/<name>/` source and its copy under `.agents/skills/`
   or `.claude/skills/` is not a finding.
 - A change to `skills-lock.json`, or its absence, is not a finding. The
@@ -348,8 +346,6 @@ change as follows:
   it is part of C2 under #1057. Do not open any issue to decide this.
 - Verify a marked count by hand only where the pull request edits that marker.
   `README.md`'s skill-count marker is not a finding until C-final.
-- The boundary-claim check below applies to soul skills, with neighbors read as
-  stated above.
 
 MUST check every boundary claim against the neighbour it names, opening owners
 and scope-overlapping units even outside the diff
@@ -431,7 +427,10 @@ for writing, routing or budget.
 **Rebuild pull requests.** For a
 [rebuild pull request](#soul-skill-rebuild-pull-requests), this paragraph
 replaces the list above. C2 reduces the enforced gates to the Prettier format
-check. Read the base's `merge-checks.yaml` at the base commit:
+check. Read `merge-checks.yaml` where
+[Soul Skill Rebuild Pull Requests](#soul-skill-rebuild-pull-requests) reads
+repository state: at the base commit, or at the `souls-release` head for the
+final pull request.
 
 - While it still runs the lint and test jobs, the list above applies to the
   checks it runs.
@@ -441,12 +440,13 @@ Not reported, because CI or generation covers it:
 
 - formatting the Prettier check covers
 - lockfile content (`package-lock.json`)
-- drift between `skills/` and its copies under `.agents/skills/` and
-  `.claude/skills/`
-- `skills-lock.json` changes
 
 Not reported, because the maintainer decided these do not apply to rebuild
 pull requests:
+
+- drift between `skills/` and its copies under `.agents/skills/` and
+  `.claude/skills/`, which rebuild children do not regenerate
+- `skills-lock.json` changes
 
 - the `skill-markdownlint` rules on RFC declarations, rule-section labels and
   openers
@@ -466,18 +466,21 @@ Reported, because nothing enforces them any longer. These are structural
 defects, judged as `CONTRIBUTING.md` requires for skill content:
 
 - a broken relative link or fragment in a file the pull request changes, or in
-  a file outside the frozen process set that the pull request breaks. A link
-  that a deletion breaks is reported when the reviewer finds it. No reviewer is
+  a file outside the frozen process set that the pull request breaks, other
+  than the links excluded above. A link that a deletion breaks elsewhere is
+  reported when the reviewer finds it. No reviewer is
   asked to scan the base for inbound links, so a scan not made is outside
   required scope.
 - a frontmatter defect in skill content, against `CONTRIBUTING.md`'s
   frontmatter requirements
 - a structural Markdown defect, such as an unclosed fence
 
-The fully-in-scope rows below apply to rebuild skill content as follows:
+The fully-in-scope rows below, and the guideline that keeps them reported,
+apply to rebuild skill content as follows:
 
 - Frontmatter and `user-invocable` are judged against `CONTRIBUTING.md`, not
-  against the host-extension rule below.
+  against the host-extension rule below, and are reported where they depart
+  from it.
 - A `description` that no longer matches its content stays reported.
 
 Two [Repository Severity Floors](#repository-severity-floors) rows stay **fully
