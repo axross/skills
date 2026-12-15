@@ -25,7 +25,7 @@ that procedure and
 [`docs/operations/agent-sessions.md`](./agent-sessions.md)
 for Amp orb provisioning and Claude Code/Codex session startup. The terms this repository
 uses, and the constraints it works under with the reasoning beside them, live
-in [`docs/`](../index.md), which is checked by the same suite.
+in [`docs/`](../index.md).
 
 | Area              | Tool                                                                                                                                           |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |

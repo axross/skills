@@ -12,9 +12,8 @@ on:
     paths-ignore:
       - "tools/evaluation/measurements/**"
   push:
-    # deliberately no paths-ignore here. once a measurement merges, the format
-    # check runs against the merged tree, so measurement data is exempt from
-    # blocking a pull request rather than from being checked.
+    # deliberately no paths-ignore here: every push to the default branch runs
+    # the format check against the merged tree.
     branches: [main] # ← the project's default branch
 
 # cancel superseded runs on PR refs only: on the default branch every push is a

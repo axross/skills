@@ -2,14 +2,14 @@
 
 # stop hook: before the task completes, run the Prettier format check whenever
 # a formatted file changed in this session. `PostToolUse`'s format.sh already
-# formats a file edited through `Edit`, `Write`, or `MultiEdit`; a file changed
-# another way (a Bash heredoc, `sed -i`, or a Codex session, where
-# format-on-edit isn't wired) still lands here unformatted. This hook never
-# repairs anything itself, by design rather than oversight: a fix applied here
-# can land in the working tree after the agent has already committed and
-# pushed, so the pushed commit would keep the violation while the hook reports
-# success. Failures here block completion and are reported back on stderr so
-# the agent addresses them before finishing.
+# formats a Markdown file edited through `Edit`, `Write`, or `MultiEdit`. JSON
+# and YAML edits, and files changed another way (a Bash heredoc, `sed -i`, or a
+# Codex session, where format-on-edit isn't wired), still land here
+# unformatted. This hook never repairs anything itself, by design rather than
+# oversight: a fix applied here can land in the working tree after the agent
+# has already committed and pushed, so the pushed commit would keep the
+# violation while the hook reports success. Failures here block completion and
+# are reported back on stderr so the agent addresses them before finishing.
 set -uo pipefail
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
