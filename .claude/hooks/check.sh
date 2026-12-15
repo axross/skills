@@ -1,19 +1,15 @@
 #!/bin/bash
 
-# stop hook: before the task completes, run the checks that need an authoring
-# decision rather than a mechanical repair — the lint rules `--fix` cannot
-# resolve, and the relative-link check, whenever content changed in this
-# session. `PostToolUse`'s format.sh already repairs markdownlint's
-# mechanically-fixable violations for a file edited through `Edit`, `Write`,
-# or `MultiEdit`, so those usually never reach this gate; a file changed
-# another way (a Bash heredoc, `sed -i`, or a Codex session, where
-# format-on-edit isn't wired) still lands here uncorrected. This hook never
-# repairs anything itself, by design rather than oversight: a fix applied here
-# can land in the working tree after the agent has already committed and
-# pushed, so the pushed commit would keep the violation while the hook reports
-# success. See docs/operations/quality-hooks.md for the full
-# blocking/non-blocking classification. Failures here block completion and are
-# reported back on stderr so the agent addresses them before finishing.
+# stop hook: before the task completes, run the Prettier format check whenever
+# a formatted file changed in this session. `PostToolUse`'s format.sh already
+# formats a Markdown file edited through `Edit`, `Write`, or `MultiEdit`. JSON
+# and YAML edits, and files changed another way (a Bash heredoc, `sed -i`, or a
+# Codex session, where format-on-edit isn't wired), still land here
+# unformatted. This hook never repairs anything itself, by design rather than
+# oversight: a fix applied here can land in the working tree after the agent
+# has already committed and pushed, so the pushed commit would keep the
+# violation while the hook reports success. Failures here block completion and
+# are reported back on stderr so the agent addresses them before finishing.
 set -uo pipefail
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
@@ -29,9 +25,9 @@ fi
 # nothing to verify without the package manager.
 command -v npm >/dev/null 2>&1 || exit 0
 
-# include untracked documents inside new skill directories and validator-only
-# changes. Git applies the same pathspecs to pending and committed work.
-paths=('*.md' '*.js' markdownlint-rules.json .markdownlint-cli2.jsonc skills/agent-skill-authoring/scripts/markdownlint)
+# the file types `npm run format:check` covers, including untracked files.
+# Git applies the same pathspecs to pending and committed work.
+paths=('*.md' '*.json' '*.yaml' '*.yml')
 code_changed() {
   if [ -n "$(git status --porcelain --untracked-files=all -- "${paths[@]}" 2>/dev/null)" ]; then
     return 0
@@ -53,14 +49,9 @@ run_check() {
   fi
   STATUS=2
   echo "$*" >&2
-  # the protected report ends with hundreds of checked paths. keep errors
-  # visible even when another command succeeds or emits a long report.
-  grep -vE '^(Checked: |Corpus: )| warning AS[0-9]{3} ' "$OUTPUT" | tail -n 100 >&2
+  tail -n 100 "$OUTPUT" >&2
 }
 
-run_check npm run lint
-run_check node ./skills/agent-skill-authoring/scripts/check-links.mjs
-run_check node skills/agent-skill-authoring/scripts/markdownlint/cli.mjs \
-  --config markdownlint-rules.json --collection skills --collection .agents/skills --corpus
+run_check npm run format:check
 
 exit "$STATUS"

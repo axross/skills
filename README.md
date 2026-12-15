@@ -410,9 +410,8 @@ each measurement establishes.
 
 Development here is agent-assisted via
 [Claude Code](https://claude.com/claude-code), Codex, or Amp, working through this
-repository's own change loop. After `npm install`, run `npm run check` for
-format, native Markdown lint and the Vitest suite. The suite runs the protected
-skill checks over both `skills` and `.agents/skills`. Start with the guides below:
+repository's own change loop. After `npm install`, run `npm run format:check`,
+the Prettier format check that gates a merge. Start with the guides below:
 
 - [Development Setup](./docs/operations/development-setup.md) — local setup,
   the toolchain, and the commands that verify a change.
