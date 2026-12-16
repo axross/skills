@@ -24,8 +24,9 @@ Before you count a success, find out whether the work your claim rests
 on actually executed.
 
 Be most wary when the change touches the check itself. A change that
-narrows what a gate inspects passes that gate by construction. Only
-seeing the gate still fail on a violation restores your trust.
+narrows what a gate inspects can pass that gate by construction. Trust
+it again once you have seen it still fail on a violation, or can name
+what it still inspects.
 
 A failure is evidence only for the cause you can show. A harness that
 cannot start fails just like the defect it was meant to catch.
@@ -33,16 +34,18 @@ cannot start fails just like the defect it was meant to catch.
 Ask where the expected result came from. One taken from the output it
 judges agrees with that output by construction. If the contract promises
 milliseconds and the new code returns seconds, an expectation rewritten
-to seconds passes and proves nothing. Take the expectation from the
-contract. Where no contract speaks, report the result as unjudged.
+to seconds passes and proves nothing. Accept an expectation only if it
+traces to the contract. Where no contract speaks, report what you saw
+and that no contract judged it.
 
 ## Did the fix do its job?
 
 A vanished symptom does not show a working fix. Reloading the page after
 every save does refresh a stale list, and it also discards the note
-someone was halfway through writing. Judge a correction by what it was
-for and by the behavior it had to keep. If nobody named that behavior,
-report it as unobserved.
+someone was halfway through writing. Ask whether any check you saw
+would also have passed a fix that discards that note. If nobody named
+the behavior the correction had to keep, report its survival as
+unobserved.
 
 ## What exactly did you observe?
 
