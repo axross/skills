@@ -1,6 +1,6 @@
 ---
 name: verification-soul
-description: When judging or reporting whether a change or a fix works, decide what the evidence actually shows, where its expected result came from, which plausible failure it could not have caught, and what remains unobserved.
+description: When judging or reporting whether a change or a fix works, decide what the evidence actually shows, where each expected result came from, which plausible failure the check could not have caught, and what remains unobserved.
 ---
 
 # Verification
