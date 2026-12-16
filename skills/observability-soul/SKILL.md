@@ -1,0 +1,89 @@
+---
+name: observability-soul
+description: When deciding what a running system records about an operation, a failure or a user outcome, choose the signal that answers the question, the context that tells causes apart, how an outcome is counted once, and what to capture ahead or leave out.
+---
+
+# Observability
+
+Record what answers a question someone will act on. A signal nobody reads
+still adds noise, volume and cost.
+
+## What question does it answer?
+
+Name the question and who acts on the answer. How far did this request
+get? Its trail shows that. How often does it fail? A measure that an
+alert watches. Should a person look? A report. Where did the time go
+across parts? A trace. Did people get what they came for? An outcome
+event.
+
+Decide before the incident what it will ask, because what was never
+captured cannot be rebuilt. Mark the start and end of a step that can
+stall. A start with no end shows where it stopped.
+
+Report what nobody expected. Invalid input and an ordinary “not found”
+are the system working, and reporting them teaches everyone to ignore
+the reports. Report them when they signal abuse or a defect.
+
+## What tells one cause from another?
+
+Keep the detail that would change the fix. Give each known failure a
+fixed reason. One generic error over every cause merges distinct
+defects, and the second goes unseen. A record identifier in what groups
+reports splits one defect into hundreds.
+
+Group and aggregate by a small, known set, such as a route template.
+One unbounded label turns a series into millions. Keep an occurrence’s
+identifier and context with that occurrence, or a concurrent one
+inherits them.
+
+A missing signal is not a zero. When capture failed or was partial, say
+so. A lower sample rate quiets a chart, and quiet reads as health when
+it is blindness. Write down why a rate was lowered, so a choice can be
+told from an accident.
+
+## Did it happen once?
+
+Count a meaningful outcome once, because a doubled count steers the
+decision it feeds. Name it from the user’s side, such as “order
+placed”, so it outlives a redesign of the button. Record it where
+success is known. A press or an automatically captured click is only an
+intention. Keep test traffic out, since nobody can separate it later.
+
+Give each outcome and each incident one source. An automatic capture
+beside a hand-written call, or a catch and a boundary both reporting,
+doubles the count. A retry or a replayed queue sends the same fact
+again, so derive its key from the fact. A fresh key per attempt makes
+each retry a second outcome.
+
+A missing completion does not say why a flow stopped. When the question
+is whether people gave up or the system failed them, record the outcome
+with its reason.
+
+## Who did it?
+
+Attach an identity only once a real one exists. A placeholder such as
+“anonymous” makes everyone one person, and a merged identity rarely
+comes apart. Prefer an internal identifier to an email, which changes.
+Clear it when someone signs out, or the next person’s activity lands on
+the last.
+
+## How much is enough?
+
+Collect only what the question warrants. A field or signal that answers
+nothing still adds noise, volume and cost. When the permitted scope is
+narrow, choose the smallest signal that still answers. A fixed
+identifier for one known failure can show how often it happens without
+the exception behind it. `trust-boundaries-soul` owns who may receive
+the data and whether it may leave.
+
+## Does the work still come first?
+
+The work is what the system is for, and a signal only watches it, so a
+signal never fails or stalls the work. Let the operation continue while
+a send is pending, and contain a failed send where it happens. A record
+the work itself requires, such as a mandated audit entry, is part of
+the work, not a signal about it.
+
+A signal’s name and definition are a contract with every chart and alert
+built on them. Change either and they go empty or shift without a
+sound, while released clients keep sending the old shape.
