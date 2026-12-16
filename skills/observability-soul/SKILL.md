@@ -1,6 +1,6 @@
 ---
 name: observability-soul
-description: When deciding what a running system records about an operation, a failure or a user outcome, choose the signal that answers the question, the context that tells causes apart, how an outcome is counted once, and what to capture ahead or leave out.
+description: When deciding what a running system records about an operation, a failure or a user outcome, choose the signal for the question it must answer, the context that tells causes apart, how an outcome is counted once and whom it belongs to, what to capture ahead or leave out, and why a signal never disturbs the work or quietly changes meaning.
 ---
 
 # Observability
@@ -16,13 +16,10 @@ alert watches. Should a person look? A report. Where did the time go
 across parts? A trace. Did people get what they came for? An outcome
 event.
 
-Decide before the incident what it will ask, because what was never
-captured cannot be rebuilt. Mark the start and end of a step that can
-stall. A start with no end shows where it stopped.
-
 Report what nobody expected. Invalid input and an ordinary “not found”
 are the system working, and reporting them teaches everyone to ignore
-the reports. Report them when they signal abuse or a defect.
+the reports. Count them, and report them only when they signal abuse or
+a defect.
 
 ## What tells one cause from another?
 
@@ -47,7 +44,7 @@ Count a meaningful outcome once, because a doubled count steers the
 decision it feeds. Name it from the user’s side, such as “order
 placed”, so it outlives a redesign of the button. Record it where
 success is known. A press or an automatically captured click is only an
-intention. Keep test traffic out, since nobody can separate it later.
+intention.
 
 Give each outcome and each incident one source. An automatic capture
 beside a hand-written call, or a catch and a boundary both reporting,
@@ -63,26 +60,32 @@ with its reason.
 
 Attach an identity only once a real one exists. A placeholder such as
 “anonymous” makes everyone one person, and a merged identity rarely
-comes apart. Prefer an internal identifier to an email, which changes.
-Clear it when someone signs out, or the next person’s activity lands on
-the last.
+comes apart. Clear it when the person changes, as at sign-out, or the
+next person’s activity lands on the last.
 
 ## How much is enough?
 
-Collect only what the question warrants. A field or signal that answers
-nothing still adds noise, volume and cost. When the permitted scope is
-narrow, choose the smallest signal that still answers. A fixed
-identifier for one known failure can show how often it happens without
-the exception behind it. `trust-boundaries-soul` owns who may receive
-the data and whether it may leave.
+Collect only what the question warrants. The limit is the question an
+incident will ask. What was never captured cannot be rebuilt, so a
+record nobody reads today may be the only trail when a rare job fails.
+Mark where a step that can stall starts and ends. A start with no end
+shows where it stopped.
+
+When the permitted scope is narrow, choose the smallest signal that
+still answers, because it decides as well at less cost. A fixed
+identifier for one known failure shows how often it happens without the
+exception behind it. `trust-boundaries-soul` owns who may receive the
+data and whether it may leave.
 
 ## Does the work still come first?
 
 The work is what the system is for, and a signal only watches it, so a
 signal never fails or stalls the work. Let the operation continue while
-a send is pending, and contain a failed send where it happens. A record
-the work itself requires, such as a mandated audit entry, is part of
-the work, not a signal about it.
+a send is pending, and contain a failed send. A record the work itself
+requires, such as a mandated audit entry, is part of the work, not a
+signal about it.
+
+## What if it changes later?
 
 A signal’s name and definition are a contract with every chart and alert
 built on them. Change either and they go empty or shift without a
