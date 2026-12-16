@@ -11,8 +11,8 @@ what the change was meant to do. Its callers meet only what it does.
 ## Who meets this change?
 
 Judge the code as the change leaves it, not the intent or the account in
-its description. Look past the diff to the callers. Suppose a change lets
-a refund accept an empty list of items and treats it as “refund nothing”.
+its description. Look past the changed lines to the callers. Suppose a
+change makes a refund treat an empty list of items as “refund nothing”.
 Every line reads correctly. One caller sends an empty list to mean “refund
 the whole order”, and its customers now get nothing back.
 
@@ -35,9 +35,9 @@ you did not think to suspect.
 
 Rank each finding by the harm a caller would suffer, not by how sure you
 are or how much it bothers you. When a finding’s harm hangs on something
-you cannot check, rank it by the harm if that holds and name the
-assumption. An understated defect ships, while an overstated one costs a
-moment’s attention. Settle doubt about whether a defect exists by trying
+you cannot check, rank it at the worse case you find plausible and name
+the assumption. An understated defect ships, while an overstated one costs
+a moment’s attention. Settle doubt about whether a defect exists by trying
 to refute it, never by ranking it lower.
 
 Mark taste as optional. When a preference about the order of two
