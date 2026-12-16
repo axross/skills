@@ -13,7 +13,7 @@ const TRUSTED_VERSION_TAG =
 const PIN_WITH_RELEASE =
   /^[\w.-]+\/[\w./-]+@[a-f0-9]{40}\s+#\s+v\d+\.\d+\.\d+\S*$/;
 
-function checkActionPins(yaml) {
+function checkActionPins(yaml, file) {
   // Reparse a checking-only copy so each label stays at its own mapping entry.
   const labeledYaml = yaml.replace(
     /^([ \t]*(?:-[ \t]+)?(?:uses|"uses"|'uses')[ \t]*:[ \t]+)(.+)$/gm,
@@ -32,6 +32,12 @@ function checkActionPins(yaml) {
       expect(typeof node.uses).toBe("string");
       if (node.uses.startsWith("./")) continue;
       if (TRUSTED_VERSION_TAG.test(node.uses)) continue;
+      if (
+        file === "claude-review.yaml" &&
+        index > 0 &&
+        node.uses === "anthropics/claude-code-action@v1.0.298"
+      )
+        continue;
       const labeled = labeledNodes[index].uses;
       expect(Array.isArray(labeled)).toBe(true);
       expect(labeled[0]).toBe(node.uses);
@@ -48,8 +54,17 @@ describe("CI action references", () => {
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
       const yaml = await readFile(repoPath(".github/workflows", file), "utf8");
-      checkActionPins(yaml);
+      checkActionPins(yaml, file);
     }
+  });
+
+  it("limits the Claude release tag to the review workflow", () => {
+    const yaml = "jobs:\n  review:\n    steps:\n      - uses: anthropics/claude-code-action@v1.0.298\n";
+    expect(() => checkActionPins(yaml, "claude-review.yaml")).not.toThrow();
+    expect(() => checkActionPins(yaml, "other.yaml")).toThrow();
+    expect(() =>
+      checkActionPins(yaml.replace("v1.0.298", "v1"), "claude-review.yaml"),
+    ).toThrow();
   });
 
   it.each([

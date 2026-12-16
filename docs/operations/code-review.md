@@ -15,7 +15,7 @@ controls, the read limits and the diagnosis of a missing review are in
 
 | Session host | Answers as                                                            | Runs from                                                               |
 | ------------ | --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Claude Code  | `github-actions[bot]` (expected during the posting-token trial)       | [`claude-review.yaml`](../../.github/workflows/claude-review.yaml) here |
+| Claude Code  | Claude GitHub App (expect `claude[bot]`, verify on the PR)            | [`claude-review.yaml`](../../.github/workflows/claude-review.yaml) here |
 | Codex        | `chatgpt-codex-connector[bot]`                                        | The Codex GitHub integration, configured outside this repository        |
 | Amp          | The review thread's permitted GitHub identity, with agent attribution | A separately qualified Amp thread                                       |
 
@@ -44,38 +44,26 @@ describes that operation. No hosted bot trigger is posted for this route.
 
 ## Run the Claude reviewer
 
-Comment `@claude review` on a pull request to run
-[`claude-review.yaml`](../../.github/workflows/claude-review.yaml). The target
-is that pull request, and the reviewer reads `REVIEW.md` as its
-highest-priority review policy. Completion consists of severity-tagged inline
-findings with `file:line` evidence and concrete fixes, plus one summary comment.
-The review never posts an approval or request-changes verdict; the posted
-review gates the loop's ready transition, and merge stays with the maintainer.
+Post `@claude review` in a dedicated comment on an open same-repository PR
+targeting `main`. The Action checks the requester's write access and
+[skips forks](./review-automation.md#diagnose-a-missing-review).
+The [workflow](../../.github/workflows/claude-review.yaml) matches the phrase
+anywhere in a new PR comment from an owner, member or collaborator.
+A new matching request supersedes a running review of that PR. Unrelated
+comments leave the run alone.
 
-The workflow answers repository owners, members, and collaborators only. An
-outside contributor's request is a no-op. The trigger uses phrase containment,
-so a comment carrying the phrase alongside other text still fires it — which is
-why the request is posted as a comment of its own.
+The [#1057 child route](./agent-skills.md#deviation--codex-hosted-rebuild-children-use-the-claude-review-route)
+still requires Claude on PRs into `souls` or `souls-release`. Those PRs cannot
+pass that gate until the maintainer resolves the mismatch. The
+[rebuild fallback](../../REVIEW.md#adopted-review-arrangements) remains
+exclusive to the final PR into `main` under its stated diff limit.
 
-Optional telemetry requires both the
-`CLAUDE_OTEL_EXPORTER_OTLP_ENDPOINT` repository variable and the
-`CLAUDE_OTEL_EXPORTER_OTLP_HEADERS` repository secret. If the endpoint is
-unset, the workflow disables telemetry. Scope the ingestion token to writing
-metrics and logs only, because the commands the reviewer may run inherit the
-job's environment, and the telemetry headers are in it.
-
-The workflow's job scopes, its fixed head reader and its strict tool list, its
-setup requirements, its advisory check and the diagnosis of a review that never
-arrives are in [Claude CI Reviewer Controls](./review-automation.md). A review
-that does not arrive starts at its
-[missing-review diagnosis](./review-automation.md#diagnose-a-missing-review).
-The check is not a required status and a pull request can edit it; see
-[what it establishes](./review-automation.md#check-the-review-workflow).
-The Claude App route previously posted as `claude[bot]`. With the repository's
-Actions token, expect `github-actions[bot]`, an account shared by workflows.
-Identify the Claude result by matching the request, PR head, workflow run and
-published summary or inline finding. Record the observed login and result
-links using the [qualification procedure](./review-automation.md#qualify-the-posting-token-after-merge).
+Use the [review runbook](./review-automation.md) to check access and
+[verify the result](./review-automation.md#diagnose-a-missing-review).
+Optional telemetry uses the `CLAUDE_OTEL_EXPORTER_OTLP_ENDPOINT` repository
+variable and `CLAUDE_OTEL_EXPORTER_OTLP_HEADERS` secret. Leave the endpoint
+unset to disable telemetry. Limit the ingestion token to metrics and logs
+writes because the job receives the headers.
 
 ## Run the Codex reviewer
 

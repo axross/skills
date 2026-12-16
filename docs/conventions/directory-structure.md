@@ -21,7 +21,7 @@ under `tools/evaluation/` is laid out.
 ├── .claude/skills/<name>        # installed: a symlink into .agents/skills/<name>/
 ├── .claude/agents/              # agent definitions — never a skill
 ├── docs/                        # this tree
-├── .github/scripts/             # the Claude CI review workflow's head reader, its guard and their tests
+├── .github/scripts/             # the Claude CI review workflow's advisory tests and YAML reader
 ├── tools/evaluation/            # the skill evaluation instrument
 │   ├── probe.mjs                # takes one measurement: a scenario's probe matrix, one condition and repetition per probe
 │   ├── evaluate.mjs             # judges a stored measurement's factors
@@ -56,16 +56,12 @@ in [Agent Skills](../operations/agent-skills.md).
 
 ## Where the Review Workflow's Scripts Live
 
-`.github/scripts/` holds what
-[`claude-review.yaml`](../../.github/workflows/claude-review.yaml) installs and
-checks: the head reader (`read-head.sh`), the guard
-(`check-review-workflow.mjs`) with its YAML reader, and under `tests/` the test
-that runs them. They sit beside the workflow rather than under a skill because
-they wire this repository's CI reviewer and ship with no skill, and outside
-`tests/` because that directory is the suite that gates a merge, which this
-check is not (see [Verification Gates](./verification-gates.md#the-review-workflow-check)).
-[Claude CI Reviewer Controls](../operations/review-automation.md) says how to
-run and change them.
+`.github/scripts/` holds the YAML reader and the
+[offline tests](../../.github/scripts/tests/test-claude-review.mjs) for
+[`claude-review.yaml`](../../.github/workflows/claude-review.yaml).
+They serve only this repository. They live outside the root `tests/` suite
+because the [workflow check](./verification-gates.md#the-review-workflow-check)
+is advisory.
 
 ## Both Installed Roots, and the Symlink Between Them
 

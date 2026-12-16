@@ -93,11 +93,10 @@ subscription. The maintainer’s merge of [PR #828](https://github.com/axross/sk
 for [issue #823](https://github.com/axross/skills/issues/823) added the other
 review routes and the scheduled fallback.
 
-For **this revision**, find the rollout PR linked as `Part of #773` from
-[issue #773](https://github.com/axross/skills/issues/773). Its diff supplies
-the built-in job token to the Claude review workflow and names that credential
-in this grant. The maintainer’s merge of that PR into `main` adopts the
-credential change for the Claude Code route.
+For **this revision**, find the PR closing
+[#1091](https://github.com/axross/skills/issues/1091). The maintainer’s merge
+of that PR into `main` adopts the Claude GitHub App credential and the
+[Claude CI exceptions](./docs/operations/agent-skills.md#index-of-active-entries).
 
 At intake, before relying on an effect, and on resume, read this section from
 the live default branch independently of the task checkout. Verify the
@@ -124,9 +123,10 @@ itself relies on its conversational authorization.
   integration to consume its allocated review usage and publish its activity,
   review, findings or no-findings comment. In Claude Code, post the dedicated
   marked trigger from Code Review Rules to run the existing Actions review job with
-  its configured Claude OAuth quota. The reviewer uses the repository’s Actions
-  job token (`GITHUB_TOKEN`) to read contents and post inline findings and its
-  summary with `pull-requests: write`. In Amp, start a fresh qualified review
+  its configured Claude OAuth quota. The reviewer may use the Claude GitHub
+  App token obtained via OpenID Connect to read review material and post only
+  review comments and inline findings on that PR. The App may have broader
+  permissions, including contents write. In Amp, start a fresh qualified review
   child thread for each round, using the configured Amp usage and its permitted
   GitHub identity to publish an attributed, non-gating review.
 - The authorized CI and review triggers may consume ordinary Actions minutes
@@ -169,7 +169,8 @@ This repository's post-push review route is an override of the
 stated per host:
 
 - **Claude Code:** In Claude Code sessions, use `@claude review` for post-push
-  review.
+  review on same-repository PRs targeting `main`. For other PRs the route is unavailable.
+  See [rebuild limits](./docs/operations/code-review.md#run-the-claude-reviewer).
 - **Codex:** In Codex sessions, use `@codex review` for post-push review.
 - **Amp:** In Amp sessions, start a fresh review child thread for post-push
   review.
