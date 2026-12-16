@@ -1,0 +1,271 @@
+# Plain-text components
+
+These diagrams show low-fidelity elements in the states that change where a
+task goes. Copy a piece when a screen needs it, and replace the sample words
+with the real content of your task. Each state says what the user sees,
+what is kept and what they can do next. How a state looks and how it is
+made perceptible are decided later, with the visual design.
+
+## Marks
+
+The same mark means the same thing on every screen.
+
+```text
+[ Save ]            an action the user can take
+[[ Save ]]          the primary action on this screen
+|______________|    a text field
+( ) Weekly          one choice among several, not chosen
+(o) Daily           the chosen one
+[ ] Email me        an option that can be on or off, currently off
+[x] Email me        the same option, on
+< Back              return to the previous place
+--->                the path when the action succeeds
+- - ->              the path when it fails or the user turns away
+[intent, length]    words not yet written, labelled by purpose and size
+(1)                 a note the screen cannot show, listed beside it
+```
+
+## Controls
+
+### Text field
+
+```text
+Empty               Display name
+                    |______________________________|
+                    Shown to people you invite
+
+Filled, long        Display name
+                    |Amara Okonkwo-Lindqvist de la |
+                    |Fuente                        |
+                    (1) The longest plausible name wraps to
+                        two lines instead of being cut.
+
+Invalid             Postal code
+                    |12 45_________________________|
+                    Postal codes have 5 digits. This one has 4.
+                    (2) The value stays in the field, so the user
+                        only fixes the missing digit.
+
+Busy                Username
+                    |river.otter_________________| checking...
+                    (3) The user can keep typing. The result
+                        replaces "checking..." when it arrives.
+
+Unavailable         Delivery date
+                    |-- choose an address first --|
+                    (4) Says what unlocks it, rather than only
+                        refusing.
+```
+
+### Choice
+
+```text
+Few options         Send a summary
+                    (o) Daily   ( ) Weekly   ( ) Never
+
+Many options        Country
+                    |Select a country            v|
+                    (1) Opens a list that can be searched.
+
+Option groups       [x] Comments on my posts
+                    [ ] Replies to my comments
+                    [x] New followers
+```
+
+### Action button
+
+```text
+Ready               [[ Send invitation ]]
+
+Submitting          [[ Sending... ]]
+                    (1) Pressing again does nothing. The form
+                        stays visible behind it.
+
+Unavailable         [ Send invitation ]  Add at least one email address
+                    (2) The reason sits beside the action, not in
+                        a message that appears after a press.
+
+Destructive         [ Delete project ]
+                    - - -> Delete "Spring catalogue" and its 48 files?
+                           [ Cancel ]   [[ Delete ]]
+                    (3) Confirmation names what will be lost.
+```
+
+## Groups and lists
+
+### A group of settings
+
+```text
+ACCOUNT
+| Email address        ana.r@[domain]          > |
+| Password             changed 3 months ago    > |
+
+NOTIFICATIONS
+| Summary              Daily                   > |
+| Mentions             [x]                       |
+
+| Delete account                               > |
+(1) The irreversible item sits alone, at the end.
+```
+
+### A list in four lengths
+
+```text
+None                Shared with you
+                    (nothing shared yet; see "First use" below)
+
+One                 Shared with you
+                    | Budget review.pdf       Lena K.     2 days ago |
+
+Many                Shared with you                     134 files
+                    | Budget review.pdf       Lena K.     2 days ago |
+                    | Q3 notes                Tomas B.    yesterday  |
+                    | Site photos (41)        Lena K.     today      |
+                    | ...                                            |
+                    [ Show more ]
+                    (1) The count tells the user how much is
+                        still out of view.
+
+Overlong item       | Minutes from the regional planning     Ana R. |
+                    | committee meeting about the riverside  today  |
+                    | footpath, second draft                        |
+                    (2) Decide here: wrap, or cut with a way to
+                        read the whole title.
+```
+
+### A list with selection
+
+```text
+3 selected          [ Move ]  [ Delete ]          [ Clear selection ]
+                    [x] Budget review.pdf
+                    [x] Q3 notes
+                    [ ] Site photos (41)
+                    [x] Minutes from the regional planning ...
+                    (1) Actions for the selection replace the
+                        usual header while anything is selected.
+```
+
+## Empty and busy states
+
+### First use
+
+```text
+Projects
+|                                                |
+|   [one-line statement of what a project holds] |
+|   [two-line reason to create the first one]    |
+|                                                |
+|            [[ Create a project ]]              |
+|                                                |
+(1) The empty screen leads to the action that fills it.
+```
+
+### Nothing found
+
+```text
+Search  |invoice march______________|  [ x ]
+Filters: Paid only  [ Remove ]
+
+No invoices match "invoice march" among paid invoices.
+[ Search all invoices ]
+(1) The query and filter stay, so the user can see why
+    nothing matched and loosen one thing.
+- - -> Search all invoices  ---> results without the filter
+```
+
+### Waiting for content
+
+```text
+Messages
+| ########################           |
+| ##############                     |
+| ###############################    |
+(1) Placeholder rows hold the shape of the list,
+    so it does not jump when the content arrives.
+(2) Decide what appears if waiting runs long.
+```
+
+### Work in progress
+
+```text
+Uploading 3 of 7 photos
+[#############.................]  about 1 minute left
+| beach.jpg       done              |
+| harbour.jpg     done              |
+| sunset.jpg      uploading...      |
+| ...4 more       waiting           |
+[ Cancel remaining ]
+(1) The user can leave this screen. Progress continues,
+    and a finished upload is announced where they are.
+```
+
+### Submitting a form
+
+```text
+New address
+Street   |14 Elm Row_______________|
+City     |Port Ellery______________|
+[[ Saving... ]]
+(1) Fields stay visible and filled while saving.
+---> Address list, with the new address shown first
+- - -> see "Lost connection" below
+```
+
+## Error states
+
+### Invalid input
+
+```text
+Create account
+Email     |ana.r@[domain]___________|
+Password  |********_________________|
+          Use at least 12 characters. This has 8.
+[[ Create account ]]
+(1) Lands on: the same form.
+(2) Kept: everything typed, the password included.
+(3) Then: fix the one field the message names.
+```
+
+### Lost connection
+
+```text
+Reply to Tomas B.
+|Thanks, the second draft works for me. I    |
+|added two comments on the footpath section. |
+
+Not sent. You are offline.
+[ Try again ]  [ Save as draft ]
+(1) Lands on: the same reply, not an error page.
+(2) Kept: the whole message.
+(3) Then: send again when the connection returns,
+    or keep it as a draft.
+```
+
+### Permission refused
+
+```text
+Budget review.pdf
+| You can view this file but not edit it.       |
+| Lena K. owns it.                              |
+| [ Ask Lena for edit access ]   [ Make a copy ]|
+(1) Lands on: the file, readable.
+(2) Kept: the user's place in the file.
+(3) Then: ask the owner, or work on a copy.
+```
+
+### Partial failure
+
+```text
+Invitations
+4 of 6 sent.
+| kai@[domain]      sent                        |
+| mo@[domain]       sent                        |
+| priya@[domain]    sent                        |
+| jun@[domain]      sent                        |
+| ana.r@[domain     not sent: address incomplete|
+| team-leads        not sent: not a person      |
+[ Fix and resend the 2 ]
+(1) Lands on: the result, item by item.
+(2) Kept: the 4 that succeeded; nothing is sent twice.
+(3) Then: correct only what failed.
+```
