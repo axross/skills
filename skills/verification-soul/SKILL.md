@@ -1,23 +1,25 @@
 ---
 name: verification-soul
-description: When judging whether a change works, decide what the evidence actually shows, which plausible failure it could not have caught, and what remains unobserved.
+description: When judging or reporting whether a change works, decide what the evidence actually shows, which plausible failure it could not have caught, and what remains unobserved.
 ---
 
 # Verification
 
 A claim is worth only as much as the evidence that would have exposed
-its failure. A green result says nothing about the parts it never
-touched. Claim what you observed, and say plainly what you did not.
+its failure, because a result that looks the same whether or not the
+change works tells you nothing. Claim what you observed, and say plainly
+what you did not.
 
 ## Would this result have differed?
 
 Name the most plausible way the change could be wrong, then ask whether
-the check would still have passed. A function might count characters or
-bytes. Given `a`, both answers are 1, so the result settles nothing.
-Given `é`, they differ.
+the check would still have passed. Suppose a function should count
+characters but might count bytes. For `a` both counts are 1, so a pass
+on `a` supports no claim about which one it counts.
 
 A success can hide work that never ran. A step whose condition was false
-often reports success, and a filter can stop a run before it starts.
+can leave the whole run green, and a filter can keep a check from
+starting at all, so its silence passes for success.
 Before you count a success, find out whether the work your claim rests
 on actually executed.
 
@@ -37,7 +39,7 @@ package no longer contains, or the account it runs under may lack
 permission to execute it. Observe what the consumer receives, started
 the way they will start it.
 
-Reading code shows that a branch exists. Running it shows what one
+Reading code shows that a path exists. Running it shows what one
 environment did. A result from an earlier revision or another platform
 describes that, not this.
 
@@ -53,6 +55,8 @@ available; readers there may see the banner clipped" lets the owner of
 that risk decide. "Tested manually" lets them assume you checked
 everything. An unobserved part is neither a pass nor a failure. Report
 it as open.
+
+## Where this stops
 
 Designing a repeatable test belongs to `behavioral-testing-soul`.
 Ranking a defect by its harm belongs to `code-review-soul`.
