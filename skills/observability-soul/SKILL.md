@@ -1,6 +1,6 @@
 ---
 name: observability-soul
-description: When deciding what a running system records about an operation, a failure or a user outcome, choose the signal for the question it must answer, the context that tells causes apart, how an outcome is counted once and whom it belongs to, what to capture ahead or leave out, and why a signal never disturbs the work or quietly changes meaning.
+description: When deciding what a running system records about an operation, a failure or a user outcome, choose the signal for the question it must answer, the context that tells causes apart, how an outcome is counted once and whom it belongs to, what to capture ahead or leave out, how to read a gap, and why a signal never disturbs the work or quietly changes meaning.
 ---
 
 # Observability
