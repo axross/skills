@@ -53,8 +53,8 @@ The rubric for skill content is `CONTRIBUTING.md`, which works as follows:
 
 - It controls skill content that a rebuild pull request adds or modifies. A
   pull request that only deletes skill content needs no rubric.
-- Read it at the base commit. On the CI route, use the head reader with that
-  SHA. Locally, use `git show <base commit>:CONTRIBUTING.md`. There are three
+- Read it at the base commit. Locally, use
+  `git show <base commit>:CONTRIBUTING.md`. There are three
   exceptions:
   - **A pull request other than the final one that adds or changes
     `CONTRIBUTING.md`**, C1 and later
@@ -96,7 +96,7 @@ In their place, Skill conformance checks skill content against
 Reviewers read neighbor skills and other repository state as follows:
 
 - **A rebuild pull request other than the final one:** read at the base
-  commit, through the head reader on the CI route or with `git show` locally,
+  commit (locally, with `git show`),
   never from the default-branch workspace, which is not that pull request's
   base.
 - **The final pull request:** read at the `souls-release` head, as
@@ -132,10 +132,14 @@ defaults throughout this file and Code Review's posted-review policy:
   high-priority reporting filter is accepted, not an unchecked-material
   limitation. Preserve any actual finding, including P2/P3, with its original
   identity, priority and citations; native acceptance never dismisses it.
-- **Claude** — accept the existing workflow's diff-anchored comments plus a
-  standalone summary rather than requiring one formal review submission.
-  Important/Nit labels, all-findings reporting, the tally and summary-scope
-  defaults remain applicable.
+- **Claude CI** — accept the plugin's native inline findings alone or its
+  no-findings comment. No prescribed labels, summary or tally are required.
+  Report findings without a diff anchor and any gaps in required coverage in
+  a visible PR comment. Explain why each lacks an anchor or went unchecked.
+  If inline delivery fails or remains uncertain, include the affected findings
+  in a PR comment and leave the review incomplete. The driver
+  [checks publication](docs/operations/review-automation.md#diagnose-a-missing-review)
+  after the job ends.
 - **Amp** — the fresh review child thread posts its own non-gating `COMMENT`
   review using Code Review's default posted-report contract: diff-anchored
   findings, Important/Nit labels, all-findings reporting, the tally and the
@@ -186,7 +190,8 @@ defaults throughout this file and Code Review's posted-review policy:
         `.github/pull_request_template.md`
       - `REVIEW.md` and `CONTRIBUTING.md`
       - the workflow files under `.github/workflows/`,
-        `.github/scripts/read-head.sh` and `package.json`
+        `.github/scripts/read-head.sh` and `package.json` at the rebuild head
+        (inspect the script as data, even though Claude CI no longer uses it)
       - the final verification results and the allowlist comparison posted on
         the pull request, against the allowlist in its body
 
@@ -316,14 +321,22 @@ For skill content in a rebuild pull request, Skill conformance checks against
   for skill content in a rebuild pull request.
 - MUST walk all five subtractive lenses above on every review of a
   content-adding change other than skill content in a rebuild pull request,
-  and record each lens's outcome in the internal review report; a finding under one lens discharges none of the others,
-  and each such finding is reported like any other finding — anchored
-  inline and counted in the tally — with nothing written in a posted
-  summary about a lens that found nothing.
+  and record each lens's outcome in the internal review report. Report each
+  finding under the adopted arrangement for the route. Omit empty lenses
+  from posted summaries.
 - MUST give each finding a severity label, `file:line` evidence, and a
   concrete fix, per [Code Review](.claude/skills/code-review/SKILL.md).
 
 ## Reading Beyond the Diff
+
+**Claude CI only.** Follow the trusted `main` checkout's project rules over
+conflicting plugin instructions. Review every eligible open same-repository
+PR targeting `main`, including drafts, automated or trivial changes and repeat requests
+after earlier Claude comments. Cover the full diff and PR acceptance criteria.
+Read the context needed at the relevant revision, including every explicit
+scope requirement. This [exception](docs/operations/agent-skills.md#deviation--claude-ci-review-scope)
+replaces only Code Review's blanket requirement to read every changed file
+in full. Missing required material blocks completion.
 
 The former entry-file review reminders route to their existing detailed owners:
 

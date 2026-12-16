@@ -252,6 +252,8 @@ Each entry's status and the index follow the
 ### Index of Active entries
 
 - [Deviation — Claude App token and the Actions token trial](#deviation--claude-app-token-and-the-actions-token-trial)
+- [Deviation — Claude CI review scope](#deviation--claude-ci-review-scope)
+- [Deviation — Claude Action release tag](#deviation--claude-action-release-tag)
 - [Deviation — Claude Code host mechanics restated in CLAUDE.md](#deviation--claude-code-host-mechanics-restated-in-claudemd)
 - [Deviation — Codex-hosted rebuild children use the Claude review route](#deviation--codex-hosted-rebuild-children-use-the-claude-review-route)
 - [Deviation — the orchestration session squash-merges rebuild pull requests](#deviation--the-orchestration-session-squash-merges-rebuild-pull-requests)
@@ -322,54 +324,42 @@ Each entry's status and the index follow the
 
 ### Deviation — Claude App token and the Actions token trial
 
-- **Rule.** Code Review requires CI reviewers to read code and write review
-  comments with no write access to repository contents.
-  [Running a Reviewer Safely in CI at 47a4e48](https://github.com/axross/skills/blob/47a4e48e8abd004f96ad333bfa06deee853c1104/skills/code-review/references/posted-review-policy.md#running-a-reviewer-safely-in-ci).
-- **Counterexample and scope.** The Claude App installation token used before
-  the trial can write repository contents,
-  pull requests and issues. Its grant is independent of the job permissions.
-  The exception covers only that workflow’s contents-write credential.
-- **Adoption evidence.** The maintainer merged the PRs resolving
-  [#770](https://github.com/axross/skills/issues/770) and
-  [#788](https://github.com/axross/skills/issues/788) to accept the App token
-  while tightening the reviewer’s tools and head-file access.
-- **Trial and template difference.** The rollout PR linked as `Part of #773`
-  changes this repository’s copy of the
-  [template workflow](https://github.com/axross/claude-loop-template/pull/92),
-  which requests an App installation token via OIDC. Our workflow supplies the
-  Actions job token as `github_token`, with only `contents: read` and
-  `pull-requests: write`. The trial tests whether both posting paths work
-  within those grants. The [standing grant](../../AGENTS.md#standing-grant-for-github-delivery)
-  identifies how to verify the maintainer’s adoption. The job token still reaches
-  the reviewer’s environment and the checkout’s Git configuration. For its
-  lifetime and remaining permissions, see the [review runbook](./review-automation.md).
-- **Evidence pending.** [#773](https://github.com/axross/skills/issues/773) was
-  closed as completed on 2026-12-07 (UTC) after the rollout merged. Evidence
-  recorded on #773 for
-  [the PR #777 review](https://github.com/axross/skills/issues/773#issuecomment-7424096216),
-  [the PR #778 review](https://github.com/axross/skills/issues/773#issuecomment-7424560685)
-  and [the PR #783 review](https://github.com/axross/skills/issues/773#issuecomment-7425489962)
-  confirmed the summary path as `github-actions[bot]`; none of those reviews
-  reported a finding on a diff line. Keep
-  [#1033](https://github.com/axross/skills/issues/1033) open until a pull
-  request resolves this entry, or records a blocker or an adopted App-token
-  fallback confirmed by a real review. Record the effective workflow and action
-  revisions, job permissions, request, PR head, run and result links there for
-  each eligible, authorized review of a same-repository PR on the merged route.
-  Verify the author on the
-  summary and on a genuine inline finding. A clean review leaves the inline
-  path pending. Resolve the exception after both paths and their authors are
-  confirmed on the merged route.
-- **Status and fallback.** Active pending qualification. If a failed operation
-  establishes a credential or scope blocker, record the failing step, its
-  non-sensitive evidence and the condition for reassessment on
-  [#1033](https://github.com/axross/skills/issues/1033). Recovery
-  requires maintainer adoption of the App-token fallback and confirmation from
-  a real review on that route. Keep the exception Active in that case.
-  Reassess if the action’s token handling, the workflow or the App’s grant
-  changes. The change that [#1037](https://github.com/axross/skills/issues/1037)
-  tracks pinned the action and narrowed the reviewer's tools, changed no
-  credential, token handling or job scope, and leaves the status unchanged.
+- **Rule.** Code Review › [Running a Reviewer Safely in CI](../../skills/code-review/references/posted-review-policy.md#running-a-reviewer-safely-in-ci)
+  at 94f93a49 excludes credentials with contents write access.
+- **Exception.** For Claude CI only, the Claude GitHub App can issue a token
+  with contents write access even when the Actions job has read-only access
+  to contents. The workflow uses the App for reviewer attribution and
+  publication. The [standing grant](../../AGENTS.md#standing-grant-for-github-delivery)
+  limits permitted writes to review output on the requested PR.
+- **Adoption and status.** Active only from the maintainer's merge into
+  `main` of the PR closing [#1091](https://github.com/axross/skills/issues/1091).
+  Reassess when App access or Action token handling changes. The Actions token
+  trial confirmed [summary posting](https://github.com/axross/skills/issues/773#issuecomment-7424096216)
+  but left inline posting unconfirmed. Track [live evidence](./review-automation.md#qualify-the-posting-token-after-merge)
+  separately from this exception.
+
+### Deviation — Claude CI review scope
+
+- **Rule.** Code Review › [Reading Surrounding Context](../../skills/code-review/references/scoping.md#reading-surrounding-context)
+  at 94f93a49 requires full changed files, even for a one-line correction in
+  a large reference.
+- **Exception.** Claude CI uses [targeted context](../../REVIEW.md#reading-beyond-the-diff)
+  so the synchronous review can spend its time on the full diff and required
+  checks. Explicit scope still applies. Other routes keep their reading rules.
+- **Adoption and status.** Active only from the maintainer's merge into
+  `main` of the PR closing [#1091](https://github.com/axross/skills/issues/1091).
+  Reassess if the review route or surrounding-context rule changes.
+
+### Deviation — Claude Action release tag
+
+- **Rule.** [CI Actions › Select a reference](./ci-actions.md#select-a-reference)
+  at 94f93a49 requires a full SHA for actions outside the trusted set.
+- **Exception.** Only steps in `claude-review.yaml` may use
+  `anthropics/claude-code-action@v1.0.298`. The exact release tag makes the
+  selected release visible without a separate SHA mapping. It can move.
+- **Adoption and status.** Active only from the maintainer's merge into
+  `main` of the PR closing [#1091](https://github.com/axross/skills/issues/1091).
+  Reassess on a release or publisher trust change.
 
 ### Deviation — Claude Code host mechanics restated in CLAUDE.md
 
@@ -426,7 +416,9 @@ Each entry's status and the index follow the
   into `souls`. The rule sends its post-push review to the Codex route.
 - **What this repository does instead:** Codex-hosted rebuild children request
   post-push review through the Claude review route, the one the review trigger
-  phrase starts, as Claude Code children do.
+  phrase starts, as Claude Code children do. The
+  [main-only workflow](./code-review.md#run-the-claude-reviewer) leaves this
+  gate unmet for both hosts.
 - **Why:** #1057 records the maintainer's choice of one review route for every
   rebuild child, Codex-hosted ones included, overriding the Codex route for
   that project only.

@@ -209,10 +209,7 @@ its own — a consuming project inherits the argument, not just the code.
 `link-freshness.yaml` MUST NOT gain a `pull_request` trigger, and MUST NOT have
 its token broadened beyond read-only. It dereferences every URL in the tree —
 triggered by a pull request, it would dereference URLs an outside contributor
-just wrote, which is the mirror of the web-tool denial in the deny list of the
-workflow that `@claude review` runs,
-[`claude-review.yaml`](../../.github/workflows/claude-review.yaml) (see also
-[Code Review](../operations/code-review.md)). Scheduled, it only ever probes
+just wrote. Scheduled, it only ever probes
 text already merged. `tests/repository/scheduled-audit-tools.test.mjs` holds
 all of that mechanically — the trigger shape, the read-only token, and its
 absence from every gate, npm script, and hook.
@@ -233,8 +230,8 @@ probes a live URL.
 
 ## The Review-Workflow Check
 
-`bash .github/scripts/tests/test-read-head.sh` guards the Claude CI reviewer's
-workflow and its head reader. It is none of the three kinds: it is not in
+`node --test .github/scripts/tests/test-claude-review.mjs` checks the Claude
+CI review workflow. It is none of the three kinds: it is not in
 `merge-checks.yaml`, so it blocks nothing; it is not in the four-place enforced
 set above, so no document enumerates it as a gate; its workflow,
 [`review-workflow-check.yaml`](../../.github/workflows/review-workflow-check.yaml),

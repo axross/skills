@@ -29,16 +29,12 @@ for each release. This repository does not require full SHAs for these actions:
 Trust is attached to these action repositories, not every repository under a
 similarly named account. Maintainers MUST assess a newly introduced action
 before adding it to the trusted set in the reference-policy test and this
-inventory. Other remote actions MUST use a full SHA with a release label unless
-that trust decision has been made. Local actions are outside this requirement.
+inventory. Other remote actions MUST use a full SHA with a release label
+except for the [Claude Action release tag](./agent-skills.md#deviation--claude-action-release-tag)
+in the review workflow. Local actions are outside this requirement.
 
 Tags remain mutable, even when the publisher is trusted. Use a full SHA when
 immutable selection is needed; a trusted tag does not claim the same guarantee.
-
-`anthropics/claude-code-action` is not in the trusted set. The review-workflow
-check also requires a full commit for it, as
-[Check the review workflow](./review-automation.md#check-the-review-workflow)
-says.
 
 ## Update a reference
 
@@ -65,8 +61,9 @@ trailing YAML comment on each SHA reference.
 Run the documented format, lint and aggregate checks in
 [Development Setup](./development-setup.md#commands). The reference-policy check is offline: it
 accepts major and exact version tags within each trusted action's selected
-major, or full SHAs with release labels. An approved major upgrade MUST update
-the test's accepted major alongside this inventory and the workflows.
+major, the Claude exception above or full SHAs with release labels. An
+approved major upgrade MUST update the test's accepted major alongside this
+inventory and the workflows.
 It checks actual job/step entries, including
 quoted keys and values, not unrelated environment keys. For SHA references it
 requires a block-style `uses` entry so each release comment stays at its own
@@ -88,10 +85,9 @@ plugins, and setup-node can fetch a Node distribution. Neither version tags nor
 SHA pins authenticate those downstream downloads.
 
 Checkout defaults to `github.token` and persisted Git credentials. The Claude
-review job disables checkout persistence and supplies its repository-scoped job
-token to the action for GitHub reads and PR comments. The model credential is
-separate. See [Claude CI Reviewer Controls](./review-automation.md#the-tool-list-and-the-reader)
-for token handling at the pinned commit. Artifact upload/download
+review job disables checkout persistence. See
+[Claude CI Reviewer Controls](./review-automation.md#requirements) for the
+App token and its separate permissions. Artifact upload/download
 use runner runtime credentials. Evaluation's `permissions: {}` jobs can
 produce artifacts consumed by write-enabled `land`.
 Pinning the transport action does not admit the payload. The concrete evaluation

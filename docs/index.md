@@ -56,8 +56,8 @@ Normative requirements follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.
 - **Run a review or update CI.** [Code Review](./operations/code-review.md)
   covers provider setup, review threads and report requirements. For the Claude
   reviewer, [Claude CI Reviewer Controls](./operations/review-automation.md)
-  covers its head reader, workflow check, read limits, diagnosis and remaining
-  risks. [CI Actions](./operations/ci-actions.md) covers action pins, trusted
+  covers App access, offline tests and how to verify review posts.
+  [CI Actions](./operations/ci-actions.md) covers action pins, trusted
   tags and verification of an update.
 
 For installation and the skill catalog, see the [repository README](../README.md).
