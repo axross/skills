@@ -2,9 +2,10 @@
 
 These diagrams show low-fidelity elements in the states that change where a
 task goes. Copy a piece when a screen needs it, and replace the sample words
-with the real content of your task. The error states say where the user
-lands, what is kept and what they can do next. How a state looks and how it
-is made perceptible are decided later, with the visual design.
+with the real content of your task. The error states and a user turning
+away say where the user lands, what is kept and what they can do next. How
+a state looks and how it is made perceptible are decided later, with the
+visual design.
 
 ## Marks
 
@@ -24,6 +25,10 @@ The same mark means the same thing on every screen.
 --->                the path when the action succeeds
 - - ->              the path when it fails or the user turns away
 [intent, length]    words not yet written, labeled by purpose and size
+|Choose...     v|   a field that opens a list
+| Summary     > |   a row that opens another place
+####......          progress, the filled part done
+Undecided: ...      a decision not yet made, written where it applies
 (1)                 a note the screen cannot show, listed beside it
 ```
 
@@ -99,7 +104,7 @@ Destructive         [ Delete project ]
 
 ```text
 ACCOUNT
-| Email address        ana.r@[domain]          > |
+| Email address        ana.r@example.org       > |
 | Password             changed 3 months ago    > |
 
 NOTIFICATIONS
@@ -131,7 +136,7 @@ Many                Shared with you                     134 files
 Overlong item       | Minutes from the regional planning     Ana R. |
                     | committee meeting about the riverside  today  |
                     | footpath, second draft                        |
-                    (2) Decide here: wrap, or cut with a way to
+                    (2) Undecided: wrap, or cut with a way to
                         read the whole title.
 ```
 
@@ -165,7 +170,7 @@ Projects
 ### Nothing found
 
 ```text
-Search  |invoice march______________|  [ x ]
+Search  |invoice march______________|  [ Clear ]
 Filters: Paid only  [ Remove ]
 
 No invoices match "invoice march" among paid invoices.
@@ -179,25 +184,25 @@ No invoices match "invoice march" among paid invoices.
 
 ```text
 Messages
-| [list loading]                     |
+| loading messages...                |
 < Back   [ New message ]
-(1) Decide what the user can still do while waiting:
-    here, go back or start a new message.
-(2) Decide what appears if waiting runs long.
+(1) While waiting, the user can still go back or
+    start a new message.
+(2) Undecided: what appears if waiting runs long.
 ```
 
 ### Work in progress
 
 ```text
 Uploading 3 of 7 photos
-[#############.................]  about 1 minute left
+#############.................  about 1 minute left
 | beach.jpg       done              |
-| harbor.jpg     done              |
+| harbor.jpg      done              |
 | sunset.jpg      uploading...      |
 | ...4 more       waiting           |
 [ Cancel remaining ]
-(1) The user can leave this screen. Progress continues,
-    and a finished upload is announced where they are.
+(1) The user can leave this screen and progress continues.
+    Undecided: where they learn that it finished.
 ```
 
 ### Submitting a form
@@ -218,7 +223,7 @@ City     |Port Ellery______________|
 
 ```text
 Create account
-Email     |ana.r@[domain]___________|
+Email     |ana.r@example.org________|
 Password  |********_________________|
           Use at least 12 characters. This has 8.
 [[ Create account ]]
@@ -259,14 +264,27 @@ Budget review.pdf
 ```text
 Invitations
 4 of 6 sent.
-| kai@[domain]      sent                        |
-| mo@[domain]       sent                        |
-| priya@[domain]    sent                        |
-| jun@[domain]      sent                        |
-| ana.r@[domain     not sent: address incomplete|
-| team-leads        not sent: not a person      |
+| kai@example.org     sent                         |
+| mo@example.org      sent                         |
+| priya@example.org   sent                         |
+| jun@example.org     sent                         |
+| ana.r@example       not sent: address incomplete |
+| team-leads          not sent: not a person       |
 [ Fix and resend the 2 ]
 (1) Lands on: the result, item by item.
 (2) Kept: the 4 that succeeded; nothing is sent twice.
 (3) Then: correct only what failed.
+```
+
+### Turning away midway
+
+```text
+New address
+Street   |14 Elm Row_______________|
+City     |_________________________|
+< Back
+- - -> Address list
+(1) Lands on: the place the user came from.
+(2) Kept: the half-filled street, offered again on return.
+(3) Then: come back and finish, or start over.
 ```

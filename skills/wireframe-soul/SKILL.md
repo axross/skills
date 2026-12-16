@@ -1,6 +1,6 @@
 ---
 name: wireframe-soul
-description: When sketching or reviewing a screen or flow, decide which open question the artifact must answer, how finished it should look for what is decided, where each action and failure leads, what real content does to it, how content is ranked as the frame narrows, and which structurally different alternatives to compare.
+description: When sketching or reviewing a screen or flow, decide which open question the artifact must answer, how finished it should look for what is decided, where each action and failure leads, what real content does to it, which content leads for the task and whether that ranking survives a narrower frame, and which structurally different alternatives to compare.
 ---
 
 # Wireframe
@@ -32,8 +32,8 @@ Make it rough but complete: every screen, state and branch the task needs,
 however crude the boxes. Keep one finish level throughout, because a single
 polished region absorbs the comments while unresolved ones pass unnoticed.
 Mark what you have not decided, including an expensive piece that tracing
-the flow exposes, such as "[refund rule undecided]". A blank reads as done
-or as forgotten, and an unnamed hard problem grows during the build.
+the flow exposes, such as "Undecided: who approves a refund". A blank reads
+as done or as forgotten, and an unnamed hard problem grows during the build.
 
 ## Where does each action lead?
 
@@ -44,8 +44,11 @@ Screens drawn one at a time look complete on their own and hide the dead
 end between them. Suppose an invitation form has a "Send" button that leads
 to a success message. Ask where it lands when one address is wrong, and
 you find nobody decided whether the other invitations go out, or whether
-the typed addresses survive. Draw only the region that changes when the
-rest of the screen stays.
+the typed addresses survive. When the rest of the screen stays the same,
+draw only the region that changes, so each branch stays cheap to draw.
+When you draw a failure or busy state, take it from the
+[plain-text components](assets/components.md). Each failure there says
+where the user lands, what is kept and what they can do next.
 
 ## What does real content do to it?
 
@@ -54,10 +57,8 @@ none, one and too many items. Tidy filler passes review, then real data
 breaks the approved layout. Where the words are unknown, label them by
 intent and length, such as "[two-line reason the upload failed]", so the
 space is sized for what will fill it. Keep the boxes rough and the words
-real. The [plain-text components](assets/components.md) draw controls and
-lists at these lengths, and each failure and busy state with where the user
-lands and what is kept. They give you vocabulary, not screens, so start
-from the task.
+real. The same components draw controls and lists at these lengths. They
+give you vocabulary, not screens, so start from the task.
 
 ## What matters most here?
 
@@ -65,16 +66,17 @@ Rank content by what the task needs before placing a box. Otherwise
 leftover space or the largest element decides emphasis, and the next step
 gets buried. A narrower frame tests the ranking. If the next step falls out
 of view or something minor now leads, the ranking was wrong. Keep the same
-destinations reachable as the frame narrows, and name the content that
-forces each change rather than a device, because content is what you can
-still reason about when the frame differs.
+destinations reachable as the frame narrows, because a place that vanishes
+with the width is a dead end. Name the content that forces each change
+rather than a device, because content is what you can still reason about
+when the frame differs.
 
 ## Which alternatives are worth comparing?
 
-Make alternatives that differ in structure, such as the order of steps or
-how the user moves between places. Rearranging one layout leaves every
-structural decision the same, so comparing the results settles nothing.
-Rough versions are cheap enough to make several. Give them one finish level
+Make alternatives that differ in structure, such as the order of steps,
+how the user moves between places or which content leads. Nudging the
+sizes, alignment or spacing of one arrangement leaves every structural
+decision the same, so comparing the results settles nothing. Give them one finish level
 and state what each gives up, so a polished favorite cannot win by looks.
 Combine their strongest parts, because the losing sketch often holds the
 best answer to one part of the task. Then hand the rough version to someone
