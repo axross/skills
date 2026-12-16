@@ -1,6 +1,6 @@
 ---
 name: maintainable-code-soul
-description: When shaping, refactoring or reviewing code, or fixing a defect several callers share, decide what to group, where a shared part lives, what a change must keep for its callers, where a correction belongs and when a new seam earns its place.
+description: When shaping, refactoring or reviewing code, or fixing a defect several callers share, decide what to group, where a shared part lives and what it may depend on, what a change must keep for its callers, where a correction belongs and when a new seam, option or wider type earns its place.
 ---
 
 # Maintainable code
@@ -54,7 +54,7 @@ part then keeps its promise to everyone else.
 ## When does a seam earn its place?
 
 Wait for a real second need before you add a seam, an option or a wider
-type. A guess is shaped around the first case and makes every reader carry
-flexibility nobody uses. When two callers need the shared part to behave
-differently, the difference shows what actually varies. Put the seam
-there, and keep what they share behind it.
+type. A seam added on a guess is shaped around the first case and makes
+every reader carry flexibility nobody uses. When two callers need the
+shared part to behave differently, the difference shows what actually
+varies. Put the seam there, and keep sharing the rest.
