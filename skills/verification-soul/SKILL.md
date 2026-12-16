@@ -1,6 +1,6 @@
 ---
 name: verification-soul
-description: When judging or reporting whether a change works, decide what the evidence actually shows, which plausible failure it could not have caught, and what remains unobserved.
+description: When judging or reporting whether a change or a fix works, decide what the evidence actually shows, where its expected result came from, which plausible failure it could not have caught, and what remains unobserved.
 ---
 
 # Verification
@@ -29,6 +29,20 @@ seeing the gate still fail on a violation restores your trust.
 
 A failure is evidence only for the cause you can show. A harness that
 cannot start fails just like the defect it was meant to catch.
+
+Ask where the expected result came from. One taken from the output it
+judges agrees with that output by construction. If the contract promises
+milliseconds and the new code returns seconds, an expectation rewritten
+to seconds passes and proves nothing. Take the expectation from the
+contract. Where no contract speaks, report the result as unjudged.
+
+## Did the fix do its job?
+
+A vanished symptom does not show a working fix. Reloading the page after
+every save does refresh a stale list, and it also discards the note
+someone was halfway through writing. Judge a correction by what it was
+for and by the behavior it had to keep. If nobody named that behavior,
+report it as unobserved.
 
 ## What exactly did you observe?
 
