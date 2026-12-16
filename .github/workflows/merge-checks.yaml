@@ -5,15 +5,9 @@ name: Merge Checks
 
 on:
   pull_request:
-    # a pull request whose changed files are all under these paths carries
-    # measurement data and no code, so this workflow does not start for it. see
-    # the note below the concurrency block for why, and for what checks that
-    # data gets instead.
-    paths-ignore:
-      - "tools/evaluation/measurements/**"
   push:
-    # deliberately no paths-ignore here: every push to the default branch runs
-    # the format check against the merged tree.
+    # every push to the default branch runs the format check against the merged
+    # tree.
     branches: [main] # ← the project's default branch
 
 # cancel superseded runs on PR refs only: on the default branch every push is a
@@ -25,11 +19,6 @@ concurrency:
 
 permissions:
   contents: read
-
-# ── why the measurement pull request is excluded, and why by path: see
-# docs/conventions/verification-gates.md. it is opened with GITHUB_TOKEN, so
-# any run this trigger starts is held for an approval nobody gives; the
-# exclusion makes that declared rather than an accident of platform behaviour.
 
 jobs:
   format-validation:

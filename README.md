@@ -391,27 +391,14 @@ safeguards, what an agent entry file carries, plus what to do when you want to
 change a skill you do not own. See
 [`SKILL.md`](./skills/agent-skill-management/SKILL.md).
 
-## How this library evaluates its skills
-
-A skill's usefulness has to be checked rather than assumed, and the checking
-cannot be done by reading it. This library measures the skill outcome, not only
-its textual properties: an evaluation scenario gives a model a real task inside
-a real project, once with the skill under test installed and once without, and
-checks the difference against declared, checkable expectations. That is the
-axis worth comparing libraries on — whether a skill's usefulness is _measured_
-or merely asserted.
-
-Use the [evaluation guides](./docs/evaluation/index.md) to dispatch a scenario,
-recover a rejected bundle, run a local probe, judge stored results or compare two
-treatments. [Skill Evaluation](./docs/specs/skill-evaluation.md) explains what
-each measurement establishes.
-
 ## Development
 
 Development here is agent-assisted via
 [Claude Code](https://claude.com/claude-code), Codex, or Amp, working through this
-repository's own change loop. After `npm install`, run `npm run format:check`,
-the Prettier format check that gates a merge. Start with the guides below:
+repository's own change loop. Install dependencies with `npm install`, or
+`npm ci` from the committed lockfile. `npm run format:check` is the Prettier
+format check that gates a merge, and `npm run format` applies the fixes it asks
+for. Start with the guides below:
 
 - [Development Setup](./docs/operations/development-setup.md) — local setup,
   the toolchain, and the commands that verify a change.
