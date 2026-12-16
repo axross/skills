@@ -21,11 +21,10 @@ first.
 
 Put each condition beside the claim it changes. Suppose a refund page says
 “refunds within 30 days” and a footnote elsewhere says sale items get 14.
-A reader who stops there refunds a sale item on day 20. Most readers never
-see a condition placed elsewhere. Detail that changes only a rare reader’s
-answer can sit behind a link. Say what the page leaves out, because
-readers take a silent gap for “not supported”, and put an uncertainty at
-the answer it limits.
+A reader who stops there refunds a sale item on day 20. Detail that
+cannot reverse anyone’s answer can sit behind a link. Say what the page
+leaves out, because readers take a silent gap for “not supported”. Put an
+uncertainty at the answer it limits.
 
 ## Where does a changing fact live?
 
@@ -45,9 +44,9 @@ stays correct as of its date. A wrong page not worth fixing misleads while
 it stays, so propose retiring it to its owner. A reader arriving by its
 old route still needs somewhere to land.
 
-Headings, terms and saved links are how readers come back, so use the
-reader’s words and one name for one thing. A reader who meets “tenant”
-and then “workspace” assumes they differ.
+A fact’s home includes the headings, terms and links readers use to come
+back to it, so use their words and one name for one thing. A reader who
+meets “tenant” and then “workspace” assumes they differ.
 
 ## Where this stops
 
