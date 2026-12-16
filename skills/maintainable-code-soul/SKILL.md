@@ -1,13 +1,12 @@
 ---
 name: maintainable-code-soul
-description: When shaping, refactoring or reviewing code structure, decide what to group, where a shared part lives, what a change must keep for its callers and when a new seam earns its place.
+description: When shaping, refactoring or reviewing code, or fixing a defect several callers share, decide what to group, where a shared part lives, what a change must keep for its callers, where a correction belongs and when a new seam earns its place.
 ---
 
 # Maintainable code
 
-Design for the next change. Each change starts by reading the code, then
-edits every place that shares its reason. Code stays cheap to change when
-each reason lives in one place and every promise to its callers holds.
+Design for the next change. Code stays cheap to change when each reason
+to change lives in one place and every promise to its callers holds.
 
 ## What changes together?
 
@@ -39,10 +38,11 @@ layer. Merging two similar paths can drop an order that one caller
 depended on.
 
 A wrapper that catches a failure and reports success breaks a promise its
-caller cannot see. The caller then goes on as if the work happened. Pass
-the failure on as the caller already expects it. Translate it only into a
-failure the caller's contract names, because the caller can handle only
-what it was promised.
+caller cannot see, unless the contract says the caller never sees that
+failure. Otherwise the caller goes on as if the work happened. Pass the
+failure on as the caller already expects it. Translate it only into a
+failure the contract names, because the caller can handle only what it was
+promised.
 
 When several consumers share a wrong result, trace it to the mechanism
 that produces it and correct it at its owner. A patch in each consumer
@@ -53,6 +53,8 @@ its promise to everyone else.
 ## When does a seam earn its place?
 
 Wait for a real second need before you add a seam, an option or a wider
-type. A guess shapes the seam around the first case and makes every reader
-pay for the indirection. A second need shows what actually varies between
-the two cases. Put the seam there, and keep what they share behind it.
+type. A guess is shaped around the first case and makes every reader carry
+flexibility nobody uses. A second caller that merely holds its input in
+another form converts it itself. When two callers need the shared part to
+behave differently, the difference shows what actually varies. Put the seam
+there, and keep what they share behind it.
