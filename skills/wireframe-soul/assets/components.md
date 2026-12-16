@@ -2,9 +2,9 @@
 
 These diagrams show low-fidelity elements in the states that change where a
 task goes. Copy a piece when a screen needs it, and replace the sample words
-with the real content of your task. Each state says what the user sees,
-what is kept and what they can do next. How a state looks and how it is
-made perceptible are decided later, with the visual design.
+with the real content of your task. The error states say where the user
+lands, what is kept and what they can do next. How a state looks and how it
+is made perceptible are decided later, with the visual design.
 
 ## Marks
 
@@ -13,7 +13,9 @@ The same mark means the same thing on every screen.
 ```text
 [ Save ]            an action the user can take
 [[ Save ]]          the primary action on this screen
+[- Save -]          an action that is not available yet
 |______________|    a text field
+|-- reason --|      a field that is not available yet, and why
 ( ) Weekly          one choice among several, not chosen
 (o) Daily           the chosen one
 [ ] Email me        an option that can be on or off, currently off
@@ -21,7 +23,7 @@ The same mark means the same thing on every screen.
 < Back              return to the previous place
 --->                the path when the action succeeds
 - - ->              the path when it fails or the user turns away
-[intent, length]    words not yet written, labelled by purpose and size
+[intent, length]    words not yet written, labeled by purpose and size
 (1)                 a note the screen cannot show, listed beside it
 ```
 
@@ -81,12 +83,12 @@ Submitting          [[ Sending... ]]
                     (1) Pressing again does nothing. The form
                         stays visible behind it.
 
-Unavailable         [ Send invitation ]  Add at least one email address
+Unavailable         [- Send invitation -]  Add at least one email address
                     (2) The reason sits beside the action, not in
                         a message that appears after a press.
 
 Destructive         [ Delete project ]
-                    - - -> Delete "Spring catalogue" and its 48 files?
+                    ---> Delete "Spring catalog" and its 48 files?
                            [ Cancel ]   [[ Delete ]]
                     (3) Confirmation names what will be lost.
 ```
@@ -170,18 +172,17 @@ No invoices match "invoice march" among paid invoices.
 [ Search all invoices ]
 (1) The query and filter stay, so the user can see why
     nothing matched and loosen one thing.
-- - -> Search all invoices  ---> results without the filter
+[ Search all invoices ] ---> results without the filter
 ```
 
 ### Waiting for content
 
 ```text
 Messages
-| ########################           |
-| ##############                     |
-| ###############################    |
-(1) Placeholder rows hold the shape of the list,
-    so it does not jump when the content arrives.
+| [list loading]                     |
+< Back   [ New message ]
+(1) Decide what the user can still do while waiting:
+    here, go back or start a new message.
 (2) Decide what appears if waiting runs long.
 ```
 
@@ -191,7 +192,7 @@ Messages
 Uploading 3 of 7 photos
 [#############.................]  about 1 minute left
 | beach.jpg       done              |
-| harbour.jpg     done              |
+| harbor.jpg     done              |
 | sunset.jpg      uploading...      |
 | ...4 more       waiting           |
 [ Cancel remaining ]
