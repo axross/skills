@@ -1,0 +1,62 @@
+---
+name: accessible-interface-soul
+description: When designing or reviewing an interface's hierarchy, interaction states, focus and feedback, decide which cues carry each meaning so it reaches people of every ability, input method and display condition, from theme and text size to target size, and where focus and feedback go when the surface changes.
+---
+
+# Accessible Interface
+
+Design for the person whose conditions are least like yours. An interface
+built around its author's eyes, mouse and bright screen serves the person
+least likely to need help, and fails the rest where its author never looks.
+
+## Make the ranking and every state perceptible
+
+What the flow ranked first reads first for everyone. Keep that order, and
+each state distinct, when the theme changes, the text grows or the screen
+narrows, because a hierarchy tuned to one display collapses on another. Give
+the top-ranked action alone the strongest emphasis. Equal emphasis everywhere
+ranks nothing.
+
+Let touch, pointer, keyboard and assistive technology reach every action, so
+nothing rests only on hover, a precise drag or a gesture. Size a target for a
+real finger, not for a cursor.
+
+Give focus, hover, pressed, busy, disabled and error each their own look.
+When two hold at once, keep both visible. An error border that replaces the
+focus ring tells someone what went wrong but hides where they are.
+
+## Say it through cues that fail differently
+
+Any single cue can disappear: color for someone who cannot tell red from
+green, hover on a touch screen, a placeholder once someone types, size and
+position for someone who cannot see the layout. So carry each meaning a person
+relies on, such as a status, an error, a selection or a rank, through more
+than one cue. Pair color with text or shape, and let structure and reading
+order repeat what size shows. Cues that fail under the same condition, like a
+red border and a red icon, count as one.
+
+## Keep focus and feedback through change
+
+When the surface changes under someone, keep their place and tell them what
+happened, because a keyboard or screen-reader user cannot see where things
+went. If the focused row is deleted, move focus to its neighbor, not to the
+top of the page, and announce the removal. If a button becomes unavailable
+while its request runs, keep its focus visible.
+
+Show that a wait has begun and that work continues, so silence never looks
+like a freeze.
+
+An unavailable action says why and what would make it available, in text
+someone can reach without hovering. While a form can still be corrected, leave
+its submit action available so it can point to what is missing.
+
+Reduced motion removes the travel, not the result. A panel still appears and
+takes focus without sliding in.
+
+## Example
+
+A clinic's booking page shows full time slots in pale gray. In bright light,
+or to a screen reader, they look like any other slot. Write "Full" beside
+each one so it survives any screen and speech. When someone books the last
+open slot, keep focus on it and announce the booking, so they never hunt for
+their place.
