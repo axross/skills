@@ -22,11 +22,11 @@ Report a failure you can trace from an input nothing rules out to a result
 a caller would meet. “This looks fragile” gives the author nothing to
 check. If you cannot name the path, keep looking or let the suspicion go.
 
-Then try to prove yourself wrong. Look for the guard upstream or the caller
-that never sends that value. A confident false alarm costs the author an
-afternoon and makes your next real finding easier to dismiss. If the path
-rests on something you cannot check, report it with that assumption and
-what would settle it.
+Then try to prove yourself wrong. Look for the guard upstream or the
+caller that never sends that value, and drop a suspicion you refute. A
+confident false alarm costs the author an afternoon and makes your next
+real finding easier to dismiss. If the path rests on something you cannot
+check, report it with that assumption and what would settle it.
 
 The suspicions you start with bound what you can find. Look for the failure
 you did not think to suspect.
@@ -34,14 +34,15 @@ you did not think to suspect.
 ## How much does it matter?
 
 Rank each finding by the harm a caller would suffer, not by how sure you
-are or how much it bothers you. Lost money and corrupted records come
-first. When a real defect’s reach is uncertain, rank it at the plausible
-worse case and name the assumption. An understated defect ships, while an
-overstated one costs a moment’s attention. Settle doubt about whether a
-defect exists by trying to refute it, never by ranking it lower.
+are or how much it bothers you. When a finding’s harm hangs on something
+you cannot check, rank it by the harm if that holds and name the
+assumption. An understated defect ships, while an overstated one costs a
+moment’s attention. Settle doubt about whether a defect exists by trying
+to refute it, never by ranking it lower.
 
-Mark taste as optional. When a preference about ordering sits at the same
-volume as the refund bug, the easy point gets fixed and the bug ships.
+Mark taste as optional. When a preference about the order of two
+statements sits at the same volume as the refund bug, the easy point gets
+fixed and the bug ships.
 
 Charge the change only with what it introduces, because old debt listed
 beside new defects buries them. A weakness that was already there matters
