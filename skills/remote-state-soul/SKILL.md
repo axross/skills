@@ -6,8 +6,7 @@ description: When a program keeps a local copy of a fact another system owns, de
 # Remote state
 
 A local copy of a remote fact is a view of something another system owns. It
-ages while nobody touches it, it answers one audience, and only the owner
-can settle it.
+ages untouched, it answers one audience, and only the owner can settle it.
 
 ## Is it remote?
 
@@ -21,11 +20,11 @@ is local state, and `declarative-ui-soul` owns where view state lives.
 
 Put every input that changes the answer into its identity, including each
 dimension of the audience that varies on its own. Leave one out and the
-second asker gets the first one's answer. An input another input
-settles adds nothing. Convert inputs without losing a distinction the read
-uses, so different reads never share an entry and equal ones still match.
-Wait for a missing input rather than store a placeholder, because that entry
-is later served to a real asker.
+second asker gets the first one's answer. An input another input settles
+adds nothing. Convert inputs without losing a distinction the read uses, so
+different reads never share an entry and equal ones still match. Wait for a
+missing input rather than store a placeholder, because that entry is later
+served to a real asker.
 
 Leave out what the answer does not depend on, such as a rotating credential.
 It splits one answer into many entries, and each renewal strands the old
@@ -39,12 +38,12 @@ them, or keeps each audience apart by identity. Pass the viewer's values in
 as inputs, so they enter identity. Otherwise a shared process, a shared
 cache, a copy kept across sessions, or a seed taken from another audience's
 entry serves one person's answer to the next. `trust-boundaries-soul`
-decides whether the viewer may see it at all.
+decides whether the viewer may see it.
 
 When a session ends, remove its copies. A copy marked stale or left to
-expire outlives the session that was allowed to read it, and its refresh runs
-without the credentials that fetched it. Shape identity so one audience's
-copies can be removed together.
+expire outlives the session that was allowed to read it, and its refresh
+runs without the credentials that fetched it. Shape identity so one removal
+reaches all of an audience's copies, since a missed one stays readable.
 
 ## How old may it be?
 
@@ -56,10 +55,10 @@ runs, because anything that can change must stay refreshable.
 
 ## What did the write change?
 
-A write makes other views of the same fact stale. Name them and refresh them
-once the write settles, at the narrowest reach that covers them all. A
-missed view keeps serving the old answer, and a blanket refresh spends work
-on unchanged facts. The refresh and any undo belong to the write, not to the
+A write makes other views of the same fact stale. Name and refresh them once
+the write settles, at the narrowest reach that covers them all. A missed
+view keeps serving the old answer, and a blanket refresh spends work on
+unchanged facts. The refresh and any undo belong to the write, not to the
 screen that started it, because that screen may be gone when the reply
 arrives. Prefer reading the answer back over writing the reply in, because
 the owner may fill in what the reply omits.
@@ -76,6 +75,6 @@ the write may have applied. `responsible-delivery-soul` decides whether to
 send it again. When a failure must not be missed, as with a payment, show
 the real wait instead.
 
-Replies arrive out of order. A read that left before your change can land
-after it and erase it, so stop or discard it. Apply writes to one fact in
-order, because two edits applied in reverse leave the wrong result.
+Replies arrive out of order. A read that left before a change can land after
+it and erase it, so stop or discard it. Apply writes to one fact in order,
+because two edits reversed leave the wrong result.
