@@ -59,9 +59,9 @@ none, one and too many items. Tidy filler passes review, then real data
 breaks the approved layout. Where the words are unknown, label them by
 intent and length, such as "[two-line reason the upload failed]", so the
 space is sized for what will fill it. Keep the boxes rough and the words
-real. The same components draw lists at these lengths. Build each screen
-from its task rather than from the plain-text components, because a catalog
-of parts tends to press every screen into the same shape.
+real. The [plain-text components](assets/components.md) draw lists at these
+lengths. Build each screen from its task rather than from those components,
+because a catalog of parts tends to press every screen into the same shape.
 
 ## What matters most here?
 
