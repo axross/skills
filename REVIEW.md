@@ -49,6 +49,10 @@ elsewhere still applies to them unless a rebuild paragraph says otherwise.
   request exists, as for a plan or pre-push reviewer, it is the tip of the
   target branch (`origin/souls` or `origin/souls-release`).
 
+`v2` and `v2-release` are the new names of `souls` and `souls-release`. Whatever
+this file says about a `souls` branch also applies to its `v2` counterpart,
+`v2-<slug>` branches included.
+
 The rubric for skill content is `CONTRIBUTING.md`, which works as follows:
 
 - It controls skill content that a rebuild pull request adds or modifies. A
@@ -334,8 +338,8 @@ For skill content in a rebuild pull request, Skill conformance checks against
 
 **Claude CI only.** Follow the trusted `main` checkout's project rules over
 conflicting plugin instructions. Review every eligible open same-repository
-PR targeting `main`, `souls` or `souls-release`, including drafts, automated or
-trivial changes and repeat requests after earlier Claude comments. Cover the full diff and PR acceptance criteria.
+PR targeting `main`, `souls`, `souls-release`, `v2` or `v2-release`, including
+drafts, automated or trivial changes and repeat requests after earlier Claude comments. Cover the full diff and PR acceptance criteria.
 Read the context needed at the relevant revision, including every explicit
 scope requirement. This [exception](docs/operations/agent-skills.md#deviation--claude-ci-review-scope)
 replaces only Code Review's blanket requirement to read every changed file

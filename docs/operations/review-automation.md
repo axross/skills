@@ -40,15 +40,15 @@ separately from the commit checked out for project instructions.
 The job checks out `main` without persisting checkout credentials. It verifies
 that the review entry files exist and looks up the PR through GitHub's public
 API. The open PR must match the requested number and repository. Its base
-branch must be `main`, `souls` or `souls-release`, and the commit the PR
-records for it must equal the expected one:
+branch must be `main`, `souls`, `souls-release`, `v2` or `v2-release`, and the
+commit the PR records for it must equal the expected one:
 
-| Base branch              | Expected base commit                 | Base files for the reviewer                                  |
-| ------------------------ | ------------------------------------ | ------------------------------------------------------------ |
-| `main`                   | the checked-out `main` commit        | the workspace                                                |
-| `souls`, `souls-release` | the branch's tip, fetched by the job | `/tmp/pr-base`, outside the workspace, with `base-paths.txt` |
+| Base branch                                  | Expected base commit                 | Base files for the reviewer                                  |
+| -------------------------------------------- | ------------------------------------ | ------------------------------------------------------------ |
+| `main`                                       | the checked-out `main` commit        | the workspace                                                |
+| `souls`, `souls-release`, `v2`, `v2-release` | the branch's tip, fetched by the job | `/tmp/pr-base`, outside the workspace, with `base-paths.txt` |
 
-For the two integration branches the job fetches only the branch's objects
+For the four integration branches the job fetches only the branch's objects
 and exports `CONTRIBUTING.md`, `skills/` and `.github/workflows/` at the base
 commit into `/tmp/pr-base`. `base-paths.txt` there lists every path at that
 commit, so the reviewer can check that a link target exists. The branch's
@@ -73,7 +73,7 @@ the result.
 
 The official Anthropic marketplace plugin `code-review@claude-code-plugins`
 runs synchronously with `--comment`. For a PR into `main`, local reads show the
-base. For a PR into `souls` or `souls-release`, the base files are the exported
+base. For a PR into an integration branch, the base files are the exported
 directory above and the workspace is not the base.
 The shell allowlist covers PR metadata, the diff and review comments only.
 Use the diff and base to inspect the reviewed revision where possible.

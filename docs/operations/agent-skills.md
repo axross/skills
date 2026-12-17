@@ -424,8 +424,8 @@ Each entry's status and the index follow the
   rebuild child, Codex-hosted ones included, overriding the Codex route for
   that project only.
 - **Scope:** post-push review requests on rebuild pull requests whose base is
-  `souls` or `souls-release`, up to four rounds per pull request. Every other
-  Codex session keeps the Codex route.
+  `souls` or `souls-release`, or their new names `v2` and `v2-release`, up to
+  four rounds per pull request. Every other Codex session keeps the Codex route.
 - **Adoption evidence:** the maintainer's decision recorded in #1057's approved
   plan (provenance), confirmed by the maintainer's merge of the pull request
   resolving #1058.
@@ -440,7 +440,7 @@ Each entry's status and the index follow the
   out `souls` would load that branch's stale instruction files, while the
   reviewer must follow the instructions on `main`.
 - **What this repository does instead:** the job keeps `main` checked out for
-  instructions. For a base of `souls` or `souls-release` it exports
+  instructions. For a base of `souls`, `souls-release`, `v2` or `v2-release` it exports
   `CONTRIBUTING.md`, `skills/`, `.github/workflows/` and a list of every path
   at the verified base commit to a directory outside the workspace. The
   [reviewer reads them as data](./review-automation.md#verify-the-trusted-checkout).
@@ -450,8 +450,8 @@ Each entry's status and the index follow the
   revision sits where the host loads instructions, and still gives the
   reviewer the standard and neighbor skills that
   [REVIEW.md](../../REVIEW.md#soul-skill-rebuild-pull-requests) names.
-- **Scope:** Claude CI reviews of same-repository pull requests into `souls` or
-  `souls-release`. A pull request into `main` keeps the checked-out base.
+- **Scope:** Claude CI reviews of same-repository pull requests into `souls`,
+  `souls-release`, `v2` or `v2-release`. A pull request into `main` keeps the checked-out base.
 - **Adoption evidence:** the maintainer's merge into `main` of the pull request
   closing [#1106](https://github.com/axross/skills/issues/1106).
 - **Reassess when:** the rebuild ends or the rule changes.
