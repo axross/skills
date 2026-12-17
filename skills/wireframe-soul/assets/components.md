@@ -89,7 +89,7 @@ Submitting          [[ Sending... ]]
                     (1) The form stays visible and filled while it
                         sends.
 
-Unavailable         [- Send invitation -]  Add at least one email address
+Unavailable         [- Join the call -]  Opens 10 minutes before the start
 
 Destructive         [ Delete project ]
                     ---> Delete "Spring catalog" and its 48 files?
