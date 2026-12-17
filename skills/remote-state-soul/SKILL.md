@@ -11,17 +11,17 @@ can settle it.
 
 ## Is it remote?
 
-A fact another system owns and can change is remote, even when stored on the
-device. Keep one local copy of each answer and send changes to the owner,
+A fact another system owns and can change is remote, even when stored
+locally. Keep one local copy of each answer and send changes to the owner,
 because the owner changes the fact without telling any copy, so copies age
 apart and nothing says which is newest. A fact only the app reads and writes
-is local state, and `declarative-ui-soul` owns where it lives.
+is local state, and `declarative-ui-soul` owns where view state lives.
 
 ## What identifies the answer?
 
 Put every input that changes the answer into its identity, including each
 dimension of the audience that varies on its own. Leave one out and the
-second asker gets the first one's answer. An input another input already
+second asker gets the first one's answer. An input another input
 settles adds nothing. Convert inputs without losing a distinction the read
 uses, so different reads never share an entry and equal ones still match.
 Wait for a missing input rather than store a placeholder, because that entry
@@ -42,7 +42,7 @@ entry serves one person's answer to the next. `trust-boundaries-soul`
 decides whether the viewer may see it at all.
 
 When a session ends, remove its copies. A copy marked stale or left to
-expire is still found by the next audience's reads, and its refresh runs
+expire outlives the session that was allowed to read it, and its refresh runs
 without the credentials that fetched it. Shape identity so one audience's
 copies can be removed together.
 
