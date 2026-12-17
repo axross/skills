@@ -2,7 +2,11 @@
 
 A soul skill does not prescribe procedures or rules. It organizes the principles, ways of thinking and beliefs an agent needs to work out the right procedures and rules itself, and it includes the minimum facts it needs.
 
-Use this reference when you write or review a soul skill. The [charter](#charter)
+Use this reference when you write or review a soul skill. It assumes you
+know Markdown and YAML. Installation and delivery procedures are outside
+its scope.
+
+The [charter](#charter)
 sets the standard for content. The [Phase 2 catalog](#phase-2-catalog) defines
 each perspective. The [migration record](#migration-record) traces each
 original source to its destination.
