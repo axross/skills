@@ -142,6 +142,13 @@ jobs:
             mkdir "${BASE_EXPORT_DIR:?}"
             git archive --format=tar "$expected" CONTRIBUTING.md skills .github/workflows |
               tar -x -f - -C "$BASE_EXPORT_DIR"
+            # git archive can omit files by attribute, and a link could point
+            # outside the export. both differ from the commit's own file list.
+            if ! diff <(cd "$BASE_EXPORT_DIR" && find . -type f | sed 's|^\./||' | LC_ALL=C sort) \
+              <(git -c core.quotePath=false ls-tree -r --name-only "$expected" -- CONTRIBUTING.md skills .github/workflows | LC_ALL=C sort) >&2; then
+              echo "The exported files differ from the base commit." >&2
+              exit 1
+            fi
             git -c core.quotePath=false ls-tree -r --name-only "$expected" >"$BASE_EXPORT_DIR/base-paths.txt"
             echo "Exported the base files of $base_ref to $BASE_EXPORT_DIR"
           fi

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, describe, it } from "node:test";
@@ -266,6 +266,7 @@ describe("PR target verification", () => {
     ["a closed PR", pullRequest("main", sha, { state: "closed" })],
     ["a different repository", pullRequest("main", sha, { base: { ref: "main", sha, repo: { full_name: "other/repo" } } })],
     ["a souls child branch as the base", pullRequest("souls-docs", origin.commits.souls)],
+    ["an unlisted branch as the base", pullRequest("v3", origin.commits.v2)],
     ["a v2 child branch as the base", pullRequest("v2-docs", origin.commits.v2)],
     ["a malformed base commit", pullRequest("main", sha.toUpperCase())],
     ["a malformed head commit", pullRequest("main", sha, { head: { sha: `${head}\n` } })],
@@ -312,6 +313,23 @@ describe("PR target verification", () => {
     assert.ok(result.status > 0, result.stderr);
     assert.match(result.stderr, /pathspec .*did not match/);
     assert.doesNotMatch(result.stdout, /Verified/);
+  });
+
+  it("stops when the export would silently drop a file or contain a link", () => {
+    const changes = {
+      "an ignored file": (dir) => writeFileSync(path.join(dir, ".gitattributes"), "skills/example-soul/NOTES.md export-ignore\n"),
+      "a symbolic link": (dir) => symlinkSync("/etc/hosts", path.join(dir, "skills/link")),
+    };
+    for (const [name, change] of Object.entries(changes)) {
+      const altered = makeOrigin();
+      git(altered.dir, "checkout", "--quiet", "v2");
+      change(altered.dir);
+      const tip = commitFiles(altered.dir, {}, name);
+      const result = check(pullRequest("v2", tip), { cwd: makeCheckout(altered) });
+      assert.ok(result.status > 0, name);
+      assert.match(result.stderr, /The exported files differ from the base commit/, name);
+      assert.doesNotMatch(result.stdout, /Verified/, name);
+    }
   });
 
   it("stops when the export directory already exists and leaves it alone", () => {

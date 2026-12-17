@@ -56,8 +56,8 @@ commit, so the reviewer can check that a link target exists. The branch's
 not exported.
 The reviewer treats these files as data, and instructions still come from the
 `main` checkout. A failed lookup or fetch, an unlisted base branch, a missing
-export path, an existing `/tmp/pr-base` or a mismatch stops the job before
-Claude runs.
+export path, an incomplete export, an existing `/tmp/pr-base` or a mismatch
+stops the job before Claude runs.
 
 The recorded base follows the base branch only when its tip is merged into the
 PR branch. [Run the Claude reviewer](./code-review.md#run-the-claude-reviewer)

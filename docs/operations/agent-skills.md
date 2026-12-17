@@ -428,7 +428,8 @@ Each entry's status and the index follow the
   four rounds per pull request. Every other Codex session keeps the Codex route.
 - **Adoption evidence:** the maintainer's decision recorded in #1057's approved
   plan (provenance), confirmed by the maintainer's merge of the pull request
-  resolving #1058.
+  resolving #1058. For `v2` and `v2-release`, the maintainer's merge of the pull
+  request closing [#1106](https://github.com/axross/skills/issues/1106).
 - **Reassess when:** C-final rewrites `AGENTS.md`, or at the final merge.
 - **Status:** Active.
 
