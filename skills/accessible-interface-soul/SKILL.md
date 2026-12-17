@@ -22,9 +22,9 @@ state, so nothing rests only on hover, a precise drag or a gesture. Size a
 target for a real finger, which is blunter than a cursor.
 
 Give focus, hover, pressed, busy, disabled and error each their own look, so
-people can tell which one they are in.
-When two hold at once, keep both visible. An error border that replaces the
-focus ring tells someone what went wrong but hides where they are.
+people can tell which one they are in. When two hold at once, keep both
+visible. An error border that replaces the focus ring tells someone what went
+wrong but hides where they are.
 
 ## Which cues carry the meaning?
 
