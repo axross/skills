@@ -20,20 +20,23 @@ gates.
 GitHub's [workflow dependency lockfile](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles)
 documentation describes the mechanism. The repository's "Require lockfile"
 Actions policy is not enabled until the v2 release reaches `main`
-([#1113](https://github.com/axross/skills/issues/1113)), so until then a
-workflow missing from the lockfile still starts and runs its actions unlocked; [Actions Merge Checks](#verify-the-lockfile)
-is what flags it on its pull request.
+([#1113](https://github.com/axross/skills/issues/1113)), and the change that
+enables it updates this paragraph. Until then a workflow missing from the
+lockfile still starts and runs its actions unlocked;
+[Actions Merge Checks](#verify-the-lockfile) is what flags it on its pull
+request.
 
 ## Select a reference
 
-A reference is a version tag in the workflow or composite action file: the
-major tag where the publisher provides one, never a commit SHA and never an
-exact patch tag otherwise, so a bump is one line in the file and
-one regenerated lockfile entry. A local composite action is called as
-`$/.github/actions/<name>`, which the lockfile resolves like any other
-reference; `./` paths are not used. `github/gh-actions-lock` publishes no major
-tag for its verify action, so its entry is the exact `verify/v0.5.1` tag, kept
-equal to the extension version below. These are the only accepted references:
+A reference is a version tag in the workflow or composite action file, never a
+commit SHA. It is the major tag where the publisher provides one, so a bump is
+one line in the file and one regenerated lockfile entry, and an exact tag only
+where the publisher provides none. Today that is only the verify action:
+`github/gh-actions-lock` publishes no major tag for it, so its entry is
+`verify/v0.5.1`, kept equal to the extension version below. A local composite
+action is called as `$/.github/actions/<name>`, which the lockfile resolves
+like any other reference; `./` paths are not used. These are the only accepted
+references:
 
 | Action                                                                            | Reference                              | Where it runs                                   |
 | --------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------- |
@@ -103,10 +106,16 @@ one-line bump this procedure relies on.
   `gh actions-lock --relock --no-narrow`, which re-resolves every reference and
   advances each moved one to its current commit, then read the diff.
 - **A locked commit left the tag's history.** When verification reports
-  "Pinned commit not in upstream history", the tag was force-moved, the case a
-  hijacked tag produces, and `--relock` refuses to write. Compare the old and
-  new commits as under [Read a lockfile diff](#read-a-lockfile-diff), and only
-  then run `gh actions-lock --accept-moved --no-narrow`.
+  "Pinned commit not in upstream history", `--relock` refuses to write. The
+  lockfile may have been edited by hand, or the tag's history rewritten or the
+  tag moved to an unrelated commit, the case a hijacked tag produces; the tool
+  cannot tell which. First restore the lockfile from `main` if it was edited.
+  Otherwise run `gh actions-lock --accept-moved --no-narrow`, which advances
+  every moved entry in one run, and read the whole diff as under
+  [Read a lockfile diff](#read-a-lockfile-diff) before committing it. A
+  transitive entry, such as `oven-sh/setup-bun` under
+  `anthropics/claude-code-action`, cannot be accepted this way: upgrade or
+  replace the action that pins it.
 - **Add a workflow or a composite action.** Regenerate the lockfile. A workflow
   that is not in it is the case Actions Merge Checks flags.
 - **After changing `.github/actions/**`.** Run the composite's contract test
@@ -155,10 +164,10 @@ request runs.
   added, without a regenerated lockfile.
 - **It catches** a locked commit that is no longer in its tag's upstream
   history, as after a force-moved tag.
-- **It misses** a stale commit still in the tag's history: an entry whose tag
-  moved forward still verifies, because verification checks the lockfile against the references as
-  written. Re-lock to advance it, as above. It only warns about an entry for a workflow
-  that was deleted.
+- **It misses** a stale commit behind a major tag that moved forward: such an
+  entry still verifies, because verification checks the lockfile against the
+  references as written. Re-lock to advance it, as above. It only warns about
+  an entry for a workflow that was deleted.
 
 The check reads the lockfile on the pull request head, so it cannot see a tag
 that moves after merge. Locally, `gh actions-lock --verify` does the same.
