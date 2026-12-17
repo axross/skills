@@ -49,12 +49,13 @@ went. If the focused row is deleted, move focus to its neighbor, not to the
 top of the page, and announce the removal. If a button becomes unavailable
 while its request runs, keep its focus visible.
 
-Show that a wait has begun and work continues, so silence never looks like a
-freeze.
+Show that a wait has begun and work continues, and say when it ends, so
+silence never looks like a freeze.
 
-An unavailable action says why and what would make it available, in text
-someone can reach without hovering. While a form can still be corrected, leave
-its submit action available so it can point to what is missing.
+An unavailable action says why and what would make it available, so no one
+has to guess, in text someone can reach without hovering. While a form can
+still be corrected, leave its submit action available so it can point to what
+is missing.
 
 Reduced motion removes the travel, not the result. A panel still appears and
 takes focus without sliding in.
