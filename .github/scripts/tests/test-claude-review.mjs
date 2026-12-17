@@ -132,6 +132,7 @@ describe("PR target verification", () => {
       const files = {
         "AGENTS.md": `${branch} instructions\n`,
         "docs/index.md": `${branch} docs\n`,
+        "docs/日本.md": `${branch} docs\n`,
         "CONTRIBUTING.md": `${branch} standard\n`,
         "skills/example-soul/SKILL.md": `${branch} skill\n`,
         ".github/workflows/merge-checks.yaml": `${branch} workflow\n`,
@@ -179,6 +180,7 @@ describe("PR target verification", () => {
         ...gitEnv,
         GITHUB_API_URL: "https://example.invalid",
         GITHUB_REPOSITORY: "owner/repo",
+        REVIEW_BRANCH: job.env.REVIEW_BRANCH,
         PR_NUMBER: "1",
         CHECKOUT_SHA: git(cwd, "rev-parse", "HEAD"),
         BASE_EXPORT_DIR: exportDir,
@@ -224,9 +226,17 @@ describe("PR target verification", () => {
         "skills/example-soul/SKILL.md",
       ]);
       assert.equal(readFileSync(path.join(result.exportDir, "CONTRIBUTING.md"), "utf8"), `${branch} standard\n`);
-      assert.equal(
-        readFileSync(path.join(result.exportDir, "base-paths.txt"), "utf8"),
-        `${git(origin.dir, "ls-tree", "-r", "--name-only", tip)}\n`,
+      assert.deepEqual(
+        readFileSync(path.join(result.exportDir, "base-paths.txt"), "utf8").trimEnd().split("\n").sort(),
+        [
+          ...instructionFiles,
+          ".github/workflows/merge-checks.yaml",
+          "CONTRIBUTING.md",
+          "docs/index.md",
+          "docs/日本.md",
+          "skills/example-soul/NOTES.md",
+          "skills/example-soul/SKILL.md",
+        ].sort(),
       );
       // the instructions and the workspace stay on main.
       assert.equal(git(result.cwd, "rev-parse", "HEAD"), sha);
@@ -340,7 +350,7 @@ describe("Claude review plugin", () => {
     assert.ok(path.relative(workspace, exportDir).startsWith(".."), "inside the checkout");
     assert.ok(path.relative(exportDir, workspace).startsWith(".."), "a parent of the checkout");
     assert.ok(instructions.includes(` ${exportDir} `), "the prompt names the export directory");
-    assert.match(instructions, /Read the PR base branch from gh pr view --json baseRefName/);
+    assert.match(instructions, /Read the PR base branch by running gh pr view with the PR URL from the request and --json baseRefName/);
     assert.match(instructions, /For main the workspace is the base/);
     assert.match(instructions, /For souls or souls-release the base is the directory \S+ and the main workspace is not/);
     assert.match(instructions, /base-paths\.txt there only to check that a link target exists/);
