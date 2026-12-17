@@ -29,12 +29,12 @@ Keep in front of the agent what every task in scope needs, and leave the
 rest behind a pointer that says when to open it. Everything in an agent’s
 context competes for its attention, and a rule meant for one case gets
 applied where it does not fit. The clinic’s interpreter rules wait behind
-“open when the patient needs an interpreter”, so a routine booking never
-reads them. A pointer that says “more details” spares nothing, because the
-agent must open it to learn whether it applies. Name the situation and the
-fact behind it. Leave out what a capable agent already does, since it only
-competes with what the agent lacks. Put a prerequisite where the agent
-reaches it before acting, not inside a step it may never open.
+“open when the patient needs an interpreter: the visit runs longer and one
+must be booked”, so a routine booking never reads them. A pointer that says
+“more details” spares nothing, because the agent must open it to learn
+whether it applies. Leave out what a capable agent already does, since it
+only competes with what the agent lacks. Put a prerequisite where the agent
+reaches it before acting, because a step it never opens never delivers it.
 
 Splitting costs a read. If every booking needs the whole guide, keep it
 whole. A split helps only when a task that can skip the detail reads less
@@ -44,13 +44,15 @@ and a task that needs it still meets it in time.
 
 Guidance can be present without being used. It can be within reach but
 never found, found but opened after the decision, or read and still ignored.
-A matching name, a successful load or the text sitting in context does not
-show the next step. Look at the decision the guidance serves. When a new
-patient needs a longer slot, did the agent book one because of the guide?
+A matching name, a successful load or the text sitting in context shows only
+that one stage happened, and none of them shows use. Look at the decision
+the guidance serves. When a new patient needs a longer slot, did the agent
+book one because of the guide?
 Use shows only where a task needs the guidance and the behavior differs. A
 routine booking the agent would have made anyway shows nothing. Guidance
 opened afterward to explain a choice was not used for it. A shorter guide is
-better only if those decisions still come out right.
+better only if the decisions it serves still come out right, because a
+missed decision costs more than the reading saved.
 
 ## Where this stops
 
