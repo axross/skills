@@ -16,7 +16,7 @@ changes meaning reads as a difference nobody decided.
 [ Save ]            an action the user can take
 [[ Save ]]          the primary action on this screen
 [[ Saving... ]]     the primary action while it runs, not pressable again
-[- Save -]          an action that is not available yet
+[- Join -]          an action that is not available yet
 |______________|    a text field
 |-- reason --|      a field that is not available yet, and why
 ( ) Weekly          one choice among several, not chosen
