@@ -14,8 +14,9 @@ const { load: parseYaml } = createRequire(
 // Actions procedure holds the same table with an assessment of each action
 // that is not an `actions/*` one; the "mirrors" test below fails when
 // that page omits an inventory entry. The lockfile
-// `.github/workflows/actions.lock` fixes each reference to a commit, so a reference here is a version tag (the major tag where the
-// publisher provides one) and never a commit SHA.
+// `.github/workflows/actions.lock` fixes each reference to a commit, so a
+// reference here is a version tag (the major tag where the publisher provides
+// one) and never a commit SHA.
 // `where` limits a reference to the workflow files or the composite actions
 // that may use it; no `where` means any of them.
 const INVENTORY = [
