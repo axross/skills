@@ -19,17 +19,21 @@ gates.
 
 GitHub's [workflow dependency lockfile](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles)
 documentation describes the mechanism. The repository's "Require lockfile"
-Actions policy is not enabled, so a workflow missing from the lockfile still
-starts and runs its actions unlocked; [Actions Merge Checks](#verify-the-lockfile)
+Actions policy is not enabled until the v2 release reaches `main`
+([#1113](https://github.com/axross/skills/issues/1113)), so until then a
+workflow missing from the lockfile still starts and runs its actions unlocked; [Actions Merge Checks](#verify-the-lockfile)
 is what flags it on its pull request.
 
 ## Select a reference
 
-A reference is a version tag in the workflow or composite action file, never a
-commit SHA and never an exact patch tag, so a bump is one line in the file and
+A reference is a version tag in the workflow or composite action file: the
+major tag where the publisher provides one, never a commit SHA and never an
+exact patch tag otherwise, so a bump is one line in the file and
 one regenerated lockfile entry. A local composite action is called as
 `$/.github/actions/<name>`, which the lockfile resolves like any other
-reference; `./` paths are not used. These are the only accepted references:
+reference; `./` paths are not used. `github/gh-actions-lock` publishes no major
+tag for its verify action, so its entry is the exact `verify/v0.5.1` tag, kept
+equal to the extension version below. These are the only accepted references:
 
 | Action                                                                            | Reference                              | Where it runs                                   |
 | --------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------- |
@@ -45,7 +49,7 @@ reference; `./` paths are not used. These are the only accepted references:
 `owner/repo@ref` pairs and checks every workflow step and every composite
 action's `runs.steps` against it. It rejects commit SHAs, exact patch tags,
 `./` paths, any other reference and a job-level `uses:`, which calls a reusable
-workflow that the lockfile does not cover. It also fails when this table omits an
+workflow that the lockfile does not cover. It also fails when this page omits an
 inventory entry. It checks the references as written; the lockfile, not this
 test, fixes the commits.
 
@@ -98,6 +102,11 @@ one-line bump this procedure relies on.
   leaves an already-locked entry on its old commit. Run
   `gh actions-lock --relock --no-narrow`, which re-resolves every reference and
   advances each moved one to its current commit, then read the diff.
+- **A locked commit left the tag's history.** When verification reports
+  "Pinned commit not in upstream history", the tag was force-moved, the case a
+  hijacked tag produces, and `--relock` refuses to write. Compare the old and
+  new commits as under [Read a lockfile diff](#read-a-lockfile-diff), and only
+  then run `gh actions-lock --accept-moved --no-narrow`.
 - **Add a workflow or a composite action.** Regenerate the lockfile. A workflow
   that is not in it is the case Actions Merge Checks flags.
 - **After changing `.github/actions/**`.** Run the composite's contract test
@@ -144,8 +153,10 @@ request runs.
 
 - **It catches** a `uses:` that changed, or a workflow or composite that was
   added, without a regenerated lockfile.
-- **It misses** a stale commit: an entry whose tag moved upstream still
-  verifies, because verification checks the lockfile against the references as
+- **It catches** a locked commit that is no longer in its tag's upstream
+  history, as after a force-moved tag.
+- **It misses** a stale commit still in the tag's history: an entry whose tag
+  moved forward still verifies, because verification checks the lockfile against the references as
   written. Re-lock to advance it, as above. It only warns about an entry for a workflow
   that was deleted.
 

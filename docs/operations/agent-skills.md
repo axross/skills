@@ -360,8 +360,8 @@ Each entry's status and the index follow the
 - **Adoption and status.** The exception was active from the maintainer's merge
   into `main` of the PR closing [#1091](https://github.com/axross/skills/issues/1091).
 - **Status.** Resolved. [CI Actions](./ci-actions.md#select-a-reference) no
-  longer requires a SHA for any action: every reference is a version tag, and
-  the workflow lockfile fixes its commit. The review workflow now uses
+  longer requires a SHA for any action: every reference is a version tag from
+  its inventory, and the workflow lockfile fixes its commit. The review workflow now uses
   `anthropics/claude-code-action@v1`, the same rule as every other reference.
 
 ### Deviation — Claude Code host mechanics restated in CLAUDE.md

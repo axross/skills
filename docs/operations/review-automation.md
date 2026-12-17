@@ -153,7 +153,7 @@ in force while the token can write contents.
 ## Residual risks
 
 The workflow selects `anthropics/claude-code-action@v1`, and the
-[workflow lockfile](./ci-actions.md#select-a-reference) fixes it to a commit.
+[workflow lockfile](./ci-actions.md) fixes it to a commit.
 The Action source links above and below refer to the inspected commit
 `bbf0250c`, which `v1` resolved to then; inspect them again when a re-lock
 advances it. The CLI and marketplace plugin can change independently at

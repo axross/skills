@@ -73,7 +73,7 @@ runs the lockfile verification for
 [Actions Merge Checks](./verification-gates.md#the-actions-merge-checks), and
 its `action.spec.mjs` contract test sits beside it. Like `.github/scripts/`, the
 composites serve only this repository, and their tests run locally, not in the
-root `tests/` suite or in CI. [CI Actions](../operations/ci-actions.md#select-a-reference)
+root `tests/` suite or in CI. [CI Actions](../operations/ci-actions.md)
 holds the references a composite may use and the lockfile procedure.
 
 ## Both Installed Roots, and the Symlink Between Them
