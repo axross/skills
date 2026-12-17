@@ -52,17 +52,16 @@ For the two integration branches the job fetches only the branch's objects
 and exports `CONTRIBUTING.md`, `skills/` and `.github/workflows/` at the base
 commit into `/tmp/pr-base`. `base-paths.txt` there lists every path at that
 commit, so the reviewer can check that a link target exists. The branch's
-`AGENTS.md`, `CLAUDE.md`, `REVIEW.md`, `.claude/` and `docs/` are not exported.
+`AGENTS.md`, `CLAUDE.md`, `REVIEW.md`, `.claude/`, `.agents/` and `docs/` are
+not exported.
 The reviewer treats these files as data, and instructions still come from the
 `main` checkout. A failed lookup or fetch, an unlisted base branch, a missing
 export path, an existing `/tmp/pr-base` or a mismatch stops the job before
 Claude runs.
 
-A recorded base follows the base branch only when its tip is merged into the PR
-branch. After a mismatch, merge the base branch into the PR branch, push, wait
-over a minute because the public lookup can be cached for 60 seconds, and
-request the review again. Before requesting, compare the recorded base
-(`gh pr view --json baseRefOid`) with the base branch's tip.
+The recorded base follows the base branch only when its tip is merged into the
+PR branch. [Run the Claude reviewer](./code-review.md#run-the-claude-reviewer)
+covers checking it before a request and what to do about a difference.
 
 The event lacks the PR's base ref. The workflow sets `base_branch` to
 `main` for [Action settings restoration](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/src/entrypoints/run.ts#L391-L449).
