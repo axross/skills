@@ -17,11 +17,12 @@ the screen narrows, because a hierarchy tuned to one display collapses on
 another. Give the top-ranked action alone the strongest emphasis. Equal
 emphasis everywhere ranks nothing.
 
-Let touch, pointer, keyboard and assistive technology reach every action, so
-nothing rests only on hover, a precise drag or a gesture. Size a target for a
-real finger, which is blunter than a cursor.
+Let touch, pointer, keyboard and assistive technology reach every action and
+state, so nothing rests only on hover, a precise drag or a gesture. Size a
+target for a real finger, which is blunter than a cursor.
 
-Give focus, hover, pressed, busy, disabled and error each their own look.
+Give focus, hover, pressed, busy, disabled and error each their own look, so
+people can tell which one they are in.
 When two hold at once, keep both visible. An error border that replaces the
 focus ring tells someone what went wrong but hides where they are.
 
@@ -37,7 +38,7 @@ shows. Cues that fail under the same condition, like a red border and a red
 icon, count as one.
 
 A clinic's booking page shows full time slots in pale gray. In bright light,
-or to a screen reader, they look like any other slot. Write "Full" beside
+or to a screen reader, they read as any other slot. Write "Full" beside
 each one so it survives any screen and speech.
 
 ## Where do focus and feedback go?
