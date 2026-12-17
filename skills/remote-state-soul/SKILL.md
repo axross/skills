@@ -1,6 +1,6 @@
 ---
 name: remote-state-soul
-description: When a program keeps a local copy of a fact another system owns, decide whether it is remote, what identifies a stored answer, who shares it and when it goes, how old it may grow, what a write makes stale, and how an optimistic change meets the owner's reply.
+description: When a program keeps a local copy of a fact another system owns, decide whether it is remote, what identifies a stored answer, who shares it and when it goes, how old it may grow, what a write makes stale, and how optimistic changes and late replies reconcile.
 ---
 
 # Remote state
@@ -14,8 +14,8 @@ can settle it.
 A fact another system owns and can change is remote, even when stored on the
 device. Keep one local copy of each answer and send changes to the owner,
 because the owner changes the fact without telling any copy, so copies age
-apart and nothing says which is newest. State that only the app reads and
-writes is local, and `declarative-ui-soul` owns where it lives.
+apart and nothing says which is newest. A fact only the app reads and writes
+is local state, and `declarative-ui-soul` owns where it lives.
 
 ## What identifies the answer?
 
