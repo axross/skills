@@ -19,10 +19,10 @@ gates.
 
 GitHub's [workflow dependency lockfile](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles)
 documentation describes the mechanism. The repository's "Require lockfile"
-Actions policy is not enabled until the v2 release reaches `main`
-([#1113](https://github.com/axross/skills/issues/1113)), and the change that
-enables it updates this paragraph. Until then a workflow missing from the
-lockfile still starts and runs its actions unlocked;
+Actions policy is turned on only after the v2 release reaches `main`, and
+[#1113](https://github.com/axross/skills/issues/1113) records when it is and
+how to turn it off. While it is off, a workflow missing from the lockfile
+still starts and runs its actions unlocked;
 [Actions Merge Checks](#verify-the-lockfile) is what flags it on its pull
 request.
 
@@ -50,8 +50,8 @@ references:
 
 `tests/repository/action-pins.test.mjs` holds this inventory as exact
 `owner/repo@ref` pairs and checks every workflow step and every composite
-action's `runs.steps` against it. It rejects commit SHAs, exact patch tags,
-`./` paths, any other reference and a job-level `uses:`, which calls a reusable
+action's `runs.steps` against it. It rejects commit SHAs, exact patch tags other
+than the verify entry, `./` paths, any other reference and a job-level `uses:`, which calls a reusable
 workflow that the lockfile does not cover. It also fails when this page omits an
 inventory entry. It checks the references as written; the lockfile, not this
 test, fixes the commits.
@@ -109,9 +109,11 @@ one-line bump this procedure relies on.
   "Pinned commit not in upstream history", `--relock` refuses to write. The
   lockfile may have been edited by hand, or the tag's history rewritten or the
   tag moved to an unrelated commit, the case a hijacked tag produces; the tool
-  cannot tell which. First restore the lockfile from `main` if it was edited.
-  Otherwise run `gh actions-lock --accept-moved --no-narrow`, which advances
-  every moved entry in one run, and read the whole diff as under
+  cannot tell which. Compare the lockfile with `main`; if the change is not
+  yours, restore it and regenerate with `gh actions-lock --no-narrow`. If
+  verification still reports the pin, run
+  `gh actions-lock --accept-moved --no-narrow`, which advances every moved
+  entry in one run, including entries verification did not flag, and read the whole diff as under
   [Read a lockfile diff](#read-a-lockfile-diff) before committing it. A
   transitive entry, such as `oven-sh/setup-bun` under
   `anthropics/claude-code-action`, cannot be accepted this way: upgrade or
@@ -163,7 +165,8 @@ request runs.
 - **It catches** a `uses:` that changed, or a workflow or composite that was
   added, without a regenerated lockfile.
 - **It catches** a locked commit that is no longer in its tag's upstream
-  history, as after a force-moved tag.
+  history, as after a force-moved tag, and, for an exact tag, a locked commit
+  that is not the tag's own commit.
 - **It misses** a stale commit behind a major tag that moved forward: such an
   entry still verifies, because verification checks the lockfile against the
   references as written. Re-lock to advance it, as above. It only warns about
