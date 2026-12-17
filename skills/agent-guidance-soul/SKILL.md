@@ -34,7 +34,8 @@ must be booked”, so a routine booking never reads them. A pointer that says
 “more details” spares nothing, because the agent must open it to learn
 whether it applies. Leave out what a capable agent already does, since it
 only competes with what the agent lacks. Put a prerequisite where the agent
-reaches it before acting, because a step it never opens never delivers it.
+reaches it before acting, because one placed inside a part it never opens
+is never seen.
 
 Splitting costs a read. If every booking needs the whole guide, keep it
 whole. A split helps only when a task that can skip the detail reads less
@@ -45,14 +46,15 @@ and a task that needs it still meets it in time.
 Guidance can be present without being used. It can be within reach but
 never found, found but opened after the decision, or read and still ignored.
 A matching name, a successful load or the text sitting in context shows only
-that one stage happened, and none of them shows use. Look at the decision
-the guidance serves. When a new patient needs a longer slot, did the agent
-book one because of the guide?
-Use shows only where a task needs the guidance and the behavior differs. A
-routine booking the agent would have made anyway shows nothing. Guidance
-opened afterward to explain a choice was not used for it. A shorter guide is
-better only if the decisions it serves still come out right, because a
-missed decision costs more than the reading saved.
+that one stage happened, not use.
+
+Look at the decision the guidance serves. When a new patient needs a longer
+slot, did the agent book one because of the guide? Use shows only where a
+task needs the guidance and the behavior differs. A routine booking the
+agent would have made anyway shows nothing. Guidance opened afterward to
+explain a choice was not used for it. A shorter guide is better only if the
+decisions it serves still come out right, because a missed decision costs
+more than the reading saved.
 
 ## Where this stops
 
