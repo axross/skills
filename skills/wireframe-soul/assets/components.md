@@ -149,6 +149,8 @@ Overlong item       | Minutes from the regional planning     Ana R.  |
                     [x] Minutes from the regional planning ...
                     (1) Actions for the selection replace the
                         usual header while anything is selected.
+                    (2) Undecided: confirm what will be lost, or
+                        delete with a way to undo.
 ```
 
 ## Empty and busy states
