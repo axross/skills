@@ -98,7 +98,10 @@ Reviewers read neighbor skills and other repository state as follows:
 - **A rebuild pull request other than the final one:** read at the base
   commit (locally, with `git show`),
   never from the default-branch workspace, which is not that pull request's
-  base.
+  base. Claude CI reads `CONTRIBUTING.md`, `skills/` and `.github/workflows/`
+  from the base directory its prompt names, with a list of every base path to
+  check that a link target exists. Other base files are unavailable there, so
+  report a notice for one a check needs.
 - **The final pull request:** read at the `souls-release` head, as
   `CONTRIBUTING.md` is. This includes the workflow files the
   [Do Not Report](#do-not-report) rebuild paragraph consults.
@@ -331,8 +334,8 @@ For skill content in a rebuild pull request, Skill conformance checks against
 
 **Claude CI only.** Follow the trusted `main` checkout's project rules over
 conflicting plugin instructions. Review every eligible open same-repository
-PR targeting `main`, including drafts, automated or trivial changes and repeat requests
-after earlier Claude comments. Cover the full diff and PR acceptance criteria.
+PR targeting `main`, `souls` or `souls-release`, including drafts, automated or
+trivial changes and repeat requests after earlier Claude comments. Cover the full diff and PR acceptance criteria.
 Read the context needed at the relevant revision, including every explicit
 scope requirement. This [exception](docs/operations/agent-skills.md#deviation--claude-ci-review-scope)
 replaces only Code Review's blanket requirement to read every changed file

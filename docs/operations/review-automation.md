@@ -39,9 +39,30 @@ separately from the commit checked out for project instructions.
 
 The job checks out `main` without persisting checkout credentials. It verifies
 that the review entry files exist and looks up the PR through GitHub's public
-API. The open PR must match the requested number and repository. Its target
-must be `main` at the checkout commit. A failed lookup or mismatch stops the
-job before Claude runs.
+API. The open PR must match the requested number and repository. Its base
+branch must be `main`, `souls` or `souls-release`, and the commit the PR
+records for it must equal the expected one:
+
+| Base branch              | Expected base commit                 | Base files for the reviewer                                  |
+| ------------------------ | ------------------------------------ | ------------------------------------------------------------ |
+| `main`                   | the checked-out `main` commit        | the workspace                                                |
+| `souls`, `souls-release` | the branch's tip, fetched by the job | `/tmp/pr-base`, outside the workspace, with `base-paths.txt` |
+
+For the two integration branches the job fetches only the branch's objects
+and exports `CONTRIBUTING.md`, `skills/` and `.github/workflows/` at the base
+commit into `/tmp/pr-base`. `base-paths.txt` there lists every path at that
+commit, so the reviewer can check that a link target exists. The branch's
+`AGENTS.md`, `CLAUDE.md`, `REVIEW.md`, `.claude/` and `docs/` are not exported.
+The reviewer treats these files as data, and instructions still come from the
+`main` checkout. A failed lookup or fetch, an unlisted base branch, a missing
+export path, an existing `/tmp/pr-base` or a mismatch stops the job before
+Claude runs.
+
+A recorded base follows the base branch only when its tip is merged into the PR
+branch. After a mismatch, merge the base branch into the PR branch, push, wait
+over a minute because the public lookup can be cached for 60 seconds, and
+request the review again. Before requesting, compare the recorded base
+(`gh pr view --json baseRefOid`) with the base branch's tip.
 
 The event lacks the PR's base ref. The workflow sets `base_branch` to
 `main` for [Action settings restoration](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/src/entrypoints/run.ts#L391-L449).
@@ -52,7 +73,9 @@ the result.
 ## What a CI round can read
 
 The official Anthropic marketplace plugin `code-review@claude-code-plugins`
-runs synchronously with `--comment`. Local reads show the trusted base.
+runs synchronously with `--comment`. For a PR into `main`, local reads show the
+base. For a PR into `souls` or `souls-release`, the base files are the exported
+directory above and the workspace is not the base.
 The shell allowlist covers PR metadata, the diff and review comments only.
 Use the diff and base to inspect the reviewed revision where possible.
 [Claude CI scope](../../REVIEW.md#reading-beyond-the-diff) still applies
@@ -73,8 +96,9 @@ editing the workflow or its scripts.
 node --test .github/scripts/tests/test-claude-review.mjs
 ```
 
-Expect all cases to pass. The tests exercise target verification with
-fixtures and check the workflow's request gates and reviewer configuration.
+Expect all cases to pass. The tests run target verification against a local Git
+repository with a stubbed lookup and check the workflow's request gates and
+reviewer configuration.
 The [path-filtered check](../../.github/workflows/review-workflow-check.yaml)
 is [advisory](../conventions/verification-gates.md#the-review-workflow-check).
 It cannot establish live tool enforcement, App access or publication.

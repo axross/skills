@@ -45,7 +45,8 @@ describes that operation. No hosted bot trigger is posted for this route.
 ## Run the Claude reviewer
 
 Post `@claude review` in a dedicated comment on an open same-repository PR
-targeting `main`. The Action checks the requester's write access and
+targeting `main`, `souls` or `souls-release`. The Action checks the
+requester's write access and
 [skips forks](./review-automation.md#diagnose-a-missing-review).
 The [workflow](../../.github/workflows/claude-review.yaml) matches the phrase
 anywhere in a new PR comment from an owner, member or collaborator.
@@ -53,10 +54,16 @@ A new matching request supersedes a running review of that PR. Unrelated
 comments leave the run alone.
 
 The [#1057 child route](./agent-skills.md#deviation--codex-hosted-rebuild-children-use-the-claude-review-route)
-still requires Claude on PRs into `souls` or `souls-release`. Those PRs cannot
-pass that gate until the maintainer resolves the mismatch. The
+requires Claude on PRs into `souls` or `souls-release`. The
 [rebuild fallback](../../REVIEW.md#adopted-review-arrangements) remains
 exclusive to the final PR into `main` under its stated diff limit.
+
+Before requesting a review, wait over a minute after your last push, because
+GitHub can cache the public lookup for 60 seconds. Then compare the PR's
+recorded base commit (`gh pr view --json baseRefOid`) with the base branch's
+tip. If they differ, merge the base branch into the PR branch and push first. A
+stopped request still counts as a round. See
+[the target check](./review-automation.md#verify-the-trusted-checkout).
 
 Use the [review runbook](./review-automation.md) to check access and
 [verify the result](./review-automation.md#diagnose-a-missing-review).
