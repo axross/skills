@@ -152,10 +152,12 @@ in force while the token can write contents.
 
 ## Residual risks
 
-The Action source links above and below refer to the inspected commit for
-`v1.0.298`. The [tag](./ci-actions.md#select-a-reference) can move. The CLI
-and marketplace plugin can change independently at runtime. Recheck
-tool denials and plugin behavior when a review stops posting.
+The workflow selects `anthropics/claude-code-action@v1`, and the
+[workflow lockfile](./ci-actions.md#select-a-reference) fixes it to a commit.
+The Action source links above and below refer to the inspected commit
+`bbf0250c`, which `v1` resolved to then; inspect them again when a re-lock
+advances it. The CLI and marketplace plugin can change independently at
+runtime. Recheck tool denials and plugin behavior when a review stops posting.
 
 The job enables subprocess environment scrubbing and installs `bubblewrap`
 and `socat`. It relaxes the runner's AppArmor restriction on unprivileged

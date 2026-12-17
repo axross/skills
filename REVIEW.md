@@ -19,8 +19,8 @@ For a review-only assignment, use Code Review and this policy. Apply the
 someone else's change does not make the reviewer its change driver. Select
 additional skills from the affected responsibilities across the whole diff,
 including project-local skills visible in the checkout as well as installed
-ones. A lockfile inventories distributable installs only. Read the applicable
-skill bodies and their applicable references before judging conformity.
+ones. `skills-lock.json` inventories distributable installs only. Read the
+applicable skill bodies and their applicable references before judging conformity.
 
 This is a **strict** review: run every mandatory check below, assess the
 acceptance criteria the pull request body carries within the scope below, and

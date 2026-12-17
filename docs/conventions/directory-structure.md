@@ -22,6 +22,7 @@ under `tools/evaluation/` is laid out.
 ├── .claude/agents/              # agent definitions — never a skill
 ├── docs/                        # this tree
 ├── .github/scripts/             # the Claude CI review workflow's advisory tests and YAML reader
+├── .github/actions/<name>/      # local composite actions, called as $/.github/actions/<name>
 ├── tools/evaluation/            # the skill evaluation instrument
 │   ├── probe.mjs                # takes one measurement: a scenario's probe matrix, one condition and repetition per probe
 │   ├── evaluate.mjs             # judges a stored measurement's factors
@@ -62,6 +63,18 @@ in [Agent Skills](../operations/agent-skills.md).
 They serve only this repository. They live outside the root `tests/` suite
 because the [workflow check](./verification-gates.md#the-review-workflow-check)
 is advisory.
+
+## Where the Local Composite Actions Live
+
+`.github/actions/<name>/` holds one composite action per directory, called from
+a workflow as `$/.github/actions/<name>`, the form the workflow lockfile
+resolves. [`verify-actions-lock`](../../.github/actions/verify-actions-lock/action.yml)
+runs the lockfile verification for
+[Actions Merge Checks](./verification-gates.md#the-actions-merge-checks), and
+its `action.spec.mjs` contract test sits beside it. Like `.github/scripts/`, the
+composites serve only this repository, and their tests run locally, not in the
+root `tests/` suite or in CI. [CI Actions](../operations/ci-actions.md#select-a-reference)
+holds the references a composite may use and the lockfile procedure.
 
 ## Both Installed Roots, and the Symlink Between Them
 

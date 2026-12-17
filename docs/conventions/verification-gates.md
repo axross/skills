@@ -6,14 +6,15 @@ description: Criteria for merge gates, advisory reports and scheduled audits and
 
 # Verification Gates
 
-Apart from one advisory check, a check on this repository is exactly one of
+Apart from two advisory checks, a check on this repository is exactly one of
 three things: a **merge gate** that blocks a pull request, a **reporting tool**
 that never blocks anything, or a **scheduled audit** that can fail but runs only
 against already-merged text.
 `docs/glossary.md` defines all three; this document states which is which here,
 why the boundary sits where it does, and the traps a change to any of them can
-fall into. One check sits outside the three, and
-[The Review-Workflow Check](#the-review-workflow-check) says why.
+fall into. Two checks sit outside the three, and
+[The Review-Workflow Check](#the-review-workflow-check) and
+[The Actions Merge Checks](#the-actions-merge-checks) say why.
 
 ## The Enforced-Gate Set Lives in Four Places
 
@@ -246,6 +247,28 @@ non-gate command.
 change that breaks it. A pull request can edit the check, so a change to the
 review workflow or its scripts gets human review as CI and secret-handling
 infrastructure.
+
+## The Actions Merge Checks
+
+[`actions-merge-checks.yaml`](../../.github/workflows/actions-merge-checks.yaml)
+runs `gh actions-lock --verify` through the local
+[`verify-actions-lock`](../../.github/actions/verify-actions-lock/action.yml)
+composite action and reports whether the workflow lockfile matches every
+workflow. It is the second check outside the three kinds, and it is an advisory
+check: it is not in `merge-checks.yaml`, so it blocks nothing; it is not in the
+four-place enforced set above; its workflow is path-filtered to
+`.github/workflows/**` and `.github/actions/**`, so it cannot be a required
+status check; and it is not an npm script or part of `npm test`.
+[CI Actions](../operations/ci-actions.md#verify-the-lockfile) owns what it
+catches and what it misses, and [Development Setup](../operations/development-setup.md#commands)
+lists its local equivalents, `gh actions-lock --verify` and the composite
+action's contract test, as non-gate commands. That contract test runs nowhere
+in CI, so a change to the composite is checked only by a local run.
+
+`REVIEW.md`'s do-not-report list covers the lockfile's content, not this check's
+workflow, so a reviewer reports a change that breaks the workflow or the
+composite. A pull request can edit the check, so such a change gets human review
+as CI infrastructure.
 
 ## The Naive-Directory-Walk Trap
 
