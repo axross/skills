@@ -18,8 +18,7 @@ event.
 
 Report what nobody expected. Invalid input and an ordinary “not found”
 are the system working, and reporting them teaches everyone to ignore
-the reports. Count them, and report them only when they signal abuse or
-a defect.
+the reports. Report them only when they signal abuse or a defect.
 
 ## What tells one cause from another?
 
@@ -32,6 +31,8 @@ Group and aggregate by a small, known set, such as a route template.
 One unbounded label turns a series into millions. Keep an occurrence’s
 identifier and context with that occurrence, or a concurrent one
 inherits them.
+
+## What does a gap mean?
 
 A missing signal is not a zero. When capture failed or was partial, say
 so. A lower sample rate quiets a chart, and quiet reads as health when
