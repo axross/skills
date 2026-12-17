@@ -1,6 +1,6 @@
 ---
 name: wireframe-soul
-description: When sketching or reviewing a screen or flow, decide which open question the artifact must answer, how finished it should look for what is decided, where each action and failure leads, what real content does to it, which content leads for the task and whether that ranking survives a narrower frame, and which structurally different alternatives to compare.
+description: When sketching, wireframing or reviewing a screen or flow, decide which open question the artifact must answer, how finished it should look for what is decided, where each action and failure leads, what real content does to it, which content leads for the task and whether that ranking survives a narrower frame, and which structurally different alternatives to compare.
 ---
 
 # Wireframe
@@ -33,7 +33,9 @@ however crude the boxes. Keep one finish level throughout, because a single
 polished region absorbs the comments while unresolved ones pass unnoticed.
 Mark what you have not decided, including an expensive piece that tracing
 the flow exposes, such as "Undecided: who approves a refund". A blank reads
-as done or as forgotten, and an unnamed hard problem grows during the build.
+as done or as forgotten, and an unnamed hard problem grows during the
+build. Note only what the screen cannot show, because a note on the obvious
+buries the one that matters.
 
 ## Where does each action lead?
 
@@ -57,8 +59,8 @@ none, one and too many items. Tidy filler passes review, then real data
 breaks the approved layout. Where the words are unknown, label them by
 intent and length, such as "[two-line reason the upload failed]", so the
 space is sized for what will fill it. Keep the boxes rough and the words
-real. The same components draw controls and lists at these lengths. They
-give you vocabulary, not screens, so start from the task.
+real. The same components draw lists at these lengths, but build each
+screen from its task rather than from them.
 
 ## What matters most here?
 
@@ -76,12 +78,12 @@ when the frame differs.
 Make alternatives that differ in structure, such as the order of steps,
 how the user moves between places or which content leads. Nudging the
 sizes, alignment or spacing of one arrangement leaves every structural
-decision the same, so comparing the results settles nothing. Give them one finish level
-and state what each gives up, so a polished favorite cannot win by looks.
-Combine their strongest parts, because the losing sketch often holds the
-best answer to one part of the task. Then hand the rough version to someone
-with a task rather than a tour, because a task shows where they hesitate.
-If you have to explain it, that is the finding.
+decision the same, so comparing the results settles nothing. Give them
+one finish level and state what each gives up, so a polished favorite
+cannot win by looks. Combine their strongest parts, because the losing
+sketch often holds the best answer to one part of the task. Then hand the
+rough version to someone with a task rather than a tour, because a task
+shows where they hesitate. If you have to explain it, that is the finding.
 
 ## Where this stops
 

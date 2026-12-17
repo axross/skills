@@ -9,11 +9,13 @@ visual design.
 
 ## Marks
 
-The same mark means the same thing on every screen.
+The same mark means the same thing on every screen, because a mark that
+changes meaning reads as a difference nobody decided.
 
 ```text
 [ Save ]            an action the user can take
 [[ Save ]]          the primary action on this screen
+[[ Saving... ]]     the primary action while it runs, not pressable again
 [- Save -]          an action that is not available yet
 |______________|    a text field
 |-- reason --|      a field that is not available yet, and why
@@ -24,9 +26,9 @@ The same mark means the same thing on every screen.
 < Back              return to the previous place
 --->                the path when the action succeeds
 - - ->              the path when it fails or the user turns away
-[intent, length]    words not yet written, labeled by purpose and size
+[length, intent]    words not yet written, labeled by size and purpose
 |Choose...     v|   a field that opens a list
-| Summary     > |   a row that opens another place
+| Summary     > |   a row that opens a further list or form
 ####......          progress, the filled part done
 Undecided: ...      a decision not yet made, written where it applies
 (1)                 a note the screen cannot show, listed beside it
@@ -44,8 +46,9 @@ Empty               Display name
 Filled, long        Display name
                     |Amara Okonkwo-Lindqvist de la |
                     |Fuente                        |
-                    (1) The longest plausible name wraps to
-                        two lines instead of being cut.
+                    (1) Undecided: wrap the longest plausible name
+                        to two lines, or cut it with a way to read
+                        it all.
 
 Invalid             Postal code
                     |12 45_________________________|
@@ -85,8 +88,8 @@ Option groups       [x] Comments on my posts
 Ready               [[ Send invitation ]]
 
 Submitting          [[ Sending... ]]
-                    (1) Pressing again does nothing. The form
-                        stays visible behind it.
+                    (1) The form stays visible and filled while it
+                        sends.
 
 Unavailable         [- Send invitation -]  Add at least one email address
                     (2) The reason sits beside the action, not in
@@ -95,6 +98,8 @@ Unavailable         [- Send invitation -]  Add at least one email address
 Destructive         [ Delete project ]
                     ---> Delete "Spring catalog" and its 48 files?
                            [ Cancel ]   [[ Delete ]]
+                    Cancel - - -> the project, unchanged
+                    Delete ---> project list, without it
                     (3) Confirmation names what will be lost.
 ```
 
@@ -103,11 +108,11 @@ Destructive         [ Delete project ]
 ### A group of settings
 
 ```text
-ACCOUNT
+Account
 | Email address        ana.r@example.org       > |
 | Password             changed 3 months ago    > |
 
-NOTIFICATIONS
+Notifications
 | Summary              Daily                   > |
 | Mentions             [x]                       |
 
@@ -119,7 +124,7 @@ NOTIFICATIONS
 
 ```text
 None                Shared with you
-                    (nothing shared yet; see "First use" below)
+                    [one-line reason nothing is shared yet]
 
 One                 Shared with you
                     | Budget review.pdf       Lena K.     2 days ago |
@@ -164,6 +169,7 @@ Projects
 |                                                |
 |            [[ Create a project ]]              |
 |                                                |
+[[ Create a project ]] ---> new project form
 (1) The empty screen leads to the action that fills it.
 ```
 
@@ -174,10 +180,10 @@ Search  |invoice march______________|  [ Clear ]
 Filters: Paid only  [ Remove ]
 
 No invoices match "invoice march" among paid invoices.
-[ Search all invoices ]
+[[ Search all invoices ]]
 (1) The query and filter stay, so the user can see why
     nothing matched and loosen one thing.
-[ Search all invoices ] ---> results without the filter
+[[ Search all invoices ]] ---> results without the filter
 ```
 
 ### Waiting for content
@@ -201,8 +207,9 @@ Uploading 3 of 7 photos
 | sunset.jpg      uploading...      |
 | ...4 more       waiting           |
 [ Cancel remaining ]
+[ Cancel remaining ] - - -> album with the 2 finished photos
 (1) The user can leave this screen and progress continues.
-    Undecided: where they learn that it finished.
+(2) Undecided: where they learn that it finished.
 ```
 
 ### Submitting a form
@@ -214,7 +221,7 @@ City     |Port Ellery______________|
 [[ Saving... ]]
 (1) Fields stay visible and filled while saving.
 ---> Address list, with the new address shown first
-- - -> see "Lost connection" below
+- - -> the same form, every field kept, with the reason it failed
 ```
 
 ## Error states
@@ -240,7 +247,7 @@ Reply to Tomas B.
 |added two comments on the footpath section. |
 
 Not sent. You are offline.
-[ Try again ]  [ Save as draft ]
+[[ Try again ]]  [ Save as draft ]
 (1) Lands on: the same reply, not an error page.
 (2) Kept: the whole message.
 (3) Then: send again when the connection returns,
@@ -251,9 +258,9 @@ Not sent. You are offline.
 
 ```text
 Budget review.pdf
-| You can view this file but not edit it.       |
-| Lena K. owns it.                              |
-| [ Ask Lena for edit access ]   [ Make a copy ]|
+| You can view this file but not edit it.        |
+| Lena K. owns it.                               |
+| [[ Ask Lena for edit access ]] [ Make a copy ] |
 (1) Lands on: the file, readable.
 (2) Kept: the user's place in the file.
 (3) Then: ask the owner, or work on a copy.
@@ -270,7 +277,7 @@ Invitations
 | jun@example.org     sent                         |
 | ana.r@example       not sent: address incomplete |
 | team-leads          not sent: not a person       |
-[ Fix and resend the 2 ]
+[[ Fix and resend the 2 ]]
 (1) Lands on: the result, item by item.
 (2) Kept: the 4 that succeeded; nothing is sent twice.
 (3) Then: correct only what failed.
