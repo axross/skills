@@ -63,8 +63,6 @@ Busy                Username
 
 Unavailable         Delivery date
                     |-- choose an address first --|
-                    (4) Says what unlocks it, rather than only
-                        refusing.
 ```
 
 ### Choice
@@ -92,15 +90,12 @@ Submitting          [[ Sending... ]]
                         sends.
 
 Unavailable         [- Send invitation -]  Add at least one email address
-                    (2) The reason sits beside the action, not in
-                        a message that appears after a press.
 
 Destructive         [ Delete project ]
                     ---> Delete "Spring catalog" and its 48 files?
                            [ Cancel ]   [[ Delete ]]
                     Cancel - - -> the project, unchanged
                     Delete ---> project list, without it
-                    (3) Confirmation names what will be lost.
 ```
 
 ## Groups and lists
@@ -117,7 +112,6 @@ Notifications
 | Mentions             [x]                       |
 
 | Delete account                               > |
-(1) The irreversible item sits alone, at the end.
 ```
 
 ### A list in four lengths
@@ -170,7 +164,6 @@ Projects
 |            [[ Create a project ]]              |
 |                                                |
 [[ Create a project ]] ---> new project form
-(1) The empty screen leads to the action that fills it.
 ```
 
 ### Nothing found
@@ -192,9 +185,7 @@ No invoices match "invoice march" among paid invoices.
 Messages
 | loading messages...                |
 < Back   [ New message ]
-(1) While waiting, the user can still go back or
-    start a new message.
-(2) Undecided: what appears if waiting runs long.
+(1) Undecided: what appears if waiting runs long.
 ```
 
 ### Work in progress
