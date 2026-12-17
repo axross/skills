@@ -58,7 +58,7 @@ describe("Claude review requests", () => {
       "Install Subprocess Isolation Dependencies",
       "actions/checkout@v4",
       "Verify the pull request target",
-      "anthropics/claude-code-action@v1.0.298",
+      "anthropics/claude-code-action@v1",
     ]);
     assert.equal(job.env.REVIEW_BRANCH, "main");
     assert.equal(checkout.id, "checkout");
