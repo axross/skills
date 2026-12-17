@@ -9,7 +9,7 @@ Design for the person whose conditions are least like yours. An interface
 built around its author's eyes, mouse and bright screen serves the person
 least likely to need help, and fails the rest where its author never looks.
 
-## Make the ranking and every state perceptible
+## What must everyone perceive and reach?
 
 What the flow ranked first reads first for everyone. Keep that order, each
 state distinct and each cue legible when the theme changes, the text grows or
@@ -19,23 +19,28 @@ emphasis everywhere ranks nothing.
 
 Let touch, pointer, keyboard and assistive technology reach every action, so
 nothing rests only on hover, a precise drag or a gesture. Size a target for a
-real finger, not for a cursor.
+real finger, which is blunter than a cursor.
 
 Give focus, hover, pressed, busy, disabled and error each their own look.
 When two hold at once, keep both visible. An error border that replaces the
 focus ring tells someone what went wrong but hides where they are.
 
-## Say it through cues that fail differently
+## Which cues carry the meaning?
 
 Any single cue can disappear: color for someone who cannot tell red from
 green, hover on a touch screen, a placeholder once someone types, size and
 position for someone who cannot see the layout. So carry each meaning a person
 relies on, such as a status, an error, a selection, a rank or a chart's
-takeaway, through more than one cue. Pair color with text or shape, and let
-structure and reading order repeat what size shows. Cues that fail under the
-same condition, like a red border and a red icon, count as one.
+takeaway, through more than one cue. Pair color with text that states the
+meaning, or with shape, and let structure and reading order repeat what size
+shows. Cues that fail under the same condition, like a red border and a red
+icon, count as one.
 
-## Keep focus and feedback through change
+A clinic's booking page shows full time slots in pale gray. In bright light,
+or to a screen reader, they look like any other slot. Write "Full" beside
+each one so it survives any screen and speech.
+
+## Where do focus and feedback go?
 
 When the surface changes under someone, keep their place and tell them what
 happened, because a keyboard or screen-reader user cannot see where things
@@ -52,10 +57,3 @@ its submit action available so it can point to what is missing.
 
 Reduced motion removes the travel, not the result. A panel still appears and
 takes focus without sliding in.
-
-## Example
-
-A clinic's booking page shows full time slots in pale gray. In bright light,
-or to a screen reader, they look like any other slot. Write "Full" beside
-each one so it survives any screen and speech. When someone books an open
-slot, keep focus on it and announce the booking, so they keep their place.
