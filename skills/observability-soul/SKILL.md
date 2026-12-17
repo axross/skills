@@ -1,6 +1,6 @@
 ---
 name: observability-soul
-description: When deciding what a running system records about an operation, a failure or a user outcome, choose the signal for the question it must answer, the context that tells causes apart, how an outcome is counted once and whom it belongs to, what to capture ahead or leave out, how to read a gap, and why a signal never disturbs the work or quietly changes meaning.
+description: When deciding what a running system records about an operation, a failure or a user outcome, choose the signal for the question it must answer, the context that tells causes apart, how an outcome is counted once and whom it belongs to, what to capture ahead or leave out, how to read a gap, and how to keep a signal from disturbing the work or changing meaning.
 ---
 
 # Observability
@@ -34,9 +34,9 @@ inherits them.
 
 ## What does a gap mean?
 
-A missing signal is not a zero. When capture failed or was partial, say
-so. A lower sample rate quiets a chart, and quiet reads as health when
-it is blindness. Write down why a rate was lowered, so a choice can be
+A missing signal is not a zero, because quiet reads as health when it
+is blindness. Say so when capture failed or was partial. A lower sample
+rate does the same. Write down why a rate was lowered, so a choice can be
 told from an accident.
 
 ## Did it happen once?
