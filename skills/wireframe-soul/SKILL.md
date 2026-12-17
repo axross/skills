@@ -49,8 +49,8 @@ you find nobody decided whether the other invitations go out, or whether
 the typed addresses survive. When the rest of the screen stays the same,
 draw only the region that changes, so each branch stays cheap to draw.
 When you draw a failure or busy state, take it from the
-[plain-text components](assets/components.md). Each failure there says
-where the user lands, what is kept and what they can do next.
+[plain-text components](assets/components.md). Each error state there
+says where the user lands, what is kept and what they can do next.
 
 ## What does real content do to it?
 

@@ -132,9 +132,9 @@ Many                Shared with you                     134 files
                     (1) The count tells the user how much is
                         still out of view.
 
-Overlong item       | Minutes from the regional planning     Ana R. |
-                    | committee meeting about the riverside  today  |
-                    | footpath, second draft                        |
+Overlong item       | Minutes from the regional planning     Ana R.  |
+                    | committee meeting about the riverside  today   |
+                    | footpath, second draft                         |
                     (2) Undecided: wrap, or cut with a way to
                         read the whole title.
 ```
