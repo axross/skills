@@ -256,6 +256,7 @@ Each entry's status and the index follow the
 - [Deviation — Claude Action release tag](#deviation--claude-action-release-tag)
 - [Deviation — Claude Code host mechanics restated in CLAUDE.md](#deviation--claude-code-host-mechanics-restated-in-claudemd)
 - [Deviation — Codex-hosted rebuild children use the Claude review route](#deviation--codex-hosted-rebuild-children-use-the-claude-review-route)
+- [Deviation — Claude CI supplies an integration base as data](#deviation--claude-ci-supplies-an-integration-base-as-data)
 - [Deviation — the orchestration session squash-merges rebuild pull requests](#deviation--the-orchestration-session-squash-merges-rebuild-pull-requests)
 - [Deviation — rebuild children do not regenerate installed copies](#deviation--rebuild-children-do-not-regenerate-installed-copies)
 - [Deviation — the final rebuild pull request's first round covers a required scope](#deviation--the-final-rebuild-pull-requests-first-round-covers-a-required-scope)
@@ -417,18 +418,44 @@ Each entry's status and the index follow the
 - **What this repository does instead:** Codex-hosted rebuild children request
   post-push review through the Claude review route, the one the review trigger
   phrase starts, as Claude Code children do. The
-  [main-only workflow](./code-review.md#run-the-claude-reviewer) leaves this
-  gate unmet for both hosts.
+  [Claude review workflow](./code-review.md#run-the-claude-reviewer) accepts
+  these bases.
 - **Why:** #1057 records the maintainer's choice of one review route for every
   rebuild child, Codex-hosted ones included, overriding the Codex route for
   that project only.
 - **Scope:** post-push review requests on rebuild pull requests whose base is
-  `souls` or `souls-release`, up to four rounds per pull request. Every other
-  Codex session keeps the Codex route.
+  `souls` or `souls-release`, or their new names `v2` and `v2-release`, up to
+  four rounds per pull request. Every other Codex session keeps the Codex route.
 - **Adoption evidence:** the maintainer's decision recorded in #1057's approved
   plan (provenance), confirmed by the maintainer's merge of the pull request
-  resolving #1058.
+  resolving #1058. For `v2` and `v2-release`, the maintainer's merge of the pull
+  request closing [#1106](https://github.com/axross/skills/issues/1106).
 - **Reassess when:** C-final rewrites `AGENTS.md`, or at the final merge.
+- **Status:** Active.
+
+### Deviation — Claude CI supplies an integration base as data
+
+- **Rule:** Code Review › [Running a Reviewer Safely in CI](../../skills/code-review/references/posted-review-policy.md#running-a-reviewer-safely-in-ci)
+  requires the **base** ref checked out for context. Read at 2b71758.
+- **Counterexample:** Claude CI reviews a pull request into `souls`. Checking
+  out `souls` would load that branch's stale instruction files, while the
+  reviewer must follow the instructions on `main`.
+- **What this repository does instead:** the job keeps `main` checked out for
+  instructions. For a base of `souls`, `souls-release`, `v2` or `v2-release` it exports
+  `CONTRIBUTING.md`, `skills/`, `.github/workflows/` and a list of every path
+  at the verified base commit to a directory outside the workspace. The
+  [reviewer reads them as data](./review-automation.md#verify-the-trusted-checkout).
+  Fetching adds objects only, and the pull request's head is never written to
+  disk.
+- **Why:** it keeps the rule's purpose, that no instruction file of another
+  revision sits where the host loads instructions, and still gives the
+  reviewer the standard and neighbor skills that
+  [REVIEW.md](../../REVIEW.md#soul-skill-rebuild-pull-requests) names.
+- **Scope:** Claude CI reviews of same-repository pull requests into `souls`,
+  `souls-release`, `v2` or `v2-release`. A pull request into `main` keeps the checked-out base.
+- **Adoption evidence:** the maintainer's merge into `main` of the pull request
+  closing [#1106](https://github.com/axross/skills/issues/1106).
+- **Reassess when:** the rebuild ends or the rule changes.
 - **Status:** Active.
 
 ### Deviation — the orchestration session squash-merges rebuild pull requests

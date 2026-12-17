@@ -169,8 +169,9 @@ This repository's post-push review route is an override of the
 stated per host:
 
 - **Claude Code:** In Claude Code sessions, use `@claude review` for post-push
-  review on same-repository PRs targeting `main`. For other PRs the route is unavailable.
-  See [rebuild limits](./docs/operations/code-review.md#run-the-claude-reviewer).
+  review on same-repository PRs targeting `main`, `souls`, `souls-release`, `v2`
+  or `v2-release`. For other PRs the route is unavailable.
+  See [the Claude reviewer](./docs/operations/code-review.md#run-the-claude-reviewer).
 - **Codex:** In Codex sessions, use `@codex review` for post-push review.
 - **Amp:** In Amp sessions, start a fresh review child thread for post-push
   review.
