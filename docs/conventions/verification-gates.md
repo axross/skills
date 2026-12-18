@@ -6,15 +6,16 @@ description: Criteria for merge gates, advisory reports and scheduled audits and
 
 # Verification Gates
 
-Apart from two advisory checks, a check on this repository is exactly one of
-three things: a **merge gate** that blocks a pull request, a **reporting tool**
-that never blocks anything, or a **scheduled audit** that can fail but runs only
-against already-merged text.
+Apart from two advisory checks and one maintenance workflow, a check on this
+repository is exactly one of three things: a **merge gate** that blocks a pull
+request, a **reporting tool** that never blocks anything, or a **scheduled
+audit** that can fail but runs only against already-merged text.
 `docs/glossary.md` defines all three; this document states which is which here,
 why the boundary sits where it does, and the traps a change to any of them can
-fall into. Two checks sit outside the three, and
-[The Review-Workflow Check](#the-review-workflow-check) and
-[The Actions Merge Checks](#the-actions-merge-checks) say why.
+fall into. Three things sit outside the three, and
+[The Review-Workflow Check](#the-review-workflow-check),
+[The Actions Merge Checks](#the-actions-merge-checks) and
+[The Actions Relock Workflow](#the-actions-relock-workflow) say why.
 
 ## The Enforced-Gate Set Lives in Four Places
 
@@ -269,6 +270,34 @@ in CI, so a change to the composite is checked only by a local run.
 workflow, so a reviewer reports a change that breaks the workflow or the
 composite. A pull request can edit the check, so such a change gets human review
 as CI infrastructure.
+
+## The Actions Relock Workflow
+
+[`actions-relock.yaml`](../../.github/workflows/actions-relock.yaml) re-resolves
+the locked action references every Friday and reports the ones whose tag moved
+upstream. It is the third thing outside the three kinds, and it is a scheduled
+maintenance workflow, not a check on a change: it runs only on a schedule or a
+manual dispatch, against already-merged text, so it is not a merge gate and
+cannot be a required status check. It is not one of the scheduled audits either.
+An audit only reads, and its failure is the finding; this workflow's `report`
+job holds `issues: write` to open, update and close one issue, so it joins no
+audit registry and its token is not read-only.
+
+Its other jobs hold less. `relock` has `contents: read` and no secret, and
+`propose` holds only the optional relock token, passed to its script.
+[CI Actions](../operations/ci-actions.md#relock-moved-references-weekly) owns the
+jobs, the expected results and the failure notice, and
+[Development Setup](../operations/development-setup.md#commands) lists the
+workflow's composite contract tests and shell tests as non-gate commands. They
+run nowhere in CI, so a change to the workflow, its composites or the log helper
+is checked only by a local run.
+
+The workflow MUST NOT gain a `pull_request`, `pull_request_target` or `push`
+trigger: it would run the write-scoped `report` job and the `propose` job's
+token on every pull request, from a copy of the workflow that the pull request
+can edit.
+`tests/repository/actions-relock.test.mjs` holds that mechanically, and also
+that no `npm` script runs the workflow or its shell tests.
 
 ## The Naive-Directory-Walk Trap
 

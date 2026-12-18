@@ -21,7 +21,7 @@ under `tools/evaluation/` is laid out.
 ├── .claude/skills/<name>        # installed: a symlink into .agents/skills/<name>/
 ├── .claude/agents/              # agent definitions — never a skill
 ├── docs/                        # this tree
-├── .github/scripts/             # the Claude CI review workflow's advisory tests and YAML reader
+├── .github/scripts/             # the Claude CI review workflow's advisory tests, the YAML reader and the CI log helper
 ├── .github/actions/<name>/      # local composite actions, called as $/.github/actions/<name>
 ├── tools/evaluation/            # the skill evaluation instrument
 │   ├── probe.mjs                # takes one measurement: a scenario's probe matrix, one condition and repetition per probe
@@ -64,6 +64,13 @@ They serve only this repository. They live outside the root `tests/` suite
 because the [workflow check](./verification-gates.md#the-review-workflow-check)
 is advisory.
 
+[`ci-log.sh`](../../.github/scripts/ci-log.sh) is the log helper that the relock
+composites' scripts source. It prints annotations and log groups as GitHub
+Actions workflow commands, records step outputs, environment variables and
+summaries through GitHub's file commands, and fails loudly outside GitHub
+Actions. [`test-ci-log.sh`](../../.github/scripts/test-ci-log.sh) beside it
+tests it, locally and not in CI.
+
 ## Where the Local Composite Actions Live
 
 `.github/actions/<name>/` holds one composite action per directory, called from
@@ -73,8 +80,14 @@ runs the lockfile verification for
 [Actions Merge Checks](./verification-gates.md#the-actions-merge-checks), and
 its `action.spec.mjs` contract test sits beside it. Like `.github/scripts/`, the
 composites serve only this repository, and their tests run locally, not in the
-root `tests/` suite or in CI. [CI Actions](../operations/ci-actions.md)
-holds the references a composite may use and the lockfile procedure.
+root `tests/` suite or in CI. The three relock composites,
+[`relock-actions-lock`](../../.github/actions/relock-actions-lock/action.yml),
+[`propose-actions-relock`](../../.github/actions/propose-actions-relock/action.yml)
+and [`report-actions-relock`](../../.github/actions/report-actions-relock/action.yml),
+serve [Actions Relock](./verification-gates.md#the-actions-relock-workflow) and
+keep their scripts and shell tests in their directories beside the contract
+test. [CI Actions](../operations/ci-actions.md) holds the references a
+composite may use and the lockfile procedure.
 
 ## Both Installed Roots, and the Symlink Between Them
 
