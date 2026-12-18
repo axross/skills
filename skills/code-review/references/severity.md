@@ -53,6 +53,6 @@ The verdict is not the merge recommendation. Apply each severity's merge impact 
 
 ## When in Doubt
 
-Uncertain severity resolves upward, because the two errors are not symmetric: an over-labeled finding costs a little of the author's attention, while an under-labeled one can ship an incident. State the assumption that drove the choice, so the author can confirm or correct it, for example "Critical assuming this route is public; downgrade to Major if it is behind admin auth." If the assumption would change the severity and the caller can answer, ask rather than guess.
+Uncertain severity resolves upward, because the two errors are not symmetric: an over-labeled finding costs a little of the author's attention, while an under-labeled one can ship an incident. State the assumption that drove the choice, so the author can confirm or correct it, for example "Critical assuming this route is public; downgrade to Major if it is behind admin auth." If the assumption would change the severity, ask a clarifying question rather than guess, because an unstated assumption can silently invert whether the finding is valid and the author can settle it in one reply.
 
 This rule is about how much harm a confirmed defect does. Doubt about whether the defect exists is a different question, answered by refuting the suspicion or marking it "needs verification" (see [When the Reviewer Cannot Verify](./evidence-and-reporting.md#when-the-reviewer-cannot-verify)).

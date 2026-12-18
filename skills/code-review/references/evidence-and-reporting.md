@@ -39,7 +39,7 @@ Recommended Actions
 The internal report uses this section order, so a human or a downstream agent parses every report the same way. Omit a section only when it has no content; Summary is always present.
 
 1. **Summary**: 2-4 sentences. State the merge recommendation, then end with the internal verdict.
-2. **Strengths**: a short bullet list of what the change does well, at least one item unless the diff is trivially small (roughly five changed lines or fewer, with no new files). Name something specific, such as "extracts the cache-key derivation into a helper, which makes the call site readable", not generic praise. A report of faults only reads as an attack and tells the author nothing worth preserving. A posted review's summary carries no Strengths item ([Summary Scope](./posted-review-policy.md#summary-scope)).
+2. **Strengths**: a short bullet list of what the change does well, at least one item unless the diff is trivially small (roughly five changed lines or fewer, with no new files). Name something specific, such as "extracts the cache-key derivation into a helper, which makes the call site readable", not generic praise, because a report of faults only reads as an attack and tells the author nothing worth preserving. A posted review's summary carries no Strengths item ([Summary Scope](./posted-review-policy.md#summary-scope)).
 3. **Critical Findings**: numbered. Each entry is `[CRITICAL] file:line — short title`, then a "Risk:" line, a "Fix:" snippet and, when applicable, a "Rule:" line naming the violated rule.
 4. **Major Findings**: the same structure, prefixed `[MAJOR]`.
 5. **Minor Findings & Nits**: concise bullets prefixed `[MINOR]` or `[NIT]`, each with a `file:line`; the fix snippet is optional.
@@ -47,7 +47,7 @@ The internal report uses this section order, so a human or a downstream agent pa
 7. **Verification Evidence**: the commands, manual checks, logs or reasoned checks the review relied on, naming every skipped required check and the residual risk.
 8. **Recommended Actions**: an ordered checklist the author completes before re-requesting review. Include the verification step (the lint or test command, a manual check of the affected surface) after each Critical or Major fix, because a fix that lands without it can trade the original defect for a new one. Phrase each item as an imperative to the future fixer, such as "Apply fix 1, then run the lint command."
 
-Keep every finding in the findings sections; a defect buried in the Summary prose is easy to miss. In an internal self-review, perform the applicable checks and record their findings even where CI enforces them and the project excludes them from posted reviews.
+Keep every finding in the findings sections; a defect buried in the Summary prose is easy to miss. In an internal self-review, perform the applicable checks and record their findings even where CI enforces them and the project excludes them from posted reviews, because the exclusion assumes a second reader and a self-review has none behind it.
 
 ## What Is and Is Not Evidence
 
@@ -59,8 +59,12 @@ Evidence lets a reader confirm a finding without taking the reviewer's word.
 The author's own account of a change cannot corroborate it: a verification table, a criteria checklist and a disclosed figure come from the loop that produced the diff, so a review that re-runs the author's checks and confirms the author's numbers has audited the arithmetic, not the change.
 
 - Do not treat a pull request's own verification table as evidence of correctness.
-- Do not treat "all acceptance criteria met" as sufficient when the criteria were authored in the same loop as the change. Criteria asserting that something is present are monotone in content: adding text can satisfy them but never violate them, so a change can meet every one and still be substantially duplication and bloat. Search separately for what presence-only criteria cannot detect.
-- Compare a code-inspectable actual against any expected numeric band recorded anywhere the review can reach (a linked issue, a plan, prior review discussion) and raise a finding when it falls outside. A band that lived only in prose still binds the review, and the author having disclosed the miss does not discharge it. This applies to code-inspectable figures under the [Acceptance Criteria](./review-lenses.md#acceptance-criteria) boundary, not to excluded external evidence.
+- Do not treat "all acceptance criteria met" as sufficient when the criteria were authored in the same loop as the change.
+  - Criteria asserting that something is present are monotone in content: adding text can satisfy them but never violate them, so a change can meet every one and still be substantially duplication and bloat.
+  - Search separately for what presence-only criteria cannot detect.
+- Compare a code-inspectable actual against any expected numeric band recorded anywhere the review can reach (a linked issue, a plan, prior review discussion) and raise a finding when it falls outside.
+  - A band that lived only in prose still binds the review, and the author having disclosed the miss does not discharge it.
+  - This applies to code-inspectable figures under the [Acceptance Criteria](./review-lenses.md#acceptance-criteria) boundary, not to excluded external evidence.
 - Re-derive a figure the review relies on rather than quoting the author's, which is the author's account; say in the summary when it could not be re-derived.
 
 ## When the Reviewer Cannot Verify
@@ -71,7 +75,7 @@ This rule is about doubt that a defect exists, and it lowers severity. Doubt abo
 
 ## Voice and Content of Findings
 
-A finding gets acted on or argued with according to how it reads.
+A finding gets acted on or argued with according to how it reads. These rules govern every review, posted output included; Strengths alone is internal-only ([Report Structure](#report-structure)).
 
 - Address the code, not the author: "this function does X", not "you wrote a function that does X". Feedback aimed at a person invites defensiveness and pulls the discussion away from the work.
 - Give every Critical and Major finding a "Risk:" or "Why:" line with a concrete failure mode ("operators may follow a stale retry limit when the policy changes"), so the author sees the cost of leaving it and not only the rule name.
@@ -83,6 +87,13 @@ A finding gets acted on or argued with according to how it reads.
 
 The review's only output is the report. It does not change the codebase and does not hand the review to someone else, so write each finding for the caller or the later implementation phase to act on alone.
 
-- Note a "Guideline gap:" bullet under Recommended Actions when the same defect class appears several times in the diff and no current rule covers it cleanly, and propose where a rule could live. A recurring class with no rule keeps reappearing, but the report is not the place to change guidance. An ordinary lint failure, format failure, snapshot update or violation of a documented rule is a normal finding cited against its rule, not a guideline gap.
-- Mark a self-reviewed high-risk change as needing an external gate (user review, post-push review by someone other than the author, or explicit user acceptance) before it counts as merge-ready, and list the gate under Recommended Actions, because a single-agent self-review cannot substitute for another reader where a missed defect could expose private data, break production or destroy content. High-risk: authentication and access control, secrets and environment-variable exposure, rendering of untrusted input, SSRF and outbound fetching, irreversible data or schema migrations, public interface contracts, production configuration, analytics and privacy capture, and broad cross-cutting refactors. Attach the strongest local verification evidence first, so the other reviewer checks a narrowed risk.
-- Defer a decision back to the caller, as a "Decision needed:" entry under Recommended Actions with at least two enumerated options and your tentative recommendation, when a finding is a genuine trade-off with no single right answer from inside the diff: a breaking change to a public interface that already has consumers, a migration irreversible once applied to production, a cost or performance trade-off that needs production data (a short versus a long cache lifetime), or adopting a new third-party service or API key with a budget or vendor-lock implication. Defer a choice between two equally strong conventions the same way when no hard rule breaks the tie, instead of inventing one.
+- Note a "Guideline gap:" bullet under Recommended Actions when the same defect class appears several times in the diff and no current rule covers it cleanly, and propose where a rule could live.
+  - A recurring class with no rule keeps reappearing, but the report is not the place to change guidance.
+  - An ordinary lint failure, format failure, snapshot update or violation of a documented rule is a normal finding cited against its rule, not a guideline gap.
+- Mark a self-reviewed high-risk change as needing an external gate (user review, post-push review by someone other than the author, or explicit user acceptance) before it counts as merge-ready, and list the gate under Recommended Actions.
+  - A single-agent self-review cannot substitute for another reader where a missed defect could expose private data, break production or destroy content.
+  - High-risk: authentication and access control, secrets and environment-variable exposure, rendering of untrusted input, SSRF and outbound fetching, irreversible data or schema migrations, public interface contracts, production configuration, analytics and privacy capture, and broad cross-cutting refactors.
+  - Attach the strongest local verification evidence first, so the other reviewer checks a narrowed risk.
+- Defer a decision back to the caller, as a "Decision needed:" entry under Recommended Actions with at least two enumerated options and your tentative recommendation, when a finding is a genuine trade-off with no single right answer from inside the diff.
+  - Examples: a breaking change to a public interface that already has consumers, a migration irreversible once applied to production, a cost or performance trade-off that needs production data (a short versus a long cache lifetime), or adopting a new third-party service or API key with a budget or vendor-lock implication.
+  - Defer a choice between two equally strong conventions the same way when no hard rule breaks the tie, instead of inventing one.
