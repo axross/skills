@@ -76,8 +76,9 @@ duplicate. If you cannot establish the outcome, record it as unknown.
 Repair only confirmed gaps within your authority.
 
 When a premise changes, revisit the decisions, approvals and evidence that
-depended on it. Distinguish a reported failure from its suspected cause
-and proposed fix so that accepting the report never silently expands scope.
+depended on it. Use the project's feedback evaluation practices where
+available. Otherwise, distinguish the failure from its suspected cause
+and proposed fix. Accepting a report does not expand the agreed scope.
 Verify the threatened behavior again after a repair. Keep a deferred defect
 visible because accepting the risk supplies no evidence of repair.
 
