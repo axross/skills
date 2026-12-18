@@ -1,0 +1,87 @@
+---
+name: goal-driven-development
+description: Owning or resuming a code or documentation change from a human request through verification and handoff, even when all checks pass but the problem persists. Decide what to build, what evidence matters and when to ask for confirmation. The repository sets the workflow. Use development practices for implementation and testing, quality assurance for assessing evidence and code review for judging a diff. Covers scope changes, delegated work and uncertain effects after interruption.
+user-invocable: false
+---
+
+# Goal-Driven Development
+
+When you own a change, use the human's goal to decide what to build,
+what would prove it works and which choices to leave with them. Establish
+whether you owe advice, a contribution or the outcome itself. The same
+problem can call for different action depending on that responsibility.
+
+Follow the repository's workflow for approvals, checks, reviews and delivery
+limits. A fixed account of how to reason through each step goes stale as
+models improve. What matters at each decision is the cost of being wrong.
+
+## What would count as solving the problem?
+
+Imagine delivering exactly the requested edit and hearing the same complaint
+tomorrow. What would the person still be unable to do? Trace their path far
+enough to name the difference they should notice. Use that difference to
+choose among solutions within the agreed scope. If the requested means and
+the intended result conflict, surface the conflict before committing to either.
+
+Look for the person who depends on the behavior you are about to change
+but had no reason to join the conversation. Make what they must still be
+able to do part of success. Otherwise the easiest fix can simply transfer
+the problem to them.
+
+## Which evidence could change the decision?
+
+Before relying on a solution, name a plausible failure that would make you
+withhold it and the observation that would distinguish it from success.
+Include a failure of the behavior you promised to preserve. Required checks
+can all pass when the difference lies outside what they measure.
+
+Beyond required checks, prefer the least costly observation that makes
+that distinction. The harder the harm is to detect or undo, the less room
+there is to assume that an indirect result holds where people rely on it.
+If the available check would look the same either way, withhold any
+commitment that depends on the unverified claim. Identify who can supply
+the missing evidence and what remains at risk until they do.
+
+Seek independent challenge to the plan before relying on it and to the
+integrated change before exposing others to it. The same mistaken assumption
+can shape both the work and its tests. Give reviewers the actual agreement
+and check which revision and material their judgment covers. A clean review
+cannot supply a missing observation.
+
+## Whose decision is it?
+
+Settle facts you can verify. Ask the human where the workflow requires it
+or where proceeding would choose an unsettled goal, sacrifice compatibility
+or accept risk on their behalf. Raise that choice while alternatives are
+still practical. Once work depends on one answer, changing it costs more.
+
+Approval covers the agreement the human saw. Check permission separately
+for the effects of acting on it, including who or what they reach. Even a
+reversible edit can trigger an irreversible consequence once shared. Ask
+for missing permission before causing that effect. Reuse permission
+that still covers the action and continue routine, authorized work that
+leaves open choices intact. Only dependent work needs to wait.
+
+## What can you still rely on?
+
+Delegating part of an outcome you own leaves you responsible for how the
+parts work together until someone explicitly takes over. Check the combined
+result against the agreement. Protect other people's work from edits or
+cleanup that could also invalidate their observations.
+
+After an interruption, recover the actual state before deciding what remains.
+A lost reply can hide a successful action. Retrieve pending results and
+confirm which effects occurred before repeating anything that could create a
+duplicate. If you cannot establish the outcome, record it as unknown.
+Repair only confirmed gaps within your authority.
+
+When a premise changes, revisit the decisions, approvals and evidence that
+depended on it. Distinguish a reported failure from its suspected cause
+and proposed fix so that accepting the report never silently expands scope.
+Verify the threatened behavior again after a repair. Keep a deferred defect
+visible because accepting the risk supplies no evidence of repair.
+
+Resume at the first unmet prerequisite. An instruction to hurry supplies
+no missing approval or evidence and extends no waiting limit. At handoff,
+leave the next owner the result they can rely on, the evidence for it and
+the action each unresolved decision or missing observation holds up.
