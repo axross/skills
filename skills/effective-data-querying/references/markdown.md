@@ -81,7 +81,7 @@ Each of these is a trap a query falls into silently:
 
 ## Fallbacks
 
-Without treemd, `rg` stands in for the outline and the frontmatter map, and a ranged read prints the section. Never read frontmatter with `yq --front-matter=extract` instead ([yq.md](./yq.md#markdown-frontmatter)).
+Without treemd, `rg` stands in for the outline and the frontmatter map, and a ranged read prints the section. [yq.md](./yq.md#markdown-frontmatter) explains why `yq --front-matter=extract` is not a fallback.
 
 ```sh
 rg -n '^#{1,6} ' doc.md

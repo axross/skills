@@ -42,10 +42,10 @@ The key words "MUST", "MUST NOT", "SHOULD" and "SHOULD NOT" mark the author's op
 
 A fallback's extra cost recurs in every later session on that machine, and the human cannot see it unless told. Two tests apply, for different reasons: the version command decides whether to use a tool now; whether your own shell — the one your commands run in by default — finds the command at all decides whether the tool is missing rather than misconfigured.
 
-- MUST report, once per task, in the completion report and not mid-task, each query tool that your own shell does not find (`command -v` prints nothing, or `Get-Command` finds nothing on PowerShell) when the task used a fallback for it. Reason: the human decides whether to install, and needs to know the cost to decide.
+- MUST report, once per task, in the completion report and not mid-task, each query tool (`jq`, `yq`, `treemd`, `rg`) that your own shell does not find (`command -v` prints nothing, or `Get-Command` finds nothing on PowerShell) when the task used a fallback for it. Reason: the human decides whether to install, and needs to know the cost to decide.
 - MUST name in that report the tool and the fallback used, and give the bytes the fallback put into context against the size of the answer it needed, labelled as an estimate and as an upper bound on what the tool could have saved, or say that it cannot be estimated. Note those byte counts when you fall back. Reason: an unmeasured percentage would be invented.
-- MUST, as a delegated actor that fell back, say so in your handback, so the actor that reports to the human can carry it once.
-- A tool that is found but fails its version check, a `yq` that is not mikefarah's, a tool your own shell finds but a sub-shell such as `bash -c` or `xargs` cannot see, or a fallback taken because the environment forbids running the tool owes no report. Reason: this rule reports a tool that is not installed; a command that is found but does not run is an environment fault, which the machine's or project's own rules report.
+- MUST, as a delegated actor that fell back, say so in your handback; and MUST, as the actor that reports to the human, carry each such handback into that one report.
+- A tool that is found but fails its version check, a `yq` that is not mikefarah's, a tool your own shell finds but a sub-shell such as `bash -c` or `xargs` cannot see, or a fallback taken because the environment forbids running the tool owes no report. Reason: this rule reports a tool that is not installed; a command that is found but does not run is an environment fault this rule does not cover, and the machine's or project's own rules, where they exist, decide whether to report it.
 
 ## Choosing a route
 
@@ -77,7 +77,8 @@ See [reading-files.md](./references/reading-files.md) for:
 
 See [command-output.md](./references/command-output.md) for:
 
-- measured byte savings of `gh`, `git` and `npm` summary forms and field selection, and what `gh --jq`'s built-in engine does not accept
+- measured byte savings of `gh`, `git` and `npm` summary forms and field selection, and that `gh --jq` takes none of jq's options (`--arg`, `-n`, `-e`) and lacks built-ins such as `keys_unsorted`
+- filtering at the source (API parameters, `--limit`), an explicit limit on list commands, and saving a slow, paid or rate-limited command's output once to scratch
 - exit-status answers, capped listings, and saving test, build and CI logs to a file before querying them
 
 ### Searching a tree
@@ -100,7 +101,7 @@ See [jq.md](./references/jq.md) for:
 
 See [yq.md](./references/yq.md) for:
 
-- telling mikefarah yq from the other `yq`, `-o=json -I0` for lists and mappings, and `null` printed with exit 0 for a missing key
+- `-o=json -I0` for lists and mappings, and `null` printed with exit 0 for a missing key
 - multi-document files, stderr warnings, and the unrelated lines an in-place edit reformats
 
 ### Markdown

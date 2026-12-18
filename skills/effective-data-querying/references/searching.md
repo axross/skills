@@ -27,7 +27,7 @@ rg -n -m 3 --heading 'TODO' src/             # at most 3 matches per file
 rg -o -N -r '$1' '"version": "([^"]+)"' package.json
 ```
 
-Whenever the tree may hold minified, generated or single-line data files, bound line width this way: one such line can be larger than everything else the search prints.
+These are rg's forms of the byte bound in [SKILL.md](../SKILL.md), for a tree that may hold minified, generated or single-line data files.
 
 ## What rg reads and skips
 
@@ -40,7 +40,7 @@ By default ripgrep skips files matched by `.gitignore` and similar ignore files,
 
 ## Without ripgrep
 
-Inside a repository, `git grep` searches tracked files only and never follows symlinked directories. Elsewhere, `grep -rI --exclude-dir=.git --exclude-dir=node_modules`, with `-R` (GNU) or `-RS` (BSD and macOS) instead of `-r` where the tree holds symlinked directories; plain `grep -rn` walks every dependency directory. The files-first questions still apply: `git grep -l`, `-c` and `-q`, and `grep -rIl` and `-rIq`. Count files with `grep -rIl … | wc -l`, since `grep -rIc` prints a line for every file, `:0` included. `-M` exists only in ripgrep: bound lines with `| cut -c1-300` or a bounded `-o -E` regex.
+Inside a repository, `git grep` searches tracked files only and never follows symlinked directories. Elsewhere, use `grep -rI --exclude-dir=.git --exclude-dir=node_modules`, and swap `-r` for `-R` (GNU) or `-RS` (BSD and macOS) where the tree holds symlinked directories; plain `grep -rn` walks every dependency directory. The files-first questions still apply: `git grep -l`, `-c` and `-q`, and `grep -rIl` and `-rIq`. Count files with `grep -rIl … | wc -l`, since `grep -rIc` prints a line for every file, `:0` included. `-M` exists only in ripgrep: bound lines with `| cut -c1-300` or a bounded `-o -E` regex.
 
 ## Hand off to a structured query
 

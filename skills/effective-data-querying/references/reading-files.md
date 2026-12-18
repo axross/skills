@@ -13,7 +13,7 @@ sed -n '120,168p' src/server.ts            # one range of a large source file
 head -c 2000 response.json; echo           # the start of a one-line file, bounded in bytes
 ```
 
-A ranged read does not help with minified or generated content: one line of it can be the whole file, so bound it with `head -c` or `cut -c`, or query it.
+A ranged read does not help with minified or generated content, since one line of it can be the whole file; `head -c` and `cut -c` are the byte bounds for it.
 
 ## Lockfiles, manifests and dumps
 

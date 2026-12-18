@@ -28,7 +28,7 @@ Measured in one repository with gh 2.106, git 2.54 and npm 11.21; the [gh manual
 | `git`    | `--porcelain`, `--format=`, `-z` | `--name-only`, `--name-status`, `--stat`, pathspecs    |
 | `npm`    | `--json`                         | `npm pkg get FIELD`, `npm view PKG FIELD`, `--depth`   |
 
-Request only the fields the task uses, and truncate free-text fields such as bodies inside the filter (`.body[:200]`), since a field list does not bound a field's size. `gh … --json` without field names prints the list of available fields, which is cheaper than fetching every field to find one. `gh --jq` and `gh api --jq` filter with an engine built into gh that accepts jq syntax but not jq's command-line options such as `--arg`, `-n` or `-e`; pipe `--json` output to the standalone `jq` when a filter needs them ([jq.md](./jq.md) lists what else the built-in engine lacks).
+Request only the fields the task uses; `.body[:200]` is the in-filter form of the byte bound in [SKILL.md](../SKILL.md) for a free-text field. `gh … --json` without field names prints the list of available fields, which is cheaper than fetching every field to find one. `gh --jq` and `gh api --jq` filter with an engine built into gh that accepts jq syntax but not jq's command-line options such as `--arg`, `-n` or `-e`; pipe `--json` output to the standalone `jq` when a filter needs them ([jq.md](./jq.md) lists what else the built-in engine lacks).
 
 ```sh
 gh pr view 123 --json state,mergedAt,title --jq '[.state, .mergedAt, .title] | @tsv'

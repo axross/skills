@@ -51,7 +51,7 @@ jq -c '.items[] | select(.status == "failed") | .log |= .[:200]' runs.json | hea
 jq -cn 'reduce inputs as $r ({}; .[$r.level // "none"] += 1)' app.jsonl
 ```
 
-`head -c` in the third line bounds the bytes printed; it is not relied on to stop the work. Its `.log |= .[:200]` truncates a long string inside the query, since projecting a field does not bound how large its value is. The last line counts a JSON Lines file without loading it.
+`head -c` in the third line bounds the bytes printed; it is not relied on to stop the work. Its `.log |= .[:200]` is the in-query form of the byte bound in [SKILL.md](../SKILL.md). The last line counts a JSON Lines file without loading it.
 
 - MUST use `-n` with `inputs` and `limit` or `first` when a multi-value run should stop early, rather than relying on `| head`. Reason: the table above.
 - SHOULD NOT use `-s`/`--slurp` to count, search or stop early in JSON Lines larger than a few megabytes. Reason: it loads every value before the filter starts. Sorting or grouping a small file with `-s` is fine.
