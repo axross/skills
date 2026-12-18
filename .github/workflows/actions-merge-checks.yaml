@@ -1,0 +1,40 @@
+name: Actions Merge Checks
+
+# an advisory check, outside the three merge gates: it reports a pull request
+# whose workflow lockfile no longer matches its workflows. it runs only when a
+# change touches the workflows or the local composites, and gates nothing. see
+# docs/operations/ci-actions.md for what the check catches and what it misses,
+# and docs/conventions/verification-gates.md for why it is not a gate.
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/**"
+      - ".github/actions/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/**"
+      - ".github/actions/**"
+
+# cancel superseded runs on PR refs only: on the default branch every push is a
+# distinct merged commit whose check must run to completion.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify Workflow Lockfile
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify Lockfile
+        uses: $/.github/actions/verify-actions-lock

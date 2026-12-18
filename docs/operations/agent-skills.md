@@ -256,7 +256,6 @@ Each entry's status and the index follow the
 
 - [Deviation — Claude App token and the Actions token trial](#deviation--claude-app-token-and-the-actions-token-trial)
 - [Deviation — Claude CI review scope](#deviation--claude-ci-review-scope)
-- [Deviation — Claude Action release tag](#deviation--claude-action-release-tag)
 - [Deviation — Claude Code host mechanics restated in CLAUDE.md](#deviation--claude-code-host-mechanics-restated-in-claudemd)
 - [Deviation — Codex-hosted rebuild children use the Claude review route](#deviation--codex-hosted-rebuild-children-use-the-claude-review-route)
 - [Deviation — Claude CI supplies an integration base as data](#deviation--claude-ci-supplies-an-integration-base-as-data)
@@ -356,14 +355,17 @@ Each entry's status and the index follow the
 
 ### Deviation — Claude Action release tag
 
-- **Rule.** [CI Actions › Select a reference](./ci-actions.md#select-a-reference)
-  at 94f93a49 requires a full SHA for actions outside the trusted set.
-- **Exception.** Only steps in `claude-review.yaml` may use
-  `anthropics/claude-code-action@v1.0.298`. The exact release tag makes the
-  selected release visible without a separate SHA mapping. It can move.
-- **Adoption and status.** Active only from the maintainer's merge into
-  `main` of the PR closing [#1091](https://github.com/axross/skills/issues/1091).
-  Reassess on a release or publisher trust change.
+- **Rule.** CI Actions › Select a reference at 94f93a49
+  required a full SHA for actions outside the trusted set.
+- **Exception.** Only steps in `claude-review.yaml` could use
+  `anthropics/claude-code-action@v1.0.298`. The exact release tag made the
+  selected release visible without a separate SHA mapping. It could move.
+- **Adoption and status.** The exception was active from the maintainer's merge
+  into `main` of the PR closing [#1091](https://github.com/axross/skills/issues/1091).
+- **Status.** Resolved. [CI Actions](./ci-actions.md#select-a-reference) no
+  longer requires a SHA for any action: every reference is a version tag from
+  its inventory, and the workflow lockfile fixes its commit. The review workflow now uses
+  `anthropics/claude-code-action@v1`, the same rule as every other reference.
 
 ### Deviation — Claude Code host mechanics restated in CLAUDE.md
 
