@@ -45,8 +45,8 @@ describes that operation. No hosted bot trigger is posted for this route.
 ## Run the Claude reviewer
 
 Post `@claude review` in a dedicated comment on an open same-repository PR
-targeting `main`, `v2` or `v2-release`. The Action
-checks the requester's write access and
+targeting `main`, `v2` or `v2-release`. The Action checks the requester's write
+access and
 [skips forks](./review-automation.md#diagnose-a-missing-review).
 The [workflow](../../.github/workflows/claude-review.yaml) matches the phrase
 anywhere in a new PR comment from an owner, member or collaborator.

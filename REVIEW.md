@@ -92,21 +92,21 @@ follows:
   rule under the [Severity Vocabulary](#severity-vocabulary-for-posted-reviews)
   and is labeled **Important**. Examples are its frontmatter, naming, size
   budget, prohibited-term and asset requirements.
-- A departure from a pinned skill's rule that `CONTRIBUTING.md` does not address
-  is labeled by its concrete impact, Important or Nit, like a judgment of voice
-  or form.
-- A judgment of voice or form is labeled by its concrete impact, Important or
-  Nit.
-- Each skill-conformance finding cites the `CONTRIBUTING.md` rule (at the base,
-  or at the head for the final pull request) or the pinned skill's rule behind
-  it, by heading or bold label and quoted text.
+- A departure from a pinned skill's rule that `CONTRIBUTING.md` does not
+  address, and a judgment of voice or form, are labeled by their concrete
+  impact, Important or Nit.
+
+Each skill-conformance finding cites the `CONTRIBUTING.md` rule (at the base, or
+at the head for the final pull request) or the pinned skill's rule behind it,
+by heading or bold label and quoted text.
 
 Where a pinned skill's rule and a `CONTRIBUTING.md` requirement conflict, the
 review follows these settled conflicts and this process:
 
 - A **conflict** is a case where a pinned skill's rule and a `CONTRIBUTING.md`
   requirement or explicit permission cannot both be followed. A pinned rule that
-  `CONTRIBUTING.md` explicitly permits departing from counts as addressed.
+  `CONTRIBUTING.md` explicitly permits departing from counts as addressed, and
+  such a departure is not a finding.
 - Three conflicts are settled, and none is a finding. This file states them, and
   a pull request body need not quote them:
   - Children do not refresh installed copies before step 9, although the two
@@ -124,8 +124,9 @@ review follows these settled conflicts and this process:
     Subtractive pass.
 - A later ruling settles, for a review, only the conflict it names, and only when
   the pull request body quotes it with a link to its comment on #1114. Reviewers
-  do not open #1114. A reviewer that relies on a quoted ruling says so in its
-  review with the link, so a human can check it.
+  do not open #1114. A reviewer that relies on a quoted ruling says so with the
+  link in a visible pull request comment, as a pull request notice, so a human
+  can check it. This applies to the Claude CI route as well.
 - Any other conflict, including one whose quoted ruling is missing or does not
   cover it, is reported as an **Important** finding that quotes both rules and
   leaves the decision to the maintainer.
@@ -135,17 +136,19 @@ rebuilt skill with its original:
 
 - The pull request body links the original (#1114 step 3). The link is any
   repository path or `github.com/axross/skills` URL with the path segments
-  `skills/<name>` (the segment equal to `<name>`) on `main` or at `42795d6` (or
-  a longer SHA it abbreviates). The reviewer maps it to the `main` workspace
-  path. Before a pull request exists, a plan or pre-push reviewer identifies the
-  original by skill name or catalog row.
+  `skills/<name>` (the segment equal to the original's name) on `main` or at
+  `42795d6` (or a longer SHA it abbreviates). The reviewer maps it to the
+  `main` workspace path. Before a pull request exists, a plan or pre-push
+  reviewer identifies the original by skill name or catalog row.
 - A merged skill is compared with every original, and each part of a split with
   its one original.
 - The comparison checks that the rebuild keeps what `CONTRIBUTING.md` says to
   keep and drops only what it says to drop. A finding from it is labeled by its
   impact.
-- In a posted pull request body that adds or modifies a rebuilt skill, a missing
-  link is reported as a notice, not a finding.
+- In a posted pull request that adds or modifies a rebuilt skill, a body without
+  the link is reported as a notice, not a finding. The reviewer then identifies
+  the original by skill name or catalog row, and the missing link alone does not
+  block completion.
 
 Reviewers read neighbor skills and other repository state as follows:
 
@@ -438,8 +441,8 @@ change as follows:
   [V2 Rebuild Pull Requests](#v2-rebuild-pull-requests)
   states.
 - Drift between a `skills/<name>/` source and its copy under `.agents/skills/`
-  or `.claude/skills/` is not a finding, and neither is a change to
-  `skills-lock.json` or its absence, only on a rebuild pull request that itself
+  or `.claude/skills/` is not a finding, and neither is a missing or stale
+  `skills-lock.json` update, only on a rebuild pull request that itself
   adds or modifies nothing under `.agents/skills/`, `.claude/skills/` or
   `skills-lock.json`. The generated-skill bullet above does not apply to it. Any
   other rebuild pull request, such as step 9's regeneration pull requests, is
@@ -555,7 +558,6 @@ pull requests:
   that itself adds or modifies nothing under `.agents/skills/`,
   `.claude/skills/` or `skills-lock.json`. Any other rebuild pull request, such
   as step 9's regeneration pull requests, is checked normally.
-- `skills-lock.json` changes, on the same condition
 - the `skill-markdownlint` rules on RFC declarations, RFC keywords on every
   normative bullet, rule-section labels and openers, as
   [Ruling 1](https://github.com/axross/skills/issues/1114#issuecomment-7823498278)
