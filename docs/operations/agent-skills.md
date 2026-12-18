@@ -216,16 +216,19 @@ adoption evidence, and when to reassess it. An entry does not quote the skill,
 because the skill's text changes with each refresh.
 
 The rebuild entries record departures from this repository's own process
-documents as well as from skill rules. The maintainer adopted them for the soul
-skill rebuild in [#1057](https://github.com/axross/skills/issues/1057). They
-use the same fields. Each names
-[#1058](https://github.com/axross/skills/issues/1058) as its adoption evidence
-and takes effect only from the maintainer's merge of the pull request resolving
-it. An entry records a departure and grants no operation: #1057's recorded
-grant authorizes the operations. The rebuild's changes are named as in
-[`REVIEW.md`](../../REVIEW.md#soul-skill-rebuild-pull-requests): C1 (the charter
-and catalog in `CONTRIBUTING.md`), C2 (the build and test teardown) and C-final
-(the entry-file rewrite).
+documents as well as from skill rules. Their provenance is the maintainer's
+decision in the plan approval of
+[#1114](https://github.com/axross/skills/issues/1114), the v2 rebuild. They use
+the same fields. Each names the maintainer's merge of the pull request resolving
+[#1116](https://github.com/axross/skills/issues/1116) as its adoption evidence
+and takes effect only from that merge. An entry records a departure and grants
+no operation: #1114's recorded Authorization authorizes the operations. The
+rebuild's changes are named as in
+[`REVIEW.md`](../../REVIEW.md#v2-rebuild-pull-requests): C1-0 (the interim
+standard), C1′ and C1″ (the charter, catalog and later amendments in
+`CONTRIBUTING.md`), C2 (the tooling reduction already on `v2`), step 8 (the
+charter cleanup), step 9 (the entry and process update) and step 10 (the
+release).
 
 The register is not exhaustive. This repository has not audited its other
 documents for departures from a skill rule or a process document, and declaring the register
@@ -260,7 +263,7 @@ Each entry's status and the index follow the
 - [Deviation — the orchestration session squash-merges rebuild pull requests](#deviation--the-orchestration-session-squash-merges-rebuild-pull-requests)
 - [Deviation — rebuild children do not regenerate installed copies](#deviation--rebuild-children-do-not-regenerate-installed-copies)
 - [Deviation — the final rebuild pull request's first round covers a required scope](#deviation--the-final-rebuild-pull-requests-first-round-covers-a-required-scope)
-- [Deviation — #1057's step 7 merge commit is pushed without a pull request](#deviation--1057s-step-7-merge-commit-is-pushed-without-a-pull-request)
+- [Deviation — #1114's step 10 merge commit is pushed without a pull request](#deviation--1114s-step-10-merge-commit-is-pushed-without-a-pull-request)
 - [Deviation — C2 changes the gate set without updating REVIEW.md](#deviation--c2-changes-the-gate-set-without-updating-reviewmd)
 
 ### Deviation — combined plan-gate confirmation
@@ -414,47 +417,51 @@ Each entry's status and the index follow the
   Review Workflows › Post-Push Review Route applies that per-host override.
   Both were read at 42795d6.
 - **Counterexample:** a rebuild child running in Codex opens a pull request
-  into `souls`. The rule sends its post-push review to the Codex route.
+  into `v2`. The rule sends its post-push review to the Codex route.
 - **What this repository does instead:** Codex-hosted rebuild children request
   post-push review through the Claude review route, the one the review trigger
   phrase starts, as Claude Code children do. The
   [Claude review workflow](./code-review.md#run-the-claude-reviewer) accepts
   these bases.
-- **Why:** #1057 records the maintainer's choice of one review route for every
+- **Why:** #1114 records the maintainer's choice of one review route for every
   rebuild child, Codex-hosted ones included, overriding the Codex route for
   that project only.
 - **Scope:** post-push review requests on rebuild pull requests whose base is
-  `souls` or `souls-release`, or their new names `v2` and `v2-release`, up to
-  four rounds per pull request. Every other Codex session keeps the Codex route.
-- **Adoption evidence:** the maintainer's decision recorded in #1057's approved
-  plan (provenance), confirmed by the maintainer's merge of the pull request
-  resolving #1058. For `v2` and `v2-release`, the maintainer's merge of the pull
-  request closing [#1106](https://github.com/axross/skills/issues/1106).
-- **Reassess when:** C-final rewrites `AGENTS.md`, or at the final merge.
+  `v2` or `v2-release`, up to four rounds per pull request. Every other Codex
+  session keeps the Codex route.
+- **Adoption evidence:** the maintainer's decision recorded in #1114's plan
+  approval (provenance), confirmed by the maintainer's merge of the pull request
+  resolving #1116.
+- **Reassess when:** step 9 rewrites `AGENTS.md`, or at the final merge.
 - **Status:** Active.
 
 ### Deviation — Claude CI supplies an integration base as data
 
 - **Rule:** Code Review › [Running a Reviewer Safely in CI](../../skills/code-review/references/posted-review-policy.md#running-a-reviewer-safely-in-ci)
   requires the **base** ref checked out for context. Read at 2b71758.
-- **Counterexample:** Claude CI reviews a pull request into `souls`. Checking
-  out `souls` would load that branch's stale instruction files, while the
-  reviewer must follow the instructions on `main`.
+- **Counterexample:** Claude CI reviews a pull request into `v2`. Checking out
+  `v2` would load that branch's stale instruction files, while the reviewer must
+  follow the instructions on `main`.
 - **What this repository does instead:** the job keeps `main` checked out for
-  instructions. For a base of `souls`, `souls-release`, `v2` or `v2-release` it exports
+  instructions. For a base of `v2` or `v2-release` it exports
   `CONTRIBUTING.md`, `skills/`, `.github/workflows/` and a list of every path
   at the verified base commit to a directory outside the workspace. The
   [reviewer reads them as data](./review-automation.md#verify-the-trusted-checkout).
   Fetching adds objects only, and the pull request's head is never written to
-  disk.
+  disk. The reviewer reads the skills that
+  [REVIEW.md](../../REVIEW.md#v2-rebuild-pull-requests)'s reading exception
+  names as data from the `main` workspace's `skills/` directory. That copy
+  equals the pinned 42795d6 only while `main`'s `skills/` is unchanged since
+  then, and Claude CI cannot check that.
 - **Why:** it keeps the rule's purpose, that no instruction file of another
   revision sits where the host loads instructions, and still gives the
   reviewer the standard and neighbor skills that
-  [REVIEW.md](../../REVIEW.md#soul-skill-rebuild-pull-requests) names.
-- **Scope:** Claude CI reviews of same-repository pull requests into `souls`,
-  `souls-release`, `v2` or `v2-release`. A pull request into `main` keeps the checked-out base.
-- **Adoption evidence:** the maintainer's merge into `main` of the pull request
-  closing [#1106](https://github.com/axross/skills/issues/1106).
+  [REVIEW.md](../../REVIEW.md#v2-rebuild-pull-requests) names.
+- **Scope:** Claude CI reviews of same-repository pull requests into `v2` and
+  `v2-release`. A pull request into `main` keeps the checked-out base.
+- **Adoption evidence:** the maintainer's decision recorded in #1114's plan
+  approval (provenance), confirmed by the maintainer's merge of the pull request
+  resolving #1116.
 - **Reassess when:** the rebuild ends or the rule changes.
 - **Status:** Active.
 
@@ -464,21 +471,23 @@ Each entry's status and the index follow the
   leaves merging to the human, and [AGENTS.md](../../AGENTS.md#project-overview)
   › Project overview, which leaves merging to the maintainer. Both were read at
   42795d6.
-- **Counterexample:** a child pull request into `souls` reaches Ready. The rule
+- **Counterexample:** a child pull request into `v2` reaches Ready. The rule
   leaves its merge to the maintainer.
-- **What this repository does instead:** on the maintainer's instruction, the
-  orchestration session squash-merges a Ready pull request whose base is
-  `souls` or `souls-release`. Ready here means its post-push review converged
-  and its CI passes.
-- **Why:** #1057 records the maintainer's instruction that the orchestration
+- **What this repository does instead:** as #1114's Authorization and step 4
+  state, the orchestration session squash-merges a Ready pull request whose base
+  is `v2` or `v2-release`. Ready here means its post-push review converged and
+  its CI passes. It merges a pilot only at the head the maintainer confirmed, or
+  at a head that differs from it only by clean merges of `v2` touching none of
+  the pull request's own files. Precondition: this entry has merged into `main`.
+- **Why:** #1114 records the maintainer's instruction that the orchestration
   session merges Ready child pull requests into the integration branches, while
   only the maintainer merges into `main`.
-- **Scope:** pull requests whose base is `souls` or `souls-release` and whose
-  head is a `souls-<slug>` branch. Merging into `main` stays with the
-  maintainer.
-- **Adoption evidence:** the maintainer's decision recorded in #1057's approved
-  plan (provenance), confirmed by the maintainer's merge of the pull request
-  resolving #1058.
+- **Scope:** pull requests whose base is `v2` or `v2-release` and whose head is
+  a `v2-<slug>` branch. Excluded: C1-0, which the maintainer merges. Merging
+  into `main` stays with the maintainer.
+- **Adoption evidence:** the maintainer's decision recorded in #1114's plan
+  approval (provenance), confirmed by the maintainer's merge of the pull request
+  resolving #1116.
 - **Reassess when:** the final pull request merges, or the maintainer withdraws
   the instruction.
 - **Status:** Active.
@@ -490,20 +499,22 @@ Each entry's status and the index follow the
   [Installing and Refreshing](#installing-and-refreshing),
   which keep the installed copies and `skills-lock.json` in step with the
   source in the same change. Both were read at 42795d6.
-- **Counterexample:** a rebuild child adds `skills/<name>-soul/`, or deletes a
+- **Counterexample:** a rebuild child rebuilds `skills/<name>/`, or deletes a
   current skill's source. The rules ask it to refresh or retire the installed
   copy and its `skills-lock.json` entry in the same pull request.
 - **What this repository does instead:** rebuild children do not regenerate
   or edit `.agents/skills/` or `skills-lock.json`, which stay as they were at
-  42795d6. C-final removes both.
+  42795d6, until step 9's regeneration pull requests regenerate them from the v2
+  skills.
 - **Why:** the installed copies are the pinned process skills every child
   follows, so regenerating them mid-rebuild would change the process under the
   children's feet.
-- **Scope:** pull requests whose base is `souls` or `souls-release`.
-- **Adoption evidence:** the maintainer's decision recorded in #1057's approved
-  plan (provenance), confirmed by the maintainer's merge of the pull request
-  resolving #1058.
-- **Reassess when:** C-final removes the installed copies, or at the final
+- **Scope:** pull requests whose base is `v2` or `v2-release`, except step 9's
+  regeneration pull requests.
+- **Adoption evidence:** the maintainer's decision recorded in #1114's plan
+  approval (provenance), confirmed by the maintainer's merge of the pull request
+  resolving #1116.
+- **Reassess when:** step 9's regeneration pull requests merge, or at the final
   merge.
 - **Status:** Active.
 
@@ -515,7 +526,7 @@ Each entry's status and the index follow the
   named route per host, and [CLAUDE.md](../../CLAUDE.md#host-mechanics) › Host
   Mechanics' one fresh fallback reviewer instance per round. All were read at
   42795d6.
-- **Counterexample:** the final pull request from `souls-release` to `main`
+- **Counterexample:** the final pull request from `v2-release` to `main`
   exceeds GitHub's 300-file diff limit. The named route cannot be served its
   diff, so the first round cannot cover the whole change on that route, and a
   required scope too large for one context needs several reviewer instances in
@@ -532,36 +543,36 @@ Each entry's status and the index follow the
   adds: the merge resolution, the review fixes, and the files that govern the
   repository.
 - **Scope:** the final pull request, while `gh pr diff` returns HTTP 406 for it.
-- **Adoption evidence:** the maintainer's decision recorded in #1057's approved
-  plan and #1058's plan approval (provenance), confirmed by the maintainer's
-  merge of the pull request resolving #1058.
+- **Adoption evidence:** the maintainer's decision recorded in #1114's plan
+  approval (provenance), confirmed by the maintainer's merge of the pull request
+  resolving #1116.
 - **Reassess when:** the final pull request merges or closes, or GitHub serves
   its diff.
 - **Status:** Active.
 
-### Deviation — #1057's step 7 merge commit is pushed without a pull request
+### Deviation — #1114's step 10 merge commit is pushed without a pull request
 
 - **Rule:** Loop Engineering › Phase Progression › Deliver and Address, under
   which a change is delivered through its own draft pull request and post-push
   review. Also the [standing grant](../../AGENTS.md#standing-grant-for-github-delivery),
   which covers one topic branch and its pull request. Both were read at
   42795d6.
-- **Counterexample:** #1057's Todo step 7 merges `main` into `souls-release`
-  with a real merge commit, and repeats it if `main` moves after the final pull
+- **Counterexample:** #1114's Todo step 10 merges `main` into `v2-release` with
+  a real merge commit, and repeats it if `main` moves after the final pull
   request is open. The rule would deliver each merge through a pull request and
   post-push review of its own.
-- **What this repository does instead:** the step 7 child pushes the merge
-  commit, and any repeat of it, directly to `souls-release` after its pre-push
+- **What this repository does instead:** the step 10 child pushes the merge
+  commit, and any repeat of it, directly to `v2-release` after its pre-push
   review. The commit is reviewed post-push only through the final pull
   request's required scope, which contains it.
-- **Why:** #1057 records the maintainer's approval of its plan as the
+- **Why:** #1114 records the maintainer's approval of its plan as the
   instruction for this merge, and routes the resolution's post-push review
   through the final pull request's required scope.
-- **Scope:** merges of `main` into `souls-release` under #1057's Todo step 7.
-  No other push to `souls-release` bypasses a pull request.
-- **Adoption evidence:** the maintainer's decision recorded in #1057's approved
-  plan (provenance), confirmed by the maintainer's merge of the pull request
-  resolving #1058.
+- **Scope:** merges of `main` into `v2-release` under #1114's Todo step 10. No
+  other push to `v2-release` bypasses a pull request.
+- **Adoption evidence:** the maintainer's decision recorded in #1114's plan
+  approval (provenance), confirmed by the maintainer's merge of the pull request
+  resolving #1116.
 - **Reassess when:** the final pull request merges or closes.
 - **Status:** Active.
 
@@ -573,15 +584,15 @@ Each entry's status and the index follow the
 - **Counterexample:** C2 reduces `package.json`'s `check` chain,
   `merge-checks.yaml` and the commands table to the Prettier format check. The
   rule requires `REVIEW.md`'s do-not-report list to change with them.
-- **What this repository does instead:** C2 changes the gate set on `souls`
+- **What this repository does instead:** C2 changes the gate set on `v2`
   without updating `REVIEW.md`. `REVIEW.md`'s default do-not-report list stays
-  unchanged on `main` until C-final, and its rebuild paragraph states the
-  reduced set for rebuild pull requests only. C-final restores agreement.
+  unchanged on `main` until step 9, and its rebuild paragraph states the
+  reduced set for rebuild pull requests only. Step 9 restores agreement.
 - **Why:** `REVIEW.md` is in the frozen process set that rebuild children follow
-  and do not edit until C-final.
-- **Scope:** C2's pull requests, until C-final.
-- **Adoption evidence:** the maintainer's decision recorded in #1057's approved
-  plan (provenance), confirmed by the maintainer's merge of the pull request
-  resolving #1058.
-- **Reassess when:** C-final rewrites `REVIEW.md`.
+  and do not edit until step 9.
+- **Scope:** C2's pull requests, until step 9.
+- **Adoption evidence:** the maintainer's decision recorded in #1114's plan
+  approval (provenance), confirmed by the maintainer's merge of the pull request
+  resolving #1116.
+- **Reassess when:** step 9 rewrites `REVIEW.md`.
 - **Status:** Active.

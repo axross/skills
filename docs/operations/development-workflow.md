@@ -58,7 +58,7 @@ The Claude Code definitions remain under `.claude/agents/`:
   supplies the post-push reviewer only on a fallback route. The per-host
   overrides in [`AGENTS.md`](../../AGENTS.md#code-review-rules) leave that route
   unused here, as [Select the post-push review route](#select-the-post-push-review-route)
-  records, except for the final soul skill rebuild pull request. That pull
+  records, except for the final v2 rebuild pull request. That pull
   request uses `REVIEW.md`'s [rebuild fallback](../../REVIEW.md#adopted-review-arrangements),
   which the [deviation register](./agent-skills.md#deviation--the-final-rebuild-pull-requests-first-round-covers-a-required-scope)
   records. `reviewer.md`'s tool denial covers editing tools and nested spawning, not every
