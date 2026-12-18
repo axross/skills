@@ -15,6 +15,13 @@ Follow the repository's workflow for approvals, checks, reviews and delivery
 limits. A fixed account of how to reason through each step goes stale as
 models improve. What matters at each decision is the cost of being wrong.
 
+When Multiagent Orchestration is available, apply its delegation matrix at
+each checkpoint for investigation, implementation and independent review.
+Respect its eligibility and isolation rules, its limits on direct edits
+and the project's chosen review route. An eligible writer may lack the
+independence or access a review needs. Without that guidance, investigate
+and implement directly where permitted. The same reviews remain required.
+
 ## What would count as solving the problem?
 
 Imagine delivering exactly the requested edit and hearing the same complaint
@@ -35,6 +42,10 @@ withhold it and the observation that would distinguish it from success.
 Include a failure of the behavior you promised to preserve. Required checks
 can all pass when the difference lies outside what they measure.
 
+Agree during planning who can and will supply each essential observation
+before committing to a verification method. A decisive test is of little
+use if nobody responsible for it has access to the conditions it needs.
+
 Beyond required checks, prefer the least costly observation that makes
 that distinction. The harder the harm is to detect or undo, the less room
 there is to assume that an indirect result holds where people rely on it.
@@ -42,11 +53,33 @@ If the available check would look the same either way, withhold any
 commitment that depends on the unverified claim. Identify who can supply
 the missing evidence and what remains at risk until they do.
 
-Seek independent challenge to the plan before relying on it and to the
-integrated change before exposing others to it. The same mistaken assumption
-can shape both the work and its tests. Give reviewers the actual agreement
-and check which revision and material their judgment covers. A clean review
-cannot supply a missing observation.
+## What does each review establish?
+
+The same mistaken assumption can shape both the work and its tests.
+Require a fresh, independent reviewer at each stage.
+
+- **Before asking for human approval**, write a plan and have it reviewed
+  against the original goal. This can expose a misplaced commitment while
+  the human can still choose a different approach.
+- **Obtain human approval**, then implement only the approved plan.
+  Verify the integrated change, then get independent review before the
+  first push or opening a pull request. This catches mistakes in how the
+  work fits together while you can still prevent their publication.
+- **Once the pull request opens**, obtain a separate review of the delivered
+  change. Have the reviewer post the result there so others can check what
+  was assessed. The published diff and promises can differ from what the
+  private reviewer saw.
+
+Give reviewers the actual agreement and check which revision and material
+their judgment covers. A changed promise needs fresh review even at the
+same commit because it changes the test of success. Recording an existing
+decision alone leaves that test intact.
+
+An unread required input leaves review incomplete. A check outside review
+scope stays with the contributor. A clean review cannot supply a missing
+observation, and a passing check cannot supply a missing review. Even if
+the workflow allows an authorized draft with a gap in pre-push review,
+disclose the gap and keep the change in draft.
 
 ## Whose decision is it?
 
@@ -55,12 +88,26 @@ or where proceeding would choose an unsettled goal, sacrifice compatibility
 or accept risk on their behalf. Raise that choice while alternatives are
 still practical. Once work depends on one answer, changing it costs more.
 
-Approval covers the agreement the human saw. Check permission separately
-for the effects of acting on it, including who or what they reach. Even a
-reversible edit can trigger an irreversible consequence once shared. Ask
-for missing permission before causing that effect. Reuse permission
+Approval covers the agreement the human saw. If it changes, pause affected
+work and obtain independent review and human approval of the revised plan
+before implementing it.
+
+Check permission separately for the effects of acting on the plan,
+including who or what they reach. Even a reversible edit can trigger
+an irreversible consequence once shared. Ask for missing permission
+before causing that effect. Reuse permission
 that still covers the action and continue routine, authorized work that
 leaves open choices intact. Only dependent work needs to wait.
+
+Limit human acceptance of risk to the material and risks disclosed and
+the specific next step the human accepted. Permission to share
+a draft leaves the decision about readiness open. Neither decision can
+supply missing required review of the underlying change.
+
+Record the source and scope of a hold in the plan and what would end it.
+On resuming, verify whether that condition holds and who may act.
+Waiting for someone's acceptance leaves open who acts afterward.
+Reserving the action for that person settles it.
 
 ## What can you still rely on?
 
@@ -79,8 +126,11 @@ When a premise changes, revisit the decisions, approvals and evidence that
 depended on it. Use the project's feedback evaluation practices where
 available. Otherwise, distinguish the failure from its suspected cause
 and proposed fix. Accepting a report does not expand the agreed scope.
-Verify the threatened behavior again after a repair. Keep a deferred defect
-visible because accepting the risk supplies no evidence of repair.
+Verify the threatened behavior again after a repair. For a partial fix,
+record what now works and keep the remainder outstanding. Only the human
+can dismiss a remaining concern from pull request review. Record exactly
+what they declined and why. Keep deferred defects visible. Neither
+dismissal nor deferral establishes a repair or changes the agreed criteria.
 
 Resume at the first unmet prerequisite. An instruction to hurry supplies
 no missing approval or evidence and extends no waiting limit. At handoff,
