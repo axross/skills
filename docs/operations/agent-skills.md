@@ -448,11 +448,9 @@ Each entry's status and the index follow the
   at the verified base commit to a directory outside the workspace. The
   [reviewer reads them as data](./review-automation.md#verify-the-trusted-checkout).
   Fetching adds objects only, and the pull request's head is never written to
-  disk. The reviewer reads the originals of rebuilt skills, the pinned
-  `agent-skill-authoring` and `agent-skill-management`, and any skill a
-  boundary claim names that is absent at the base, as data from the `main`
-  workspace's `skills/` directory, as
-  [REVIEW.md](../../REVIEW.md#v2-rebuild-pull-requests) states. That copy
+  disk. The reviewer reads the skills that
+  [REVIEW.md](../../REVIEW.md#v2-rebuild-pull-requests)'s reading exception
+  names as data from the `main` workspace's `skills/` directory. That copy
   equals the pinned 42795d6 only while `main`'s `skills/` is unchanged since
   then, and Claude CI cannot check that.
 - **Why:** it keeps the rule's purpose, that no instruction file of another
