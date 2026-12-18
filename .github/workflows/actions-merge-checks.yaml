@@ -59,9 +59,11 @@ jobs:
           readlink -f "$(command -v awk)"
       - name: Run the shell tests
         run: |
+          # the tests are local tests: run them without the runner's GITHUB_*
+          # variables, which they would otherwise inherit.
           for test in .github/scripts/test-ci-log.sh .github/actions/*/test-*.sh; do
             echo "== $test"
-            bash "$test"
+            env -i PATH="$PATH" HOME="$HOME" bash "$test"
           done
       - name: Run the relock composite
         uses: $/.github/actions/relock-actions-lock
