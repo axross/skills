@@ -8,7 +8,7 @@ Two writers can each deliver a valid patch and together lose a change. Allow one
 
 A second install can silently change the build under test. Where a claim mechanism exists, claim shared devices, apps and ports before mutation, including launch, stop, installation, removal and settings restoration. Release the claim at exercise end.
 
-Never mutate a held target, break someone else's claim or watch for it to clear, even if the owner looks finished. Report the hold and stop that exercise or ask the human. A claim is cooperative and proves no isolation. Without a mechanism disclose sharing, minimize the exercise and qualify observations for possible interference.
+If another session holds the claim, leave the target untouched. Never break that claim or watch for it to clear, even if the owner looks finished. Report the hold and stop that exercise or ask the human. A claim is cooperative and proves no isolation. Without a mechanism disclose sharing, minimize the exercise and qualify observations for possible interference.
 
 ## Append-only recovery
 
