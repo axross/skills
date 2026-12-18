@@ -105,10 +105,14 @@ one-line bump this procedure relies on.
   in the inventory, this table and every use together, then regenerate.
 - **Re-lock without a bump.** A tag can move upstream, and the plain command
   leaves an already-locked entry on its old commit. Run
-  `gh actions-lock --relock --no-narrow`, which re-resolves every reference and
-  advances each moved one to its current commit, then read the diff.
-  [Actions Relock](#relock-moved-references-weekly) reports weekly which
-  references have moved and prints the local steps.
+  `gh actions-lock --relock --no-onboard --no-narrow`, which re-resolves every
+  reference and advances each moved one to its current commit, then read the
+  diff. `--no-onboard` makes the command refuse to add an entry for a workflow
+  or action the lockfile does not track yet and re-pin only the entries it
+  has, which is the form the weekly job runs and the one
+  [Actions Relock](#relock-moved-references-weekly) tells a maintainer to use.
+  Drop `--no-onboard`, or run the plain command, only when the same change adds
+  a workflow or action that needs its entries.
 - **A locked commit left the tag's history.** When verification reports
   "Pinned commit not in upstream history", `--relock` refuses to write. The
   lockfile may have been edited by hand, or the tag's history rewritten or the
@@ -198,16 +202,17 @@ looks for them. It runs every Friday at 17:00 UTC and on a manual dispatch,
 re-resolves every locked reference, and tells a maintainer which entries moved
 upstream. It is a scheduled maintenance workflow outside the three gates, and
 [Verification Gates](../conventions/verification-gates.md#the-actions-relock-workflow)
-says why. It has no `pull_request` or `push` trigger, and no `npm` script or
-hook runs it or its shell tests; `tests/repository/actions-relock.test.mjs`
-checks both. A scheduled workflow runs the default branch's copy, so a pull
+says why. It has no `pull_request`, `pull_request_target` or `push` trigger, and
+no `npm` script, hook, gate registry entry or step of `merge-checks.yaml` runs
+it or its shell tests; `tests/repository/actions-relock.test.mjs` checks both. A scheduled workflow runs the default branch's copy, so a pull
 request does not exercise a change to it, and a manual dispatch needs its own
 authorization.
 
 The workflow has three jobs, each with a 15-minute timeout and serialized by a
-concurrency group that never cancels a run: a second run would race the first
-one's force-push of the proposal branch and could report the same drift in two
-issues.
+concurrency group that never cancels a run in progress: a second run would
+race the first one's force-push of the proposal branch and could report the
+same drift in two issues. A newer run waits, and replaces an older one that is
+still pending.
 
 | Job       | Permissions                       | Secret                                                                      | What it does                                                                                                                           |
 | --------- | --------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -215,16 +220,16 @@ issues.
 | `propose` | `contents: read`                  | the [optional token](#the-optional-relock-token), passed only to its script | Opens or updates a relock pull request when the lockfile changed and the token exists.                                                 |
 | `report`  | `contents: read`, `issues: write` | none; the job's own token                                                   | Opens, updates or closes the relock issue.                                                                                             |
 
-The trust split follows from what runs where. The `relock` job runs a
-third-party action that downloads a binary, so it holds no secret and no write
-token, and it fails when the run changes any file other than the lockfile. The
-`propose` and `report` jobs, which hold the write credentials, never run that
-action. Each accepts the artifact only as the bytes of a lockfile: a regular,
-non-empty file that differs from the checked-out lockfile in the locked commits
-of existing entries and in nothing else, with every entry keyed by a commit
-still locking that commit. Each then builds its own list of changed entries,
-with their compare links, from the two lockfiles and reads nothing else from the
-artifact.
+The trust split follows from what runs where. The `relock` job runs an
+action that downloads and runs a binary at run time, so it holds no secret and
+no write token, and it fails when the run changes any file other than the
+lockfile. The `propose` and `report` jobs, which hold the write credentials,
+never run that action. Each treats the artifact as untrusted bytes: it accepts
+the artifact only as a lockfile in which nothing but the locked commits of
+existing entries changed, and with each key that names a commit still locking
+that commit. `collect-actions-relock.sh --compare` owns the exact rule. Each job
+then builds its own list of changed entries, with their compare links, from the
+two lockfiles and reads nothing else from the artifact.
 
 ### Expected results
 
@@ -238,15 +243,21 @@ artifact.
   notice, and the issue tells a person to relock by hand.
 - **The relock differs from the lockfile in more than commits.** A new entry, a
   changed key or a reordered line is not a moved tag. The `relock` job warns,
-  `propose` refuses the file when it holds the token, and `report` opens or updates the issue with a
-  generic body that lists no entries and then fails the run. Relock by hand and
-  read the whole diff.
+  `propose` refuses the file when it holds the token, and `report` opens or
+  updates the issue with a generic body that lists no entries and then fails the
+  run. Relock by hand and read the whole diff.
 
 ### The relock issue
 
 There is one open issue for the branch the run is on, titled "Moved action refs
 in actions.lock" and found by a hidden marker among the issues that
-`github-actions[bot]` created, so renaming it does not detach it. A new issue is
+`github-actions[bot]` created, so renaming it does not detach it. A manual
+dispatch on a branch other than the default branch gets its own issue, whose
+title starts with `[<branch>] `, the branch name with each character outside
+letters, digits, `.`, `_` and `-` replaced by `-` and cut to 60 characters. Its
+proposal branch is `noissue-actions-relock-` followed by that name and a
+checksum of the exact branch name, so the run cannot replace the default
+branch's proposal, and its pull request targets that branch. A new issue is
 assigned to the repository owner, or to the login in the repository variable
 `ACTIONS_RELOCK_ASSIGNEE` when it is set, and only when GitHub says that login
 can be assigned; an update never assigns again, so a person's unassignment
@@ -258,8 +269,9 @@ never reopened: closing it while references are still moved gets a new issue on
 the next run.
 
 Act on the issue as under [Read a lockfile diff](#read-a-lockfile-diff): relock
-locally, read the diff, and open a pull request, or review and merge the
-relock pull request when there is one.
+locally with `gh actions-lock --relock --no-onboard --no-narrow`, read the diff,
+and open a pull request, or review and merge the relock pull request when there
+is one.
 
 ### The failure notice
 
@@ -290,7 +302,17 @@ request it opens, so the pull request would show none of its checks.
 
 Creating the secret is a repository settings change that needs the
 maintainer's own decision. The token must be able to push a branch and manage
-pull requests in this repository and nothing else.
+pull requests in this repository and nothing else, and it must also be allowed to
+change workflow files. The proposal commit changes
+`.github/workflows/actions.lock`, and GitHub refuses a push with a personal
+access token that touches `.github/workflows/` unless the token has the
+`workflow` scope (a classic token) or the Workflows: write permission (a
+fine-grained token). Confirm a first push with the token when it is created,
+before relying on it.
+
+When `propose` fails, the relock issue says that an expired or revoked token is
+the likely cause. A token without the workflow permission is another cause, and
+the failing job's log has GitHub's actual error.
 
 ## Why a locked commit is enough
 
