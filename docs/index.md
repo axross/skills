@@ -26,7 +26,8 @@ Normative requirements follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.
   sources, installed copies, validators and agent definitions. For a new
   evaluation patch or judgment, use [scenario layout](./conventions/scenario-layout.md).
 - [Verification Gates](./conventions/verification-gates.md) explains which
-  checks block a merge and which produce advisory reports or scheduled audits.
+  checks block a merge, which produce advisory reports or scheduled audits, and
+  why the Actions Relock maintenance workflow is none of them.
 - [Marked Counts](./conventions/marked-counts.md) explains how to keep a number
   in prose synchronized with its source.
 - [Skill Portability](./conventions/skill-portability.md) defines the boundaries
@@ -58,7 +59,7 @@ Normative requirements follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.
   reviewer, [Claude CI Reviewer Controls](./operations/review-automation.md)
   covers App access, offline tests and how to verify review posts.
   [CI Actions](./operations/ci-actions.md) covers the workflow lockfile: the
-  accepted action references, locking, reading a lockfile diff and verifying an
-  update.
+  accepted action references, locking, reading a lockfile diff, verifying an
+  update and the weekly Actions Relock route that reports moved references.
 
 For installation and the skill catalog, see the [repository README](../README.md).

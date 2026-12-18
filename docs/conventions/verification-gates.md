@@ -1,20 +1,21 @@
 ---
 type: Convention
 title: Verification Gates
-description: Criteria for merge gates, advisory reports and scheduled audits and where each is enforced.
+description: Criteria for merge gates, advisory reports and scheduled audits, the checks and the maintenance workflow that sit outside them, and where each is enforced.
 ---
 
 # Verification Gates
 
-Apart from two advisory checks, a check on this repository is exactly one of
-three things: a **merge gate** that blocks a pull request, a **reporting tool**
-that never blocks anything, or a **scheduled audit** that can fail but runs only
-against already-merged text.
+Apart from two advisory checks and one maintenance workflow, a check on this
+repository is exactly one of three things: a **merge gate** that blocks a pull
+request, a **reporting tool** that never blocks anything, or a **scheduled
+audit** that can fail but runs only against already-merged text.
 `docs/glossary.md` defines all three; this document states which is which here,
 why the boundary sits where it does, and the traps a change to any of them can
-fall into. Two checks sit outside the three, and
-[The Review-Workflow Check](#the-review-workflow-check) and
-[The Actions Merge Checks](#the-actions-merge-checks) say why.
+fall into. Three things sit outside the three, and
+[The Review-Workflow Check](#the-review-workflow-check),
+[The Actions Merge Checks](#the-actions-merge-checks) and
+[The Actions Relock Workflow](#the-actions-relock-workflow) say why.
 
 ## The Enforced-Gate Set Lives in Four Places
 
@@ -102,7 +103,7 @@ A **merge gate** blocks a pull request and can say a change is wrong — a yes
 or no. A **reporting tool** produces a number, a ranking, or a routing outcome
 and never fails; it belongs to no gate, no npm script, and no hook, so running
 one is a deliberate act rather than a side effect of proposing a change. A
-**scheduled audit** can fail, but it runs from a schedule against
+**scheduled audit** only reads and can fail, and it runs from a schedule against
 already-merged text rather than against a proposed change.
 
 A check earns reporting-tool or scheduled-audit status for a stated reason,
@@ -269,6 +270,39 @@ in CI, so a change to the composite is checked only by a local run.
 workflow, so a reviewer reports a change that breaks the workflow or the
 composite. A pull request can edit the check, so such a change gets human review
 as CI infrastructure.
+
+## The Actions Relock Workflow
+
+[`actions-relock.yaml`](../../.github/workflows/actions-relock.yaml) re-resolves
+the locked action references every Friday and reports the ones whose tag moved
+upstream. It is the third thing outside the three kinds, and it is a scheduled
+maintenance workflow, not a check on a change: it runs only on a schedule or a
+manual dispatch, against already-merged text, so it is not a merge gate and
+cannot be a required status check. It is not one of the scheduled audits either.
+An audit only reads, and its failure is the finding; this workflow's `report`
+job holds `issues: write` to open, update and close one issue, so it joins no
+audit registry and its token is not read-only.
+
+Its other jobs hold less. `relock` has `contents: read` and no secret, and
+`propose` is the only job that reads a secret, the optional relock token,
+passed to its script.
+[CI Actions](../operations/ci-actions.md#relock-moved-references-weekly) owns the
+jobs, the expected results and the failure notice, and
+[Development Setup](../operations/development-setup.md#commands) lists the
+workflow's composite contract tests and shell tests as non-gate commands. They
+run nowhere in CI, so a change to the workflow, its composites or the log helper
+is checked only by a local run.
+
+The workflow MUST NOT gain a `pull_request`, `pull_request_target` or `push`
+trigger, for two different reasons. A `pull_request` or `push` run uses the copy
+of the workflow in the commit that triggered it, which the author of that
+commit can edit, so a change could rewrite the `report` job and the `propose`
+job and run the edit with their write token and the relock token. A
+`pull_request_target` run uses the base branch's copy, which the pull request
+cannot edit, but it runs with a write token and secrets while the pull request's
+head is untrusted content that the workflow could be pointed at.
+`tests/repository/actions-relock.test.mjs` holds that mechanically, and also
+that no `npm` script runs the workflow or its shell tests.
 
 ## The Naive-Directory-Walk Trap
 
