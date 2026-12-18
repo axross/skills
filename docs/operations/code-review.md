@@ -45,7 +45,7 @@ describes that operation. No hosted bot trigger is posted for this route.
 ## Run the Claude reviewer
 
 Post `@claude review` in a dedicated comment on an open same-repository PR
-targeting `main`, `souls`, `souls-release`, `v2` or `v2-release`. The Action
+targeting `main`, `v2` or `v2-release`. The Action
 checks the requester's write access and
 [skips forks](./review-automation.md#diagnose-a-missing-review).
 The [workflow](../../.github/workflows/claude-review.yaml) matches the phrase
@@ -53,8 +53,8 @@ anywhere in a new PR comment from an owner, member or collaborator.
 A new matching request supersedes a running review of that PR. Unrelated
 comments leave the run alone.
 
-The [#1057 child route](./agent-skills.md#deviation--codex-hosted-rebuild-children-use-the-claude-review-route)
-requires Claude on PRs into those four integration branches. The
+The [#1114 child route](./agent-skills.md#deviation--codex-hosted-rebuild-children-use-the-claude-review-route)
+requires Claude on PRs into those two integration branches. The
 [rebuild fallback](../../REVIEW.md#adopted-review-arrangements) remains
 exclusive to the final PR into `main` under its stated diff limit.
 
