@@ -38,3 +38,30 @@ jobs:
           persist-credentials: false
       - name: Verify Lockfile
         uses: $/.github/actions/verify-actions-lock
+
+  # temporary, for #1113's PR 2 evidence: run the relock shell tests and the
+  # relock composite on a hosted runner. reverted in the next commit.
+  relock-shell-tests:
+    name: Relock Shell Tests (temporary)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Print tool versions
+        run: |
+          for tool in bash join sort cksum cut tr mktemp sed; do
+            printf '%s: ' "$tool"; "$tool" --version 2>&1 | head -n 1
+          done
+          awk -W version 2>&1 | head -n 1 || awk --version 2>&1 | head -n 1
+          readlink -f "$(command -v awk)"
+      - name: Run the shell tests
+        run: |
+          for test in .github/scripts/test-ci-log.sh .github/actions/*/test-*.sh; do
+            echo "== $test"
+            bash "$test"
+          done
+      - name: Run the relock composite
+        uses: $/.github/actions/relock-actions-lock
