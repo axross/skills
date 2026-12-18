@@ -316,10 +316,12 @@ describe("Actions Relock", () => {
     // runs a third-party action, not the report job, and not the workflow's
     // top-level keys (its `env`, `defaults` or `concurrency`).
     const { jobs: _jobs, ...topLevel } = workflow;
-    expect(JSON.stringify(topLevel)).not.toContain("secrets.");
-    expect(JSON.stringify(jobs.relock)).not.toContain("secrets.");
-    expect(JSON.stringify(jobs.report)).not.toContain("secrets.");
-    expect(JSON.stringify(jobs.propose).match(/secrets\./g)).toHaveLength(1);
+    // Match the bare context name, so `secrets['X']`, `toJSON(secrets)` and
+    // `secrets: inherit` count as reads too.
+    expect(JSON.stringify(topLevel)).not.toMatch(/\bsecrets\b/);
+    expect(JSON.stringify(jobs.relock)).not.toMatch(/\bsecrets\b/);
+    expect(JSON.stringify(jobs.report)).not.toMatch(/\bsecrets\b/);
+    expect(JSON.stringify(jobs.propose).match(/\bsecrets\b/g)).toHaveLength(1);
     expect(JSON.stringify(jobs.propose)).toContain(
       "secrets.ACTIONS_RELOCK_GITHUB_TOKEN",
     );
