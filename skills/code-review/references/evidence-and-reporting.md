@@ -8,7 +8,7 @@ A finding the author cannot locate is one they cannot act on, so write each find
 
 - Cite a repo-relative `file:line` (or `file:line-line` for a range) for every finding.
 - Quote the offending code (one to five lines) under the citation when the context is needed to understand the finding.
-- Name the specific rule or contract the finding violates, in plain terms. An appeal to unnamed "best practices" is a finding to drop or sharpen, not to post.
+- Name the specific rule or contract the finding violates, in plain terms. A finding about a convention or policy has no input to trace, so it names the rule it departs from and the cost of leaving it. An appeal to unnamed "best practices" is a finding to drop or sharpen, not to post.
 
 ## Fix Snippet Format
 

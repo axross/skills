@@ -1,6 +1,6 @@
 # Review Scoping
 
-Read this at the start of a review, to bound the work before assessing it. The stance a reviewer takes (judge from the callers' side, charge the change only with what it introduces) is in the [principles](../SKILL.md#principles).
+Read the sections that match your situation, as the route in `SKILL.md` lists them. The stance a reviewer takes (judge from the callers' side, charge the change only with what it introduces) is in the [principles](../SKILL.md#principles).
 
 ## Reviewing Your Own Work
 
@@ -9,7 +9,8 @@ Reviewing a change you wrote or just fixed tempts you to judge what you meant, n
 - Stop editing.
 - Reread the original request and acceptance criteria before the implementation.
 - Treat your earlier reasoning as unverified until the diff and the evidence support it.
-- After fixing a Critical or Major finding, review again, because the fix is new, unreviewed code.
+
+After fixing a Critical or Major finding, review again, because the fix is new, unreviewed code.
 
 ## Default Scope
 
