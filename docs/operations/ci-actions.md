@@ -50,10 +50,10 @@ references:
 
 `tests/repository/action-pins.test.mjs` holds this inventory as exact
 `owner/repo@ref` pairs and checks every workflow step and every composite
-action's `runs.steps` against it. It rejects commit SHAs, exact patch tags other
-than the verify entry, `./` paths, any other reference and a job-level `uses:`, which calls a reusable
-workflow that the lockfile does not cover. It also fails when this page omits an
-inventory entry. It checks the references as written; the lockfile, not this
+action's `runs.steps` against it. It rejects commit SHAs, exact patch tags
+other than the verify entry, `./` paths, any other reference and a job-level
+`uses:`, which calls a reusable workflow that the lockfile does not cover. It
+also fails when this page omits an inventory entry. It checks the references as written; the lockfile, not this
 test, fixes the commits.
 
 Trust attaches to an action repository, not to every repository under a
@@ -109,11 +109,13 @@ one-line bump this procedure relies on.
   "Pinned commit not in upstream history", `--relock` refuses to write. The
   lockfile may have been edited by hand, or the tag's history rewritten or the
   tag moved to an unrelated commit, the case a hijacked tag produces; the tool
-  cannot tell which. Compare the lockfile with `main`; if the change is not
-  yours, restore it and regenerate with `gh actions-lock --no-narrow`. If
-  verification still reports the pin, run
-  `gh actions-lock --accept-moved --no-narrow`, which advances every moved
-  entry in one run, including entries verification did not flag, and read the whole diff as under
+  cannot tell which. Fetch, then compare the lockfile with `origin/main`; if
+  it differs in an entry you did not change, restore it
+  (`git checkout origin/main -- .github/workflows/actions.lock`) and
+  regenerate with `gh actions-lock --no-narrow`. If verification still reports
+  the pin, run `gh actions-lock --accept-moved --no-narrow`, which advances
+  every moved entry in one run, including entries verification did not flag,
+  and read the whole diff as under
   [Read a lockfile diff](#read-a-lockfile-diff) before committing it. A
   transitive entry, such as `oven-sh/setup-bun` under
   `anthropics/claude-code-action`, cannot be accepted this way: upgrade or
