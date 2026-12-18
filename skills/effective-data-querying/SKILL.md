@@ -1,6 +1,6 @@
 ---
 name: effective-data-querying
-description: Reading only what a task needs from a file or a command's output, by asking `jq`, `yq`, `treemd` or `rg` for the answer instead of printing the whole thing into context. Use before opening a large or unfamiliar file, a Markdown document or documentation tree, before running a command whose output may be long — `gh`, `git`, a package manager, a test run, `gh api` — and before changing part of a file. XML, HTML and CSV get a search and a ranged read only. Shell script authoring owns quoting and pipelines; application security owns trust in the input. Covers size checks, structured output flags, outlines, sections, search, bounded output, targeted edits, and falling back when a query tool is missing and reporting it.
+description: Reading only what a task needs from a file or a command's output, by asking `jq`, `yq`, `treemd` or `rg` for the answer instead of printing the whole thing into context. Use before opening a large or unfamiliar file, a Markdown document or documentation tree, or before changing part of a file, and before running a command whose output may be long — `gh`, `git`, a package manager, a test run, `gh api`. XML, HTML and CSV get a search and a ranged read only. Shell script authoring owns quoting and pipelines; application security owns trust in the input. Covers size checks, structured output flags, outlines, sections, search, bounded output, targeted edits, and falling back when a query tool is missing and reporting it.
 user-invocable: false
 ---
 
@@ -14,7 +14,7 @@ The key words "MUST", "MUST NOT", "SHOULD" and "SHOULD NOT" mark the author's op
 
 ## Principles
 
-**Context is paid for twice.** Everything a read prints costs tokens, and material the decision does not need also costs judgment: it competes with the part that matters and can pull a conclusion toward whatever happened to be printed. So before each read, name the question it answers, and ask a tool for that answer. Read whole only when the task needs all of it, or when the content is small enough (a few kilobytes) that reading it costs less than querying it; a larger file is read whole only as a last resort, when no route below is left.
+**Context is paid for twice.** Everything a read prints costs tokens, and material the decision does not need also costs judgment: it competes with the part that matters and can pull a conclusion toward whatever happened to be printed. So before each read, name the question it answers, and ask a tool for that answer. Read whole only when the task needs all of it, or when the content is small enough (a few kilobytes) that reading it costs less than querying it; a small file is also read whole when no route below runs.
 
 - SHOULD answer several questions about one input in one invocation, and MUST NOT launch a tool once per item in a shell loop when the tool can iterate itself. Reason: each invocation parses the input again and costs another turn.
 
@@ -35,7 +35,8 @@ The key words "MUST", "MUST NOT", "SHOULD" and "SHOULD NOT" mark the author's op
 **A tool is available only when it runs where the query runs.**
 
 - MUST run the tool's version command (`jq --version`, `yq --version`, `rg --version`, `treemd --version`) once per tool and shell, in the shell that will run the query, before relying on it; for `yq`, the output must name mikefarah. Reason: `command -v` is not enough — a version manager's shim exists even when no version is configured for the directory, and a host can provide a tool, such as a bundled `rg`, as a function of its own top-level shell that scripts, `bash -c` and `xargs` cannot see.
-- SHOULD fall back down the route row below when a tool does not run; installing it is excluded by the last rule of the next section.
+- SHOULD fall back down the route row below when a tool does not run.
+- MUST NOT install a missing tool yourself, mid-task or because a report suggested it; leave installation to the human and to the machine's or project's rules for installing tools. Reason: installing changes the machine, which is not a side effect of reading a file.
 
 ## Telling the human what a missing tool cost
 
@@ -45,7 +46,6 @@ A fallback's extra cost recurs in every later session on that machine, and the h
 - MUST name in that report the tool and the fallback used, and give the bytes the fallback put into context against the size of the answer it needed, labelled as an estimate and as an upper bound on what the tool could have saved, or say that it cannot be estimated. Note those byte counts when you fall back. Reason: an unmeasured percentage would be invented.
 - MUST, as a delegated actor that fell back, say so in your handback, so the actor that reports to the human can carry it once.
 - A tool that is found but fails its version check, a `yq` that is not mikefarah's, a tool your own shell finds but a sub-shell such as `bash -c` or `xargs` cannot see, or a fallback taken because the environment forbids running the tool owes no report. Reason: this rule reports a tool that is not installed; a command that is found but does not run is an environment fault, which the machine's or project's own rules report.
-- MUST NOT install a missing tool yourself, mid-task or on the strength of that report; leave installation to the human and to the machine's or project's rules for installing tools. Reason: installing changes the machine, which is not a side effect of reading a file.
 
 ## Choosing a route
 

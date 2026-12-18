@@ -1,6 +1,6 @@
 # Markdown
 
-Read this before reading a Markdown document or a tree of them — a README, a spec, an Agent Skill and its references, a documentation bundle whose documents carry YAML frontmatter — when you need one document, one section, one row or one link rather than everything. For a document whose rules you are to follow, the read-in-full rule in [SKILL.md](../SKILL.md) decides how much to read; the queries here only locate that material. Use [treemd](https://github.com/Epistates/treemd) when `treemd --version` runs; otherwise use [Fallbacks](#fallbacks). Examples were run on treemd 0.12.0 and 0.13.0; its [query language](https://github.com/Epistates/treemd/blob/main/docs/QUERY_LANGUAGE.md) is the authority for the installed version.
+Read this before reading a Markdown document or a tree of them — a README, a spec, an Agent Skill and its references, a documentation bundle whose documents carry YAML frontmatter — when you need one document, one section, one row or one link rather than everything. For a document whose rules you are to follow, the read-in-full rule in [SKILL.md](../SKILL.md) decides how much to read; the queries here only locate that material. Use [treemd](https://github.com/Epistates/treemd) when it passes the version check in [SKILL.md](../SKILL.md); otherwise use [Fallbacks](#fallbacks). Examples were run on treemd 0.12.0 and 0.13.0; its [query language](https://github.com/Epistates/treemd/blob/main/docs/QUERY_LANGUAGE.md) is the authority for the installed version.
 
 - MUST give treemd a mode (`-l`, `-s`, `-q`, `--at-line`). Reason: `treemd FILE` alone opens an interactive viewer on a terminal and prints the whole file otherwise.
 - MUST treat an unknown-flag error from an older treemd as the tool being absent for that call, and use the fallbacks. Reason: the queries here were run on 0.12.0 and 0.13.0; a release that rejects a flag cannot answer that query, and guessing at its own flags strays outside what this reference has checked.
@@ -40,7 +40,9 @@ treemd -l -n ref.md                                            # on exit 1: take
 treemd -s 'Upgrades: Before and After' ref.md
 ```
 
-- MUST read a duplicated heading's later occurrence by its line range. Reason: `-s` returns the first match and only notes the duplicates on stderr. An anchor ending in `-1` or `-2` names the second or third heading with that slug.
+An anchor ending in `-1` or `-2` names the second or third heading with that slug.
+
+- MUST read a duplicated heading's later occurrence by its line range. Reason: `-s` returns the first match and only notes the duplicates on stderr.
 
 ## Read the section around a search hit
 

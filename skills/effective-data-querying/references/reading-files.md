@@ -17,7 +17,7 @@ A ranged read does not help with minified or generated content: one line of it c
 
 ## Lockfiles, manifests and dumps
 
-They are large and mostly irrelevant to any one question. In one repository, `cat package.json` printed 994 bytes and `jq -r '.scripts | keys[]' package.json` printed 45; at that size either is fine. The lockfile beside it printed 97,797 bytes whole and 6 bytes for one version through `jq`. When the schema is unknown, probe the shape (top-level keys, an array's length, the keys of its elements) in one bounded call before writing an extraction; [jq.md](./jq.md) has the probes.
+Lockfiles, generated manifests and API dumps are large and mostly irrelevant to any one question. In one repository, `cat package.json` printed 994 bytes and `jq -r '.scripts | keys[]' package.json` printed 45; at that size either is fine. The lockfile beside it printed 97,797 bytes whole and 6 bytes for one version through `jq`. When the schema is unknown, probe the shape (top-level keys, an array's length, the keys of its elements) in one bounded call before writing an extraction; [jq.md](./jq.md) has the probes.
 
 ```sh
 jq -r '.packages["node_modules/prettier"].version' package-lock.json
@@ -28,7 +28,7 @@ Without a query tool for the format, and for formats that have none (XML, HTML, 
 
 ## Logs
 
-A log is read for its end, its first error, or the frequency of its messages, almost never whole. Locate first, then widen to the lines around the hit.
+A log is read for its end, its first error, or the frequency of its messages, almost never whole. Locate first, then widen to the lines around the hit; summarise a JSON Lines log with counts or grouped values before printing any record.
 
 ```sh
 wc -l app.log; tail -n 50 app.log | cut -c1-300

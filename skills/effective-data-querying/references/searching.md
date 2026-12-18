@@ -27,7 +27,7 @@ rg -n -m 3 --heading 'TODO' src/             # at most 3 matches per file
 rg -o -N -r '$1' '"version": "([^"]+)"' package.json
 ```
 
-- MUST bound line width with `-M` or a bounded `-o` regex whenever the tree may hold minified, generated or single-line data files. Reason: one such line can be larger than everything else the search prints.
+Whenever the tree may hold minified, generated or single-line data files, bound line width this way: one such line can be larger than everything else the search prints.
 
 ## What rg reads and skips
 

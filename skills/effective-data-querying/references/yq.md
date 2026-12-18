@@ -4,7 +4,7 @@ Read this when writing a yq expression to read or change part of a YAML or TOML 
 
 ## Which yq
 
-Two unrelated programs install as `yq`, with different syntax, and a filter written for one can fail, or mean something else, in the other. mikefarah yq's `yq --version` output names `mikefarah`; any other output means `yq` is absent for this skill, and the version check in [SKILL.md](../SKILL.md) applies.
+Two unrelated programs install as `yq`, with different syntax, and a filter written for one can fail, or mean something else, in the other. Which one runs is settled by the version check in [SKILL.md](../SKILL.md).
 
 ## Read values, counts and outlines
 

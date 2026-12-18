@@ -83,4 +83,8 @@ jq -r '["id", "status"], (.items[:200][] | [.id, .status]) | @tsv' runs.json
 
 jq has no in-place mode and always re-serialises. Key order is kept, but whitespace changes and some numbers are respelled: `1e3` becomes `1E+3`. Prefer the tool that owns the file (a package manager command for a manifest), and review the diff of any hand-maintained JSON after a jq edit.
 
-- MUST write an edit to a temporary file and move it over the original only after jq exits successfully. Reason: the shell empties a file redirected into before jq reads it, and a failed run would leave it empty or partial. When the call sits in a script, the project's shell-scripting guidance, where it has one, owns failure propagation and cleanup; without it, the `&&` above is the minimum.
+```sh
+jq '.version = "1.4.2"' f.json > f.json.tmp && mv f.json.tmp f.json
+```
+
+- MUST write an edit to a temporary file and move it over the original only after jq exits successfully, as above. Reason: the shell empties a file redirected into before jq reads it, and a failed run would leave it empty or partial. When the call sits in a script, the project's shell-scripting guidance, where it has one, owns failure propagation and cleanup; without it, the `&&` in that command is the minimum.

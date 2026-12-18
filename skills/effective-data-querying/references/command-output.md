@@ -28,7 +28,7 @@ Measured in one repository with gh 2.106, git 2.54 and npm 11.21; the [gh manual
 | `git`    | `--porcelain`, `--format=`, `-z` | `--name-only`, `--name-status`, `--stat`, pathspecs    |
 | `npm`    | `--json`                         | `npm pkg get FIELD`, `npm view PKG FIELD`, `--depth`   |
 
-`gh … --json` without field names prints the list of available fields, which is cheaper than fetching every field to find one. `gh --jq` and `gh api --jq` filter with an engine built into gh that accepts jq syntax but not jq's command-line options such as `--arg`, `-n` or `-e`; pipe `--json` output to the standalone `jq` when a filter needs them ([jq.md](./jq.md) lists what else the built-in engine lacks).
+Request only the fields the task uses, and truncate free-text fields such as bodies inside the filter (`.body[:200]`), since a field list does not bound a field's size. `gh … --json` without field names prints the list of available fields, which is cheaper than fetching every field to find one. `gh --jq` and `gh api --jq` filter with an engine built into gh that accepts jq syntax but not jq's command-line options such as `--arg`, `-n` or `-e`; pipe `--json` output to the standalone `jq` when a filter needs them ([jq.md](./jq.md) lists what else the built-in engine lacks).
 
 ```sh
 gh pr view 123 --json state,mergedAt,title --jq '[.state, .mergedAt, .title] | @tsv'
@@ -59,7 +59,7 @@ gh run view 12345 --log-failed > "$T/ci.log"; rg -n -m 10 -i -M 300 --max-column
 
 Once a full run has located the failure, run only the failing test or target again, with its own output.
 
-These rules hold in whichever actor reads the log: when the host hands a long log to a separate reader, that reader queries it the same way. Whether to delegate the read is the host's or the delegating practice's decision, not this skill's.
+Reading a log through a file and a query holds in whichever actor reads it: when the host hands a long log to a separate reader, that reader queries it the same way. Whether to delegate the read is the host's or the delegating practice's decision, not this skill's.
 
 ## Listings
 
