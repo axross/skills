@@ -1,7 +1,7 @@
 ---
 type: Convention
 title: Verification Gates
-description: Criteria for merge gates, advisory reports and scheduled audits and where each is enforced.
+description: Criteria for merge gates, advisory reports and scheduled audits, the checks and the maintenance workflow that sit outside them, and where each is enforced.
 ---
 
 # Verification Gates
@@ -103,7 +103,7 @@ A **merge gate** blocks a pull request and can say a change is wrong — a yes
 or no. A **reporting tool** produces a number, a ranking, or a routing outcome
 and never fails; it belongs to no gate, no npm script, and no hook, so running
 one is a deliberate act rather than a side effect of proposing a change. A
-**scheduled audit** can fail, but it runs from a schedule against
+**scheduled audit** only reads and can fail, and it runs from a schedule against
 already-merged text rather than against a proposed change.
 
 A check earns reporting-tool or scheduled-audit status for a stated reason,
@@ -293,9 +293,13 @@ run nowhere in CI, so a change to the workflow, its composites or the log helper
 is checked only by a local run.
 
 The workflow MUST NOT gain a `pull_request`, `pull_request_target` or `push`
-trigger: it would run the write-scoped `report` job and the `propose` job's
-token on every pull request, from a copy of the workflow that the pull request
-can edit.
+trigger, for two different reasons. A `pull_request` or `push` run uses the copy
+of the workflow in the commit that triggered it, which the author of that
+commit can edit, so a change could rewrite the `report` job and the `propose`
+job and run the edit with their write token and the relock token. A
+`pull_request_target` run uses the base branch's copy, which the pull request
+cannot edit, but it runs with a write token and secrets while the pull request's
+head is untrusted content that the workflow could be pointed at.
 `tests/repository/actions-relock.test.mjs` holds that mechanically, and also
 that no `npm` script runs the workflow or its shell tests.
 

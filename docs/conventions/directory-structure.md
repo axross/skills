@@ -55,21 +55,23 @@ otherwise treats an installed skill with no source as drift.
 which tier a new skill belongs to; the actual install and refresh procedure is
 in [Agent Skills](../operations/agent-skills.md).
 
-## Where the Review Workflow's Scripts Live
+## Where the Workflow Scripts Live
 
 `.github/scripts/` holds the YAML reader and the
 [offline tests](../../.github/scripts/tests/test-claude-review.mjs) for
-[`claude-review.yaml`](../../.github/workflows/claude-review.yaml).
-They serve only this repository. They live outside the root `tests/` suite
-because the [workflow check](./verification-gates.md#the-review-workflow-check)
+[`claude-review.yaml`](../../.github/workflows/claude-review.yaml). The reader
+and those tests serve only this repository. They live outside the root `tests/`
+suite because the [workflow check](./verification-gates.md#the-review-workflow-check)
 is advisory.
 
 [`ci-log.sh`](../../.github/scripts/ci-log.sh) is the log helper that the relock
-composites' scripts source. It prints annotations and log groups as GitHub
-Actions workflow commands, records step outputs, environment variables and
-summaries through GitHub's file commands, and fails loudly outside GitHub
-Actions. [`test-ci-log.sh`](../../.github/scripts/test-ci-log.sh) beside it
-tests it, locally and not in CI.
+composites' scripts source, and it also serves only this repository. Under
+GitHub Actions it prints annotations and log groups as workflow commands and
+records step outputs, environment variables and summaries through GitHub's file
+commands. Elsewhere it prints plain lines and discards a summary. An output or
+an exported variable that it cannot record fails with an error, in both places.
+[`test-ci-log.sh`](../../.github/scripts/test-ci-log.sh) beside it tests it,
+locally and not in CI.
 
 ## Where the Local Composite Actions Live
 

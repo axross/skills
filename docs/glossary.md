@@ -60,7 +60,7 @@ description: Terms used across the skill library, its agent runtimes, change wor
 
 **Reporting tool** — a check that produces a number, a ranking, or a routing outcome and never fails. It belongs to no **merge gate**, so running one is a deliberate act rather than a side effect of proposing a change.
 
-**Scheduled audit** — a check that can fail, but which runs from a schedule against already-merged text rather than against a proposed change.
+**Scheduled audit** — a check that only reads and can fail, and that runs from a schedule against already-merged text rather than against a proposed change. A scheduled workflow that writes, such as one that opens or closes an issue, is a maintenance workflow, not an audit.
 
 **Failure demonstration** — the evidence that a **merge gate** can fail, produced by planting the violation it exists to catch and observing it reported. A gate with none reads as coverage while providing none.
 

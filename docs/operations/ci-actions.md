@@ -1,7 +1,7 @@
 ---
 type: Convention
 title: CI Actions
-description: How maintainers lock, update and verify the GitHub Actions this repository's workflows run, and what the lockfile does and does not establish.
+description: How maintainers lock, update and verify the GitHub Actions this repository's workflows run, how the weekly relock reports moved references, and what the lockfile does and does not establish.
 ---
 
 # CI Actions
