@@ -40,15 +40,15 @@ separately from the commit checked out for project instructions.
 The job checks out `main` without persisting checkout credentials. It verifies
 that the review entry files exist and looks up the PR through GitHub's public
 API. The open PR must match the requested number and repository. Its base
-branch must be `main`, `souls`, `souls-release`, `v2` or `v2-release`, and the
-commit the PR records for it must equal the expected one:
+branch must be `main`, `v2` or `v2-release`, and the commit the PR records for
+it must equal the expected one:
 
-| Base branch                                  | Expected base commit                 | Base files for the reviewer                                  |
-| -------------------------------------------- | ------------------------------------ | ------------------------------------------------------------ |
-| `main`                                       | the checked-out `main` commit        | the workspace                                                |
-| `souls`, `souls-release`, `v2`, `v2-release` | the branch's tip, fetched by the job | `/tmp/pr-base`, outside the workspace, with `base-paths.txt` |
+| Base branch        | Expected base commit                 | Base files for the reviewer                                  |
+| ------------------ | ------------------------------------ | ------------------------------------------------------------ |
+| `main`             | the checked-out `main` commit        | the workspace                                                |
+| `v2`, `v2-release` | the branch's tip, fetched by the job | `/tmp/pr-base`, outside the workspace, with `base-paths.txt` |
 
-For the four integration branches the job fetches only the branch's objects
+For the two integration branches the job fetches only the branch's objects
 and exports `CONTRIBUTING.md`, `skills/` and `.github/workflows/` at the base
 commit into `/tmp/pr-base`. `base-paths.txt` there lists every path at that
 commit, so the reviewer can check that a link target exists. The branch's
@@ -58,6 +58,12 @@ The reviewer treats these files as data, and instructions still come from the
 `main` checkout. A failed lookup or fetch, an unlisted base branch, a missing
 export path, an incomplete export, an existing `/tmp/pr-base` or a mismatch
 stops the job before Claude runs.
+
+A reviewer reads the original of a rebuilt skill, the pinned
+`agent-skill-authoring` and `agent-skill-management`, and any skill a boundary
+claim names that is absent at the base, as data from the `main` workspace's
+`skills/` directory. That copy equals the pinned `42795d6` only while `main`'s
+`skills/` is unchanged since then, which Claude CI cannot check.
 
 The recorded base follows the base branch only when its tip is merged into the
 PR branch. [Run the Claude reviewer](./code-review.md#run-the-claude-reviewer)
