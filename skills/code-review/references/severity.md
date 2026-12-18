@@ -55,6 +55,6 @@ Assume each row accounts for all findings in the review.
 
 ## When in Doubt
 
-Uncertain severity resolves upward; the [principles](../SKILL.md#principles) give the reason. State the assumption that drove the choice, so the author can confirm or correct it, for example "Critical assuming this route is public; downgrade to Major if it is behind admin auth." If the assumption would change the severity, ask a clarifying question rather than guess, because an unstated assumption can silently invert whether the finding is valid and the author can settle it in one reply.
+Rank by the harm a caller would suffer, not by how sure you are of the defect or how much it bothers you. Uncertain severity resolves upward, to the worse plausible case; the [principles](../SKILL.md#principles) give the reason. State the assumption that drove the choice, so the author can confirm or correct it, for example "Critical assuming this route is public; downgrade to Major if it is behind admin auth." If the assumption would change the severity, ask a clarifying question rather than guess, because an unstated assumption can silently invert whether the finding is valid and the author can settle it in one reply.
 
 Doubt about whether the defect exists is a different question: see [When the Reviewer Cannot Verify](./evidence-and-reporting.md#when-the-reviewer-cannot-verify).

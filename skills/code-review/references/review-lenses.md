@@ -4,6 +4,8 @@ Once scope is set, each lens below asks one question of the change. Correctness,
 
 Where a lens names a capability that owns the domain rules, follow it when the diff touches that area. When the capability is not installed, assess the area by the lens's question, which a capable reviewer can answer unaided. The question never lapses with the owner's absence.
 
+A finding class that is a property which could hold anywhere in the changed surface, such as duplication, dead code or a convention applied inconsistently, has no address to search. Compare the whole changed surface exhaustively for it, and treat a targeted search as evidence only about the hypotheses it tested, never as evidence that the class is covered.
+
 ## Correctness
 
 Does the changed code do what its callers need, on the inputs they can actually send? Correctness is the lens no change skips, because the other lenses assume the code does what it claims. Read the changed logic against the inputs it will receive, not the ones the author had in mind, and check that a changed function's contract (parameters, return shape, thrown errors, side effects) still holds for every caller checked under [Reading Surrounding Context](./scoping.md#reading-surrounding-context). Assess acceptance criteria under the boundary below.

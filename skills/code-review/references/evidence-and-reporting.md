@@ -4,7 +4,7 @@ How to substantiate a finding and what the internal report looks like. The secti
 
 ## Citation Requirements
 
-A finding the author cannot locate is one they cannot act on.
+A finding the author cannot locate is one they cannot act on, so write each finding so the fixer can act on it without rereading the change.
 
 - Cite a repo-relative `file:line` (or `file:line-line` for a range) for every finding.
 - Quote the offending code (one to five lines) under the citation when the context is needed to understand the finding.
@@ -71,7 +71,7 @@ The author's own account is not evidence ([principles](../SKILL.md#principles)).
 
 Mark a finding "needs verification" and lower its severity by one step when it cannot be confirmed without running code (for example, a performance claim with no measurement), and name the command or test the author should run to confirm or refute it. A confident finding the author cannot reproduce costs a chase and erodes trust in the labels.
 
-This rule is about doubt that a defect exists, and it lowers severity. Doubt about how much harm a confirmed defect does resolves upward instead ([When in Doubt](./severity.md#when-in-doubt)); the two do not cancel. Try to refute the suspicion first, and use this rule only for what stays unconfirmed. It does not turn an acceptance criterion excluded by the code-inspection boundary into a reduced-severity finding.
+This rule is about doubt that a defect exists, and it lowers severity. Doubt about how much harm a confirmed defect does resolves upward instead ([When in Doubt](./severity.md#when-in-doubt)); the two do not cancel. Try to refute the suspicion first, by looking for the guard upstream or the caller that never sends the value, and drop what you refute; use this rule only for what stays unconfirmed. It does not turn an acceptance criterion excluded by the code-inspection boundary into a reduced-severity finding.
 
 ## Voice and Content of Findings
 
@@ -85,7 +85,7 @@ A finding gets acted on or argued with according to how it reads. These rules go
 
 ## Escalation and Decisions
 
-The reviewer reports and does not act ([principles](../SKILL.md#principles)); the rules below decide what stays in the report and what goes back to the caller.
+The reviewer reports and does not act ([principles](../SKILL.md#principles)); handing the review itself to another actor leaves the caller without it, and the rules below decide what stays in the report and what goes back to the caller.
 
 - Note a "Guideline gap:" bullet under Recommended Actions when the same defect class appears several times in the diff and no current rule covers it cleanly, and propose where a rule could live.
   - A recurring class with no rule keeps reappearing, but the report is not the place to change guidance.
