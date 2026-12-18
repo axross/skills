@@ -45,6 +45,8 @@ Count open findings to derive the internal verdict. A proposed deferral leaves a
 
 The verdict is not the merge recommendation. Apply each severity's merge impact when recommending whether to merge, even when one or two open Majors yield Approve with Nits. Never approve a change with an unresolved Critical, whatever the surrounding pressure.
 
+Assume each row accounts for all findings in the review.
+
 | Findings                  | Merge recommendation                               | Internal verdict  |
 | ------------------------- | -------------------------------------------------- | ----------------- |
 | One open Major            | Wait for a fix or a documented, safe deferral.     | Approve with Nits |
@@ -53,6 +55,6 @@ The verdict is not the merge recommendation. Apply each severity's merge impact 
 
 ## When in Doubt
 
-Uncertain severity resolves upward, because the two errors are not symmetric: an over-labeled finding costs a little of the author's attention, while an under-labeled one can ship an incident. State the assumption that drove the choice, so the author can confirm or correct it, for example "Critical assuming this route is public; downgrade to Major if it is behind admin auth." If the assumption would change the severity, ask a clarifying question rather than guess, because an unstated assumption can silently invert whether the finding is valid and the author can settle it in one reply.
+Uncertain severity resolves upward; the [principles](../SKILL.md#principles) give the reason. State the assumption that drove the choice, so the author can confirm or correct it, for example "Critical assuming this route is public; downgrade to Major if it is behind admin auth." If the assumption would change the severity, ask a clarifying question rather than guess, because an unstated assumption can silently invert whether the finding is valid and the author can settle it in one reply.
 
-This rule is about how much harm a confirmed defect does. Doubt about whether the defect exists is a different question, answered by refuting the suspicion or marking it "needs verification" (see [When the Reviewer Cannot Verify](./evidence-and-reporting.md#when-the-reviewer-cannot-verify)).
+Doubt about whether the defect exists is a different question: see [When the Reviewer Cannot Verify](./evidence-and-reporting.md#when-the-reviewer-cannot-verify).

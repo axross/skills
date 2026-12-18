@@ -42,7 +42,7 @@ A project may exclude a specific mechanical finding from a posted review when CI
 
 ## Reporting Shape
 
-Post the whole review as one submission of the platform's review mechanism that can carry diff-anchored comments, chosen before the diff is read, even if the review ends up with no findings. Never replace it with loose thread comments, which carry no tally and are easy to lose track of.
+Post the whole review as one submission of the platform's review mechanism that can carry diff-anchored comments (chosen before the diff is read, as [Posted and CI Reviews](../SKILL.md#posted-and-ci-reviews) sets out), even if the review ends up with no findings. Never replace it with loose thread comments, which carry no tally and are easy to lose track of.
 
 For the [duplicate retry limit](./evidence-and-reporting.md#fix-snippet-format), anchor this comment on the added line:
 
@@ -56,8 +56,8 @@ With no other findings or limitations, the summary is `1 important, 0 nits`.
 - Report every finding. The same nit repeated across the diff may share one inline comment that lists each occurrence; nothing is summarized away, and the tally counts every finding, because a finding left out is one the author never sees and the tally is how a reader knows the count is complete.
 - Set the submission's verdict to non-gating when the reviewer is advisory and does not gate merges. That decides the verdict alone and is never a reason to fall back to a looser container.
 - Post a review with no findings through the same container, with a zero tally and no inline comments, so a reader can tell a completed review that found nothing from one that never ran.
-- Keep every review service's trigger phrase out of reviewer-authored prose, summary or inline, because a quoted phrase can start another automated run. A finding about one describes it instead of quoting it. Provider-native boilerplate a project accepts is outside this rule. The GitHub operation practices own the underlying trigger-isolation rule for status, summary and breadcrumb comments; when they are absent, this rule stands alone.
-- A review posted under the human operator's own login, not a separate bot's, is submitted as a COMMENT-type review, so it never approves or blocks in the operator's name. Where the GitHub operation practices are not installed, the rules stated here still apply.
+- Keep every review service's trigger phrase out of reviewer-authored prose, summary or inline, because a quoted phrase can start another automated run. A finding about one describes it instead of quoting it. Provider-native boilerplate a project accepts is outside this rule. The GitHub operation practices own the underlying trigger-isolation rule for status, summary and breadcrumb comments; follow them when the review writes to GitHub, and where they are absent this rule stands alone.
+- A review posted under the human operator's own login, not a separate bot's, is submitted as a COMMENT-type review, so it never approves or blocks in the operator's name. The GitHub operation practices own that rule too; follow them when posting through GitHub, and where they are not installed the rules stated here still apply.
 
 ## Summary Scope
 

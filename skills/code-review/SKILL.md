@@ -6,14 +6,14 @@ user-invocable: false
 
 # Code Review
 
-Use this capability whenever you judge an existing change (a working tree, a branch, a commit range or a pull request) for merge readiness and report what the evidence supports, either as an internal report or as a review posted on a pull request. It can be installed on its own. Where the host project's review rules specify a check, a severity floor or a reporting arrangement, apply them in place of the defaults here.
+Use this capability whenever you judge an existing change (a working tree, a branch, a commit range or a pull request) for merge readiness and report what the evidence supports, either as an internal report or as a review posted on a pull request. It can be installed on its own. Where the host project's review rules specify a check, a severity floor or a reporting arrangement, they apply in addition to the defaults here, and in place of them where they conflict. A project floor added on top of the generic floors does not replace them.
 
 ## Principles
 
 A review is judgment applied to evidence, so this skill states the beliefs that judgment rests on, each with its reason, and leaves out step-by-step procedure. Procedures go stale as models improve, and a capable reviewer already knows how to read a diff. The references hold what it cannot derive: commands, formats, vocabulary, thresholds and the author's opinionated rules, each with its reason.
 
 - **Judge the change from the side of whoever depends on it.** The author knows what the change was meant to do, but its callers meet only what it does. Read the code as the change leaves it, not the intent or the description, and look past the changed lines to the callers.
-- **A finding is a traced path.** Report a failure only when you can trace it from an input nothing rules out to a result a caller would meet. "This looks fragile" gives the author nothing to check.
+- **A finding is a traced path.** Report a defect only when you can trace it from an input nothing rules out to a result a caller would meet. "This looks fragile" gives the author nothing to check. A convention or policy finding names the rule it departs from and the cost of leaving it.
 - **Try to refute a suspicion before reporting it.** Look for the guard upstream or the caller that never sends that value, and drop what you refute. A confident false alarm costs the author an afternoon and makes your next real finding easier to dismiss.
 - **Search beyond the suspicions you started with.** A search for named suspicions returns only what you already imagined. When a finding class is a property that could hold anywhere in the changed surface, such as duplication, dead code or a convention applied inconsistently, compare the whole surface exhaustively, because a property has no address to search.
 - **Rank by harm, and resolve doubt about severity upward.** Harm is what a caller would suffer, not how sure you are or how much it bothers you. When it hangs on something you cannot check, rank at the worse plausible case and name the assumption, because an understated defect ships while an overstated one costs a moment's attention. Whether a defect exists at all is a separate question, covered under [When the Reviewer Cannot Verify](./references/evidence-and-reporting.md#when-the-reviewer-cannot-verify).

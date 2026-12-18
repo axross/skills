@@ -1,6 +1,6 @@
 # What to Flag: Review Lenses
 
-Once scope is set, each lens below asks one question of the change. Load the lenses that materially overlap the diff and skip the rest; a lens is not a checklist to recite.
+Once scope is set, each lens below asks one question of the change. Correctness, code-inspectable acceptance criteria and refactoring opportunities apply to every diff, because any change can be wrong, can miss its criteria or can be simpler, whichever area it touches. The other lenses apply when the diff touches their area; a lens is not a checklist to recite.
 
 Where a lens names a capability that owns the domain rules, follow it when the diff touches that area. When the capability is not installed, assess the area by the lens's question, which a capable reviewer can answer unaided. The question never lapses with the owner's absence.
 
@@ -26,7 +26,7 @@ Is there a smaller, clearer structure the change could have? Examine changed cod
 
 What will this cost the next person to touch it? Flag structure that will cost future readers, but do not block a merge over taste the project has not codified.
 
-For every change that adds content, look for what a reader could lose without losing a rule or behavior, and record what to cut and why, or an explicit "nothing" under Verification Evidence. Look for rules a neighbor already owns, copied upstream documentation, restated general knowledge, routes with no selection condition and obligations out of proportion to the change. A review that only checks the added text for correctness never notices that the text should not exist. For posted output, apply the selected arrangement's [reporting shape](./posted-review-policy.md#reporting-shape) and [summary scope](./posted-review-policy.md#summary-scope).
+For every change that adds content, look for what a reader could lose without losing a rule or behavior, and record what to cut and why in the internal findings, or an explicit "nothing" under Verification Evidence. Look for rules a neighbor already owns, copied upstream documentation, restated general knowledge, routes with no selection condition and obligations out of proportion to the change. A review that only checks the added text for correctness never notices that the text should not exist. For posted output, apply the selected arrangement's [reporting shape](./posted-review-policy.md#reporting-shape) and [summary scope](./posted-review-policy.md#summary-scope).
 
 For the rest of the lens, follow the code maintainability practices (naming that misdescribes, dead code, magic values, speculative abstraction and genuine duplication, complexity and length thresholds, logic at the wrong tier, drive-by refactors) when the diff touches those. Follow the development baseline's comment practices for comments. Two of their rules are opinionated and worth holding in view during review, each with its reason:
 
@@ -37,7 +37,13 @@ Without those capabilities, judge naming, structure and comments by what a maint
 
 ### Design-System Tier Placement
 
-A project's declared tier for domain-neutral UI changes how the speculative-generality and wrong-tier findings apply. A tier counts as declared only when the host project states where it lives, what it admits and who owns it; a lint rule alone, a bare `ui/` or `common/` directory or a statement missing any of the three does not declare one, and the ordinary findings stand. Within a declared tier, a single-consumer UI component the tier admits is not speculative generality or wrong placement, a domain-neutral UI component the change adds or moves into a feature when the tier admits it is a finding (leave pre-existing placement alone), and an unused variant, prop or slot is speculative generality there as anywhere. When the diff adds or moves a UI component, follow the code maintainability practices on a declared design-system tier and the React component development practices on placing UI components in it, which own the full rules; without them, the summary here is the rule.
+A project's declared tier for domain-neutral UI changes how the speculative-generality and wrong-tier findings apply. Counting callers alone keeps a generic component inside its first feature, where that feature's vocabulary leaks into the component's import path and props.
+
+- A tier counts as declared only when the host project states where it lives, what it admits and who owns it. A lint rule alone, a bare `ui/` or `common/` directory or a statement missing any of the three does not declare one, and the ordinary findings stand.
+- Within a declared tier, a single-consumer UI component the tier admits is not speculative generality or wrong placement. A domain-neutral UI component the change adds or moves into a feature when the tier admits it is a finding; leave pre-existing placement alone.
+- An unused variant, prop or slot is speculative generality there as anywhere.
+
+When the diff adds or moves a UI component, follow the code maintainability practices on a declared design-system tier and the React component development practices on placing UI components in it, which own the full rules; without them, the summary here is the rule.
 
 ## Security and Privacy
 

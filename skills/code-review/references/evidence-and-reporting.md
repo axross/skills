@@ -56,7 +56,7 @@ Evidence lets a reader confirm a finding without taking the reviewer's word.
 - A named rule or a reproduced failure path ("if `params.id` is an array, line 22 returns `true` and the guard is skipped") is evidence; a hunch is not. A command, manual check, inspected diff or log is evidence only when the report states what was checked and what was observed. A failing or missing-but-required check is evidence when the report states the expected outcome.
 - A skipped required check is residual risk, never success evidence. Name it and why it was skipped.
 
-The author's own account of a change cannot corroborate it: a verification table, a criteria checklist and a disclosed figure come from the loop that produced the diff, so a review that re-runs the author's checks and confirms the author's numbers has audited the arithmetic, not the change.
+The author's own account is not evidence ([principles](../SKILL.md#principles)). In practice:
 
 - Do not treat a pull request's own verification table as evidence of correctness.
 - Do not treat "all acceptance criteria met" as sufficient when the criteria were authored in the same loop as the change.
@@ -85,7 +85,7 @@ A finding gets acted on or argued with according to how it reads. These rules go
 
 ## Escalation and Decisions
 
-The review's only output is the report. It does not change the codebase and does not hand the review to someone else, so write each finding for the caller or the later implementation phase to act on alone.
+The reviewer reports and does not act ([principles](../SKILL.md#principles)); the rules below decide what stays in the report and what goes back to the caller.
 
 - Note a "Guideline gap:" bullet under Recommended Actions when the same defect class appears several times in the diff and no current rule covers it cleanly, and propose where a rule could live.
   - A recurring class with no rule keeps reappearing, but the report is not the place to change guidance.
@@ -94,6 +94,9 @@ The review's only output is the report. It does not change the codebase and does
   - A single-agent self-review cannot substitute for another reader where a missed defect could expose private data, break production or destroy content.
   - High-risk: authentication and access control, secrets and environment-variable exposure, rendering of untrusted input, SSRF and outbound fetching, irreversible data or schema migrations, public interface contracts, production configuration, analytics and privacy capture, and broad cross-cutting refactors.
   - Attach the strongest local verification evidence first, so the other reviewer checks a narrowed risk.
-- Defer a decision back to the caller, as a "Decision needed:" entry under Recommended Actions with at least two enumerated options and your tentative recommendation, when a finding is a genuine trade-off with no single right answer from inside the diff.
-  - Examples: a breaking change to a public interface that already has consumers, a migration irreversible once applied to production, a cost or performance trade-off that needs production data (a short versus a long cache lifetime), or adopting a new third-party service or API key with a budget or vendor-lock implication.
-  - Defer a choice between two equally strong conventions the same way when no hard rule breaks the tie, instead of inventing one.
+- Defer the decision back to the caller, as a "Decision needed:" entry under Recommended Actions with at least two enumerated options and your tentative recommendation, when a finding involves any of:
+  - a breaking change to a public interface contract (a public URL, an API response shape or another consumer-facing contract) that already has consumers;
+  - a data or schema migration that becomes irreversible once applied to production, such as dropping a non-empty column;
+  - a cost or performance trade-off that needs production data to evaluate, such as a short versus a long cache lifetime, where the rule may be "cache it" but the value is a judgment call;
+  - adopting a new third-party service or API key with a budget or vendor-lock implication.
+- Treat any other genuine trade-off with no single right answer from inside the diff the same way, including a choice between two equally strong conventions when no hard rule breaks the tie. Name the options and recommend one, instead of silently picking a side or inventing a tie-breaker.
