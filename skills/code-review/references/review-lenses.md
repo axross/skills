@@ -55,7 +55,7 @@ When the diff touches secrets, request input, rendered content, outbound request
 
 If this change were wrong, would anything fail, and what was actually run? Review tests as behavior, and treat missing verification as a gap the report names, never silently accepts: unverified is not verified-passing.
 
-When the diff adds or changes tests, follow the unit-testing practices for what a test should assert, snapshots and async behavior, and the end-to-end testing practices for journey tests, locators and flake. When the question is whether the change was verified, such as manual checks of a changed surface or dev-server output, follow the verification-evidence practices (quality assurance). Without them, ask whether a regression in the changed behavior would turn a test red, and record which checks ran and which were skipped.
+When the diff adds or changes tests, follow the unit-testing practices for what a test should assert, snapshots and async behavior, and the end-to-end testing practices for journey tests, locators and flake. When the question is whether the change was verified, such as manual checks of a changed surface or dev-server output, follow the verification-evidence practices (quality assurance). Without them, ask whether a regression in the changed behavior would turn a test red, and record which checks ran and which were skipped. Flag a removed snapshot that no removed or restructured test accounts for, because deleting the snapshot silently drops the behavior it pinned; no testing practice states this, so it stays here.
 
 ## Performance and Reliability
 

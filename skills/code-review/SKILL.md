@@ -47,7 +47,7 @@ See [scoping.md](./references/scoping.md) for:
 
 See [review-lenses.md](./references/review-lenses.md) for:
 
-- the question each lens asks: correctness, code-inspectable acceptance criteria, refactoring opportunities, cuts in added content, maintainability and design, security and privacy, testing and verification, performance and reliability
+- the question each lens asks; correctness, code-inspectable acceptance criteria and refactoring opportunities apply to every diff, and cuts in added content, maintainability and design, security and privacy, testing and verification, and performance and reliability apply when the diff touches their area
 - which capability owns the domain rules of a lens, when to follow it, and what to ask when it is not installed
 
 ## Severity Classification
