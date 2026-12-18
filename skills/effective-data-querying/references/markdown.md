@@ -1,0 +1,94 @@
+# Markdown
+
+Read this before reading a Markdown document or a tree of them — a README, a spec, an Agent Skill and its references, a documentation bundle whose documents carry YAML frontmatter — when you need one document, one section, one row or one link rather than everything. For a document whose rules you are to follow, the read-in-full rule in [SKILL.md](../SKILL.md) decides how much to read; the queries here only locate that material. Use [treemd](https://github.com/Epistates/treemd) when it passes the version check in [SKILL.md](../SKILL.md); otherwise use [Fallbacks](#fallbacks). Examples were run on treemd 0.12.0 and 0.13.0; its [query language](https://github.com/Epistates/treemd/blob/main/docs/QUERY_LANGUAGE.md) is the authority for the installed version.
+
+- MUST give treemd a mode (`-l`, `-s`, `-q`, `--at-line`). Reason: `treemd FILE` alone opens an interactive viewer on a terminal and prints the whole file otherwise.
+- MUST treat an unknown-flag error from an older treemd as the tool being absent for that call, and use the fallbacks. Reason: the queries here were run on 0.12.0 and 0.13.0; a release that rejects a flag cannot answer that query, and guessing at its own flags strays outside what this reference has checked.
+
+## Find which document answers a question
+
+In a documentation tree whose documents carry a `description` in their frontmatter, the descriptions are the cheapest map: on a 113-file, 1.4 MB tree they printed 13 KB, one `path:description` line per document. treemd reads one file per call, so loop over the files in one shell call, from the root of the documentation tree rather than a repository root whose dependency and VCS directories `find` would walk, and with `find -L` where the tree holds symlinked directories. Nested `index.md` files without frontmatter drop out; the root index's outline shows how the tree is organised.
+
+```sh
+(cd docs && find . -name '*.md' -exec sh -c 'for f; do d=$(treemd -q ".fm | .description" "$f" 2>/dev/null); [ -n "$d" ] && printf "%s:%s\n" "$f" "$d"; done' _ {} +) | head -c 20000   # count the files first; a cut list is incomplete
+treemd -l -n docs/index.md
+(cd docs && find . -name '*.md' -exec sh -c 'for f; do treemd -l -n --filter token "$f" 2>/dev/null | sed "s|^|$f:|"; done' _ {} +) | head -c 4000   # headings containing "token", case-insensitive
+```
+
+treemd prints an empty line for a frontmatter without the field and nothing for a file without frontmatter, which is why this loop, unlike a presence test, may treat empty output as no description.
+
+The version check in [SKILL.md](../SKILL.md) matters doubly here: `2>/dev/null` makes a missing treemd look like a tree without descriptions.
+
+## See a document's structure
+
+`treemd -l -n` lists every heading with its line range; a range covers the heading's subsections, so a section's own introduction ends one line before its first child. On a 43 KB document the outline printed 369 bytes. When the outline shows a flat document, such as a 55 KB file with two headings that is one large table, a search or a table query fits better.
+
+```sh
+treemd -l -n doc.md          # "## Releases [9-620]" for each heading
+treemd -l -n -L 2 doc.md     # level-2 headings only
+sed -n '9,40p' doc.md        # read part of a range
+```
+
+## Read one section, by title or by anchor
+
+`treemd -s` prints a section exactly as it is in the source, subsections included. It matches the whole heading text, case-insensitively and with inline markup removed, and exits 1 with `Section '…' not found` when nothing matches. A link's `#anchor` is the heading's slug: replace each `-` with a space and ask for that title. This resolves every heading without punctuation; a heading with any other character, most often a `-` inside a word (`Post-push review`), `,` or `'`, fails with exit 1, and the outline then gives the exact title or the line range.
+
+```sh
+treemd -s 'Release Archive' doc.md
+treemd -s 'retry policy' ref.md                                # from ref.md#retry-policy
+treemd -l -n ref.md                                            # on exit 1: take the exact title or range
+treemd -s 'Upgrades: Before and After' ref.md
+```
+
+An anchor ending in `-1` or `-2` names the second or third heading with that slug.
+
+- MUST read a duplicated heading's later occurrence by its line range. Reason: `-s` returns the first match and only notes the duplicates on stderr.
+
+## Read the section around a search hit
+
+Locate the passage with `rg`, ask treemd which section holds that line, and read only that section. `-s` rejects the `#` markers `--at-line` prints, so strip them. When that heading is duplicated, read the line range from `treemd -l -n` instead; when `--at-line` exits 1 because the hit precedes the first heading, read the lines around the hit directly.
+
+```sh
+rg -n 'generate-jitconfig' docs/
+treemd --at-line 150 docs/x.md                                            # "### Registration"
+treemd -s "$(treemd --at-line 150 docs/x.md | sed -E 's/^#+ //')" docs/x.md
+```
+
+## Tables, links, frontmatter and code
+
+```sh
+treemd -q '.table[0].headers' doc.md                                                         # column names
+treemd -q '.table[0].rows[][0]' doc.md                                                       # one column
+treemd -q '.table[].rows[] | select(.[0] | contains("tokio"))' --query-output jsonl doc.md   # matching rows in any table
+treemd -q '.link' index.md                                                                   # [text](target), to choose which link to follow
+treemd -q '.link | url' index.md                                                             # targets only; not HTML anchors or images
+treemd -q '.fm | .type' doc.md                                                               # one frontmatter field
+treemd -q '.fm["user-invocable"]' doc.md                                                    # a key containing "-"
+treemd -q '.fm | .type' doc.md | grep -q .                                                   # whether the field has a non-empty value
+treemd -q '.code[bash]' doc.md                                                               # code blocks tagged exactly bash, not sh or shell
+```
+
+Follow a chosen link with the section read above when its target names an `#anchor`. On a 55 KB document that was one padded table, the two matching rows printed about 580 bytes; `-s` on the same section returns the table with all its padding. Below 0.13.0, `.link` also lists links written in frontmatter values.
+
+Each of these is a trap a query falls into silently:
+
+- MUST print table rows with `--query-output jsonl`. Reason: the default prints one cell per line with no row separator, so rows cannot be told apart.
+- MUST index each table (`.table[1]`) or iterate them all (`.table[]`) when a document may hold several. Reason: `.table[0]` reads only the first.
+- MUST check the rows a `contains` filter returns. Reason: it is a substring match (`tokio` also matches `tokio-rustls`).
+- MUST test the presence of an exact heading with `treemd -s … > /dev/null`. Reason: `.h2[X]` is a case-insensitive substring match (`.h2[Install]` matches `## Reinstall`).
+- MUST test a frontmatter field with `| grep -q .`. Reason: `-e` exits 0 for a missing key; `grep -q .` is the one test treemd allows, and it reports a missing key, an empty string, an empty list and `null` alike as unset.
+- MUST write a frontmatter key that contains `-` in brackets (`.fm["user-invocable"]`). Reason: written bare, the rest of the key is read as a function name and the query fails.
+
+## Fallbacks
+
+Without treemd, `rg` stands in for the outline and the frontmatter map, and a ranged read prints the section. [yq.md](./yq.md#markdown-frontmatter) explains why `yq --front-matter=extract` is not a fallback.
+
+```sh
+rg -n '^#{1,6} ' doc.md
+rg -U -o --no-heading -r '$1' '\A---\r?\n(?:(?:[^-\r\n]|-[^-\r\n]|--[^-\r\n])[^\n]*\n|\r?\n)*?description:[ \t]*([^\r\n]*)' -g '*.md' .
+```
+
+The second command reads each file's `description` only from a frontmatter block at the top of the file, so a `description:` line in the body or in a code block does not match; a plain `rg '^description:'` matches both. It keeps a quoted value's quote characters.
+
+- MUST read the frontmatter lines of a file whose fallback `description` value starts with `>`, `|` or an unclosed quote, or looks cut short. Reason: the search prints only the first line of a folded, block or multi-line value, and misses a value on the next line and TOML `+++` frontmatter.
+- MUST check the lines around each section boundary taken from a heading search. Reason: it also matches `#` comment lines inside fenced code and headings inside HTML comments, and misses headings underlined with `===` or `---`.
