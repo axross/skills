@@ -8,7 +8,8 @@ work_dir="$(mktemp -d)"
 trap 'rm -rf -- "$work_dir"' EXIT
 bash_bin="$(command -v bash)"
 
-# the environment of the calling shell cannot select a CI.
+# the calling shell's environment must not decide whether the run counts as
+# GitHub Actions.
 unset GITHUB_ACTIONS
 
 # runs a snippet that has sourced ci-log.sh under strict options, with the

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # sourced by CI scripts. annotations and log groups are GitHub Actions workflow
-# commands, so every other CI prints them as plain lines. the output helpers
-# record through GitHub Actions file commands when GITHUB_ACTIONS is true and
-# fail loudly anywhere else.
+# commands, so outside GitHub Actions they print as plain lines. the output
+# helpers record through GitHub Actions file commands when GITHUB_ACTIONS is
+# true and fail loudly anywhere else.
 # compatible with bash 3.2, and every helper returns 0 on success, so it is safe
 # under set -e, set -u and pipefail.
 
