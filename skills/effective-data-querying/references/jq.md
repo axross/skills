@@ -30,7 +30,7 @@ jq -e '.packages | has("node_modules/prettier")' package-lock.json > /dev/null  
 
 Without `-r`, a string prints JSON-quoted, and a comparison against the bare value fails.
 
-- MUST test presence with a filter that yields `true` or `false` (`has`, `any`) under `jq -e`. Reason: a filter that prints nothing exits 4, not 1, and `null` and `false` both exit 1, so other filters do not separate "absent" from "present but falsy".
+For presence, use a filter that yields `true` or `false` (`has`, `any`) under `jq -e`: a filter that prints nothing exits 4, not 1, and `null` and `false` both exit 1, so other filters do not separate "absent" from "present but falsy".
 
 ## Where early exit actually happens
 
@@ -51,7 +51,7 @@ jq -c '.items[] | select(.status == "failed") | .log |= .[:200]' runs.json | hea
 jq -cn 'reduce inputs as $r ({}; .[$r.level // "none"] += 1)' app.jsonl
 ```
 
-`head -c` in the third line bounds the bytes printed; it is not relied on to stop the work. The last line counts a JSON Lines file without loading it.
+`head -c` in the third line bounds the bytes printed; it is not relied on to stop the work. Its `.log |= .[:200]` truncates a long string inside the query, since projecting a field does not bound how large its value is. The last line counts a JSON Lines file without loading it.
 
 - MUST use `-n` with `inputs` and `limit` or `first` when a multi-value run should stop early, rather than relying on `| head`. Reason: the table above.
 - SHOULD NOT use `-s`/`--slurp` to count, search or stop early in JSON Lines larger than a few megabytes. Reason: it loads every value before the filter starts. Sorting or grouping a small file with `-s` is fine.
@@ -83,4 +83,4 @@ jq -r '["id", "status"], (.items[:200][] | [.id, .status]) | @tsv' runs.json
 
 jq has no in-place mode and always re-serialises. Key order is kept, but whitespace changes and some numbers are respelled: `1e3` becomes `1E+3`. Prefer the tool that owns the file (a package manager command for a manifest), and review the diff of any hand-maintained JSON after a jq edit.
 
-- MUST write an edit to a temporary file and move it over the original only after jq exits successfully. Reason: the shell empties a file redirected into before jq reads it, and a failed run would leave it empty or partial. When the call sits in a script, the project's shell-scripting guidance owns failure propagation and cleanup.
+- MUST write an edit to a temporary file and move it over the original only after jq exits successfully. Reason: the shell empties a file redirected into before jq reads it, and a failed run would leave it empty or partial. When the call sits in a script, the project's shell-scripting guidance, where it has one, owns failure propagation and cleanup; without it, the `&&` above is the minimum.

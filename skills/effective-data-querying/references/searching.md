@@ -33,7 +33,7 @@ rg -o -N -r '$1' '"version": "([^"]+)"' package.json
 
 By default ripgrep skips files matched by `.gitignore` and similar ignore files, hidden files and directories, and binary files. Git ignore rules apply only inside a git repository (`.ignore` and `.rgignore` apply anywhere): outside one, or where no ignore rule covers them, dependency directories such as `node_modules` are searched too. It also skips `.github/` and other dot-directories, so a default search can answer "not found" for something that is there. `--sort` disables parallel search, and `--json` adds per-match metadata; neither helps an agent reader unless order or a consuming program needs it.
 
-- MUST pass rg a path (`.` at the least). Reason: without one it reads standard input when that is a pipe or a file, and prints nothing or waits.
+- MUST pass rg a path (`.` at the least), narrowed with a subdirectory, `-t TYPE` or `-g GLOB` when the relevant files are known. Reason: without one it reads standard input when that is a pipe or a file, and prints nothing or waits.
 - MUST add `-L` to rg, and to `find`, when the tree holds symlinked directories, such as an Agent Skill root linked into a shared directory. Reason: neither follows them by default, so the search misses them silently.
 - MUST add `--hidden -g '!.git'` when the question is exhaustive — "is this used anywhere" before a rename or removal. Reason: the default skips `.github/` and other dot-directories.
 - MUST NOT add `-u`, `-uu` or `--no-ignore` unless the target is known to be ignored. Reason: the extra output grows with the ignored directories and can be hundreds of times larger.

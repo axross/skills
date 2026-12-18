@@ -13,7 +13,7 @@ sed -n '120,168p' src/server.ts            # one range of a large source file
 head -c 2000 response.json; echo           # the start of a one-line file, bounded in bytes
 ```
 
-- MUST NOT print a line of a file whose bytes per line show it is minified or generated; bound it with `head -c` or `cut -c`, or query it. Reason: a ranged read of one minified line is still the whole file.
+A ranged read does not help with minified or generated content: one line of it can be the whole file, so bound it with `head -c` or `cut -c`, or query it.
 
 ## Lockfiles, manifests and dumps
 

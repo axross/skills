@@ -1,6 +1,6 @@
 ---
 name: effective-data-querying
-description: Reading only what a task needs from a file or a command's output, by asking `jq`, `yq`, `treemd` or `rg` for the answer instead of printing the whole thing into context. Use before opening a large or unfamiliar file, a Markdown document or documentation tree, before running a command whose output may be long — `gh`, `git`, a package manager, a test run, `gh api` — and before changing part of a file. XML, HTML and CSV get a search and a ranged read only. Shell script authoring owns quoting and pipelines; application security owns trust in the input. Covers size checks, structured output flags, outlines, sections, search, bounded output, targeted edits, and falling back when a query tool is missing.
+description: Reading only what a task needs from a file or a command's output, by asking `jq`, `yq`, `treemd` or `rg` for the answer instead of printing the whole thing into context. Use before opening a large or unfamiliar file, a Markdown document or documentation tree, before running a command whose output may be long — `gh`, `git`, a package manager, a test run, `gh api` — and before changing part of a file. XML, HTML and CSV get a search and a ranged read only. Shell script authoring owns quoting and pipelines; application security owns trust in the input. Covers size checks, structured output flags, outlines, sections, search, bounded output, targeted edits, and falling back when a query tool is missing and reporting it.
 user-invocable: false
 ---
 
@@ -10,11 +10,11 @@ Use this capability whenever you are about to read a file or run a command whose
 
 This skill gives the principles, the tool facts you cannot reliably recall, and the rules the author holds with their reasons. It leaves out step-by-step procedure on purpose: how to combine these tools for a given question is reasoning you can do, and a fixed recipe would go stale as tools and models change.
 
-The key words "MUST", "MUST NOT", "SHOULD", "SHOULD NOT" and "MAY" mark the author's opinionated rules and are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
+The key words "MUST", "MUST NOT", "SHOULD" and "SHOULD NOT" mark the author's opinionated rules and are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
 ## Principles
 
-**Context is paid for twice.** Everything a read prints costs tokens, and material the decision does not need also costs judgment: it competes with the part that matters and can pull a conclusion toward whatever happened to be printed. So before each read, name the question it answers, and ask a tool for that answer. Read whole only when the task needs all of it, when the content is small enough (a few kilobytes) that reading it costs less than querying it, or when it is small and no route below is left.
+**Context is paid for twice.** Everything a read prints costs tokens, and material the decision does not need also costs judgment: it competes with the part that matters and can pull a conclusion toward whatever happened to be printed. So before each read, name the question it answers, and ask a tool for that answer. Read whole only when the task needs all of it, or when the content is small enough (a few kilobytes) that reading it costs less than querying it; a larger file is read whole only as a last resort, when no route below is left.
 
 - SHOULD answer several questions about one input in one invocation, and MUST NOT launch a tool once per item in a shell loop when the tool can iterate itself. Reason: each invocation parses the input again and costs another turn.
 
@@ -35,13 +35,17 @@ The key words "MUST", "MUST NOT", "SHOULD", "SHOULD NOT" and "MAY" mark the auth
 **A tool is available only when it runs where the query runs.**
 
 - MUST run the tool's version command (`jq --version`, `yq --version`, `rg --version`, `treemd --version`) once per tool and shell, in the shell that will run the query, before relying on it; for `yq`, the output must name mikefarah. Reason: `command -v` is not enough — a version manager's shim exists even when no version is configured for the directory, and a host can provide a tool, such as a bundled `rg`, as a function of its own top-level shell that scripts, `bash -c` and `xargs` cannot see.
-- SHOULD fall back down the route row below rather than install a tool mid-task. Reason: installing changes the machine, which belongs to the human and the machine's or project's own install rules, not to a side effect of reading a file.
+- SHOULD fall back down the route row below when a tool does not run; installing it is excluded by the last rule of the next section.
 
-**Tell the human what a missing tool cost.** A fallback's extra cost recurs in every later session on that machine, and the human cannot see it unless told. Two tests apply, for different reasons: the version command decides whether to use a tool now; whether your own shell — the one your commands run in by default — finds the command at all decides whether there is something for the human to install.
+## Telling the human what a missing tool cost
 
-- MUST, when your own shell finds no command for a query tool (`command -v` prints nothing, or `Get-Command` finds nothing on PowerShell) and the task used a fallback, say so once per task, in the completion report and not mid-task. Name each such tool and the fallback used, and give the bytes the fallback put into context against the size of the answer it needed — "about 40 KB read whole where the answer was under 1 KB" — labelled as an estimate and as an upper bound on what the tool could have saved, or say that it cannot be estimated. Note those byte counts when you fall back, so the figure is measured rather than recalled. A delegated actor that fell back says so in its handback, and the actor that reports to the human carries it. Reason: the human decides whether to install and needs the cost to decide; an unmeasured percentage would be invented.
-- A tool that is found but fails its version check, a `yq` that is not mikefarah's, a tool your own shell finds but a sub-shell such as `bash -c` or `xargs` cannot see, or a fallback taken because the environment forbids running the tool owes no report. Reason: the command exists or is not the human's to add, so installing would fix nothing.
-- MUST NOT install the tool yourself on the strength of that report; leave installation to the human and to the machine's or project's rules for installing tools.
+A fallback's extra cost recurs in every later session on that machine, and the human cannot see it unless told. Two tests apply, for different reasons: the version command decides whether to use a tool now; whether your own shell — the one your commands run in by default — finds the command at all decides whether the tool is missing rather than misconfigured.
+
+- MUST report, once per task, in the completion report and not mid-task, each query tool that your own shell does not find (`command -v` prints nothing, or `Get-Command` finds nothing on PowerShell) when the task used a fallback for it. Reason: the human decides whether to install, and needs to know the cost to decide.
+- MUST name in that report the tool and the fallback used, and give the bytes the fallback put into context against the size of the answer it needed, labelled as an estimate and as an upper bound on what the tool could have saved, or say that it cannot be estimated. Note those byte counts when you fall back. Reason: an unmeasured percentage would be invented.
+- MUST, as a delegated actor that fell back, say so in your handback, so the actor that reports to the human can carry it once.
+- A tool that is found but fails its version check, a `yq` that is not mikefarah's, a tool your own shell finds but a sub-shell such as `bash -c` or `xargs` cannot see, or a fallback taken because the environment forbids running the tool owes no report. Reason: this rule reports a tool that is not installed; a command that is found but does not run is an environment fault, which the machine's or project's own rules report.
+- MUST NOT install a missing tool yourself, mid-task or on the strength of that report; leave installation to the human and to the machine's or project's rules for installing tools. Reason: installing changes the machine, which is not a side effect of reading a file.
 
 ## Choosing a route
 
@@ -61,16 +65,22 @@ Match the route to what you were about to read, and use the first tool in its ro
 
 ## Map
 
+### Reading and changing files
+
 See [reading-files.md](./references/reading-files.md) for:
 
 - reading a range with `sed -n` or a host read tool's offset and limit, and bounding minified lines with `head -c` or `cut -c`
 - lockfiles, dumps and logs, and the shape probe before an extraction
 - changing one value with the owning tool (`npm pkg set`, `yq -i`, jq through a temporary file) or a located text edit, and checking the diff rather than the file
 
+### Command output
+
 See [command-output.md](./references/command-output.md) for:
 
 - measured byte savings of `gh`, `git` and `npm` summary forms and field selection, and what `gh --jq`'s built-in engine does not accept
 - exit-status answers, capped listings, and saving test, build and CI logs to a file before querying them
+
+### Searching a tree
 
 See [searching.md](./references/searching.md) for:
 
@@ -78,16 +88,22 @@ See [searching.md](./references/searching.md) for:
 - what rg skips by default (`.github/` and other dot-directories, ignored files, symlinked directories without `-L`), and the `git grep` and `grep` fallbacks with their own limits
 - re-testing a text pre-filter in a structured query
 
+### jq
+
 See [jq.md](./references/jq.md) for:
 
 - a bounded shape probe, the jq 1.7 built-in floor, `--arg` versus `--argjson`, and `jq -e` exiting 4 on empty output
 - why only `-n` with `inputs` and `limit` or `first` stops a JSON Lines run early, since `| head` depends on SIGPIPE handling
 - `--stream` for memory, and editing JSON through a temporary file
 
+### yq
+
 See [yq.md](./references/yq.md) for:
 
 - telling mikefarah yq from the other `yq`, `-o=json -I0` for lists and mappings, and `null` printed with exit 0 for a missing key
 - multi-document files, stderr warnings, and the unrelated lines an in-place edit reformats
+
+### Markdown
 
 See [markdown.md](./references/markdown.md) for:
 
