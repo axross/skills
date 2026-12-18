@@ -284,7 +284,8 @@ job holds `issues: write` to open, update and close one issue, so it joins no
 audit registry and its token is not read-only.
 
 Its other jobs hold less. `relock` has `contents: read` and no secret, and
-`propose` holds only the optional relock token, passed to its script.
+`propose` is the only job that reads a secret, the optional relock token,
+passed to its script.
 [CI Actions](../operations/ci-actions.md#relock-moved-references-weekly) owns the
 jobs, the expected results and the failure notice, and
 [Development Setup](../operations/development-setup.md#commands) lists the

@@ -204,9 +204,9 @@ upstream. It is a scheduled maintenance workflow outside the three gates, and
 [Verification Gates](../conventions/verification-gates.md#the-actions-relock-workflow)
 says why. It has no `pull_request`, `pull_request_target` or `push` trigger, and
 no `npm` script, hook, gate registry entry or step of `merge-checks.yaml` runs
-it or its shell tests; `tests/repository/actions-relock.test.mjs` checks both. A scheduled workflow runs the default branch's copy, so a pull
-request does not exercise a change to it, and a manual dispatch needs its own
-authorization.
+it or its shell tests; `tests/repository/actions-relock.test.mjs` checks both.
+A scheduled workflow runs the default branch's copy, so a pull request does
+not exercise a change to it, and a manual dispatch needs its own authorization.
 
 The workflow has three jobs, each with a 15-minute timeout and serialized by a
 concurrency group that never cancels a run in progress: a second run would
@@ -253,8 +253,8 @@ There is one open issue for the branch the run is on, titled "Moved action refs
 in actions.lock" and found by a hidden marker among the issues that
 `github-actions[bot]` created, so renaming it does not detach it. A manual
 dispatch on a branch other than the default branch gets its own issue, whose
-title starts with `[<branch>] `, the branch name with each character outside
-letters, digits, `.`, `_` and `-` replaced by `-` and cut to 60 characters. Its
+title starts with `[<branch>] `, the branch name with each byte outside
+`A-Za-z0-9._-` replaced by `-` and cut to 60 characters. Its
 proposal branch is `noissue-actions-relock-` followed by that name and a
 checksum of the exact branch name, so the run cannot replace the default
 branch's proposal, and its pull request targets that branch. A new issue is
