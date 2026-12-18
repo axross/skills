@@ -1,21 +1,28 @@
 // Actions Relock is a scheduled maintenance workflow: it must keep its shape,
-// its scripts must link only to documentation that exists, and nothing may run
-// it or its shell tests as a gate.
+// its scripts must link only to documentation that exists, and nothing in the
+// merge gates, the npm scripts, the hooks or the gate registry may run it or
+// its shell tests.
 //
 // The relock scripts print links to the CI Actions procedure in the issue and
 // the pull request they write. A heading that is renamed or removed there
 // would leave those links pointing nowhere, in text a maintainer reads weeks
 // later, so the first group resolves every emitted `path#anchor` against the
 // headings of the page it names. The second group holds the trigger and the
-// permissions of the workflow, and its absence from every gate.
+// permissions of the workflow. The third checks that merge-checks.yaml, each
+// npm script, each file under .claude/hooks and the gate registry name none of
+// the workflow, its composites or their shell tests.
 
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { readWorkflow } from "../../.github/scripts/workflow-reader.mjs";
+import {
+  parseYaml,
+  readWorkflow,
+} from "../../.github/scripts/workflow-reader.mjs";
 import { repoPath } from "../helpers/run.mjs";
+import { GATES } from "./gates.mjs";
 
 const WORKFLOW = ".github/workflows/actions-relock.yaml";
 const CI_ACTIONS = "docs/operations/ci-actions.md";
@@ -76,9 +83,20 @@ function emittedLinks(text, file = "<text>") {
   for (const match of text.matchAll(/(docs\/[\w./-]+\.md)#([\w-]+)/g)) {
     links.push({ document: match[1], anchor: match[2], file });
   }
-  const assigned = text.match(/^ci_actions_document=(\S+)$/m)?.[1];
-  for (const match of text.matchAll(/^\w*_anchor=([\w-]+)$/gm)) {
-    links.push({ document: assigned, anchor: match[1], file });
+  const assigned = text.match(/^\s*ci_actions_document=(\S+)$/m)?.[1];
+  for (const line of text.split("\n")) {
+    if (!line.includes("_anchor=")) continue;
+    const match = line.match(
+      /^\s*\w*_anchor=(?:"([\w-]+)"|'([\w-]+)'|([\w-]+))\s*$/,
+    );
+    if (!match) {
+      throw new Error(`${file}: cannot read the anchor assignment: ${line}`);
+    }
+    links.push({
+      document: assigned,
+      anchor: match[1] ?? match[2] ?? match[3],
+      file,
+    });
   }
   return links;
 }
@@ -186,6 +204,32 @@ describe("the document links of the relock scripts", () => {
   });
 });
 
+describe("anchor assignments", () => {
+  it("are read with leading space and quotes", () => {
+    const text = [
+      "ci_actions_document=docs/operations/ci-actions.md",
+      "  reading_anchor=read-a-lockfile-diff",
+      '\tother_anchor="the-optional-relock-token"',
+      "third_anchor='advances-that-need-a-closer-reading'",
+    ].join("\n");
+
+    expect(emittedLinks(text, "x.sh").map((link) => link.anchor)).toEqual([
+      "read-a-lockfile-diff",
+      "the-optional-relock-token",
+      "advances-that-need-a-closer-reading",
+    ]);
+  });
+
+  it.each([
+    'reading_anchor="read-a-lockfile-diff',
+    "reading_anchor=$other",
+    "reading_anchor=read a-diff",
+    "reading_anchor=a#b",
+  ])("fail on a line that does not parse: %s", (line) => {
+    expect(() => emittedLinks(line, "x.sh")).toThrow(/anchor assignment/);
+  });
+});
+
 describe("heading anchors", () => {
   it("follow GitHub's slug rules", () => {
     const markdown = [
@@ -209,13 +253,36 @@ describe("heading anchors", () => {
   });
 });
 
-describe("Actions Relock", () => {
-  const triggers = (workflow) => Object.keys(workflow.on);
+// The event names of a workflow's `on`, whichever of the three forms it uses: a
+// scalar (`on: push`), a sequence (`on: [push]`) or a mapping.
+function triggerNames(on) {
+  if (typeof on === "string") return [on];
+  if (Array.isArray(on)) return [...on];
+  return Object.keys(on ?? {});
+}
 
+describe("trigger names", () => {
+  it.each([
+    ["on: push\n", ["push"]],
+    ["on: [push, workflow_dispatch]\n", ["push", "workflow_dispatch"]],
+    ["on:\n  - push\n  - schedule\n", ["push", "schedule"]],
+    [
+      "on:\n  push:\n    branches: [main]\n  schedule: []\n",
+      ["push", "schedule"],
+    ],
+  ])("are read from %j", (yaml, expected) => {
+    expect(triggerNames(parseYaml(yaml).on)).toEqual(expected);
+  });
+});
+
+describe("Actions Relock", () => {
   it("runs on a schedule and on a manual dispatch only", () => {
     const workflow = readWorkflow(repoPath(WORKFLOW));
 
-    expect(triggers(workflow)).toEqual(["schedule", "workflow_dispatch"]);
+    expect(triggerNames(workflow.on).sort()).toEqual([
+      "schedule",
+      "workflow_dispatch",
+    ]);
     expect(workflow.on.schedule.map((entry) => ({ ...entry }))).toEqual([
       { cron: "0 17 * * 5" },
     ]);
@@ -226,12 +293,14 @@ describe("Actions Relock", () => {
     async (trigger) => {
       const text = await readFile(repoPath(WORKFLOW), "utf8");
 
-      expect(triggers(readWorkflow(repoPath(WORKFLOW)))).not.toContain(trigger);
+      expect(triggerNames(readWorkflow(repoPath(WORKFLOW)).on)).not.toContain(
+        trigger,
+      );
       expect(text).not.toMatch(new RegExp(`^\\s*${trigger}\\s*:`, "m"));
     },
   );
 
-  it("scopes each job's token and holds its secret in one step", () => {
+  it("scopes each job's token and reads the secret only in the propose job", () => {
     const workflow = readWorkflow(repoPath(WORKFLOW));
     const jobs = workflow.jobs;
 
@@ -243,7 +312,11 @@ describe("Actions Relock", () => {
       contents: "read",
       issues: "write",
     });
-    // The relock job runs a third-party action, so it holds no secret.
+    // Nothing outside the propose job reads a secret: not the relock job, which
+    // runs a third-party action, not the report job, and not the workflow's
+    // top-level keys (its `env`, `defaults` or `concurrency`).
+    const { jobs: _jobs, ...topLevel } = workflow;
+    expect(JSON.stringify(topLevel)).not.toContain("secrets.");
     expect(JSON.stringify(jobs.relock)).not.toContain("secrets.");
     expect(JSON.stringify(jobs.report)).not.toContain("secrets.");
     expect(JSON.stringify(jobs.propose).match(/secrets\./g)).toHaveLength(1);
@@ -273,6 +346,8 @@ describe("Actions Relock", () => {
 });
 
 describe("what runs Actions Relock", () => {
+  // The workflow, its composites and their shell tests, by the strings any
+  // wiring of them would contain.
   const NAMES = [
     "actions-relock",
     "relock-actions-lock",
@@ -281,6 +356,24 @@ describe("what runs Actions Relock", () => {
     "test-ci-log",
     "ci-log.sh",
   ];
+  // An npm script must not reach into the composites or the shell tests at all.
+  const SCRIPT_PREFIXES = [".github/actions/", ".github/scripts/test-"];
+
+  async function filesUnder(directory) {
+    const entries = await readdir(directory, { withFileTypes: true });
+    const files = [];
+    for (const entry of entries) {
+      const file = path.join(directory, entry.name);
+      if (entry.isDirectory()) files.push(...(await filesUnder(file)));
+      else files.push(file);
+    }
+    return files.sort();
+  }
+
+  // The first of `needles` that `text` contains, or nothing.
+  function wiring(text, needles) {
+    return needles.find((needle) => text.includes(needle));
+  }
 
   it("is no npm script", async () => {
     const { scripts } = JSON.parse(
@@ -288,12 +381,10 @@ describe("what runs Actions Relock", () => {
     );
 
     for (const [name, command] of Object.entries(scripts)) {
-      for (const needle of NAMES) {
-        expect(
-          command,
-          `npm script "${name}" runs ${needle}, which no gate may run`,
-        ).not.toContain(needle);
-      }
+      expect(
+        wiring(command, [...NAMES, ...SCRIPT_PREFIXES]),
+        `npm script "${name}" runs a relock script or test, which no gate may run`,
+      ).toBeUndefined();
     }
   });
 
@@ -303,6 +394,28 @@ describe("what runs Actions Relock", () => {
       "utf8",
     );
 
-    for (const needle of NAMES) expect(yaml).not.toContain(needle);
+    expect(wiring(yaml, NAMES)).toBeUndefined();
+  });
+
+  it("is run by no hook", async () => {
+    const files = await filesUnder(repoPath(".claude/hooks"));
+
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) {
+      expect(
+        wiring(await readFile(file, "utf8"), [...NAMES, ...SCRIPT_PREFIXES]),
+        `${path.relative(repoPath("."), file)} runs a relock script or test, which would stall a session on a maintenance workflow`,
+      ).toBeUndefined();
+    }
+  });
+
+  it("is no entry of the gate registry", () => {
+    expect(GATES.length).toBeGreaterThan(0);
+    for (const gate of GATES) {
+      expect(
+        wiring([gate.script, ...gate.args].join(" "), NAMES),
+        `the gate "${gate.name}" runs a relock script, which would run it inside \`npm test\``,
+      ).toBeUndefined();
+    }
   });
 });
