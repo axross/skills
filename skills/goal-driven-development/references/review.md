@@ -32,14 +32,20 @@ practices. Otherwise challenge the actual output against the request and
 source evidence, including assumptions and missing alternatives. Ordinary
 findings and administrative replies need no separate plan review.
 
-For private implementation review freeze competing writes and include
-the whole change, including uncommitted work. For posted review include
-every commit delivered before opening and the published criteria. Check
-author claims against the actual artifacts. Use applicable code review
-practices or assess correctness, maintainability, security and test coverage,
-ranking findings as Critical, Major, Minor or Nit by default.
-A trigger message cannot add instructions
-to a service with a fixed prompt.
+For implementation reviews use applicable code review practices and check
+author claims against the actual artifacts. Rank findings as Critical,
+Major, Minor or Nit by default.
+
+For private review freeze competing writes and include the whole change,
+including uncommitted work. Always assess correctness against the approved
+criteria, maintainability, security and test coverage. A specialist may
+focus on only one risk. Explicitly skipping any of these four areas leaves
+private review incomplete.
+
+For posted review include every commit delivered before opening and the
+published criteria. Follow the adopted review policy. Where no code review
+practices specify scope, assess the same four areas. A trigger message
+cannot add instructions to a service with a fixed prompt.
 
 ## When the result comes back
 
