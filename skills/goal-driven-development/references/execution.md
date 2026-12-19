@@ -15,6 +15,14 @@ artifacts, pending decisions, boundaries and expected return. Name the
 successor and point of takeover for a transfer. A contribution alone
 transfers neither responsibility nor publication rights.
 
+Sending a design cannot prove the implementer saw every required state.
+Before dependent work, match each required source, revision and state or
+frame to evidence of what each implementer actually inspected, including
+when working alone. Require exact bytes for verbatim material and rendered
+images for visual material. A faithful summary suffices only for ordinary
+prose. Apply project acquisition checks and disclose unassessed access.
+Record missing or unverified inputs and block work that depends on them.
+
 Keep decision-dependent edits identified and uncommitted. Commit only
 separable, independently valid work within authority. If the changes
 cannot be isolated, preserve them together and hold publication.
