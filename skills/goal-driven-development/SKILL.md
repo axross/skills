@@ -311,6 +311,8 @@ locally within authority or report the blocker.
 
 See [recovery.md](./references/recovery.md) for:
 
+- choosing what to resume after interruption and checking uncertain
+  approval, even when continuing your own work
 - validating a handoff before takeover, reconciling uncertain effects
   before retry and distinguishing a fresh task from another attempt
 - reporting phase outcomes, review status, limits and remaining human

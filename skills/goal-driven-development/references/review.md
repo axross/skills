@@ -59,8 +59,9 @@ Classify reported omissions by the assigned scope. Record the grounds.
   first. Request one fresh assessment on the selected route within the
   remaining grant and rounds, counting it normally. Stop on recurrence
   of the same gap even with rounds left.
-- **Unreachable required input.** Stop unless a verified human-adopted
-  exclusion covers this route and input. Cite its default-branch source.
+- **Unreachable required input.** Stop unless you verify
+  [human adoption](./authority.md#who-adopted-this-rule) of an exclusion
+  covering this route and input. Cite its default-branch source.
   Even an exclusion cannot exempt changed delivered material from review.
 
 Report unmet coverage or an invalid completion as a blocker and seek
