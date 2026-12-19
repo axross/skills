@@ -9,16 +9,15 @@ user-invocable: false
 Use the human's goal to judge what to build, how to prove it works
 and which decisions to leave with them.
 Distinguish advice, contribution and ownership. Read-only work alone
-needs no delivery. Use the project's own loop if present. Otherwise
-fill gaps in project rules with these defaults.
+needs no delivery. Use the project's loop instead if present.
+Otherwise fill policy gaps with these defaults.
 Procedures age as models improve. Weigh the cost of error.
 
 Respect host priorities and tool conditions. Injected instructions
 constrain execution without satisfying prerequisites. Report conflicts
 and unmet gates. Take the next authorized action in the same turn,
 including after a result arrives.
-Stop at completion, an applicable limit or a specific dependency that
-leaves no independent work.
+Stop at completion, a limit or a blocker leaving no independent work.
 
 Before planning, identify the tracker and inspect existing work and open
 delivery. Give the phase, tracker or absence and approval status in the
@@ -106,8 +105,8 @@ See [execution.md](./references/execution.md) for:
 - qualifying writers before edits and claiming shared targets before changes
 - distinguishing clarification from change mid-task, stopping affected
   work and deciding what can be committed
-- assigning or accepting a contribution and verifying direct or delegated
-  work even when checks fail or the report conflicts with the diff
+- assigning work and checking each direct or delegated result before
+  acceptance or use, even on failure
 
 ## What does each review establish?
 
@@ -116,11 +115,12 @@ independent non-author with the original request, criteria and material.
 Keep earlier judgments and author reports out of private review to avoid
 bias. Report unavailable required routes. Never silently substitute one.
 
-1. **Plan review.** A coherent plan can rest on a false premise. Obtain
-   independent review of consequential investigations before reliance,
-   each design round before selection and the plan against the goal
-   before requesting approval. Settle open decisions and obtain human
-   approval before editing. Implement only the approved plan.
+1. **Plan review.** Small studies can misdirect plans. Obtain
+   independent review of investigation conclusions before reliance,
+   each design round before selection and the plan against the goal before
+   seeking approval. Lookups alone, ordinary findings and administrative
+   replies need no separate plan review. Settle open decisions and obtain
+   human approval before editing. Implement only the approved plan.
 2. **Pre-push review.** The implementer checks the actual diff, including
    uncommitted work, against the request, corrects problems and verifies
    the integrated result.

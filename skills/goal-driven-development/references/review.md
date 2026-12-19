@@ -10,13 +10,20 @@ authorization. Requalify after relevant changes.
 
 Use a fresh non-author context without inherited or resumed conversation,
 one per round. By default use an eligible reviewer subagent when permitted,
-with no editing or further delegation. For a pull request require direct
-posting of findings or a no-findings assessment. Preserve permitted evidence separately for recovery.
-Keep author reports,
-earlier findings, dispositions and recovery records out of the brief.
+with no editing or further delegation. Preserve permitted evidence separately
+for recovery. Keep author reports, earlier findings, dispositions and
+recovery records out of the brief.
 Apply the project's posted review input policy. Disclose encountered prior
 judgments and limits on independence. Context separation alone cannot
 isolate a shared workspace, account or source of policy.
+
+For pull requests, follow adopted routes and reporting exceptions.
+By default the reviewer must post a formal non-gating `COMMENT` review
+with inline findings or an explicit no-findings report. This distinguishes
+completed review from discussion without granting merge approval.
+An ordinary PR comment alone fails this default. If the default is
+unavailable and no alternative is adopted, block dependent delivery
+and seek resolution.
 
 ## What the reviewer needs
 
@@ -29,8 +36,7 @@ faithful summary suffices only where the underlying wording is immaterial.
 
 For investigation, plan or design review use available deliverable review
 practices. Otherwise challenge the actual output against the request and
-source evidence, including assumptions and missing alternatives. Ordinary
-findings and administrative replies need no separate plan review.
+source evidence, including assumptions and missing alternatives.
 
 For implementation reviews use applicable code review practices and check
 author claims against the actual artifacts. Rank findings as Critical,

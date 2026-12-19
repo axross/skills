@@ -54,11 +54,15 @@ the baseline and expected behavior. A matching baseline failure helps
 locate the cause but leaves the required check unresolved. Investigate
 within scope and seek an amendment before widening the repair.
 
-Before takeover or completion compare the return with actual files,
+An intermediate result can steer the next task. Before accepting or using
+each result and at takeover or completion, compare it with actual files,
 commits, staged, unstaged and untracked work, processes, resources,
-external effects and check results. Inspect unexpected paths and relevant
-diffs closely for build, dependency, CI, security or review-policy changes,
-thin or conflicting evidence, skipped checks and work beyond the assignment.
+external effects and check results.
+
+Inspect unexpected paths and relevant diffs for build, dependency,
+lockfile, CI, security or review-policy changes, thin or conflicting
+evidence, failed or skipped checks and work beyond the assignment.
+Even a familiar failure can hide a new cause.
 
 Require the implementer's self-review of the final integrated change.
 Keep its revision, policy, coverage, findings, remaining risks and limits
