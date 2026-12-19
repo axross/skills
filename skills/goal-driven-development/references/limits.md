@@ -29,8 +29,11 @@ material and consequence.
 
 - **Investigation or design.** Acceptance covers only the named next use.
   Human selection and design approval remain separate decisions.
-- **Plan.** Ask explicitly about approving this exact reviewed plan for
-  implementation. Risk acceptance alone supplies no plan approval.
+- **Plan.** Ask for explicit approval to implement the exact current
+  plan, including corrections since review. If fixes remain unreviewed,
+  name them and ask separately about accepting their risk. Acceptance cannot
+  supply plan approval, replace missing underlying review or cover a
+  change of scope.
 - **Pre-push.** Ask about pushing for draft delivery only. Separate
   acceptance of unreviewed fixes from each
   [deferral](./private.md#deferral-for-draft-delivery) of an unfixed finding.
