@@ -106,7 +106,7 @@ See [execution.md](./references/execution.md) for:
 
 ## What does each review establish?
 
-One mistake can shape both work and tests. Each round needs a fresh,
+One mistake can shape work and tests. Each round needs a fresh,
 independent non-author with the original request, criteria and material.
 Keep earlier judgments and author reports out of private review to avoid
 bias. Report unavailable required routes. Never silently substitute one.
@@ -133,10 +133,11 @@ Contributor checks and review remain separately due.
 
 See [review.md](./references/review.md) for:
 
-- selecting and briefing a fresh reviewer at any stage, including
-  material fidelity, stable inputs and independent publication
-- distinguishing silence from omissions and allowing one repeat for
-  feasible or uncertain gaps
+- reviewer selection, briefing, faithful inputs, stable targets and
+  independent posting
+- validating results and closing workers, even on resume
+- distinguishing silence from omissions, with one repeat for feasible
+  or uncertain gaps
 
 ## What needs another review?
 
