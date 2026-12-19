@@ -64,8 +64,8 @@ Pause affected work for fresh independent review and human approval.
 
 See [agreement.md](./references/agreement.md) for:
 
-- preparing a plan for review and approval, including design options,
-  external observations, fallback conditions and a series of changes
+- preparing plans for review and approval, including boundary states,
+  design options, external evidence, fallbacks and series
 - matching approval to stored content before reliance and drafting
   amendments, including changes to another plan
 
@@ -79,13 +79,14 @@ Record each hold's source, scope and release condition in the plan.
 Recheck the condition and actor on resume. Acceptance alone leaves open
 who acts next. Reserving the action settles it.
 
-When Multiagent Orchestration is available, apply its delegation matrix
-at each investigation, implementation and review checkpoint. Respect
-eligibility, isolation, direct-edit limits and the selected review route.
-Without it, investigate and implement directly where permitted. All reviews
-still apply. Writing access cannot establish independence. Until explicit takeover,
-the owner checks the combined result against the agreement even when
-each contributor succeeds.
+At each investigation, implementation and review checkpoint record
+why the actor or route qualifies or fails. Quote stated constraints,
+label observations and say whether the human was asked. Access can change.
+Apply Multiagent Orchestration's matrix if available.
+Otherwise investigate and implement directly where permitted.
+All reviews apply. Respect
+isolation, eligibility, direct-edit limits and review routes throughout.
+Until explicit takeover the owner checks combined results against the agreement.
 
 Use a topic branch suited to the project and environment. Never push
 directly to the default branch. Coordinate before changing shared targets.
@@ -140,11 +141,10 @@ Contributor checks and review remain separately due.
 
 See [review.md](./references/review.md) for:
 
-- reviewer selection, briefing, faithful inputs, stable targets and
-  independent posting
+- reviewer selection, briefs, faithful inputs, stable targets and posting
 - validating results and closing workers, even on resume
-- distinguishing silence from omissions, with one repeat for feasible
-  or uncertain gaps
+- internal inspection evidence, silence in posted reports and the single repeat
+  for feasible or uncertain posted gaps
 
 ## What needs another review?
 
@@ -229,12 +229,12 @@ on withdrawal. Never watch for merge.
 
 See [waiting.md](./references/waiting.md) for:
 
-- starting a wait with a default three-hour bound, checking event coverage
-  and stopping without a route
-- reconciling state on attachment, reconnect, wake or resume without
-  duplicating subscriptions or resetting deadlines
-- ending an active subscription in the same turn you observe the result,
-  review stop, Ready transition or expiry, including on resume
+- choosing a wait bound, timeout plus margin or three-hour default,
+  checking event coverage and stopping without a route
+- rechecking state on attachment, reconnect, wake or resume while
+  preserving subscriptions and deadlines
+- unsubscribing on result, review stop, Ready or expiry in the same
+  turn, even on resume
 
 ## How can work resume?
 

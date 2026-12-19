@@ -8,8 +8,8 @@ or an unavailable required route before proceeding. Record the selection,
 its grounds, current eligibility, access, publication capability and
 authorization. Requalify after relevant changes.
 
-Use a fresh non-author context without inherited or resumed conversation,
-one per round. By default use an eligible reviewer subagent when permitted,
+Each round needs a fresh non-author without inherited or resumed conversation.
+By default use an eligible reviewer subagent when permitted,
 with no editing or further delegation. Preserve permitted evidence separately
 for recovery. Keep author reports, earlier findings, dispositions and
 recovery records out of the brief.
@@ -27,12 +27,11 @@ and seek resolution.
 
 ## What the reviewer needs
 
-Supply the original request, governing policy, applicable agreement and
-criteria, stable target, surrounding material and necessary evidence.
-Identify versions and states. Verify access before assignment and record
-what the actor actually inspected where observable. Preserve exact text
-where wording matters and rendered originals for visual decisions. A
-faithful summary suffices only where the underlying wording is immaterial.
+Supply the original request, policy, applicable agreement and criteria,
+stable target, context and evidence. Identify versions and states.
+Verify access before assignment. Preserve exact bytes where wording
+matters and rendered originals for visual decisions. Faithful summaries
+suffice only for ordinary prose.
 
 For investigation, plan or design review use available deliverable review
 practices. Otherwise challenge the actual output against the request and
@@ -42,47 +41,51 @@ For implementation reviews use applicable code review practices and check
 author claims against the actual artifacts. Rank findings as Critical,
 Major, Minor or Nit by default.
 
-For private review freeze competing writes and include the whole change,
-including uncommitted work. Always assess correctness against the approved
-criteria, maintainability, security and test coverage. A specialist may
-focus on only one risk. Explicitly skipping any of these four areas leaves
-private review incomplete.
+Freeze competing writes for private review. Include all changes, even
+uncommitted work. Assess correctness against approved criteria,
+maintainability, security and test coverage. A specialist examining
+one risk alone leaves private review incomplete.
 
-For posted review include every commit delivered before opening and the
-published criteria. Follow the adopted review policy. Where no code review
-practices specify scope, assess the same four areas. A trigger message
-cannot add instructions to a service with a fixed prompt.
+Posted review covers all commits delivered before opening and published
+criteria. Apply adopted policy and the same four areas where code review
+practices leave scope open. A trigger cannot extend a fixed prompt.
 
 ## When the result comes back
 
-Match the reviewer, request, material, policy, scope and limitations to
-the actual return. For posted review verify the reviewer's own identifiable
-completed post and locator under the adopted reporting rules. A reaction,
-job status, private return or author summary cannot supply that evidence.
-Honor accepted reporting filters. Silence about individual checks in an
-otherwise valid report needs no repeat and proves no particular check ran.
+Match reviewer, request, material, policy, scope and limits to the result.
+Record observable inspection.
 
-Classify reported omissions against the assigned scope and record why.
-Reading every file still leaves a gap if the reviewer explicitly skipped
-a required assessment, such as security.
+**Internal review.** Access and a verdict cannot show which frames the
+reviewer saw. Require evidence of actual inspection for every required
+source, revision and relevant state or frame, and coverage of mandatory
+assessments. Record gaps. When the cause is fixable, correct it and
+seek fresh review within remaining rounds and authority.
 
-- **Outside scope.** Keep execution-only proof with the contributor unless
-  explicitly assigned. Missing contributor evidence still blocks its own
-  condition.
-- **Feasible or uncertain.** For unread required material or an omitted
-  mandatory assessment, repair known access or assignment problems first.
-  Request one fresh assessment on the selected route within the
-  remaining grant and rounds, counting it normally. Stop on recurrence
-  of the same gap even with rounds left.
+**Posted review.** Verify the reviewer's own identifiable completed post
+and locator under adopted reporting rules. Reactions, job status, private
+returns and author summaries cannot substitute. In an otherwise valid
+post, silence on individual checks needs no repeat and proves no
+particular check ran.
+
+Classify posted omissions with reasons. Reading everything cannot
+excuse explicitly skipping a required assessment.
+
+- **Outside scope.** Contributor proof stays separate unless assigned.
+  Missing proof still blocks its own condition.
+- **Feasible or uncertain.** Repair known access or assignment problems.
+  For unread required inputs or skipped mandatory assessments request one
+  fresh review on the selected route within remaining grants and rounds.
+  Count it normally. To avoid repeating a failed approach, stop if the
+  same gap recurs, even after resuming with rounds left.
 - **Impossible on this route.** Stop unless you verify
   [human adoption](./authority.md#who-adopted-this-rule) of an exclusion
   covering this route and scope. Cite its default-branch source.
   Even an exclusion cannot exempt changed delivered material from review.
 
-Report unmet coverage or an invalid completion as a blocker and seek
-resolution. Keep the reviewer's lifecycle separate. Verify the exact worker
-and result before authorized closure, preserve history and confirm termination.
-Report pending posts. Leave uncertain workers untouched and cleanup pending.
+Report invalid completion or unmet coverage, block reliance and seek resolution.
+Track workers separately. Verify worker identity and result before
+authorized closure, preserve history and confirm termination. Report
+pending posts. Leave uncertain workers untouched and cleanup pending.
 
 If closure is unsupported, record status and the current host documentation
 and never reuse the completed worker. For supported closure ask for missing

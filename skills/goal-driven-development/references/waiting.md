@@ -2,25 +2,21 @@
 
 ## Which event can arrive?
 
-Inspect available results without arranging a future wake. A subscription
-for one kind of review can miss another kind of comment. Check that a
-permitted route covers this result and use it while authorized.
-Without one, report the pending result and how to resume.
+Check available results now. Review events can miss ordinary comments.
+Use an authorized subscription covering the result. Without one, report
+what is pending and how to resume.
 
-Record the subscription and deadline with the pending result. Use the
-applicable bound or three hours by default, including for workers.
-A deadline ends the wait without scheduling another check.
+Record the subscription and deadline for each pending result, including
+workers. Honor explicit wait bounds. Otherwise add a notification margin
+to the declared execution timeout since events can arrive late. With
+neither, allow three hours. A deadline schedules no check.
 
 ## What changed?
 
-Recheck actual state on attachment, reconnect and wake because events can
-be missed. On every wake or resume check expiry and reconcile checks,
-reviews and mergeability. Reuse any active subscription and keep the
-original deadline for that result. Losing a connection neither renews
-the wait nor justifies a duplicate subscription.
-
-Only genuinely new work, such as fresh checks on a new push, starts
-another wait.
+Events can be lost. On attachment, reconnect, wake or resume reconcile
+actual checks, reviews and mergeability and check expiry. Reuse any
+active subscription and keep the original deadline. Only new work,
+such as fresh checks on a new push, starts another wait.
 
 ## When does the watch end?
 

@@ -2,14 +2,14 @@
 
 ## Before asking
 
-Resolve facts by investigation. Separate settled assumptions from open
-decisions and settle the latter with the human before approval.
+Investigate facts. Separate settled assumptions from open choices.
+Settle choices with the human before approval. Include applicable boundary
+states in acceptance criteria. An empty list can mask denied access.
+Explain why any omitted conditional areas do not apply.
 
-Record the plan in the chosen durable target before requesting approval.
-Keep progress and supporting observations alongside it, outside the fixed
-list of intended work. For a series, agree how to recognize completion,
-who can close the parent item and under what conditions. The first merge
-can leave most of the promise outstanding.
+Store the plan before seeking approval. Keep progress and observations
+beside the fixed work list. For a series agree on completion criteria
+and who may close the parent item under what conditions.
 
 For open visual choices, let the human compare distinct rendered alternatives
 at each decision. Settle layout before investing in finish where both are

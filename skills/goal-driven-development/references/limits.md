@@ -42,5 +42,5 @@ material and consequence.
   review of the underlying change.
 
 Wait for a matching human decision. Apply it once when its conditions hold.
-An extension changes only the authorized count for that stage. Neither
-choice clears a coverage gap or resets its one-repeat limit.
+Extensions change only that stage's count. Neither choice clears gaps
+or resets the single repeat for posted gaps.
