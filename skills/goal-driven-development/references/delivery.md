@@ -3,8 +3,9 @@
 ## Before publication
 
 Account for every private finding before pushing. Require a verified fix,
-a justified authorized rejection or dismissal, or a human deferral for
-draft delivery. Keep undecided and partially addressed items outstanding.
+a justified authorized rejection or dismissal, or a
+[human deferral at the private review limit](./limits.md#deferral-for-draft-delivery)
+for draft delivery. Keep undecided and partially addressed items outstanding.
 Further pushes before opening do not themselves start posted review.
 Substantive changes still need fresh assessment.
 

@@ -222,8 +222,10 @@ See [waiting.md](./references/waiting.md) for:
 
 - starting a wait with a default three-hour bound, checking event coverage
   and stopping without a route
-- reconnecting, waking, resuming or ending a watch without missing results,
-  duplicating subscriptions or renewing expired waits
+- reconciling state on attachment, reconnect, wake or resume without
+  duplicating subscriptions or resetting deadlines
+- ending an active subscription in the same turn you observe the result,
+  review stop, Ready transition or expiry, including on resume
 
 ## How can work resume?
 
