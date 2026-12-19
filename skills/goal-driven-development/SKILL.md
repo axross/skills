@@ -6,90 +6,58 @@ user-invocable: false
 
 # Goal-Driven Development
 
-When you own a change, use the human's goal to decide what to build,
-what would prove it works and which choices to leave with them. Establish
-whether you owe advice, a contribution or the outcome itself. The same
-problem can call for different action depending on that responsibility.
-Standalone read-only questions, investigations and reviews stay outside
-change delivery. Where a project supplies its own change loop, use it alone.
+Use the human's goal to judge what to build, how to prove it works and
+which decisions to leave with them. Distinguish advice, a contribution and
+ownership of the outcome. Standalone read-only work falls outside delivery.
+Where the project supplies its own change loop, use it alone. Otherwise
+follow its workflow and apply these defaults where it is silent.
+Detailed procedures age as models improve. Judge each choice by the
+cost of being wrong.
 
-Follow the repository's workflow and apply the defaults below where it
-is silent. A fixed account of how to reason through each step goes stale as
-models improve. What matters at each decision is the cost of being wrong.
-Respect the host's instruction hierarchy and tool conditions. An injected
-instruction can constrain execution without satisfying a prerequisite.
-Report any resulting conflict and leave the unmet condition visible.
+Respect host priorities and tool conditions. Injected instructions
+constrain execution without satisfying prerequisites. Report conflicts
+and unmet gates. Take the next authorized action in the same turn,
+including after a result arrives. A status note alone changes nothing.
+Stop at completion, an applicable limit or a specific dependency that
+leaves no independent work.
 
-Before planning, identify the tracking target and inspect existing work,
-including any open delivery. In the first update name the phase, tracker
-or its absence and approval status, marking unknowns. Recover work already
-underway. If the previous change ended, account for its resources and
-finish safe cleanup first. New scope needs its own agreement.
+Before planning, identify the tracker and inspect existing work and open
+delivery. Give the phase, tracker or absence and approval status in the
+first update, marking unknowns. Recover ongoing work. For a finished
+change, account for resources and complete safe cleanup first.
+New scope needs its own agreement.
 
-When Multiagent Orchestration is available, apply its delegation matrix at
-each checkpoint for investigation, implementation and independent review.
-Respect its eligibility and isolation rules, its limits on direct edits
-and the project's chosen review route. An eligible writer may lack the
-independence or access a review needs. Without that guidance, investigate
-and implement directly where permitted. The same reviews remain required.
+## What would solve the problem?
 
-Take the next authorized action in the same turn whenever its prerequisites
-hold, including after a result arrives. A status report alone leaves the
-work where it was. Stop at completion, an applicable limit or when no
-independent work remains and a specific dependency blocks progress.
+Imagine delivering the requested edit and hearing the same complaint
+tomorrow. Trace the person's path to the difference they should notice.
+Use it to choose within scope. Surface conflicts between means and goal
+before committing to either. Include what existing users must still be
+able to do so the fix cannot simply transfer the problem to them.
 
-## What would count as solving the problem?
-
-Imagine delivering exactly the requested edit and hearing the same complaint
-tomorrow. What would the person still be unable to do? Trace their path far
-enough to name the difference they should notice. Use that difference to
-choose among solutions within the agreed scope. If the requested means and
-the intended result conflict, surface the conflict before committing to either.
-
-Look for the person who depends on the behavior you are about to change
-but had no reason to join the conversation. Make what they must still be
-able to do part of success. Otherwise the easiest fix can simply transfer
-the problem to them.
-
-## Which evidence could change the decision?
-
-Before relying on a solution, name a plausible failure that would make you
-withhold it and the observation that would distinguish it from success.
-Include a failure of the behavior you promised to preserve. Required checks
-can all pass when the difference lies outside what they measure.
-
-Agree during planning who can and will supply each essential observation
-before committing to a verification method. A decisive test is of little
-use if nobody responsible for it has access to the conditions it needs.
-
-Beyond required checks, prefer the least costly observation that makes
-that distinction. The harder the harm is to detect or undo, the less room
-there is to assume that an indirect result holds where people rely on it.
-If the available check would look the same either way, withhold any
-commitment that depends on the unverified claim. Identify who can supply
-the missing evidence and what remains at risk until they do.
+Name a plausible failure of each promised or preserved behavior and an
+observation distinguishing it from success. Required checks can pass
+either way. Beyond them prefer the cheapest decisive evidence, demanding
+more direct proof when harm is hard to detect or undo. Withhold commitments
+that depend on missing proof. Name the risk and who can supply the missing evidence.
 
 ## What did the human agree to?
 
-Investigate new questions throughout the work. Ask the human whenever the
-workflow requires it or the evidence leaves a choice for them, such as
-which goal to pursue, what compatibility to preserve or what risk to accept.
-Raise the choice while alternatives are still practical. Once work
-depends on one answer, changing it costs more.
+Investigate facts throughout. Ask whenever required or a choice remains
+for the human, while alternatives are still practical. Record a structured
+plan with goal, scope, exclusions, intended work, observable acceptance criteria,
+verification responsibilities and open decisions. Agree during planning who can and
+will supply essential observations. A decisive test is useless if the
+observer lacks access. Use project conventions and available planning and design skills.
 
-Write a structured plan covering the goal, scope, exclusions, intended work,
-observable acceptance criteria, verification responsibilities and open
-decisions. Use project conventions and available planning and design skills.
-For an undecided screen or interaction, prepare options and obtain independent
-review before asking the human to select and approve a design. Building a
-proposal into the product makes it costly to decline. Reproduce an approved
-specification without reopening settled choices.
+For open UI choices obtain independent review of options before human
+selection and approval. Building a proposal makes it costly to decline.
+Reproduce approved specifications without reopening settled choices.
 
-Keep the exact plan, selected design and evidence of approval together
-where a successor can recover them. Use an issue when required. A durable
-conversation can suffice otherwise. If the agreement changes, pause affected
-work for fresh independent review and human approval of the revised plan.
-Earlier approval covers only what the human saw.
+Keep the exact plan, selected design and approval evidence recoverable
+together, in an issue where required or a durable conversation if sufficient.
+Approval covers only what the human saw. Pause affected work on any
+changed agreement for fresh independent review and human approval.
 
 See [agreement.md](./references/agreement.md) for:
 
@@ -100,34 +68,34 @@ See [agreement.md](./references/agreement.md) for:
 
 ## Who may act?
 
-Check permission separately for the effects of acting on the plan,
-including who or what they reach. Even a reversible edit can trigger
-an irreversible consequence once shared. Ask for missing permission
-before causing that effect. Reuse permission that still covers the action
-and continue routine, authorized work that leaves open choices intact.
-Only dependent work needs to wait.
+Check permission for each effect and target. Sharing even a reversible
+edit can have irreversible consequences. Reuse matching permission and
+ask before causing any uncovered effect. Continue authorized routine work
+that leaves open choices intact.
 
-Record the source and scope of a hold in the plan and what would end it.
-On resuming, verify whether that condition holds and who may act.
-Waiting for someone's acceptance leaves open who acts afterward.
-Reserving the action for that person settles it.
+Record each hold's source, scope and release condition in the plan.
+Recheck the condition and actor on resume. Waiting for acceptance leaves
+open who acts afterward. Reserving the action settles it.
 
-Delegating part of an outcome you own leaves you responsible for how the
-parts work together until someone explicitly takes over. Check the combined
-result against the agreement even when every contributor reports success.
-Work on a topic branch suited to the repository and environment.
-Never push directly to the default branch.
+When Multiagent Orchestration is available, apply its delegation matrix
+at each investigation, implementation and review checkpoint. Respect
+eligibility, isolation, direct-edit limits and the selected review route.
+Without it, investigate and implement directly where permitted. All reviews
+still apply. Writing access cannot establish independence. Until explicit takeover,
+the owner checks the combined result against the agreement even when
+each contributor succeeds.
 
-Before changing a shared resource, establish who depends on it and use
-available coordination to prevent interference. Respect others' claims
-and release yours when finished. Even a claim cannot prove isolation.
-Limit changes to what the check needs and qualify observations that
-another user could have affected.
+Use a topic branch suited to the project and environment. Never push
+directly to the default branch. Coordinate before changing shared targets.
+Claims cannot guarantee isolation, so limit changes to the check and
+qualify observations others could affect.
 
 See [authority.md](./references/authority.md) for:
 
 - checking foreseeable permissions at intake and recovery, including
-  downstream effects of local work and human adoption of standing grants
+  downstream effects of local work
+- verifying human adoption before relying on standing permission or
+  a review exclusion
 - deciding whether a reserved action or conditional hold still applies
 
 See [execution.md](./references/execution.md) for:
@@ -139,36 +107,32 @@ See [execution.md](./references/execution.md) for:
 
 ## What does each review establish?
 
-The same mistaken assumption can shape the work, its tests and the author's
-account of both. For each round use a fresh independent reviewer with access
-to the actual material, original request and applicable criteria. If no
-route is specified, use a permitted non-author in a fresh context. Report
-an unavailable required route instead of silently substituting another.
+The same mistake can shape both work and tests. Each round needs a fresh
+independent reviewer with the original request, criteria and actual material.
+Keep earlier evaluations and author reports out of private review to avoid
+steering judgment. Preserve them separately for recovery. If no route
+is specified, use a permitted non-author in a fresh context. Report any
+unavailable required route and never silently substitute another.
 
-1. **Plan review.** Obtain independent review of each consequential
-   investigation before using its conclusions and of each design round
-   before selection. A mistaken premise can survive a coherent plan.
-   Have the reviewer challenge the plan against the goal
-   before asking for human approval. Resolve open choices before relying
-   on them so the human can still choose a different approach. Obtain
-   human approval and implement only the approved plan.
+1. **Plan review.** A coherent plan can rest on a false premise. Obtain
+   independent review of consequential investigations before reliance,
+   each design round before selection and the plan against the goal
+   before requesting approval. Settle open decisions and obtain human
+   approval before editing. Implement only the approved plan.
 2. **Pre-push review.** The implementer checks the actual diff, including
-   uncommitted work, against the request, fixes problems and verifies the
-   integrated result. Obtain independent private review before the first
-   push or opening a pull request, while publication can still be prevented.
-   Only explicit project permission and separate authorization allow a
-   draft with a disclosed private review gap. That gap blocks Ready.
-3. **Pull request review.** Once the pull request opens, obtain a separate
-   review of the whole delivered change, even under the draft exception.
-   Verify the reviewer's own post there against the request and reviewed
-   revision. Published work and promises can differ from the private copy.
+   uncommitted work, against the request, corrects problems and verifies
+   the integrated result.
+   Then obtain independent private review before the first push or opening
+   a pull request, while publication can still be prevented. Only explicit project
+   permission and separate authorization allow a draft with a disclosed
+   private review gap. That gap blocks Ready.
+3. **Pull request review.** Published work and promises can differ.
+   Once open, obtain separate review of the entire delivered change even
+   under the draft exception. Verify the reviewer's own post there against
+   the request and reviewed revision.
 
-Keep prior evaluations and author reports out of fresh private reviews.
-Maintain a separate record for recovery so earlier judgments cannot
-steer the next reader. An unread required input leaves review
-incomplete. A check outside review scope stays with the contributor.
-A clean review cannot supply a missing observation, and a passing check
-cannot supply a missing review.
+Unread required inputs leave review incomplete. Contributor checks outside
+review scope remain due. Checks and review cannot substitute for each other.
 
 See [review.md](./references/review.md) for:
 
@@ -177,73 +141,50 @@ See [review.md](./references/review.md) for:
 - qualifying a result, distinguishing silence from incomplete coverage,
   and deciding when an unread input permits one repeat or demands a stop
 
-## What would resolve a finding?
+## What needs another review?
 
-Test each finding as a hypothesis because even a sound observation can
-come with a mistaken explanation or a harmful remedy. Use available feedback
-evaluation and development practices. Otherwise check the claim against the
-agreement and actual material, then correct the demonstrated cause within scope.
+Treat findings as hypotheses. A sound observation can come with a harmful
+remedy. Take disputed judgments, residual risk and requirement changes to
+the human. Only an authorized human can dismiss a valid concern.
 
-Where authorized, reject a demonstrably false finding and reply with the
-evidence, including on a pull request. Dismissing someone else's review is
-a separate administrative action requiring its own authority. Take disputed
-judgments, real residual risks and proposed requirement changes to the human.
-Require an explicit authorized human decision and reason to dismiss a
-valid concern. Neither a declined remedy nor a closed discussion settles
-the underlying concern.
+See [findings.md](./references/findings.md) for:
 
-Keep each finding's identifier or assign a stable one if missing. Preserve
-the original claim, suggested fix, source, severity, location, evidence and reviewed
-material. For each part record who decided what, why and on what evidence.
-Link each repair to its fixing commit or revised artifact and verification.
-A mitigation can leave the cause intact. Report verification limits.
-A partial fix leaves the rest open.
-Keep deferred issues open. Neither deferral nor dismissal counts as a fix.
-
-Reply to each finding and verify delivery before resolving eligible threads.
-Record proof of delivery and closure separately. If only closure failed,
-recheck the discussion and retry only that step while still eligible.
+- responding to each finding, including evidenced rejection, partial
+  fixes, deferrals and separate proof of reply and closure
 
 After every substantive correction to an investigation, design, plan,
 private change or pull request, verify the affected outcome and preserved
-behavior, then return to that stage for fresh independent review. Even a final Nit fix
-can introduce a new defect. A changed promise needs review even at the
-same commit because it changes the test of success. Recording an existing
-decision or rerunning checks alone needs no new round.
+behavior, then obtain fresh independent review at that stage. Even a
+final Nit fix can introduce defects. A changed promise needs review at
+the same commit because it changes the test of success. Recording existing
+decisions or rerunning checks alone needs no new round.
 
 ## When can review end?
 
-Stop on convergence, when review covers the current material and all
-findings are settled. To bound the cost of repeated scrutiny, default to
-three rounds per deliverable or review stage. Record and count each new
-request once before sending it, including failures and fallbacks. Recover
-pending results and reconcile uncertain counts before requesting more.
-Collecting a result costs no additional round.
+Stop on convergence when review covers current material and all findings
+are settled. To bound cost, default to three rounds per deliverable or
+review stage. Recover pending results and reconcile counts first. Record
+and count each new request once before sending, including failures and
+fallbacks. Collecting results costs no round.
 
-At each unresolved limit, stop and show the human the reviewed and current
-revisions, rounds used, outstanding findings, unreviewed fixes, risks and
-remaining blockers. Ask for up to two more rounds or explicit acceptance
-of the disclosed risk on this revision for one named next step. Ask again
-at any new limit without convergence.
-
-Acceptance can end further review of the listed corrections for that step.
-Keep the actual verdict. Material changes invalidate acceptance. Acceptance
-cannot replace underlying review, evidence, approval of a changed plan or
-other permissions. Unmet criteria still block Ready. Permission to share
-a draft leaves the decision about readiness open.
+At each unresolved limit stop and ask the human for up to two more rounds
+or risk acceptance for listed corrections on this revision and one named
+step. Keep the verdict. Material changes invalidate acceptance. Acceptance
+can end further review for that step alone. It cannot supply underlying
+review, evidence, approval of a changed plan or other permissions.
+Unmet criteria still block Ready.
 
 See [limits.md](./references/limits.md) for:
 
-- recovering outstanding requests, consumed rounds and extension decisions
-- deciding what may advance at a limit, including human deferral for
-  draft delivery and the separate case of missing underlying review
+- recovering review counts, requests and extensions before further action
+- presenting revisions, risks and blockers at a limit, distinguishing
+  draft deferral, missing review and permission to proceed
 
 ## Is the delivered change ready?
 
-Follow project tracking, publication and draft rules. By default, when
-authorized, open a draft linked to the tracking target or make the agreement
-accessible from the draft if there is no tracker. Readers need the promise
-alongside the diff to judge whether the change fulfills it.
+Follow project tracking, publication and draft rules. By default open
+an authorized draft linked to the tracker or, absent one, with access to
+the agreement. Readers need the promise to judge the diff.
 
 See [delivery.md](./references/delivery.md) for:
 
@@ -252,96 +193,72 @@ See [delivery.md](./references/delivery.md) for:
 - addressing later feedback and integrating the base, including manual
   resolutions that need fresh review
 
-Within your delivery authority, move the pull request to Ready once all
-of these conditions hold. No separate human confirmation is needed unless
-project rules or the terms of that authority require it.
+Within your delivery authority, move to Ready once all conditions hold.
+Seek extra confirmation only when required.
 
 - The implemented plan remains approved and every criterion is met.
-- Required checks pass and the supporting evidence is current.
-- Posted review has converged, accounting for any valid decision at the
-  limit. No review gap or blocking issue remains.
+- Required checks pass and evidence is current.
+- Posted review has converged, accounting for valid limit decisions.
+  No review gap or blocker remains.
 - Required replies and resolutions are verified.
-- The change is mergeable and meets the project's delivery conditions,
-  including a fresh check of required assignees.
+- The change is mergeable and meets project conditions, including
+  a fresh check of required assignees.
 
-Verify the transition on the actual target. Reassess after changes.
-If a condition lapses after Ready, stop delivery
-and restore draft status where needed and permitted. If you cannot restore
-it when needed, alert the owner so nobody relies on the stale status.
-Reapply all conditions before declaring readiness again.
+Verify the transition on target. Reassess after changes. If any condition
+lapses, stop delivery and restore draft where needed and permitted.
+Alert the owner if restoration is needed but impossible so nobody relies
+on stale status. Reapply all conditions. Leave merge to the human.
+Readiness alone authorizes nothing else.
 
-Leave merge to the human. At handoff, identify the result, its evidence and
-the action each outstanding decision or missing observation holds up.
-Readiness alone authorizes no other action.
+## Which results can you wait for?
 
-## What can you still rely on?
+Wait for machine results, including workers, only through permitted events.
+Never poll or schedule substitutes. Obtain required per-run consent before
+subscribing even with standing permission. Honor refusal and stop immediately
+on withdrawal. Never watch for merge. Use the host's human reply mechanism
+separately for decisions.
 
-Wait for machine results only through permitted events. Obtain any required
-per-run consent before subscribing, even under a standing grant. Inspect
-available results without arranging a future wake. Recheck actual state
-on attachment, reconnect and wake because events can be missed. Honor refusal
-and stop immediately on withdrawal. Without a suitable route or at expiry,
-report the pending result and how to resume. Never poll or schedule a
-substitute. End the subscription when the result arrives, review stops,
-the change is ready or the waiting bound expires. Use the applicable bound
-or three hours by default. A deadline ends the wait without scheduling
-another check. These bounds apply to workers too. Use the host's human
-reply mechanism separately for decisions.
+See [waiting.md](./references/waiting.md) for:
 
-Record the subscription and deadline with the pending result. On reconnect
-or resume, reuse any active subscription and keep the original deadline
-for that result. Losing a connection neither renews the wait nor justifies
-a duplicate subscription. Check expiry and reconcile checks, reviews and
-mergeability on every wake or resume. Only genuinely new work, such as
-fresh checks on a new push, starts another wait. End the relevant watch
-in the same turn as its stop, even if asked to keep it until merge.
+- starting a wait with a default three-hour bound, checking event coverage
+  and stopping without a route
+- reconnecting, waking, resuming or ending a watch without missing results,
+  duplicating subscriptions or renewing expired waits
 
-As work progresses, keep a recoverable record of the revision, agreement,
-permissions, holds, pending results, execution and review counts, effects,
-evidence and remaining work. After interruption, reconcile that record with
-actual state. Resume at the first unmet prerequisite. A request to continue
-supplies no new approval. Revisit decisions and evidence whose premises changed.
-Preserve history and partial work by making additive corrections.
+## How can work resume?
 
-A lost reply can hide a successful action. Verify effects before retrying,
-record unknown outcomes and repair only confirmed gaps. To bound repeated
-failures, allow one execution attempt plus two retries by default per phase
-and approved revision, separately from review rounds. At exhaustion recover
-locally within authority or report the blocker.
+Keep additive records of revision, agreement, permissions, holds, pending
+results, execution and review counts, effects, evidence and remaining work.
+Reconcile with actual state after interruption and resume at the first unmet
+prerequisite. Continuation gives no new approval. Revisit decisions and
+evidence whose premises changed. Preserve history and partial work.
+
+A lost reply can hide success. Verify effects before retrying, record
+unknowns and repair only confirmed gaps.
 
 See [recovery.md](./references/recovery.md) for:
 
-- choosing what to resume after interruption and checking uncertain
-  approval, even when continuing your own work
-- validating a handoff before takeover, reconciling uncertain effects
-  before retry and distinguishing a fresh task from another attempt
-- reporting phase outcomes, review status, limits and remaining human
-  steps at a stop or handoff
+- choosing what to resume, validating a handoff before takeover and
+  checking uncertain approval even in your own session
+- counting execution attempts separately from review rounds, including
+  the default two retries per phase and approved revision
 
-## What can you safely release?
+See [reporting.md](./references/reporting.md) for:
 
-Record what the run creates, the prior state of what it changes and
-dependencies across the series. Use identities a successor can verify,
-such as a repository-relative worktree and branch, a process's role,
-workspace and port, or a device and installed build.
-Ownership alone cannot establish that a resource is still safe to remove.
-On observed completion, merge or closure, release or restore local resources
-only with authority, while they still match the record and no other work
-depends on them. This includes removing temporary tool installations and
-restoring previous settings. Never watch for merge.
+- phase and completion reports, review status and evidence, blockers,
+  remaining human steps and resources at stops and handoff
 
-Stop verified temporary processes and forwards when their use ends,
-even on unmerged closure. Treat merge or closure learned later as a
-separate cleanup decision. Recheck each resource against current state
-on every entry so repeated cleanup cannot destroy a replacement. Keep
-device installs unless device policy and known holders permit removal.
+## What belongs to this run?
 
-Keep shared or replaced resources. Remove a local branch only after merge
-and only if its tip is the recorded final pull request head or an ancestor
-of it. A squash merge can leave those commits off the default branch.
-Keep the remote branch. Keep host-owned workspaces and their branches
-for the host. Remove the run's clean working copy only with its eligible
-branch, before deleting that branch. Preserve
-uncommitted changes, untracked files and unsaved edits. Keep unmerged work
-and uncertain or external resources and ask the human about them. Report
-what you released or kept and why.
+Record created resources, prior state and dependencies across the series.
+Use verifiable identities such as workspace and branch, process role,
+workspace and port, or device and installed build. Ownership can change.
+Stop verified temporary processes and forwards when no longer needed
+and safe to release.
+
+See [release.md](./references/release.md) for:
+
+- checking ownership and dependencies before cleanup, including temporary
+  processes, shared resources and installs
+- deciding what to release or keep at completion, merge or closure,
+  including squash merges and unmerged work

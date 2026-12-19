@@ -23,37 +23,16 @@ a decision to the human from an agent's report alone.
 
 ## Before another attempt
 
-Count even transient failures, unexplained stalls, lost responses and
-vanished workers. Inspect files, commits, processes and remote effects
-before retrying. Leave uncertain effects pending when a duplicate would
-matter. Use new corrections without destructive resets, amending commits,
-squashing distinct stages or force-pushing to recover.
+To bound repeated failures, default to one attempt plus two retries per
+phase and approved revision, separately from review rounds. Count even
+transient failures, unexplained stalls, lost responses and vanished workers.
+
+Inspect files, commits, processes and remote effects before retrying.
+Leave uncertain effects pending when a duplicate would matter. Use new
+corrections without destructive resets, amending commits, squashing
+distinct stages or force-pushing to recover.
 
 Changing workers does not replenish attempts. A newly approved scope,
 a new review round or a distinct repair task has its own execution budget.
-At exhaustion the driver recovers from confirmed state without delegating
-another attempt. Report any remaining blocker.
-
-## Phase and completion reports
-
-Identify the change, delivery target, approved and actual revisions,
-changed material, operations, checks and outcomes. Distinguish complete
-and partial results from a pending decision, missing permission, unavailable
-capability, failed operation or unknown effect. Name the blocked action,
-reason, responsible party, residual risk and safe next step. Never imply
-work continues after stopping.
-
-Give plan, pre-push and posted review status separately, with rounds,
-covered material, verdict and evidence. Distinguish refusal or a terminal
-decision from a stage still ahead or explicitly excluded. For a reached
-gate without completion evidence, report whether pending, skipped,
-unavailable, denied, failed or unknown. Record what was actually asked
-and answered. Where applicable distinguish observed worker model and effort
-from declared or unknown settings.
-
-At handoff confirm mergeability and actual readiness. Link current check,
-preview and manual observation evidence. Describe any unpublished artifact,
-what was observed and what remains unverifiable. Give concrete steps for
-the human-only remainder or say none remain. Inventory remaining processes
-and resources before merge, including which will be released or retained
-and why.
+At exhaustion the driver recovers locally within authority from confirmed
+state without delegating another attempt. Report any remaining blocker.
