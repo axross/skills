@@ -27,14 +27,18 @@ before recording anything. Keep each finding's identifier or assign a stable
 one if missing. Preserve the original claim, suggested fix, source, severity,
 location, evidence and reviewed material.
 For each part record who decided what, why and on what evidence.
-Link each repair to its fixing commit or revised artifact and verification.
+A filename cannot prove which revision contains a fix. For private and
+posted findings link every repository repair, including documentation,
+to its actual fixing commits. Outside version control identify the revised
+artifact. Record affected checks and results for each repair.
 A mitigation can leave the cause intact. Report verification limits.
 A partial fix leaves the rest open.
 Keep deferred issues open. Neither deferral nor dismissal counts as a fix.
 
 ## Verify the response
 
-Reply to each finding and verify delivery before resolving eligible threads.
+Within authority reply to each finding and verify delivery before resolving
+eligible threads. Report blocked actions.
 Record proof of delivery and closure separately. If only closure failed,
 recheck the discussion and retry only that step while still eligible.
 Keep unresolved work visible across interruptions within record limits.

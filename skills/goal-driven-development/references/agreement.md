@@ -3,12 +3,7 @@
 ## Before asking
 
 Resolve facts by investigation. Separate settled assumptions from open
-decisions and settle the latter with the human before approval. Apply
-available conduct guidance for questions. Otherwise use an eligible
-question tool or permitted conversation, ask prerequisite choices first,
-offer concrete alternatives with consequences and a reasoned recommendation,
-and allow another answer. Recover unanswered questions without treating
-silence or defaults as decisions.
+decisions and settle the latter with the human before approval.
 
 Record the plan in the chosen durable target before requesting approval.
 Keep progress and supporting observations alongside it, outside the fixed
@@ -52,13 +47,7 @@ obtain separate approval against that plan. Stop on any readback mismatch.
 
 ## When the agreement moves
 
-A clarification leaves the approved text and commitments intact, including
-exclusions, criteria, design and sensitive behavior. A changed commitment
-needs an amendment even if the text has yet to catch up. A changed plan
-invalidates its approval and dependent results immediately.
-
-Stop affected writers, collect partial work and abandon superseded review
-rounds without refunding them. After renewed review and approval, reread
+After renewed review and approval, reread
 the approved version, audit existing work against it and issue fresh
 assignments. Isolate late returns. Reuse only what independently satisfies
 the new agreement. Refresh published criteria before further reliance.

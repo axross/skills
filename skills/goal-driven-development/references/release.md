@@ -2,11 +2,13 @@
 
 ## Verify ownership again
 
-Ownership alone cannot establish that removal is still safe. On observed
-completion, merge or closure, release or restore authorized local resources
-only while they match the run record and no other work depends on them.
-Recheck each time so repeated cleanup cannot destroy a replacement.
-Treat a later report of merge or closure as a separate cleanup decision.
+For merge or closure start a separate cleanup decision only on human
+notice or fresh entry. Confirm the actual outcome in either case.
+A stale subscription event cannot trigger cleanup.
+
+At completion or that later decision, release or restore authorized local
+resources only while they match the run record and no other work depends
+on them. Recheck each time to protect replacements.
 
 Keep shared or replaced resources. Preserve unmerged work and uncertain
 or external resources and ask the human about them. Report what you

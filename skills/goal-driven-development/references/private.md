@@ -22,6 +22,7 @@ the remaining budget.
 
 ## Deferral for draft delivery
 
+A later review alone never justifies deferral. It may miss the same risk.
 Only an informed human decision at the private review limit can defer a
 specific fix for draft publication. Give the human a durable handoff
 separate from requirements and reviewer inputs. Include the full finding

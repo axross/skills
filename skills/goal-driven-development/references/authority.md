@@ -4,16 +4,18 @@
 
 At intake and on resume look ahead through delivery, review and waiting.
 Even a local command may destroy work, publish data, use protected context
-or start billed automation. Check the entire effect against current human,
-project, host and tool constraints. Ability, previous execution and plan
+or start billed automation. Name each trigger's downstream effects,
+including cost, protected access and publication, before relying on a grant.
+Check the full effect against human, project, host and tool constraints.
+Ability, previous execution and plan
 approval each answer a different question from permission.
 
 By default proceed with due routine local work, including private review,
 while publication remains undecided. Identify foreseeable gaps by plan
 approval and ask separately for only the missing obtainable permissions
-or explicit requests. Address new needs as they arise. Respect refusals
-and prohibitions. Use an authorized alternative only if the applicable
-rules permit one. Otherwise identify the unmet prerequisite.
+or explicit requests. Address new needs as they arise. Treat refused or
+prohibited actions as unavailable. Use an authorized alternative only
+where permitted. Otherwise identify the unmet prerequisite.
 
 Record the human decision's locator, targets, operations and consequences,
 route, lifetime, limits and exclusions without secrets. Reuse grants across

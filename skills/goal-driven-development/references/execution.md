@@ -23,6 +23,14 @@ images for visual material. A faithful summary suffices only for ordinary
 prose. Apply project acquisition checks and disclose unassessed access.
 Record missing or unverified inputs and block work that depends on them.
 
+## What can still be committed?
+
+A clarification leaves approved text and commitments intact, including
+scope, exclusions, criteria, design and sensitive behavior. Otherwise
+stop affected writers, collect partial work and abandon superseded reviews
+without refunding rounds. Even an unwritten change to a commitment
+needs an amendment.
+
 Keep decision-dependent edits identified and uncommitted. Commit only
 separable, independently valid work within authority. If the changes
 cannot be isolated, preserve them together and hold publication.

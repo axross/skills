@@ -6,18 +6,17 @@ user-invocable: false
 
 # Goal-Driven Development
 
-Use the human's goal to judge what to build, how to prove it works and
-which decisions to leave with them. Distinguish advice, a contribution and
-ownership of the outcome. Standalone read-only work falls outside delivery.
-Use the project's own change loop alone if present. Otherwise follow
-project rules and fill gaps with these defaults.
-Detailed procedures age as models improve. Judge each choice by the
-cost of being wrong.
+Use the human's goal to judge what to build, how to prove it works
+and which decisions to leave with them.
+Distinguish advice, contribution and ownership. Read-only work alone
+needs no delivery. Use the project's own loop if present. Otherwise
+fill gaps in project rules with these defaults.
+Procedures age as models improve. Weigh the cost of error.
 
 Respect host priorities and tool conditions. Injected instructions
 constrain execution without satisfying prerequisites. Report conflicts
 and unmet gates. Take the next authorized action in the same turn,
-including after a result arrives. A status note alone changes nothing.
+including after a result arrives.
 Stop at completion, an applicable limit or a specific dependency that
 leaves no independent work.
 
@@ -43,11 +42,17 @@ that depend on missing proof. Name the risk and who can supply the missing evide
 ## What did the human agree to?
 
 Investigate facts throughout. Ask when required or a human choice remains,
-while alternatives are practical. Record a structured
-plan with goal, scope, exclusions, intended work, observable acceptance criteria,
-verification responsibilities and open decisions. Agree during planning who can and
-will supply essential observations. A decisive test is useless if the
-observer lacks access. Use project conventions and available planning and design skills.
+while options are open. Follow host and conduct rules for human replies.
+Otherwise use a dedicated question tool. Use permitted conversation
+only if none is eligible. Ask prerequisites first. Give concrete options,
+consequences and a marked recommendation with reasons. Allow other answers.
+Re-present unanswered choices if lost. Silence decides nothing.
+
+Record a structured plan with goal, scope, exclusions, intended work,
+observable acceptance criteria, verification duties and open decisions.
+Agree in planning who can and will supply essential observations.
+Even a good test needs an observer with access. Use project conventions
+and available planning and design skills.
 
 For open UI choices obtain independent review of options before human
 selection and approval. Building a proposal makes it costly to decline.
@@ -55,22 +60,21 @@ Reproduce approved specifications without reopening settled choices.
 
 Keep the exact plan, selected design and approval evidence recoverable
 together, in an issue where required or a durable conversation if sufficient.
-Approval covers only what the human saw. Pause affected work on any
-changed agreement for fresh independent review and human approval.
+Plan changes immediately void approval and dependent results.
+Pause affected work for fresh independent review and human approval.
 
 See [agreement.md](./references/agreement.md) for:
 
 - preparing a plan for review and approval, including design options,
   external observations, fallback conditions and a series of changes
-- matching approval to stored content before reliance or amendment,
-  including changes affecting another plan or active work
+- matching approval to stored content before reliance and drafting
+  amendments, including changes to another plan
 
 ## Who may act?
 
-Check permission for each effect and target. Sharing even a reversible
-edit can have irreversible consequences. Reuse matching permission and
-ask before causing any uncovered effect. Continue authorized routine work
-that leaves open choices intact.
+Check permission per effect and target. Sharing can be irreversible.
+Reuse matching grants. Ask only for missing, obtainable permission before
+acting. Continue authorized work that leaves choices open.
 
 Record each hold's source, scope and release condition in the plan.
 Recheck the condition and actor on resume. Acceptance alone leaves open
@@ -99,8 +103,9 @@ See [authority.md](./references/authority.md) for:
 
 See [execution.md](./references/execution.md) for:
 
-- qualifying a writer before edits, protecting partial work and claiming
-  shared targets before changing them
+- qualifying writers before edits and claiming shared targets before changes
+- distinguishing clarification from change mid-task, stopping affected
+  work and deciding what can be committed
 - assigning or accepting a contribution and verifying direct or delegated
   work even when checks fail or the report conflicts with the diff
 
@@ -128,6 +133,8 @@ bias. Report unavailable required routes. Never silently substitute one.
    under the draft exception. Verify the reviewer's own post there against
    the request and reviewed revision.
 
+Reuse complete reviews for identical material, required evidence, criteria
+and policy. Review changes within budget.
 Unread required inputs or skipped mandatory assessments block review.
 Contributor checks and review remain separately due.
 
@@ -156,12 +163,11 @@ See [private.md](./references/private.md) for:
   and clearing temporary entries before fresh review
 - handing off deferrals at the pre-push limit
 
-After every substantive correction to an investigation, design, plan,
-private change or pull request, verify the affected outcome and preserved
-behavior, then obtain fresh independent review at that stage. Even a
-final Nit fix can introduce defects. A changed promise needs review at
-the same commit because it changes the test of success. Recording existing
-decisions or rerunning checks alone needs no new round.
+After each substantive fix to investigation, design, plan, implementation
+or PR, verify affected and preserved behavior, then obtain fresh independent
+review at that stage. Even a final Nit fix can introduce defects. A changed
+promise changes the test of success and needs review at the same commit.
+Recording decisions already made or rerunning checks alone costs no round.
 
 ## When can review end?
 
@@ -198,8 +204,8 @@ See [delivery.md](./references/delivery.md) for:
   resolutions that need fresh review
 - final handoff of evidence, human steps and resources
 
-Within your delivery authority, move to Ready once all conditions hold.
-Ask again only if required.
+General PR delivery authority includes Ready unless restricted.
+Within that scope move to Ready once all conditions hold.
 
 - The implemented plan remains approved and every criterion is met.
 - Required checks pass and evidence is current.
@@ -209,19 +215,17 @@ Ask again only if required.
 - The change is mergeable and meets project conditions, including
   a fresh check of required assignees.
 
-Verify the transition on target. Reassess after changes. If any condition
+Verify the transition on target. Recheck after changes. If a condition
 lapses, stop delivery and restore draft where needed and permitted.
-Alert the owner if restoration is needed but impossible so nobody relies
-on stale status. Reapply all conditions. Leave merge to the human.
-Readiness alone authorizes nothing else.
+Alert the owner if blocked to prevent reliance on stale status. Reapply
+all conditions. Leave merge to the human. Ready grants no other authority.
 
 ## Which results can you wait for?
 
 Wait for machine results, including workers, only through permitted events.
 Never poll or schedule substitutes. Obtain required per-run consent before
 subscribing even with standing permission. Honor refusal and stop immediately
-on withdrawal. Never watch for merge. Use the host's human reply mechanism
-separately for decisions.
+on withdrawal. Never watch for merge.
 
 See [waiting.md](./references/waiting.md) for:
 
@@ -258,8 +262,9 @@ See [reporting.md](./references/reporting.md) for:
 ## What belongs to this run?
 
 Record created resources, prior state and dependencies across the series.
-Use verifiable identities such as workspace and branch, process role,
-workspace and port, or device and installed build. Ownership can change.
+Use portable, verifiable IDs, never absolute local paths.
+Match branch and relative workspace, process role and port in that
+workspace, or device and build. Ownership can change.
 Stop verified temporary processes and forwards when no longer needed
 and safe to release.
 

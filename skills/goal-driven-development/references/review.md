@@ -6,8 +6,7 @@ Select each stage's route independently from applicable instructions,
 including ordinary prose and relevant skills. Resolve conflicting timing
 or an unavailable required route before proceeding. Record the selection,
 its grounds, current eligibility, access, publication capability and
-authorization. Requalify after relevant changes. Reuse a complete assessment
-of identical material under the same requirements.
+authorization. Requalify after relevant changes.
 
 Use a fresh non-author context without inherited or resumed conversation,
 one per round. By default use an eligible reviewer subagent when permitted,
@@ -77,5 +76,12 @@ a required assessment, such as security.
 Report unmet coverage or an invalid completion as a blocker and seek
 resolution. Keep the reviewer's lifecycle separate. Verify the exact worker
 and result before authorized closure, preserve history and confirm termination.
-If closure is unsupported leave the completed worker unused. Report pending
-posts, uncertain identity or failed cleanup with the remaining action.
+Report pending posts. Leave uncertain workers untouched and cleanup pending.
+
+If closure is unsupported, record status and the current host documentation
+and never reuse the completed worker. For supported closure ask for missing
+permission where obtainable. On failure or unavailable permission, give the
+human the reason, exact worker identity through a permitted channel and
+steps from current host documentation. Keep the handoff pending until the
+human can identify the worker. Report any unfinished cleanup even after
+handoff.

@@ -21,9 +21,7 @@ After addressing the round and verifying repairs, stop autonomous review
 and further fixes at an unresolved limit. End the watch. Give the human
 the stage, used and authorized counts, both versions, each finding's ID,
 severity, location, proposed disposition, reason and risk, coverage gaps,
-unreviewed corrections and remaining blockers. Use conduct guidance where
-available. Otherwise ask through an eligible question tool or permitted
-conversation. Recommend a choice with reasons and allow another answer.
+unreviewed corrections and remaining blockers.
 
 For an extension include any missing authority for the route, cost, post
 or renewed watch. Respect refusals. For proceeding, identify the exact

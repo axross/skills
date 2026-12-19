@@ -4,10 +4,11 @@
 
 At each stage, including interruption, identify the change, delivery target,
 approved and actual revisions, changed material and operations. Give actual
-commands, check results, outcomes and relevant running processes.
-Redact sensitive data. Distinguish complete
-and partial results from a pending decision, missing permission, unavailable
-capability, failed operation or unknown effect. Name the blocked action,
+commands, check results, outcomes, skipped checks, partial effects and live processes
+relevant to the work. Redact sensitive data. Distinguish complete and
+partial results from pending decisions, missing permission, unavailable
+or prohibited actions, failures and unknown effects. State whether it
+is safe to continue. Name the blocked action,
 reason, responsible party, residual risk and safe next step. Never imply
 work continues after stopping.
 Identify which action each missing observation or decision blocks.
