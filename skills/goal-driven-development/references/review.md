@@ -1,0 +1,70 @@
+# What a reviewer can establish
+
+## Before each request
+
+Select each stage's route independently from applicable instructions,
+including ordinary prose and relevant skills. Resolve conflicting timing
+or an unavailable required route before proceeding. Record the selection,
+its grounds, current eligibility, access, publication capability and
+authorization. Requalify after relevant changes. Reuse a complete assessment
+of identical material under the same requirements.
+
+Use a fresh non-author context without inherited or resumed conversation,
+one per round. By default use an eligible reviewer subagent when permitted,
+with no editing or further delegation. For a pull request require direct
+posting of findings or a no-findings assessment. Keep author reports,
+earlier findings, dispositions and recovery records out of the brief.
+Apply the project's posted review input policy. Disclose encountered prior
+judgments and limits on independence. Context separation alone cannot
+isolate a shared workspace, account or source of policy.
+
+## What the reviewer needs
+
+Supply the original request, governing policy, applicable agreement and
+criteria, stable target, surrounding material and necessary evidence.
+Identify versions and states. Verify access before assignment and record
+what the actor actually inspected where observable. Preserve exact text
+where wording matters and rendered originals for visual decisions. A
+faithful summary suffices only where the underlying wording is immaterial.
+
+For investigation, plan or design review use available deliverable review
+practices. Otherwise challenge the actual output against the request and
+source evidence, including assumptions and missing alternatives. Ordinary
+findings and administrative replies need no separate plan review.
+
+For private implementation review freeze competing writes and include
+the whole change, including uncommitted work. For posted review include
+every commit delivered before opening and the published criteria. Check
+author claims against the actual artifacts. Use applicable code review
+practices or assess correctness, maintainability, security and test coverage,
+ranking findings as Critical, Major, Minor or Nit by default.
+A trigger message cannot add instructions
+to a service with a fixed prompt.
+
+## When the result comes back
+
+Match the reviewer, request, material, policy, scope and limitations to
+the actual return. For posted review verify the reviewer's own identifiable
+completed post and locator under the adopted reporting rules. A reaction,
+job status, private return or author summary cannot supply that evidence.
+Honor accepted reporting filters. Silence about individual checks in an
+otherwise valid report needs no repeat and proves no particular check ran.
+
+Classify reported omissions by the assigned scope. Record the grounds.
+
+- **Outside scope.** Keep execution-only proof with the contributor unless
+  explicitly assigned. Missing contributor evidence still blocks its own
+  condition.
+- **Reachable or uncertain required input.** Repair known access problems
+  first. Request one fresh assessment on the selected route within the
+  remaining grant and rounds, counting it normally. Stop on recurrence
+  of the same gap even with rounds left.
+- **Unreachable required input.** Stop unless a verified human-adopted
+  exclusion covers this route and input. Cite its default-branch source.
+  Even an exclusion cannot exempt changed delivered material from review.
+
+Report unmet coverage or an invalid completion as a blocker and seek
+resolution. Keep the reviewer's lifecycle separate. Verify the exact worker
+and result before authorized closure, preserve history and confirm termination.
+If closure is unsupported leave the completed worker unused. Report pending
+posts, uncertain identity or failed cleanup with the remaining action.
