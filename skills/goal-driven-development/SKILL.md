@@ -9,8 +9,8 @@ user-invocable: false
 Use the human's goal to judge what to build, how to prove it works and
 which decisions to leave with them. Distinguish advice, a contribution and
 ownership of the outcome. Standalone read-only work falls outside delivery.
-Where the project supplies its own change loop, use it alone. Otherwise
-follow its workflow and apply these defaults where it is silent.
+Use the project's own change loop alone if present. Otherwise follow
+project rules and fill gaps with these defaults.
 Detailed procedures age as models improve. Judge each choice by the
 cost of being wrong.
 
@@ -29,22 +29,21 @@ New scope needs its own agreement.
 
 ## What would solve the problem?
 
-Imagine delivering the requested edit and hearing the same complaint
-tomorrow. Trace the person's path to the difference they should notice.
-Use it to choose within scope. Surface conflicts between means and goal
-before committing to either. Include what existing users must still be
-able to do so the fix cannot simply transfer the problem to them.
+What if the complaint returned tomorrow? Trace the person's path to
+the difference they should notice. Choose within scope and surface
+conflicts between means and goal before committing. Protect what
+existing users must still be able to do so the fix cannot shift the problem to them.
 
-Name a plausible failure of each promised or preserved behavior and an
-observation distinguishing it from success. Required checks can pass
+For each promised or preserved behavior name a plausible failure and
+an observation distinguishing it from success. Required checks can pass
 either way. Beyond them prefer the cheapest decisive evidence, demanding
 more direct proof when harm is hard to detect or undo. Withhold commitments
 that depend on missing proof. Name the risk and who can supply the missing evidence.
 
 ## What did the human agree to?
 
-Investigate facts throughout. Ask whenever required or a choice remains
-for the human, while alternatives are still practical. Record a structured
+Investigate facts throughout. Ask when required or a human choice remains,
+while alternatives are practical. Record a structured
 plan with goal, scope, exclusions, intended work, observable acceptance criteria,
 verification responsibilities and open decisions. Agree during planning who can and
 will supply essential observations. A decisive test is useless if the
@@ -74,8 +73,8 @@ ask before causing any uncovered effect. Continue authorized routine work
 that leaves open choices intact.
 
 Record each hold's source, scope and release condition in the plan.
-Recheck the condition and actor on resume. Waiting for acceptance leaves
-open who acts afterward. Reserving the action settles it.
+Recheck the condition and actor on resume. Acceptance alone leaves open
+who acts next. Reserving the action settles it.
 
 When Multiagent Orchestration is available, apply its delegation matrix
 at each investigation, implementation and review checkpoint. Respect
@@ -107,12 +106,10 @@ See [execution.md](./references/execution.md) for:
 
 ## What does each review establish?
 
-The same mistake can shape both work and tests. Each round needs a fresh
-independent reviewer with the original request, criteria and actual material.
-Keep earlier evaluations and author reports out of private review to avoid
-steering judgment. Preserve them separately for recovery. If no route
-is specified, use a permitted non-author in a fresh context. Report any
-unavailable required route and never silently substitute another.
+One mistake can shape both work and tests. Each round needs a fresh,
+independent non-author with the original request, criteria and material.
+Keep earlier judgments and author reports out of private review to avoid
+bias. Report unavailable required routes. Never silently substitute one.
 
 1. **Plan review.** A coherent plan can rest on a false premise. Obtain
    independent review of consequential investigations before reliance,
@@ -131,15 +128,15 @@ unavailable required route and never silently substitute another.
    under the draft exception. Verify the reviewer's own post there against
    the request and reviewed revision.
 
-Unread required inputs leave review incomplete. Contributor checks outside
-review scope remain due. Checks and review cannot substitute for each other.
+Unread required inputs or skipped mandatory assessments block review.
+Contributor checks and review remain separately due.
 
 See [review.md](./references/review.md) for:
 
 - selecting and briefing a fresh reviewer at any stage, including
   material fidelity, stable inputs and independent publication
-- qualifying a result, distinguishing silence from incomplete coverage,
-  and deciding when an unread input permits one repeat or demands a stop
+- distinguishing silence from omissions and allowing one repeat for
+  feasible or uncertain gaps
 
 ## What needs another review?
 
@@ -149,8 +146,14 @@ the human. Only an authorized human can dismiss a valid concern.
 
 See [findings.md](./references/findings.md) for:
 
-- responding to each finding, including evidenced rejection, partial
-  fixes, deferrals and separate proof of reply and closure
+- assessing and answering findings, including partial fixes, evidenced
+  rejection and separate proof of reply and closure
+
+See [private.md](./references/private.md) for:
+
+- keeping pre-push findings in session, limiting what survives interruption
+  and clearing temporary entries before fresh review
+- handing off deferrals at the pre-push limit
 
 After every substantive correction to an investigation, design, plan,
 private change or pull request, verify the affected outcome and preserved
@@ -192,9 +195,10 @@ See [delivery.md](./references/delivery.md) for:
   design originals, pending evidence and private review gaps
 - addressing later feedback and integrating the base, including manual
   resolutions that need fresh review
+- final handoff of evidence, human steps and resources
 
 Within your delivery authority, move to Ready once all conditions hold.
-Seek extra confirmation only when required.
+Ask again only if required.
 
 - The implemented plan remains approved and every criterion is met.
 - Required checks pass and evidence is current.
@@ -247,8 +251,8 @@ See [recovery.md](./references/recovery.md) for:
 
 See [reporting.md](./references/reporting.md) for:
 
-- phase and completion reports, review status and evidence, blockers,
-  remaining human steps and resources at stops and handoff
+- reporting each stage, interruption or completion, including review
+  status, evidence and blockers
 
 ## What belongs to this run?
 

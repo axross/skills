@@ -21,8 +21,9 @@ cannot be isolated, preserve them together and hold publication.
 
 ## Shared devices, apps and ports
 
-Claim a shared target where supported before installing, starting,
-stopping, removing or restoring anything. Release the claim after use.
+Claim a shared target where supported before any change, including setting
+changes and restorations, installs, starts, stops and removals. Release
+the claim after use.
 If another actor holds it, leave it untouched and report the block or
 ask the human. Never watch for availability or break even an apparently
 abandoned claim on your own. Without a claim mechanism, disclose shared

@@ -12,7 +12,8 @@ of identical material under the same requirements.
 Use a fresh non-author context without inherited or resumed conversation,
 one per round. By default use an eligible reviewer subagent when permitted,
 with no editing or further delegation. For a pull request require direct
-posting of findings or a no-findings assessment. Keep author reports,
+posting of findings or a no-findings assessment. Preserve permitted evidence separately for recovery.
+Keep author reports,
 earlier findings, dispositions and recovery records out of the brief.
 Apply the project's posted review input policy. Disclose encountered prior
 judgments and limits on independence. Context separation alone cannot
@@ -56,18 +57,21 @@ job status, private return or author summary cannot supply that evidence.
 Honor accepted reporting filters. Silence about individual checks in an
 otherwise valid report needs no repeat and proves no particular check ran.
 
-Classify reported omissions by the assigned scope. Record the grounds.
+Classify reported omissions against the assigned scope and record why.
+Reading every file still leaves a gap if the reviewer explicitly skipped
+a required assessment, such as security.
 
 - **Outside scope.** Keep execution-only proof with the contributor unless
   explicitly assigned. Missing contributor evidence still blocks its own
   condition.
-- **Reachable or uncertain required input.** Repair known access problems
-  first. Request one fresh assessment on the selected route within the
+- **Feasible or uncertain.** For unread required material or an omitted
+  mandatory assessment, repair known access or assignment problems first.
+  Request one fresh assessment on the selected route within the
   remaining grant and rounds, counting it normally. Stop on recurrence
   of the same gap even with rounds left.
-- **Unreachable required input.** Stop unless you verify
+- **Impossible on this route.** Stop unless you verify
   [human adoption](./authority.md#who-adopted-this-rule) of an exclusion
-  covering this route and input. Cite its default-branch source.
+  covering this route and scope. Cite its default-branch source.
   Even an exclusion cannot exempt changed delivered material from review.
 
 Report unmet coverage or an invalid completion as a blocker and seek
