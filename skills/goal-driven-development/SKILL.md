@@ -55,10 +55,11 @@ the missing evidence and what remains at risk until they do.
 
 ## What did the human agree to?
 
-Settle facts you can verify. Ask the human where the workflow requires it
-or where proceeding would choose an unsettled goal, sacrifice compatibility
-or accept risk on their behalf. Raise that choice while alternatives are
-still practical. Once work depends on one answer, changing it costs more.
+Investigate new questions throughout the work. Ask the human whenever the
+workflow requires it or the evidence leaves a choice for them, such as
+which goal to pursue, what compatibility to preserve or what risk to accept.
+Raise the choice while alternatives are still practical. Once work
+depends on one answer, changing it costs more.
 
 Write a structured plan covering the goal, scope, exclusions, intended work,
 observable acceptance criteria, verification responsibilities and open
@@ -92,8 +93,13 @@ Delegating part of an outcome you own leaves you responsible for how the
 parts work together until someone explicitly takes over. Check the combined
 result against the agreement even when every contributor reports success.
 Protect the default branch. Choose a working branch suited to the repository
-and environment. Before changing shared resources, establish who else
-depends on them. Interference can invalidate another person's observations.
+and environment.
+
+Before changing a shared resource, establish who depends on it and use
+available coordination to prevent interference. Respect others' claims
+and release yours when finished. Even a claim cannot prove isolation.
+Limit changes to what the check needs and qualify observations that
+another user could have affected.
 
 ## What does each review establish?
 
@@ -135,13 +141,16 @@ evidence, including on a pull request. Dismissing someone else's review is
 a separate administrative action requiring its own authority. Take disputed
 judgments, real residual risks and proposed requirement changes to the human.
 
-Preserve the original finding, source, severity, location and reviewed
-material. For each part record the evidence, who decided what and why,
-the actual repair and its verification. A partial fix leaves the rest open.
+Keep each finding's identifier or assign a stable one if missing. Preserve
+the original claim, source, severity, location, evidence and reviewed
+material. For each part record who decided what, why and on what evidence.
+Keep a stable reference to each actual repair and its verification.
+A partial fix leaves the rest open.
 Keep deferred issues open. Neither deferral nor dismissal counts as a fix.
+
 Reply to each finding and verify delivery before resolving eligible threads.
-Confirm closure separately because a delivered reply can leave a
-conversation open.
+Record proof of delivery and closure separately. If only closure failed,
+recheck the discussion and retry only that step while still eligible.
 
 After every substantive correction to a design, plan, private change or
 pull request, verify the affected outcome and preserved behavior, then
@@ -154,9 +163,10 @@ decision alone needs no new round.
 
 Stop on convergence, when review covers the current material and all
 findings are settled. To bound the cost of repeated scrutiny, default to
-three rounds per deliverable or review stage. Count each new request once,
-including failures and fallbacks. Recover pending results before requesting
-more. Collecting a result costs no additional round.
+three rounds per deliverable or review stage. Record and count each new
+request once before sending it, including failures and fallbacks. Recover
+pending results and reconcile uncertain counts before requesting more.
+Collecting a result costs no additional round.
 
 At each unresolved limit, stop and show the human the reviewed and current
 revisions, rounds used, outstanding findings, unreviewed fixes, risks and
@@ -188,9 +198,13 @@ project rules or the terms of that authority require it.
 - Required replies and resolutions are verified.
 - The change is mergeable and meets the project's delivery conditions.
 
-Reassess after changes. Leave merge to the human. At handoff, identify
-the result, its evidence and the action each outstanding decision or missing
-observation holds up.
+Reassess after changes. If a condition lapses after Ready, stop delivery
+and restore draft status where needed and permitted. If you cannot restore
+it when needed, alert the owner so nobody relies on the stale status.
+Reapply all conditions before declaring readiness again.
+
+Leave merge to the human. At handoff, identify the result, its evidence and
+the action each outstanding decision or missing observation holds up.
 
 ## What can you still rely on?
 
@@ -200,13 +214,19 @@ and stop immediately on withdrawal. Without a suitable route or at expiry,
 report the pending result and how to resume. Never poll or schedule a
 substitute. End the subscription when the result arrives, review stops,
 the change is ready or the waiting bound expires. Use the applicable bound
-or three hours by default. A listener deadline ends the wait without
-scheduling another check.
+or three hours by default. A deadline ends the wait without scheduling
+another check.
 
-After interruption, recover the actual revision, agreement, permissions,
-holds, pending results, execution and review counts, effects and remaining
-work. Resume at the first unmet prerequisite. A request to continue supplies
-no new approval. Revisit decisions and evidence whose premises changed.
+Record the subscription and deadline with the pending result. On reconnect
+or resume, reuse any active subscription and keep the original deadline
+for that result. Losing a connection neither renews the wait nor justifies
+a duplicate subscription.
+
+As work progresses, keep a recoverable record of the revision, agreement,
+permissions, holds, pending results, execution and review counts, effects,
+evidence and remaining work. After interruption, reconcile that record with
+actual state. Resume at the first unmet prerequisite. A request to continue
+supplies no new approval. Revisit decisions and evidence whose premises changed.
 Preserve history and partial work by making additive corrections.
 
 A lost reply can hide a successful action. Verify effects before retrying,
