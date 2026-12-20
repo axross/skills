@@ -122,7 +122,7 @@ See [reporting.md](./references/reporting.md) for:
 
 - deciding whether agent or machine results require a reply independently of format
 - ordering an answer and its support
-- choosing tables, lists, sections, citations or prose for longer replies
+- choosing tables, lists or sections for longer replies, and citations or plain prose at any length
 - fitting the reader's surface
 - failed, skipped or unrun checks before handoff, or stopping with work left
 - completion summaries and required contents
