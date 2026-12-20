@@ -1,12 +1,302 @@
 # Contributing skills
 
-The section below is the Draft standard of [#1114](https://github.com/axross/skills/issues/1114), copied verbatim under the name "Interim standard". Its references to that issue and plan, such as "this issue", "step 9", "C1′", "C2", "the v2 check script", the orchestration session, the children and the originals, point to #1114.
+When you rebuild or review a skill, preserve every rule in scope at full
+strength and require no more reading for any use.
+A shorter skill can still hide a check or make one decision more expensive.
 
-## Interim standard
+Use the [original dispositions](#original-dispositions) to find what transfers
+and the [destination catalog](#destination-catalog) to find all sources for a
+skill. Compare the [originals at `42795d6`](https://github.com/axross/skills/tree/42795d6/skills)
+with the proposed revision. Check for changes on `main` before assuming the
+originals still match. Updates to indexes, project entry files and installed
+copies wait for step 9 of [the rebuild](https://github.com/axross/skills/issues/1114).
 
-- **Purpose.** A skill grants a capability. It does so mainly by organizing the principles, ways of thinking and beliefs, with their reasons, from which an agent works out the right procedures and rules itself.
-- **Why procedures and rules are avoided.** Procedures and rules spelled out in detail go stale as LLMs improve. The skill says so where it matters, so a reader knows why a step is absent.
-- **What stays.** Whatever the capability needs: tool names, commands, options and formats; examples for clarity; explicit opinionated rules, each with its reason, so a rule that a later model outgrows can be recognized. RFC 2119 keywords may mark an opinionated rule.
-- **The line test.** "Would a stronger model still need this line?" Facts and the author's opinionated rules stay. A walkthrough of reasoning the model can do itself goes, replaced by the principle behind it.
-- **Shape.** `SKILL.md` states the principles and the map; references hold detail read only when needed. Frontmatter carries `name` (equal to the directory) and a `description` of at most 1,024 bytes, and keeps the original's `user-invocable` value; a merged skill is `true` if any of its originals is, and each part of a split keeps its original's value. Bundled scripts and assets are allowed where the capability needs them; with the reduced tooling, they are verified by reading and by running them in the child's verification, not by a test suite.
-- **Precedence.** Authors and reviewers apply this standard together with `agent-skill-authoring` and `agent-skill-management`. Where they conflict, the author asks the maintainer. The orchestration session records each ruling on this issue and passes it to later briefs; Each child PR body quotes the rulings it relies on, so the hosted reviewer sees them. C1′ folds the rulings into the standard. Two known conflicts are settled here, as consequences of decisions above: children do not refresh installed copies before step 9, although the two skills ask for it in the same change; and the gates the two skills cite that C2 removed (`skill-markdownlint`, AS001, `check-installed-copies`) are not run, the v2 check script standing in.
+## Authoring standard
+
+A skill gives an agent a capability. Start with what the agent can do and the
+principles, beliefs and ways of thinking it needs to decide how. In the entry
+file (`SKILL.md`), give each principle a one- or two-sentence reason and map
+each situation to the references it needs. Put detail in references so
+readers can skip it when it does not apply.
+
+### What stays
+
+Ask “Would a stronger model still need this line?” Replace only walkthroughs
+of reasoning the model can derive with the principle behind them. Where a
+reader would expect steps, explain why you omitted them. Detailed procedures
+go stale as models improve, even for tasks that involve tools.
+
+Keep facts and useful examples. Preserve tool names, commands and fragile
+command forms along with the options and formats the capability needs.
+Keep vendor option tables the skill uses and give each its upstream URL.
+State each opinionated rule explicitly with its reason so later authors can
+tell when the rule has outlived its purpose. Preserve any required order.
+
+### What takes precedence
+
+Apply this standard together with [Agent Skill Authoring](https://github.com/axross/skills/tree/42795d6/skills/agent-skill-authoring)
+and [Agent Skill Management](https://github.com/axross/skills/tree/42795d6/skills/agent-skill-management).
+For rebuilt skill content, RFC 2119 keywords are optional. No declaration,
+rule labels or prescribed openers are required. Preserve obligations even in
+openers without keywords. Native lint style rules, the Subtractive pass and
+Repository Severity Floors do not apply. The line test above governs cuts.
+
+[Ruling 7](https://github.com/axross/skills/issues/1114#issuecomment-7881838568)
+requires both preservation and reading limits. Both take precedence over
+brevity, removing familiar knowledge, avoiding repetition, moving detail
+and combining short files. A rule hidden behind a narrower trigger no longer
+protects every case it covered. Moving a single exception can force a second
+read.
+
+Give each shared principle one owner. A neighbor names the topic and keeps
+the shortest reasoned statement that preserves the decision on its own.
+Route examples and edge cases to references by default. Where either test
+would fail, keep the necessary standalone check, repeated requirement or
+entry detail. Keep even short references separate when different situations
+need them. Explain each exception and show the comparison that requires it.
+Limit the departure to what passes both tests. Rulings 6 and 8 apply only to
+their respective pilots.
+
+If either test still fails or a conflict remains, stop the affected work and
+ask the maintainer. The orchestration session records rulings on the rebuild
+issue and passes them to later contributors. If the catalog or standard is
+wrong, raise the problem and pause that part until a small, separate pull
+request (PR) changes `CONTRIBUTING.md` under its own approved plan.
+
+### Discovery and invocation
+
+In `SKILL.md` frontmatter, use single-line plain or quoted YAML strings
+for `name` and `description`.
+The name must match its directory and `^[a-z0-9]+(-[a-z0-9]+)*$` with at most
+64 characters. Start the nonempty description with an accurate trigger and
+keep it within 1,024 UTF-8 bytes after YAML decoding.
+
+Preserve `user-invocable` for a keep. Each part of a split inherits the
+original value. Set a merge to `true` if any source is `true`, otherwise
+`false`. Only `technical-writing` is `true` in this catalog.
+
+## Verification and review
+
+Compare the same situations at both revisions. Test the skill alone and with
+neighbors. Include cases where a project convention or another owner is
+absent. A required output must still be available.
+
+### Rule inventory
+
+The author and a fresh reviewer each list every obligation in every original.
+The reviewer completes the list **before seeing the author's inventory**
+and adds independent cases that could disprove the comparison. Inspect the entry and
+all references, including decisions implied by prose, tables and boundary
+cases.
+
+Reconcile both lists in a disposition table with one row per obligation.
+Record old and new locations and the outcome of each comparison. Identify
+the actor and trigger. Record the scope and strength of the obligation,
+required order and exceptions. Include the expected output and whether the
+actor proceeds or stops. Trace each rule from its trigger to where the actor
+needs it.
+
+Account for every move and drop, including discarded procedure. Give the
+reason in every case. Name the destination or mark the item retired. A moved safeguard keeps
+its meaning and policy values. For splits and deliberate reductions, apply
+the no-loss test only to each assigned scope. Reading limits still apply in full.
+
+### Reading limits
+
+Measure committed UTF-8 bytes at both revisions. These static comparisons
+estimate required reading. They cannot establish runtime token use.
+
+The entire entry including metadata must fit the smallest contributing
+original entry, even for a narrowed contribution. The pilots reduced querying
+from 9,643 to 9,640 bytes, review from 4,096 to 4,091 and development from
+13,430 to 13,419. There is no general growth allowance. The
+[accepted second reads](https://github.com/axross/skills/issues/1114#issuecomment-7893745455)
+apply only to that confirmed head.
+
+The entry limits for full merges are 4,416 bytes for `interface-design`
+and 3,363 for `technical-writing`. Among merges with narrowed contributions,
+`declarative-component-ui` allows 10,408 bytes and `code-maintainability`
+allows 3,022. The retained entries set the limits for `quality-assurance`
+(2,347 bytes), `software-instrumentation` (4,801) and `application-security`
+(7,259).
+
+For every reference, show a situation that needs it and one that can skip it.
+Include routine entry-only decisions. Record the files and sections reached
+and compare the entry, its body without metadata and the routed reading.
+Measure whole-file and selected-section reads separately. Include any extra
+reading a move to another owner requires.
+
+For ordered sequences, record what each decision adds to material already
+loaded and the cumulative union through that decision. Count each retained
+file or passage once. Test shared evidence and the reply at a stop as cases
+in their own right. Each situation, each increment and each cumulative union
+must fit the corresponding original path. Even a smaller total fails if the
+second decision needs more reading.
+
+A use involving one source gets only that source's budget. For combined uses
+count only what the situation needs from each original. For a split, count
+all required successors together.
+
+### Bundled scripts and assets
+
+Keep scripts and assets the assigned scope needs, including distributed
+validators. Document when to use each item, its dependencies and how to run
+or use it. State expected output and exit behavior. Read every item. Run
+each command and exercise supporting modules through their consumers.
+Render or use examples. Report observed results, exit behavior and gaps.
+These checks do not restore repository test gates.
+
+### Pull request evidence
+
+Run `npm run format:check` and the published child check on a clean committed
+head after verifying the script hash on the rebuild issue. The child check
+replaces the removed `skill-markdownlint`, AS001 and `check-installed-copies`
+gates. Report the head and results in the PR.
+
+Link every original in the PR body and quote each ruling used with its
+comment link. Include the reconciled inventory and byte comparisons.
+List every anchor or rule in `AGENTS.md`, `CLAUDE.md`, `REVIEW.md` and
+`docs/` on `origin/main` that depends on an original. Mark each as kept
+(name the heading), moved to project guidance (name the decision) or dropped.
+The orchestration session copies this list to the rebuild issue for step 9.
+
+Use a fresh independent fallback reviewer subagent for every post-push
+round starting with the first, with four rounds at most. Each reviewer reads the change, the
+originals on `main`, both pinned skills, this standard at the base,
+`REVIEW.md` from `origin/main` and the rulings. Each posts a `COMMENT` review
+marked `<!-- ai-agent -->` naming the reviewed head, material actually read
+and how both tests were checked. A missing or incomplete account of coverage
+prevents convergence even with zero findings.
+
+## Original dispositions
+
+A keep carries the full original. Both design sources and both writing sources
+merge in full. For the one-to-one change-loop successor, the
+[amended PC3 handoff](https://github.com/axross/skills/pull/1130#step-9-handoff)
+supersedes earlier assignments. For the other 11 merges, only the stated
+portable scope transfers. Retire the rest, including product mechanics.
+A retirement has no distributed successor. The writing rows use OKF for
+Open Knowledge Format.
+
+The table records the decision and scope for each of the 34 originals:
+
+| Original                                 | Disposition                           | Complexity | Reason and scope                                                                                                                                                                                                                     |
+| ---------------------------------------- | ------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `agent-skill-authoring`                  | keep                                  | high       | Discovery and content need their own scope, metadata, routing, assessment design and validation tools. Management owns installation.                                                                                                 |
+| `agent-skill-management`                 | keep                                  | high       | Placement, distribution, refresh, drift, actor acquisition and recovery establish which guidance actually reached an actor. Authoring owns the text.                                                                                 |
+| `amplitude-instrumentation`              | merge into `software-instrumentation` | high       | Meaningful events, identity, sessions as counting boundaries and duplicate prevention matter across analytics services. Drop SDK, configuration and billing mechanics.                                                               |
+| `application-security`                   | keep                                  | high       | Trust, permissions, disclosure, secrets and dependency risks apply across frameworks. Parsing cannot establish authority.                                                                                                            |
+| `code-maintainability`                   | keep                                  | medium     | Cohesion, change boundaries, compatibility and where to repair a fault guide design outside delivery.                                                                                                                                |
+| `code-review`                            | keep                                  | medium     | A reviewer traces reachable defects, impact, evidence and remedies. Evidence sufficiency has a separate owner. Fixed pilot.                                                                                                          |
+| `conventional-commits`                   | retire                                | low        | Header conventions belong to the adopting project. Retire the distributed validator and format guidance. Step 9 must supply local commit and PR title rules and repair consumers.                                                    |
+| `dockerfile-authoring`                   | merge into `quality-assurance`        | low        | Checking the delivered artifact under its real startup conditions catches build-only false positives. Drop Docker syntax and build recipes.                                                                                          |
+| `effective-data-querying`                | keep                                  | medium     | Bounded retrieval needs concrete tools, options and fallbacks independent of what warrants investigation. Fixed pilot.                                                                                                               |
+| `end-to-end-testing`                     | keep                                  | medium     | Real journeys require environment control, scenarios, locators and execution guidance beyond isolated tests. Keep the scenario example.                                                                                              |
+| `expo-app-development`                   | merge into `declarative-component-ui` | high       | Screens, nested navigators, layouts, headers, shared providers and links determine composition across platforms. Drop Expo conventions, SDK, builds and release operations.                                                          |
+| `github-actions-workflow-authoring`      | merge into `quality-assurance`        | high       | Conditions and dependencies can skip required work despite a green result. Drop Actions syntax and workflow mechanics.                                                                                                               |
+| `github-operation`                       | keep                                  | high       | Channel, actor, object, faithful bodies, publication and recovery require GitHub-specific checks for real effects.                                                                                                                   |
+| `high-fidelity-ui-design`                | merge into `interface-design`         | high       | The chosen flow needs visual hierarchy, layout, typography, tokens, themes, contrast, interaction states and accessibility. Share structure with wireframes.                                                                         |
+| `jest-testing`                           | retire                                | high       | Runner APIs, transforms and configuration move with Jest. No successor or extraction. Independent test-design owners remain.                                                                                                         |
+| `living-project-documentation`           | merge into `technical-writing`        | high       | Readers need current answers across a whole collection. Retain OKF adoption, upkeep, navigation, migration, bookmarks, examples and validators.                                                                                      |
+| `loop-engineering`                       | merge into `goal-driven-development`  | high       | Fixed one-to-one successor. The goal determines evidence, human gates, reviews, recovery and release. Local mechanisms go to step 9 under the amended PC3 handoff.                                                                   |
+| `multiagent-orchestration`               | keep                                  | high       | Actor selection, briefing, access, coordination and handback serve investigations as well as delivery. The outcome owner decides whether to advance.                                                                                 |
+| `next-app-development`                   | merge into `declarative-component-ui` | high       | Routes, shared layouts, rendering boundaries, pending and failure views and component output reuse by inputs, audience and lifetime govern what viewers see. Drop Next directives, server operations, deployment and non-UI caching. |
+| `product-requirement-document-authoring` | keep                                  | medium     | Beneficiaries, scope, requirements and acceptance define future outcomes. Writing owns sentence craft and current documentation.                                                                                                     |
+| `professional-behavior`                  | keep                                  | high       | Fact checking, interviewing, feedback and reporting apply even without a change. Own testing claims, learned assumptions and proposed remedies against evidence.                                                                     |
+| `quality-assurance`                      | keep                                  | medium     | Expected results, exercised paths, blind spots and residual risk judge evidence independently of conducting verification.                                                                                                            |
+| `react-component-development`            | merge into `declarative-component-ui` | high       | Composition, inputs, events, state, derived values, render scope, memoization, loading, empty and error states, testability and long lists generalize. Drop React APIs, syntax and file conventions.                                 |
+| `react-component-styling`                | merge into `declarative-component-ui` | high       | Parent placement, internal styling, composition, themes, tokens, adaptive sizing, input and display fallbacks generalize. Drop library-specific setup and notation.                                                                  |
+| `sentry-instrumentation`                 | merge into `software-instrumentation` | high       | Useful diagnostic context within consent survives vendor changes. Drop Sentry setup, SDK and release tooling.                                                                                                                        |
+| `shell-script-authoring`                 | merge into `code-maintainability`     | medium     | Preserving the caller's failure contract across layers matters beyond scripts. Drop shell syntax and platform procedures.                                                                                                            |
+| `software-development`                   | keep                                  | high       | Implementation, compatibility, diagnosis, verification and PR craft need a project baseline. Route title and commit conventions to project policy.                                                                                   |
+| `software-instrumentation`               | keep                                  | medium     | Signal choice, log levels, error capture and product event meaning persist across providers. Security sets disclosure limits.                                                                                                        |
+| `tanstack-query-development`             | merge into `declarative-component-ui` | high       | Separate fetched and component-owned state, derive views, preserve display identity and freshness and avoid stale views after updates. Drop client APIs, transport, persistence and general remote-state management.                 |
+| `technical-document-authoring`           | merge into `technical-writing`        | high       | Audience, structure, sentences, tables, examples and accessibility help readers find the answer. Prose-only work can skip collection upkeep.                                                                                         |
+| `unit-testing`                           | keep                                  | medium     | Isolation, observable promises, fixtures, assertions and side effects warrant independent selection from system journeys.                                                                                                            |
+| `vitest-testing`                         | retire                                | high       | Runner-specific APIs, mocks and watch settings change with Vitest. No successor or extraction. Keep test design independent.                                                                                                         |
+| `wireframe-design`                       | merge into `interface-design`         | high       | Compare flows through structure, hierarchy, branches, annotations and viewport changes before visual polish. Retain the HTML kit and checker.                                                                                        |
+| `zod-schema`                             | merge into `application-security`     | high       | Validate at the boundary and distinguish shape from permission. Drop Zod syntax, codecs and type APIs.                                                                                                                               |
+
+## Destination catalog
+
+Each destination owns the union of its assigned scopes. Complexity helps
+order and size the work. Low means a narrow contract, medium covers multiple
+situations and high indicates complex integration, extensive references or
+sensitive decisions. Every child prototyping, creating or writing skills uses
+Codex with the latest GPT Astra at medium effort regardless of rating.
+
+The following 19 directories define the final library and its comparison sets:
+
+| Directory                                | Complexity | Sources                                                                                                                      |
+| ---------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `agent-skill-authoring`                  | high       | agent-skill-authoring                                                                                                        |
+| `agent-skill-management`                 | high       | agent-skill-management                                                                                                       |
+| `application-security`                   | high       | application-security, zod-schema                                                                                             |
+| `code-maintainability`                   | high       | code-maintainability, shell-script-authoring                                                                                 |
+| `code-review`                            | medium     | code-review                                                                                                                  |
+| `declarative-component-ui`               | high       | expo-app-development, next-app-development, react-component-development, react-component-styling, tanstack-query-development |
+| `effective-data-querying`                | medium     | effective-data-querying                                                                                                      |
+| `end-to-end-testing`                     | medium     | end-to-end-testing                                                                                                           |
+| `github-operation`                       | high       | github-operation                                                                                                             |
+| `goal-driven-development`                | high       | one-to-one change-loop predecessor                                                                                           |
+| `interface-design`                       | high       | high-fidelity-ui-design, wireframe-design                                                                                    |
+| `multiagent-orchestration`               | high       | multiagent-orchestration                                                                                                     |
+| `product-requirement-document-authoring` | medium     | product-requirement-document-authoring                                                                                       |
+| `professional-behavior`                  | high       | professional-behavior                                                                                                        |
+| `quality-assurance`                      | high       | dockerfile-authoring, github-actions-workflow-authoring, quality-assurance                                                   |
+| `software-development`                   | high       | software-development                                                                                                         |
+| `software-instrumentation`               | high       | amplitude-instrumentation, sentry-instrumentation, software-instrumentation                                                  |
+| `technical-writing`                      | high       | living-project-documentation, technical-document-authoring                                                                   |
+| `unit-testing`                           | medium     | unit-testing                                                                                                                 |
+
+### Boundaries between skills
+
+`interface-design` owns flow and visual intent. `declarative-component-ui`
+owns implementation across frameworks, including router components and
+component-level caches. For a cached view after navigation, preserve display
+identity and freshness. General remote data management falls outside the skill.
+
+`technical-writing` separates prose from collection maintenance in its entry.
+Editing a sentence alone must leave collection guidance skippable.
+
+`professional-behavior` owns investigation of supplied claims, learned
+assumptions and proposed remedies. `goal-driven-development` retains a short
+reason to test a finding, the authority needed to act and the record needed
+to continue. Preserve the portable judgments in the amended handoff.
+Project guidance owns local storage, providers, permissions and evidence formats.
+
+### Final catalog check
+
+Keep one pipe-delimited table under each catalog heading in the column order
+shown. Use unique backticked keys and single-line cells without embedded pipes.
+At final verification compare the destination keys with the immediate
+directories under `skills/` and the skill names linked from `README.md`.
+All three sets must match. Missing and extra names fail.
+
+For repository-local README link targets, strip leading `./` and fragments.
+Take the first directory segment under `skills/`, ignoring deeper paths and
+links to the collection root itself.
+
+## Migration
+
+Each child removes its assigned directory under `skills/`. Removal gives no
+new content ownership. In particular, the orchestration child only removes
+the old delivery directory. Step 8 removes this section.
+
+The following assignments cover the remaining directories:
+
+| Directory                   | Removal child                            |
+| --------------------------- | ---------------------------------------- |
+| `agent-guidance-soul`       | `agent-skill-authoring`                  |
+| `behavioral-testing-soul`   | `unit-testing`                           |
+| `declarative-ui-soul`       | `declarative-component-ui`               |
+| `interface-design-soul`     | `interface-design`                       |
+| `maintainable-code-soul`    | `code-maintainability`                   |
+| `observability-soul`        | `software-instrumentation`               |
+| `product-intent-soul`       | `product-requirement-document-authoring` |
+| `remote-state-soul`         | `declarative-component-ui`               |
+| `responsible-delivery-soul` | `multiagent-orchestration`               |
+| `technical-grilling-soul`   | `professional-behavior`                  |
+| `technical-writing-soul`    | `technical-writing`                      |
+| `trust-boundaries-soul`     | `application-security`                   |
+| `verification-soul`         | `quality-assurance`                      |
