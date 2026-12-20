@@ -6,10 +6,16 @@ user-invocable: false
 
 # Quality Assurance
 
-Compare consumer results with independent expectations. Passes can miss work.
-Follow project verification guidance. If absent, test the specific risk. Respect runner trust. Use project commands and linter versions (preferred for workflows). Mark inspection-only cases.
+Compare results to independent expectations. Skips can pass.
 
-Consult available security guidance for trust, credential, base or privilege changes. Check sources, privileges and credential grants per operation against needs. Name unknowns. For repeats or unclear origins consult available maintainability guidance. Name producers. Compare repeated guards and consumers.
+For artifacts and CI follow project verification guidance. If absent, test the specific risk. Respect runner trust. Use project commands and linter versions (preferred in CI). Mark inspection-only cases.
+
+Consult available guidance.
+
+- Security for CI trust crossings or artifact credential, base provenance or privilege changes
+- Maintainability for duplicate CI job logic, duplicate build stages or names hiding artifact origins
+
+Check each operation's sources, privileges and credential grants against needs. Name unknowns. Compare repeated guards and consumers.
 
 ## Review
 
@@ -25,19 +31,19 @@ See [manual.md](./references/manual.md) for:
 
 See [gate.md](./references/gate.md) for:
 
-- Format, lint, casts, suppressions and gate config, hook or CI edits
+- Lint, format, casts, suppressions, gate, hook or CI edits
 
 ## Delivery
 
-Builds can ship earlier targets. State context, target, platform, expected output and behavior to preserve. Trace inputs through exclusions, producing stages and paths, inheritance and copies to shipped files and settings. Report target, invocation and evidence.
+Early targets can ship. State context, target, platform, expected output and behavior to preserve. Name producing stages and paths. Trace inputs via exclusions, inheritance and copies to shipped files and settings. Report target, invocation and evidence.
 
 See [startup.md](./references/startup.md) for:
 
-- Runtime changes, access, startup and overrides
+- Runtime, access, startup and overrides
 
 ## Execution
 
-Filters can leave checks pending while skips look green. Compare edits to old paths and new work to requirements. Trace events, activities, refs and paths through changed filters both ways, dependencies and job and step conditions to commands and effects or omissions. Trace changed steps' inputs via evaluation to receivers even after skips or failures.
+Filters can leave checks pending, skips green. Compare edits to old paths, new work to requirements. Trace event, activity, ref and paths through changed filters both ways, dependencies and job and step conditions to commands and effects or skips. Trace changed steps' inputs via evaluation to receivers despite skips or failures.
 
 See [jobs.md](./references/jobs.md) for:
 
