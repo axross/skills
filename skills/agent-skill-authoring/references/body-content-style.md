@@ -111,7 +111,7 @@ A section that pins a version or mirrors a vendor's option surface is making a c
 
 ## Gotchas, Defaults, and Calibration
 
-Name a default so readers can spot exceptions. Early warnings prevent surprise failures. Prescribe fragile steps and explain choices so the guidance transfers beyond one incident.
+Name a default and explain exceptions only when they matter. Early warnings prevent surprises. Fragile steps need tighter guidance than judgment calls.
 
 **Guidelines:**
 

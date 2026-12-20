@@ -12,7 +12,7 @@ Use the agentskills.io format. For the active inventory and topic routing, defer
 
 **Guidelines:**
 
-- MUST validate changes to skill frontmatter, body and reference linkage. Run the bundled CLI2 checks over the affected skill or declared collections. The [audit checklist](./references/audit-checklist.md) separates structural failures from editorial judgments.
+- MUST validate changes to skill frontmatter, body and reference linkage. Run the bundled CLI2 checks over the affected skill or declared collections. See the [audit checklist](./references/audit-checklist.md).
 - SHOULD propose or implement a skill update when any task reveals a reusable convention, outdated guidance, a recurring review issue or a missing project rule. Future tasks can then discover the lesson.
 - SHOULD skip maintenance when nothing generalizes beyond the fix and state that you skipped it, including in any skill-maintenance report required by project skill management.
 
@@ -27,7 +27,7 @@ See [scoping-and-mece.md](./references/scoping-and-mece.md) for:
 - choosing a boundary, name, split, consolidation or source of truth
 - checking neighbors for overlap before adding guidance
 - separating portable judgment and workflow meaning from project policy, host execution and distribution
-- classifying mixed passages and routes before migration
+- classifying mixed paragraphs and references before migration
 - classifying every section as mechanism or judgment in vendor or runner skills beneath a tool-agnostic owner
 - using section length and growth to restructure
 
@@ -79,7 +79,7 @@ See [body-content-style.md](./references/body-content-style.md) for:
 
 ## Progressive Disclosure
 
-Use the entry to identify the capability, state unconditional rules and route readers to detail. Let each actor skip unrelated passages and files by task, role and phase (Agent Skill Tree-shaking). A prerequisite hidden in a procedure the actor can bypass arrives too late.
+Use the entry to identify the capability, state unconditional rules and route readers to detail. Let each actor skip unrelated passages and files by task, role and phase (Agent Skill Tree-shaking). A bypassable procedure can hide a prerequisite.
 
 See [checkpoint-placement.md](./references/checkpoint-placement.md) for:
 
@@ -127,7 +127,7 @@ See [skill-adoption-evaluation.md](./references/skill-adoption-evaluation.md) fo
 
 ## Auditing and Validation
 
-Check structure before judging content. A working link can still point to the wrong owner.
+Prefer checking structure first in audits. A working link can still point to the wrong owner.
 
 See [audit-checklist.md](./references/audit-checklist.md) for:
 
@@ -154,7 +154,7 @@ Check execution coverage. A crashed warning rule can look like success.
 See [markdownlint-execution.md](./references/markdownlint-execution.md) for:
 
 - declaring skill or collection roots, raw snapshots and focused partial checks
-- YAML, fences, local file boundaries, anchors and parent links
+- YAML, fence closure, local file boundaries, anchors and parent-to-reference links
 - title, RFC and label profiles, parsed routes and examples, opt-in missing-Guidelines audit
 - separating advisories from load or runtime failures and coverage gaps
 - extending shared rule and context execution and verifying document and rule coverage
