@@ -9,17 +9,15 @@ for draft delivery. Keep undecided and partially addressed items outstanding.
 Further pushes before opening neither restart private review nor
 start posted review. Reverify fixes for the initial PR assessment.
 
-A missing required private assessment is a different failure. Under an
-authorized draft exception, disclose it and keep it unmet even after
-successful posted review. Apply only an established recovery rule for
-the missed checkpoint. If none exists, ask the human how to recover.
-A later review cannot recreate the chance to prevent publication.
+Under an authorized draft exception, disclose missing private review.
+Keep it unmet even after successful posted review. Later review cannot
+prevent publication. Follow the established recovery rule for this gap
+or ask the human if none exists.
 
 ## What a reviewer can see
 
-A reviewer may have no access to the tracker. In the pull request body
-identify the approved scope and revision, link the selected design originals
-and carry the following evidence.
+A reviewer may lack tracker access. In the PR body identify approved
+scope and revision, link selected design originals and include evidence.
 
 - Quote every criterion assessable from the diff and every designated
   external criterion verbatim, including its designation and current
@@ -43,12 +41,11 @@ within scope and return incompatible intentions to the human. Record and
 rerun verification for every affected surface, including generated outputs.
 
 Any manual conflict resolution needs fresh review, even a small edit.
-After a clean integration or deterministic regeneration, verify all affected
-behavior. Skip fresh review only when the reviewed work has no substantive
-change. Preserve
-applicable limit decisions after that verification passes. Respect explicitly
-accepted concurrent updates while recording actual coverage. Never attribute
-new edits to a reviewer who saw an earlier version.
+After clean integration or deterministic regeneration verify affected
+behavior. Skip fresh review only absent substantive change. Preserve
+applicable limit decisions after verification passes. Respect explicitly
+accepted concurrent updates. Record actual coverage without crediting
+earlier reviewers for unseen edits.
 
 ## What remains for the human?
 
