@@ -1,15 +1,15 @@
 ---
 name: quality-assurance
-description: Assessing evidence before merge or tracing why a built artifact fails to start or green CI skips required work. Development owns running checks, code review owns finding scope and delivery owns progression. Covers manual UI checks, lint, format, command results, regression sensitivity and residual risk.
+description: Assessing evidence before merge, checking startup of shipped artifacts or tracing CI conditions and dependencies during authoring or review, even when checks pass. Development owns execution, code review owns finding scope and delivery owns progression. Covers manual UI, lint, format, command results, regression sensitivity and risk.
 user-invocable: false
 ---
 
 # Quality Assurance
 
 Compare consumer results with independent expectations. Passes can miss work.
-Follow verification guidance if present or distinguish likely failures. Respect runner trust. Use project commands and linter versions (preferred for workflows). Mark inspection-only cases.
+Follow available verification guidance or distinguish likely failures. Respect runner trust. Use project commands and linter versions (preferred for workflows). Mark inspection-only cases.
 
-Consult available security guidance for trust, credentials, base or privilege changes. Check sources and credential grants per operation against needs. Name unknowns. For duplicates or unclear origins consult available maintainability guidance. Name producers. Compare repeated guards and consumers.
+Consult available security guidance for trust, credential, base or privilege changes. Check sources, privileges and credential grants per operation against needs. Name unknowns. For repeats or unclear origins consult available maintainability guidance. Name producers. Compare repeated guards and consumers.
 
 ## Review
 
