@@ -30,4 +30,4 @@ Normally flag new type-checker suppressions such as `ts-expect-error` without a 
 
 Bypasses can defer real failures to runtime. Flag any new escape cast or suppression swallowing a real error, applying project conventions where defined. Include `any`, unsafe double casts and type-error suppressions.
 
-Flag missing explicit return types on new exported functions where required to keep the public contract visible. Where the project distinguishes type imports, normally flag ordinary imports of type-only symbols to avoid implying runtime use.
+Flag missing explicit return types on new exported functions where required to keep the public contract visible. Where the project distinguishes type imports, normally flag ordinary imports of symbols used only as types to avoid implying runtime use.

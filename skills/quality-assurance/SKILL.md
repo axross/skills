@@ -7,7 +7,7 @@ user-invocable: false
 # Quality Assurance
 
 Compare consumer results with independent expectations. Passes can miss work.
-Follow available verification guidance or distinguish likely failures. Respect runner trust. Use project commands and linter versions (preferred for workflows). Mark inspection-only cases.
+Follow project verification guidance. If absent, test the specific risk. Respect runner trust. Use project commands and linter versions (preferred for workflows). Mark inspection-only cases.
 
 Consult available security guidance for trust, credential, base or privilege changes. Check sources, privileges and credential grants per operation against needs. Name unknowns. For repeats or unclear origins consult available maintainability guidance. Name producers. Compare repeated guards and consumers.
 
