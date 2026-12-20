@@ -17,6 +17,8 @@ constrain execution without satisfying prerequisites. Report conflicts
 and unmet gates. Take the next authorized step this turn, even after a result.
 Stop at completion, a limit or a blocker leaving no independent work.
 Never imply continued work in a stopping reply.
+Say why you stopped and, unless done, what or whom you await and
+the next action on resumption.
 
 Sending instructions proves neither receipt nor retention. When either
 matters and is uncertain, apply available skill acquisition and recovery
@@ -65,10 +67,10 @@ Pause affected work for fresh independent review and human approval.
 
 See [agreement.md](./references/agreement.md) for:
 
-- preparing plans for review and approval, including boundary states,
-  design options, external evidence, fallbacks and series
-- matching approval to stored content before reliance and drafting
-  amendments, including changes to another plan
+- plan preparation, boundary states, design options, external evidence,
+  fallbacks and series
+- matching stored plans to approval before reliance or amendment,
+  including cross-plan changes
 
 ## Who may act?
 
@@ -162,14 +164,14 @@ Only an authorized human can dismiss a valid concern.
 
 See [findings.md](./references/findings.md) for:
 
-- assessing and answering findings, including partial fixes, evidenced
-  rejection and separate proof of reply and closure
+- assessing and answering findings, partial fixes, evidenced rejection
+  and separate reply and closure proof
 
 See [private.md](./references/private.md) for:
 
-- keeping pre-push findings in session, limiting what survives interruption
-  and clearing temporary entries before fresh review
-- handing off deferrals at the pre-push limit
+- pre-push findings in session, limits on persistence and clearing
+  temporary entries before fresh review
+- deferral handoffs at the pre-push limit
 
 After each substantive fix to investigation, design, plan, implementation
 or PR, verify affected and preserved behavior, then obtain fresh independent
@@ -255,7 +257,7 @@ unknowns and repair only confirmed gaps.
 
 See [recovery.md](./references/recovery.md) for:
 
-- recording evidence when a private worker ID cannot persist
+- worker identity and lifecycle records with or without ID retention rights
 - resumption, handoff checks and uncertain approval in any session
 - execution retries apart from review, default two per phase and approved revision
 

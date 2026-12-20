@@ -1,38 +1,43 @@
-# Evidence that survives interruption
+# Recovery
 
-## Before taking over
+## Worker records
 
-Prefer a confirmed run in this session, then a human-supplied handoff,
-then a confirmed approval wait without open delivery. Ask if unclear.
-For records merely found on disk first confirm origin, target and adoption
-with the human. Check prior application. Current instructions govern handoffs.
+Keep permitted public links with results. Save allowed worker IDs only
+in approved private records. Otherwise keep allowed observations and what
+a successor can verify. Record observed lifecycle apart from results,
+including pending effects, permissions or human handoff. Keep verified
+results even while posting, cleanup or transfer remains pending.
 
-Keep additive records in permitted channels. Use allowed locators for
-restricted material. Keep private evidence only where permitted. If a
-worker ID cannot persist, save allowed observations and what a successor
-can verify. Before mutation reconcile the entire handoff, including
-the source and workspace, approved and current versions, original decisions
-and permissions, assignments and live writers, actual diff, commits,
-processes, resources, external effects, pending requests, remaining budgets,
-checks, reviews, findings and unfinished work.
+## Before takeover
 
-Surface discrepancies. Re-present the current plan if approval or provenance
-is uncertain. A short answer can settle a documented question only when it
-unambiguously answers that question for the same material. Never attribute
-a decision to the human from an agent's report alone.
+Prefer this session's confirmed run, then a human handoff, then a confirmed
+approval wait without open delivery. Ask if unclear. For records merely
+found on disk first confirm origin, target and adoption with the human.
+Check prior application. Current instructions govern.
 
-## Before another attempt
+Use authorized channels. Keep private evidence only where allowed.
+Use permitted locators for restricted material.
+Before mutation reconcile the full handoff
+with source and workspace, approved and actual versions, original decisions
+and grants, assignments, live writers, diff, commits, processes, resources,
+external effects, pending requests, remaining budgets, checks, reviews, findings
+and unfinished work.
 
-To bound repeated failures, default to one attempt plus two retries per
-phase and approved revision, separately from review rounds. Count even
-transient failures, unexplained stalls, lost responses and vanished workers.
+Flag discrepancies. Re-present the current plan if approval or origin
+is unclear. Accept short replies only if unambiguous for the recorded
+question and material. An agent report alone cannot prove human choice.
 
-Inspect files, commits, processes and remote effects before retrying.
-Leave uncertain effects pending when a duplicate would matter. Use new
-corrections without destructive resets, amending commits, squashing
-distinct stages or force-pushing to recover.
+## Retries
 
-Changing workers does not replenish attempts. A newly approved scope,
-a new review round or a distinct repair task has its own execution budget.
-At exhaustion the driver recovers locally within authority from confirmed
-state without delegating another attempt. Report any remaining blocker.
+Limit work to one attempt plus two retries per phase and approved
+revision by default, apart from review rounds. Count transient failures,
+unexplained stalls, lost replies and vanished workers.
+
+Before retrying inspect files, commits, processes and remote effects.
+Hold uncertain effects where duplicates matter. Recover additively.
+Never reset destructively, amend commits, squash distinct stages or force-push.
+
+New workers inherit counts. Newly approved scope, new review rounds and
+distinct repairs each get fresh execution budgets. At exhaustion the driver
+recovers locally from confirmed state within authority without redelegating.
+Report remaining blockers.
