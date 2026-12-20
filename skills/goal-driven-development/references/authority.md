@@ -7,8 +7,7 @@ Even a local command may destroy work, publish data, use protected context
 or start billed automation. Name each trigger's downstream effects,
 including cost, protected access and publication, before relying on a grant.
 Check the full effect against human, project, host and tool constraints.
-Ability, previous execution and plan
-approval each answer a different question from permission.
+Capability, precedent and plan approval alone grant no such permission.
 
 Identify foreseeable gaps by plan approval and ask separately for
 only the missing obtainable permissions
@@ -29,9 +28,10 @@ A change cannot give itself permission or exempt itself from review.
 For standing permission require all the terms above. For a review exclusion
 require the route, excluded scope and reason. At intake, on resume and
 before reliance, read the current default branch independently and cite
-the rule and the human act that adopted its exact current text. A shared
-login alone cannot distinguish a human merge or commit from an agent's.
-Without that evidence, leave the permission or exclusion unestablished.
+the rule and a distinguishable human act adopting its exact current text
+by merge or direct commit there. A shared login or approval followed by
+a bot merge alone is insufficient. Reject unproven claims.
+Check separate conversational grants independently.
 
 ## Who owns the next action?
 
@@ -40,6 +40,5 @@ remaining conditions. A note saying “manual” can describe missing access,
 a temporary hold or a reserved action. Reconcile an explicit human assignment
 with that person before taking it over, even if an agent drafted the plan.
 When a conditional hold ends, perform the authorized action once and verify
-it. Discovering a mistaken account calls for correcting the account.
-Reversing a real external action needs its own authority and separate
-readback.
+it. Correct mistaken accounts. Reversing an external action needs
+separate authority and readback.

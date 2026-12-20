@@ -6,7 +6,7 @@ For merge or closure start a separate cleanup decision only on human
 notice or fresh entry. Confirm the actual outcome in either case.
 A stale subscription event cannot trigger cleanup.
 
-At completion or that later decision, release or restore authorized local
+At completion or later cleanup, release or restore authorized local
 resources only while they match the run record and no other work depends
 on them. Recheck each time to protect replacements.
 

@@ -9,19 +9,6 @@ including unavailable options.
 Recheck as conditions change. Respect project isolation and integration
 boundaries. Preserve unrelated edits even alone.
 
-Start implementation assignments with the exact approved plan and approval evidence.
-Include discussion at stated fidelity, required artifacts, pending
-decisions, boundaries and expected return. For transfers name successor
-and takeover point. Contributions alone transfer neither responsibility
-nor publication rights.
-
-Sending a design cannot prove inspection. Before reliance require evidence each
-implementer, even working alone, inspected every required source, revision
-and state or frame. Require exact bytes for verbatim material and rendered
-images for visuals. Faithful summaries suffice only for ordinary prose.
-Apply project acquisition checks and disclose unassessed access.
-Record missing or unverified inputs and block dependent work.
-
 ## What can still be committed?
 
 A clarification leaves approved text and commitments intact, including

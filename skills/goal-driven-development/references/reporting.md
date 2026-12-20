@@ -2,15 +2,15 @@
 
 ## What happened?
 
-At each stage or interruption identify the change, delivery target, approved and
+At each stage, interruption and handoff give residual risks even if accepted.
+Identify the change, delivery target, approved and
 actual revisions, changed material and operations. Give actual commands,
 check results, outcomes, skipped checks, partial effects and relevant
 live processes. Redact sensitive data. Distinguish complete and partial
 results, pending decisions, missing permission, unavailable or prohibited
 actions, failures and unknown effects. Say if continuation is safe.
-For each blocker, including missing evidence or decisions, name the
-blocked action, reason, owner, residual risk and safe next step.
-Never imply work continues after stopping.
+For each blocker, including missing proof or decisions, give the
+blocked action, reason, owner, risk and safe next step.
 
 ## What did review cover?
 

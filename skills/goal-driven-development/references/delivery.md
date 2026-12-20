@@ -14,8 +14,9 @@ or ask the human if none exists.
 
 ## What a reviewer can see
 
-A reviewer may lack tracker access. In the PR body identify approved
-scope and revision, link selected design originals and include evidence.
+Make projected criteria reviewable without tracker access. In the PR body
+identify approved scope and revision, link selected design originals
+and include evidence.
 
 - Quote every criterion assessable from the diff and every designated
   external criterion verbatim, including its designation and current
@@ -47,9 +48,9 @@ earlier reviewers for unseen edits.
 
 ## What remains for the human?
 
-At handoff confirm mergeability and actual readiness. Link current check,
-preview and manual observation evidence. Take preview and artifact links
-from verified current evidence. Never reconstruct them from memory.
+At handoff confirm mergeability and readiness. Link current check,
+preview and manual observations. Verify current preview and artifact links.
+Never reconstruct them from memory.
 Describe any unpublished artifact,
 what was observed and what remains unverifiable. Give concrete steps for
 the human-only remainder or say none remain. Inventory remaining processes

@@ -32,9 +32,9 @@ and seek resolution.
 
 Supply the original request, policy, applicable agreement and criteria,
 stable target, context and evidence. Identify versions and states.
-Verify access before assignment. Preserve exact bytes where wording
-matters and rendered originals for visual decisions. Faithful summaries
-suffice only for ordinary prose.
+Verify access before assignment. For posted review preserve exact bytes
+where wording matters and rendered originals for visuals. Faithful
+summaries suffice only for ordinary prose.
 
 For implementation reviews use applicable code review practices and check
 author claims against the actual artifacts. Rank findings as Critical,
@@ -46,18 +46,18 @@ maintainability, security and test coverage. A specialist examining
 one risk alone leaves private review incomplete.
 
 Posted review covers all delivered commits, published criteria and
-decision material. Apply adopted policy and the same four areas where code review
-practices leave scope open. A trigger cannot extend a fixed prompt.
+decision material. Only separately required inputs need tracker access.
+Apply adopted policy
+and the same four areas where code review practices leave scope open.
+A trigger cannot extend a fixed prompt.
 
 ## When the result comes back
 
 Match reviewer, request, material, policy, scope and limits to the result.
 Record observable inspection.
 
-**Internal review.** Access and a verdict cannot show which frames the
-reviewer saw. Require evidence of actual inspection for every required
-source, revision and relevant state or frame, and coverage of mandatory
-assessments. Record gaps. When the cause is fixable, correct it and
+**Internal review.** Verify [actual inspection](./inputs.md#implementation-and-internal-review)
+and mandatory assessments. Record gaps. When the cause is fixable, correct it and
 seek fresh review within remaining rounds and authority.
 
 **Posted review.** Verify the reviewer's own identifiable completed post

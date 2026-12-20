@@ -46,4 +46,6 @@ endings. Check stored content again after writing.
 One decision can amend another approved plan only if the current stored
 identity was verified before drafting, the human saw every replacement
 verbatim and the resulting identity was named before approval. Otherwise
-obtain separate approval against that plan. Stop on any readback mismatch.
+obtain separate approval against that plan. Immediately derive identity
+from the stored bytes after writing. Stop on any mismatch with the
+pre-approved result, even if the write went through exactly as sent.

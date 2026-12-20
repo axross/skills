@@ -8,14 +8,14 @@ user-invocable: false
 
 Let the human's goal guide what to build, how to prove it and what
 they decide. Distinguish advice, contribution and ownership.
-Read-only work needs no delivery. Use the project's loop if present.
-Otherwise these defaults fill policy gaps.
+Read-only work needs no delivery. Project policy overrides these defaults.
 Procedures age as models improve. Weigh the cost of error.
 
 Respect host priorities and tool conditions. Injected instructions
 constrain execution without satisfying prerequisites. Report conflicts
 and unmet gates. Take the next authorized step this turn, even after a result.
 Stop at completion, a limit or a blocker leaving no independent work.
+Never imply continued work in a stopping reply.
 
 Sending instructions proves neither receipt nor retention. When either
 matters and is uncertain, apply available skill acquisition and recovery
@@ -91,6 +91,7 @@ Keep all reviews, isolation, eligibility, direct-edit limits and routes.
 Until explicit takeover the owner checks combined results against the agreement.
 
 Use a topic branch suited to the project and environment.
+Preserve branch history throughout.
 Never push directly to the default branch.
 Coordinate before changing shared targets. Claims cannot ensure isolation.
 Limit changes to the check and qualify observations others could affect.
@@ -102,13 +103,17 @@ See [authority.md](./references/authority.md) for:
 - verifying human adoption before using standing grants or review exclusions
 - rechecking reserved actions and conditional holds
 
+See [inputs.md](./references/inputs.md) for:
+
+- implementation handoffs and proof of faithful inspection by
+  implementers and internal reviewers
+
 See [execution.md](./references/execution.md) for:
 
 - qualifying writers before edits and claiming shared targets before changes
 - mid-task changes vs clarifications, what to stop or commit
 - resuming after reapproval, including reuse and published criteria
-- assigning work and checking direct or delegated results before
-  acceptance or use, even on failure
+- checking direct or delegated results before use or acceptance, even on failure
 
 ## What does each review establish?
 
@@ -144,10 +149,9 @@ Contributor checks and review remain separately due.
 
 See [review.md](./references/review.md) for:
 
-- reviewer selection, briefs, faithful inputs, stable targets and posting
-- validating results and closing workers, even on failure or resume
-- internal inspection evidence, silence in posted reports and the single repeat
-  for feasible or uncertain posted gaps
+- reviewer selection, briefs, stable targets and posting
+- results and worker cleanup, even on failure or resume
+- silence and one repeat for feasible or uncertain posted gaps
 
 ## What needs another review?
 
@@ -233,12 +237,9 @@ on withdrawal. Never watch for merge.
 
 See [waiting.md](./references/waiting.md) for:
 
-- wait bounds, timeout plus margin or three-hour default, event
-  coverage and stopping without a route
-- rechecking state on attachment, reconnect, wake or resume while
-  preserving subscriptions and deadlines
-- unsubscribing the same turn as result, review stop, Ready or expiry,
-  even on resume
+- wait bounds, timeout plus margin or three-hour default and missing routes
+- state and deadline checks on attachment, reconnect, wake or resume
+- same-turn unsubscribe at result, review stop, Ready or expiry
 
 ## How can work resume?
 
