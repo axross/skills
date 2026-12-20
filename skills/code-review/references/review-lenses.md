@@ -1,8 +1,8 @@
 # What to Flag: Review Lenses
 
-Apply these lenses to decide _what_ to look for once scope is set. Each lens is a class of defect, not a checklist to recite in full on every review — load the lenses that materially overlap the diff and skip the ones that do not. Every lens flags problems and cites the concrete risk; none rewrites the code (that is a later phase).
+Apply these lenses to decide _what_ to look for once scope is set. Each lens is a class of defect, not a checklist to recite in full on every review — load the lenses that materially overlap the diff and skip the ones that do not. Every lens flags problems and cites the concrete risk; none rewrites the code.
 
-Application security, testing, verification-evidence, code maintainability, component and instrumentation practices own their areas in depth; follow them when the diff touches the area, and without them apply the checks here as written.
+Application security, testing, verification-evidence, code maintainability, component and instrumentation practices own their areas in depth; follow them for that depth when the diff touches the area. The checks here hold either way.
 
 ## Correctness
 

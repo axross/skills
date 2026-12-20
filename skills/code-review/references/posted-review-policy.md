@@ -68,7 +68,7 @@ With no other findings or limitations, the summary is `1 important, 0 nits`.
 - Set the submission's verdict to non-gating when the reviewer is advisory and does not gate merges; this is a decision about the verdict alone, and a non-gating verdict is never a reason to fall back to a looser container.
 - Post a review with no findings through the same container, with a zero tally and no inline comments.
 - Do not include any review service's trigger phrase in reviewer-authored prose, summary or inline; a finding about one describes it instead of quoting it. Provider-native boilerplate a project accepts is outside this rule. This extends the trigger-isolation rule that the project's GitHub operation practices own for status, summary and breadcrumb comments.
-- For a review posted under the human operator's own login (not a separate bot's), submit it as a COMMENT-type review under the project's GitHub operation practices, which own that rule; without them, both rules hold as written here.
+- For a review posted under the human operator's own login (not a separate bot's), submit it as a COMMENT-type review under the project's GitHub operation practices, which own that rule. Follow those practices whenever the review is posted to GitHub; without them, both rules hold as written here.
 
 ## Summary Scope
 
