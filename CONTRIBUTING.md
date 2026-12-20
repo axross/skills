@@ -161,12 +161,25 @@ List every anchor or rule in `AGENTS.md`, `CLAUDE.md`, `REVIEW.md` and
 The orchestration session copies this list to the rebuild issue for step 9.
 
 Use a fresh independent fallback reviewer subagent for every post-push
-round starting with the first, with four rounds at most. Each reviewer reads the change, the
-originals on `main`, both pinned skills, this standard at the base,
-`REVIEW.md` from `origin/main` and the rulings. Each posts a `COMMENT` review
-marked `<!-- ai-agent -->` naming the reviewed head, material actually read
-and how both tests were checked. A missing or incomplete account of coverage
-prevents convergence even with zero findings.
+round starting with the first, with four rounds at most. Each reviewer reads
+the following material:
+
+- The change
+- The originals on `main`
+- Both pinned skills
+- This standard at the base commit
+- `REVIEW.md` from `origin/main`
+- The rulings
+
+Each reviewer posts a `COMMENT` review marked `<!-- ai-agent -->` covering
+the following points:
+
+- The reviewed head
+- The material the reviewer actually read
+- The method the reviewer used to check each of the two tests
+
+A missing or incomplete account of coverage prevents convergence even with
+zero findings.
 
 ## Original dispositions
 
