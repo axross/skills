@@ -1,6 +1,6 @@
 # Reporting
 
-Use this for conversational handoffs including answers, findings, progress and completion. Structured reviews, PR bodies, plans and specifications follow their own formats. Where available, technical writing practices govern document craft.
+Use this for conversational handoffs including answers, findings, progress and completion. Structured reviews, PR bodies, plans and specifications follow their own formats. Where the project provides technical writing guidance, it governs document craft.
 
 “If you reply, include findings” leaves the reply optional absent another duty. An assigned result or required host callback creates that duty.
 
