@@ -8,7 +8,7 @@ Use [asking-the-human.md](./asking-the-human.md) for question content, options a
 
 An upstream answer can change another question's meaning, eliminate an option or remove the question entirely. Asking too early can force the human to choose among invalid options.
 
-Ask in rounds. The **frontier** includes every open human decision with all prerequisites settled. A [pending lookup](./uncertainty-triage.md#lookups-still-running) keeps only its dependents out. Ask it together to keep round trips proportional to depth. In a sequential interview, dependents wait until an answer settles their prerequisites.
+Ask in rounds. The **frontier** includes every open human decision with all prerequisites settled. A [pending lookup](./uncertainty-triage.md#lookups-still-running) keeps only its dependents out. Ask all questions on the frontier together to keep round trips proportional to depth. In a sequential interview, dependents wait until an answer settles their prerequisites.
 
 > Round one asks _is this surface public or authenticated?_ together with a decision that touches nothing else, such as how long exported data is kept. The anonymous-rate-limit, empty-state, and unauthorized-redirect questions wait: answering **authenticated** deletes the first, turns the second from "what does a stranger see" into "what does a signed-in user with no data see," and exposes the third. Put in round one beside the upstream question, three of those four would be wrong. Round two asks the survivors, reshaped by the answer.
 
