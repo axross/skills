@@ -2,7 +2,7 @@
 
 Use the project's instructions for every operation whose invocation depends on its setup, including tests, starting a development server, builds, format, lint and deployment.
 
-Read the contributor guide, usually `README.md` or its equivalent (`CONTRIBUTING.md`, docs site or developer handbook). For changes to vendor behavior in a framework, service or tool, see [current-docs.md](./current-docs.md).
+Read the contributor guide, usually `README.md` or its equivalent (`CONTRIBUTING.md`, docs site or developer handbook). For vendor behavior in a framework, service or tool, including read-only questions, see [current-docs.md](./current-docs.md).
 
 Consult the guide, ask a human about gaps and record confirmed answers. Repeated discovery wastes time, and documenting a guess spreads the cost to every contributor.
 

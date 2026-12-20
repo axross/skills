@@ -101,7 +101,7 @@ See [current-docs.md](./references/current-docs.md) for:
 
 ## Commit Messages
 
-Release tooling can interpret a header as a version decision. When writing a commit message or pull request title, consult and follow project policy for types, scope, description, breaking markers, SemVer and validators. Where silent, write a concise summary of the change and flag any break explicitly.
+Headers can drive releases. For commits and PR titles, consult and follow project policy on type, scope, description, breaking markers, SemVer and validators. Where silent, summarize the change and flag breaks explicitly. Never put closing keywords or `@`-mentions in commits. Copies can trigger automation and notifications again.
 
 ## Pull Request Size
 

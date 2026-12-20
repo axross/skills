@@ -183,7 +183,7 @@ Use line comments to keep explanations next to the step they qualify. Readers mu
 
 A tracked `TODO` makes follow-up work findable. A loose tracker link gives no such promise. Use explanatory comment form and length, moving excess detail to the issue.
 
-Judge the code at the site. An umbrella issue can stay open long after one step ships. Turning its reference into a `TODO` would falsely tell the next reader that finished code needs work.
+Judge whether the code at the site is unfinished regardless of whether the issue is open or closed. An umbrella issue can stay open long after one step ships. Turning its reference into a `TODO` would falsely tell the next reader that finished code needs work.
 
 Four conventions allow identifiers or URLs because they name something the code cannot express in a prescribed form.
 
