@@ -161,8 +161,8 @@ List every anchor or rule in `AGENTS.md`, `CLAUDE.md`, `REVIEW.md` and
 The orchestration session copies this list to the rebuild issue for step 9.
 
 Use a fresh independent fallback reviewer subagent for every post-push
-round starting with the first, with four rounds at most. Each reviewer reads
-the following material:
+round starting with the first, with four rounds at most. Each reviewer needs
+all six sources to check the change against its original scope.
 
 - The change
 - The originals on `main`
@@ -171,8 +171,8 @@ the following material:
 - `REVIEW.md` from `origin/main`
 - The rulings
 
-Each reviewer posts a `COMMENT` review marked `<!-- ai-agent -->` covering
-the following points:
+Each reviewer posts a `COMMENT` review marked `<!-- ai-agent -->`. Three
+details let the maintainer verify coverage.
 
 - The reviewed head
 - The material the reviewer actually read
@@ -191,7 +191,7 @@ portable scope transfers. Retire the rest, including product mechanics.
 A retirement has no distributed successor. The writing rows use OKF for
 Open Knowledge Format.
 
-The table records the decision and scope for each of the 34 originals:
+Use the scope column to trace each of the 34 originals to its destination.
 
 | Original                                 | Disposition                           | Complexity | Reason and scope                                                                                                                                                                                                                     |
 | ---------------------------------------- | ------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -238,7 +238,7 @@ situations and high indicates complex integration, extensive references or
 sensitive decisions. Every child prototyping, creating or writing skills uses
 Codex with the latest GPT Astra at medium effort regardless of rating.
 
-The following 19 directories define the final library and its comparison sets:
+Compare each of the 19 destinations with every source in its row.
 
 | Directory                                | Complexity | Sources                                                                                                                      |
 | ---------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -296,7 +296,7 @@ Each child removes its assigned directory under `skills/`. Removal gives no
 new content ownership. In particular, the orchestration child only removes
 the old delivery directory. Step 8 removes this section.
 
-The following assignments cover the remaining directories:
+Use the directory names on the integration branch to identify removal work.
 
 | Directory                   | Removal child                            |
 | --------------------------- | ---------------------------------------- |
