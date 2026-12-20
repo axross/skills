@@ -47,10 +47,3 @@ One decision can amend another approved plan only if the current stored
 identity was verified before drafting, the human saw every replacement
 verbatim and the resulting identity was named before approval. Otherwise
 obtain separate approval against that plan. Stop on any readback mismatch.
-
-## When the agreement moves
-
-After renewed review and approval, reread
-the approved version, audit existing work against it and issue fresh
-assignments. Isolate late returns. Reuse only what independently satisfies
-the new agreement. Refresh published criteria before further reliance.

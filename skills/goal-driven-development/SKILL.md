@@ -105,8 +105,8 @@ See [authority.md](./references/authority.md) for:
 See [execution.md](./references/execution.md) for:
 
 - qualifying writers before edits and claiming shared targets before changes
-- distinguishing clarification from change mid-task, what to stop and
-  what to commit
+- mid-task changes vs clarifications, what to stop or commit
+- resuming after reapproval, including reuse and published criteria
 - assigning work and checking direct or delegated results before
   acceptance or use, even on failure
 

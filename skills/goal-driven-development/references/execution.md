@@ -2,26 +2,25 @@
 
 ## Who can change what?
 
-Before the first edit establish the actual workspace and revision, protected
-paths, permitted writes, outstanding writers and background processes.
-Record the actor, purpose, eligibility, access, authority and grounds for
-that arrangement, including unavailable options. Recheck when conditions
-change. Concurrent work needs the project's isolation and integration
-boundaries. Preserve unrelated edits even when working alone.
+Before editing confirm workspace, revision, protected paths, permitted
+writes, other writers and background processes. Record actor, purpose,
+eligibility, access, authority and grounds for the arrangement,
+including unavailable options.
+Recheck as conditions change. Respect project isolation and integration
+boundaries. Preserve unrelated edits even alone.
 
-Start an implementation assignment with the exact approved plan and
-approval evidence. Include the discussion at stated fidelity, required
-artifacts, pending decisions, boundaries and expected return. Name the
-successor and point of takeover for a transfer. A contribution alone
-transfers neither responsibility nor publication rights.
+Start implementation assignments with the exact approved plan and approval evidence.
+Include discussion at stated fidelity, required artifacts, pending
+decisions, boundaries and expected return. For transfers name successor
+and takeover point. Contributions alone transfer neither responsibility
+nor publication rights.
 
-Sending a design cannot prove the implementer saw every required state.
-Before dependent work, match each required source, revision and state or
-frame to evidence of what each implementer actually inspected, including
-when working alone. Require exact bytes for verbatim material and rendered
-images for visual material. A faithful summary suffices only for ordinary
-prose. Apply project acquisition checks and disclose unassessed access.
-Record missing or unverified inputs and block work that depends on them.
+Sending a design cannot prove inspection. Before reliance require evidence each
+implementer, even working alone, inspected every required source, revision
+and state or frame. Require exact bytes for verbatim material and rendered
+images for visuals. Faithful summaries suffice only for ordinary prose.
+Apply project acquisition checks and disclose unassessed access.
+Record missing or unverified inputs and block dependent work.
 
 ## What can still be committed?
 
@@ -31,9 +30,16 @@ stop affected writers, collect partial work and abandon superseded reviews
 without refunding rounds. Even an unwritten change to a commitment
 needs an amendment.
 
-Keep decision-dependent edits identified and uncommitted. Commit only
-separable, independently valid work within authority. If the changes
-cannot be isolated, preserve them together and hold publication.
+Identify decision-dependent edits and leave them uncommitted. Commit only
+separable, independently valid work within authority. Preserve inseparable
+changes together and hold publication.
+
+## After reapproval
+
+After renewed review and approval, reread the approved version, audit
+existing work against it and issue fresh assignments. Isolate late returns.
+Reuse only what independently satisfies the new agreement. Refresh
+published criteria before further reliance.
 
 ## Shared devices, apps and ports
 
@@ -47,12 +53,11 @@ use and the resulting uncertainty.
 
 ## What actually ran?
 
-Run the documented required checks for each affected surface. Use available
-development practices for diagnosis and quality assurance practices to
-judge evidence. Otherwise compare the failing inputs and outcomes against
-the baseline and expected behavior. A matching baseline failure helps
-locate the cause but leaves the required check unresolved. Investigate
-within scope and seek an amendment before widening the repair.
+Run documented required checks on each affected surface. Use development
+practices for diagnosis and quality assurance for evidence where available.
+Otherwise compare failing inputs and outcomes with baseline and expected
+behavior. Matching baseline failures suggest causes but leave checks
+unresolved. Investigate within scope. Seek amendment before widening repairs.
 
 An intermediate result can steer the next task. Before accepting or using
 each result and at takeover or completion, compare it with actual files,
@@ -65,7 +70,7 @@ evidence, failed or skipped checks and work beyond the assignment.
 Even a familiar failure can hide a new cause.
 
 Require the implementer's self-review of the final integrated change.
-Keep its revision, policy, coverage, findings, remaining risks and limits
-in the internal handoff. Missing or stale self-review leaves implementation
-incomplete. Check the combined behavior again where contributors met,
-since each could have satisfied a different assumption about the boundary.
+Keep revision, policy, coverage, findings, residual risks and limits in
+the internal handoff. Missing or stale self-review leaves implementation
+incomplete. Recheck combined behavior where contributors met. Their
+assumptions can differ.
