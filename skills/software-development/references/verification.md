@@ -17,7 +17,7 @@ An easy command can miss the very output that changed. Identify exposed behavior
 
 ## Plan Fragile Obligations Before Execution
 
-A fragile obligation can fail quietly. Dropping a consumer style can type-check, and a zero-inset fixture can hide duplicate safe-area clearance. Set expectations before implementation so the result cannot define its own test.
+A fragile obligation is an applicable requirement that a plausible implementation can violate without an obvious failure. Dropping a consumer style can type-check, and a zero-inset fixture can hide duplicate safe-area clearance. Set expectations before implementation so the result cannot define its own test.
 
 **Guidelines:**
 

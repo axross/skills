@@ -69,7 +69,7 @@ Dependencies add maintenance, supply-chain risk and bundle weight. Compare optio
 
 - For a new dependency,
   - MUST compare at least two packages.
-  - MUST prefer platform-agnostic packages for reuse across targets.
+  - MUST prefer platform-agnostic packages over platform-specific ones. This keeps future targets open.
   - MUST prefer more popular, well-tested and maintained packages.
 
 **Guidelines:**
