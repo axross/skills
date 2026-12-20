@@ -12,7 +12,7 @@ Requirement terms such as MUST, SHOULD and MAY follow [RFC 2119](https://www.rfc
 
 ## Independent Operations
 
-Batching can save a round trip. A missing input can invalidate a call. Between steps, follow [Make Incremental Changes](./references/change-management.md#make-incremental-changes).
+Batching saves trips. Missing inputs invalidate calls. Between incremental changes, follow [Make Incremental Changes](./references/change-management.md#make-incremental-changes).
 
 **Guidelines:**
 
