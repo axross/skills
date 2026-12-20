@@ -8,7 +8,7 @@ user-invocable: false
 
 Compare results to independent expectations. Skips can pass.
 
-For artifacts and CI follow project verification guidance. If absent, test the specific risk. Respect runner trust. Use project commands and linter versions (preferred in CI). Mark inspection-only cases.
+For artifacts and CI follow project verification guidance. Else test specific risks. Respect runner trust. Use project commands and linter versions (prefer for CI logic only). Mark inspection-only cases.
 
 Consult available guidance.
 
