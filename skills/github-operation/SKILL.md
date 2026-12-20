@@ -24,7 +24,9 @@ Apply these limits before selecting a reference. Tools can expose actions beyond
 
 ## Channel Selection
 
-Use [channel-selection.md](./references/channel-selection.md) to decide whether a route can perform and verify this operation. A failure alone cannot establish a missing capability.
+Judge whether the route can perform and verify this operation. A failure alone cannot establish a missing capability.
+
+See [channel-selection.md](./references/channel-selection.md) for:
 
 - Qualifying the sanctioned channel or an authenticated alternative when the channel is absent or functionally limited
 - Checking CLI API capability when a dedicated command lacks an option
@@ -35,7 +37,9 @@ Use [channel-selection.md](./references/channel-selection.md) to decide whether 
 
 ## Identity and Targets
 
-Use [identity-and-targets.md](./references/identity-and-targets.md) before writes and for attribution. Shared logins obscure authorship and linked objects have distinct IDs.
+Shared logins obscure authorship and linked objects have distinct IDs.
+
+See [identity-and-targets.md](./references/identity-and-targets.md) for:
 
 - Creating issues or PRs, resolving the operator and applying ownership overrides
 - Checking assignees after creation despite possible silent failure
@@ -46,7 +50,9 @@ Use [identity-and-targets.md](./references/identity-and-targets.md) before write
 
 ## Body Integrity
 
-Use [body-integrity.md](./references/body-integrity.md) for body edits and comparisons. A reader can hide changes or create apparent ones.
+A reader can hide changes or create apparent ones.
+
+See [body-integrity.md](./references/body-integrity.md) for:
 
 - Composing or replacing an issue body without losing content
 - Verifying exact issue, PR or comment text and reporting differences even with transforming reads
@@ -56,7 +62,9 @@ Use [body-integrity.md](./references/body-integrity.md) for body edits and compa
 
 ## Publication and Recovery
 
-Use [publication-and-recovery.md](./references/publication-and-recovery.md) before writing, retrying or reporting. A successful response can hide missing effects and a timeout can hide success.
+Before writing, retrying or reporting, remember that success can hide missing effects and a timeout can hide success.
+
+See [publication-and-recovery.md](./references/publication-and-recovery.md) for:
 
 - Publishing and verifying a write or deciding whether to retry
 - Checking a created issue or PR's stored body and required metadata, including actual assignees, in a separate read
