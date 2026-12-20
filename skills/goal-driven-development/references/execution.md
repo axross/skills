@@ -3,9 +3,7 @@
 ## Who can change what?
 
 Before editing confirm workspace, revision, protected paths, permitted
-writes, other writers and background processes. Record actor, purpose,
-eligibility, access, authority and grounds for the arrangement,
-including unavailable options.
+writes, other writers and background processes.
 Recheck as conditions change. Respect project isolation and integration
 boundaries. Preserve unrelated edits even alone.
 

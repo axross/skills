@@ -4,9 +4,7 @@
 
 Select each stage's route independently from applicable instructions,
 including ordinary prose and relevant skills. Resolve conflicting timing
-or an unavailable required route before proceeding. Record the selection,
-its grounds, current eligibility, access, publication capability and
-authorization. Requalify after relevant changes.
+or an unavailable required route before proceeding.
 
 Use a fresh non-author without inherited or resumed conversation each round.
 Default to a permitted, eligible subagent. Forbid edits and delegation.

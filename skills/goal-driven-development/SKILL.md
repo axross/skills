@@ -8,7 +8,8 @@ user-invocable: false
 
 Let the human's goal guide what to build, how to prove it and what
 they decide. Distinguish advice, contribution and ownership.
-Read-only work needs no delivery. Project policy overrides these defaults.
+Read-only work needs no delivery. Defer entirely to a project's own
+change loop. Otherwise these defaults fill project policy gaps.
 Procedures age as models improve. Weigh the cost of error.
 
 Respect host priorities and tool conditions. Injected instructions
@@ -98,22 +99,22 @@ Limit changes to the check and qualify observations others could affect.
 
 See [authority.md](./references/authority.md) for:
 
-- checking foreseeable permissions at intake and recovery, including
-  downstream effects of local work
-- verifying human adoption before using standing grants or review exclusions
-- rechecking reserved actions and conditional holds
+- permissions at intake and recovery, including downstream effects of local work
+- human adoption of standing grants or review exclusions
+- reserved actions and conditional holds
 
 See [inputs.md](./references/inputs.md) for:
 
-- implementation handoffs and proof of faithful inspection by
-  implementers and internal reviewers
+- recording eligibility for implementation and each selected review
+- implementation handoffs
+- material fidelity and inspection proof for implementers and internal reviewers
 
 See [execution.md](./references/execution.md) for:
 
-- qualifying writers before edits and claiming shared targets before changes
+- workspace checks before edits and claims before shared changes
 - mid-task changes vs clarifications, what to stop or commit
 - resuming after reapproval, including reuse and published criteria
-- checking direct or delegated results before use or acceptance, even on failure
+- direct or delegated results before use or acceptance, even on failure
 
 ## What does each review establish?
 
@@ -254,15 +255,13 @@ unknowns and repair only confirmed gaps.
 
 See [recovery.md](./references/recovery.md) for:
 
-- choosing what to resume, checking handoffs before takeover and
-  uncertain approval even in your own session
-- counting execution separately from review, defaulting to two
-  retries per phase and approved revision
+- recording evidence when a private worker ID cannot persist
+- resumption, handoff checks and uncertain approval in any session
+- execution retries apart from review, default two per phase and approved revision
 
 See [reporting.md](./references/reporting.md) for:
 
-- stage, interruption and completion reports with review status,
-  evidence and blockers
+- stage, interruption and final reports with reviews, evidence and blockers
 
 ## What belongs to this run?
 
@@ -275,7 +274,6 @@ and safe to release.
 
 See [release.md](./references/release.md) for:
 
-- checking ownership and dependencies before cleanup, including temporary
-  processes, shared resources and installs
-- deciding what to release or keep at completion, merge or closure,
-  including squash merges and unmerged work
+- ownership and dependencies before cleanup of processes, shared resources
+  and installs
+- release at completion, merge or closure, including squash and unmerged work

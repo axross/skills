@@ -1,4 +1,15 @@
-# What did each actor inspect?
+# Who can inspect the work?
+
+## Eligibility records
+
+Approval cannot establish current access. For implementation and each
+selected review record the purpose, actor, route, eligibility, access to
+current material and policy, publication capability where relevant,
+authorization and supporting evidence. Give reasons even for unavailable
+options. Verify each reviewer is a fresh non-author.
+
+Recheck after relevant changes. Retain prior outcomes and consumed rounds.
+Preserve valid current results and pending requests.
 
 ## Implementation handoff
 
