@@ -6,8 +6,6 @@ Account for every private finding before pushing. Require a verified fix,
 a justified authorized rejection or dismissal, or a
 [human deferral at the private review limit](./private.md#deferral-for-draft-delivery)
 for draft delivery. Keep undecided and partially addressed items outstanding.
-Further pushes before opening neither restart private review nor
-start posted review. Reverify fixes for the initial PR assessment.
 
 Under an authorized draft exception, disclose missing private review.
 Keep it unmet even after successful posted review. Later review cannot
