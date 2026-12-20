@@ -188,8 +188,8 @@ merge in full. For the one-to-one change-loop successor, the
 [amended PC3 handoff](https://github.com/axross/skills/pull/1130#step-9-handoff)
 supersedes earlier assignments. For the other 11 merges, only the stated
 portable scope transfers. Retire the rest, including product mechanics.
-A retirement has no distributed successor. The writing rows use OKF for
-Open Knowledge Format.
+A retirement has no distributed successor. The writing rows refer to the
+Open Knowledge Format (OKF).
 
 Use the scope column to trace each of the 34 originals to its destination.
 
