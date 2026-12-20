@@ -38,7 +38,7 @@ Reject stale or unrelated results. An earlier revision can differ from the integ
 
 ## Evidence Required Before Completion
 
-A change description can omit a run. Accept author reports or project results wherever recorded as evidence that a command ran. Independent project results take precedence for the same run. Establish correctness separately.
+A change description can omit a run. Never infer from its silence that a check did not run. Accept author reports or project results wherever recorded as evidence that a command ran. Independent project results take precedence for the same run. Establish correctness separately.
 
 - Require evidence of project format and lint runs after code or documentation edits.
 - Require [manual evidence](./manual.md) for affected outputs within the listed conditions. Apply finding scope separately.
