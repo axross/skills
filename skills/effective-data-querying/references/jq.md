@@ -1,0 +1,90 @@
+# jq
+
+Read this when writing a jq filter: for a JSON or JSON Lines file, an API response, or a command's `--json` output, and, for the filter syntax only, inside `gh --jq`. Examples were run against jq 1.7.1 and 1.8.2. The [jq manual](https://jqlang.org/manual/) is the authority for the installed version; macOS ships an older `/usr/bin/jq`, and many Linux distributions still ship jq 1.6.
+
+`gh --jq` runs an engine built into gh: it takes none of jq's command-line options, lacks some built-ins such as `keys_unsorted` (use `keys`, or pipe `gh api` output to `jq`), and prints `null` as an empty line.
+
+- MUST keep filters to built-ins that jq 1.7 has. Reason: the `jq` that runs may be an older system copy, on which 1.8 additions such as `trim`, `add(f)` and `have_decnum` fail as not defined.
+
+## Probe in one bounded call
+
+One probe replaces a series of guessed paths. Ask for the shape, not the content, and bound the probe itself: on a large document with many small leaves, building every leaf path before slicing it takes seconds, and bounding it with `limit` takes a fraction of one.
+
+```sh
+wc -c < data.json; jq -c '{type: type, size: (if type == "boolean" then null else length end), keys: (if type == "object" then [limit(50; keys_unsorted[])] else null end)}' data.json
+jq -c '.items | {n: length, keys: ([limit(1000; .[] | keys_unsorted[])] | unique), first: (.[0] | map_values(type))}' runs.json
+jq -r '[limit(200; paths(type != "object" and type != "array") | map(if type == "number" then "[]" else . end) | join(".") | .[:80])] | unique[:40][]' runs.json
+```
+
+The first line works on any document. The second adapts it to an array at `.items`: the union of keys across its first elements catches fields the first element lacks. The path listing stops after 200 leaves, so it can miss a field that appears only late in the array. Its predicate tests the type, because `paths(scalars)` drops every path whose value is `null` or `false`. On a map keyed by data, such as a lockfile's packages, a path listing mostly prints those keys; use the first two probes there.
+
+- MUST bound a path or key enumeration at its source with `limit`, not only by slicing its result. Reason: slicing happens after the whole enumeration was built.
+
+## Value, count and presence
+
+```sh
+jq -r '.packages["node_modules/prettier"].version' package-lock.json   # a value, unquoted
+jq '.packages | length' package-lock.json                              # a count
+jq -e '.packages | has("node_modules/prettier")' package-lock.json > /dev/null   # presence, as exit status 0 or 1
+```
+
+Without `-r`, a string prints JSON-quoted, and a comparison against the bare value fails.
+
+For presence, use a filter that yields `true` or `false` (`has`, `any`) under `jq -e`: a filter that prints nothing exits 4, not 1, and `null` and `false` both exit 1, so other filters do not separate "absent" from "present but falsy".
+
+## Where early exit actually happens
+
+Neither `limit` nor `| head` saves parsing a single JSON document: jq reads the whole value before evaluating the filter. On JSON Lines and other multi-value input, only one form stops reading early everywhere.
+
+| Form on JSON Lines                                  | Stops reading early?   | Why                                                                                          |
+| --------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------- |
+| `jq -cn '[limit(20; inputs \| select(…))]' f.jsonl` | yes                    | one filter consumes the input stream and stops                                               |
+| `jq -c 'select(…)' f.jsonl \| head -20`             | depends on environment | jq has no SIGPIPE handling; it dies early only if it inherits the default disposition        |
+| `jq -c 'limit(20; select(…))' f.jsonl`              | no                     | the filter runs once per input value, so each value gets a fresh limit and all matches print |
+
+A launcher can leave SIGPIPE ignored for jq; a tool-version manager's shim did so on one machine. There, `| head` let jq scan the whole file, and jq finished with `writing output failed: Broken pipe` and exit status 2. That message means jq did not stop early. Silencing stderr to hide it would also hide parse and type errors.
+
+```sh
+jq -cn '[limit(3; inputs | select(.level == "error") | .msg)]' app.jsonl
+jq -cn 'first(inputs | select(.level == "error"))' app.jsonl
+jq -c '.items[] | select(.status == "failed") | .log |= .[:200]' runs.json | head -c 4000
+jq -cn 'reduce inputs as $r ({}; .[$r.level // "none"] += 1)' app.jsonl
+```
+
+`head -c` in the third line bounds the bytes printed; it is not relied on to stop the work. Its `.log |= .[:200]` is the in-query form of the byte bound in [SKILL.md](../SKILL.md). The last line counts a JSON Lines file without loading it.
+
+- MUST use `-n` with `inputs` and `limit` or `first` when a multi-value run should stop early, rather than relying on `| head`. Reason: the table above.
+- SHOULD NOT use `-s`/`--slurp` to count, search or stop early in JSON Lines larger than a few megabytes. Reason: it loads every value before the filter starts. Sorting or grouping a small file with `-s` is fine.
+
+## Streaming for memory, not speed
+
+`--stream` emits `[path, leaf]` events instead of building the document, so peak memory stays near the size of the largest rebuilt element. It is several times slower, by a factor that grows with the number of leaves. Its clear win is an early match, where `first(inputs | …)` exits as soon as it finds one; collecting the stream back into one array restores the memory cost it avoided.
+
+```sh
+jq -cn --stream 'first(inputs | select(length == 2 and .[0][-1] == "id") | .[1])' big.json
+jq -cn --stream 'fromstream(1 | truncate_stream(inputs | select(.[0][0] == "items") | .[0] |= .[1:]))' big.json
+```
+
+The second example yields the elements of `.items` one at a time.
+
+## Arguments and compact output
+
+Pretty-printed JSON spends most of its bytes on indentation; for an agent reader, use `-c` for records of varying shape and `-r` for bare strings. A list of uniform records as `@tsv` with one header row repeats no keys; on uniform records it took a third to three quarters of the bytes of `-c` objects, depending on how long the keys are relative to the values.
+
+```sh
+jq -c --arg id "$RUN_ID" '.items[] | select(.id == $id) | {id, status}' runs.json      # string ids
+jq -c --argjson id "$RUN_ID" '.items[] | select(.id == $id) | {id, status}' runs.json  # numeric ids
+jq -r '["id", "status"], (.items[:200][] | [.id, .status]) | @tsv' runs.json
+```
+
+- MUST pass shell values with `--arg` (string) or `--argjson` (number, boolean or other JSON value), never spliced into the filter text. Reason: splicing breaks on quotes and lets the value change the query; and a string never equals a number, so `--arg` against a numeric field matches nothing.
+
+## Editing JSON
+
+jq has no in-place mode and always re-serialises. Key order is kept, but whitespace changes and some numbers are respelled: `1e3` becomes `1E+3`. Prefer the tool that owns the file (a package manager command for a manifest), and review the diff of any hand-maintained JSON after a jq edit.
+
+```sh
+jq '.version = "1.4.2"' f.json > f.json.tmp && mv f.json.tmp f.json
+```
+
+- MUST write an edit to a temporary file and move it over the original only after jq exits successfully, as above. Reason: the shell empties a file redirected into before jq reads it, and a failed run would leave it empty or partial. When the call sits in a script, the project's shell-scripting guidance, where it has one, owns failure propagation and cleanup; without it, the `&&` in that command is the minimum.
