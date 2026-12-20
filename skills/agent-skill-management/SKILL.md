@@ -134,7 +134,7 @@ A parent’s load can leave a worker without text. See [actor-local-acquisition.
 
 A proposal grants no exception. See [installed-rule-changes.md](./references/installed-rule-changes.md) for:
 
-- tracing wrong, absent or outdated loaded rules to their owner
+- tracing a suspected wrong, missing or outdated loaded rule to the owner who can correct it
 - choosing a local convention, adopted deviation or upstream proposal
 - checking deviation scope and status with optional, exhaustive or absent registers
 
