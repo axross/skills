@@ -19,6 +19,10 @@ and unmet gates. Take the next authorized action in the same turn,
 including after a result arrives.
 Stop at completion, a limit or a blocker leaving no independent work.
 
+Sending instructions proves neither receipt nor retention. When either
+matters and is uncertain, apply available skill acquisition and recovery
+guidance. Disclose unknowns.
+
 Before planning, identify the tracker and inspect existing work and open
 delivery. Give the phase, tracker or absence and approval status in the
 first update, marking unknowns. Recover ongoing work. For a finished
@@ -71,13 +75,16 @@ See [agreement.md](./references/agreement.md) for:
 
 ## Who may act?
 
-Check permission per effect and target. Sharing can be irreversible.
-Reuse matching grants. Ask only for missing, obtainable permission before
-acting. Continue authorized work that leaves choices open.
+Proceed with eligible routine local work, including private review,
+even if publication is undecided. Check each effect and target for
+permission, including privileged local changes. Reuse matching grants.
+Ask only for missing, obtainable permission before acting. Continue
+authorized work that leaves choices open.
 
 Record each hold's source, scope and release condition in the plan.
-Recheck the condition and actor on resume. Acceptance alone leaves open
-who acts next. Reserving the action settles it.
+Reserve work for a human only when the source assigns it. Missing
+permission delays action. Acceptance alone leaves the actor open.
+Recheck both condition and actor on resume.
 
 At each investigation, implementation and review checkpoint record
 why the actor or route qualifies or fails. Quote stated constraints,
@@ -119,16 +126,19 @@ bias. Report unavailable required routes. Never silently substitute one.
 1. **Plan review.** Small studies can misdirect plans. Obtain
    independent review of investigation conclusions before reliance,
    each design round before selection and the plan against the goal before
-   seeking approval. Lookups alone, ordinary findings and administrative
-   replies need no separate plan review. Settle open decisions and obtain
-   human approval before editing. Implement only the approved plan.
+   seeking approval. Use deliverable review guidance where available.
+   Otherwise test the actual output against the request and source evidence,
+   including rendered states. Challenge assumptions and missing alternatives.
+   Lookups alone, ordinary findings and administrative replies need no
+   separate plan review. Settle decisions and obtain human approval
+   before editing. Implement only the approved plan.
 2. **Pre-push review.** The implementer checks the actual diff, including
    uncommitted work, against the request, corrects problems and verifies
    the integrated result.
-   Then obtain independent private review before the first push or opening
-   a pull request, while publication can still be prevented. Only explicit project
-   permission and separate authorization allow a draft with a disclosed
-   private review gap. That gap blocks Ready.
+   Then obtain independent private review before the first push or PR
+   creation, whichever comes first, to prevent premature publication.
+   Only explicit project permission and separate authorization allow a
+   draft with a disclosed private review gap. That gap blocks Ready.
 3. **Pull request review.** Published work and promises can differ.
    Once open, obtain separate review of the entire delivered change even
    under the draft exception. Verify the reviewer's own post there against
@@ -142,7 +152,7 @@ Contributor checks and review remain separately due.
 See [review.md](./references/review.md) for:
 
 - reviewer selection, briefs, faithful inputs, stable targets and posting
-- validating results and closing workers, even on resume
+- validating results and closing workers, even on failure or resume
 - internal inspection evidence, silence in posted reports and the single repeat
   for feasible or uncertain posted gaps
 
@@ -165,8 +175,11 @@ See [private.md](./references/private.md) for:
 
 After each substantive fix to investigation, design, plan, implementation
 or PR, verify affected and preserved behavior, then obtain fresh independent
-review at that stage. Even a final Nit fix can introduce defects. A changed
-promise changes the test of success and needs review at the same commit.
+review at that stage. Even a final Nit fix can introduce defects.
+After first push but before opening, reverify fixes. The initial PR
+review covers every commit without reopening private review.
+Review substantive changes to delivered decisions, rationale or promises
+even at the same commit. Readers rely on them.
 Recording decisions already made or rerunning checks alone costs no round.
 
 ## When can review end?

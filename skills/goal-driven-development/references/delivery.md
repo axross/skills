@@ -6,8 +6,8 @@ Account for every private finding before pushing. Require a verified fix,
 a justified authorized rejection or dismissal, or a
 [human deferral at the private review limit](./private.md#deferral-for-draft-delivery)
 for draft delivery. Keep undecided and partially addressed items outstanding.
-Further pushes before opening do not themselves start posted review.
-Substantive changes still need fresh assessment.
+Further pushes before opening neither restart private review nor
+start posted review. Reverify fixes for the initial PR assessment.
 
 A missing required private assessment is a different failure. Under an
 authorized draft exception, disclose it and keep it unmet even after
@@ -53,7 +53,9 @@ new edits to a reviewer who saw an earlier version.
 ## What remains for the human?
 
 At handoff confirm mergeability and actual readiness. Link current check,
-preview and manual observation evidence. Describe any unpublished artifact,
+preview and manual observation evidence. Take preview and artifact links
+from verified current evidence. Never reconstruct them from memory.
+Describe any unpublished artifact,
 what was observed and what remains unverifiable. Give concrete steps for
 the human-only remainder or say none remain. Inventory remaining processes
 and resources before merge, including which will be released or retained

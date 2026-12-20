@@ -8,7 +8,10 @@ states in acceptance criteria. An empty list can mask denied access.
 Explain why any omitted conditional areas do not apply.
 
 Store the plan before seeking approval. Keep progress and observations
-beside the fixed work list. For a series agree on completion criteria
+beside the fixed work list. Where disclosure permits, prefer publishing
+durable evidence for each decision alongside the plan, outside approved
+text, so readers can check its rationale.
+For a series agree on completion criteria
 and who may close the parent item under what conditions.
 
 For open visual choices, let the human compare distinct rendered alternatives

@@ -10,9 +10,8 @@ Check the full effect against human, project, host and tool constraints.
 Ability, previous execution and plan
 approval each answer a different question from permission.
 
-By default proceed with due routine local work, including private review,
-while publication remains undecided. Identify foreseeable gaps by plan
-approval and ask separately for only the missing obtainable permissions
+Identify foreseeable gaps by plan approval and ask separately for
+only the missing obtainable permissions
 or explicit requests. Address new needs as they arise. Treat refused or
 prohibited actions as unavailable. Use an authorized alternative only
 where permitted. Otherwise identify the unmet prerequisite.

@@ -8,14 +8,17 @@ or an unavailable required route before proceeding. Record the selection,
 its grounds, current eligibility, access, publication capability and
 authorization. Requalify after relevant changes.
 
-Each round needs a fresh non-author without inherited or resumed conversation.
-By default use an eligible reviewer subagent when permitted,
-with no editing or further delegation. Preserve permitted evidence separately
-for recovery. Keep author reports, earlier findings, dispositions and
-recovery records out of the brief.
-Apply the project's posted review input policy. Disclose encountered prior
-judgments and limits on independence. Context separation alone cannot
-isolate a shared workspace, account or source of policy.
+Use a fresh non-author without inherited or resumed conversation each round.
+Default to a permitted, eligible subagent. Forbid edits and delegation.
+Keep private recovery records out of briefs. Exclude author reports,
+earlier findings and dispositions from private review. For posted review
+follow adopted input policy. Where silent, apply the same exclusions to
+reviewer subagents.
+Disclose prior judgments encountered and limits on independence.
+Separate contexts can share a workspace or account.
+
+Use permitted controls while preserving required reads and direct posting.
+Report enforced restrictions, instruction-only limits and remaining write paths.
 
 For pull requests, follow adopted routes and reporting exceptions.
 By default the reviewer must post a formal non-gating `COMMENT` review
@@ -33,10 +36,6 @@ Verify access before assignment. Preserve exact bytes where wording
 matters and rendered originals for visual decisions. Faithful summaries
 suffice only for ordinary prose.
 
-For investigation, plan or design review use available deliverable review
-practices. Otherwise challenge the actual output against the request and
-source evidence, including assumptions and missing alternatives.
-
 For implementation reviews use applicable code review practices and check
 author claims against the actual artifacts. Rank findings as Critical,
 Major, Minor or Nit by default.
@@ -46,8 +45,8 @@ uncommitted work. Assess correctness against approved criteria,
 maintainability, security and test coverage. A specialist examining
 one risk alone leaves private review incomplete.
 
-Posted review covers all commits delivered before opening and published
-criteria. Apply adopted policy and the same four areas where code review
+Posted review covers all delivered commits, published criteria and
+decision material. Apply adopted policy and the same four areas where code review
 practices leave scope open. A trigger cannot extend a fixed prompt.
 
 ## When the result comes back
@@ -83,14 +82,18 @@ excuse explicitly skipping a required assessment.
   Even an exclusion cannot exempt changed delivered material from review.
 
 Report invalid completion or unmet coverage, block reliance and seek resolution.
-Track workers separately. Verify worker identity and result before
-authorized closure, preserve history and confirm termination. Report
-pending posts. Leave uncertain workers untouched and cleanup pending.
+Report pending posts.
 
-If closure is unsupported, record status and the current host documentation
-and never reuse the completed worker. For supported closure ask for missing
-permission where obtainable. On failure or unavailable permission, give the
-human the reason, exact worker identity through a permitted channel and
-steps from current host documentation. Keep the handoff pending until the
-human can identify the worker. Report any unfinished cleanup even after
-handoff.
+## Reviewer cleanup
+
+Verify each worker's identity and result. Leave uncertain cases untouched
+and pending.
+Follow current host documentation. If closure is unsupported, record
+status and documentation and never reuse the worker. Otherwise seek
+missing permission where obtainable. Close within authority, preserve
+history and verify closure.
+
+On failure or unavailable permission, give the human the reason,
+exact worker identity and documented steps through a permitted channel.
+Keep handoff pending until they can identify the worker. Report
+unfinished cleanup even after handoff.
