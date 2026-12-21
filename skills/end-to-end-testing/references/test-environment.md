@@ -110,7 +110,7 @@ export async function teardown() {
 
 ## Deterministic by Default
 
-Each merge should test this build independently of third-party outages. Use offline-safe failure fixtures and check external journeys manually.
+The E2E suite runs on every merge. Use offline-safe failure fixtures so third-party outages cannot break it. Check external journeys manually.
 
 **Guidelines:**
 
