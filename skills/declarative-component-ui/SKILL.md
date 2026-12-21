@@ -308,7 +308,7 @@ See [handoff.md](./references/handoff.md) when:
 
 See [focus.md](./references/focus.md) when:
 
-- connecting device events or returning to mounted screens
+- device events, screen focus changes or offline device reads
 
 See [restore.md](./references/restore.md) when:
 

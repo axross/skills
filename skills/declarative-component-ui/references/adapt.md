@@ -10,7 +10,7 @@ Declare each condition once at its highest applicable scope. Reserve viewport qu
 
 Provide a reduced branch for every animation and transition on both platforms, including loops, full-surface effects and every duplicate. Use the project's preference source and lifecycle. A startup snapshot alone cannot track later changes. Follow design for retained feedback. Without that guidance, show required targets immediately, make loops readable at rest and eliminate decorative movement.
 
-Keep required targets outside keyframes and completion callbacks so bypassing interpolation cannot lose state. For a pulsing label, disable the web animation locally and explicitly set static opacity. On native cancel the loop before setting that value. Omit or explicitly reset owned decorative transforms and disable their return transitions, preserving layout and caller transforms on separate surfaces where necessary.
+Keep required targets outside keyframes and completion callbacks so bypassing interpolation cannot lose state. Loops have no final target. On native cancel every loop before assigning its specified static value. On web pair a component-scoped animation override with an explicit static style, such as full opacity for a pulsing label. Omit or explicitly reset owned decorative transforms and disable their return transitions, preserving layout and caller transforms on separate surfaces where necessary.
 
 On web use `prefers-reduced-motion` and on native bypass spring and timing drivers altogether. On reused views clear owned animation values explicitly when omission would leave old motion in effect.
 

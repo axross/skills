@@ -1,4 +1,4 @@
-# Returning to a screen
+# Device refresh
 
 ## Device events
 
