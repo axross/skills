@@ -57,11 +57,42 @@ need them. Explain each exception and show the comparison that requires it.
 Limit the departure to what passes both tests. Rulings 6 and 8 apply only to
 their respective pilots.
 
+The reading limits also prevail over the pinned authoring skill's [wiring of
+references from the
+entry](https://github.com/axross/skills/blob/42795d6/skills/agent-skill-authoring/references/progressive-disclosure.md#wiring-reference-files-from-the-index),
+a `See … for:` or `See … when:` lead-in followed by bullets for its routes. Use
+that wiring while the entry and every use path still meet the reading limits.
+Where the comparison shows the wiring would exceed a reading limit, link each
+action label, the text naming the action, directly from the entry instead, and
+keep a separate cue for each decision even when several decisions share one
+reference, so that none stops being discoverable. In `application-security`, for
+example, a mutation without an outbound fetch still needs the CSRF section of
+the fetch reference. Report the entry and body bytes of both forms against the
+limits in the PR. [`application-security` did
+this](https://github.com/axross/skills/pull/1151#issuecomment-7904174614), and
+the maintainer [confirmed
+it](https://github.com/axross/skills/issues/1114#issuecomment-7904399847).
+
 If either test still fails or a conflict remains, stop the affected work and
 ask the maintainer. The orchestration session records rulings on the rebuild
 issue and passes them to later contributors. If the catalog or standard is
 wrong, raise the problem and pause that part until a small, separate pull
 request (PR) changes `CONTRIBUTING.md` under its own approved plan.
+
+When two rules of the originals cannot both be met, within one original or
+across originals, the maintainer decides and the rebuilt skill carries the
+resolved rule. The rule the decision drops is not a lost rule under Ruling 7. It
+still gets its row in the rule inventory's disposition table, marked retired by
+that decision with a link to it. A decision covers only the conflict it names,
+and every other rule of the originals stays under the preservation test.
+Statements elsewhere in this standard that an original is preserved, kept or
+merged in full carry the same exception. Recorded examples are the [placeholder
+text in
+wireframes](https://github.com/axross/skills/issues/1114#issuecomment-7916672459)
+and the [local references in
+documents](https://github.com/axross/skills/issues/1114#issuecomment-7918464211),
+refined by the later ruling on its
+[scope](https://github.com/axross/skills/issues/1114#issuecomment-7918644522).
 
 ### Discovery and invocation
 
@@ -164,7 +195,8 @@ List every anchor or rule in `AGENTS.md`, `CLAUDE.md`, `REVIEW.md` and
 The orchestration session copies this list to the rebuild issue for step 9.
 
 Use a fresh independent fallback reviewer subagent for every post-push
-round starting with the first, with four rounds at most. Each reviewer needs
+round starting with the first, with four rounds at most unless the maintainer
+extends them. Each reviewer needs
 all six sources to check the change against its original scope.
 
 - The change
@@ -183,6 +215,20 @@ details let the maintainer verify coverage.
 
 A missing or incomplete account of coverage prevents convergence even with
 zero findings.
+
+Only the maintainer extends a review cap, whether one of the change-loop
+predecessor's caps or the four post-push rounds, and the maintainer chooses how
+many rounds it adds. The change-loop predecessor at 42795d6 offers [up to two
+more at a
+time](https://github.com/axross/skills/blob/42795d6/skills/loop-engineering/references/review-limits.md)
+and asks again at each new limit. The orchestration session records the
+extensions (the stage and the rounds each adds) on the rebuild issue, at the
+latest in the confirmation comment of the change it covers. Recorded examples
+are [the first post-push extension for
+`software-instrumentation`](https://github.com/axross/skills/issues/1114#issuecomment-7918440717)
+and [the pre-push extensions for
+`declarative-component-ui`](https://github.com/axross/skills/issues/1114#issuecomment-7923983587).
+An extension changes no reading limit and no other rule of this standard.
 
 ## Original dispositions
 
