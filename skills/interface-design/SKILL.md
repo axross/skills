@@ -11,14 +11,14 @@ Read matching sections (L = line). Derive steps as recipes age with better model
 
 ## Explore structure
 
-You MUST use the cheapest artifact that answers the question. Polish distracts from structure.
-You SHOULD start with words or a rough sketch, then use
+MUST use the cheapest artifact that answers the question. Polish distracts from structure.
+SHOULD start with words or a rough sketch, then use
 grayscale with draft labels once structure settles. Defer brand color, final
 type, spacing and density to refinement. Host workflows own option rounds, recommendation marks and records.
 
-- Sequence requires a word breadboard. Name every place and trace each affordance to its destination. Deliver the complete sequence.
+- For sequence, breadboard in words. Name every place, trace each affordance to its destination and deliver the full sequence.
 - For 2D arrangement (chart, canvas, map, drag and drop), use a fat-marker sketch too coarse for detail.
-- Regions and hierarchy require a clean grayscale wireframe.
+- For regions and hierarchy use a clean grayscale wireframe from the HTML kit.
 - For branched tasks, join wireframes in a wireflow with control-rooted arrows including errors and edge paths.
 
 See [structure-and-content.md](./references/structure-and-content.md) for:
