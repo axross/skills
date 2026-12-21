@@ -6,7 +6,7 @@ user-invocable: false
 
 # Software Instrumentation
 
-One failure can call for several signals. Derive steps as models outgrow recipes.
+One failure may need several signals. Models outgrow fixed steps.
 
 Agree on collection first. Releases, features and hooks grant no permission. Denied or unreadable opt-in bars remote capture, enqueue and send. Keep recovery independent.
 
@@ -34,7 +34,7 @@ See [product-event-tracking.md](./references/product-event-tracking.md) for:
 
 ## Analytics integrations
 
-Count outcomes once. Clicks show intent and retries repeat facts.
+Count once. Clicks show intent. Retries repeat facts.
 
 See [a-audit.md](./references/a-audit.md) for:
 
@@ -46,7 +46,7 @@ See [a-auto.md](./references/a-auto.md) for:
 
 See [a-web.md](./references/a-web.md) for:
 
-- web routes and attribution
+- web sends, cookies, loaders, routes, attribution
 
 See [a-volume.md](./references/a-volume.md) for:
 
@@ -86,7 +86,7 @@ See [a-mobile.md](./references/a-mobile.md) for:
 
 See [a-wrapper.md](./references/a-wrapper.md) for:
 
-- client isolation and failure
+- client isolation, normalization, failures
 
 See [a-server.md](./references/a-server.md) for:
 
@@ -102,7 +102,7 @@ See [a-plan.md](./references/a-plan.md) for:
 
 ## Diagnostic integrations
 
-Check final data against consent because context can arrive late.
+Check consent on final data. Context can arrive late.
 
 See [d-access.md](./references/d-access.md) for:
 
