@@ -9,7 +9,7 @@ Subscribe directly with the shared definition. Gate incomplete requests at the s
 Request activity and availability can disagree. Use the first matching case.
 
 1. With defined usable data show rows or, for zero rows, the empty state. Keep them through refresh and refresh failure. Optionally show refresh alongside.
-2. For pending and actively fetching show a first-load spinner.
+2. For pending and actively fetching enter the first-load branch. Show a first-load spinner only here and only if the design calls for one.
 3. Show initial failure with a fresh read action if retryable.
 4. If paused, show waiting.
 5. Otherwise show the prerequisite or idle state until enabled.

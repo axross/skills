@@ -240,7 +240,7 @@ See [reuse.md](./references/reuse.md) when:
 
 See [page-tests.md](./references/page-tests.md) when:
 
-- testing rendered branches and their hooks
+- rendered route tests, hooks or production checks
 
 ## Fetched views
 
