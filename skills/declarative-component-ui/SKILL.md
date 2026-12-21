@@ -10,7 +10,7 @@ Trace component inputs to visible output. Derive steps as models improve and rec
 
 ## Components
 
-Follow the design for semantics, keyboard behavior, feedback and copy. Consume parsed data through its owner to avoid duplicating fetch policy. Check for automatic memoization before adding manual optimizations.
+Follow the design for semantics, keyboard behavior, feedback and copy. Use parsed data from its owner to avoid duplicate fetch policies. Check compiler memoization before manual caching.
 
 See [parts.md](./references/parts.md) when:
 
@@ -34,7 +34,7 @@ See [state.md](./references/state.md) when:
 
 See [memo.md](./references/memo.md) when:
 
-- weighing render costs, compiler support or identity comparisons
+- checking render cost, compiler use, identity, dependencies or remounts
 
 See [views.md](./references/views.md) when:
 
@@ -66,7 +66,7 @@ See [color.md](./references/color.md) when:
 
 See [sizing.md](./references/sizing.md) when:
 
-- scaling by container, breakpoint or measurement
+- sizing by viewport, container, breakpoint or measurement
 
 See [adapt.md](./references/adapt.md) when:
 
@@ -82,7 +82,7 @@ See [order.md](./references/order.md) when:
 
 See [global.md](./references/global.md) when:
 
-- setting resets, layers, schemes or native defaults
+- editing global styles or native defaults
 
 See [web.md](./references/web.md) when:
 
@@ -94,7 +94,7 @@ See [native.md](./references/native.md) when:
 
 ## Verify rendering
 
-Types miss dropped inputs and untested conditions. Render every declared branch. Exercise both platforms for split implementations. Confirm caller styling and test identifiers reach the actual root. Prefer realistic counts for list changes.
+Types miss dropped inputs and untested conditions. Render every declared branch. Exercise both platforms for split implementations. Check caller styles and test IDs reach the rendered root. Prefer realistic counts for list changes.
 
 Check color changes in light and dark, interactive changes on coarse pointers for size and fine pointers for hover, new or changed motion with reduced motion, and fluid or tiered layouts at both ends and both sides of every breakpoint. Prefer testing beyond-sRGB colors on wide and sRGB displays and directional additions right to left. Report checks, omissions and risk under development practices.
 
@@ -202,7 +202,7 @@ See [scripts.md](./references/scripts.md) when:
 
 See [media.md](./references/media.md) when:
 
-- rendering responsive images
+- rendering web images
 
 ### Server-rendered views
 
@@ -216,7 +216,7 @@ See [fences.md](./references/fences.md) when:
 
 See [cost.md](./references/cost.md) when:
 
-- deferring client code or assessing compiler savings
+- checking client bundles, deferral or compiler savings
 
 See [reads.md](./references/reads.md) when:
 
@@ -289,7 +289,7 @@ See [save.md](./references/save.md) when:
 
 See [sync.md](./references/sync.md) when:
 
-- refreshing after writes, resetting or signing out
+- refreshing on request or after writes, resetting or signing out
 
 See [preview.md](./references/preview.md) when:
 

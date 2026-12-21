@@ -10,7 +10,7 @@ Fence server modules at build time to prevent silent exposure. Fix imports reach
 
 ## Retention
 
-Verify suspected retention against production client bundles before reporting a regression. Dynamic lookups or initialization effects can retain otherwise unused code.
+Compare the affected route’s production client chunks with a baseline build before reporting a retention regression. Dynamic lookups or initialization effects can retain otherwise unused code.
 
 ## Deferred components
 
