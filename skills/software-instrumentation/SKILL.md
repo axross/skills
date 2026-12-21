@@ -1,6 +1,6 @@
 ---
 name: software-instrumentation
-description: Adding or reviewing logs, metrics, traces, errors or product events. Choose and verify telemetry across providers including Amplitude and Sentry. Security limits disclosure. Consult vendor docs for SDKs, releases and administration, framework docs for hooks and analysts for metric selection, funnel interpretation and experiment statistics. Covers log levels, label cardinality, error boundaries, breadcrumbs, consent, sampling, event naming, duplicates, identity, logout and sessions.
+description: Adding or reviewing logs, metrics, traces, errors or product events. Choose and verify telemetry across providers including Amplitude and Sentry. Security limits disclosure. Consult vendor docs for SDKs, releases and administration, framework docs for hooks and analysts for metric selection, funnel interpretation and experiment statistics. Covers log levels (`error` only without a dedicated tracker), label cardinality, error boundaries, breadcrumbs, consent, sampling, event naming, duplicates, identity, reset on logout and sessions.
 user-invocable: false
 ---
 
@@ -8,9 +8,9 @@ user-invocable: false
 
 Match cues. Recipes age.
 
-Agree on collection first. Releases, features, hooks grant nothing. Denied/unreadable opt-in bars remote capture, enqueue, send. Recover independently.
+Agree on scope. Releases, features, hooks grant nothing. Denied/unreadable opt-in bars remote capture, enqueue, send. Recover independently.
 
-## Signal choice
+## Signals
 
 See [logging.md](./references/logging.md) for:
 
@@ -34,7 +34,7 @@ See [product-event-tracking.md](./references/product-event-tracking.md) for:
 
 ## Analytics
 
-Deduplicate retries. Clicks show intent.
+Dedupe retries to count once. Clicks show intent.
 
 See [a-audit.md](./references/a-audit.md) for:
 
@@ -102,7 +102,7 @@ See [a-plan.md](./references/a-plan.md) for:
 
 ## Diagnostics
 
-Check consent on final data.
+Recheck consent. Fields can come late.
 
 See [d-access.md](./references/d-access.md) for:
 
