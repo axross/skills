@@ -48,7 +48,7 @@ Follow the failure contract. Stay quiet if and only if specified, including defa
 
 ## Access Control and Data Exposure
 
-[Allowlist responses per recipient](./references/privacy-and-exposure.md) so new fields stay private. Gate preview, unpublished and admin content explicitly. Check localhost gates, public assets, metadata and analytics for internal IDs, storage keys and environment values. Trace nested diagnostic causes through logs, capture and forwarding under consent.
+[Allowlist the minimum per recipient](./references/privacy-and-exposure.md) to hide new fields. Gate preview, unpublished and admin content explicitly. Check localhost gates and public assets. Exclude internal IDs, storage keys and env values from public data, metadata and analytics. Trace nested diagnostic causes through logs, capture and forwarding under consent.
 
 ## Secret and Environment-Variable Handling
 
