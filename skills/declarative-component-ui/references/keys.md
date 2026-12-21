@@ -12,7 +12,7 @@ When multiple tenants can coexist, root every key in kind and ID pairs covering 
 
 Alternate resource kind and ID down the hierarchy so a prefix reaches descendants. End a list path at its kind to avoid colliding with an item. Prefer stable primitive IDs. Put filters, sorting and page inputs in one trailing object to avoid positional ambiguity.
 
-Exclude reserved action prefix characters throughout controlled non-action names. Share a collision-free encoder for uncontrolled strings across reads and writes. Encode once for identity only. With the default `#`, escape every `%` to `%25` before escaping each `#` to `%23`, keeping literal `%23` distinct.
+Exclude reserved action prefix characters throughout controlled non-action names. Share a collision-free encoder for uncontrolled strings across reads and writes. Exclude every reserved prefix character from its output. Encode once for identity only. With the default `#`, escape every `%` to `%25` before escaping each `#` to `%23`, keeping literal `%23` distinct.
 
 ## Inputs
 
