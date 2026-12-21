@@ -77,9 +77,9 @@ Human adoption never depends on keeping one.
 
 ## Publish a third-party proposal only with permission
 
-The third-party maintainer needs a request they can act on without access to
-your project. Drafting that request is not publishing it under the human's
-identity, and approval of a local exception is not approval of a public write.
+An issue lets the third-party maintainer choose the implementation.
+Make it actionable without project access. Neither drafting nor local
+exception approval authorizes public posting under the human's identity.
 
 **Guidelines:**
 

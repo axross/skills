@@ -41,7 +41,7 @@ Some defect classes have a fixed minimum severity regardless of how small the di
 
 ## Verdict Mapping
 
-Count open findings for the internal verdict. A proposed deferral leaves a Major open. Once the report records the decision to defer and explains why it is safe to merge with the defect, keep the finding and its rationale under Major Findings and exclude it from the open count.
+Count open findings for the internal verdict. Three open Majors warrant revisiting the whole change. Proposed deferrals stay open. Exclude a Major once the report records deferral and why merging is safe. Keep the finding and rationale under Major Findings.
 
 - **Request Changes** — at least one open Critical or at least three open Majors.
 - **Approve with Nits** — at least one open finding, zero open Criticals and at most two open Majors.

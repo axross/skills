@@ -134,7 +134,7 @@ Precise verbs make requirements testable. "Validate every skill's frontmatter wi
 
 ## Section and Bullet Hygiene
 
-Long sections hide requirements. When a section grows past a small, coherent list, split the section or move detail into a reference file.
+Long sections hide rules. Beyond a small coherent list, split or move detail to references. Plurals group examples. Quotes separate them.
 
 **Single Prose Example:**
 

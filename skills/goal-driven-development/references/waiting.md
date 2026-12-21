@@ -2,14 +2,15 @@
 
 ## Which event can arrive?
 
-Check available results now. Review events can miss ordinary comments.
-Use an authorized subscription covering the result. Without one, report
-what is pending and how to resume.
+Check results now. Review events can miss ordinary comments.
+Use an authorized subscription covering the result. Without one,
+report pending work and how to resume.
 
-Record the subscription and deadline for each pending result, including
-workers. Honor explicit wait bounds. Otherwise add a notification margin
-to the declared execution timeout since events can arrive late. With
-neither, allow three hours. A deadline schedules no check.
+Log each pending result's subscription and deadline, workers included.
+Honor explicit wait bounds. Otherwise allow time beyond the declared
+timeout for late notifications. With neither, allow three hours.
+This allows late results yet caps the wait.
+A deadline schedules no check.
 
 ## What changed?
 
