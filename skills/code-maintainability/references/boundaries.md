@@ -28,7 +28,7 @@ The scale is non-linear. Functional cohesion is much stronger than the intermedi
 - MUST hold a module that bundles several jobs to sequential or communicational cohesion at worst, and split one whose parts merely run in a fixed order for unrelated jobs.
 - SHOULD read a name carrying two verbs or an `and` as two concerns in one unit and split it rather than renaming around it; a name of that shape denoting one settled operation is the exception to argue for, not to assume.
 - MUST treat a vague object in a name as evidence that the data model needs schematising or that the unit spans several targets, and fix whichever it is rather than accepting the name.
-- MUST justify a new abstraction by what its cases have in common — their kind, or the purpose they serve — and state that commonality. For similar-looking blocks, test for [duplication of the same concern](./scope-discipline.md#dry-done-right).
+- MUST justify a new abstraction by what its cases have in common — their kind, or the purpose they serve — and state that commonality. For similar-looking blocks, test for [duplication of the same concern](./scope.md#dry-done-right).
 - SHOULD treat a name that needs a descriptive clause to stay accurate as evidence the unit should be split.
 
 ## Server / Client Boundary
@@ -53,5 +53,5 @@ A fix to one copy of a shared pipeline silently skips the rest.
 Check a promoted helper's imports. If it still imports its first route's settings, all callers now depend on that route.
 
 - MUST keep broader tiers independent of narrower ones. A global module cannot import a group-only helper, and neither a global nor a group-shared module can import route-local code.
-- MUST NOT let a component in a declared design-system tier import a feature or route-local module (see [naming-and-organization.md](./naming-and-organization.md#declared-design-system-tier)); features import the tier's components by their own paths, and no barrel is required.
+- MUST NOT let a component in a declared design-system tier import a feature or route-local module (see [names.md](./names.md#declared-design-system-tier)); features import the tier's components by their own paths, and no barrel is required.
 - SHOULD prefer the project's configured path aliases over deep relative imports (`../../../`) that cross more than two directory levels.

@@ -15,7 +15,7 @@ Each unrelated edit adds review work and puts another behavior at risk.
 An imagined second caller makes the first pay for flexibility that real callers may never use.
 
 - MUST inline a new abstraction (a new helper, data-access function, component prop, or generic type parameter) that has only **one** caller in the change and no documented future caller; the speculative abstraction is the finding.
-- MUST treat a single-consumer UI component placed in a declared design-system tier that admits it as not speculative; its placement rests on the tier's declaration (see [naming-and-organization.md](./naming-and-organization.md#declared-design-system-tier)), not on a predicted caller.
+- MUST treat a single-consumer UI component placed in a declared design-system tier that admits it as not speculative; its placement rests on the tier's declaration (see [names.md](./names.md#declared-design-system-tier)), not on a predicted caller.
 - MUST NOT add a configuration option (a new prop, function argument, or environment variable) "just in case" with no live consumer; the declared-tier exemption above does not reach an unused variant, prop, or slot.
 - MUST NOT widen a type speculatively — e.g., changing `(id: string)` to `(id: string | string[])` when no caller passes an array.
 
@@ -27,7 +27,7 @@ Suppose a quote and its invoice both cap a discount at the same contractual limi
 - MUST NOT couple blocks whose similarity is coincidental and whose concerns differ.
 - SHOULD apply the rule of three when judging repetition by count alone. The third occurrence signals a duplication smell. A second occurrence alone does not.
 
-When the blocks implement the same concern, use the [cohesion test](./abstraction-boundaries.md#cohesion) to state what the proposed abstraction's cases have in common. If the extraction adds or moves a shared module, check its [directory tier](./naming-and-organization.md#directory-tier) and [cross-tier imports](./abstraction-boundaries.md#cross-tier-imports).
+When the blocks implement the same concern, use the [cohesion test](./boundaries.md#cohesion) to state what the proposed abstraction's cases have in common. If the extraction adds or moves a shared module, check its [directory tier](./names.md#directory-tier) and [cross-tier imports](./boundaries.md#cross-tier-imports).
 
 ## KISS
 

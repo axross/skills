@@ -47,7 +47,7 @@ Added or moved routes and features need the project's routing convention where d
 
 ## Identifier Naming
 
-A new symbol's spelling and casing tell readers how it relates to its neighbors. For a familiar word with an unclear domain meaning, check [Domain Meaning](#domain-meaning). If the name describes several jobs, check [Cohesion](./abstraction-boundaries.md#cohesion). If a comment explains what the name was meant to say, check [Self-Explanatory Implementation](./complexity-and-readability.md#self-explanatory-implementation).
+A new symbol's spelling and casing tell readers how it relates to its neighbors. For a familiar word with an unclear domain meaning, check [Domain Meaning](#domain-meaning). If the name describes several jobs, check [Cohesion](./boundaries.md#cohesion). If a comment explains what the name was meant to say, check [Self-Explanatory Implementation](./clarity.md#self-explanatory-implementation).
 
 - MUST match a new identifier's casing and pattern to its neighborhood; the finding is a symbol that breaks it — e.g.:
   - A symbol cased differently from its siblings (`PascalCase` where siblings use `camelCase`, or vice versa).

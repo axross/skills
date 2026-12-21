@@ -38,14 +38,14 @@ A doc-comment that explains what an unclear export means points to a boundary pr
 
 1. **Name and type.** If a comment says that the last index is excluded, try `endExclusive`. A type such as `DurationMs` can carry a unit, and a non-nullable type can rule out null.
 2. **Interface.** A boundary doc-comment that must describe implementation details points to a shallow interface. Narrow the interface until the caller can use it on its own terms.
-3. **Division of responsibilities.** If one doc-comment must explain unrelated exports, check the unit's [cohesion](./abstraction-boundaries.md#cohesion). Splitting it can make the explanation unnecessary.
+3. **Division of responsibilities.** If one doc-comment must explain unrelated exports, check the unit's [cohesion](./boundaries.md#cohesion). Splitting it can make the explanation unnecessary.
 
 What remains should give the reader insight the code cannot express, such as a reason, a constraint, or an external fact. State the fact as it holds now. A published interface can prevent a rename, a refactor may exceed the change's scope, or the language may lack the necessary type.
 
 - MUST make the implementation explain its own work. Before adding or keeping an explanatory comment or doc-comment, try the remedies in order and reserve the comment for what the implementation still cannot explain.
 - MUST express a unit, nullability, or a bound's inclusivity in the type or name wherever the change can do so.
 - MUST re-examine the unit's division when the name and type cannot eliminate the comment. Redraw a misplaced boundary where the change permits it.
-- SHOULD name intermediate steps so a reader can tell what each step does and follow the procedure as a whole. For a single unreadable expression, use the [KISS rules](./scope-discipline.md#kiss).
+- SHOULD name intermediate steps so a reader can tell what each step does and follow the procedure as a whole. For a single unreadable expression, use the [KISS rules](./scope.md#kiss).
 - MUST use types to express a unit's input and output shapes in a statically typed language.
 - MUST check that callers can use a function, class, or constant at a module or domain boundary from its interface and whatever the project's code-quality conventions count as recoverable. Where those conventions are absent, only the interface counts. Flag an insufficient interface. The project's conventions own any [doc-comment or throws-tag obligation](#comments-and-doc-comments).
 - SHOULD flag a name or flow that the change could clarify when a comment compensates for it.
