@@ -6,7 +6,7 @@ user-invocable: false
 
 # Software Instrumentation
 
-One failure may need several signals. Models outgrow fixed steps.
+One failure may need many signals. Recipes age.
 
 Agree on collection first. Releases, features and hooks grant no permission. Denied or unreadable opt-in bars remote capture, enqueue and send. Keep recovery independent.
 
@@ -14,15 +14,15 @@ Agree on collection first. Releases, features and hooks grant no permission. Den
 
 See [logging.md](./references/logging.md) for:
 
-- progress, skips, log levels, context or incidents without a tracker
+- logger setup, progress, skips, levels, context, incidents without trackers
 
 See [metrics.md](./references/metrics.md) for:
 
-- health, rates, alerts, units, labels and emission
+- health, rates, alerts, units, labels, emission
 
 See [error-handling.md](./references/error-handling.md) for:
 
-- recovery, invalid optional vs required state, causes, messages, boundaries, reporting owner, reporter failure and export loss
+- catches, propagation, recovery, invalid optional vs required state, causes, messages, boundaries, reporting owner, reporter failure, export loss
 
 See [error-tracking.md](./references/error-tracking.md) for:
 
@@ -30,7 +30,7 @@ See [error-tracking.md](./references/error-tracking.md) for:
 
 See [product-event-tracking.md](./references/product-event-tracking.md) for:
 
-- actions, outcomes, typed schemas, names, properties, placement, consent, identity, sessions, tests and migration
+- actions, outcomes, typed schemas, names, properties, placement, consent, identity, sessions, tests, migration
 
 ## Analytics integrations
 
@@ -42,31 +42,31 @@ See [a-audit.md](./references/a-audit.md) for:
 
 See [a-auto.md](./references/a-auto.md) for:
 
-- automatic events and filtering
+- autocapture, filters, plugins
 
 See [a-web.md](./references/a-web.md) for:
 
-- web sends, cookies, loaders, routes, attribution
+- web sends, cookies, loaders, routes, attribution, vitals
 
 See [a-volume.md](./references/a-volume.md) for:
 
-- count bias and sampling
+- volume, bias, sampling
 
 See [a-repair.md](./references/a-repair.md) for:
 
-- historical corrections
+- historical repairs
 
 See [a-verify.md](./references/a-verify.md) for:
 
-- delivery, domain changes and release checks
+- delivery, domain changes, release checks
 
 See [a-fields.md](./references/a-fields.md) for:
 
-- payloads, profiles and retries
+- payloads, profiles, retries
 
 See [a-flags.md](./references/a-flags.md) for:
 
-- experiment exposure
+- experiment assignment, exposure, variants
 
 See [a-identity.md](./references/a-identity.md) for:
 
@@ -74,15 +74,15 @@ See [a-identity.md](./references/a-identity.md) for:
 
 See [a-start.md](./references/a-start.md) for:
 
-- first events and environments
+- startup, environments
 
 See [a-consent.md](./references/a-consent.md) for:
 
-- storage, consent and deletion
+- storage, consent, deletion
 
 See [a-mobile.md](./references/a-mobile.md) for:
 
-- mobile sessions, restarts, screens
+- mobile storage, sessions, restarts, screens
 
 See [a-wrapper.md](./references/a-wrapper.md) for:
 
@@ -94,11 +94,11 @@ See [a-server.md](./references/a-server.md) for:
 
 See [a-replay.md](./references/a-replay.md) for:
 
-- replay IDs, gaps and triggers
+- replay IDs, gaps, triggers
 
 See [a-plan.md](./references/a-plan.md) for:
 
-- schema and coverage
+- plans, schemas, CI coverage
 
 ## Diagnostic integrations
 
@@ -106,51 +106,51 @@ Check consent on final data. Context can arrive late.
 
 See [d-access.md](./references/d-access.md) for:
 
-- reading incidents
+- incident access
 
 See [d-ai.md](./references/d-ai.md) for:
 
-- model and agent spans
+- model/agent spans, prompts
 
 See [d-capture.md](./references/d-capture.md) for:
 
-- reports, scopes, filters, grouping and flush
+- reports, scopes, filters, grouping, flush
 
 See [d-consent.md](./references/d-consent.md) for:
 
-- opt-in, startup, withdrawal and policies
+- opt-in, startup, withdrawal, policies
 
 See [d-jobs.md](./references/d-jobs.md) for:
 
-- scheduled work
+- scheduled jobs
 
 See [d-data.md](./references/d-data.md) for:
 
-- collection, content and scrubbing
+- collection, content, scrubbing
 
 See [d-delivery.md](./references/d-delivery.md) for:
 
-- missing data, queues and names
+- missing data, queues, names
 
 See [d-updates.md](./references/d-updates.md) for:
 
-- mobile updates and routes
+- mobile updates, routes
 
 See [d-flags.md](./references/d-flags.md) for:
 
-- feature evaluations
+- flag evaluations and changes
 
 See [d-build.md](./references/d-build.md) for:
 
-- deployment identity
+- DSN, environment, build IDs
 
 See [d-logs.md](./references/d-logs.md) for:
 
-- logs, metrics and bridges
+- logs, metrics, bridges
 
 See [d-server.md](./references/d-server.md) for:
 
-- multi-runtime web requests
+- web servers, runtimes
 
 See [d-profile.md](./references/d-profile.md) for:
 
@@ -162,11 +162,11 @@ See [d-mobile.md](./references/d-mobile.md) for:
 
 See [d-ui.md](./references/d-ui.md) for:
 
-- browser startup and rendering
+- browser startup, UI, routes
 
 See [d-gates.md](./references/d-gates.md) for:
 
-- adapters, hooks and tests
+- adapters, hooks, tests
 
 See [d-replay.md](./references/d-replay.md) for:
 
@@ -174,11 +174,11 @@ See [d-replay.md](./references/d-replay.md) for:
 
 See [d-frames.md](./references/d-frames.md) for:
 
-- unreadable stacks
+- stack mapping
 
 See [d-traces.md](./references/d-traces.md) for:
 
-- sampling, headers and spans
+- sampling, headers, spans
 
 See [d-feedback.md](./references/d-feedback.md) for:
 
