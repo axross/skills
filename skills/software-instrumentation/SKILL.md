@@ -6,7 +6,7 @@ user-invocable: false
 
 # Software Instrumentation
 
-Choose signals by question. One failure can need several. Derive steps as models outgrow recipes.
+One failure can call for several signals. Derive steps as models outgrow recipes.
 
 Agree on collection first. Releases, features and hooks grant no permission. Denied or unreadable opt-in bars remote capture, enqueue and send. Keep recovery independent.
 
@@ -186,4 +186,4 @@ See [d-feedback.md](./references/d-feedback.md) for:
 
 See [d-verify.md](./references/d-verify.md) for:
 
-- diagnostic edits
+- diagnostic changes or tests
