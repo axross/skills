@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: Writing, editing, reviewing and maintaining software team docs, from wordy prose to stale links and missing answers. PRDs own plans, spec structure, requirement wording and acceptance criteria. Skill authoring governs skill text, reporting owns chat and UI design owns interface accessibility. Excludes blogs, talks, newsletters, other personal or published writing, marketing, fiction, non-software papers and non-software product guides. Covers Open Knowledge Format (OKF) migration.
+description: Drafting, structuring, editing or reviewing software team docs and maintaining collections. Use for wordy prose, passive voice, a first operations guide, stale links, missing answers, bookmarks, evidence, exports and Open Knowledge Format (OKF) migration. PRDs own spec structure and requirements. Excludes blogs, talks, newsletters, other personal or published writing, marketing, fiction, non-software papers and non-software product guides.
 user-invocable: true
 ---
 
@@ -23,7 +23,7 @@ collection work for prose alone.
 
 See [audience-and-document-types.md](./references/audience-and-document-types.md) for:
 
-- audience and access, scope gaps, prerequisites, document types and mixed forms
+- audience, prior knowledge and access, scope gaps, prerequisites, self-containment, document types and mixed forms
 
 See [structure-and-flow.md](./references/structure-and-flow.md) for:
 
