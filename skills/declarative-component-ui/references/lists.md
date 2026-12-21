@@ -4,7 +4,7 @@ Window data-driven collections only when bounded rendering justifies the extra m
 
 ## Web threshold
 
-Never virtualize design-fixed menus or settings. For data-driven lists render directly until they can exceed 100 rows overall without pagination or per page with pagination. Then ask the human before introducing virtualization. Give expected count, cost of leaving it and proposed library since dependencies and navigation behavior change. Prefer including per-row cost and paging or windowing the data first when supported since fewer records save more work.
+Never virtualize any web list whose length the design fixes, even above 100 items, because its size is bounded. For data-driven lists render directly until they can exceed 100 rows overall without pagination or per page with pagination. Then ask the human before introducing virtualization. Give expected count, cost of leaving it and proposed library since dependencies and navigation behavior change. Prefer including per-row cost and paging or windowing the data first when supported since fewer records save more work.
 
 Until the human decides, leave virtualization unintroduced. At exactly 100 rendered items the threshold has not been crossed.
 
