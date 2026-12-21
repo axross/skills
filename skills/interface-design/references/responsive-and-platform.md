@@ -12,7 +12,7 @@ True device scale is what removes the biggest lie of desktop-drawn mobile screen
 
 Place the primary action in the thumb's natural reach zone. About half of people operate their phones one-handed, and most of those with the right thumb, which makes the bottom-center of the screen the comfortable "green" reach zone, the mid-screen sides a "yellow" stretch, and the top corners a "red" zone that usually demands a grip change or a second hand ([the thumb zone](https://www.smashingmagazine.com/2016/09/the-thumb-zone-designing-for-mobile-users/), [mobile UX](https://www.nngroup.com/articles/mobile-ux-study-guide/)). Primary navigation and the main call-to-action belong low and central — this is the ergonomic case for bottom tab bars over top ones — while destructive or rarely-used controls can live in the harder-to-hit top corners on purpose. On modern large-screen phones the reachable arc shrinks relative to the display, so the higher a control sits, the more you are taxing the user.
 
-Check targets on paper first. Icons can hide undersized hit areas. Where the project supplies touch-target practices, use their platform goals and separate accessibility assessment without inventing wireframe thresholds. Otherwise reserve generous receiving regions and annotate their size and separation in the target platform's units. Flag platform sizing and accessibility assessment for verification rather than claiming a universal floor or conformance.
+Check targets on paper first. Icons can hide undersized hit areas. Apply any available touch-target guidance, including project or companion practices. Use its platform goals and assess accessibility separately. For production sizing use Interaction, States & Feedback. Bundling that topic alone does not require a sketch-only reader to open it. Without guidance, flag both checks for verification. Never invent a universal floor or claim conformance.
 
 **Good Example:**
 
@@ -26,7 +26,7 @@ Check targets on paper first. Icons can hide undersized hit areas. Where the pro
 
 - MUST sketch each mobile screen inside a 1:1 real-device frame and start from the smallest target viewport, widening the same regions up to tablet and desktop rather than shrinking a desktop composition down.
 - MUST place primary navigation and the main call-to-action in the bottom-center green reach zone, and reserve the top corners for destructive or rarely-used controls.
-- MUST annotate receiving hit areas and adjacent spacing in the target platform's units, not the visible buttons alone; apply project touch-target practices when available, otherwise reserve generous regions and mark platform sizing and accessibility assessment for verification.
+- MUST annotate receiving hit areas and adjacent spacing in platform units, not just visible buttons. Apply any available touch-target practices. Otherwise reserve generous regions and flag platform sizing and accessibility for verification.
 - MUST count the rows, header, and one primary action that fit above the fold on the device frame before committing the layout, keeping every element a grey box or draft label with no brand color or final type.
 
 ## Set breakpoints from content, and adapt navigation per platform
