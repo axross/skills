@@ -6,7 +6,7 @@ user-invocable: false
 
 # Declarative Component UI
 
-Trace component inputs to visible output. Derive steps locally because frameworks change. To avoid migrations, project conventions (including lint and format) override component, web route and fetched view defaults.
+Trace component inputs to visible output. Derive steps as models improve and recipes age. To avoid migrations, project conventions (including lint and format) override component, web route and fetched view defaults.
 
 ## Components
 
@@ -14,7 +14,7 @@ Follow the design for semantics, keyboard behavior, feedback and copy. Consume p
 
 See [parts.md](./references/parts.md) when:
 
-- grouping children, promoting primitives or building compounds or accessible icons
+- placing components, grouping children, promoting primitives or building compounds or accessible icons
 
 See [inputs.md](./references/inputs.md) when:
 
@@ -58,7 +58,7 @@ See [roots.md](./references/roots.md) when:
 
 See [tokens.md](./references/tokens.md) when:
 
-- implementing themes, fonts, language, shadows, geometry exceptions, motion or icons
+- applying themes, tokens, spacing, fonts, language, shadows, geometry exceptions, motion or icons
 
 See [color.md](./references/color.md) when:
 

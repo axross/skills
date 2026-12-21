@@ -4,7 +4,7 @@ Choose the shortest lifetime and narrowest subscription that reflect who needs a
 
 ## Placement
 
-Take the first fit for client state. Start in the smallest component serving itself and its children. Lift only for a real sibling need. For rare changes shared within a subtree, provide context at its root. For app-wide sharing use the existing store library with feature ownership, otherwise app-root context. Never add a parallel store or introduce a library where local state and context suffice as the default. Keep server copies in the server-state layer. Never store derivable values because copies drift.
+Take the first fit for client state. Start in the smallest component serving itself and its children. Lift only for a real sibling need. For rare changes shared within a subtree, provide context at its root. For app-wide sharing use the existing store library with feature ownership, otherwise app-root context. Never add a parallel store or introduce a state library where the project has none. Keep server copies in the server-state layer. Never store derivable values because copies drift.
 
 ## Local state
 
