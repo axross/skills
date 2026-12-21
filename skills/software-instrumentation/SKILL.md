@@ -70,7 +70,7 @@ See [a-flags.md](./references/a-flags.md) for:
 
 See [a-identity.md](./references/a-identity.md) for:
 
-- sign-in, logout and session counts
+- sign-in, logout, device resets, sessions
 
 See [a-start.md](./references/a-start.md) for:
 
