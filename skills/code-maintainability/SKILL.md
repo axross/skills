@@ -18,26 +18,26 @@ See [naming-and-organization.md](./references/naming-and-organization.md) for:
 
 See [abstraction-boundaries.md](./references/abstraction-boundaries.md) for:
 
-- vague or compound names, cohesion, imports, server/client splits and domain pipelines. Coupling spreads edits.
+- vague objects, multi-job names, cohesion, cross-tier imports, server/client splits and domain pipelines. Coupling spreads edits.
 
 ## Clarity
 
 See [complexity-and-readability.md](./references/complexity-and-readability.md) for:
 
-- flow, budgets, types, literals, suppressions, dead code, comments and declarations. Clarity saves rereading.
+- flow, budgets, types, literals, suppressions, dead code, comments and owed docs. Clarity saves time.
 
 ## Scope
 
 See [scope-discipline.md](./references/scope-discipline.md) for:
 
-- repetition, abstractions, options, generics, clever code, server components, diff scope and size. Excess hides bugs.
+- repetition, abstractions, unused options, generics, clever code, server UI duties, diff scope and size. Excess hides bugs.
 
-## What reaches the caller?
+## Caller outcomes
 
 Success can mask failure. Trace actual command, interpreter, options, context and target kinds per runner and platform policy. Trace changed inputs to child arguments. Preserve required statuses, streams, files and state.
 
-Trace error settings. Check that errors meant for `catch` terminate. Launch failure has no child status. Capture needed codes immediately, before logs or cleanup. Return or exit as invoked with the caller's failure precedence. Check stages separately for hidden codes if streaming permits. SHOULD force early failure with final success to check parent status, then check successful output delivery.
+Trace error settings. Check that errors meant for `catch` terminate. Failed launch has no child exit code. Capture needed codes immediately, before logs or cleanup. Return or exit as invoked with the caller's failure precedence. Check stages separately for hidden codes if streaming permits. SHOULD force early failure with final success to check parent status, then check successful output delivery.
 
-Trace resources from acquisition to release on success, error and supported interruption. Check signal cleanup and resumption, exit or propagation. SHOULD inspect leftovers after success, post-acquisition error and relied-on interruptions.
+Track resources from acquisition to release on success, error and supported interruption. Check signal cleanup and resumption, exit or propagation. SHOULD inspect leftovers after success, post-acquisition error and relied-on interruptions.
 
-Use documented checks and linter versions. Follow project verification guidance, else test defect and preservation cases. Use the supported launcher from the parent. Before acceptance check arguments if launched and caller results including codes after logs and cleanup on success, failure and launch error. Compare to expectations. List untested paths. SHOULD consult security at trust boundaries and maintainability on names or shared structure. Absent either, apply policy and record open decisions with evidence.
+Use documented checks and linter versions. Follow project verification guidance, else test defect and preservation cases. Run from the parent via supported launcher. Before acceptance check arguments if launched and caller results including codes after logs and cleanup on success, failure and launch error. Compare to expectations. List untested paths. SHOULD consult security at trust boundaries and maintainability on names or shared structure. Absent either, apply policy and record open decisions with evidence.
