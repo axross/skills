@@ -20,8 +20,9 @@ change the submitted value. Attach every cross-field error to the field to corre
 must signal an issue and produce no accepted value.
 
 Revalidate every submission against the server's own schema because clients
-can bypass forms. Derive distinct contracts when fields or optionality
-differ. Prefer deriving both from shared constraints.
+can bypass forms. When fields or optionality differ, derive one contract
+from the other or, preferably, both from one shared schema so changes
+reach both.
 
 ## Validating Configuration
 

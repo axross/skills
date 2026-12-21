@@ -12,6 +12,7 @@ survive derivation in the emitted JSON Schema.
 
 ## Required Keys
 
+Check the provider's documented schema subset and mode at design time.
 Where every key is required and unknown means null, use a required nullable
 wire field. Convert null to omission only after validation and only where
 the domain uses absence. On rejection check the provider's current schema
@@ -20,7 +21,11 @@ because conversion can lose constraints. Allow omission only
 where supported and meaningful.
 
 For all generated wire schemas, use the consumer's dialect and input shape
-for submissions. Prefer representable wire constraints. Inspect any loss
+for submissions. Inspect the value of [`additionalProperties`](https://json-schema.org/understanding-json-schema/reference/object#additionalproperties).
+`{}` permits any extra value while `false` rejects extras. Presence alone
+cannot distinguish them. Prefer representable wire constraints. When a
+project-specific representation exists, prefer it over an unconstrained
+value. Inspect any loss
 and verify it is acceptable before widening a constraint to allow anything.
 Prefer regenerating and comparing after schema changes to catch drift.
 

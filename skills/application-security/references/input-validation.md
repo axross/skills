@@ -10,7 +10,7 @@ Define accepted shapes and failure behavior at entry.
 - MUST check the runtime shape before coercion. For a scalar query parameter, handle missing and repeated values according to the [failure contract](#failed-parses) before passing a string downstream.
 - MUST route an identifier or filter into the data layer's typed/parameterized query interface — never a string-concatenated or template-built query.
 - MUST parse a data-layer record through its schema before returning it, so shape drift and non-public fields never reach a consumer.
-- MUST validate before node construction or fetch. Require HTTP(S) for incoming link and fetch URLs beyond `URL.canParse(href)`.
+- MUST validate before node construction or fetch. Require HTTP(S) for incoming web link and fetch URLs beyond `URL.canParse(href)`.
 - MUST restrict an upload to an allowlisted MIME type and size limit and rewrite its filename to a generated safe name (e.g., `${uuid}.${ext}`).
 
 ## Route Inputs (params, query params)
@@ -21,19 +21,21 @@ Callers choose the route and query values in a request. A static type assertion 
 - MUST flag Major if a boolean query param is coerced via a truthy check (`if (query.flag)`) instead of value comparison (`query.flag === "true"`). `?flag=false` is nonempty.
 - MUST flag Critical if a dynamic segment (e.g., an identifier path param) is passed into an equality filter without ensuring it is a string. An array value can bypass an equals filter.
 
-**Example:** This request handler requires exactly one `q` string. Its schema accepts only a one-string tuple, so the handler checks every occurrence.
+**Example:** Validate all occurrences of `q` as a one-string tuple. In a project using Valibot, [`strictTuple`](https://valibot.dev/api/strictTuple/) rejects extra items.
 
 ```jsx
 import { renderToStaticMarkup } from "react-dom/server";
-import { SearchTermOccurrences } from "./search-contract";
+import * as v from "valibot";
+
+const SearchTermOccurrences = v.strictTuple([v.string()]);
 
 function handleSearch(request) {
   const { searchParams } = new URL(request.url);
-  const result = SearchTermOccurrences.safeParse(searchParams.getAll("q"));
+  const result = v.safeParse(SearchTermOccurrences, searchParams.getAll("q"));
   if (!result.success) {
     return new Response("Expected one search term.", { status: 400 });
   }
-  const [term] = result.data;
+  const [term] = result.output;
   return new Response(renderToStaticMarkup(<p>{term}</p>), {
     headers: { "Content-Type": "text/html; charset=utf-8" },
   });

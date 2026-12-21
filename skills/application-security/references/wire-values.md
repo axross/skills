@@ -14,7 +14,7 @@ Prefer tagged dispatch where available.
 
 Use a built-in format check where one exists. Choose strict UUIDs or
 more permissive GUID shapes from producer evidence. Prefer checking real data
-before tightening. Require HTTP(S) for links and fetches. Name repeated custom patterns.
+before tightening. Require HTTP(S) for web links and fetches. Name repeated custom patterns.
 Enforce a length bound before regex or costly checks, anchor patterns
 and avoid nested quantifiers.
 
@@ -33,9 +33,9 @@ to prevent inconsistent acceptance.
 Model the fields actually consumed. Arbitrary JSON gives no such guarantee.
 Prefer opaque storage for untouched data. Mark omission explicitly even
 for opaque fields. A key present with `undefined` differs from absence.
-Strip extras unless justified.
-Reject unexpected keys when useful for detecting drift. Document why the schema
-preserves extras and validate their shape. Never accept
+Strip extras by default. Reject surprises to detect drift.
+Before retaining extras, check the security impact. Keep only keys needed
+downstream, document why at the schema and validate their shape. Never accept
 unchecked extras on untrusted input or spread permissive output into writes.
 
 Parse a collection once as a whole. Check keys and values of maps. Distinguish exhaustive from partial key
@@ -52,7 +52,8 @@ completeness of one concept with optional fields on one object.
 
 Require exactly one match only where overlap violates the contract. Examine
 unexpected overlap for missing distinctions before loosening the check.
-Avoid combining conflicting transforms because their results may not merge.
+Prefer avoiding intersections when both schemas transform. Even without
+a known conflict, the merged result can be hard to predict.
 
 ## Custom Checks and Transformations
 
@@ -66,8 +67,8 @@ predicate.
 Audit all callers before composing async checks. Even nested async checks
 or conversions require async parsing everywhere, tests included.
 
-Preprocess when validation requires it. Limit transformations to reshaping
-data. Prefer total, deterministic conversions. On failure signal an issue
+Preprocess only as needed for validation. Validate before reshaping.
+Use transforms only to reshape data. Prefer total, deterministic conversions. On failure signal an issue
 without throwing or returning data. Never do I/O in transforms. Keep state
 and context in domain code, including permission, quota, uniqueness and
 post-validation lookups.

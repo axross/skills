@@ -17,7 +17,7 @@ or belongs to someone independently. Check permission against the caller,
 action and actual record. Resolve paths and enforce containment. Parameterize
 SQL and encode for each output context. Sanitize required HTML.
 
-Accept only HTTP(S) for incoming URLs to fetch or render as links.
+Accept only HTTP(S) for incoming URLs to fetch or render as web links.
 Enforce protocol and hostname policy again at fetch time because even a
 well-formed URL may lead to a private service.
 

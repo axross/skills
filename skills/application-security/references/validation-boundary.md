@@ -3,8 +3,9 @@
 ## The One-Parse Boundary
 
 Locate the crossing before choosing a consumer. Treat incoming data as
-`unknown`, never `any` or an asserted shape. A type brand cannot survive
-serialization as evidence. Put the schema and parse in the boundary module.
+`unknown`, never `any` or an asserted shape. Never rely on a type brand
+for runtime proof. It has no runtime representation and cannot survive
+serialization. Put the schema and parse in the boundary module.
 Derive the checked contract from the schema so a second declaration cannot drift.
 
 JSON shape checks cannot decode text. Decode first and validate the result.

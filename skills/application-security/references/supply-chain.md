@@ -1,10 +1,10 @@
 # Supply Chain
 
-Review manifests and lockfiles for unjustified additions, excessive weight, transitive risk and arbitrary install-time execution.
+Admit only justified, maintained dependencies. Pin them and prevent unvetted install scripts from running. Review manifests and lockfiles for unjustified additions, excessive weight, transitive risk and arbitrary install-time execution.
 
 ## Build Securely
 
-Dependencies execute in builds and at runtime. Admit one only when standard or platform APIs cannot do the job.
+Dependencies execute in builds and at runtime. Require a justified need that standard or platform APIs cannot meet. Reject even the best candidate if maintenance has ended.
 
 - MUST prefer a standard-library or platform API over a new dependency, and weigh ≥ 2 alternatives before admitting one — choosing the most popular, best-maintained, and platform-agnostic option.
 - MUST move the manifest and lockfile together in one change and install from the lockfile (e.g., `npm ci`) so every build resolves the versions you tested.
