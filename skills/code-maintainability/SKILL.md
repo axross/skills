@@ -30,7 +30,7 @@ See [clarity.md](./references/clarity.md) for:
 
 See [scope.md](./references/scope.md) for:
 
-- Repetition, abstractions, unused options, single-type generics, clever code, unrelated server UI fetches, diff scope and size. Excess hides bugs.
+- Repetition, abstractions, unused options, single-type generics, clever code, server UI mixed fetches, writes, skeletons, diff scope and size. Excess hides bugs.
 
 ## Caller outcomes
 
@@ -40,4 +40,4 @@ Trace error settings. Ensure errors for `catch` terminate. Handle launch errors 
 
 Track resources from acquisition to release on success, error and supported interruption. Check signal cleanup and resumption, exit or propagation. SHOULD inspect leftovers after success, post-acquisition error and relied-on interruptions.
 
-Use documented checks and linter versions. Follow project verification, else test defect and preservation cases. Run from parent via supported launcher. Before acceptance verify child arguments (same for fixed inputs) and parent results including codes after logs and cleanup on success and failure. Verify launch errors. List untested paths. SHOULD consult security at trust boundaries and maintainability on names or shared structure. Absent either, apply policy and record open decisions with evidence.
+Use documented checks and linter versions. Follow project verification, else test defect and preservation cases. Use supported launcher from parent. Before acceptance verify launch errors, child args (same for fixed inputs) and parent results including codes after logs and cleanup on success and failure. List untested paths. SHOULD consult security at trust boundaries and maintainability on names or shared structure. Absent either, apply policy and record open decisions with evidence.
