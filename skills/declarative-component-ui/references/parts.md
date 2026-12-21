@@ -28,7 +28,7 @@ Keep a domain component with the feature owning its entity. Compose existing pri
 
 Recognize a tier only if contributor or convention guidance, agent instructions or a project skill states its location, domain-neutral admission criteria and named owner (person, team or role). A folder or import restriction alone cannot establish responsibility.
 
-Place every new or moved eligible standalone public control or primitive there, even for one caller or an otherwise exclusive child. Another feature starting to import an existing eligible component counts as a move. An edit alone requires no move. Private fragments stay private unless they qualify as exclusive children.
+Place every new or moved eligible control or primitive with its own file and export there, even for one caller or an otherwise exclusive child. Another feature starting to import an existing eligible component counts as a move. An edit alone requires no move. Keep unexported fragments in their caller private.
 
 Dependencies run from features to the tier via direct paths. Never import features or route-local code into it. Keep entity and policy wrappers in their feature to prevent policy leaking into unrelated uses. Apply promotion to components outside its admission criteria or without a declared tier. Place noncomponents such as helpers and formatters by usage, never by this rule.
 

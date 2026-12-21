@@ -18,11 +18,11 @@ See [parts.md](./references/parts.md) when:
 
 See [inputs.md](./references/inputs.md) when:
 
-- defining props, forwarding, events, outcomes, models, variants, web attributes or controlled values
+- props, forwarding, node handles, events, outcomes, models, variants, web attributes or controlled values
 
 See [merge.md](./references/merge.md) when:
 
-- choosing overrides versus variants or merging classes, native styles or touch guards
+- overrides versus variants or merging classes, native styles or touch guards
 
 See [logic.md](./references/logic.md) when:
 
@@ -30,7 +30,7 @@ See [logic.md](./references/logic.md) when:
 
 See [state.md](./references/state.md) when:
 
-- placing state, sessions, stores or language setup
+- state, context, sessions, stores or language setup
 
 See [memo.md](./references/memo.md) when:
 
@@ -38,7 +38,7 @@ See [memo.md](./references/memo.md) when:
 
 See [views.md](./references/views.md) when:
 
-- rendering loading, error, empty, loaded or retry UI, including skeletons
+- loading, error, empty, loaded or retry UI, including skeletons
 
 See [hooks.md](./references/hooks.md) when:
 
@@ -46,7 +46,7 @@ See [hooks.md](./references/hooks.md) when:
 
 See [lists.md](./references/lists.md) when:
 
-- building or nesting lists, including approval to virtualize over 100 web rows
+- lists, nesting or approval to virtualize over 100 web rows
 
 ## Styles
 
@@ -54,7 +54,7 @@ The parent allocates space and the component owns appearance so it can move betw
 
 See [roots.md](./references/roots.md) when:
 
-- placing roots, sharing styles, applying caller overrides or resolving animation and hidden touch conflicts
+- root placement, child sizing, shared styles, caller overrides, animation conflicts or hidden touch guards
 
 See [tokens.md](./references/tokens.md) when:
 
@@ -74,7 +74,7 @@ See [adapt.md](./references/adapt.md) when:
 
 See [support.md](./references/support.md) when:
 
-- introducing browser features, guarding them or assessing fallbacks
+- browser feature adoption, guards or fallbacks
 
 See [order.md](./references/order.md) when:
 
@@ -90,7 +90,7 @@ See [web.md](./references/web.md) when:
 
 See [native.md](./references/native.md) when:
 
-- native style forks, themes, insets, variants, measurements, overrides or navigation
+- native styling, platform forks, themes, insets, variants, measurements, overrides or navigation
 
 ## Verify rendering
 
@@ -162,7 +162,7 @@ See [prefetch.md](./references/prefetch.md) when:
 
 See [runtime.md](./references/runtime.md) when:
 
-- rendering private or changing inputs
+- render configuration, environment, private or changing inputs
 
 See [model.md](./references/model.md) when:
 
@@ -198,7 +198,7 @@ See [title.md](./references/title.md) when:
 
 See [scripts.md](./references/scripts.md) when:
 
-- adding scripts or layout observers
+- scripts, layout observers or failure reporting
 
 See [media.md](./references/media.md) when:
 
