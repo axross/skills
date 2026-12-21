@@ -12,7 +12,7 @@ Prefer one existing logger transport for both to avoid scattered decisions.
 
 ## Messages
 
-Use a template helper for permitted interpolations to preserve grouping and searchable values. For example, allow `Retry {outcome}` with `scheduled` or `exhausted` only under a grant for both. Otherwise emit `Retry decision recorded` without the outcome attribute if the decision itself is permitted.
+Use a template helper for permitted interpolations to preserve grouping and searchable values. For example, allow `Retry {outcome}.` with `scheduled` or `exhausted` only under a grant for both. Otherwise emit `Retry decision recorded.` without the outcome attribute if the decision itself is permitted.
 
 Apply content restrictions to text and attributes because both leave the application.
 

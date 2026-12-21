@@ -55,7 +55,8 @@ A typo in an event name can create a second, uncharted event. Map names to paylo
 
 ```typescript
 interface Events {
-  "checkout completed": { payment_method: PaymentMethod; item_count: number };
+  "checkout completed": { order_id: string; item_count: number };
+  "checkout failed": { reason: FailureReason };
   "post shared": { analytics_post_key: string; destination: ShareDestination };
   "splash screen hidden": Record<string, never>; // no payload — callers cannot invent one
 }

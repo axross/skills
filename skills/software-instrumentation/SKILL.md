@@ -50,7 +50,7 @@ See [a-web.md](./references/a-web.md) for:
 
 See [a-volume.md](./references/a-volume.md) for:
 
-- inflated counts or sampling
+- count bias and sampling
 
 See [a-repair.md](./references/a-repair.md) for:
 
@@ -94,7 +94,7 @@ See [a-server.md](./references/a-server.md) for:
 
 See [a-replay.md](./references/a-replay.md) for:
 
-- recording identity
+- replay IDs, gaps and triggers
 
 See [a-plan.md](./references/a-plan.md) for:
 
@@ -186,4 +186,4 @@ See [d-feedback.md](./references/d-feedback.md) for:
 
 See [d-verify.md](./references/d-verify.md) for:
 
-- diagnostic changes
+- diagnostic edits
