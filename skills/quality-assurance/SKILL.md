@@ -13,7 +13,7 @@ Artifacts and CI: follow project verification guidance else test risks. Honor ru
 Consult if available:
 
 - Security on CI trust crossings or artifact credential, base provenance or privilege changes
-- Maintainability on duplicate stages or job logic or unclear artifact origins
+- Maintainability on duplicate stages/job logic or names hiding artifact origin
 
 Compare repeated guards and consumers. Match sources, privileges, credentials, grants and resources per operation. Name unknowns.
 
