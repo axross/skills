@@ -20,7 +20,7 @@ In [2025](https://owasp.org/Top10/2025/), A01 Broken Access Control includes SSR
 
 [Validate requests and stored records](./references/input-validation.md) at runtime before use, caching or logging. Check handlers, server actions, data access, uploads, authored feeds, route and query inputs even for display. Recheck forms server-side because clients can bypass validation.
 
-Honor documented quiet defaults for optional selectors without reporting. Return typed failure for corrupt required state even if a fallback renders.
+Follow the failure contract. Stay quiet if and only if specified, including default-off probes. Return typed failure for corrupt required state even if a fallback renders.
 
 ## Validation contracts
 
@@ -40,7 +40,7 @@ Honor documented quiet defaults for optional selectors without reporting. Return
 
 ## SSRF and Outbound Fetch
 
-[Prefer allowlists](./references/ssrf-and-embeds.md) for user or CMS URLs. Validate resolved addresses against reserved ranges and cloud metadata before connecting and at every redirect because DNS can change. Require tight timeouts. Check new fetch callers, image hosts, embeds and metadata routes.
+[Prefer allowlists](./references/ssrf-and-embeds.md) for user or CMS URLs. Validate resolved addresses against reserved ranges and cloud metadata before connecting and at every redirect because DNS can change. Prefer tight timeouts. Check new fetch callers, image hosts, embeds and metadata routes.
 
 ## CSRF on Mutation Endpoints
 
