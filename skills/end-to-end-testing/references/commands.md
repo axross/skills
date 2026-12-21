@@ -72,7 +72,7 @@ npm run test:e2e -- --update-snapshots
 
 ## Targeting an Environment
 
-Default to a local server so an override cannot silently redirect tests. A base-URL variable can retarget external-server suites without edits.
+Default to a local server. An inherited base-URL variable can redirect external-server suites without test edits.
 
 **Guidelines:**
 
