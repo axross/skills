@@ -56,10 +56,10 @@ Avoid combining conflicting transforms because their results may not merge.
 
 ## Custom Checks and Transformations
 
-Prefer built-ins and pure checks for unchanged values. Checks can repeat,
-so keep them side-effect free. Signal failure without throwing. Attach input
-only when safe. Report independent errors together when needed, targeting
-the field to correct. Prefer specific codes. Skip dependent comparisons on
+Prefer built-ins. Checks can repeat, so keep them pure and side-effect free.
+Signal failure without throwing. Attach input only when safe. Target each
+cross-field error at the field to correct. Report independent errors together
+when needed. Prefer specific codes. Skip dependent comparisons on
 invalid inputs and abort wasted work. Never gate security checks on a skip
 predicate.
 
