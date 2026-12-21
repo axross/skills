@@ -1,12 +1,12 @@
 ---
 name: software-instrumentation
-description: Adding or checking telemetry (traces, missing product events, Amplitude, Sentry). Security limits disclosure. Vendors own SDKs/releases/admin, frameworks hooks, analysts KPIs/funnels/experiments. Structured logs use one root with module children, `error` only without a tracker. Metrics need low-cardinality labels and one gated nonblocking nonthrowing wrapper. One analytics SDK module types events, normalizes names/keys, gates init on consent and resets on logout. Propagate errors to root. Exclude secrets and PII from error context.
+description: Adding/checking telemetry (Amplitude, Sentry, lost events). Security limits disclosure. Vendors own SDKs/releases/admin, frameworks hooks, analysts KPIs/funnels/stats. Cover all relevant questions. One log root, module children, error only without a tracker. Warn on actionable skips. Log Started/Completed. Metrics use low-cardinality labels, one gated nonblocking nonthrowing wrapper. One analytics SDK module types events, normalizes names/keys, gates init on consent, resets on logout. Errors reach root. No secrets/PII in error context.
 user-invocable: false
 ---
 
 # Software Instrumentation
 
-Adapt. Steps age.
+Steps age.
 
 Agree on scope. Releases, features, hooks grant nothing. Denied/unreadable opt-in bars remote capture, enqueue, send. Recover independently.
 
@@ -14,7 +14,7 @@ Agree on scope. Releases, features, hooks grant nothing. Denied/unreadable opt-i
 
 See [logging.md](./references/logging.md) for:
 
-- setup, progress/skips, levels, context, no tracker
+- setup, progress/skips, levels, context objects, no tracker
 
 See [metrics.md](./references/metrics.md) for:
 
@@ -22,7 +22,7 @@ See [metrics.md](./references/metrics.md) for:
 
 See [error-handling.md](./references/error-handling.md) for:
 
-- catches, recovery, quiet optional defaults vs corrupt state, safe causes, messages, boundaries, owner, contain reporter failure, drop unsafe records, flag export loss
+- catches, recovery, quiet optional defaults vs corrupt state, safe causes/messages, boundaries, owner, contain reporter failure, drop unsafe records, flag export loss
 
 See [error-tracking.md](./references/error-tracking.md) for:
 
@@ -30,7 +30,7 @@ See [error-tracking.md](./references/error-tracking.md) for:
 
 See [product-event-tracking.md](./references/product-event-tracking.md) for:
 
-- actions/outcomes, wrappers, schemas, names, fields, placement, consent, identity, sessions, tests, migration
+- actions/outcomes, wrappers, schemas, names/fields, placement, consent, identity, sessions, tests, migration
 
 ## Analytics
 
