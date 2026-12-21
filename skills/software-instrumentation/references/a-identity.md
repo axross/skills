@@ -7,8 +7,8 @@ anonymous activity and several devices through an authenticated account.
 Never set the user ID for an anonymous visitor, even to a generated UUID,
 device ID or session token. A false merge may be irreversible. Use only
 the backend’s immutable non-PII analytics ID at authentication. Never send internal record IDs. Leave association off without an approved ID.
-Prefer automatic device identity. Never override it except for a documented
-migration. Ensure both IDs meet ingestion requirements to avoid rejection.
+Prefer automatic device identity. Override it only when migrating from
+another SDK with a recorded reason. Ensure both IDs meet ingestion requirements to avoid rejection.
 
 ## Account transitions
 

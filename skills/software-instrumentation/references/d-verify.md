@@ -26,7 +26,7 @@ Check final bytes on every relevant path. A wrapper, sanitizer, network block or
 
 Run in order per example. Keep local times, IDs and queue contents to distinguish repeats without adding fields. Recheck ordinary request headers in each state.
 
-Cold start unknown then denied. Try both allowed and forbidden script and native failures, navigation and ordinary requests. Require zero starts, capture attempts, saved reports, sends and trace headers.
+Cold start with unknown consent. Repeat the full check with persisted denial on a second cold start. On each launch try both allowed and forbidden script and native failures, navigation and ordinary requests. Require zero starts, capture attempts, saved reports, sends and trace headers.
 
 Grant live then cold start granted. Repeat triggers. Expect only selected handlers and new permitted items, strict script-only even in release, broader native only after validating consent or receiving authorized startup from script.
 
