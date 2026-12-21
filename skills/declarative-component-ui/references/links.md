@@ -20,4 +20,4 @@ Never let a link clone a styled element directly. It can steal the style referen
 
 Declare the app scheme and complete platform association separately for verified links. Registration alone cannot prove ownership. Handle both cold and running arrivals and validate every value before use on both paths. Prefer translating an unrecognized callback at the routing boundary before matching, keeping screens independent of senders.
 
-Opening a link must never perform an action such as deletion, payment, sign-out or changing settings. Anyone can publish a URL. Show what will happen and require confirmation. Prefer testing a nested link from cold launch to expose missing anchors or inputs.
+Opening a link must never perform an action such as deletion, payment, sign-out or changing settings. Anyone can publish a URL. Show what will happen and require confirmation. Prefer testing a deep link from cold launch to expose missing anchors or inputs.

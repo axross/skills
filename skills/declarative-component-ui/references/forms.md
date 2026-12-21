@@ -1,8 +1,8 @@
-# Form outcomes
+# UI writes
 
 ## Submission
 
-Where direct server actions exist, prefer them for app forms and invoke them directly to preserve integration. Prefer native submission without scripts when pending and error feedback are unnecessary. Prefer integrated action state for pending, error or optimistic views so they follow the submission.
+Where direct server actions exist, prefer them for app UI writes and invoke them directly to preserve integration. Prefer native submission without scripts when pending and error feedback are unnecessary. Prefer integrated action state for pending, error or optimistic views so they follow the submission.
 
 ## Results
 

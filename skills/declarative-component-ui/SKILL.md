@@ -232,7 +232,7 @@ See [failure.md](./references/failure.md) when:
 
 See [forms.md](./references/forms.md) when:
 
-- submitting forms or showing write status
+- form or other UI writes and their status
 
 See [reuse.md](./references/reuse.md) when:
 
