@@ -12,4 +12,4 @@ Provide stable test hooks for every end-to-end target including every pending fa
 
 For rendering, bundling, environment or caching changes run end-to-end checks against a local production build before merge since development can hide differences. Prefer preview verification for invalidation. Wait for readiness signals and stub live external services at the network boundary for predictable results.
 
-Direct unit rendering of request-dependent asynchronous components, missing or shared fallback hooks and development-only verification of caching or prerendering are Major.
+Direct unit rendering of request-dependent asynchronous components, missing or shared fallback hooks and development-only verification of caching, prerendering or inlining environment values into UI output are Major.
