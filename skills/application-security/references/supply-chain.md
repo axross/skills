@@ -50,7 +50,7 @@ For each new direct dependency, reviewers SHOULD verify these signals and reques
 - Recent activity (commits within the last 12 months, ideally)
 - Reasonable adoption (loosely: a download/usage count appropriate for the dependency's niche)
 - Active issue tracker, no recent unaddressed CVEs
-- Type definitions either built-in or available as a companion types package (for a typed Markdown (with occasional JavaScript for scripting) project)
+- Type definitions either built-in or available as a companion types package (for a typed project)
 - Permissive license (MIT / ISC / Apache-2.0). Flag a Critical on copyleft licenses (GPL, AGPL) when the project's license posture is incompatible with them
 
 - MUST verify direct-dependency quality signals before approving a new dependency, or request the author provide them.
