@@ -6,7 +6,11 @@ Keep screens with their domains. Never import another domain’s internals behin
 
 ## Shared controls
 
-Keep reusable primitives free of domain vocabulary and app configuration. Separate them from app-wide infrastructure to preserve portability.
+Separate reusable primitives from app infrastructure. Keep domain vocabulary and app configuration out of primitives to preserve portability. Prefer starting in the consuming domain. Never share in anticipation of reuse. Wait for a second importing domain even for helpers, hooks and formatters.
+
+A design system overrides that wait for UI alone. Require contributor or convention documentation, agent instructions or a project skill naming its location, domain-neutral admission criteria and owner (person, team or role). A folder or lint rule alone leaves ownership unclear.
+
+Place new or moved eligible controls and primitives with their own file and export there even for one consumer. Exclude private fragments. Keep entity and policy wrappers in their domain. Never import domain or route-local code into the tier because that couples all consumers to one feature.
 
 ## Platform variants
 

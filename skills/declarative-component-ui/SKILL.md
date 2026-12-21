@@ -14,7 +14,7 @@ Follow the design for semantics, keyboard behavior, feedback and copy. Use parse
 
 See [parts.md](./references/parts.md) when:
 
-- placing components, grouping children, promoting primitives or building compounds or accessible icons
+- component placement unless already covered, child groups, promotion, compounds or accessible icons
 
 See [inputs.md](./references/inputs.md) when:
 
@@ -182,7 +182,7 @@ See [layouts.md](./references/layouts.md) when:
 
 See [history.md](./references/history.md) when:
 
-- linking, showing pending feedback, prefetching, refreshing or using history or overlays
+- links, pending feedback, prefetch, refresh, search parameter reads, history or overlays
 
 See [access.md](./references/access.md) when:
 

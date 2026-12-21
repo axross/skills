@@ -4,7 +4,7 @@ Ask which component could own the rule. Keep it there whenever possible to avoid
 
 ## Global scope
 
-Allow only neutral box resets including project-wide shape defaults, document settings such as scroll padding and root background, browser chrome such as selection and scrollbars, inherited typography defaults and root containment for document tiers. Never style individual routes or components globally or impose element opinions beyond neutral resets. Prefer separate token definitions to allow independent review.
+Allow only neutral box resets including project-wide shape defaults, document settings such as scroll padding and root background, browser chrome such as selection and scrollbars, inherited typography defaults and root containment for document tiers. Never style individual routes or components globally or impose element opinions beyond neutral resets. Prefer a separate token file to allow independent review.
 
 ## Specificity
 
@@ -14,7 +14,7 @@ Wrap every global selector in `:where()` to enforce that limit.
 
 ## Layer order
 
-Declare precedence once separately before populating any layer. Put every rule into its assigned layer since unlayered styles outrank layered ones. Prefer a short sequence such as tokens, base and components to make precedence apparent.
+Declare layer order once in its own file and import it before anything populates a layer. Put every rule into its assigned layer since unlayered styles outrank layered ones. Prefer a short sequence such as tokens, base and components to make precedence apparent.
 
 ## Color scheme
 
