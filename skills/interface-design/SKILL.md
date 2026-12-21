@@ -6,8 +6,8 @@ user-invocable: false
 
 # Interface Design
 
-Design around what users need to notice and do next.
-Follow matching routes. Derive steps because recipes age as models improve. Keywords follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
+Design for what users must notice and do next.
+Read matching sections (L = line). Derive steps as recipes age with better models. RFC 2119 applies.
 
 ## Explore structure
 
@@ -31,7 +31,7 @@ See [screen-artifacts.md](./references/screen-artifacts.md) for:
 
 See [flow-and-annotation.md](./references/flow-and-annotation.md) for:
 
-- success and edge paths, changed regions, shared marks and numbered perimeter notes in a reserved color for hidden behavior, including narrowing
+- success and edge paths, changed regions and shared marks. Annotate unseen behavior, including narrowing, with numbered perimeter notes in a reserved color
 
 See [responsive-and-platform.md](./references/responsive-and-platform.md) for:
 
@@ -50,7 +50,7 @@ See [process-and-collaboration.md](./references/process-and-collaboration.md) fo
 Use project semantic tokens for color, type, spacing, radii, motion and states
 so themes can change together. Add missing roles in the design system
 except approved local spacing geometry and drawn icon dimensions. Icon fill
-still needs semantic color. Check all six topics for a whole surface, including absent
+still needs semantic color. In whole-surface reviews check all six topics, including absent
 treatments. Omissions can hide barriers.
 
 See [tokens-and-theming.md](./references/tokens-and-theming.md) for:
@@ -59,7 +59,7 @@ See [tokens-and-theming.md](./references/tokens-and-theming.md) for:
 
 See [layout-and-spacing.md](./references/layout-and-spacing.md) for:
 
-- hierarchy, squint test, proximity, whitespace, grid, columns, safe areas, 320 CSS px reflow and off-scale geometry vs type or icon art
+- hierarchy, squint test, proximity, whitespace, grid, columns, safe areas, 320 CSS px reflow L116 and off-scale geometry vs type or icon art
 
 See [typography.md](./references/typography.md) for:
 
@@ -67,12 +67,12 @@ See [typography.md](./references/typography.md) for:
 
 See [color-and-contrast.md](./references/color-and-contrast.md) for:
 
-- text and required cues per theme including focus, disabled controls and explanations, effective colors under layers or opacity and color-only distinctions
+- contrast L7 for text and required cues per theme including focus, disabled controls and explanations, effective colors L33 under layers or opacity and color-only distinctions
 
 See [interaction-states-and-feedback.md](./references/interaction-states-and-feedback.md) for:
 
-- control states, even absent ones, overlaps and exits, disabling and explanation, targets, dense grids, affordances, field errors, failed submissions, messages and timing
+- control states L94 even if missing, overlaps and exits L115, disabling and reasons L154, targets, dense grids, affordances, field errors, failed submissions L172, messages and timing
 
 See [accessibility-and-cognitive-load.md](./references/accessibility-and-cognitive-load.md) for:
 
-- deciding whether to fill a primary action before choosing focal elements, keyboard focus visibility and order even while disabled, motion, native semantics, labels, chart equivalence beyond identification, cognitive load and usability under polish
+- whether to fill a primary action L137 before choosing focal elements, keyboard focus visibility and order L7 even while disabled, motion, native semantics, labels, chart equivalence L85 beyond identification, cognitive load and usability under polish
