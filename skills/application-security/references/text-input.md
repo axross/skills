@@ -15,7 +15,8 @@ true and false sets. Treat missing checkboxes as absent and default explicitly.
 ## Form Submission
 
 Use input shapes for fields and defaults, parsed output for submission.
-Attach every cross-field error to the field to correct. A failed conversion
+Prefer pure checks when no conversion is needed so validation cannot
+change the submitted value. Attach every cross-field error to the field to correct. A failed conversion
 must signal an issue and produce no accepted value.
 
 Revalidate every submission against the server's own schema because clients

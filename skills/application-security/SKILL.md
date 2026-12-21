@@ -31,19 +31,19 @@ See [input-validation.md](./references/input-validation.md) for:
 
 Define failure behavior from what the caller can recover from. Silence is safe only for a documented quiet fallback. Preserve a typed failure for corrupt required data even if a fallback renders. A diagnostic can itself disclose input, so limit it to bounded, approved labels and fixed codes per recipient.
 
-Within each reference, use only the sections for the current decision. The same input may need separate decisions about its representation, failure contract and permitted use.
+Choose by the contract you are changing. Each route covers its own checks. Skip overlapping guidance unless making a separate decision.
 
 See [validation-boundary.md](./references/validation-boundary.md) for:
 
-- locating a parse, combining validators, checking asynchronous calls and validation errors, mapping failures to callers and testing the boundary
+- locating a parse, combining validators, checking asynchronous calls and validation errors, mapping failures to callers and testing the boundary, including shared schema and fixture constraints, sensitive errors and result identity
 
 See [security-posture.md](./references/security-posture.md) for:
 
-- designing a schema against mass assignment, expensive or cyclic input, unsafe use after validation and leakage through failures or responses
+- designing a schema against mass assignment, expensive or cyclic input, unsafe use after validation and leakage through failures or responses, including the difference between decoding, validation and projection
 
 See [wire-values.md](./references/wire-values.md) for:
 
-- defining formats, collections, variants and custom checks, including when a value changes shape
+- defining formats, objects, collections, variants and custom checks, including asynchronous validation, transformations and performance
 
 See [defaults.md](./references/defaults.md) for:
 

@@ -5,7 +5,10 @@
 Derive variants from the base and define shared constraints once to
 prevent drift. Recheck variants when the base gains fields and revisit
 checks whose inputs a projection removes. Keep construction outside hot
-paths. Parse collections once as a whole to avoid repeated work.
+paths. Measure before optimizing. Remove redundant parses first and parse
+collections once as a whole. Account for every extra key a faster parser
+would admit. Never trade untrusted field filtering for speed.
+Prefer tagged dispatch where available.
 
 ## Formats
 
@@ -28,12 +31,14 @@ to prevent inconsistent acceptance.
 ## Objects and Collections
 
 Model the fields actually consumed. Arbitrary JSON gives no such guarantee.
-Prefer an opaque value for untouched data. Strip extras unless justified.
-Reject unexpected keys when useful for detecting drift. Document any
-preserved extras at the schema and validate their shape. Never accept
+Prefer opaque storage for untouched data. Mark omission explicitly even
+for opaque fields. A key present with `undefined` differs from absence.
+Strip extras unless justified.
+Reject unexpected keys when useful for detecting drift. Document why the schema
+preserves extras and validate their shape. Never accept
 unchecked extras on untrusted input or spread permissive output into writes.
 
-Check keys and values of maps. Distinguish exhaustive from partial key
+Parse a collection once as a whole. Check keys and values of maps. Distinguish exhaustive from partial key
 sets and prefer explicit fields for small known sets. Model fixed-length
 tuples explicitly. Bound array lengths, recursion depth and upload sizes.
 Reject possible cycles before parsing. Check MIME independently of extension.
@@ -51,15 +56,18 @@ Avoid combining conflicting transforms because their results may not merge.
 
 ## Custom Checks and Transformations
 
-Prefer built-ins and check unchanged values without conversion.
-Attach input only when safe. Checks can repeat, so keep them pure. Return failure without
-throwing. Report independent errors together when the caller needs them all,
-with cross-field issues attached to the correctable field. Prefer specific
-codes. Skip dependent comparisons on invalid inputs and stop before wasted
-work. Never make security checks conditional on a skip predicate.
+Prefer built-ins and pure checks for unchanged values. Checks can repeat,
+so keep them side-effect free. Signal failure without throwing. Attach input
+only when safe. Report independent errors together when needed, targeting
+the field to correct. Prefer specific codes. Skip dependent comparisons on
+invalid inputs and abort wasted work. Never gate security checks on a skip
+predicate.
 
-Preprocess only when needed before validation. Limit transformations to
-reshaping data. Prefer deterministic, total conversions. Signal issues and
-stop on failure without throwing or returning data. Never do I/O in
-a transform. Keep external state and context in domain code, which owns
-permission, quota and uniqueness. Perform lookups there after validation.
+Audit all callers before composing async checks. Even nested async checks
+or conversions require async parsing everywhere, tests included.
+
+Preprocess when validation requires it. Limit transformations to reshaping
+data. Prefer total, deterministic conversions. On failure signal an issue
+without throwing or returning data. Never do I/O in transforms. Keep state
+and context in domain code, including permission, quota, uniqueness and
+post-validation lookups.

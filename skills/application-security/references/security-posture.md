@@ -46,9 +46,12 @@ paths to a finite vocabulary or omit them.
 
 ## The Response Side
 
+Decode JSON text before checking shape. A shape check cannot decode it.
 Apply a response schema or sanitizer to any payload containing fields the
 recipient may not see. Allowlist outgoing fields. Prefer selecting from
-the domain schema so a newly added field stays private. Prefer validation for stable shapes. Document at a projection why it
+the domain schema so a newly added field stays private. Prefer validation for stable shapes.
+For legitimate differences in query depth, locale or drafts that would
+break a fixed schema, prefer an allowlisting projection. Document at a projection why it
 accepts every input and which guarantees it lacks. Projection alone never
 proves validity. On unexpected throws prefer explicit failure with a fixed
 classification for an authorized channel or the responsible caller.
