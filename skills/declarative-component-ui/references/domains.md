@@ -6,7 +6,7 @@ Keep route entries thin. Compose and configure domain components at the route an
 
 ## Shared controls
 
-Separate reusable primitives from app infrastructure. Keep domain vocabulary and app configuration out of primitives to preserve portability. Prefer starting in the consuming domain. Never share in anticipation of reuse. Wait for a second importing domain even for helpers, hooks and formatters.
+Separate reusable primitives from app infrastructure. Keep domain vocabulary and app configuration out of primitives to preserve portability. Prefer starting in the consuming domain. Never share in anticipation of reuse. Keep helpers, hooks and formatters local until a second domain imports them. Promote a component only when a second feature needs exactly the same thing or a third needs it at all. Earlier sharing can bind other features to the first caller’s assumptions.
 
 A design system overrides that wait for UI alone. Require contributor or convention documentation, agent instructions or a project skill naming its location, domain-neutral admission criteria and owner (person, team or role). A folder or lint rule alone leaves ownership unclear.
 

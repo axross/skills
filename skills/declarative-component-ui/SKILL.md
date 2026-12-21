@@ -100,9 +100,9 @@ Check color changes in light and dark, interactive changes on coarse pointers fo
 
 ## Routes and rendering
 
-Routes set view lifetime. Persistent layouts may retain stale state. Recheck identity and freshness on navigation and after writes.
+Routes set view lifetime. Layouts can retain stale state. Recheck identity and freshness on navigation and after writes.
 
-Never let an endpoint collide with a page (Critical) or unchecked route inputs reach queries, paths or URLs (Critical). Render missing entries as such even after generation, since they may disappear. Never share personalized or authenticated output publicly (Critical).
+Never let an endpoint collide with a page (Critical) or unchecked route inputs reach queries, paths or URLs (Critical). Entries may vanish after generation. Show them as missing. Caches can expire. Render correctly on misses. Never share personalized or authenticated output publicly (Critical).
 
 ### Screen navigation
 
@@ -236,7 +236,7 @@ See [forms.md](./references/forms.md) when:
 
 See [reuse.md](./references/reuse.md) when:
 
-- choosing inputs, audience, lifetime or refresh after writes for cached output
+- output cache inputs, audience, lifetime or refresh after writes
 
 See [page-tests.md](./references/page-tests.md) when:
 
