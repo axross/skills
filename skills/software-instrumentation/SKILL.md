@@ -6,7 +6,7 @@ user-invocable: false
 
 # Software Instrumentation
 
-Follow each relevant cue. Recipes age.
+Follow all that apply. Recipes age.
 
 Agree on collection first. Releases, features, hooks grant nothing. Denied or unreadable opt-in bars remote capture, enqueue and send. Recover independently.
 
@@ -22,11 +22,11 @@ See [metrics.md](./references/metrics.md) for:
 
 See [error-handling.md](./references/error-handling.md) for:
 
-- catches, propagation, recovery, invalid optional vs required state, causes, messages, boundaries, reporting owner, reporter failure, export loss
+- catches, propagation, recovery, invalid optional vs required state, causes, messages, boundaries, reporter ownership/failure, export loss
 
 See [error-tracking.md](./references/error-tracking.md) for:
 
-- incidents, contracts, wrappers, destinations, breadcrumbs, sampling, cross-service/module timing (traces)
+- incidents, contracts, wrappers, destinations, breadcrumbs, sampling, service/module timing, traces
 
 See [product-event-tracking.md](./references/product-event-tracking.md) for:
 
@@ -34,7 +34,7 @@ See [product-event-tracking.md](./references/product-event-tracking.md) for:
 
 ## Analytics
 
-Count once across retries. Clicks show intent.
+Deduplicate retries. Clicks show intent.
 
 See [a-audit.md](./references/a-audit.md) for:
 
@@ -54,7 +54,7 @@ See [a-volume.md](./references/a-volume.md) for:
 
 See [a-repair.md](./references/a-repair.md) for:
 
-- historical repairs
+- history repairs
 
 See [a-verify.md](./references/a-verify.md) for:
 
@@ -62,7 +62,7 @@ See [a-verify.md](./references/a-verify.md) for:
 
 See [a-fields.md](./references/a-fields.md) for:
 
-- payloads, profiles, revenue, retries
+- payloads, profiles, groups, revenue, retries, batching, flush
 
 See [a-flags.md](./references/a-flags.md) for:
 
@@ -102,7 +102,7 @@ See [a-plan.md](./references/a-plan.md) for:
 
 ## Diagnostics
 
-Check final data against consent. Context may lag.
+Check consent on final data. Context can lag.
 
 See [d-access.md](./references/d-access.md) for:
 
@@ -162,7 +162,7 @@ See [d-mobile.md](./references/d-mobile.md) for:
 
 See [d-ui.md](./references/d-ui.md) for:
 
-- browser startup, UI, routes
+- web startup, UI, routes, workers, shared pages
 
 See [d-gates.md](./references/d-gates.md) for:
 
@@ -186,4 +186,4 @@ See [d-feedback.md](./references/d-feedback.md) for:
 
 See [d-verify.md](./references/d-verify.md) for:
 
-- diagnostic changes, tests
+- changes, tests
