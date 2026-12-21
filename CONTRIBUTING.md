@@ -68,7 +68,7 @@ keep a separate cue for each decision even when several decisions share one
 reference, so that none stops being discoverable. In `application-security`, for
 example, a mutation without an outbound fetch still needs the CSRF section of
 the fetch reference. Report the entry and body bytes of both forms against the
-limits in the PR. [`application-security` did
+limits in the pull request. [`application-security` did
 this](https://github.com/axross/skills/pull/1151#issuecomment-7904174614), and
 the maintainer [confirmed
 it](https://github.com/axross/skills/issues/1114#issuecomment-7904399847).
