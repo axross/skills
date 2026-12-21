@@ -100,8 +100,9 @@ node "$scripts_dir/check-docs.mjs" --validator "$validator" --source-root . \
 
 [Set up Node](#set-up-the-node-checks) in this shell. Run each applicable
 script with Node and an optional directory (default `./docs`). Exit 0
-reports success or a skip (no root `index.md`), 1 findings, 2 usage or
-read errors. Pre-OKF links get path checks only. Open affected fragments
+means PASS or “Nothing to check” (root `index.md` missing, not a file or
+stat failed), 1 findings, 2 usage or execution errors.
+Pre-OKF links get path checks only. Open affected fragments
 from callers to check headings and answers.
 
 At the checkout root run
