@@ -14,8 +14,8 @@ Never update a profile on every event. Limits can silently lose updates.
 
 ## Retry identity
 
-Derive a stable key from the fact, such as `order-completed:${orderId}`.
-Never generate a fresh random key per attempt. Verify the receiver's scope,
+Derive a stable key from the fact, such as `order-completed:${approvedAnalyticsOrderKey}`.
+Never expose internal IDs or generate a fresh random key per attempt. Verify the receiver's scope,
 including the project, device and time window. Never count on suppression
 beyond that window. For a user ID alone, verify deduplication in that project
 before retrying. A guarantee scoped to one device need not apply.

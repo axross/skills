@@ -6,7 +6,7 @@ A device ID lasts within its storage scope. A service can link earlier
 anonymous activity and several devices through an authenticated account.
 Never set the user ID for an anonymous visitor, even to a generated UUID,
 device ID or session token. A false merge may be irreversible. Use only
-the backend's authenticated identifier as soon as authentication completes.
+the backend’s immutable non-PII analytics ID at authentication. Never send internal record IDs. Leave association off without an approved ID.
 Prefer automatic device identity. Never override it except for a documented
 migration. Ensure both IDs meet ingestion requirements to avoid rejection.
 
@@ -33,5 +33,5 @@ and manual pairs because duplicates corrupt duration.
 
 ## Shared audiences
 
-Use the same canonical backend ID across platforms. Prefer linking at
+Use the same canonical backend-issued analytics ID across platforms. Prefer linking at
 authentication on each because unlinked devices can count as separate people.

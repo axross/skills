@@ -1,6 +1,6 @@
 ---
 name: software-instrumentation
-description: Adding or reviewing logs, metrics, traces, error handling, incident reports or product analytics. Decide what an application records and how to verify it, including portable Amplitude and Sentry concerns. Security owns disclosure limits. Consult installed vendor documentation for SDK options and release tooling, framework guidance for hook placement and product docs for administration. Covers log levels, label cardinality, error boundaries, breadcrumbs, consent, sampling, event naming, duplicates, identity, logout and sessions.
+description: Adding or reviewing logs, metrics, traces, errors or product events. Choose and verify telemetry across providers including Amplitude and Sentry. Security limits disclosure. Consult vendor docs for SDKs, releases and administration, framework docs for hooks and analysts for metric selection, funnel interpretation and experiment statistics. Covers log levels, label cardinality, error boundaries, breadcrumbs, consent, sampling, event naming, duplicates, identity, logout and sessions.
 user-invocable: false
 ---
 
@@ -82,7 +82,7 @@ See [a-consent.md](./references/a-consent.md) for:
 
 See [a-mobile.md](./references/a-mobile.md) for:
 
-- mobile restarts and screens
+- mobile sessions, restarts, screens
 
 See [a-wrapper.md](./references/a-wrapper.md) for:
 
@@ -130,7 +130,7 @@ See [d-data.md](./references/d-data.md) for:
 
 See [d-delivery.md](./references/d-delivery.md) for:
 
-- missing data, offline queues and names
+- missing data, queues and names
 
 See [d-updates.md](./references/d-updates.md) for:
 

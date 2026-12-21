@@ -56,7 +56,7 @@ Pass roots through unchanged to preserve rendering.
 
 Prefer also removing the destination as a backup.
 
-Assert the reporting decision for swallowed errors under active consent.
+Assert the reporting decision for swallowed errors with reporting enabled and disabled, including denied consent.
 
 Prefer asserting allowed representation including absence of raw error text for identifier-only grants.
 

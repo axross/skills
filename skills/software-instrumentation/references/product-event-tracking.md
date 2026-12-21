@@ -56,7 +56,7 @@ A typo in an event name can create a second, uncharted event. Map names to paylo
 ```typescript
 interface Events {
   "checkout completed": { payment_method: PaymentMethod; item_count: number };
-  "post shared": { post_id: string; destination: ShareDestination };
+  "post shared": { analytics_post_key: string; destination: ShareDestination };
   "splash screen hidden": Record<string, never>; // no payload — callers cannot invent one
 }
 ```
@@ -94,7 +94,7 @@ Charts, funnels, alerts and exports rely on exact event names. Case-sensitive to
 
 ## Properties
 
-Properties explain a count but can expose PII, create unbounded groups or disappear in serialization. Event properties describe one occurrence. User properties describe a person and apply to all their subsequent events.
+Use only approved analytics keys, never database IDs. Properties explain a count but can expose PII, create unbounded groups or disappear in serialization. Event properties describe one occurrence. User properties describe a person and apply to all their subsequent events.
 
 - MUST attach a value as an event property when it describes the occurrence, and as a user property when it describes the person and should apply to their later events.
 - MUST NOT expect user-property changes to affect past events. Updates apply forward only.
@@ -119,7 +119,7 @@ Even for success-only measurement, apply [error handling](./error-handling.md) a
 try {
   const order = await submitOrder(cart);
   trackEvent("checkout completed", {
-    order_id: order.id,
+    order_id: order.analyticsKey,
     item_count: cart.length,
   });
 } catch (error) {
@@ -145,7 +145,7 @@ Identifiers determine how many people appear in a funnel or retention report. A 
 
 - MUST identify the user at sign-in, sign-up, and session restore, and MUST NOT send an identifier before one genuinely exists.
 - MUST NOT send a placeholder identifier such as `null`, `none`, `anonymous`, `undefined`, or `0`.
-- MUST send an internal, immutable, non-PII identifier. Email and usernames can change and identify people.
+- MUST send an immutable, backend-issued non-PII analytics ID. Never expose internal IDs, email or usernames. Without an approved ID, leave association off.
 - MUST reset identity on logout and on account switch, or the next user's activity is attributed to the previous one.
 - SHOULD set the user properties an event depends on before emitting that event, since a later update does not reach it.
 - SHOULD let anonymous activity flow un-identified and rely on the tool's own merge at sign-in, rather than inventing a pseudonymous id the tool cannot reconcile.

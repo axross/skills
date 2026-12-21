@@ -13,7 +13,7 @@ outnumber all explicit events.
 
 ## Device churn
 
-Set the canonical user ID as soon as authentication allows. Unlinked devices
+Set the approved analytics ID at authentication. Never substitute a private record ID. Unlinked devices
 can count separately until then. Expect totals to fall after linking and
 never infer user loss from that drop. Never churn identity through launch
 resets or accidental loss of device storage.
