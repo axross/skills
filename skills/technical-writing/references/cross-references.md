@@ -23,8 +23,8 @@ from the directory of the file containing it, including in source metadata.
 Choose the citation while the source is open. Check how the project delivers
 the manual.
 
-- **Checkout only.** A runbook at `docs/release.md` can cite
-  `../README.md#release-approval`. Open that file and heading in the
+- **Checkout only.** In `docs/release.md`, link to the README’s release
+  approval heading by fixed, durable URL. Open the file and heading in the
   checkout at the runbook's revision.
 - **Published by copying the docs directory.** A link to a sibling source
   tree will leave that copy. Link to an accessible file at the verified
@@ -32,13 +32,13 @@ the manual.
   source path and revision where available, and link it from the exact claim
   it supports. Where no published source URL is available, a local checkout
   path alone gives the recipient nothing to inspect.
-- **Published by an exporter.** A branch-relative link can follow a workflow
-  alongside its runbook if the exporter rewrites it to the verified source
-  revision. Open the link in the actual export and check the file and section.
+- **Exporter.** Cite a workflow by URL pinned to the verified revision,
+  even if the exporter rewrites links. Open the link in the actual
+  export and check the file and section.
 
 **Guidelines:**
 
-- SHOULD use file-relative links for readers browsing local Markdown. Use the exact filename, percent-encode spaces and retain the fragment when the destination is a section.
+- SHOULD use file-relative links within a doc set for local Markdown readers. Use the exact filename, percent-encode spaces and keep section fragments.
 - MUST keep navigation between indexes, concepts and bundled assets usable offline. Embedded images and local OKF path fields resolve inside the bundle in both distributions.
-- SHOULD use branch-relative source links when the intended readers have the checkout or the exporter resolves those links. Keep a historical citation pinned to the revision it describes.
+- MUST NOT cite unfinished work. Outside the set or in standalone delivery, use fixed, durable URLs. Never use relative or branch-relative links there. Pin historical citations to the revision described.
 - MUST give an exported source outside the bundle a URL pinned to the source revision the manual cites, or include a permitted copy or attributed excerpt inside the bundle. Verify the cited passage from the delivered manual. Preserve immutable evidence and its approved assets byte-for-byte.

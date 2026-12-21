@@ -4,7 +4,7 @@ Apply these rules in two modes. **Author:** settle the reader and the document t
 
 ## Identify the Reader First
 
-Naming a concrete primary reader — their role, their seniority on the topic, and the question they arrived with — anchors every downstream choice about voice and depth. A document with no nameable primary reader is still a draft, not a document.
+A concrete primary reader anchors voice and depth. Identify their role, seniority on the topic and question. Without that reader the document is still a draft.
 
 **Examples:**
 
@@ -17,8 +17,8 @@ Naming a concrete primary reader — their role, their seniority on the topic, a
 - MUST name the primary reader before drafting — role (frontend engineer, SRE, product manager), seniority on the topic (first encounter vs. experienced), and the question they arrived with.
 - MUST NOT try to serve two readers with incompatible needs (e.g., a beginner tutorial and a reference appendix in the same body); split into two documents and link them.
 - SHOULD list the prior knowledge, tools, and access the reader is assumed to have — by name, not by adjective ("familiar with TypeScript generics and Zod schemas", not "comfortable with TypeScript").
-- MUST treat the document as self-contained — assume the reader has only the document, not the surrounding repository, working checkout, related drafts, or any other local file.
-- MUST NOT include references to local or in-progress artifacts (`see ../foo.md`, `the PoC PR`, `the local drafts`, `our internal wiki page`); external references SHOULD point only to durable, broadly accessible sources (merged commits in public repositories, published docs, canonical specs).
+- MUST make the document self-contained. Assume the reader has only that document. Use relative links only within a doc set, never in standalone delivery.
+- MUST NOT refer to unfinished work, even in the set (the PoC PR, local drafts). Never cite local artifacts outside the set (an internal wiki page, `../foo.md`). Use fixed, durable URLs for external links. Pin historical citations. External sources SHOULD be broadly accessible (public merged commits, published docs, canonical specs).
 - SHOULD anticipate the _next question_ a typical reader will ask after each section, and either answer it or link to where it is answered.
 - MUST keep iterating on the audience until the reader is concrete — a document with no nameable primary reader is a draft, not a document.
 

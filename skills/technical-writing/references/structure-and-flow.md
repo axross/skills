@@ -94,7 +94,7 @@ Introduce ideas just in time and order content from simple to complex so the rea
 
 ## Links and Addressability
 
-Links carry information and are read out of context by screen readers and TOC scanners, so their text must name the destination. Treat anchors as a stable, long-lived API and prefer canonical and relative targets so links survive content drift and directory moves.
+Screen readers and TOC scanners read links alone. Name the destination. Keep anchors stable. Never cite unfinished work. Use relative links only within a doc set, never in standalone delivery. Elsewhere use fixed, durable URLs. Pin historical citations.
 
 **Good Examples:**
 

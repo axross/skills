@@ -59,16 +59,16 @@ same file in a local [OKF v0.3 checkout](https://github.com/open-knowledge-forma
 
 With the [installed skill and validator prepared](#prepare-the-installed-skill),
 run the project gates from the containing checkout at the documentation revision.
-The following checks `docs/` and resolves links to neighboring source files
-within the repository.
+This checks `docs/`. `--source-root` resolves links to nearby repository files
+but cannot authorize relative links outside the doc set.
 
 ```bash
 node "$scripts_dir/check-docs.mjs" --validator "$validator" --source-root . docs
 ```
 
-For checkout-only documentation, record the checkout, revision and results.
-This completes the structural check for that distribution. When the project
-also distributes a manual, [check its output](#check-the-export-independently).
+For checkout-only docs, record checkout, revision and results.
+That completes structural checks. For a separate manual,
+[check its output](#check-the-export-independently).
 
 The exit status is **0** when the required checks pass, **1** for findings
 that require a fix, and **2** when a setup, invocation or execution problem
@@ -107,14 +107,14 @@ from callers to check headings and answers.
 
 At the checkout root run
 `node "$scripts_dir/check-references.mjs" --source-root . docs`.
-For a separate manual set `export_dir` to its delivered root outside
-the checkout and run `node "$scripts_dir/check-references.mjs" "$export_dir"`.
+Reject relative links beyond the set even if they resolve. For a separate manual,
+set `export_dir` to its delivered root outside the checkout and run `node "$scripts_dir/check-references.mjs" "$export_dir"`.
 
-| Command                | Question                                                                                                                                           |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `check-index.mjs`      | Can a reader reach every page from the root index? An OKF route may pass through nested indexes. The legacy layout lists pages directly.           |
-| `check-references.mjs` | Do local Markdown links, fragments and OKF path fields resolve? The local checker also checks rendered HTML links and images for export usability. |
-| `check-glossary.mjs`   | Does each legacy flat spec have a matching glossary heading? OKF type names do not imply a glossary pairing.                                       |
+| Command                | Question                                                                                                                         |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `check-index.mjs`      | Can readers reach every page from the root index? OKF routes may use nested indexes. Legacy layouts list pages directly.         |
+| `check-references.mjs` | Do local Markdown links, fragments and OKF path fields resolve? Also checks rendered HTML links and images for export usability. |
+| `check-glossary.mjs`   | Does each legacy flat spec have a matching glossary heading? OKF type names do not imply a glossary pairing.                     |
 
 ## Check the export independently
 

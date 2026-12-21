@@ -2,29 +2,29 @@
 
 ## Placing a project rule
 
-Where a violation appears helps identify the reader who needs the rule. A
-client receiving a missing field encounters a contract violation. A reviewer
-checking directory layout is applying a Convention, even if a linter enforces
-it. An operator diagnosing a queue backlog needs the Architecture to identify
+Where a violation appears helps identify who needs the rule. A client
+missing a field faces a contract violation. A directory layout reviewer applies
+a Convention even if a linter enforces it. An operator investigating
+a queue backlog needs the Architecture to identify
 the producer and consumer before consulting a recovery Procedure.
 
 **Guidelines:**
 
 - SHOULD place an observable guarantee in its Specification and a team's choice among conforming practices in its Convention.
-- MUST keep the constraint beside its reasoning and link to its existing owner when already documented. A project with architectural decision records MAY link the original record for provenance.
+- MUST keep each constraint beside its rationale and link to its owner if documented. Use fixed, durable URLs outside the set. Pin historical citations. You MAY link the original architectural decision record for provenance.
 
 ## Permission and execution
 
 In the [deployment Procedure](../assets/docs-example/operating/deployment.md),
-the release operator records the previous revision before migrating. A clean
-deploy still needs five minutes of worker claim-rate checks. If a destructive
-migration removed data, the operator hands the restore to on-call.
+the release operator records the prior revision before migrating. A clean
+deploy needs five minutes of worker claim-rate checks. If migration
+removes data, the operator hands restoration to on-call.
 
 **Guidelines:**
 
 - SHOULD give a Procedure its operator, prerequisites, ordered actions, success signal and recovery path. Walk each branch from the operator's entry using inputs they can obtain, then run the [checks for the project’s format and distribution](./validators.md).
 - SHOULD keep a task-specific permission with its steps. Extract a Policy when several entry points depend on a permission rule that changes independently.
-- MUST identify the adopted scope, exception authority and reopening conditions, and connect every affected entry point, including manual and emergency paths, to the actual authority.
+- MUST name adopted scope, exception authority and reopening conditions. Link all affected entries, even manual and emergency paths, to the actual authority. Use fixed, durable URLs outside the set.
 - SHOULD give operators separate procedures when their tasks have different prerequisites, success signals or recovery actions.
 - MUST state the local stop condition beside a consequential step. A successful recovery command establishes what ran. Permission to run it comes from the project's authority.
 - MUST NOT invent an approver or independent permission rule to populate a type.
