@@ -32,7 +32,7 @@ A reviewer can count the articles on the page. Three meet the upper bound and fo
 
 ## Coverage: Happy Path, Edge Cases, Non-Effects
 
-Many defects hide beyond the primary flow. Checking a limit and the first value past it can expose boundary errors. A happy path can still pass while a neighboring surface breaks, so give that surface its own criterion.
+Many defects hide beyond the primary flow. Boundary-value analysis checks a limit and the first value past it to expose boundary errors. A happy path can still pass while a neighboring surface breaks, so give that surface its own criterion.
 
 **Guidelines:**
 

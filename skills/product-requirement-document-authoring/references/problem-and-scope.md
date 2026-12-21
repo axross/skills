@@ -63,7 +63,7 @@ An assumption is a belief the plan depends on. Put it where the reader first enc
 
 ## Open Questions and Risks
 
-TBD is legitimate for non-blocking questions while drafting. End with a record that people and agents can recover later. Separate non-blocking unknowns from known hazards so readers can act on the mitigations.
+As in the RFC tradition’s “Unresolved questions”, non-blocking questions can remain TBD. End with a record that people and agents can recover later. Separate non-blocking unknowns from known hazards so readers can act on the mitigations.
 
 **Guidelines:**
 
