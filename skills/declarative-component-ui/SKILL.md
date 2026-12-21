@@ -14,7 +14,7 @@ Follow the design for semantics, keyboard behavior, feedback and copy. Use parse
 
 See [parts.md](./references/parts.md) when:
 
-- component placement unless already covered, child groups, promotion, compounds or accessible icons
+- component placement unless already covered, child groups, promotion, compounds, icons or glyphs
 
 See [inputs.md](./references/inputs.md) when:
 
