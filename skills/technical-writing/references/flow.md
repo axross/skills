@@ -94,7 +94,7 @@ Introduce ideas just in time and order content from simple to complex so the rea
 
 ## Links and Addressability
 
-Screen readers and TOC scanners read links alone. Name the destination. Keep anchors stable. Never cite unfinished work. Use relative links only within a doc set, never in standalone delivery. Elsewhere use fixed, durable URLs. Pin historical citations.
+Screen readers and TOC scanners read links alone. Name the destination. Keep anchors stable. Never cite unfinished work. Use relative links only within a doc set, never in a lone document. Elsewhere use fixed, durable URLs. Pin historical citations.
 
 **Good Examples:**
 

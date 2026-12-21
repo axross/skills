@@ -39,7 +39,7 @@ Inclusive phrasing avoids gendered and ableist language, and global-friendly phr
 
 ## Vocabulary Level — CEFR C1 Ceiling
 
-The [Common European Framework of Reference for Languages (CEFR)](https://www.coe.int/en/web/common-european-framework-reference-languages/level-descriptions) describes language proficiency from A1 through C2. For general English, this guide sets **C1 as the usual ceiling**. Prefer familiar words that the [primary reader](./audience-and-document-types.md) can understand on the first reading.
+The [Common European Framework of Reference for Languages (CEFR)](https://www.coe.int/en/web/common-european-framework-reference-languages/level-descriptions) describes language proficiency from A1 through C2. For general English, this guide sets **C1 as the usual ceiling**. Prefer familiar words that the [primary reader](./audience.md) can understand on the first reading.
 
 When checking a word, start with the [Oxford 3000 and 5000 word lists](https://www.oxfordlearnersdictionaries.com/about/wordlists/cefr). If the entry is absent, record it as **unlisted** and name the list you checked. If you report a CEFR level, cite an entry that explicitly rates the word in the same sense and part of speech as your sentence. A headword with no rating for that sense leaves the sense ungraded.
 
@@ -118,7 +118,7 @@ Accessible documents convey meaning through more than one channel so the content
 
 - MUST provide alt text for every non-decorative image; the alt text SHOULD describe the information the image conveys, not the image's appearance.
 - MUST NOT rely on color alone to convey meaning (red text, green badges); pair color with a label, icon, or text marker so the meaning survives screen readers and color-blind readers.
-- SHOULD use descriptive link text (covered in [structure-and-flow.md](./structure-and-flow.md)) — accessibility is a downstream consequence of the same rule.
+- SHOULD use descriptive link text (covered in [flow.md](./flow.md)) — accessibility is a downstream consequence of the same rule.
 - MUST follow a strict heading hierarchy without skipped levels; screen readers use the hierarchy as the document outline.
 - SHOULD declare the language for syntax highlighting in code blocks (` ```ts `, ` ```bash `) — the highlighting helps sighted readers, and the explicit language helps automated tooling.
 

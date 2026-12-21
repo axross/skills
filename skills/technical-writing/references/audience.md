@@ -17,7 +17,7 @@ A concrete primary reader anchors voice and depth. Identify their role, seniorit
 - MUST name the primary reader before drafting — role (frontend engineer, SRE, product manager), seniority on the topic (first encounter vs. experienced), and the question they arrived with.
 - MUST NOT try to serve two readers with incompatible needs (e.g., a beginner tutorial and a reference appendix in the same body); split into two documents and link them.
 - SHOULD list the prior knowledge, tools, and access the reader is assumed to have — by name, not by adjective ("familiar with TypeScript generics and Zod schemas", not "comfortable with TypeScript").
-- MUST make the document self-contained. Assume the reader has only that document. Use relative links only within a doc set, never in standalone delivery.
+- MUST make the document self-contained. Assume the reader has only that document. Use relative links only within a doc set, never in a lone document.
 - MUST NOT refer to unfinished work, even in the set (the PoC PR, local drafts). Never cite local artifacts outside the set (an internal wiki page, `../foo.md`). Use fixed, durable URLs for external links. Pin historical citations. External sources SHOULD be broadly accessible (public merged commits, published docs, canonical specs).
 - SHOULD anticipate the _next question_ a typical reader will ask after each section, and either answer it or link to where it is answered.
 - MUST keep iterating on the audience until the reader is concrete — a document with no nameable primary reader is a draft, not a document.

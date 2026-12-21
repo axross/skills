@@ -172,7 +172,7 @@ AuthService forwards a valid request from the client to the API and rejects an i
 - SHOULD match the diagram type to the task — use `flowchart` for control or data flow, `sequenceDiagram` for message order across components, `stateDiagram-v2` for lifecycle transitions, `erDiagram` for data modeling, `classDiagram` for type hierarchies, and `gantt` for project schedules.
 - SHOULD keep each diagram focused on one idea — a Mermaid diagram with >~15 nodes or crossed edges is unreadable; split into two diagrams or move detail into prose.
 - SHOULD use the same vocabulary in node and edge labels as the surrounding prose; a diagram that names a component `AuthSvc` while the text calls it `auth-service` forces the reader to translate.
-- MUST NOT rely on Mermaid styling (colors, themes) to carry meaning the text does not also state (see [voice-tone-and-maintenance.md](./voice-tone-and-maintenance.md)).
+- MUST NOT rely on Mermaid styling (colors, themes) to carry meaning the text does not also state (see [voice.md](./voice.md)).
 - SHOULD replace a raster image (PNG, JPG) of a conceptual diagram with a Mermaid source; reserve raster images for screenshots of real UIs, photos, or hand-drawn sketches that genuinely cannot be expressed as code.
 - MUST commit the source file alongside the exported image when a diagram tool other than Mermaid is genuinely required (e.g., Excalidraw, draw.io), so the diagram remains editable.
 

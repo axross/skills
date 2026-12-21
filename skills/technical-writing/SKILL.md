@@ -6,68 +6,65 @@ user-invocable: true
 
 # Technical Writing
 
-Write for engineers, reviewers and operators. Their question sets the
-order. In review apply the same rules and tie findings to passages.
+Order by engineers', reviewers' and operators' questions.
+Review by these rules, citing faulty passages.
 
-Defer to product requirements for plans, spec structure, requirement
-wording and acceptance criteria, skill authoring for added rules on skill
-text and references, reporting for chat, progress and completion,
-and UI design for interface accessibility. Summarize to avoid drifting
-copies. Absent an owner, apply these rules.
-Keywords follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
+Defer to PRDs for plans, spec structure, requirement wording and acceptance
+criteria, skill authoring for skill and reference specifics, reporting
+for chat, progress and completion, UI design for UI accessibility.
+Summarize to prevent drift. If no owner, use these rules.
+Keywords use [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
-## Write or review a document
+## Write or review
 
-Use plain English even in specs so readers catch exceptions. Skip
-collection work for prose alone.
+Plain English clarifies exceptions even in specs. Prose skips collections.
 
-See [audience-and-document-types.md](./references/audience-and-document-types.md) for:
+See [audience.md](./references/audience.md) for:
 
-- audience, prior knowledge and access, scope gaps, prerequisites, self-containment, document types and mixed forms
+- reader knowledge/access, scope gaps, prerequisites, self-containment, tutorial, how-to, reference or explanation, split or label mixes
 
-See [structure-and-flow.md](./references/structure-and-flow.md) for:
+See [flow.md](./references/flow.md) for:
 
-- openings, stakes, order, headings, paragraphs, detail and links
+- openings (runbook success and prerequisites, proposal decision, stakes and inaction cost), order, headings, paragraphs, detail and links
 
-See [sentence-and-word-craft.md](./references/sentence-and-word-craft.md) for:
+See [prose.md](./references/prose.md) for:
 
-- actors, tense, sequence, verbs, filler, labels, terms, acronyms and pronouns
+- actors, addressing readers, tense, sequence, verbs, filler, colon labels, terms, acronyms and pronouns
 
-See [lists-tables-and-code.md](./references/lists-tables-and-code.md) for:
+See [formats.md](./references/formats.md) for:
 
-- procedures, lists, tables, formatting, examples, diagrams and captions
+- numbered steps, choices, results, parallel lists/tables, commands, literals, UI labels, code setup/output, Mermaid and captions
 
-See [voice-tone-and-maintenance.md](./references/voice-tone-and-maintenance.md) for:
+See [voice.md](./references/voice.md) for:
 
-- tone, inclusion, localization, CEFR C1, accessibility, publication, duplication and upkeep
+- tone, blame, inclusion, dates, units, CEFR C1 cap on general English, exemptions, accessibility, code fence languages, publication, duplicates and upkeep
 
-## Maintain a collection
+## Maintain collections
 
-Help readers find current behavior, constraints, procedures and exceptions.
-Separate plans. In Git projects, commits and pull requests hold change
-and check history. Check routes as a heading edit can break bookmarks.
-`docs/` means the documentation root.
+Keep current behavior, constraints, procedures and exceptions findable.
+Plans state intent. Git commits and PRs log changes and checks. Check routes
+as edits break bookmarks. `docs/` is the docs root.
 
-See [bootstrapping.md](./references/bootstrapping.md) for:
+See [setup.md](./references/setup.md) for:
 
-- setup, adoption, migration even of valid bundles, formatting alone and evidence
+- [first index and guide](./references/setup.md#start-with-a-reader), migrating even valid bundles, format-only work and evidence
 
-See [consulting-and-upkeep.md](./references/consulting-and-upkeep.md) for:
+See [upkeep.md](./references/upkeep.md) for:
 
-- consulting before planning, claim changes, page placement, splits, merges and stale routes
+- [placing first guides](./references/upkeep.md#choose-the-home-for-an-edit), pre-plan reading, claims, splits, merges and [stale caller checks](./references/upkeep.md#verify-a-readers-route)
 
-See [documentation-structure.md](./references/documentation-structure.md) for:
+See [bundle.md](./references/bundle.md) for:
 
-- [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md) metadata, types, indexes, glossary and diagrams (even offline)
+- [diagrams even offline](./references/bundle.md#diagrams), [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md) metadata, types, indexes and glossary
 
-See [conventions-and-operations.md](./references/conventions-and-operations.md) for:
+See [ops.md](./references/ops.md) for:
 
-- team choices, guarantees, boundaries, contributor guidance and Procedures
+- [Procedure prerequisites, authority, success and recovery](./references/ops.md#permission-and-execution), choices, guarantees, boundaries and contributors
 
-See [cross-references.md](./references/cross-references.md) for:
+See [links.md](./references/links.md) for:
 
-- callers, supported paths, fragments, identifiers and portable citations
+- callers, supported paths, fragments, IDs and portable citations
 
 See [validators.md](./references/validators.md) for:
 
-- pre-OKF edits, adoption, migration, bundle changes, warnings, type checks and exports
+- focused checks pre-OKF, whole root for adoption, migration and edits, warnings, types and exports

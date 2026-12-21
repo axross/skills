@@ -26,7 +26,7 @@ capabilities use it. A design system covers reusable foundations and components.
 
 - SHOULD start with the decision a reader brings and where they look for it. Choose the owning subject, then choose the page type by the claim it establishes.
 - SHOULD distinguish caller guarantees, shared design, implementation, contributing, operations and authority where the readers and decisions differ. Use the project's names, package boundaries and depth.
-- SHOULD record a [placement convention](./conventions-and-operations.md#contributor-routes) when contributors face a meaningful choice between subjects.
+- SHOULD record a [placement convention](./ops.md#contributor-routes) when contributors face a meaningful choice between subjects.
 
 ## Engineering defaults
 
@@ -102,7 +102,7 @@ is gone. Three near-misses narrow or shift that meaning:
 - SHOULD use an optional cross-subject glossary for active aliases, UI labels and ambiguous terms. Give the minimum distinction, usually one to three sentences, and link to its owning section. Keep calculations, exceptions, procedures and guarantees at that owner.
 - SHOULD explain a specialist term where its subject uses it. Group specialist terms in a subject-local Definition when readers consult them together.
 - MUST account for every active alias and unique distinction when shortening a glossary, including meanings embedded in paragraphs. Move the distinction to an owner, retain a short finder or document the evidence for retirement in the change review.
-- MUST preserve active spellings and disambiguation. Settle old grouping, presentation and heading compatibility [per route](./cross-references.md#preserve-the-reading-route).
+- MUST preserve active spellings and disambiguation. Settle old grouping, presentation and heading compatibility [per route](./links.md#preserve-the-reading-route).
 
 ## Diagrams
 

@@ -40,5 +40,5 @@ the manual.
 
 - SHOULD use file-relative links within a doc set for local Markdown readers. Use the exact filename, percent-encode spaces and keep section fragments.
 - MUST keep navigation between indexes, concepts and bundled assets usable offline. Embedded images and local OKF path fields resolve inside the bundle in both distributions.
-- MUST NOT cite unfinished work. Outside the set or in standalone delivery, use fixed, durable URLs. Never use relative or branch-relative links there. Pin historical citations to the revision described.
+- MUST NOT cite unfinished work. Outside the set or in a lone document, use fixed, durable URLs. Never use relative or branch-relative links there. Pin historical citations to the revision described.
 - MUST give an exported source outside the bundle a URL pinned to the source revision the manual cites, or include a permitted copy or attributed excerpt inside the bundle. Verify the cited passage from the delivered manual. Preserve immutable evidence and its approved assets byte-for-byte.
