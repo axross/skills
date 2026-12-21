@@ -6,7 +6,7 @@ Apply this reference to investigation, planning, design, and comparable non-code
 
 Identify a deliverable by requested purpose and substantive handoff. It includes any investigation conclusion, plan, design option set or comparable synthesis a human or later actor will rely on, regardless of filename or file count. One visual option set counts once. Low- and high-fidelity rounds count separately. A working note becomes reviewable when passed on as a conclusion.
 
-Review protects downstream decisions even in read-only work without adding delivery gates. Follow the instruction hierarchy and permitted tool purposes. Applicable host guidance selects the reviewer.
+Review protects downstream decisions even in read-only work without adding delivery gates. Follow the instruction hierarchy and permitted tool purposes. Absent project guidance use permitted tool contracts and official host documentation for reviewer selection.
 
 **Guidelines:**
 
@@ -32,7 +32,7 @@ A fresh reviewer avoids the author's assumptions only if given the artifact and 
 
 **Example assignment:**
 
-> Review artifact revision [identity] against the original task [locator] and constraints [locator]. Use evidence [locators]; identify unsupported claims, omissions, contradictions, and defects relevant to its intended use. Return findings with location, consequence, severity, evidence, and correction, or state no findings. Name required material you could not inspect. Do not edit or delegate further.
+> Review artifact revision [identity] against the original task [locator] and constraints [locator]. Use evidence [locators]. Identify unsupported claims, omissions, contradictions and defects relevant to intended use. Return findings with location, consequence, severity, evidence, and correction, or state no findings. Name required material you could not inspect. Do not edit or delegate further.
 
 ## Improvement and the Round Limit
 

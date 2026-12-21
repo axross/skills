@@ -8,7 +8,7 @@ Choose accuracy over speed. A check costs you a lookup, command or question now.
 
 Watch for pressure from a long backlog or session, apparent urgency, nine successful checks or a detail that feels too small to verify. None predicts the answer.
 
-Resolve each item once at its proper source. Stay within workflow limits to avoid circular research.
+Resolve each item once at its proper source. For local claims inspect the effective configuration and revision, including overrides. Trace repeated claims to their origin before counting independent support. Look for gaps and contradictory evidence before assigning confidence. Stay within workflow limits to avoid circular research.
 
 **Guidelines:**
 
@@ -78,10 +78,16 @@ Before relying on a consequential inference about behavior, meaning, ownership o
 
 **Examples:**
 
-- **Build:** "The dependency belongs across this boundary" and "the bundler accepts it, but the target runtime cannot use it" both fit a successful build. Exercise the actual target path against its expected contract; another build alone cannot distinguish them.
-- **Name:** "The route label also names the screen's concept" and "the route labels navigation while the screen represents a different concept" can both fit one file. Compare the purposes and ownership of the affected screens, not just the route names. If those meanings coincide, sharing the name is correct.
-- **Test:** "The handler sets this header from policy" and "the test only reads back the header it put into its own request" both fit a test that supplies the expected value. Send a request without the header (or with a different sentinel) through the handler and assert the returned header equals the policy's independently specified value.
-- **Skill diagnosis:** A returned load contains the expected rule, but the agent's later output violates it. That establishes a mismatch between the supplied rule and the observed behavior, not that skill content, discovery, routing, or host conditions are universally defect-free. Compare the selected source and returned content, the rule's routing, and the permitted tool conditions before excluding an explanation. If the historical context is unavailable, retain that limit rather than claiming an exclusive cause.
+- **Build:** Successful bundling fits both a valid dependency and one the target runtime cannot use. Exercise the real target against its contract.
+- **Name:** One file may use a route label for a screen concept or for navigation alone. Compare affected screens' purposes and ownership. Share the name if meanings coincide.
+- **Test:** A test may echo its own input instead of checking policy. Send no header or a different sentinel through the handler and compare the returned header with the independently specified value.
+- **Skill diagnosis:** A rule in returned content and a contrary output establish a mismatch. Check selected source, returned text, routing and tool conditions before ruling out causes. Missing history limits attribution. Do not declare any layer universally sound.
+
+Apply the same probes to plans and code. Reviewers, including delegates, answer them themselves with evidence from the specified revision. Identify the requirement, ask what could break it and what would distinguish competing explanations. Allow a supported pass, violation or unknown. Name untested cases. Escalate only unresolved choices. Code review practices govern change assessment when available.
+
+> At most one order per request ID. What if the response is lost after commit? Can concurrent retries both pass the check? Trace the planned transaction. A button lock alone misses direct API retries in scope.
+>
+> Trace the implementation and count committed orders. An append-only orders table enforcing unique non-null request IDs on all writes prevents duplicates even under overlap. Two commits for one ID creating distinct orders refute the guarantee. A sequential pass leaves concurrency open. Different IDs alone show no breach.
 
 An isolated obvious edit does not need this comparison. Nor should you invent a rival after inspecting the relevant boundary and finding none. This rule checks the factual inference supporting a choice; when the remaining difference is a product, scope, or risk trade-off, [uncertainty triage](./uncertainty-triage.md) leaves that decision with the human.
 

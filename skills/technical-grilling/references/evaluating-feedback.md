@@ -13,13 +13,13 @@ Recover the outcome, settled requirements and safety constraints before judging 
 
 ## Separate the Concern from the Remedy
 
-A report can identify a real problem even when the cause or fix it suggests is wrong.
+Real problems can have mistaken diagnoses.
 
 **Guidelines:**
 
 - MUST assess the reported observation, causal interpretation, and proposed remedy separately; use [accuracy-discipline.md](./accuracy-discipline.md) to check their premises and consequential inferences rather than accepting a reviewer's confidence as evidence.
 - MUST evaluate a remedy against the justified concern and the original outcome. Neither a valid concern nor disagreement with its proposed fix settles whether that fix is appropriate.
-- MUST give the reason and supporting evidence for the chosen response, including a different remedy or proposed dismissal, using the work's permitted reporting and persistence practices without adding a separate record or disclosure requirement. For a human-facing reply to a disputed finding, follow [No Sycophancy](./reporting.md#no-sycophancy).
+- MUST give the reason and supporting evidence for the chosen response, including a different remedy or proposed dismissal, using the work's permitted reporting and persistence practices without adding a separate record or disclosure requirement. In disputes follow conversational reporting if available. Stand by accurate findings.
 
 **Examples:**
 
