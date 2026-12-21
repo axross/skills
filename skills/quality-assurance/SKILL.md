@@ -6,20 +6,20 @@ user-invocable: false
 
 # Quality Assurance
 
-Test predictions. Mark inspection-only cases.
+Test predictions. Mark inspections. They cannot prove runs.
 
-Artifacts and CI: follow project verification guidance else test specific risks. Honor runner trust. Use project commands and linter versions (prefer for CI logic).
+Artifacts and CI: follow project verification guidance else test risks. Honor runner trust. Use project commands and linter versions (prefer for CI logic).
 
 Consult if available:
 
 - Security on CI trust crossings or artifact credential, base provenance or privilege changes
 - Maintainability on duplicate stages or job logic or unclear artifact origins
 
-Compare repeated guards and consumers. Match sources, privileges, credentials, grants and resources to each operation. Name unknowns.
+Compare repeated guards and consumers. Match sources, privileges, credentials, grants and resources per operation. Name unknowns.
 
-## Review
+## QA
 
-Cite contributor rules. Use project severity definitions, floors and verdicts.
+Cite contributor rules. Use project severity rules, floors and verdicts.
 
 See [proof.md](./references/proof.md) for:
 
@@ -31,11 +31,11 @@ See [manual.md](./references/manual.md) for:
 
 See [gate.md](./references/gate.md) for:
 
-- Lint, format, casts, suppressions or QA review of gates, hooks or CI edits
+- Lint, format, casts, suppressions or QA review of gate, hook or CI edits
 
-## Shipping
+## Build
 
-First name shipped stage and consumer use. State context, platform, expected output and behavior. Trace inputs via producing stages, paths, exclusions, inheritance and copies to files, settings and process behavior. Report target, invocation and evidence.
+Start with shipped stage and consumer use. Other stages may pass. Give context, platform, expected output and behavior. Trace inputs via stage outputs, paths, exclusions, inheritance and copies to files, settings and process behavior. Report target, invocation and evidence.
 
 See [startup.md](./references/startup.md) for:
 
@@ -43,7 +43,7 @@ See [startup.md](./references/startup.md) for:
 
 ## CI
 
-Filters can leave checks pending, skips green. Compare edits to old paths, additions to needs. Trace event, activity, ref and paths through changed filters both ways, dependencies and job and step guards to commands and effects or skips. Trace changed steps' inputs through evaluation. Check receiver contracts even on producer skip or failure. Use event, ref, results, logs and artifacts.
+Filters can leave checks pending, skips green. Compare edits to old paths, additions to needs. Trace event, activity, ref and paths through changed filters both ways, dependencies and job and step guards to commands and effects or skips. Trace changed steps' inputs via evaluation. Check receiver contracts even on producer skip or failure. Use event, ref, results, logs and artifacts.
 
 See [jobs.md](./references/jobs.md) for:
 
