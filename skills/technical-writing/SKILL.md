@@ -11,7 +11,7 @@ order. In review apply the same rules and tie findings to passages.
 
 Defer to product requirements for plans, spec structure, requirement
 wording and acceptance criteria, skill authoring for added rules on skill
-text and references, reporting for chat and status reports,
+text and references, reporting for chat, progress and completion,
 and UI design for interface accessibility. Summarize to avoid drifting
 copies. Absent an owner, apply these rules.
 Keywords follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
@@ -43,7 +43,7 @@ See [voice-tone-and-maintenance.md](./references/voice-tone-and-maintenance.md) 
 
 ## Maintain a collection
 
-Readers need current behavior, constraints, procedures and exceptions.
+Help readers find current behavior, constraints, procedures and exceptions.
 Separate plans. In Git projects, commits and pull requests hold change
 and check history. Check routes as a heading edit can break bookmarks.
 `docs/` means the documentation root.
