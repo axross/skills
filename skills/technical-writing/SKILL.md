@@ -10,10 +10,10 @@ Order by engineers', reviewers' and operators' questions.
 Review by these rules, citing faulty passages.
 
 Defer plans, spec structure, requirement wording and acceptance criteria to PRDs,
-skill/reference rules to skill authoring, chat, progress and
+extra skill/reference rules to skill authoring, chat, progress and
 completion to reporting, UI accessibility to design. Summarize to avoid drift.
 If unowned, use these rules.
-Apply [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
+Use [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
 ## Write or review
 
@@ -43,7 +43,7 @@ See [voice.md](./references/voice.md) for:
 
 Keep current behavior, constraints, procedures and exceptions findable.
 Plans give intent. Git commits and PRs log changes and checks.
-Check routes. Edits break bookmarks. `docs/` is the docs root.
+Check routes. Edits break links. `docs/` is the docs root.
 
 See [setup.md](./references/setup.md) for:
 
