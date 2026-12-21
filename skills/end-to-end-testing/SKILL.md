@@ -12,7 +12,7 @@ Drive web apps in browsers, mobile apps on devices or simulators and real server
 
 Adapt the Playwright, Maestro and Vitest examples to the project runner. Derive the steps from the outcome because fixed walkthroughs age as models improve.
 
-Use available project unit-testing guidance for isolated mocked checks and runner guidance for projects, pools, reporters or browser mode. Both stay separate even without guidance. Report exploratory evidence per project verification practices. Note any missing guidance in the report.
+Use available project unit-testing guidance for isolated mocked checks and runner guidance for projects, pools, reporters or browser mode. Both stay separate even without guidance. Report exploratory evidence per project verification practices or, if absent, state what you observed and its limits.
 
 Interpret MUST, MUST NOT, SHOULD and MAY per [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
@@ -21,7 +21,7 @@ Interpret MUST, MUST NOT, SHOULD and MAY per [RFC 2119](https://www.rfc-editor.o
 See [scenario-coverage.md](./references/scenario-coverage.md) for:
 
 - Selecting journeys and outcomes with or without a catalog
-- Adopting the [example catalog](./assets/scenarios.example.md), adding or retiring journeys and matching rows to passing assertions
+- Adopting the [example catalog](./assets/scenarios.example.md), adding or retiring journeys and matching rows to passing tests that assert the outcome
 - Priority gates, coverage gaps and runner report adapters
 
 ## Running End-to-End Tests

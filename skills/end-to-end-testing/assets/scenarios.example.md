@@ -2,7 +2,7 @@
 
 Copy this Markdown file into the project's E2E directory (e.g. `e2e/scenarios.md`). Replace the rows with real journeys, one per user or client journey. Keep untested journeys with honest priorities to expose gaps.
 
-This table supplies the denominator to your project's coverage gate. It has no executable or exit status. Parse Id, Title, Area and Priority case-insensitively by header in any order, ignoring extra columns. Join tests by stable dotted Id. Mark manual journeys in the title, keeping Priority at `must`, `should` or `may`.
+This table supplies the denominator to your project's coverage gate. It has no executable or exit status. Parse Id, Title, Area and Priority case-insensitively by header in any order, ignoring extra columns. Join tests by stable dotted Id. This example marks manual journeys in the title. Priority remains `must`, `should` or `may`.
 
 | Id                       | Title                                     | Area     | Priority |
 | ------------------------ | ----------------------------------------- | -------- | -------- |

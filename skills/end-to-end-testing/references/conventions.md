@@ -17,7 +17,7 @@ Prefer hooks that survive wording and markup changes. Apply this order across st
 
 - MUST use the runner's stable test-id locator as the default for locating elements.
 - MUST use kebab-case for test IDs to keep hook names predictable.
-- MUST chain locators within containers so a duplicate elsewhere cannot match (e.g. scope a header to its page).
+- MUST chain or scope locators to a container so a duplicate elsewhere cannot match (e.g. scope a header to its page).
 - MUST use role and accessible name for accessible controls that cannot take IDs (e.g. portaled buttons, options or menu items). This preserves their accessible identity.
 - MUST NOT use text-matching locators except when the assertion is about the copy itself, such as an empty-state message.
 - MUST add a new test id to the component when no stable hook exists rather than reaching for a structural selector.

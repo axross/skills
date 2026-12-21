@@ -63,7 +63,7 @@ e2e/
 
 ## File Naming
 
-Consistent names make journeys easy to scan and keep runner discovery automatic.
+Follow the runner's naming convention for automatic discovery. Make the file list read like a list of journeys rather than a list of screens.
 
 **Guidelines:**
 
