@@ -6,31 +6,31 @@ user-invocable: false
 
 # Software Instrumentation
 
-Follow all that apply. Recipes age.
+Use matching cues. Recipes age.
 
-Agree on collection first. Releases, features, hooks grant nothing. Denied or unreadable opt-in bars remote capture, enqueue and send. Recover independently.
+Agree on collection first. Releases, features, hooks grant nothing. Denied/unreadable opt-in bars remote capture, enqueue, send. Recover independently.
 
 ## Signal choice
 
 See [logging.md](./references/logging.md) for:
 
-- logger setup, progress, skips, levels, context, incidents without trackers
+- logger setup, progress/skips, levels, context, incidents without trackers
 
 See [metrics.md](./references/metrics.md) for:
 
-- health, rates, alerts, units, labels, emission
+- health, rates/alerts, units, labels, emission
 
 See [error-handling.md](./references/error-handling.md) for:
 
-- catches, propagation, recovery, invalid optional vs required state, causes, messages, boundaries, reporter ownership/failure, export loss
+- catches, propagation, recovery, invalid optional/required state, causes, messages, boundaries, reporting owner/failure, export loss
 
 See [error-tracking.md](./references/error-tracking.md) for:
 
-- incidents, contracts, wrappers, destinations, breadcrumbs, sampling, service/module timing, traces
+- incidents, contracts, wrappers, destinations, serialization, PII, breadcrumbs, sampling, traces, service/module timing
 
 See [product-event-tracking.md](./references/product-event-tracking.md) for:
 
-- actions, outcomes, typed schemas, names, properties, placement, consent, identity, sessions, tests, migration
+- actions/outcomes, typed schemas, names, properties, placement, consent, identity, sessions, tests, migration
 
 ## Analytics
 
@@ -38,7 +38,7 @@ Deduplicate retries. Clicks show intent.
 
 See [a-audit.md](./references/a-audit.md) for:
 
-- event audits
+- event audits, generated code
 
 See [a-auto.md](./references/a-auto.md) for:
 
@@ -54,23 +54,23 @@ See [a-volume.md](./references/a-volume.md) for:
 
 See [a-repair.md](./references/a-repair.md) for:
 
-- history repairs
+- history repairs, removal
 
 See [a-verify.md](./references/a-verify.md) for:
 
-- delivery, domains, wrapper tests, release checks
+- delivery, domains, wrapper tests, releases
 
 See [a-fields.md](./references/a-fields.md) for:
 
-- payloads, profiles, groups, revenue, retries, batching, flush
+- payloads, profiles/groups, revenue, retries, batching/flush
 
 See [a-flags.md](./references/a-flags.md) for:
 
-- experiment assignment, exposure, variants
+- experiment assignment/exposure, variants
 
 See [a-identity.md](./references/a-identity.md) for:
 
-- sign-in, logout, device resets, sessions
+- sign-in/logout, device resets, sessions
 
 See [a-start.md](./references/a-start.md) for:
 
@@ -102,7 +102,7 @@ See [a-plan.md](./references/a-plan.md) for:
 
 ## Diagnostics
 
-Check consent on final data. Context can lag.
+Check consent on final data.
 
 See [d-access.md](./references/d-access.md) for:
 
@@ -130,7 +130,7 @@ See [d-data.md](./references/d-data.md) for:
 
 See [d-delivery.md](./references/d-delivery.md) for:
 
-- missing data, queues, names
+- loss, offline queues, names
 
 See [d-updates.md](./references/d-updates.md) for:
 

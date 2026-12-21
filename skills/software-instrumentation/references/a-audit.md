@@ -1,4 +1,4 @@
-# Audit existing events
+# Instrumentation audit
 
 ## Definitions and use
 
