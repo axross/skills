@@ -31,9 +31,11 @@ After resumption or compaction, use the human’s visible messages or a recorded
 
 ## Lead With the Answer
 
-Put the answer, verdict or decision in the first line or two. Chronological reasoning makes readers hunt for the outcome.
+Lead in one or two lines so readers can stop there. Match their task and knowledge. Fill only relevant gaps and preserve uncertainty.
 
-With the conclusion first, readers can choose how far to follow the evidence.
+> New user — In our test, sending the same request again after it finished left one order in total. We haven't checked simultaneous retries.
+>
+> Developer — Sequential replay of one request ID committed one order in the test. Overlap remains untested.
 
 **Guidelines:**
 
@@ -45,18 +47,32 @@ With the conclusion first, readers can choose how far to follow the evidence.
 
 ## Choosing the Form
 
-Structure is for the reader's benefit, not a demonstration of effort. Each form does one job well and the others badly.
+Use a narrow table for comparisons down columns. Here two retry paths differ in coverage and result.
 
-| Form                     | Use it for                                                                              |
-| ------------------------ | --------------------------------------------------------------------------------------- |
-| **Table**                | Comparing several items across several dimensions, where the reader scans down a column |
-| **Bulleted list**        | An enumeration of peers, where order does not carry meaning                             |
-| **Numbered list**        | A sequence, a ranking, or anything the reader will refer back to by number              |
-| **Prose**                | A judgment, a trade-off, or anything whose qualifications matter more than its shape    |
-| **Code block**           | Exact commands, paths, output, and anything meant to be copied verbatim                 |
-| **`file:line` citation** | Anything the reader will want to open                                                   |
+| Path       | Tested | Orders  |
+| ---------- | ------ | ------- |
+| Sequential | Yes    | 1       |
+| Overlap    | No     | Unknown |
 
-Over-structuring is the common failure. A table of one column is a list; a table whose cells are full sentences is prose that has been chopped up and made harder to read.
+Use bullets for peers and numbers for steps, ranks or numbered references. Prefer prose for trade-offs and qualifications. A single column wants a list and sentence-length cells want prose. Use code blocks for exact paths or other verbatim copy targets.
+
+When branches help, pair Mermaid with matching ASCII so a terminal reader gets the same answer. Where available, use [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid/blob/main/README.md#ascii-output) with the diagram source. Check width, labels and branches, redrawing in plain text if needed.
+
+```js
+renderMermaidASCII(source, { useAscii: true });
+```
+
+```mermaid
+flowchart TD
+    A{Tested?} -->|Yes| B[Report result]
+    A -->|No| C[Name gap]
+```
+
+```text
+Tested?
++-- Yes --> Report result
++-- No ---> Name gap
+```
 
 **Guidelines:**
 
@@ -87,7 +103,7 @@ A hidden failure, skip or blocker denies readers the chance to respond while the
 - MUST name every step that was skipped, blocked, or could not run, and what that leaves unverified.
 - MUST state plainly when something is done and verified, without hedging that invites doubt where none exists.
 - MUST NOT describe work as complete when part of it was deferred; say what was delivered and what was not.
-- MUST distinguish what you verified from what you inferred or assumed, per [accuracy-discipline.md](./accuracy-discipline.md).
+- MUST distinguish what you verified from what you inferred or assumed, following claim verification where available. Name unknowns, skipped checks’ reasons and risks.
 - MUST NOT claim, in a reply that ends your turn, that you are continuing the work, or will continue it without new input; while work remains, state why you stopped and what or whom you await.
 
 ## The Completion Summary
