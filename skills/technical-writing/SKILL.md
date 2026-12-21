@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: Writing, structuring, editing or reviewing software team docs and maintaining collections. Covers wordiness, passive voice, first operations guides, stale links, missing answers, bookmarks, evidence, exports and Open Knowledge Format (OKF) migration. PRDs own spec structure and requirements. Reporting owns chat. Excludes blogs, talks, newsletters, personal or published writing, marketing, fiction, non-software papers and non-software product guides.
+description: Writing, structuring, editing or reviewing software team docs and maintaining collections. PRDs own spec structure and requirements. Reporting owns chat. Excludes blogs, talks, newsletters, personal or published writing, marketing, fiction, non-software papers and non-software product guides. Covers wordiness, passive voice, first operations guides, stale links, missing answers, bookmarks, evidence, exports and Open Knowledge Format (OKF) migration.
 user-invocable: true
 ---
 
