@@ -90,7 +90,7 @@ See [web.md](./references/web.md) when:
 
 See [native.md](./references/native.md) when:
 
-- styling native themes, insets, variants, measurements, overrides or navigation across platforms
+- native style forks, themes, insets, variants, measurements, overrides or navigation
 
 ## Verify rendering
 
@@ -144,7 +144,7 @@ See [images.md](./references/images.md) when:
 
 See [session.md](./references/session.md) when:
 
-- leaving, migrating or restoring sessions or going offline
+- screen exit, session exit or restore, migration or offline use
 
 See [access-gate.md](./references/access-gate.md) when:
 
