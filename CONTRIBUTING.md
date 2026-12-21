@@ -223,8 +223,8 @@ more at a
 time](https://github.com/axross/skills/blob/42795d6/skills/loop-engineering/references/review-limits.md)
 and asks again at each new limit. The orchestration session records the
 extensions (the stage and the rounds each adds) on the rebuild issue, at the
-latest in the confirmation comment of the change it covers. Recorded examples
-are [the first post-push extension for
+latest in the comment that records the maintainer's confirmation of the change
+it covers. Recorded examples are [the first post-push extension for
 `software-instrumentation`](https://github.com/axross/skills/issues/1114#issuecomment-7918440717)
 and [the pre-push extensions for
 `declarative-component-ui`](https://github.com/axross/skills/issues/1114#issuecomment-7923983587).
