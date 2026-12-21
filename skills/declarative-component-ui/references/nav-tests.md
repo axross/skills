@@ -2,7 +2,7 @@
 
 ## Route behavior
 
-Use the router’s tree renderer for redirects, guards, parameters and missing destinations because a single screen bypasses layouts and navigators. Prefer asserting which subtree mounts and passing screen inputs directly for isolated logic tests.
+Use the router’s tree renderer for all tree-dependent behavior, including redirects, guards, parameters and missing destinations, because a single screen bypasses layouts and navigators. Prefer asserting which subtree mounts and passing screen inputs directly for isolated logic tests.
 
 ## Platform behavior
 

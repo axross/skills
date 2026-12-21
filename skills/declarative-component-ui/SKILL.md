@@ -6,7 +6,7 @@ user-invocable: false
 
 # Declarative Component UI
 
-Trace component inputs to visible output. Derive steps as models improve and recipes age. To avoid migrations, project conventions (including lint and format) override component, web route and fetched view defaults.
+Trace inputs to visible output. Derive steps as models improve and recipes age. To avoid migrations, project conventions (including lint and format) override component, web route and fetched view defaults.
 
 ## Components
 
@@ -100,7 +100,7 @@ Check color changes in light and dark, interactive changes on coarse pointers fo
 
 ## Routes and rendering
 
-A route selects a view and its lifetime. Persistent layouts can keep stale state, so check identity and freshness again on navigation and after writes.
+Routes set view lifetime. Persistent layouts may retain stale state. Recheck identity and freshness on navigation and after writes.
 
 Never let an endpoint collide with a page (Critical) or unchecked route inputs reach queries, paths or URLs (Critical). Render missing entries as such even after generation, since they may disappear. Never share personalized or authenticated output publicly (Critical).
 
@@ -124,11 +124,11 @@ See [screens.md](./references/screens.md) when:
 
 See [stacks.md](./references/stacks.md) when:
 
-- defining stacks, tabs, headers, guards, root layouts or sheets
+- stacks, tabs, headers, guards, root layouts, modals or sheets
 
 See [links.md](./references/links.md) when:
 
-- wiring presses, cloned controls, previews or deep links
+- presses, cloned controls, previews, deep links or imperative navigation
 
 See [insets.md](./references/insets.md) when:
 
@@ -140,7 +140,7 @@ See [startup.md](./references/startup.md) when:
 
 See [images.md](./references/images.md) when:
 
-- showing launch or recycled images
+- screen images, launch fonts or first-use assets
 
 See [session.md](./references/session.md) when:
 
@@ -182,7 +182,7 @@ See [layouts.md](./references/layouts.md) when:
 
 See [history.md](./references/history.md) when:
 
-- links, pending feedback, prefetch, refresh, search parameter reads, history or overlays
+- links, imperative navigation, pending feedback, prefetch, refresh, search parameter reads, history or overlays
 
 See [access.md](./references/access.md) when:
 
@@ -194,7 +194,7 @@ See [locale.md](./references/locale.md) when:
 
 See [title.md](./references/title.md) when:
 
-- titling or sharing routes
+- route titles, shared links or theme colors
 
 See [scripts.md](./references/scripts.md) when:
 
@@ -224,7 +224,7 @@ See [reads.md](./references/reads.md) when:
 
 See [stream.md](./references/stream.md) when:
 
-- streaming, placing fallbacks or pregenerating
+- static or dynamic output, streaming, fallbacks or pregeneration
 
 See [failure.md](./references/failure.md) when:
 
@@ -244,8 +244,7 @@ See [page-tests.md](./references/page-tests.md) when:
 
 ## Fetched views
 
-Derive displays from one shared result per identity and keep edits separate.
-A copy can silently diverge after navigation or a write.
+Share one result per identity and separate edits. Copies can diverge after navigation or writes.
 
 See [drafts.md](./references/drafts.md) when:
 
