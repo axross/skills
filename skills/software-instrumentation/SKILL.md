@@ -6,9 +6,9 @@ user-invocable: false
 
 # Software Instrumentation
 
-One failure may need many signals. Recipes age.
+One failure, many signals. Recipes age.
 
-Agree on collection first. Releases, features and hooks grant no permission. Denied or unreadable opt-in bars remote capture, enqueue and send. Keep recovery independent.
+Agree on collection first. Releases, features, hooks grant no permission. Denied or unreadable opt-in bars remote capture, enqueue and send. Recover independently.
 
 ## Signal choice
 
@@ -32,7 +32,7 @@ See [product-event-tracking.md](./references/product-event-tracking.md) for:
 
 - actions, outcomes, typed schemas, names, properties, placement, consent, identity, sessions, tests, migration
 
-## Analytics integrations
+## Analytics
 
 Count once. Clicks show intent. Retries repeat facts.
 
@@ -50,7 +50,7 @@ See [a-web.md](./references/a-web.md) for:
 
 See [a-volume.md](./references/a-volume.md) for:
 
-- volume, bias, sampling
+- volume, bias, sampling, unlinked devices
 
 See [a-repair.md](./references/a-repair.md) for:
 
@@ -74,7 +74,7 @@ See [a-identity.md](./references/a-identity.md) for:
 
 See [a-start.md](./references/a-start.md) for:
 
-- startup, environments
+- startup, environments, shared projects
 
 See [a-consent.md](./references/a-consent.md) for:
 
@@ -100,7 +100,7 @@ See [a-plan.md](./references/a-plan.md) for:
 
 - plans, schemas, CI coverage
 
-## Diagnostic integrations
+## Diagnostics
 
 Check consent on final data. Context can arrive late.
 
