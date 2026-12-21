@@ -6,9 +6,9 @@ user-invocable: false
 
 # Software Instrumentation
 
-One failure, many signals. Recipes age.
+Follow each relevant cue. Recipes age.
 
-Agree on collection first. Releases, features, hooks grant no permission. Denied or unreadable opt-in bars remote capture, enqueue and send. Recover independently.
+Agree on collection first. Releases, features, hooks grant nothing. Denied or unreadable opt-in bars remote capture, enqueue and send. Recover independently.
 
 ## Signal choice
 
@@ -26,7 +26,7 @@ See [error-handling.md](./references/error-handling.md) for:
 
 See [error-tracking.md](./references/error-tracking.md) for:
 
-- incidents, contracts, wrappers, destinations, breadcrumbs, sampling and time across services or modules (traces)
+- incidents, contracts, wrappers, destinations, breadcrumbs, sampling, cross-service/module timing (traces)
 
 See [product-event-tracking.md](./references/product-event-tracking.md) for:
 
@@ -34,7 +34,7 @@ See [product-event-tracking.md](./references/product-event-tracking.md) for:
 
 ## Analytics
 
-Count once. Clicks show intent. Retries repeat facts.
+Count once across retries. Clicks show intent.
 
 See [a-audit.md](./references/a-audit.md) for:
 
@@ -58,11 +58,11 @@ See [a-repair.md](./references/a-repair.md) for:
 
 See [a-verify.md](./references/a-verify.md) for:
 
-- delivery, domain changes, release checks
+- delivery, domains, wrapper tests, release checks
 
 See [a-fields.md](./references/a-fields.md) for:
 
-- payloads, profiles, retries
+- payloads, profiles, revenue, retries
 
 See [a-flags.md](./references/a-flags.md) for:
 
@@ -78,7 +78,7 @@ See [a-start.md](./references/a-start.md) for:
 
 See [a-consent.md](./references/a-consent.md) for:
 
-- storage, consent, deletion
+- storage, consent, advertising IDs, IP, deletion
 
 See [a-mobile.md](./references/a-mobile.md) for:
 
@@ -90,7 +90,7 @@ See [a-wrapper.md](./references/a-wrapper.md) for:
 
 See [a-server.md](./references/a-server.md) for:
 
-- server identity and retries
+- server identity, retries
 
 See [a-replay.md](./references/a-replay.md) for:
 
@@ -102,7 +102,7 @@ See [a-plan.md](./references/a-plan.md) for:
 
 ## Diagnostics
 
-Check consent on final data. Context can arrive late.
+Check final data against consent. Context may lag.
 
 See [d-access.md](./references/d-access.md) for:
 
@@ -138,7 +138,7 @@ See [d-updates.md](./references/d-updates.md) for:
 
 See [d-flags.md](./references/d-flags.md) for:
 
-- flag evaluations and changes
+- flag evaluations, changes
 
 See [d-build.md](./references/d-build.md) for:
 
@@ -158,7 +158,7 @@ See [d-profile.md](./references/d-profile.md) for:
 
 See [d-mobile.md](./references/d-mobile.md) for:
 
-- native and managed apps
+- native/managed apps
 
 See [d-ui.md](./references/d-ui.md) for:
 
@@ -186,4 +186,4 @@ See [d-feedback.md](./references/d-feedback.md) for:
 
 See [d-verify.md](./references/d-verify.md) for:
 
-- diagnostic changes or tests
+- diagnostic changes, tests
