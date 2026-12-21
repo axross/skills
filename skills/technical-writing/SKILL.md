@@ -11,7 +11,7 @@ Review by these rules, citing faulty passages.
 
 Defer plans, spec structure, requirement wording and acceptance criteria to PRDs,
 extra skill/reference rules to skill authoring, chat, progress and
-completion to reporting, UI accessibility to design. Summarize to avoid drift.
+completion to reporting, UI accessibility to design. Summarize to curb drift.
 If unowned, use these rules.
 Use [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
@@ -37,7 +37,7 @@ See [formats.md](./references/formats.md) for:
 
 See [voice.md](./references/voice.md) for:
 
-- tone, blame, inclusion, dates, units, CEFR C1 cap on general English, exemptions, accessibility (alt text, color, headings, links, code fence languages), publishing, duplicates, upkeep
+- tone, blame, inclusion, dates, units, general English CEFR C1 cap, exemptions, accessibility (alt text, color, headings, link text, code fence languages), publishing, duplicates, upkeep
 
 ## Maintain collections
 
