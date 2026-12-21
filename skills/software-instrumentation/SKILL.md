@@ -6,7 +6,7 @@ user-invocable: false
 
 # Software Instrumentation
 
-Use matching cues. Recipes age.
+Match cues. Recipes age.
 
 Agree on collection first. Releases, features, hooks grant nothing. Denied/unreadable opt-in bars remote capture, enqueue, send. Recover independently.
 
@@ -30,7 +30,7 @@ See [error-tracking.md](./references/error-tracking.md) for:
 
 See [product-event-tracking.md](./references/product-event-tracking.md) for:
 
-- actions/outcomes, typed schemas, names, properties, placement, consent, identity, sessions, tests, migration
+- actions/outcomes, wrappers, schemas, names, fields, placement, consent, identity, sessions, tests, migration
 
 ## Analytics
 
@@ -126,7 +126,7 @@ See [d-jobs.md](./references/d-jobs.md) for:
 
 See [d-data.md](./references/d-data.md) for:
 
-- collection, content, scrubbing
+- users, collection, content, scrubbing
 
 See [d-delivery.md](./references/d-delivery.md) for:
 
