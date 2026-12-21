@@ -1,12 +1,12 @@
 ---
 name: software-instrumentation
-description: Adding or reviewing logs, metrics, traces, errors or product events. Choose and verify telemetry across providers including Amplitude and Sentry. Security limits disclosure. Consult vendor docs for SDKs, releases and administration, framework docs for hooks and analysts for metric selection, funnel interpretation and experiment statistics. Covers log levels (`error` only without a dedicated tracker), label cardinality, error boundaries, breadcrumbs, consent, sampling, event naming, duplicates, identity, reset on logout and sessions.
+description: Adding or checking telemetry (traces, missing product events, Amplitude, Sentry). Security limits disclosure. Vendors own SDKs/releases/admin, frameworks hooks, analysts KPIs/funnels/experiments. Structured logs use one root with module children, `error` only without a tracker. Metrics need low-cardinality labels and one gated nonblocking nonthrowing wrapper. One analytics SDK module types events, normalizes names/keys, gates init on consent and resets on logout. Propagate errors to root. Exclude secrets and PII from error context.
 user-invocable: false
 ---
 
 # Software Instrumentation
 
-Match cues. Recipes age.
+Adapt. Steps age.
 
 Agree on scope. Releases, features, hooks grant nothing. Denied/unreadable opt-in bars remote capture, enqueue, send. Recover independently.
 
@@ -14,7 +14,7 @@ Agree on scope. Releases, features, hooks grant nothing. Denied/unreadable opt-i
 
 See [logging.md](./references/logging.md) for:
 
-- logger setup, progress/skips, levels, context, incidents without trackers
+- setup, progress/skips, levels, context, no tracker
 
 See [metrics.md](./references/metrics.md) for:
 
@@ -22,11 +22,11 @@ See [metrics.md](./references/metrics.md) for:
 
 See [error-handling.md](./references/error-handling.md) for:
 
-- catches, propagation, recovery, invalid optional/required state, causes, messages, boundaries, reporting owner/failure, export loss
+- catches, recovery, quiet optional defaults vs corrupt state, safe causes, messages, boundaries, owner, contain reporter failure, drop unsafe records, flag export loss
 
 See [error-tracking.md](./references/error-tracking.md) for:
 
-- incidents, contracts, wrappers, destinations, serialization, PII, breadcrumbs, sampling, traces, service/module timing
+- incidents, contracts, one wrapper, destinations, serialization, PII, breadcrumbs, sampling, service/module traces
 
 See [product-event-tracking.md](./references/product-event-tracking.md) for:
 
