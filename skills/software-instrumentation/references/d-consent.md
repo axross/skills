@@ -40,11 +40,11 @@ Keep reporting off unless the sender can enforce that exact result even after en
 
 Apply the same startup and withdrawal rules first, including worker recovery.
 
-Keep the JS mapping. Add only uncaught app-owned Java `DraftStorageException` mapped to `draft_storage_failed`. Exclude other exceptions, native binary crashes, hangs and OS terminations. Classify and sanitize before queuing. Disable a path that writes a raw dump first.
+Map only the draft reader’s own JS `DraftSchemaError` to `draft_schema_invalid`. Add only uncaught app-owned Java `DraftStorageException` mapped to `draft_storage_failed`. Exclude other exceptions, native binary crashes, hangs and OS terminations. Classify and sanitize before queuing. Disable a path that writes a raw dump first.
 
 Allow one item. Errors and timings require matching fresh UUIDv4 IDs in 32 lowercase hex digits, numeric Unix occurrence or end time and exact build manifest release, distribution and environment. Optional headers are UTC ISO 8601 send time and exact encoded byte length besides item type and applicable ID.
 
-JS errors retain strict constants without exceptions or frames.
+JS errors require platform javascript, message `draft_schema_invalid`, level error, feature drafts and operation load. Exclude exceptions and frames.
 
 Java errors require platform java, fatal severity, feature drafts, operation load and one fixed `DraftStorageException` with value `draft_storage_failed`. Limit frames to shipped modules, methods, source basenames and integer lines. Only for obfuscation allow one `proguard` mapping image with its matching UUID.
 

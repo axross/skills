@@ -6,6 +6,12 @@ Never run a page loader and a bundled collector for the same stream.
 They can split device identity and double automatic counts. Prefer checking
 what an existing loader emits before adding events.
 
+## Submission
+
+Never wait for analytics on a user path. In debugging or a manual release
+check, prefer awaiting the original submission to inspect its status before
+checking receipt. A resolved promise can carry a failure code.
+
 ## Identity across visits
 
 Accept the loss of anonymous return counts before removing persistent

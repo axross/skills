@@ -2,7 +2,7 @@
 
 ## Incident evidence
 
-Prefer an authorized direct issue read over a pasted stack to retain breadcrumbs, tags, release and environment.
+You must favor an authorized direct issue read over a pasted stack to retain breadcrumbs, tags, release and environment.
 
 Confirm the installation first to avoid investigating the wrong data.
 

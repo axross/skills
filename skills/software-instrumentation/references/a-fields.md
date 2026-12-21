@@ -17,7 +17,7 @@ the source because received values can disappear from indexes or selectors.
 Keep occurrence details on events. A profile change replaces the current
 value and affects future events. Write origins such as first plan and signup source once.
 Replace current attributes, increment totals, distinguish ordered list
-additions from unique additions and remove obsolete values. Respect update
+additions from unique ones. Remove a list item to preserve its siblings or clear the entire attribute. Respect update
 limits and prefer bounding list size. Never hardcode build or environment
 constants as person attributes.
 
