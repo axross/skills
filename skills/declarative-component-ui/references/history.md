@@ -18,7 +18,7 @@ Prefer local feedback for navigation that may exceed the project’s response bu
 
 ## Search inputs
 
-Enclose interactive search reads in their own pending boundary or a static page can switch entirely to client rendering. Prefer the smallest interactive leaf and server inputs for display-only values.
+Enclose every client-side URL search parameter read in its own pending boundary or a static page can switch entirely to client rendering. Prefer the smallest client leaf and server inputs for display-only values.
 
 ## History
 
@@ -28,4 +28,4 @@ Prefer typed routes in new apps to catch broken links. Prefer history updates ob
 
 For internal navigation intercept the destination into a parallel overlay slot with an empty default. Keep the direct route a complete page for sharing, refresh and crawling. Dismiss with Back so the underlying URL returns.
 
-Using the wrong router is Critical. Ordinary internal anchors and uncontained interactive search reads are Major. Hiding an overlay while retaining its address is Minor.
+Using the wrong router is Critical. Ordinary internal anchors and uncontained client-side URL search parameter reads are Major. Hiding an overlay while retaining its address is Minor.

@@ -14,7 +14,7 @@ Prefer the slow segment over root loading to keep other destinations visible. Wh
 
 ## Region size
 
-Prefer separate boundaries for independent regions and one boundary for parts that must appear together to prevent staggered arrival. An invisible fallback may isolate deferred work below the fold. Enclose every suspending promise or interactive search read in a boundary so it cannot block the page.
+Prefer separate boundaries for independent regions and one boundary for parts that must appear together to prevent staggered arrival. An invisible fallback may isolate deferred work below the fold. Enclose every suspending promise or client-side URL search parameter read in a boundary so it cannot block the page.
 
 ## Pregeneration
 
