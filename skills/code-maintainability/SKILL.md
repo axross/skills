@@ -6,38 +6,30 @@ user-invocable: false
 
 # Code Maintainability
 
-Write, refactor and review alike. Flag offending changed code in review. Name and defer to owning skills. Summarize to avoid drift. Skip rules needing absent conventions. Derive steps as recipes age with better models.
+Write, refactor and review alike. Flag violations in changed code. Name and defer to owning skills. Summarize to avoid drift. Skip rules needing absent conventions. Derive steps as models improve.
 
 ## Names
 
-See [naming-and-organization.md](./references/naming-and-organization.md) for:
-
-- identifiers, defaults, files, siblings, routes and tiers. Names aid search.
+[Identifiers, defaults, files, siblings, routes and tiers](./references/naming-and-organization.md). Names aid search.
 
 ## Boundaries
 
-See [abstraction-boundaries.md](./references/abstraction-boundaries.md) for:
-
-- vague objects, multi-job names, cohesion, cross-tier imports, server/client splits and domain pipelines. Coupling spreads edits.
+[Vague objects, two verbs, descriptive clauses, cohesion, cross-tier imports, server/client splits and domain pipelines](./references/abstraction-boundaries.md). Coupling spreads edits.
 
 ## Clarity
 
-See [complexity-and-readability.md](./references/complexity-and-readability.md) for:
-
-- flow, budgets, types, literals, suppressions, dead code, comments and owed docs. Clarity saves time.
+[Flow, nesting, budgets, repeated inline types, banned escapes, literals, suppressions, dead code, comments and changed declarations even without docs or throws tags](./references/complexity-and-readability.md). Ease reading.
 
 ## Scope
 
-See [scope-discipline.md](./references/scope-discipline.md) for:
-
-- repetition, abstractions, unused options, generics, clever code, server UI duties, diff scope and size. Excess hides bugs.
+[Repetition, abstractions, unused options, single-type generics, clever code, server UI duties (unrelated fetches), diff scope and size](./references/scope-discipline.md). Excess hides bugs.
 
 ## Caller outcomes
 
-Success can mask failure. Trace actual command, interpreter, options, context and target kinds per runner and platform policy. Trace changed inputs to child arguments. Preserve required statuses, streams, files and state.
+Success can mask failure. Trace caller command, interpreter, options, context and target kinds per runner and platform policy. Trace changed inputs to child arguments, then success, failure and cleanup codes to caller. Keep required codes, streams, files and state.
 
-Trace error settings. Check that errors meant for `catch` terminate. Failed launch has no child exit code. Capture needed codes immediately, before logs or cleanup. Return or exit as invoked with the caller's failure precedence. Check stages separately for hidden codes if streaming permits. SHOULD force early failure with final success to check parent status, then check successful output delivery.
+Trace error settings. Check that errors meant for `catch` terminate. Handle launch errors separately (no child code). Capture needed codes at once before logs or cleanup. Return or exit as invoked with caller failure precedence. Run and check stages separately for masked required codes if streaming permits. SHOULD fail a relevant stage with final success, check parent status, then verify successful output delivery.
 
 Track resources from acquisition to release on success, error and supported interruption. Check signal cleanup and resumption, exit or propagation. SHOULD inspect leftovers after success, post-acquisition error and relied-on interruptions.
 
-Use documented checks and linter versions. Follow project verification guidance, else test defect and preservation cases. Run from the parent via supported launcher. Before acceptance check arguments if launched and caller results including codes after logs and cleanup on success, failure and launch error. Compare to expectations. List untested paths. SHOULD consult security at trust boundaries and maintainability on names or shared structure. Absent either, apply policy and record open decisions with evidence.
+Use documented checks and linter versions. Follow project verification, else test defect and preservation cases. Use supported launcher from parent. Before acceptance verify child arguments (same for fixed inputs) and parent results including codes after logs and cleanup on success and failure. Verify launch errors. List untested paths. SHOULD consult security at trust boundaries and maintainability on names or shared structure. Absent either, apply policy and record open decisions with evidence.
