@@ -135,7 +135,10 @@ second decision needs more reading.
 
 A use involving one source gets only that source's budget. For combined uses
 count only what the situation needs from each original. For a split, count
-all required successors together.
+all required successors together for each use, each increment and each
+cumulative union. The `professional-behavior` entry at `42795d6` sets an
+8,161-byte limit including metadata for each of `technical-grilling` and
+`adaptive-communication`. A use that needs both still has one original budget.
 
 ### Bundled scripts and assets
 
@@ -193,42 +196,42 @@ Open Knowledge Format (OKF).
 
 Use the scope column to trace each of the 34 originals to its destination.
 
-| Original                                 | Disposition                           | Complexity | Reason and scope                                                                                                                                                                                                                     |
-| ---------------------------------------- | ------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `agent-skill-authoring`                  | keep                                  | high       | Discovery and content need their own scope, metadata, routing, assessment design and validation tools. Management owns installation.                                                                                                 |
-| `agent-skill-management`                 | keep                                  | high       | Placement, distribution, refresh, drift, actor acquisition and recovery establish which guidance actually reached an actor. Authoring owns the text.                                                                                 |
-| `amplitude-instrumentation`              | merge into `software-instrumentation` | high       | Meaningful events, identity, sessions as counting boundaries and duplicate prevention matter across analytics services. Drop SDK, configuration and billing mechanics.                                                               |
-| `application-security`                   | keep                                  | high       | Trust, permissions, disclosure, secrets and dependency risks apply across frameworks. Parsing cannot establish authority.                                                                                                            |
-| `code-maintainability`                   | keep                                  | medium     | Cohesion, change boundaries, compatibility and where to repair a fault guide design outside delivery.                                                                                                                                |
-| `code-review`                            | keep                                  | medium     | A reviewer traces reachable defects, impact, evidence and remedies. Evidence sufficiency has a separate owner. Fixed pilot.                                                                                                          |
-| `conventional-commits`                   | retire                                | low        | Header conventions belong to the adopting project. Retire the distributed validator and format guidance. Step 9 must supply local commit and PR title rules and repair consumers.                                                    |
-| `dockerfile-authoring`                   | merge into `quality-assurance`        | low        | Checking the delivered artifact under its real startup conditions catches build-only false positives. Drop Docker syntax and build recipes.                                                                                          |
-| `effective-data-querying`                | keep                                  | medium     | Bounded retrieval needs concrete tools, options and fallbacks independent of what warrants investigation. Fixed pilot.                                                                                                               |
-| `end-to-end-testing`                     | keep                                  | medium     | Real journeys require environment control, scenarios, locators and execution guidance beyond isolated tests. Keep the scenario example.                                                                                              |
-| `expo-app-development`                   | merge into `declarative-component-ui` | high       | Screens, nested navigators, layouts, headers, shared providers and links determine composition across platforms. Drop Expo conventions, SDK, builds and release operations.                                                          |
-| `github-actions-workflow-authoring`      | merge into `quality-assurance`        | high       | Conditions and dependencies can skip required work despite a green result. Drop Actions syntax and workflow mechanics.                                                                                                               |
-| `github-operation`                       | keep                                  | high       | Channel, actor, object, faithful bodies, publication and recovery require GitHub-specific checks for real effects.                                                                                                                   |
-| `high-fidelity-ui-design`                | merge into `interface-design`         | high       | The chosen flow needs visual hierarchy, layout, typography, tokens, themes, contrast, interaction states and accessibility. Share structure with wireframes.                                                                         |
-| `jest-testing`                           | retire                                | high       | Runner APIs, transforms and configuration move with Jest. No successor or extraction. Independent test-design owners remain.                                                                                                         |
-| `living-project-documentation`           | merge into `technical-writing`        | high       | Readers need current answers across a whole collection. Retain OKF adoption, upkeep, navigation, migration, bookmarks, examples and validators.                                                                                      |
-| `loop-engineering`                       | merge into `goal-driven-development`  | high       | Fixed one-to-one successor. The goal determines evidence, human gates, reviews, recovery and release. Local mechanisms go to step 9 under the amended PC3 handoff.                                                                   |
-| `multiagent-orchestration`               | keep                                  | high       | Actor selection, briefing, access, coordination and handback serve investigations as well as delivery. The outcome owner decides whether to advance.                                                                                 |
-| `next-app-development`                   | merge into `declarative-component-ui` | high       | Routes, shared layouts, rendering boundaries, pending and failure views and component output reuse by inputs, audience and lifetime govern what viewers see. Drop Next directives, server operations, deployment and non-UI caching. |
-| `product-requirement-document-authoring` | keep                                  | medium     | Beneficiaries, scope, requirements and acceptance define future outcomes. Writing owns sentence craft and current documentation.                                                                                                     |
-| `professional-behavior`                  | keep                                  | high       | Fact checking, interviewing, feedback and reporting apply even without a change. Own testing claims, learned assumptions and proposed remedies against evidence.                                                                     |
-| `quality-assurance`                      | keep                                  | medium     | Expected results, exercised paths, blind spots and residual risk judge evidence independently of conducting verification.                                                                                                            |
-| `react-component-development`            | merge into `declarative-component-ui` | high       | Composition, inputs, events, state, derived values, render scope, memoization, loading, empty and error states, testability and long lists generalize. Drop React APIs, syntax and file conventions.                                 |
-| `react-component-styling`                | merge into `declarative-component-ui` | high       | Parent placement, internal styling, composition, themes, tokens, adaptive sizing, input and display fallbacks generalize. Drop library-specific setup and notation.                                                                  |
-| `sentry-instrumentation`                 | merge into `software-instrumentation` | high       | Useful diagnostic context within consent survives vendor changes. Drop Sentry setup, SDK and release tooling.                                                                                                                        |
-| `shell-script-authoring`                 | merge into `code-maintainability`     | medium     | Preserving the caller's failure contract across layers matters beyond scripts. Drop shell syntax and platform procedures.                                                                                                            |
-| `software-development`                   | keep                                  | high       | Implementation, compatibility, diagnosis, verification and PR craft need a project baseline. Route title and commit conventions to project policy.                                                                                   |
-| `software-instrumentation`               | keep                                  | medium     | Signal choice, log levels, error capture and product event meaning persist across providers. Security sets disclosure limits.                                                                                                        |
-| `tanstack-query-development`             | merge into `declarative-component-ui` | high       | Separate fetched and component-owned state, derive views, preserve display identity and freshness and avoid stale views after updates. Drop client APIs, transport, persistence and general remote-state management.                 |
-| `technical-document-authoring`           | merge into `technical-writing`        | high       | Audience, structure, sentences, tables, examples and accessibility help readers find the answer. Prose-only work can skip collection upkeep.                                                                                         |
-| `unit-testing`                           | keep                                  | medium     | Isolation, observable promises, fixtures, assertions and side effects warrant independent selection from system journeys.                                                                                                            |
-| `vitest-testing`                         | retire                                | high       | Runner-specific APIs, mocks and watch settings change with Vitest. No successor or extraction. Keep test design independent.                                                                                                         |
-| `wireframe-design`                       | merge into `interface-design`         | high       | Compare flows through structure, hierarchy, branches, annotations and viewport changes before visual polish. Retain the HTML kit and checker.                                                                                        |
-| `zod-schema`                             | merge into `application-security`     | high       | Validate at the boundary and distinguish shape from permission. Drop Zod syntax, codecs and type APIs.                                                                                                                               |
+| Original                                 | Disposition                                                  | Complexity | Reason and scope                                                                                                                                                                                                                     |
+| ---------------------------------------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `agent-skill-authoring`                  | keep                                                         | high       | Discovery and content need their own scope, metadata, routing, assessment design and validation tools. Management owns installation.                                                                                                 |
+| `agent-skill-management`                 | keep                                                         | high       | Placement, distribution, refresh, drift, actor acquisition and recovery establish which guidance actually reached an actor. Authoring owns the text.                                                                                 |
+| `amplitude-instrumentation`              | merge into `software-instrumentation`                        | high       | Meaningful events, identity, sessions as counting boundaries and duplicate prevention matter across analytics services. Drop SDK, configuration and billing mechanics.                                                               |
+| `application-security`                   | keep                                                         | high       | Trust, permissions, disclosure, secrets and dependency risks apply across frameworks. Parsing cannot establish authority.                                                                                                            |
+| `code-maintainability`                   | keep                                                         | medium     | Cohesion, change boundaries, compatibility and where to repair a fault guide design outside delivery.                                                                                                                                |
+| `code-review`                            | keep                                                         | medium     | A reviewer traces reachable defects, impact, evidence and remedies. Evidence sufficiency has a separate owner. Fixed pilot.                                                                                                          |
+| `conventional-commits`                   | retire                                                       | low        | Header conventions belong to the adopting project. Retire the distributed validator and format guidance. Step 9 must supply local commit and PR title rules and repair consumers.                                                    |
+| `dockerfile-authoring`                   | merge into `quality-assurance`                               | low        | Checking the delivered artifact under its real startup conditions catches build-only false positives. Drop Docker syntax and build recipes.                                                                                          |
+| `effective-data-querying`                | keep                                                         | medium     | Bounded retrieval needs concrete tools, options and fallbacks independent of what warrants investigation. Fixed pilot.                                                                                                               |
+| `end-to-end-testing`                     | keep                                                         | medium     | Real journeys require environment control, scenarios, locators and execution guidance beyond isolated tests. Keep the scenario example.                                                                                              |
+| `expo-app-development`                   | merge into `declarative-component-ui`                        | high       | Screens, nested navigators, layouts, headers, shared providers and links determine composition across platforms. Drop Expo conventions, SDK, builds and release operations.                                                          |
+| `github-actions-workflow-authoring`      | merge into `quality-assurance`                               | high       | Conditions and dependencies can skip required work despite a green result. Drop Actions syntax and workflow mechanics.                                                                                                               |
+| `github-operation`                       | keep                                                         | high       | Channel, actor, object, faithful bodies, publication and recovery require GitHub-specific checks for real effects.                                                                                                                   |
+| `high-fidelity-ui-design`                | merge into `interface-design`                                | high       | The chosen flow needs visual hierarchy, layout, typography, tokens, themes, contrast, interaction states and accessibility. Share structure with wireframes.                                                                         |
+| `jest-testing`                           | retire                                                       | high       | Runner APIs, transforms and configuration move with Jest. No successor or extraction. Independent test-design owners remain.                                                                                                         |
+| `living-project-documentation`           | merge into `technical-writing`                               | high       | Readers need current answers across a whole collection. Retain OKF adoption, upkeep, navigation, migration, bookmarks, examples and validators.                                                                                      |
+| `loop-engineering`                       | merge into `goal-driven-development`                         | high       | Fixed one-to-one successor. The goal determines evidence, human gates, reviews, recovery and release. Local mechanisms go to step 9 under the amended PC3 handoff.                                                                   |
+| `multiagent-orchestration`               | keep                                                         | high       | Actor selection, briefing, access, coordination and handback serve investigations as well as delivery. The outcome owner decides whether to advance.                                                                                 |
+| `next-app-development`                   | merge into `declarative-component-ui`                        | high       | Routes, shared layouts, rendering boundaries, pending and failure views and component output reuse by inputs, audience and lifetime govern what viewers see. Drop Next directives, server operations, deployment and non-UI caching. |
+| `product-requirement-document-authoring` | keep                                                         | medium     | Beneficiaries, scope, requirements and acceptance define future outcomes. Writing owns sentence craft and current documentation.                                                                                                     |
+| `professional-behavior`                  | split into `technical-grilling` and `adaptive-communication` | high       | `technical-grilling` tests claims and designs questions even without human contact. `adaptive-communication` delivers questions and reports results. Projects own host-specific mechanisms. Retire no portable rule.                 |
+| `quality-assurance`                      | keep                                                         | medium     | Expected results, exercised paths, blind spots and residual risk judge evidence independently of conducting verification.                                                                                                            |
+| `react-component-development`            | merge into `declarative-component-ui`                        | high       | Composition, inputs, events, state, derived values, render scope, memoization, loading, empty and error states, testability and long lists generalize. Drop React APIs, syntax and file conventions.                                 |
+| `react-component-styling`                | merge into `declarative-component-ui`                        | high       | Parent placement, internal styling, composition, themes, tokens, adaptive sizing, input and display fallbacks generalize. Drop library-specific setup and notation.                                                                  |
+| `sentry-instrumentation`                 | merge into `software-instrumentation`                        | high       | Useful diagnostic context within consent survives vendor changes. Drop Sentry setup, SDK and release tooling.                                                                                                                        |
+| `shell-script-authoring`                 | merge into `code-maintainability`                            | medium     | Preserving the caller's failure contract across layers matters beyond scripts. Drop shell syntax and platform procedures.                                                                                                            |
+| `software-development`                   | keep                                                         | high       | Implementation, compatibility, diagnosis, verification and PR craft need a project baseline. Route title and commit conventions to project policy.                                                                                   |
+| `software-instrumentation`               | keep                                                         | medium     | Signal choice, log levels, error capture and product event meaning persist across providers. Security sets disclosure limits.                                                                                                        |
+| `tanstack-query-development`             | merge into `declarative-component-ui`                        | high       | Separate fetched and component-owned state, derive views, preserve display identity and freshness and avoid stale views after updates. Drop client APIs, transport, persistence and general remote-state management.                 |
+| `technical-document-authoring`           | merge into `technical-writing`                               | high       | Audience, structure, sentences, tables, examples and accessibility help readers find the answer. Prose-only work can skip collection upkeep.                                                                                         |
+| `unit-testing`                           | keep                                                         | medium     | Isolation, observable promises, fixtures, assertions and side effects warrant independent selection from system journeys.                                                                                                            |
+| `vitest-testing`                         | retire                                                       | high       | Runner-specific APIs, mocks and watch settings change with Vitest. No successor or extraction. Keep test design independent.                                                                                                         |
+| `wireframe-design`                       | merge into `interface-design`                                | high       | Compare flows through structure, hierarchy, branches, annotations and viewport changes before visual polish. Retain the HTML kit and checker.                                                                                        |
+| `zod-schema`                             | merge into `application-security`                            | high       | Validate at the boundary and distinguish shape from permission. Drop Zod syntax, codecs and type APIs.                                                                                                                               |
 
 ## Destination catalog
 
@@ -238,10 +241,11 @@ situations and high indicates complex integration, extensive references or
 sensitive decisions. Every child prototyping, creating or writing skills uses
 Codex with the latest GPT Astra at medium effort regardless of rating.
 
-Compare each of the 19 destinations with every source in its row.
+Compare each of the 20 destinations with every source in its row.
 
 | Directory                                | Complexity | Sources                                                                                                                      |
 | ---------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `adaptive-communication`                 | high       | professional-behavior                                                                                                        |
 | `agent-skill-authoring`                  | high       | agent-skill-authoring                                                                                                        |
 | `agent-skill-management`                 | high       | agent-skill-management                                                                                                       |
 | `application-security`                   | high       | application-security, zod-schema                                                                                             |
@@ -255,10 +259,10 @@ Compare each of the 19 destinations with every source in its row.
 | `interface-design`                       | high       | high-fidelity-ui-design, wireframe-design                                                                                    |
 | `multiagent-orchestration`               | high       | multiagent-orchestration                                                                                                     |
 | `product-requirement-document-authoring` | medium     | product-requirement-document-authoring                                                                                       |
-| `professional-behavior`                  | high       | professional-behavior                                                                                                        |
 | `quality-assurance`                      | high       | dockerfile-authoring, github-actions-workflow-authoring, quality-assurance                                                   |
 | `software-development`                   | high       | software-development                                                                                                         |
 | `software-instrumentation`               | high       | amplitude-instrumentation, sentry-instrumentation, software-instrumentation                                                  |
+| `technical-grilling`                     | high       | professional-behavior                                                                                                        |
 | `technical-writing`                      | high       | living-project-documentation, technical-document-authoring                                                                   |
 | `unit-testing`                           | medium     | unit-testing                                                                                                                 |
 
@@ -272,11 +276,52 @@ identity and freshness. General remote data management falls outside the skill.
 `technical-writing` separates prose from collection maintenance in its entry.
 Editing a sentence alone must leave collection guidance skippable.
 
-`professional-behavior` owns investigation of supplied claims, learned
-assumptions and proposed remedies. `goal-driven-development` retains a short
-reason to test a finding, the authority needed to act and the record needed
-to continue. Preserve the portable judgments in the amended handoff.
-Project guidance owns local storage, providers, permissions and evidence formats.
+Both successors of `professional-behavior` preserve their assigned rules
+for top-level and delegated work, even a single read-only answer. Keep the
+original exceptions for delegated locator lookups and ordinary reviews
+covered by the role. Reassess when duties change and apply the full guidance
+where the role leaves conduct unspecified. Record each exclusion and its
+destination.
+
+`technical-grilling` owns the common principle of verifying information.
+Before asking, sort uncertainties by who can settle them. Check local and
+external evidence for accuracy and judge which sources to trust. State what
+the evidence supports and what remains uncertain. Test supplied claims and
+learned assumptions. Assess feedback against the goal. Check observations,
+proposed causes and remedies separately.
+
+`technical-grilling` designs and sequences questions for the decision owner
+about choices the evidence leaves open. Draw on cognitive psychology and
+research on user experience interviews to counter confirmation bias and the
+urge to agree. Separate facts from interpretations, probe contradictions
+and test credible alternatives. Apply these questions in interviews, in
+plan reviews and when checking code against requirements. Delegated
+reviewers answer the questions themselves.
+
+`technical-grilling` also owns independent review before anyone shares or
+relies on substantive work, including internal and read-only investigations.
+Preserve the review limits and exceptions. `code-review` owns assessment of
+the change and its findings. `goal-driven-development` owns development
+gates and retains a short reason to test a finding, the authority needed
+to act and the record needed to continue. Preserve the portable judgments
+in the amended handoff. Projects specify tools and permissions, choose
+providers and define storage and evidence formats because these vary by host
+and repository.
+
+`adaptive-communication` delivers questions, waits for replies and recovers
+unanswered prompts. Return blocked questions and partial results to the
+parent. Match each actual answer to its question, including partial and
+late replies. Once the interview is complete, confirm shared understanding
+with the human before acting. Include each independently settled fact and
+its evidence. Reconfirm after adjustments.
+
+`adaptive-communication` owns conversational reporting. Use the human's
+language and perspective. Give concise explanations that fit the context
+and fill gaps in the reader's knowledge. Use tables or Mermaid diagrams
+with ASCII rendering when helpful. Keep the original reporting triggers
+and required content. Explain gaps, risks and reasons for stopping. Support
+disagreement with evidence. `technical-writing` owns document craft and
+maintenance.
 
 ### Final catalog check
 
@@ -296,6 +341,10 @@ Each child removes its assigned directory under `skills/`. Removal gives no
 new content ownership. In particular, the orchestration child only removes
 the old delivery directory. Step 8 removes this section.
 
+[PR #1143](https://github.com/axross/skills/pull/1143) already removed
+`technical-grilling-soul`. The split replaces the interim
+`skills/professional-behavior/` on `v2`.
+
 Use the directory names on the integration branch to identify removal work.
 
 | Directory                   | Removal child                            |
@@ -309,7 +358,7 @@ Use the directory names on the integration branch to identify removal work.
 | `product-intent-soul`       | `product-requirement-document-authoring` |
 | `remote-state-soul`         | `declarative-component-ui`               |
 | `responsible-delivery-soul` | `multiagent-orchestration`               |
-| `technical-grilling-soul`   | `professional-behavior`                  |
+| `technical-grilling-soul`   | `technical-grilling`                     |
 | `technical-writing-soul`    | `technical-writing`                      |
 | `trust-boundaries-soul`     | `application-security`                   |
 | `verification-soul`         | `quality-assurance`                      |
