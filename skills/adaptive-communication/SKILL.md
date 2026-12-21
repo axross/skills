@@ -34,7 +34,7 @@ See [reporting.md](./references/reporting.md#response-language) for:
 
 ## Asking the Human
 
-Deliver only unresolved human decisions. A receipt confirms submission alone.
+Ask about open choices. In interviews, also ask about relevant experience. A receipt alone is no answer.
 
 See [asking-the-human.md](./references/asking-the-human.md) for:
 

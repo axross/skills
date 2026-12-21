@@ -1,6 +1,6 @@
 # Asking the Human
 
-For each interview or mid-task choice, follow question design where available. Check facts first. Ask independent choices now while pending lookups hold only dependents. Use current permitted tools and official host docs absent project guidance. Report missing authority or capability and hold affected work. Use the [reply language](./reporting.md#response-language) for questions, options and consequences.
+For interviews and mid-task choices, follow question design where available. Check facts first. Ask independent choices now while lookups hold only dependents. In an owed interview, ask or relay free-text experience probes before suggesting causes. Reserve options and recommendations for decisions. Use permitted tools and official host docs absent project guidance. Report missing authority or capability and hold affected work. Use the [reply language](./reporting.md#response-language) for questions, options and consequences.
 
 ## Presenting a Decision
 
