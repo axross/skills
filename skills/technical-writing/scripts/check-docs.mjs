@@ -24,7 +24,7 @@ findings, or 2 for incomplete checks or a bad invocation.`;
 const validatorDigest =
   "7f92df7d6a2118a5b7e5c388aa97de48f6ad31b942abc9e2fc7d344830661f49";
 const reviewRule =
-  "references/documentation-structure.md#review-the-declared-type";
+  "references/bundle.md#review-the-declared-type";
 
 /**
  * run the pinned validator on the original tree and retain all diagnostic levels.

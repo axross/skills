@@ -9,62 +9,62 @@ user-invocable: true
 Order by engineers', reviewers' and operators' questions.
 Review by these rules, citing faulty passages.
 
-Defer to PRDs for plans, spec structure, requirement wording and acceptance
-criteria, skill authoring for skill and reference specifics, reporting
-for chat, progress and completion, UI design for UI accessibility.
-Summarize to prevent drift. If no owner, use these rules.
-Keywords use [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
+Defer plans, spec structure, requirement wording and acceptance criteria to PRDs,
+skill/reference rules to skill authoring, chat, progress and
+completion to reporting, UI accessibility to design. Summarize to avoid drift.
+If unowned, use these rules.
+Apply [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
 ## Write or review
 
-Plain English clarifies exceptions even in specs. Prose skips collections.
+Plain English shows exceptions even in specs. Prose skips collections.
 
 See [audience.md](./references/audience.md) for:
 
-- reader knowledge/access, scope gaps, prerequisites, self-containment, tutorial, how-to, reference or explanation, split or label mixes
+- reader knowledge/access, scope gaps, prerequisites, self-containment, tutorial, how-to, reference or explanation, split/label mixes
 
 See [flow.md](./references/flow.md) for:
 
-- openings (runbook success and prerequisites, proposal decision, stakes and inaction cost), order, headings, paragraphs, detail and links
+- openings (runbook success/prerequisites, proposal decision, stakes, inaction cost), order, headings, paragraphs, concept timing, detail, links
 
 See [prose.md](./references/prose.md) for:
 
-- actors, addressing readers, tense, sequence, verbs, filler, colon labels, terms, acronyms and pronouns
+- actors, addressing readers, tense, sequence, verbs, filler, colon labels, terms, acronyms, pronouns
 
 See [formats.md](./references/formats.md) for:
 
-- numbered steps, choices, results, parallel lists/tables, commands, literals, UI labels, code setup/output, Mermaid and captions
+- numbered steps, choices, results, parallel lists/tables, leads, commands, literals, UI labels, code setup/output, Mermaid, diagram prose, captions
 
 See [voice.md](./references/voice.md) for:
 
-- tone, blame, inclusion, dates, units, CEFR C1 cap on general English, exemptions, accessibility, code fence languages, publication, duplicates and upkeep
+- tone, blame, inclusion, dates, units, CEFR C1 cap on general English, exemptions, accessibility (alt text, color, headings, links, code fence languages), publishing, duplicates, upkeep
 
 ## Maintain collections
 
 Keep current behavior, constraints, procedures and exceptions findable.
-Plans state intent. Git commits and PRs log changes and checks. Check routes
-as edits break bookmarks. `docs/` is the docs root.
+Plans give intent. Git commits and PRs log changes and checks.
+Check routes. Edits break bookmarks. `docs/` is the docs root.
 
 See [setup.md](./references/setup.md) for:
 
-- [first index and guide](./references/setup.md#start-with-a-reader), migrating even valid bundles, format-only work and evidence
+- [first index/guide](./references/setup.md#start-with-a-reader), migrating even valid bundles, formatting alone, evidence
 
 See [upkeep.md](./references/upkeep.md) for:
 
-- [placing first guides](./references/upkeep.md#choose-the-home-for-an-edit), pre-plan reading, claims, splits, merges and [stale caller checks](./references/upkeep.md#verify-a-readers-route)
+- [placing first guides](./references/upkeep.md#choose-the-home-for-an-edit), pre-plan checks, claims, splits, merges, [stale caller checks](./references/upkeep.md#verify-a-readers-route)
 
 See [bundle.md](./references/bundle.md) for:
 
-- [diagrams even offline](./references/bundle.md#diagrams), [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md) metadata, types, indexes and glossary
+- [diagrams even offline](./references/bundle.md#diagrams), [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md) metadata, types, indexes, glossary
 
 See [ops.md](./references/ops.md) for:
 
-- [Procedure prerequisites, authority, success and recovery](./references/ops.md#permission-and-execution), choices, guarantees, boundaries and contributors
+- [Procedure prerequisites, authority, success, recovery](./references/ops.md#permission-and-execution), choices, guarantees, boundaries, contributors
 
 See [links.md](./references/links.md) for:
 
-- callers, supported paths, fragments, IDs and portable citations
+- callers, supported paths, fragments, IDs, portable citations
 
 See [validators.md](./references/validators.md) for:
 
-- focused checks pre-OKF, whole root for adoption, migration and edits, warnings, types and exports
+- focused checks pre-OKF, whole root for adoption, migration and edits, diagnosis, warnings, types, exports
