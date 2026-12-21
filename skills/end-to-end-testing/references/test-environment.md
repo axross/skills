@@ -145,7 +145,7 @@ Content changes can invalidate hard-coded expectations. Centralize authenticatio
 **Guidelines:**
 
 - SHOULD fetch expected values from the system's own API and compare them against the UI, rather than hard-coding values that drift.
-- MUST define API/data helpers in a shared location (for example `e2e/helpers/api/`), kebab-case file names, named exports.
+- MUST define API/data helpers in a shared location (for example `e2e/helpers/api/`), kebab-case file names, named exports. Shared paths and consistent casing make files predictable. Named exports make imports searchable.
 - SHOULD validate the response shape in the helper (a schema parse) so a drifted API surfaces as a clear helper failure, not a confusing assertion mismatch.
 - SHOULD call data helpers from a before-each hook rather than the test body for case-independent data to keep setup out of the behavior.
 

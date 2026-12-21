@@ -4,13 +4,13 @@ Trace each displayed value. For page text, inspect the [text sink](#text-and-htm
 
 ## Build Securely
 
-Encoding keeps an attribute intact but cannot decide which protocols may run.
+Encoding preserves attributes but cannot vet protocols.
 
 - MUST let the framework encode per output context (HTML body, attribute, URL, JS, CSS) rather than hand-rolling encoding or concatenating strings into markup — encoding for the wrong context is no protection.
 - MUST allow only `http:`/`https:` before any `href`, `src` or `style` sink. Strip `javascript:`, `data:` and unknown schemes. For dedicated contact actions the content needs, also allow validated `mailto:`/`tel:` links, supplied or generated.
 - MUST forward only a known-safe attribute allowlist (e.g., `href`, `title`) from a custom render node, never spread authored-controlled attributes onto a DOM element, and never emit event-handler attributes (`onClick`, `onError`).
 - MUST keep the authored-content format as constrained as the feature allows. For a new content source, check the [pipeline input requirements](./input-validation.md#rendering-pipeline-inputs).
-- SHOULD render an external link with the project's safe-link pattern where it defines one, and otherwise with `rel="noopener noreferrer"` and `target="_blank"`.
+- SHOULD render an external link with the project's safe-link pattern where it defines one, and otherwise with `rel="noopener noreferrer"` and `target="_blank"`. A new tab keeps the page open. The link withholds opener access and referrer.
 
 ## Text and HTML Sinks
 

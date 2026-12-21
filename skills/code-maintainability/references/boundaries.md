@@ -54,4 +54,4 @@ Check a promoted helper's imports. If it still imports its first route's setting
 
 - MUST keep broader tiers independent of narrower ones. A global module cannot import a group-only helper, and neither a global nor a group-shared module can import route-local code.
 - MUST NOT let a component in a declared design-system tier import a feature or route-local module (see [names.md](./names.md#declared-design-system-tier)); features import the tier's components by their own paths, and no barrel is required.
-- SHOULD prefer the project's configured path aliases over deep relative imports (`../../../`) that cross more than two directory levels.
+- SHOULD prefer the project's configured path aliases over deep relative imports (`../../../`) that cross more than two directory levels. Moving the importer can break a relative path while the alias stays valid.

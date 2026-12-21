@@ -6,9 +6,7 @@ user-invocable: false
 
 # Software Instrumentation
 
-Pick signals.
-
-Set scope. Releases/features/hooks grant nothing. Denied/unreadable opt-in bars remote capture/queue/send. Recover separately.
+Pick signals/scope. Releases/features/hooks grant nothing. Denied/unreadable opt-in bars remote capture/queue/send. Recover separately. Reporter failure can break requests.
 
 ## Signals
 
@@ -22,11 +20,11 @@ See [metrics.md](./references/metrics.md) for:
 
 See [recovery.md](./references/recovery.md) for:
 
-- catch/boundary owner reports if allowed before recovery/rethrow, quiet optional defaults vs corruption, safe causes/messages, contain reporter failure, drop unsafe data, flag export loss
+- catch/boundary owner reports if allowed before recovery/rethrow, quiet optional defaults vs corruption, safe causes/messages, isolate report errors, drop unsafe data, flag export loss
 
 See [tracker.md](./references/tracker.md) for:
 
-- incidents, contracts, one wrapper, destinations, serialization, PII, breadcrumbs, sampling, service/module traces
+- incidents, contracts, one wrapper, sinks, serialization, PII, breadcrumbs, sampling, service/module traces
 
 See [events.md](./references/events.md) for:
 
@@ -54,7 +52,7 @@ See [a-volume.md](./references/a-volume.md) for:
 
 See [a-repair.md](./references/a-repair.md) for:
 
-- history repair/removal
+- fix/remove history
 
 See [a-verify.md](./references/a-verify.md) for:
 
@@ -62,7 +60,7 @@ See [a-verify.md](./references/a-verify.md) for:
 
 See [a-fields.md](./references/a-fields.md) for:
 
-- payloads, profiles/groups, revenue, retries, batching/flush
+- payloads, profiles/groups, revenue, retries, batch/flush
 
 See [a-flags.md](./references/a-flags.md) for:
 
@@ -102,7 +100,7 @@ See [a-plan.md](./references/a-plan.md) for:
 
 ## Diagnostics
 
-Recheck consent. Fields can come late.
+Recheck consent. Fields may lag.
 
 See [d-access.md](./references/d-access.md) for:
 
@@ -170,7 +168,7 @@ See [d-gates.md](./references/d-gates.md) for:
 
 See [d-replay.md](./references/d-replay.md) for:
 
-- session recordings
+- session replays
 
 See [d-frames.md](./references/d-frames.md) for:
 
