@@ -6,9 +6,9 @@ user-invocable: false
 
 # Software Instrumentation
 
-Steps age.
+Pick signals.
 
-Agree on scope. Releases, features, hooks grant nothing. Denied/unreadable opt-in bars remote capture, enqueue, send. Recover independently.
+Set scope. Releases/features/hooks grant nothing. Denied/unreadable opt-in bars remote capture/queue/send. Recover separately.
 
 ## Signals
 
@@ -22,7 +22,7 @@ See [metrics.md](./references/metrics.md) for:
 
 See [error-handling.md](./references/error-handling.md) for:
 
-- catches, recovery, quiet optional defaults vs corrupt state, safe causes/messages, boundaries, owner, contain reporter failure, drop unsafe records, flag export loss
+- catch/boundary owner reports if allowed before recovery/rethrow, quiet optional defaults vs corruption, safe causes/messages, contain reporter failure, drop unsafe data, flag export loss
 
 See [error-tracking.md](./references/error-tracking.md) for:
 
@@ -54,7 +54,7 @@ See [a-volume.md](./references/a-volume.md) for:
 
 See [a-repair.md](./references/a-repair.md) for:
 
-- history repairs, removal
+- history repair/removal
 
 See [a-verify.md](./references/a-verify.md) for:
 
@@ -118,7 +118,7 @@ See [d-capture.md](./references/d-capture.md) for:
 
 See [d-consent.md](./references/d-consent.md) for:
 
-- opt-in, startup, withdrawal, policies
+- opt-in, startup/withdrawal, policies
 
 See [d-jobs.md](./references/d-jobs.md) for:
 
@@ -138,7 +138,7 @@ See [d-updates.md](./references/d-updates.md) for:
 
 See [d-flags.md](./references/d-flags.md) for:
 
-- flag evaluations, changes
+- flag reads/changes
 
 See [d-build.md](./references/d-build.md) for:
 
