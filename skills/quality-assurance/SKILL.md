@@ -15,11 +15,11 @@ Consult if available:
 - Security on CI trust crossings or artifact credential, base provenance or privilege changes
 - Maintainability on duplicate stages/job logic or names hiding artifact origin
 
-Compare repeated guards and consumers. Match sources, privileges, credentials, grants, resources per operation. Name unknowns.
+Compare repeated guards and consumers. Match sources, privileges, credentials, grants and resources per operation. Name unknowns.
 
 ## QA
 
-Cite contributor rules. Use project severity rules, floors, verdicts.
+Cite contributor rules. Use project severity rules, floors and verdicts.
 
 See [proof.md](./references/proof.md) for:
 
@@ -43,7 +43,7 @@ See [startup.md](./references/startup.md) for:
 
 ## CI
 
-Filters can leave checks pending, skips green. Compare edits to old paths, additions to needs. Trace event, activity, ref and paths through changed filters both ways, dependencies and job/step guards to commands and effects or skips. Trace changed step inputs through evaluation. Check receiver contracts even if producers skip/fail. Use event, ref, results, logs and artifacts.
+Filters can leave checks pending, skips green. Compare edits to old paths, additions to needs. Trace event, activity, ref and paths through changed filters both ways, dependencies and job/step guards to commands and effects or skips. Trace changed steps' inputs via evaluation. Check receiver contracts even if producers skip/fail. Use event, ref, results, logs and artifacts.
 
 See [jobs.md](./references/jobs.md) for:
 
