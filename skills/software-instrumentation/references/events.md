@@ -111,7 +111,7 @@ A click records intent and can open a funnel. Only a successful write establishe
 
 Counting creations, renames or deletions alone needs no failure counterpart, even at conversion. A missing completion cannot distinguish abandonment from failure. Diagnosis requires analyzable evidence from failure events, outcome or reason properties, or another signal proven equivalent. Having a tracker alone proves nothing about coverage.
 
-Even for success-only measurement, apply [error handling](./error-handling.md) and [tracking](./error-tracking.md) to unexpected failures. Measure required outcomes separately. Expected rejection, cancellation and abandonment need not indicate faults.
+Even for success-only measurement, apply [error handling](./recovery.md) and [tracking](./tracker.md) to unexpected failures. Measure required outcomes separately. Expected rejection, cancellation and abandonment need not indicate faults.
 
 **Example:**
 

@@ -41,9 +41,9 @@ Initialization controls privacy as well as diagnosis. Scattered imports let feat
 
 ## Capturing Exceptions
 
-Capture exceptions that deserve human attention. Expected validation failures and ordinary missing records train readers to ignore alerts. For the decision to report, rethrow or recover a caught error use [error-handling.md](./error-handling.md).
+Capture exceptions that deserve human attention. Expected validation failures and ordinary missing records train readers to ignore alerts. For the decision to report, rethrow or recover a caught error use [recovery.md](./recovery.md).
 
-- MUST apply the [collection contract](#collection-contract) before calling the tracker. For a permitted report, follow the placement in [error-handling.md](./error-handling.md).
+- MUST apply the [collection contract](#collection-contract) before calling the tracker. For a permitted report, follow the placement in [recovery.md](./recovery.md).
 - SHOULD use the permitted failure identifier or description for an eligible non-thrown state, such as an unreachable parser branch.
 - MUST NOT capture expected input-validation failures or normal not-found paths as exceptions unless they indicate abuse or a system defect.
 

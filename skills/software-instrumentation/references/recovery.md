@@ -1,6 +1,6 @@
 # Error Handling
 
-Recover or rethrow where the outcome is known. In these examples, `reportIfPermitted(...)` checks failure class and current consent, builds only destination-approved fields and contains reporter failures under the [collection contract](./error-tracking.md#collection-contract).
+Recover or rethrow where the outcome is known. In these examples, `reportIfPermitted(...)` checks failure class and current consent, builds only destination-approved fields and contains reporter failures under the [collection contract](./tracker.md#collection-contract).
 
 ## Deciding What a Caught Error Means
 
@@ -124,7 +124,7 @@ Dashboard readers may see only the headline. A minified or buried stack makes th
 
 - SHOULD write error messages that name the exact function or condition that failed, so a reported issue is actionable without opening the stack trace.
 - SHOULD include a stable operation or entity identifier in a report only when the collection contract permits that field and value.
-- MUST NOT put secrets, tokens, or raw user content into an error message — a tracker can transmit the message verbatim (see [error-tracking.md](./error-tracking.md)).
+- MUST NOT put secrets, tokens, or raw user content into an error message — a tracker can transmit the message verbatim (see [tracker.md](./tracker.md)).
 
 ```typescript
 // GOOD — the message alone explains the failure

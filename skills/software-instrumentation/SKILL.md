@@ -14,21 +14,21 @@ Set scope. Releases/features/hooks grant nothing. Denied/unreadable opt-in bars 
 
 See [logging.md](./references/logging.md) for:
 
-- setup, progress/skips, levels, context objects, no tracker
+- setup, progress/skips, info/warn/debug/error, structured context objects, no tracker
 
 See [metrics.md](./references/metrics.md) for:
 
-- health, rates/alerts, units, labels, emission
+- health, rates/alerts, counter/gauge/distribution, units, labels, emission
 
-See [error-handling.md](./references/error-handling.md) for:
+See [recovery.md](./references/recovery.md) for:
 
 - catch/boundary owner reports if allowed before recovery/rethrow, quiet optional defaults vs corruption, safe causes/messages, contain reporter failure, drop unsafe data, flag export loss
 
-See [error-tracking.md](./references/error-tracking.md) for:
+See [tracker.md](./references/tracker.md) for:
 
 - incidents, contracts, one wrapper, destinations, serialization, PII, breadcrumbs, sampling, service/module traces
 
-See [product-event-tracking.md](./references/product-event-tracking.md) for:
+See [events.md](./references/events.md) for:
 
 - actions/outcomes, wrappers, schemas, names/fields, placement, consent, identity, sessions, tests, migration
 

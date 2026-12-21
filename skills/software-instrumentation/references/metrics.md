@@ -2,13 +2,13 @@
 
 Use for writing or reviewing metric emission. Alongside logs and traces, metrics show aggregates over time by a few labels, such as request rate, latency, error rate, queue depth and saturation. Substitute the project API (StatsD, OpenTelemetry metrics, a vendor SDK or tracker metrics) for `metrics.count(...)` and `metrics.distribution(...)`.
 
-For feature use, funnel steps and conversions, follow [product events](./product-event-tracking.md). Their naming, identity and consent rules differ.
+For feature use, funnel steps and conversions, follow [product events](./events.md). Their naming, identity and consent rules differ.
 
 ## What Earns a Metric
 
 A dashboard showing the fraction of writes that fail can use a counter named `writes_total` with an `outcome` label limited to `success` and `failure`. Divide failed writes by all writes over the same interval.
 
-To find out how far the 09:14 request got, use its permitted [log milestones](./logging.md). To decide whether the failure warrants an incident report, apply the [collection contract](./error-tracking.md#collection-contract). Neither question needs a request ID on the counter.
+To find out how far the 09:14 request got, use its permitted [log milestones](./logging.md). To decide whether the failure warrants an incident report, apply the [collection contract](./tracker.md#collection-contract). Neither question needs a request ID on the counter.
 
 - SHOULD emit a metric for a health signal a dashboard or an alert watches continuously — request rate, latency, error rate, saturation.
 - SHOULD prefer a counter or a duration over a log line for anything counted or aggregated, because rolling a metric up is cheap and re-deriving it from logs is not.
