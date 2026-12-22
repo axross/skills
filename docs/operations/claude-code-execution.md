@@ -129,7 +129,7 @@ merges or closes.
 
 `multiagent-orchestration` ("Writing Coordination") requires the actual
 workspace identity to be established before writing, and leaves the arrangement
-to project policy and the assignment. This is that policy for Claude Code.
+to project policy and the assignment. This section is that policy for Claude Code:
 
 - In a cloud session the checkout is already isolated and ephemeral, so
   implement directly in it.

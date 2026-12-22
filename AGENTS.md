@@ -53,7 +53,7 @@ This file is the maintainer's standing request that every change run delegate
 as `multiagent-orchestration` ("Delegation Matrix") sets out. Apply the matrix
 at the change's checkpoints. The matrix grants no authorization. For a
 standalone investigation or review, follow the active host's
-[execution guidance](#host-and-delivery-routing).
+[execution guidance](#host-and-delivery-routing). Rules:
 
 - MUST read [README.md](./README.md) and the Development Setup guide it links
   before project commands. `software-development` owns the procedure when a
