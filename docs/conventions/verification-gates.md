@@ -13,8 +13,8 @@ Prettier format check. Three workflows sit outside it:
 [The Claude Review Workflow](#the-claude-review-workflow). A new check is a
 merge gate, a reporting tool or a scheduled audit, as the
 [Glossary](../glossary.md) defines them, or an advisory check, which reports on
-a pull request and blocks nothing. A check that does not gate needs a stated
-reason.
+a pull request and blocks nothing. A reporting tool also belongs to no npm
+script and no hook. A check that does not gate needs a stated reason.
 
 ## The Enforced-Gate Set Lives in Four Places
 
@@ -27,6 +27,7 @@ set means editing all four by hand, and a reviewer's job is to check that a
 change did.
 
 Cold merge-check jobs MUST prepare dependencies with `npm ci` before their gate.
+No check enforces this, so a reviewer checks it.
 A manifest and lockfile mismatch then fails instead of repairing the committed
 lockfile before verification. The existing `cache: npm` reuses downloaded
 package content, not an installed `node_modules` tree, so that cache does not
@@ -91,9 +92,9 @@ commit can edit, so a change could rewrite the `report` job and the `propose`
 job and run the edit with their write token and the relock token. A
 `pull_request_target` run uses the base branch's copy, which the pull request
 cannot edit, but it runs with a write token and secrets while the pull request's
-head is untrusted content that the workflow could be pointed at. Nothing
-enforces this mechanically, nor that no npm script runs the workflow or its
-shell tests; a reviewer checks the
+head is untrusted content that the workflow could be pointed at. No check
+enforces this, and none stops an npm script from running the workflow or its
+shell tests. A reviewer checks the
 [Actions workflow properties](../operations/ci-actions.md#actions-workflow-properties).
 
 ## The Claude Review Workflow

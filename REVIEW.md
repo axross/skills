@@ -227,18 +227,25 @@ repository's own fixed lens list:
 
 ## Listed Properties
 
-No test checks the properties of the workflows, so a reviewer does. For a
-change under `.github/workflows/`, `.github/actions/` or `.github/scripts/`, to
-the scripts in `package.json`, to the hooks under `.claude/`, to these lists,
-or to the action table or a linked heading in
-[CI Actions](docs/operations/ci-actions.md), check:
+No test checks the properties of the workflows, so a reviewer does. This applies
+to a change to any of these:
+
+- a file under `.github/workflows/`, `.github/actions/` or `.github/scripts/`
+- the scripts in `package.json`
+- the hooks under `.claude/`
+- the property lists below
+- in [CI Actions](docs/operations/ci-actions.md), the action table or a heading
+  that another file or a script links to
+
+Check the change against each list:
 
 - [Review workflow properties](docs/operations/review-automation.md#review-workflow-properties)
 - [Action inventory properties](docs/operations/ci-actions.md#action-inventory-properties)
 - [Composite action properties](docs/operations/ci-actions.md#composite-action-properties)
 - [Actions workflow properties](docs/operations/ci-actions.md#actions-workflow-properties)
 
-Read the lists at the base commit. Report a listed property that the change
+Read the lists at the base commit, or at the tip of the target branch before a
+pull request exists. Report a listed property that the change
 drops or weakens as **Important**, unless the approved plan calls for it, as the
 pull request's acceptance criteria quote it.
 
@@ -254,7 +261,7 @@ explicit scope requirement. This exception, "Claude CI review scope" in
 blanket requirement to read every changed file in full. Missing required
 material blocks completion.
 
-Also check:
+Every reviewer, on every route, also checks these:
 
 - When skill scope changes, compare `description` with the new body and state
   in the pull request whether discovery still routes correctly.
@@ -295,7 +302,7 @@ a Reviewer Safely in CI owns the no-checkout, no-execution rule).
 list to be enumerated rather than generalized, with each entry coextensive with
 the finding it excludes. This is that list for this repository:
 
-- formatting the Prettier check in the merge-checks workflow covers
+- formatting defects that the Prettier check in the merge-checks workflow catches
 - style findings on lockfiles and generated files
 
 No CI job checks the following defects, and each is **Important**:
