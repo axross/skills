@@ -380,31 +380,3 @@ All three sets must match. Missing and extra names fail.
 For repository-local README link targets, strip leading `./` and fragments.
 Take the first directory segment under `skills/`, ignoring deeper paths and
 links to the collection root itself.
-
-## Migration
-
-Each child removes its assigned directory under `skills/`. Removal gives no
-new content ownership. In particular, the orchestration child only removes
-the old delivery directory. Step 8 removes this section.
-
-[PR #1143](https://github.com/axross/skills/pull/1143) already removed
-`technical-grilling-soul`. The split replaces the interim
-`skills/professional-behavior/` on `v2`.
-
-Use the directory names on the integration branch to identify removal work.
-
-| Directory                   | Removal child                            |
-| --------------------------- | ---------------------------------------- |
-| `agent-guidance-soul`       | `agent-skill-authoring`                  |
-| `behavioral-testing-soul`   | `unit-testing`                           |
-| `declarative-ui-soul`       | `declarative-component-ui`               |
-| `interface-design-soul`     | `interface-design`                       |
-| `maintainable-code-soul`    | `code-maintainability`                   |
-| `observability-soul`        | `software-instrumentation`               |
-| `product-intent-soul`       | `product-requirement-document-authoring` |
-| `remote-state-soul`         | `declarative-component-ui`               |
-| `responsible-delivery-soul` | `multiagent-orchestration`               |
-| `technical-grilling-soul`   | `technical-grilling`                     |
-| `technical-writing-soul`    | `technical-writing`                      |
-| `trust-boundaries-soul`     | `application-security`                   |
-| `verification-soul`         | `quality-assurance`                      |
