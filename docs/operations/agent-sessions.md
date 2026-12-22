@@ -38,9 +38,13 @@ Select the intended checkout when launching a task. For a local launch, change
 to the checkout root (for example, `cd /workspace/skills` when that is the
 requested repository), verify its remote and root with `git remote -v` and
 `git rev-parse --show-toplevel`, then start the host there. Read its scoped
-[project entry](../../AGENTS.md) and, for a change, acquire its routed Loop
-guidance before drafting a change plan, assigning change work or editing. The
-entry routes assignments at change checkpoints to Multiagent Orchestration.
+[project entry](../../AGENTS.md). For a change, read `goal-driven-development`
+before drafting a plan, assigning change work or editing. Follow the
+[Development Workflow](./development-workflow.md) for the project-specific
+approval and delivery gates. Use `multiagent-orchestration` and its
+**Delegation Matrix** when assigning work at those checkpoints. For what
+belongs in an entry and how it routes work, see `agent-skill-management`
+**Agent Entry Files**.
 Codex normally gathers project instructions along the path from the project
 root to the starting directory. A checkout beneath a parent launch directory
 is outside that path. [Codex instruction discovery](https://developers.openai.com/codex/guides/agents-md/)
@@ -50,9 +54,10 @@ the **launch request** so the actor receives it before discovering the child
 checkout.
 
 > Locate the intended axross/skills checkout and confirm its root and remote.
-> Read its scoped AGENTS.md and, for a change, the Loop Engineering guidance it
-> routes to before drafting a change plan, assigning change work or editing.
-> Use its Multiagent Orchestration guidance when assigning work at a change checkpoint.
+> Read its scoped AGENTS.md and, for a change, load `goal-driven-development`
+> before drafting a plan, assigning change work or editing. Follow the
+> repository's approval gates and use `multiagent-orchestration` when assigning
+> work at a change checkpoint.
 
 Use the same direct reads when a startup hook is missing, disabled or fails.
 If the entry or required guidance is inaccessible, identify the blocked action
@@ -62,8 +67,9 @@ and unmet gate.
 register two independent SessionStart commands. Both call the
 [shared script](../../.claude/hooks/session-start.sh). Its `--remind` invocation
 prints one project-entry pointer and exits before toolchain setup. The other
-invocation activates an available version manager, materializes local settings
-and an optional environment file, and returns the status of `npm install`.
+invocation activates mise when available, copies the local settings example,
+and returns the status of `npm install`. If `.env.example` exists and `.env.local`
+is absent, it copies the example to `.env.local`.
 Claude resolves the script through `CLAUDE_PROJECT_DIR`. Remote sessions opt
 in with `CLAUDE_CODE_REMOTE=true`. Without that or the explicit
 `SKILLS_SESSION_BOOTSTRAP=1` opt-in, local invocations exit silently.
@@ -74,18 +80,18 @@ step with the script. Amp orb provisioning uses the separate setup above.
 Dispatch depends on the host loading the project settings and enabling the
 hooks. Interactive Claude Code requires workspace trust for settings hooks. Its
 `-p` and SDK sessions treat the folder as trusted for this purpose. Local Codex
-requires a trusted project layer and trust for the current hook definitions. Check
-the effective settings for the actual session. Both hosts document successful
-SessionStart stdout as a context channel.
+requires a trusted project layer and trust for the current hook definitions.
+Check the effective settings for the actual session, including the source of any
+project hook loaded from a linked worktree.
 [Claude hook reference](https://code.claude.com/docs/en/hooks) ·
 [Codex hook reference](https://developers.openai.com/codex/hooks/)
 
-Offline fixtures execute the registered commands. To claim live dispatch,
-identify the checkout revision, session, working directory, effective
-registration and host event showing the command ran. To claim delivery,
-also identify the reminder in that session's model input or host delivery
-trace. Mark inaccessible evidence unknown. Reading the pointed-to files and
-the actor's first report are separate observations.
+To verify live dispatch, identify the checkout revision, session, working
+directory, effective registration and host event showing the command ran. To
+verify delivery, locate the reminder in that session's model input or host
+delivery trace. A manual invocation establishes script behavior in its own
+environment. Check delivery, the files the actor actually read and the actor's
+first report separately. Mark inaccessible evidence unknown.
 
 ## The Opt-In Quality Hooks
 
@@ -94,21 +100,15 @@ check, see [Quality Hooks](./quality-hooks.md).
 
 ## Telemetry Tagging
 
-[`.claude/settings.json`](../../.claude/settings.json) carries an `env` block
-stamping `repository=skills` and the session's launch surface onto the
-OpenTelemetry metrics Claude Code exports, so this repository's usage
-separates from every other repository sharing an account or a cloud
-environment. Its Codex counterpart is `[otel]` in
-[`.codex/config.toml`](../../.codex/config.toml). Neither configures anything
-else — no endpoint, no credential, no `CLAUDE_CODE_ENABLE_TELEMETRY` — so a
-contributor who has never set telemetry up sees no behavior change from it.
+[`.claude/settings.json`](../../.claude/settings.json) sets the `repository=skills`
+resource attribute and includes the launch surface in Claude Code metrics.
+Codex uses `[otel]` in [`.codex/config.toml`](../../.codex/config.toml) to
+label the environment `repository=skills`. The tags apply when the host's
+telemetry exporter is enabled.
 
-Verifying a change to that block is the catch: Claude Code does not pass
-`OTEL_*` variables to the subprocesses it spawns, so `echo
-$OTEL_RESOURCE_ATTRIBUTES` inside a session prints nothing even when the
-exporter holds the value. Confirm it in the metrics backend instead, against a
-session started **after** the change — an already-running session read its
-configuration at startup.
+Confirm a tagging change with a newly started session and a matching record in
+the metrics backend. The subprocess environment cannot show which tags the
+exporter attached to that record.
 
 ## Recommended Environment Variables
 
