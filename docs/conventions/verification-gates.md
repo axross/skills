@@ -46,7 +46,8 @@ string anyone could adopt to skip the gate. Key it on the changed paths. A
 skipped workflow reports no status, so if the check is a required status check,
 the exclusion MUST be a job-level `if:`, which still reports. Such an `if:`
 cannot read the changed paths, so an earlier job computes them, and the gate
-MUST still run when that job fails.
+MUST still run when that job fails. No check enforces these rules, so a reviewer
+checks them.
 
 ## The Actions Merge Checks
 

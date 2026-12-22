@@ -57,8 +57,9 @@ recorded base commit (`gh pr view <number> --json baseRefOid`) with the base
 branch's tip (`git ls-remote origin refs/heads/<branch>`). If they differ, merge
 the base branch into the PR branch and push first. A stopped request still
 counts against the four-round post-push cap in [Development
-Workflow](./development-workflow.md). See [the target
-check](./review-automation.md#verify-the-trusted-checkout).
+Workflow](./development-workflow.md). "Target check" under [Review workflow
+properties](./review-automation.md#review-workflow-properties) says what stops a
+request.
 
 Use the [review runbook](./review-automation.md) to check access and
 [verify the result](./review-automation.md#diagnose-a-missing-review).
