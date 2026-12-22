@@ -92,17 +92,27 @@ these fields, and include conditional evidence only when relevant:
 
 Keep `Approval` and `Authorization` separate. Each authorization record is a
 compact prose entry, not a new schema. An explicit request that the human gives
-at the plan gate is such a grant. Name the repository, branch and PR, the
-permitted operations, the human-evidence locator, the provider route and
-lifetime, the limits and the exclusions. Compare all of those fields before you
-use a recovered grant. A session or phase change does not expire a matching
-grant. A changed PR, route, lifetime, limit or operation requires authorization
-only for the difference. Do not add an exact-head field: evidence of the
-reviewed snapshot and of material currency stays separate from the
-authorization scope.
+at the plan gate is such a grant. Name all of these fields:
 
-For a post-push review request, the record MUST name the exact trigger or
-review-thread creation, the direct publication effects on the PR, and its limit.
+- the repository, branch and PR
+- the permitted operations
+- the human-evidence locator
+- the provider route and lifetime
+- the limits
+- the exclusions
+
+Compare all of those fields before you use a recovered grant. A session or phase
+change does not expire a matching grant. A changed PR, route, lifetime, limit or
+operation requires authorization only for the difference. Do not add an
+exact-head field: evidence of the reviewed snapshot and of material currency
+stays separate from the authorization scope.
+
+For a post-push review request, the record MUST name:
+
+- the exact trigger or review-thread creation
+- the direct publication effects on the PR
+- its limit
+
 The standing grant covers requests only within the first
 [four rounds](./development-workflow.md#post-push-round-cap). Record any
 extension with its separate authorization for usage and publication.
@@ -119,12 +129,13 @@ names the effect:
 
 No grant covers merge, which stays with the human.
 
-Decide whether to subscribe under
-[Waiting](./development-workflow.md#waiting) and, in Claude Code,
+Decide whether to subscribe under [Waiting](./development-workflow.md#waiting)
+and, in Claude Code,
 [the project's watch confirmation](../../CLAUDE.md#confirming-delivery-at-the-plan-gate).
 Record an authorized subscription among the work item's effects, so recovery can
-check it again. Record permission for a scheduled check-in as a scoped grant that
-names the check-in. It is usable only where no subscription route exists.
+check it again. Record permission for a scheduled check-in as a scoped grant
+that names the check-in. That permission applies only where no subscription
+route exists.
 
 Two effects need no operation grant: marking the PR Ready once the
 [ready gate](./development-workflow.md#ready-gate) is satisfied, and the
@@ -153,11 +164,16 @@ or replace lost evidence with a claim of success. Record only the process
 information that recovery needs, without credentials or transient worker
 handles.
 
-Keep the outcome of the executor's self-review, its unresolved findings and its
-limitations in a permitted internal handoff, and link the delivery target to
-that record. What lands on the delivery target is recovery evidence. It does not
-replace fresh input for pre-push or post-push review. Reviewers check the PR
-against its **Acceptance criteria** section, which is not a self-review handoff.
+Keep these parts of the executor's self-review in a permitted internal handoff,
+and link the delivery target to that record:
+
+- the outcome
+- the unresolved findings
+- the limitations
+
+What lands on the delivery target is recovery evidence. It does not replace
+fresh input for pre-push or post-push review. Reviewers check the PR against its
+**Acceptance criteria** section, which is not a self-review handoff.
 
 ### Extract the state block without reading the whole body
 
@@ -305,10 +321,11 @@ criterion nor permission to weaken review policy.
 
 [AGENTS.md](../../AGENTS.md#project-overview) names this repository's fixed
 marker for new agent comments; this section owns its usage. Use that marker on
-every new agent comment, and recognize the retired `<!-- claude-code -->`
-marker as agent output on historical issues and PRs, but never use it for a new
+every new agent comment, and recognize the retired `<!-- claude-code -->` marker
+as agent output on historical issues and PRs, but never use it for a new
 comment. `github-operation` owns the attribution test and the trigger-isolation
-rule. These are the repository's marker rules, not a second attribution policy.
+rule. The marker rules in this section are the repository's own, not a second
+attribution policy.
 
 When external writes are not authorized or no permitted route can perform them,
 return prepared content and the exact blocked operation to the human. Do not

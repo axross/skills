@@ -82,13 +82,17 @@ With both installed, each checkpoint works as follows:
   design output before anyone relies on it. Human approval identifies the
   presented revision. [Review gates and limits](./development-workflow.md#review-gates-and-limits)
   holds the round count.
-- **Implementation and integration.** Qualify the writer separately. Send it the
-  approved plan first and verbatim, the approval evidence, the discussion at a
-  declared fidelity, and the
-  [rules that bind an implementer](./development-workflow.md#rules-that-bind-an-implementer).
+- **Implementation and integration.** Qualify the writer separately. Send it:
+  - the approved plan, first and verbatim
+  - the approval evidence
+  - the discussion at a declared fidelity
+  - the
+    [rules that bind an implementer](./development-workflow.md#rules-that-bind-an-implementer)
+
   Verify its local commits and self-review, and rerun the final check on the
   integrated diff. The driver implements when delegation is unavailable or
   disallowed, or when the brief would be longer than the diff.
+
 - **Pre-push review.** Qualify a fresh reviewer for each round. Private findings
   go to the driver. [Pre-push review](./development-workflow.md#pre-push-review)
   holds the gate, the last-round exception and the draft exception.

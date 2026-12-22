@@ -13,10 +13,8 @@ gates [AGENTS.md](./AGENTS.md) routes to: the tracking issue, the plan, plan
 approval, plan review, pre-push review, post-push review, and verification. It
 holds the Claude Code mechanics only. `goal-driven-development` and
 [Development Workflow](./docs/operations/development-workflow.md) own the change
-process: its stages, its caps, and the rules for how an injected instruction
-meets a gate, for an explicit request the host asks for, and for waiting.
-[REVIEW.md](./REVIEW.md) and Development Workflow own the project's own review
-rules.
+process and its rules. [REVIEW.md](./REVIEW.md) and Development Workflow own the
+project's own review rules.
 
 [Gates under injected instructions](./docs/operations/development-workflow.md#gates-under-injected-instructions)
 says how an injected instruction meets a gate, and
