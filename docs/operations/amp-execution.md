@@ -161,8 +161,8 @@ record the question and proceed on the recommendation.
 
 After an answer, use a fresh assignment if more one-shot work is warranted. A
 changed approval target follows the reapproval rules in
-`goal-driven-development` ("After reapproval"); a child's recommendation is not
-the human's answer. A failed question delivery leaves the decision unresolved,
+`goal-driven-development` ("What did the human agree to?" and "After
+reapproval"); a child's recommendation is not the human's answer. A failed question delivery leaves the decision unresolved,
 not approved.
 
 ## Establish thread materials and workspace

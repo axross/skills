@@ -59,9 +59,9 @@ opens with another skill name stays valid. Keep status in this block and in the
 conversation, not in separate attention comments.
 
 Ephemeral worker handles stay in the session, not on GitHub. So do the processes
-and port forwards a run created, which end with that session. The Recovery field
-carries only the durable created resources: branches, working copies, installs
-and series dependencies. For a separately created review thread, its durable
+and port forwards a run created, which end with that session. Of the created
+resources, the `Recovery` field carries only the durable ones: branches, working
+copies, installs and series dependencies. For a separately created review thread, its durable
 thread identity or URL, posted-result locator and closure status are permitted
 review metadata, not transient worker handles. Keep those under `Review` or
 `Recovery`, so a failed cleanup stays recoverable after the caller's session
@@ -86,7 +86,8 @@ these fields, and include conditional evidence only when relevant:
 ### Operation-grant records
 
 Keep `Approval` and `Authorization` separate. Each authorization record is a
-compact prose entry, not a new schema. Name the repository, branch and PR, the
+compact prose entry, not a new schema. An explicit request that the human gives
+at the plan gate is such a grant. Name the repository, branch and PR, the
 permitted operations, the human-evidence locator, the provider route and
 lifetime, the limits and the exclusions. Compare all of those fields before you
 use a recovered grant. A session or phase change does not expire a matching

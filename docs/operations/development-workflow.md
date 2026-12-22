@@ -592,7 +592,9 @@ tools and their opt-in.
 
 When the base branch moves and a topic branch conflicts, merge the current base
 into the topic branch and record any resolution in a new commit. Do not rebase,
-amend, reset away or force-push published history as conflict recovery.
+amend, reset away or force-push published history as conflict recovery. A clean
+base merge, or one whose conflicts are resolved only by regenerating files,
+needs the checks again but no post-push round.
 
 `goal-driven-development` ("When the base moves") covers which conflicts go to
 the human, the checks to rerun and when a resolution needs a fresh post-push
