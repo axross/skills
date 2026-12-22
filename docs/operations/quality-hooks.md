@@ -33,11 +33,20 @@ effective settings and host trust, see [Agent Sessions](./agent-sessions.md#the-
    read the payload, skips when npm or the installed Prettier binary is missing,
    and checks both path identities with Prettier before formatting the resolved
    target. JSON and YAML edits fall outside the edit hook's file selection.
-4. Run `npm run format:check` to see which files still need formatting. A
-   skipped or failed repair exits zero. Use the documented
-   [formatting command](./development-setup.md#commands) to repair formatting,
-   then inspect the diff and rerun the check. Path checks select a target at the
-   time of repair and provide no lock against concurrent writers.
+4. A skipped or failed repair exits zero. For Markdown, run
+   `npm run format:check` and use the documented
+   [formatting command](./development-setup.md#commands) to apply corrections.
+   For an eligible JavaScript file, run the installed Prettier from the
+   repository root with the path to that file:
+
+   ```sh
+   ./node_modules/.bin/prettier --check ./path/to/file.js
+   ./node_modules/.bin/prettier --write ./path/to/file.js
+   ```
+
+   Inspect the diff after a correction and rerun the applicable check.
+   Path checks select a target at the time of repair and provide no lock
+   against concurrent writers.
 
 ## Stop blocked completion
 
