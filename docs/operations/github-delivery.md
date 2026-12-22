@@ -12,7 +12,8 @@ records of a change. It assumes a tracked change and the applicable gates in
 tool, grant authorization or define what a phase means.
 
 Before a GitHub operation, apply `github-operation` for channel qualification,
-identity, target validation, body fidelity and read-back. Before you evaluate a
+identity, target validation, body fidelity and read-back. Host guidance names
+that skill and does not copy its API rules. Before you evaluate a
 transition, apply `goal-driven-development` and
 [Development Workflow](./development-workflow.md). The storage below encodes
 their rules without replacing them.

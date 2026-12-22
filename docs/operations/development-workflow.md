@@ -407,11 +407,11 @@ describes.
 
 ### Decision at a limit
 
-At a limit without convergence, stop reviewing and ask the human who decides.
+At a limit without convergence, stop reviewing and ask the human.
 `goal-driven-development` ("What can advance at a review limit?") says what to
 present.
 
-- That human can extend the review by **up to two** rounds at a time, or accept
+- The human can extend the review by **up to two** rounds at a time, or accept
   the listed risks for one named step. MUST ask again at the new limit.
 - Only the maintainer extends a review limit for a change made under
   [#1114](https://github.com/axross/skills/issues/1114), and the maintainer
@@ -525,8 +525,8 @@ Classify each item that the reviewer reports as not checked:
 
 A **route exclusion** names the route, the excluded scope and the reason, and a
 human adopted it. MUST read it from the default branch and cite it there. One
-that exists only in the change's own edit does not count. It never covers
-delivered material that changed. Naming the missed files in a trigger comment
+that exists only in the change's own edit does not count. Delivered
+material that changes again still needs review again. Naming the missed files in a trigger comment
 does not assign them to a reviewer with a fixed prompt.
 
 MUST record each such item's class with the review result, and the exclusion's
