@@ -13,43 +13,83 @@ and the command reference that workflow's checks run.
 
 ## Local setup
 
-1. Install dependencies: `npm install`
-2. Check formatting: `npm run format:check` — see [Commands](#commands) for
-   what it covers
+1. Install Node 26, the major declared in [`package.json`](../../package.json) and read by CI.
+2. Run `npm install` to prepare the checkout. Use `npm ci` for a clean install from the committed lockfile.
+3. Run `npm run format:check`. Setup is complete when Prettier reports that the matched files use its style.
 
-There is no dev server — authoring a skill means editing Markdown under
-[`skills/`](../../skills) (or a skill root for a repository-local skill) and
-reinstalling if it is distributable; see
-[`docs/operations/agent-skills.md`](./agent-skills.md) for
-that procedure and
-[`docs/operations/agent-sessions.md`](./agent-sessions.md)
-for Amp orb provisioning and Claude Code/Codex session startup. The terms this repository
-uses, and the constraints it works under with the reasoning beside them, live
-in [`docs/`](../index.md).
-
-| Area            | Tool                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------- |
-| Language        | Markdown (with occasional JavaScript for scripting)                                   |
-| Runtimes        | Claude Code, Codex, and Amp                                                           |
-| Node            | 26, pinned in `package.json`'s `engines.node`, which CI reads via `node-version-file` |
-| Package manager | npm                                                                                   |
-| Formatting      | Prettier                                                                              |
+Skills are Markdown sources under `skills/`. Use [Agent Skills](./agent-skills.md) to refresh installed copies after editing a distributable skill. Use [Agent Sessions](./agent-sessions.md) for Amp provisioning and Claude Code or Codex startup, and the [documentation index](../index.md) for project terminology and conventions.
 
 ## Commands
 
-Verification is the Prettier format check. `npm run format:check` gates a merge
-as the only job in
-[`merge-checks.yaml`](../../.github/workflows/merge-checks.yaml).
+[Merge Checks](../../.github/workflows/merge-checks.yaml) installs dependencies
+with `npm ci` and runs the Prettier format check, the repository's only
+required automated merge gate. [Actions Merge Checks](../../.github/workflows/actions-merge-checks.yaml)
+checks the workflow lockfile as an advisory check. [Actions Relock](../../.github/workflows/actions-relock.yaml)
+is weekly maintenance. [Verification Gates](../conventions/verification-gates.md)
+describes when each workflow runs.
 
-This table is the authoritative list of the repository's commands, for human
-contributors and agents alike.
+| Command                | What it does                                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `npm install`          | Prepares a development checkout. It may reconcile `package-lock.json` with the manifest.                     |
+| `npm ci`               | Replaces `node_modules` using the committed lockfile. It fails if the manifest and lockfile disagree.        |
+| `npm run format`       | Applies Prettier to the matched Markdown, JSON and YAML files. Inspect the resulting diff before committing. |
+| `npm run format:check` | Checks those files without writing changes and exits nonzero when formatting differs.                        |
 
-| Command                | What it does                                                                                                                                                               | When to run it                                                                        |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `npm install`          | Installs or updates the toolchain from `package.json`, reconciling `package-lock.json` when needed and reusing existing `node_modules`.                                    | During local dependency development and warm agent setup/restoration.                 |
-| `npm ci`               | Installs the toolchain from `package-lock.json` without rewriting the manifest or lockfile; rejects disagreement with `package.json` and replaces existing `node_modules`. | In cold CI jobs, or for a clean local reproduction of the committed dependency graph. |
-| `npm run format`       | Rewrites Markdown, JSON, and YAML files in place with Prettier.                                                                                                            | After every set of edits, before committing.                                          |
-| `npm run format:check` | Reports formatting drift without rewriting anything; exits non-zero on drift.                                                                                              | In CI, or to check formatting without touching the working tree.                      |
+Both format commands use the globs in [`package.json`](../../package.json) and the project's Prettier exclusions. If a required check cannot run, record the command, cause and coverage gap before handoff.
 
-If a required command cannot be run, say so — naming the command, the reason,
-and the residual risk — rather than presenting the change as fully verified.
+### Workflow lockfile and shell tests
+
+Follow [CI Actions](./ci-actions.md#add-bump-or-re-lock-a-reference) when
+changing a workflow or composite action. Generate the workflow lockfile with
+the extension and review its diff.
+
+| Command                                                    | When to run it                                                                                                                |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `gh extension install github/gh-actions-lock --pin v0.5.1` | Once before using the lockfile commands on a machine without the pinned extension.                                            |
+| `gh actions-lock --no-narrow`                              | After finishing workflow or composite action edits.                                                                           |
+| `gh actions-lock --relock --no-onboard --no-narrow`        | To re-resolve existing entries without adding new ones. Read the lockfile diff.                                               |
+| `gh actions-lock --accept-moved --no-narrow`               | When verification still reports a pin outside the tag's history after the recovery checks in CI Actions. Read the full diff.  |
+| `gh actions-lock --verify`                                 | Before opening a PR that changes a workflow or composite action. This is the local equivalent of the advisory lockfile check. |
+
+After editing the composites or their shared log helper, run the relevant
+shell tests from the repository root. CI does not run these tests.
+
+```bash
+bash .github/actions/relock-actions-lock/test-actions-relock-lib.sh
+bash .github/actions/relock-actions-lock/test-collect-actions-relock.sh
+bash .github/actions/propose-actions-relock/test-propose-actions-relock.sh
+bash .github/actions/report-actions-relock/test-report-actions-relock.sh
+bash .github/scripts/test-ci-log.sh
+```
+
+## Tools shipped with skills
+
+Use these utilities when the task calls for them. They are distributed with their owning skills and run separately from Merge Checks.
+
+| Task                                                 | Command and guidance                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Validate a skill or collection                       | Load `agent-skill-authoring` and follow **Protected Markdownlint Execution** and **Set Up Markdownlint for Agent Skills** to install the bundled `scripts/markdownlint/` package in the consuming project. Use the installed `agent-skill-markdownlint` command with a declared `--skill` or `--collection`. Check the reported scope and paths under **Markdownlint Rule Coverage**, and read AS101–AS106 under **Interpreting Authoring Advisories**. Mandatory findings give exit 1, and incomplete execution gives exit 2. A focused check reports partial scope. |
+| Check relative Markdown links or audit external URLs | Under `agent-skill-authoring` **Auditing and Validation**, run `node skills/agent-skill-authoring/scripts/check-links.mjs` from the repository root for offline relative-link checks. Run `node skills/agent-skill-authoring/scripts/link-freshness/check.mjs --dry-run` to inspect the URL audit inputs without sending requests.                                                                                                                                                                                                                                    |
+| Compare installed copies with source                 | Under `agent-skill-management` **Lockfile Changes and Installed-Copy Drift**, run `node skills/agent-skill-management/scripts/check-installed-copies.mjs skills .claude/skills` from the repository root. The comparison follows the Claude Code skill symlinks to the generated copies and reports unresolved paths or differing files. Use [Agent Skills](./agent-skills.md) for installation and refresh.                                                                                                                                                          |
+| Check a filled wireframe artifact                    | From the repository root, run `node skills/interface-design/scripts/check-wireframe.mjs path/to/wireframe.html`. **Validating the Output** in `interface-design` explains the PASS/FAIL output and which problems still require rendered inspection.                                                                                                                                                                                                                                                                                                                  |
+| Read a sanitized GitHub body                         | Use `node skills/github-operation/scripts/decode-sanitized-read.mjs path/to/sanitized.txt`, or pass `-` for standard input. Follow `github-operation` **Protect the Whole Body**. The decoder makes escaped text readable. Obtain the stored body from a faithful source before any write-back.                                                                                                                                                                                                                                                                       |
+
+## Validate the documentation root
+
+`technical-writing` ships its validators under `skills/technical-writing/scripts/`. **Focused checks** covers `check-index.mjs` for navigation, `check-references.mjs` for links and fragments, and `check-glossary.mjs` for legacy spec and glossary pairing. For OKF whole-root validation, follow **Prepare the installed skill** and **Run and interpret the check**. Prepare the Node utilities and pinned OKF validator as described there, then use the prepared `scripts_dir` and `validator` from a shell in the repository root.
+
+```bash
+node "$scripts_dir/check-docs.mjs" --validator "$validator" --source-root . docs
+```
+
+Open affected links from the reader's starting page as well. A valid fragment can still point to a section that answers a different question.
+
+## Validate a standalone documentation bundle
+
+This checkout uses relative links to current non-skill repository files so readers open the corresponding revision. Historical links point to the cited revision. When validating a separately delivered manual, follow `technical-writing` **Portable targets** and **Check the export independently**. From the prepared shell, pass the delivered documentation root as `export_dir` and omit `--source-root`.
+
+```bash
+node "$scripts_dir/check-docs.mjs" --validator "$validator" "$export_dir"
+```
+
+Verify outward citations from the delivered manual, including the referenced revision and heading. A local checkout pass cannot establish that the separate copy contains its assets and resolves its links.
