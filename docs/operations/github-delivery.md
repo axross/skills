@@ -60,12 +60,17 @@ conversation, not in separate attention comments.
 
 Ephemeral worker handles stay in the session, not on GitHub. So do the processes
 and port forwards a run created, which end with that session. Of the created
-resources, the `Recovery` field carries only the durable ones: branches, working
-copies, installs and series dependencies. For a separately created review
-thread, its durable thread identity or URL, posted-result locator and closure
-status are permitted review metadata, not transient worker handles. Keep those
-under `Review` or `Recovery`, so a failed cleanup stays recoverable after the
-caller's session ends.
+resources, the `Recovery` field carries only these durable ones:
+
+- branches
+- working copies
+- installs
+- series dependencies
+
+For a separately created review thread, its durable thread identity or URL,
+posted-result locator and closure status are permitted review metadata, not
+transient worker handles. Keep those under `Review` or `Recovery`, so a failed
+cleanup stays recoverable after the caller's session ends.
 
 The block carries ordinary labeled text, not a new machine schema. Put the run
 state that `goal-driven-development` ("How can work resume?") requires into
@@ -102,9 +107,16 @@ The standing grant covers requests only within the first
 [four rounds](./development-workflow.md#post-push-round-cap). Record any
 extension with its separate authorization for usage and publication.
 
-The work-item grant does not include secret or variable creation, workflow
-enablement, bot allowlisting, fork or private policy, spend or retention
-settings, release or deployment, unless the human separately names the effect.
+The work-item grant does not include these effects, unless the human separately
+names the effect:
+
+- secret or variable creation
+- workflow enablement
+- bot allowlisting
+- fork or private policy
+- spend or retention settings
+- release or deployment
+
 No grant covers merge, which stays with the human.
 
 Decide whether to subscribe under

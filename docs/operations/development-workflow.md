@@ -86,7 +86,7 @@ This repository uses these values:
 | Visual options                                       | 2 to 4 in each round, with low fidelity before high fidelity                                                                    |
 | Bare continuation, such as "continue"                | It approves the plan at a recorded `awaiting plan approval` boundary, but not after an interruption                             |
 | Wait with no declared timeout                        | 2 hours                                                                                                                         |
-| Wait budget                                          | It resets when a new result arrives and when a new push or equivalent revision starts fresh checks                              |
+| [Waiting bound](#waiting) reset                      | It resets when a new result arrives and when a new push or equivalent revision starts fresh checks                              |
 | Scheduled check-in                                   | Allowed only when no event route exists for the result and an explicit grant permits it, within the waiting bound               |
 | Ending a pull request subscription                   | At Ready, the round cap, the waiting bound or the end of a run that cannot be marked ready                                      |
 | Warrant for Ready                                    | The satisfied [ready gate](#ready-gate) alone                                                                                   |
@@ -131,13 +131,16 @@ the assignment contents that `multiagent-orchestration` ("Assignment") requires:
 - MUST run the formatter and the other documented checks for each surface you
   change. Report every failed or skipped check and the risk it leaves.
 - MUST review the final diff against the approved plan, as a reviewer would, and
-  fix every obvious
-  Critical or Major problem. Report what you reviewed, the policy you applied,
-  the open findings and the limits.
+  fix every obvious Critical or Major problem. Report what you reviewed, the
+  policy you applied, the open findings and the limits.
 - MUST commit locally on the topic branch, after reading the commit section.
   MUST NOT push, publish, post or open a pull request.
-- MUST keep history append-only: no amend, squash, rebase, destructive reset or
-  force-push.
+- MUST keep history append-only. MUST NOT:
+  - amend
+  - squash
+  - rebase
+  - reset destructively
+  - force-push
 - MUST claim a shared device, port or installed app before you change it, where
   a claim mechanism exists, and release it after use. MUST NOT touch a target
   that another session holds, or watch or break its claim: report it. Without a
@@ -295,9 +298,15 @@ operations wait for the human.
 
 **Guidelines:**
 
-- MUST NOT let such an instruction skip or relax a gate: tracking issue, plan,
-  plan approval, plan review, pre-push review, post-push review or
-  verification. MUST NOT report the run done without one of them.
+- MUST NOT let such an instruction skip or relax any of these gates, and MUST
+  NOT report the run done without one of them:
+  - tracking issue
+  - plan
+  - plan approval
+  - plan review
+  - pre-push review
+  - post-push review
+  - verification
 - MUST respect the host's own instruction hierarchy and each tool's usage
   conditions. This section does not rank instruction sources. Report a gate
   that cannot be met within those limits as unmet.
@@ -396,16 +405,20 @@ plan invalidates.
 ### Plan amendment
 
 To change another issue's approved plan, use the three conditions in
-`goal-driven-development` ("Which version governs?"): a verified starting
-identity, verbatim replacements and a named resulting identity. If one is
-absent, MUST get separate approval against the amended plan.
+`goal-driven-development` ("Which version governs?"):
+
+- a verified starting identity
+- verbatim replacements
+- a named resulting identity
+
+If one is absent, MUST get separate approval against the amended plan.
 
 ## Review terms
 
 These three terms cover every review of a change:
 
-- **Plan review** is review of every deliverable before plan approval:
-  investigation conclusions, plans and design options.
+- **Plan review** is review of every deliverable before plan approval. The
+  deliverables are investigation conclusions, plans and design options.
 - **Pre-push review** is review of the initial implementation, after it is
   verified and before the first `git push`, and only then. Its findings return
   privately to the driver.
@@ -414,9 +427,8 @@ These three terms cover every review of a change:
   completion evidence. This review gates Ready.
 
 Each review runs once per requested round. Each round uses a fresh reviewer that
-is not the author, not a fork of the
-author's session and not resumed. A post-push reviewer gets no pre-push
-findings. An unavailable route leaves the gate unmet, and no other route
+is not the author, not a fork of the author's session and not resumed. A
+post-push reviewer gets no pre-push findings. An unavailable route leaves the gate unmet, and no other route
 replaces it.
 
 Older records use other terms. Read "phase-deliverable review" as plan review,
@@ -454,13 +466,13 @@ present.
 
 **Guidelines:**
 
-- The human can extend the review by **up to two** rounds at a time, or accept
-  the listed risks for one named step. MUST ask again at the new limit.
-- Only the maintainer extends a review limit for a change made under
-  [#1114](https://github.com/axross/skills/issues/1114), and the maintainer
-  chooses how many rounds to add. This rule covers no other change, and it ends
-  when #1114 closes.
-- For a plan, MUST offer to approve the exact canonical revision for
+- MUST offer the human **up to two** more rounds at a time, or acceptance of the
+  listed risks for one named step. MUST ask again at the new limit.
+- MUST leave an extension of a review limit for a change made under
+  [#1114](https://github.com/axross/skills/issues/1114) to the maintainer alone,
+  who chooses how many rounds to add. This rule covers no other change, and it
+  ends when #1114 closes.
+- MUST offer, for a plan, to approve the exact canonical revision for
   implementation, with its risks and unreviewed fixes listed. That one answer
   settles plan approval. For another plan deliverable, offer acceptance only for
   its named next use.
@@ -495,8 +507,10 @@ may be stored during a wait and the handoff of a deferred finding.
 **Guidelines:**
 
 - MUST give every finding one terminal state before the draft pull request:
-  **fixed** with its commit, **dismissed** under
-  [Who may dismiss a finding](#who-may-dismiss-a-finding), or **deferred**.
+  - **fixed**, with its commit
+  - **dismissed**, under
+    [Who may dismiss a finding](#who-may-dismiss-a-finding)
+  - **deferred**
 - MUST use **deferred** only when the human, at the round limit, declines a fix.
   The driver never defers a finding itself.
 - MUST finish without asking the human once every finding has its terminal state
@@ -635,11 +649,15 @@ when a new push or equivalent revision starts fresh checks.
   further opt-in the host needs. An available timer, a review request or a round
   cap is no such permission. When a human declines or withdraws a watch, MUST
   NOT schedule a substitute.
-- MUST NOT subscribe to a pull request before it opens. MUST end the
-  subscription, and cancel a permitted check-in, in the same turn as the first
-  of these stops: Ready, the round cap without convergence, the waiting bound,
-  or the end of a run that cannot be marked ready. There is no exception for
-  expected follow-up work or for an instruction to watch until merge.
+- MUST NOT subscribe to a pull request before it opens.
+- MUST end the subscription, and cancel a permitted check-in, in the same turn as
+  the first of these stops:
+  - Ready
+  - the round cap without convergence
+  - the waiting bound
+  - the end of a run that cannot be marked ready
+- MUST NOT make an exception to that end for expected follow-up work or for an
+  instruction to watch until merge.
 - MUST end the turn to wait for a human. Never poll for a human decision.
 
 ## Keep the Topic Branch Mergeable
@@ -709,22 +727,33 @@ state of a run. These local rules add to it:
   already records `awaiting plan approval` for that exact canonical revision.
 - A continuation right after an interruption or a reclaimed session, with no
   human decision in between, only resumes the run. It approves nothing.
-- Before the first push, resume the pending pre-push review. Once the draft pull
-  request exists, later fixes go through post-push review. Do not repeat
-  pre-push review.
+- A resume before the first push returns to the pending pre-push review. Once
+  the draft pull request exists, later fixes go through post-push review, and the
+  run MUST NOT repeat pre-push review.
 - An issue that still records an approval wait does not prove that no pull
   request exists. Look for one first.
 
 ## Release of local resources
 
-A run leaves local resources behind: branches, working copies, processes, port
-forwards and installs. Ready ends the run, and a human merges later. Release is
-therefore a separate, later entry.
+A run leaves these local resources behind:
+
+- branches
+- working copies
+- processes
+- port forwards
+- installs
+
+Ready ends the run, and a human merges later. Release is therefore a separate,
+later entry.
 
 The run's own record, when it still matches, is the warrant. Release needs no
-separate grant. That warrant does not reach merge, deleting the remote branch,
-an artifact release or deployment, a resource the run did not record or cannot
-verify, or discarding changes.
+separate grant. That warrant does not reach:
+
+- merge
+- deleting the remote branch
+- an artifact release or deployment
+- a resource the run did not record or cannot verify
+- discarding changes
 
 **Guidelines:**
 
