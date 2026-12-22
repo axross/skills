@@ -7,15 +7,15 @@ description: How to qualify Amp executors, transfer work, wait for completion an
 # Amp Execution
 
 Maintainers running this repository in Amp use the simplest permitted execution
-route. This reference maps portable assignments to Amp operations;
-it does not grant tool access or replace the current tool definitions.
-[Development workflow](./development-workflow.md) owns project gates,
-[Loop Engineering](../../skills/loop-engineering/SKILL.md) owns transitions and
-evidence, [Multiagent Orchestration](../../skills/multiagent-orchestration/SKILL.md)
-maps change checkpoints to assignments, and [Professional Behavior](../../skills/professional-behavior/SKILL.md)
-owns decisions and question content. Direct and delegated changes keep the same
-approval, verification, and review requirements for plan review, pre-push review
-and post-push review.
+route. This reference maps portable assignments to Amp operations; it does not
+grant tool access or replace the current tool definitions.
+[Development workflow](./development-workflow.md) owns project gates and the
+values they use. `goal-driven-development` owns transitions and evidence, and
+`multiagent-orchestration` maps change checkpoints to assignments.
+`technical-grilling` owns decisions and question design, and
+`adaptive-communication` owns how a question is delivered and answered. Direct
+and delegated changes keep the same approval, verification, and review
+requirements for plan review, pre-push review and post-push review.
 
 Consult Amp's [modes and subagents](https://ampcode.com/docs/models-and-subagents)
 and [agent-to-agent documentation](https://ampcode.com/docs/orbs/agent-to-agent)
@@ -30,16 +30,20 @@ and workspace. A parent MUST NOT infer a child's capabilities from its own.
 Require the child to confirm the source, revision, required material and return
 path before editing; missing access returns a non-complete result.
 
-Use Multiagent Orchestration's [assignment and result contracts](../../skills/multiagent-orchestration/references/implementation-package.md)
-once Amp selects a delegated route, including for read-only investigations.
-[Select a route by purpose](#select-a-route-by-purpose) governs standalone work. For a Loop
-implementation, include [the approved plan and discussion](../../skills/loop-engineering/references/implementation-package.md#assignment)
-at their required fidelities. In this repository, identify `axross/skills`, the checkout and base/head revisions,
-and any uncommitted files or patches with content identifiers. Local `main`
-and `origin/main` are not interchangeable. A commit ID alone does not identify
-uncommitted work. Supply exact text or images where the assignment requires
-them, and have the executor actually view required images rather than accept
-a description as equivalent evidence.
+Use the assignment and result contracts of `multiagent-orchestration`
+("Assignment" and "Execution Result") once Amp selects a delegated route,
+including for read-only investigations.
+[Select a route by purpose](#select-a-route-by-purpose) governs standalone work.
+To implement a change, include the approved plan and discussion at the
+fidelities `goal-driven-development` ("Implementation handoff") requires, and
+the
+[rules that bind an implementer](./development-workflow.md#rules-that-bind-an-implementer).
+In this repository, identify `axross/skills`, the checkout and base/head
+revisions, and any uncommitted files or patches with content identifiers. Local
+`main` and `origin/main` are not interchangeable. A commit ID alone does not
+identify uncommitted work. Supply exact text or images where the assignment
+requires them, and have the executor actually view required images rather than
+accept a description as equivalent evidence.
 
 Keep four failure cases distinct:
 
@@ -54,11 +58,12 @@ Keep four failure cases distinct:
 
 Follow the session's applicable general delegation guidance. Where configured
 Implementer or Reviewer roles are available, use the matching role through a
-route whose current purpose conditions qualify for that assignment. Configuration
-and a standing mandate do not waive those conditions. When implementation
-delegation does not qualify, the parent implements the coherent approved change
-directly; complexity, file count, and routine self-review alone do not establish
-eligibility. Qualify each Loop checkpoint separately, not once for the run.
+route whose current purpose conditions qualify for that assignment.
+Configuration and a standing mandate do not waive those conditions. When
+implementation delegation does not qualify, the parent implements the coherent
+approved change directly; complexity, file count, and routine self-review alone
+do not establish eligibility. Qualify each checkpoint of the change separately,
+not once for the run.
 
 Amp does not inherit Claude Code's configured Investigator. A loaded Amp plugin
 can independently provide that role; source routing changes do not activate
@@ -88,11 +93,12 @@ than infer it from a role name.
 
 ## Advance the available transition
 
-After observing a phase result, apply Loop's available-next-action and
-legitimate-stop contract before ending the current turn. When current evidence,
-required input, a permitted route, and any required recovered operation grant
-support the next action, invoke its Amp tool and verify the result rather than
-returning a progress-only report. Use the purpose routes below for the action and
+After observing a phase result, apply the opening rules of
+`goal-driven-development` on the next authorized step and on when to stop,
+before ending the current turn. When current evidence, required input, a
+permitted route, and any required recovered operation grant support the next
+action, invoke its Amp tool and verify the result rather than returning a
+progress-only report. Use the purpose routes below for the action and
 [Wait for the right result](#wait-for-the-right-result) for an actual pending
 machine event.
 
@@ -101,11 +107,10 @@ selects for Amp, with setup per [Code Review](./code-review.md). Apply the same
 progression to thread creation, review execution, direct PR publication and
 thread closure. A failed launch, private reply, missing post or result from an
 older round does not complete the review. Continue from the last verified stage
-rather than launching a duplicate reviewer or reposting its result. Once
-[Loop's Ready Gate](../../skills/loop-engineering/references/post-push-review.md#ready-gate)
-is satisfied, that satisfaction is itself sufficient warrant to publish the
-ready transition — no separate operation grant is required for that one
-effect.
+rather than launching a duplicate reviewer or reposting its result. Once this
+repository's [ready gate](./development-workflow.md#ready-gate) is satisfied,
+that satisfaction is itself sufficient warrant to publish the ready transition —
+no separate operation grant is required for that one effect.
 
 ## Qualify the pre-push reviewer
 
@@ -121,18 +126,19 @@ context has the following qualifications:
 
 A route name alone proves none of these. Use only mechanisms whose current
 contracts permit the actual review assignment, including explicit requested
-critique where eligible; use a matching configured Reviewer when qualified.
-Do not substitute Task, Oracle or another specialist when its purpose excludes
-that assignment, or solicit an Oracle exception to bypass it. An independently
-eligible narrow Oracle consultation is not a full review checkpoint. Freeze competing
-writers before supplying the actual target under the [pre-push review child procedure](../../skills/multiagent-orchestration/references/review-sessions.md#pre-push-review-child).
+critique where eligible; use a matching configured Reviewer when qualified. Do
+not substitute Task, Oracle or another specialist when its purpose excludes that
+assignment, or solicit an Oracle exception to bypass it. An independently
+eligible narrow Oracle consultation is not a full review checkpoint. Freeze
+competing writers before supplying the actual target under
+`multiagent-orchestration` ("Pre-Push Review Child").
 
 If no route qualifies, record whether the cause is a missing capability,
 prohibited purpose or missing material and identify the failed qualification.
-Return that result under the
-[review handoff contract](../../skills/multiagent-orchestration/references/implementation-package.md#review-result);
-Development Workflow owns the delivery restriction, and
-[Loop recovery](../../skills/loop-engineering/references/resuming-and-handoff.md)
+Return that result under `multiagent-orchestration` ("Review Result").
+[When no reviewer qualifies](./development-workflow.md#when-no-reviewer-qualifies)
+owns the delivery restriction, and
+[Recovery at a pending gate](./development-workflow.md#recovery-at-a-pending-gate)
 owns which checkpoint resumes. Earlier implementation or plan-review
 availability is not evidence for this reader; preserve whether review ran and
 its actual target, material coverage, policy, and limitations separately.
@@ -145,18 +151,19 @@ call. A Task encountering an unresolved human decision MUST return the question,
 verified findings, partial changes, blocked work and any remaining processes.
 It MUST NOT assume a live parent answer or same-instance resumption.
 
-[Choosing the Route](../../skills/professional-behavior/references/asking-the-human.md#choosing-the-route)
-owns question routing, including mechanism eligibility and fallback. This guide
-names no dedicated question mechanism for Amp and no channel more interruptive
-than the conversation; qualify a route from the session's actual tools,
-permitted purposes and usage conditions rather than from the host's name. The
-parent presents the question through a permitted route and stops dependent work;
-this is not a licence to record the question and proceed on the recommendation.
+`adaptive-communication` ("Choosing the Route") owns question routing, including
+mechanism eligibility and fallback. This guide names no dedicated question
+mechanism for Amp and no channel more interruptive than the conversation;
+qualify a route from the session's actual tools, permitted purposes and usage
+conditions rather than from the host's name. The parent presents the question
+through a permitted route and stops dependent work; this is not a licence to
+record the question and proceed on the recommendation.
 
 After an answer, use a fresh assignment if more one-shot work is warranted. A
-changed approval target follows Loop's reapproval rules; a child's
-recommendation is not the human's answer. A failed question delivery leaves the
-decision unresolved, not approved.
+changed approval target follows the reapproval rules in
+`goal-driven-development` ("After reapproval"); a child's recommendation is not
+the human's answer. A failed question delivery leaves the decision unresolved,
+not approved.
 
 ## Establish thread materials and workspace
 
@@ -203,21 +210,21 @@ permitted interruption mechanism. If no such mechanism exists, do not claim
 cancellation: keep conflicting work stopped, identify possible ongoing effects,
 and recover partial results. A late result remains tied to its original plan;
 audit any reusable material before adopting it under a newly approved plan.
-Loop's [writing and recovery contract](../../skills/loop-engineering/references/writer-ownership-and-recovery.md)
-owns retries and approval invalidation, not the tool chosen to stop work.
+`goal-driven-development` ("Retries" and "What can still be committed?") owns
+retries and approval invalidation, not the tool chosen to stop work.
 
 ## Wait for the right result
 
 Process, child, thread, CI and human completion are different events:
 
-| Awaited result         | Amp route and completion check                                                                                                                                                                                                                                         |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Shell command          | Follow the returned PID with `shell_command_status`; check exit status and output. A tool wait timeout does not stop the process.                                                                                                                                      |
-| Task                   | Inspect its final result and actual evidence; a partial result is not a finished change.                                                                                                                                                                               |
-| Thread, reply path     | Ask the child to reply and continue independent work. Do not also call `wait_for_threads` for that child.                                                                                                                                                              |
-| Thread, join path      | Not for a Loop wait, which uses the reply path under Waiting Bound. Elsewhere, do not request a reply; use `wait_for_threads` only when progress depends on the result, and inspect status/content afterward: idle, approval-waiting or error is not proof of success. |
-| CI or post-push review | Use a subscription route when one exists, as below; on each wake read checks and review evidence through the permitted GitHub route. A successful trigger is not a successful review.                                                                                  |
-| Human decision         | Ask and end the turn; never poll for human approval.                                                                                                                                                                                                                   |
+| Awaited result         | Amp route and completion check                                                                                                                                                                                                                            |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shell command          | Follow the returned PID with `shell_command_status`; check exit status and output. A tool wait timeout does not stop the process.                                                                                                                         |
+| Task                   | Inspect its final result and actual evidence; a partial result is not a finished change.                                                                                                                                                                  |
+| Thread, reply path     | Ask the child to reply and continue independent work. Do not also call `wait_for_threads` for that child.                                                                                                                                                 |
+| Thread, join path      | Not for a wait in a change, which uses the reply path. Elsewhere, do not request a reply; use `wait_for_threads` only when progress depends on the result, and inspect status/content afterward: idle, approval-waiting or error is not proof of success. |
+| CI or post-push review | Use a subscription route when one exists, as below; on each wake read checks and review evidence through the permitted GitHub route. A successful trigger is not a successful review.                                                                     |
+| Human decision         | Ask and end the turn; never poll for human approval.                                                                                                                                                                                                      |
 
 Use expected-duration waits on a tracked process, not repeated tiny status
 checks. `shell_command_kill` is
@@ -225,21 +232,21 @@ for a demonstrably hung tracked process under its current conditions, not for
 a normal long test or a command whose tool timeout merely elapsed. Service
 shutdown follows the service lifecycle, not process-pattern killing.
 
-Loop defines the [execution retry budget](../../skills/loop-engineering/references/writer-ownership-and-recovery.md#retry-budget),
-[pre-push round cap](../../skills/loop-engineering/references/pre-push-review.md#round-cap),
-[post-push round cap](../../skills/loop-engineering/references/post-push-review.md#round-cap)
-and [waiting bound](../../skills/loop-engineering/references/post-push-review.md#waiting-bound). In Amp, cleanup MUST use a permitted mechanism, or
-report the still-running process; reaching a Loop bound does not authorize
-`shell_command_kill` on an otherwise healthy process.
+`goal-driven-development` ("Retries") defines the execution retry budget.
+Development Workflow defines the
+[pre-push round cap](./development-workflow.md#review-gates-and-limits), the
+[post-push round cap](./development-workflow.md#post-push-round-cap) and the
+[waiting bound](./development-workflow.md#waiting). In Amp, cleanup MUST use a
+permitted mechanism, or report the still-running process; reaching one of these
+bounds does not authorize `shell_command_kill` on an otherwise healthy process.
 
-Waiting on CI or post-push review follows Loop's
-[Waiting Bound](../../skills/loop-engineering/references/post-push-review.md#waiting-bound),
-which owns the rules. In Amp, thread completion through the reply path is a
-subscription route, and a pull-request event subscription is another only where
-the session exposes one. For the no-route case that Waiting Bound permits with
-the user's explicit permission, load the `building-schedules` skill before
-schedule tools. Missing cache-TTL or cost timing metrics never block otherwise
-permitted work.
+Waiting on CI or post-push review follows
+[Waiting](./development-workflow.md#waiting), which owns the rules. In Amp,
+thread completion through the reply path is a subscription route, and a
+pull-request event subscription is another only where the session exposes one.
+For the no-route case that Waiting permits with the user's explicit permission,
+load the `building-schedules` skill before schedule tools. Missing cache-TTL or
+cost timing metrics never block otherwise permitted work.
 
 ## Recover uncertain effects
 
@@ -250,8 +257,8 @@ repeating a non-idempotent operation merely to recover output. If inspection
 cannot settle the outcome, keep it `outcome-unknown` and report the needed access.
 
 Recover the approval revision, attempts, pending result and remaining processes
-through Loop's [recovery contract](../../skills/loop-engineering/references/resuming-and-handoff.md).
-GitHub state storage and post-push review invocation remain in
+through `goal-driven-development` ("How can work resume?"). GitHub state storage
+and post-push review invocation remain in
 [GitHub Delivery](./github-delivery.md) and
 [code review operations](./code-review.md). A pre-push or local specialist
 result cannot substitute for the post-push review thread's direct PR post.
@@ -300,6 +307,6 @@ schedule requests, unavailable APIs or expensive modes to prove prose.
 | Conflicting edits express different intended behavior           | Return the decision to the human; do not guess or rewrite history.                                                             |
 | Existing host or post-push review route unavailable             | Report the untested path; post-push review remains unmet until obtained.                                                       |
 
-Run the documented format, lint and aggregate checks in
-[Development Setup](./development-setup.md#commands) after edits. The aggregate suite includes the docs
-validators; it checks structural consistency, not actual host compatibility.
+Run the documented checks in
+[Development Setup](./development-setup.md#commands) after edits. They check
+formatting, not actual host compatibility.
