@@ -35,7 +35,7 @@ for REL in "$FILE_REL" "$CANONICAL_REL"; do
   esac
   case "$REL" in
     *'*'* | *'?'* | *'['* | *']'* | *'{'* | *'}'* | *'('* | *')'* | *'!'* | *'#'* | *':'* | *'\'* | *[[:cntrl:]]*) exit 0 ;;
-    .agents/skills/* | .claude/skills/* | .git/* | */.git/* | node_modules/* | */node_modules/* | tools/evaluation/mocks/*) exit 0 ;;
+    .agents/skills/* | .claude/skills/* | .git/* | */.git/* | node_modules/* | */node_modules/*) exit 0 ;;
   esac
 done
 

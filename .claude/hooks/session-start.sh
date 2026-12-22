@@ -2,8 +2,7 @@
 
 # sessionstart hook for cloud / web agent sessions.
 # prepares a local env file, materializes the opt-in quality hooks, and installs
-# dependencies so the formatter, linter, and link check are runnable as soon as
-# the session starts.
+# dependencies so the formatter is runnable as soon as the session starts.
 set -euo pipefail
 
 # only run in the remote (web/cloud) environment. local sessions manage their
@@ -17,7 +16,7 @@ if [ "${CLAUDE_CODE_REMOTE:-}" != "true" ] && [ "${SKILLS_SESSION_BOOTSTRAP:-}" 
 fi
 
 if [ "${1:-}" = "--remind" ]; then
-  echo "Read the intended checkout's AGENTS.md. For a change, load its Loop Engineering guidance before planning, assigning change work or editing."
+  echo "Read the intended checkout's AGENTS.md. For a change, load its goal-driven-development guidance before planning, assigning change work or editing."
   exit 0
 fi
 
@@ -42,7 +41,7 @@ if [ -f .env.example ] && [ ! -f .env.local ]; then
   cp .env.example .env.local
 fi
 
-# enable the opt-in quality hooks (format on edit, lint + link check before
+# enable the opt-in quality hooks (format on edit, format check before
 # completion) for cloud sessions by materializing the gitignored local settings
 # from the committed example. the harness hot-reloads the new hooks for this
 # session. local sessions skip this hook, so opting in stays manual.
