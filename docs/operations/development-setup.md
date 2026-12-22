@@ -21,7 +21,12 @@ Skills are Markdown sources under `skills/`. Use [Agent Skills](./agent-skills.m
 
 ## Commands
 
-[Merge Checks](../../.github/workflows/merge-checks.yaml) installs dependencies with `npm ci` and runs the Prettier format check. This is the repository's sole automated merge check. The [verification gates](../conventions/verification-gates.md) describe its scope.
+[Merge Checks](../../.github/workflows/merge-checks.yaml) installs dependencies
+with `npm ci` and runs the Prettier format check, the repository's only
+required automated merge gate. [Actions Merge Checks](../../.github/workflows/actions-merge-checks.yaml)
+checks the workflow lockfile as an advisory check. [Actions Relock](../../.github/workflows/actions-relock.yaml)
+is weekly maintenance. [Verification Gates](../conventions/verification-gates.md)
+describes when each workflow runs.
 
 | Command                | What it does                                                                                                 |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -31,6 +36,31 @@ Skills are Markdown sources under `skills/`. Use [Agent Skills](./agent-skills.m
 | `npm run format:check` | Checks those files without writing changes and exits nonzero when formatting differs.                        |
 
 Both format commands use the globs in [`package.json`](../../package.json) and the project's Prettier exclusions. If a required check cannot run, record the command, cause and coverage gap before handoff.
+
+### Workflow lockfile and shell tests
+
+Follow [CI Actions](./ci-actions.md#add-bump-or-re-lock-a-reference) when
+changing a workflow or composite action. Generate the workflow lockfile with
+the extension and review its diff.
+
+| Command                                                    | When to run it                                                                                                                |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `gh extension install github/gh-actions-lock --pin v0.5.1` | Once before using the lockfile commands on a machine without the pinned extension.                                            |
+| `gh actions-lock --no-narrow`                              | After finishing workflow or composite action edits.                                                                           |
+| `gh actions-lock --relock --no-onboard --no-narrow`        | To re-resolve existing entries without adding new ones. Read the lockfile diff.                                               |
+| `gh actions-lock --accept-moved --no-narrow`               | When verification still reports a pin outside the tag's history after the recovery checks in CI Actions. Read the full diff.  |
+| `gh actions-lock --verify`                                 | Before opening a PR that changes a workflow or composite action. This is the local equivalent of the advisory lockfile check. |
+
+After editing the composites or their shared log helper, run the relevant
+shell tests from the repository root. CI does not run these tests.
+
+```bash
+bash .github/actions/relock-actions-lock/test-actions-relock-lib.sh
+bash .github/actions/relock-actions-lock/test-collect-actions-relock.sh
+bash .github/actions/propose-actions-relock/test-propose-actions-relock.sh
+bash .github/actions/report-actions-relock/test-report-actions-relock.sh
+bash .github/scripts/test-ci-log.sh
+```
 
 ## Tools shipped with skills
 
