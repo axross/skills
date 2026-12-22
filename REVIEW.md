@@ -41,7 +41,8 @@ of the rubric:
 - in "What takes precedence", the statements about the pinned skills, Ruling 7,
   the pilots, the reading limits and the recording of rulings
 - in the same section, the paragraph on two rules of the originals that cannot
-  both be met, and the withdrawn statement that RFC 2119 keywords are optional
+  both be met, and the withdrawn statements that RFC 2119 keywords are optional
+  and that no declaration or rule labels are required
 - "Rule inventory", "Reading limits", "Pull request evidence", "Original
   dispositions" and "Final catalog check"
 - the first sentence of "Verification and review", which compares two revisions
@@ -157,7 +158,8 @@ repository fixes minimum severities for its own recurring defect classes. These
 govern **internal** self-review triage. Default posted reporting suppresses rows
 the [Do Not Report](#do-not-report) list excludes as CI-enforced, and maps the
 remaining findings onto the Important/Nit labels above. These floors do not
-apply to skill content.
+apply to skill content, so the rows about skills cover only project-local
+skills kept outside `skills/`.
 
 | Category                                                                                                  | Minimum severity |
 | --------------------------------------------------------------------------------------------------------- | ---------------- |
@@ -296,13 +298,14 @@ the finding it excludes. This is that list for this repository:
 - formatting the Prettier check in the merge-checks workflow covers
 - style findings on lockfiles and generated files
 
-No CI job checks anything else. In a Markdown file the change adds or
-modifies, these are **Important**:
+No CI job checks the following defects, and each is **Important**:
 
-- a broken relative link or fragment; also one in another file that the change
-  breaks. No scan of the rest of the tree is required.
-- a structural Markdown defect, such as an unclosed fence, a skipped heading
-  level that breaks the outline, or a malformed table
+- a broken relative link or fragment in a Markdown file the change adds or
+  modifies, or one elsewhere that the change breaks. No scan of the rest of the
+  tree is required.
+- a structural defect in a Markdown file the change adds or modifies, such as an
+  unclosed fence, a skipped heading level that breaks the outline, or a
+  malformed table
 
 **Guidelines:**
 

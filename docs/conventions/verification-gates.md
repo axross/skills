@@ -7,12 +7,14 @@ description: The merge gate and the four places that state it, the advisory and 
 # Verification Gates
 
 This repository has one **merge gate**, a check that blocks a pull request: the
-Prettier format check. Two workflows sit outside it,
-[The Actions Merge Checks](#the-actions-merge-checks) and
-[The Actions Relock Workflow](#the-actions-relock-workflow). A new check is a
+Prettier format check. Three workflows sit outside it:
+[The Actions Merge Checks](#the-actions-merge-checks),
+[The Actions Relock Workflow](#the-actions-relock-workflow) and
+[The Claude Review Workflow](#the-claude-review-workflow). A new check is a
 merge gate, a reporting tool or a scheduled audit, as the
-[Glossary](../glossary.md) defines them, and it earns a status that does not
-gate for a stated reason, never by default.
+[Glossary](../glossary.md) defines them, or an advisory check, which reports on
+a pull request and blocks nothing. A check that does not gate needs a stated
+reason.
 
 ## The Enforced-Gate Set Lives in Four Places
 
@@ -42,7 +44,9 @@ MUST NOT key on a branch name: on a `pull_request` trigger, `branches` and
 `branches-ignore` filter the base branch, and a head branch name is a public
 string anyone could adopt to skip the gate. Key it on the changed paths. A
 skipped workflow reports no status, so if the check is a required status check,
-the exclusion MUST be a job-level `if:`, which still reports.
+the exclusion MUST be a job-level `if:`, which still reports. Such an `if:`
+cannot read the changed paths, so an earlier job computes them, and the gate
+MUST still run when that job fails.
 
 ## The Actions Merge Checks
 
@@ -61,10 +65,6 @@ catches, what it misses and the local command.
 change that breaks the workflow or the composite. No test checks either, so a
 reviewer also checks the [listed properties](../../REVIEW.md#listed-properties),
 and such a change gets human review as CI infrastructure.
-
-A change to the Claude review workflow,
-[`claude-review.yaml`](../../.github/workflows/claude-review.yaml), or its
-scripts also gets human review, as CI and secret-handling infrastructure.
 
 ## The Actions Relock Workflow
 
@@ -95,6 +95,15 @@ head is untrusted content that the workflow could be pointed at. Nothing
 enforces this mechanically, nor that no npm script runs the workflow or its
 shell tests; a reviewer checks the
 [Actions workflow properties](../operations/ci-actions.md#actions-workflow-properties).
+
+## The Claude Review Workflow
+
+[`claude-review.yaml`](../../.github/workflows/claude-review.yaml) runs a
+reviewer on request and checks nothing itself.
+[Claude CI Reviewer Controls](../operations/review-automation.md) owns it. No
+test checks it, so a change to it gets human review as CI and secret-handling
+infrastructure, and a reviewer checks its
+[properties](../operations/review-automation.md#review-workflow-properties).
 
 ## The Naive-Directory-Walk Trap
 

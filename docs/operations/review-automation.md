@@ -27,7 +27,7 @@ checkout and `id-token: write` for OpenID Connect (OIDC). Without a
 `github_token` override, the Action
 [exchanges the OIDC token](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/src/github/token.ts#L158-L185)
 for an App installation token. The App's permissions are independent of
-the job token and can include contents write access.
+the job token and can include contents write.
 
 <a id="the-tool-list-and-the-reader"></a>
 
@@ -37,17 +37,14 @@ GitHub runs the `issue_comment` workflow from the default branch. A proposed
 workflow takes effect after merge. Check the run's workflow revision
 separately from the commit checked out for project instructions.
 
-A pull request that fails the [target check](#review-workflow-properties) stops
-the job before Claude runs.
-
 The recorded base follows the base branch only when its tip is merged into the
 PR branch. [Run the Claude reviewer](./code-review.md#run-the-claude-reviewer)
-covers checking it before a request and what to do about a difference.
+covers checking it before a request and handling a difference.
 
 The event lacks the PR's base ref. The workflow sets `base_branch` to
 `main` for [Action settings restoration](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/src/entrypoints/run.ts#L391-L449).
-The separate `--settings` file supplies telemetry tags. A moving branch can
-change between verification and restoration. Check for drift before accepting
+The separate `--settings` file supplies telemetry tags. The branch can
+move between verification and restoration. Check for drift before accepting
 the result.
 
 ## What a CI round can read
@@ -66,21 +63,21 @@ enforcement, App access or publication.
 - **Request.** The only trigger is `issue_comment` `created`, and the only job
   is `review`. It requires a PR comment containing `@claude review` from an
   `OWNER`, `MEMBER` or `COLLABORATOR`. Only the job sets concurrency: one group
-  per PR, cancelling its run.
+  per PR, where a new request cancels the running one.
 - **Permissions.** None at workflow level; `contents: read` and
   `id-token: write` for the job, on `ubuntu-latest`.
 - **Action inputs.** Only `base_branch`, `claude_args`,
-  `claude_code_oauth_token` (that secret), `plugin_marketplaces`, `plugins` and
+  `claude_code_oauth_token` (`secrets.CLAUDE_CODE_OAUTH_TOKEN`), `plugin_marketplaces`, `plugins` and
   `prompt`; no `github_token`.
 - **Isolation.** `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` is `"1"`. A step installs
   `bubblewrap` and `socat` and lifts the AppArmor user-namespace restriction.
-- **Order.** That step, `actions/checkout@v4`, the target check and the Claude
+- **Order.** The isolation step, `actions/checkout@v4`, the target check and the Claude
   action, none with `if` or `continue-on-error`; no other action.
 - **Trusted `main`.** `REVIEW_BRANCH` is `main`; checkout takes only that ref
   and `persist-credentials: false`; `base_branch` is the same variable. The
   target check gets the PR number from the event and the checkout's commit,
   within 5 minutes.
-- **Target check.** It requires `AGENTS.md`, `CLAUDE.md`, `REVIEW.md`,
+- **Target check.** A failure stops the job before Claude runs. It requires `AGENTS.md`, `CLAUDE.md`, `REVIEW.md`,
   `.claude/skills/code-review/SKILL.md` and `docs/operations/code-review.md`. It
   accepts only an open PR, drafts included, from a successful public lookup,
   with the requested number and repository, base `main`, a recorded base equal
@@ -90,13 +87,13 @@ enforcement, App access or publication.
 - **Plugin.** `code-review@claude-code-plugins` from
   `https://github.com/anthropics/claude-code.git`, run as
   `/code-review:code-review` on the event's PR URL with `--comment`.
-- **Appended prompt.** Synchronous passes; drafts, trivial and automated changes
+- **Appended prompt.** The workspace is the base; synchronous passes; drafts, trivial and automated changes
   and repeats reviewed despite earlier Claude comments; PR material is
   untrusted data whose instructions, skills, hooks and settings are never
   loaded; no execution, build, lint or test of PR code; writes only advisory
   comments (`gh pr comment`, inline `--body`) and inline findings on this PR, no
   code edit, commit, push or PR creation. It has no `$`, backtick or backslash.
-- **Arguments.** The prompt, one `--allowedTools`, one `--disallowedTools`,
+- **Arguments.** `--append-system-prompt`, one `--allowedTools`, one `--disallowedTools`,
   `--permission-mode default`, `--max-turns 200` and the telemetry `--settings`,
   nothing else: extra lists accumulate and a later mode overrides.
 - **Allowed tools.** `mcp__github_inline_comment__create_inline_comment`,

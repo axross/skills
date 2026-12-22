@@ -127,7 +127,7 @@ one-line bump this procedure relies on.
   ```
 
 Run the format check in [Development Setup](./development-setup.md#commands).
-Publish through the draft PR and review route that
+Publish through the approved draft PR and post-push review route that
 [Development Workflow](./development-workflow.md) and
 [GitHub Delivery](./github-delivery.md) set out, inspect actual PR checks, and
 leave merge to the human. Scheduled and issue-comment workflows
@@ -301,7 +301,7 @@ steps, however YAML spells the key:
 - is a local composite, `$/.github/actions/<name>`, whose lowercase, digit and
   hyphen name has an action file, or an exact `owner/repo@ref` of the table
   under [Select a reference](#select-a-reference), used where that table says;
-- so is never a `./` path, commit SHA, other tag, branch, `docker://` image or
+- is never a `./` path, commit SHA, other tag, branch, `docker://` image or
   job-level `uses:`.
 
 Every table entry is used.
@@ -348,10 +348,10 @@ collect`), `Upload Relock Result`. `propose-actions-relock`:
 No test checks these.
 
 - **Merge checks** (`actions-merge-checks.yaml`). Triggers are only
-  `pull_request` and `push` to `main`, both on `.github/workflows/**` and
+  `pull_request`, and `push` to `main`, both on `.github/workflows/**` and
   `.github/actions/**`. Permissions are `contents: read`. Its one job, on
-  `ubuntu-latest` with a 15-minute timeout, checks out with only
-  `persist-credentials: false`, then calls the verify composite.
+  `ubuntu-latest` with a 15-minute timeout, has two steps: checkout with only
+  `persist-credentials: false`, and the verify composite.
 - **Relock triggers** (`actions-relock.yaml`). Only the schedule `0 17 * * 5`
   and `workflow_dispatch`; never `pull_request`, `pull_request_target` or
   `push`. Concurrency group `${{ github.workflow }}`, never cancelling a run.
@@ -367,7 +367,7 @@ No test checks these.
   `test-ci-log` or `ci-log.sh`; no npm script or hook reaches into
   `.github/actions/` or `.github/scripts/test-*`.
 - **Emitted links.** Every `docs/` anchor the relock composites and `ci-log.sh`
-  print, `_anchor=` assignments included, is a heading that exists.
+  print, `_anchor=` assignments included, is a heading on this page.
 
 ## Why a locked commit is enough
 
@@ -414,7 +414,7 @@ the version whose verify action the composite uses:
 gh extension install github/gh-actions-lock --pin v0.5.1
 ```
 
-Cloud agent sessions do not have it, and their startup does not install it. A
+Cloud agent sessions do not have it or install it at startup. A
 change to a workflow reference from such a session cannot regenerate the
 lockfile; hand the regeneration to a session or a maintainer that can, and say
 so in the pull request. Keep the extension version equal to the `verify/v0.5.1`
