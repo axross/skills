@@ -137,6 +137,8 @@ This repository follows [Conventional Commits v1.0.0](https://www.conventionalco
 for commit messages and pull request titles. No hook or CI job checks them, so
 you MUST check them yourself.
 
+Read [Pull request titles](#pull-request-titles) only when you write a title.
+
 ### Header
 
 The first line has the form `<type>[(scope)][!]: <description>`. Examples are
