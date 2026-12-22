@@ -73,7 +73,7 @@ This repository uses these values:
 | Visual options                                       | 2 to 4 in each round, with low fidelity before high fidelity                                                                    |
 | Bare continuation, such as "continue"                | It approves the plan at a recorded `awaiting plan approval` boundary, but not after an interruption                             |
 | Wait with no declared timeout                        | 2 hours                                                                                                                         |
-| Wait budget                                          | It resets when a new result arrives and when a new push starts fresh checks                                                     |
+| Wait budget                                          | It resets when a new result arrives and when a new push or equivalent revision starts fresh checks                              |
 | Scheduled check-in                                   | Allowed only when no event route exists for the result and an explicit grant permits it, within the waiting bound               |
 | Ending a pull request subscription                   | At Ready, the round cap, the waiting bound or the end of a run that cannot be marked ready                                      |
 | Warrant for Ready                                    | The satisfied [ready gate](#ready-gate) alone                                                                                   |
@@ -349,8 +349,9 @@ questions. The state block and an archived original description are outside it.
 - MUST stop after you present a new or revised plan, and get human approval
   before implementation. A later gate never supplies a missing approval.
 
-`goal-driven-development` ("Which version governs?") covers the faithful read
-before a comparison and what a changed plan invalidates.
+In `goal-driven-development`, "Which version governs?" covers the faithful read
+before a comparison, and "What did the human agree to?" covers what a changed
+plan invalidates.
 
 ### Plan amendment
 
@@ -392,8 +393,8 @@ Each review has its own gate and its own count of rounds:
 | Pre-push review  | The first push and the draft pull request                                                                     | 3 rounds                      |
 | Post-push review | Ready                                                                                                         | 4 rounds                      |
 
-`goal-driven-development` ("When can review end?") covers counting requests,
-reusing a result and convergence. `technical-grilling` ("Reviewing
+In `goal-driven-development`, "When can review end?" covers counting requests and
+convergence, and "What does each review establish?" covers reusing a result. `technical-grilling` ("Reviewing
 Deliverables") covers how a plan reviewer works. A satisfied review never
 satisfies another review's gate.
 
@@ -563,14 +564,15 @@ These rules apply to the transition:
 ## Waiting
 
 These rules apply to every awaited machine result, a delegated actor's run
-included. `goal-driven-development` ("Waiting for a machine result") covers
-event routes, consent, wake-ups and expiry.
+included. In `goal-driven-development`, "Waiting for a machine result"
+covers event routes, wake-ups and expiry, and "Which results can you wait for?"
+covers consent.
 [CLAUDE.md](../../CLAUDE.md#waiting-on-a-pull-request) names the Claude Code
 tools and their opt-in.
 
 - The **waiting bound** is the declared timeout of the awaited work plus a
   margin, or **2 hours** when none is declared. It resets when a new result
-  arrives and when a new push starts fresh checks.
+  arrives and when a new push or equivalent revision starts fresh checks.
 - MUST end the turn and report the result as pending when no independent action
   remains. A delegated worker's notification route ends with its handback.
 - MUST NOT schedule a check-in unless no subscription route exists for the
@@ -579,8 +581,8 @@ tools and their opt-in.
   further opt-in the host needs. An available timer, a review request or a round
   cap is no such permission. When a human declines or withdraws a watch, MUST
   NOT schedule a substitute.
-- MUST keep a pull request subscription to the time after the pull request
-  opens. End it, and cancel a permitted check-in, in the same turn as the first
+- MUST NOT subscribe to a pull request before it opens. MUST end the
+  subscription, and cancel a permitted check-in, in the same turn as the first
   of these stops: Ready, the round cap without convergence, the waiting bound,
   or the end of a run that cannot be marked ready. There is no exception for
   expected follow-up work or for an instruction to watch until merge.

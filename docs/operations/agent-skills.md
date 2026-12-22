@@ -63,8 +63,9 @@ Claude Code follows each skill directory link to its `SKILL.md`; the installed
 bytes remain in one root.
 
 A skill added or removed needs the corresponding `.claude/skills/<name>` link
-added or removed with it. The installed-copy check, run on both roots, fails on
-either half being missed on its own.
+added or removed with it. The installed-copy check, run on both roots, reports a
+missing link. It skips a link that points nowhere, so after a removal also run
+`find -L .claude/skills -maxdepth 1 -type l`, which must print nothing.
 
 ## Check discovery in Codex and Claude Code
 
