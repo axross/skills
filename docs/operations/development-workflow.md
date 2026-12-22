@@ -37,6 +37,8 @@ The gates have no size threshold and no self-approval shortcut. They also apply
 to a small documentation edit and to a headless session. A read-only question,
 investigation or review does not enter them unless it produces a project change.
 
+**Guidelines:**
+
 - MUST record a gate as unmet when authorization or a permitted route is
   missing. MUST NOT waive a gate, or replace a required target or gate with an
   easier one.
@@ -45,6 +47,8 @@ investigation or review does not enter them unless it produces a project change.
   an unmet gate, not a clean result.
 
 ### Before you plan or edit
+
+These rules apply before any planning or editing:
 
 - MUST find or create the GitHub issue that tracks the change before you plan
   or edit. MUST record the plan there before you ask for approval. A private
@@ -148,6 +152,8 @@ The first line has the form `<type>[(scope)][!]: <description>`. Examples are
 `feat(lang): add Polish language` and `docs: correct project terminology`.
 SHOULD model a new header on the closest example.
 
+**Guidelines:**
+
 - MUST keep the header on one line, with exactly one space after the colon.
 - MUST put `!` immediately before the colon when you use it to mark a breaking
   change.
@@ -220,6 +226,8 @@ MUST recheck every message that you rewrite, its breaking marker included.
 Pull requests here are merged only by squash, so a title can become a permanent
 commit subject on `main`.
 
+**Guidelines:**
+
 - MUST write every pull request title as a commit header, under the same rules
   for type, scope, description and breaking marker.
 - SHOULD use the type of the primary change when a pull request spans several.
@@ -244,6 +252,8 @@ Loading one file makes configuration order predictable.
 BREAKING CHANGE: config.local.json is no longer read. Move its settings
 to config.json.
 ```
+
+**Guidelines:**
 
 - MUST mark a breaking change with `!`, a breaking footer or both. With `!`
   alone, the description itself MUST state what breaks.
@@ -273,6 +283,8 @@ to config.json.
 The runtime or the launcher can add task instructions to a session. They decide
 only mechanics, such as how to word a request, when to report and which
 operations wait for the human.
+
+**Guidelines:**
 
 - MUST NOT let such an instruction skip or relax a gate: tracking issue, plan,
   plan approval, plan review, pre-push review, post-push review or
@@ -304,6 +316,8 @@ Verification strategy; Open questions. Functional requirements, its
 subsections and Non-functional requirements are conditional. MUST give a reason
 for each one you omit.
 
+**Guidelines:**
+
 - MUST keep Todo a fixed plain list. It does not track progress.
 - MUST write acceptance criteria as plain, observable bullets that cover the
   applicable boundary states.
@@ -312,6 +326,8 @@ for each one you omit.
 ### Verification outside the tree
 
 Some criteria need evidence the diff cannot carry.
+
+**Guidelines:**
 
 - MUST designate each of them in the plan by adding
   `(verified out of tree: <where the evidence will be published>)` to its
@@ -330,18 +346,23 @@ Settle a visual change in one or more rounds. A low-fidelity round settles
 regions, layout and hierarchy. A high-fidelity round then settles the concrete
 look. `interface-design` covers the craft of both.
 
+**Guidelines:**
+
 - MUST present two to four distinct options in each round.
 - MUST get the human's approval of each round before you open the next, and of
   the last round before you implement.
 - SHOULD publish each round as an artifact that the human can view.
 
-`goal-driven-development` ("Before asking") covers keeping the approved option
-with the plan, and its delivery rules cover linking it from the pull request.
+In `goal-driven-development`, "Before asking" covers keeping the approved option
+with the plan, and "What a reviewer can see" covers linking it from the pull
+request.
 
 ### Plan identity and approval
 
 The canonical content runs from the Summary heading through the end of Open
 questions. The state block and an archived original description are outside it.
+
+**Guidelines:**
 
 - MUST derive the plan's revision from that content, and bind approval to it.
   Decode HTML character references before you compare. MUST NOT normalize
@@ -412,6 +433,8 @@ At a limit without convergence, stop reviewing and ask the human.
 `goal-driven-development` ("What can advance at a review limit?") says what to
 present.
 
+**Guidelines:**
+
 - The human can extend the review by **up to two** rounds at a time, or accept
   the listed risks for one named step. MUST ask again at the new limit.
 - Only the maintainer extends a review limit for a change made under
@@ -424,6 +447,8 @@ present.
   its named next use.
 
 ### Who may dismiss a finding
+
+The kind of review and the severity decide who may dismiss a finding:
 
 - Plan review: `technical-grilling` ("Reviewing Deliverables") covers how to
   settle a finding. A finding still open at the limit goes to the human.
@@ -447,6 +472,8 @@ no review.
 `multiagent-orchestration` ("Pre-Push Review Child") covers the brief.
 `goal-driven-development` ("Private pre-push findings") covers the ledger, what
 may be stored during a wait and the handoff of a deferred finding.
+
+**Guidelines:**
 
 - MUST give every finding one terminal state before the draft pull request:
   **fixed** with its commit, **dismissed** under
@@ -480,9 +507,11 @@ post-push review.
 ## Post-push review
 
 Post-push review starts when the pull request opens. The first round covers
-every commit on the branch. `goal-driven-development` covers which later changes
-need a fresh round. [GitHub Delivery](./github-delivery.md#finding-dispositions)
+every commit on the branch. In `goal-driven-development`, "What needs another
+review?" covers which later changes need a fresh round. [GitHub Delivery](./github-delivery.md#finding-dispositions)
 owns the replies.
+
+**Guidelines:**
 
 - MUST take every dismissal to a human, as
   [Who may dismiss a finding](#who-may-dismiss-a-finding) says. The driver's
@@ -499,6 +528,8 @@ unavailable route leaves the gate unmet.
 
 A posted result completes post-push review. A service's "Completed" label, a
 reaction, a private reply and the driver's summary do not.
+
+**Guidelines:**
 
 - MUST match the post to the reviewer, the request, the reviewed material and
   the acceptance criteria in the pull request. It must also meet the arrangement
@@ -570,6 +601,8 @@ covers event routes, wake-ups and expiry, and "Which results can you wait for?"
 covers consent.
 [CLAUDE.md](../../CLAUDE.md#waiting-on-a-pull-request) names the Claude Code
 tools and their opt-in.
+
+**Guidelines:**
 
 - The **waiting bound** is the declared timeout of the awaited work plus a
   margin, or **2 hours** when none is declared. It resets when a new result
@@ -667,6 +700,8 @@ state of a run. These local rules add to it:
 A run leaves local resources behind: branches, working copies, processes, port
 forwards and installs. Ready ends the run, and a human merges later. Release is
 therefore a separate, later entry.
+
+**Guidelines:**
 
 - MUST release only after a human message or a fresh session shows the change
   merged or closed. MUST NOT subscribe, schedule or poll to find out. Finishing

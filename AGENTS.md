@@ -38,7 +38,7 @@ For a code or documentation change, even when the request names another
 skill, an issue, or a continuation, identify the tracking target and load
 `goal-driven-development` before drafting a change plan, assigning change work
 or editing. It covers the first progress update, recovery of the pending phase,
-plan approval, added scope and operation grants.
+plan approval, added scope and operation grants. Rules:
 
 - The actor that owns a change MUST read
   [Rules for every change](./docs/operations/development-workflow.md#rules-for-every-change)
