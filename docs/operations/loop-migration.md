@@ -28,7 +28,7 @@ Each question has one governing source:
   `goal-driven-development` defines the portable judgment and evidence.
   [Development Workflow](./development-workflow.md#rules-for-every-change)
   selects this repository's gates, and its values replace the skill's defaults.
-- **How do you prepare a plan or ask for a decision?**
+- **How does a contributor prepare a plan or ask for a decision?**
   `product-requirement-document-authoring` owns the plan's structure, and
   [The canonical plan](./development-workflow.md#the-canonical-plan) fixes its
   format here. `technical-grilling` covers how to design the question.
@@ -46,7 +46,7 @@ Each question has one governing source:
   [AGENTS.md](../../AGENTS.md#code-review-rules) selects the route for the host.
   [Code Review operations](./code-review.md) owns setup and invocation, and
   [Review Instructions](../../REVIEW.md) defines the reporting requirements.
-- **How do you write a commit message or a pull request title?**
+- **How is a commit message or a pull request title written?**
   [Commit messages and pull request titles](./development-workflow.md#commit-messages-and-pull-request-titles)
   owns the format and the check.
 

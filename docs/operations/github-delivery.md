@@ -13,7 +13,7 @@ tool, grant authorization or define what a phase means.
 
 Before a GitHub operation, apply `github-operation` for channel qualification,
 identity, target validation, body fidelity and read-back. Host guidance names
-that skill and does not copy its API rules. Before you evaluate a
+that skill and does not copy its API rules. Before evaluating a
 transition, apply `goal-driven-development` and
 [Development Workflow](./development-workflow.md). The storage below encodes
 their rules without replacing them.
@@ -106,7 +106,7 @@ at the plan gate is such a grant. Name all of these fields:
 - the limits
 - the exclusions
 
-Compare all of those fields before you use a recovered grant. A session or phase
+Compare all of those fields before using a recovered grant. A session or phase
 change does not expire a matching grant. A changed PR, route, lifetime, limit or
 operation requires authorization only for the difference. Do not add an
 exact-head field: evidence of the reviewed snapshot and of material currency
@@ -209,7 +209,7 @@ line break or a colon. It also works in
 - MUST keep the match at the start of the body, non-greedy and across line breaks. A plan can mention the same token in its prose, so the position identifies the block, not the token.
 - MUST NOT extract the block with a line-range selection such as `sed -n '/<!--/,/-->/p'`. A range does not close on the line that opened it, so a one-line block returns unrelated text and no error.
 - MUST read the full stored body when the command returns nothing, or returns a truncated block. Some old, closed records put a comment or other text before the block, and the route can degrade. An empty result does not show that no run exists.
-- MUST read the whole stored body before you write it back, unless the run itself wrote all of the new body. A write replaces the whole body, and the extracted block cannot restore the rest. Follow `github-operation` ("Body Integrity") for every replacement.
+- MUST read the whole stored body before writing it back, unless the run itself wrote all of the new body. A write replaces the whole body, and the extracted block cannot restore the rest. Follow `github-operation` ("Body Integrity") for every replacement.
 
 ## Publish deferred pre-push handoffs
 
@@ -258,7 +258,7 @@ If publication succeeds but the issue pointer update fails, the PR is still
 the delivery target. Record the partial result and recover from its verified
 object ID or URL. A stale issue-side block MUST NOT restart planning or replace
 PR-side state. Use `github-operation` ("Recover Partial or Unknown Outcomes")
-to settle an uncertain write before you continue this handover.
+to settle an uncertain write before continuing this handover.
 
 ## Route evidence and review activity
 

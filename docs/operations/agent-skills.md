@@ -53,7 +53,7 @@ Commit both roots and `skills-lock.json` with the source in the same change.
 They are tracked artifacts, not build output.
 
 No CI job runs a skill validator, an installed-copy check or a link audit until
-the evaluation tooling is rebuilt. Run the installed-copy check yourself, as
+the evaluation tooling is rebuilt. Run the installed-copy check by hand, as
 `agent-skill-management` ("Installed-Copy Drift Check") says.
 
 ## Keeping the Symlink Root in Step
@@ -230,9 +230,14 @@ record departures from process documents as well as from skill rules, read at
 approval of #1114's plan. They took effect only from their adoption evidence,
 the maintainer's merge of the pull request resolving
 [#1116](https://github.com/axross/skills/issues/1116). They grant no operation:
-#1114's recorded Authorization did. C1-0 is the rebuild's interim standard, C2
-its tooling reduction, step 4 its child changes, step 9 its entry and process
-update, and step 10 its release.
+#1114's recorded Authorization did. The entries name the parts of the rebuild as
+follows:
+
+- C1-0: the interim standard
+- C2: the tooling reduction
+- step 4: the child changes
+- step 9: the entry and process update
+- step 10: the release
 
 ### Index of Active entries
 

@@ -18,7 +18,7 @@ skill's rule applies.
 [GitHub Delivery](./github-delivery.md) owns where the plan and the delivery
 state are stored.
 
-You can read each section below alone, at the step that needs it.
+Each section below can be read alone, at the step that needs it.
 
 ## Rules for every change
 
@@ -58,12 +58,12 @@ investigation or review does not enter them unless it produces a project change.
 - MUST treat a missing pull request or review as an unmet gate, not a clean
   result.
 
-### Before you plan or edit
+### Before a plan or edit
 
 These rules apply before any planning or editing:
 
-- MUST find or create the GitHub issue that tracks the change before you plan
-  or edit. MUST record the plan there before you ask for approval. A private
+- MUST find or create the GitHub issue that tracks the change before planning or
+  editing. MUST record the plan there before asking for approval. A private
   plan file on the host does not satisfy the gate.
 - MUST follow `goal-driven-development` for:
   - the first progress report
@@ -85,7 +85,7 @@ This repository uses these values:
 | Review rounds                                        | 3 for each plan deliverable, 3 for pre-push review and 4 for post-push review                                                   |
 | Verified Minor or Nit fix in the last pre-push round | Pre-push review finishes without another round                                                                                  |
 | Dismissing a pre-push Minor or Nit finding           | The driver may do it with a recorded reason                                                                                     |
-| Rejecting a finding you believe is false             | It counts as a dismissal, so a human decides for a pre-push Critical or Major finding and for every posted finding              |
+| Rejecting a finding believed to be false             | It counts as a dismissal, so a human decides for a pre-push Critical or Major finding and for every posted finding              |
 | Plan review at its limit                             | Approving the plan with its listed risks settles plan approval                                                                  |
 | Plan format                                          | A fixed section order, the literal `(verified out of tree: …)` designation, and an identity from Summary through Open questions |
 | Visual options                                       | 2 to 4 in each round, with low fidelity before high fidelity                                                                    |
@@ -135,12 +135,12 @@ the assignment contents that `multiagent-orchestration` ("Assignment") requires:
   - finding against the plan
   - human decision
 - MUST leave the edits that depend on such an item uncommitted, and name them.
-- MUST run the formatter and the other documented checks for each surface you
-  change. Report every failed or skipped check and the risk it leaves.
+- MUST run the formatter and the other documented checks for each changed
+  surface. Report every failed or skipped check and the risk it leaves.
 - MUST review the final diff against the approved plan, as a reviewer would, and
   fix every obvious Critical or Major problem. Report:
-  - what you reviewed
-  - the policy you applied
+  - what was reviewed
+  - the policy applied
   - open findings
   - limits
 - MUST commit locally on the topic branch, after reading the commit section.
@@ -151,7 +151,7 @@ the assignment contents that `multiagent-orchestration` ("Assignment") requires:
   - rebase
   - reset destructively
   - force-push
-- MUST claim a shared device, port or installed app before you change it, where
+- MUST claim a shared device, port or installed app before changing it, where
   a claim mechanism exists, and release the claim after use. MUST NOT touch a
   target that another session holds, or watch or break its claim: report the
   target. Without a claim mechanism, say that the target was shared.
@@ -161,15 +161,15 @@ the assignment contents that `multiagent-orchestration` ("Assignment") requires:
   - changed and uncommitted files
   - commits
   - remaining processes
-  - resources you created
+  - resources created
 
 ## Commit messages and pull request titles
 
 This repository follows [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
 for commit messages and pull request titles. No hook or CI job checks them, so
-you MUST check them yourself.
+their author MUST check them.
 
-Read [Pull request titles](#pull-request-titles) only when you write a title.
+Read [Pull request titles](#pull-request-titles) only when writing a title.
 
 ### Header
 
@@ -180,8 +180,7 @@ SHOULD model a new header on the closest example.
 **Guidelines:**
 
 - MUST keep the header on one line, with exactly one space after the colon.
-- MUST put `!` immediately before the colon when you use it to mark a breaking
-  change.
+- MUST put `!` immediately before the colon when it marks a breaking change.
 - MUST write a short imperative description that states the change accurately.
   MUST NOT end it with a period.
 - SHOULD keep the header within about 72 characters.
@@ -209,7 +208,7 @@ release. Another type alone MUST NOT imply a release.
 
 ### Check a message
 
-SHOULD run this command on the whole message before you commit, and on a
+SHOULD run this command on the whole message before committing, and on a
 proposed title. Pipe the message into it, or put a file path after the closing
 quote:
 
@@ -248,7 +247,7 @@ The command cannot judge meaning. MUST still check that:
 - one space follows the colon
 - the footers are correct
 
-MUST recheck every message that you rewrite, its breaking marker included.
+MUST recheck every rewritten message, its breaking marker included.
 
 ### Pull request titles
 
@@ -359,7 +358,7 @@ The plan MUST use this order:
 
 Functional requirements, its
 subsections and Non-functional requirements are conditional. MUST give a reason
-for each one you omit.
+for each omitted one.
 
 **Guidelines:**
 
@@ -381,9 +380,8 @@ Some criteria need evidence the diff cannot carry.
   what route. The route MAY be conditional, such as "agent on a simulator when
   the host has one, otherwise a human on a physical device".
 
-`goal-driven-development` ("Proof of an outcome") covers when a check inside the
-tree is preferable, how a conditional fallback works and which changes need a
-revised plan.
+`goal-driven-development` ("Proof of an outcome") covers evidence from inside
+and outside the tree.
 
 ### Visual rounds
 
@@ -394,8 +392,8 @@ look. `interface-design` covers the craft of both.
 **Guidelines:**
 
 - MUST present two to four distinct options in each round.
-- MUST get the human's approval of each round before you open the next, and of
-  the last round before you implement.
+- MUST get the human's approval of each round before opening the next, and of the
+  last round before implementing.
 - SHOULD publish each round as an artifact that the human can view.
 
 In `goal-driven-development`, "Before asking" covers keeping the approved option
@@ -410,9 +408,9 @@ questions. The state block and an archived original description are outside it.
 **Guidelines:**
 
 - MUST derive the plan's revision from that content, and bind approval to it.
-  Decode HTML character references before you compare. MUST NOT normalize
+  Decode HTML character references before comparing. MUST NOT normalize
   anything else.
-- MUST stop after you present a new or revised plan, and get human approval
+- MUST stop after presenting a new or revised plan, and get human approval
   before implementation. A later gate never supplies a missing approval.
 
 In `goal-driven-development`, "Which version governs?" covers the faithful read
@@ -514,8 +512,9 @@ The kind of review and the severity decide who may dismiss a finding:
   decision, with its scope and rationale.
 
 This repository gives an agent no authority to reject a finding beyond this
-list. In pre-push and post-push review, to reject a finding because you believe
-it is false is to dismiss it. Where a human decides, give your evidence and ask.
+list. In pre-push and post-push review, to reject a finding because it is
+believed to be false is to dismiss it. Where a human decides, give the evidence
+and ask.
 
 ## Pre-push review
 
@@ -525,8 +524,8 @@ implemented the change. A push after that, before the pull request opens, starts
 no review.
 
 `multiagent-orchestration` ("Pre-Push Review Child") covers the brief.
-`goal-driven-development` ("Private pre-push findings") covers the ledger, what
-may be stored during a wait and the handoff of a deferred finding.
+`goal-driven-development` ("Private pre-push findings") covers how private
+findings are kept and handed off.
 
 **Guidelines:**
 
@@ -614,11 +613,11 @@ Classify each item that the reviewer reports as not checked:
   device or a measurement could settle, and material that the policy and the
   assignment do not ask for, such as earlier review threads. MUST NOT hold this
   gate for it. The required checks still cover it.
-- **Required, and the route could reach it or you cannot tell.** MUST request
-  review once more for that item, within the round cap and the grant. If the
-  same item is reported again, stop and report a blocker. MUST NOT spend the
-  other rounds on it or change the route. Naming the missed files in a trigger
-  comment does not assign them to a reviewer with a fixed prompt.
+- **Required, and the route could reach it or whether it could is unknown.**
+  MUST request review once more for that item, within the round cap and the
+  grant. If the same item is reported again, stop and report a blocker. MUST NOT
+  spend the other rounds on it or change the route. Naming the missed files in a
+  trigger comment does not assign them to a reviewer with a fixed prompt.
 - **Required, and no reviewer on the route can read it.** MUST hold the gate,
   unless a route exclusion covers it.
 
@@ -708,9 +707,8 @@ amend, reset away or force-push published history as conflict recovery. A clean
 base merge, or one whose conflicts are resolved only by regenerating files,
 needs the checks again but no post-push round.
 
-`goal-driven-development` ("When the base moves") covers which conflicts go to
-the human, the checks to rerun and when a resolution needs a fresh post-push
-round. [Code Review](./code-review.md) owns which snapshot the selected provider
+`goal-driven-development` ("When the base moves") covers what a moved base calls
+for. [Code Review](./code-review.md) owns which snapshot the selected provider
 reviews.
 
 ## Delegation
@@ -809,8 +807,7 @@ separate grant. That warrant does not reach:
   merged or closed. MUST NOT subscribe, schedule or poll to find out. Finishing
   a run does not start a release.
 - MUST apply the conditions in `goal-driven-development` ("What can you safely
-  release?") to each resource. They cover ownership, open dependent changes,
-  branches, working copies and installs.
+  release?") to each resource.
 - MUST ask again about a resource kept for a human's answer when no answer was
   recorded.
 - MUST report the result in the session. A write to the merged or closed pull

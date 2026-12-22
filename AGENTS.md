@@ -11,7 +11,7 @@ host-specific skill libraries.
 
 This repository's agent-comment marker is `<!-- ai-agent -->`. Its default
 branch is `main`, which agents never push to
-([Development Workflow](./docs/operations/development-workflow.md#before-you-plan-or-edit));
+([Development Workflow](./docs/operations/development-workflow.md#before-a-plan-or-edit));
 merging is left to the maintainer, `@axross`.
 
 The governing copy of a named library skill is the one in this checkout's
