@@ -1,8 +1,5 @@
----
-type: Procedure
-title: Development Workflow
-description: Required change and review gates from issue intake to a mergeable topic branch.
----
+--- type: Procedure title: Development Workflow description: Required change and
+review gates from issue intake to a mergeable topic branch. ---
 
 # Development Workflow
 
@@ -24,8 +21,8 @@ You can read each section below alone, at the step that needs it.
 
 The actor that owns a change MUST read this section before it plans, assigns
 work, edits or resumes. An actor that implements an assignment takes its rules
-from its brief instead, as [Rules that bind an implementer](#rules-that-bind-an-implementer)
-says.
+from its brief instead, as
+[Rules that bind an implementer](#rules-that-bind-an-implementer) says.
 
 ### Gates
 
@@ -116,10 +113,10 @@ Read each section before the step it covers:
 ## Rules that bind an implementer
 
 An implementer takes this repository's process rules only from its brief and
-from [Commit messages and pull request titles](#commit-messages-and-pull-request-titles).
+from
+[Commit messages and pull request titles](#commit-messages-and-pull-request-titles).
 The driver MUST therefore copy this list into every implementation brief, with
-the assignment contents that `multiagent-orchestration` ("Assignment")
-requires:
+the assignment contents that `multiagent-orchestration` ("Assignment") requires:
 
 - MUST implement only the approved plan that the brief carries. MUST stop
   before editing when the plan revision, source or material does not match the
@@ -433,10 +430,10 @@ Each review has its own gate and its own count of rounds:
 | Pre-push review  | The first push and the draft pull request                                                                     | 3 rounds                      |
 | Post-push review | Ready                                                                                                         | 4 rounds                      |
 
-In `goal-driven-development`, "When can review end?" covers counting requests and
-convergence, and "What does each review establish?" covers reusing a result. `technical-grilling` ("Reviewing
-Deliverables") covers how a plan reviewer works. A satisfied review never
-satisfies another review's gate.
+In `goal-driven-development`, "When can review end?" covers counting requests
+and convergence, and "What does each review establish?" covers reusing a result.
+`technical-grilling` ("Reviewing Deliverables") covers how a plan reviewer
+works. A satisfied review never satisfies another review's gate.
 
 ### Post-push round cap
 
@@ -504,7 +501,7 @@ may be stored during a wait and the handoff of a deferred finding.
   coverage may leave out verified Minor or Nit fixes recorded in the ledger.
   Post-push review covers them. A Critical or Major fix still needs a fresh
   round or the human's decision.
-- At the limit, MUST describe the option to proceed as ending the review to push
+- MUST describe the option to proceed at the limit as ending the review to push
   for draft delivery.
 - MUST report this review as private, and its independence as partial. MUST NOT
   present it as post-push review.
@@ -527,8 +524,8 @@ post-push review.
 
 Post-push review starts when the pull request opens. The first round covers
 every commit on the branch. In `goal-driven-development`, "What needs another
-review?" covers which later changes need a fresh round. [GitHub Delivery](./github-delivery.md#finding-dispositions)
-owns the replies.
+review?" covers which later changes need a fresh round.
+[GitHub Delivery](./github-delivery.md#finding-dispositions) owns the replies.
 
 **Guidelines:**
 
@@ -621,11 +618,12 @@ covers consent.
 [CLAUDE.md](../../CLAUDE.md#waiting-on-a-pull-request) names the Claude Code
 tools and their opt-in.
 
+The **waiting bound** is the declared timeout of the awaited work plus a margin,
+or **2 hours** when none is declared. It resets when a new result arrives and
+when a new push or equivalent revision starts fresh checks.
+
 **Guidelines:**
 
-- The **waiting bound** is the declared timeout of the awaited work plus a
-  margin, or **2 hours** when none is declared. It resets when a new result
-  arrives and when a new push or equivalent revision starts fresh checks.
 - MUST end the turn and report the result as pending when no independent action
   remains. A delegated worker's notification route ends with its handback.
 - MUST NOT schedule a check-in unless no subscription route exists for the
@@ -720,6 +718,11 @@ A run leaves local resources behind: branches, working copies, processes, port
 forwards and installs. Ready ends the run, and a human merges later. Release is
 therefore a separate, later entry.
 
+The run's own record, when it still matches, is the warrant. Release needs no
+separate grant. That warrant does not reach merge, deleting the remote branch,
+an artifact release or deployment, a resource the run did not record or cannot
+verify, or discarding changes.
+
 **Guidelines:**
 
 - MUST release only after a human message or a fresh session shows the change
@@ -728,10 +731,6 @@ therefore a separate, later entry.
 - MUST apply the conditions in `goal-driven-development` ("What can you safely
   release?") to each resource. They cover ownership, open dependent changes,
   branches, working copies and installs.
-- The run's own record, when it still matches, is the warrant. Release needs no
-  separate grant. That warrant does not reach merge, deleting the remote branch,
-  an artifact release or deployment, a resource the run did not record or cannot
-  verify, or discarding changes.
 - MUST ask again about a resource kept for a human's answer when no answer was
   recorded.
 - MUST report the result in the session. A write to the merged or closed pull

@@ -61,11 +61,11 @@ conversation, not in separate attention comments.
 Ephemeral worker handles stay in the session, not on GitHub. So do the processes
 and port forwards a run created, which end with that session. Of the created
 resources, the `Recovery` field carries only the durable ones: branches, working
-copies, installs and series dependencies. For a separately created review thread, its durable
-thread identity or URL, posted-result locator and closure status are permitted
-review metadata, not transient worker handles. Keep those under `Review` or
-`Recovery`, so a failed cleanup stays recoverable after the caller's session
-ends.
+copies, installs and series dependencies. For a separately created review
+thread, its durable thread identity or URL, posted-result locator and closure
+status are permitted review metadata, not transient worker handles. Keep those
+under `Review` or `Recovery`, so a failed cleanup stays recoverable after the
+caller's session ends.
 
 The block carries ordinary labeled text, not a new machine schema. Put the run
 state that `goal-driven-development` ("How can work resume?") requires into
