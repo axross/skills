@@ -520,15 +520,16 @@ Classify each item that the reviewer reports as not checked:
 - **Required, and the route could reach it or you cannot tell.** MUST request
   review once more for that item, within the round cap and the grant. If the
   same item is reported again, stop and report a blocker. MUST NOT spend the
-  other rounds on it or change the route.
+  other rounds on it or change the route. Naming the missed files in a trigger
+  comment does not assign them to a reviewer with a fixed prompt.
 - **Required, and no reviewer on the route can read it.** MUST hold the gate,
   unless a route exclusion covers it.
 
 A **route exclusion** names the route, the excluded scope and the reason, and a
 human adopted it. MUST read it from the default branch and cite it there. One
-that exists only in the change's own edit does not count. Delivered
-material that changes again still needs review again. Naming the missed files in a trigger comment
-does not assign them to a reviewer with a fixed prompt.
+that exists only in the change's own edit does not count. An exclusion never
+exempts delivered material that changes later. That material still needs review,
+or the gate stays unmet.
 
 MUST record each such item's class with the review result, and the exclusion's
 default-branch locator if one applies.
