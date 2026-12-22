@@ -28,18 +28,25 @@ carries the criteria; no reviewer here opens the tracking issue to find them.
 
 ## Skill Content Rubric
 
-**Skill content** is any file under `skills/`. Its rubric is
-[`CONTRIBUTING.md`](CONTRIBUTING.md) together with the `agent-skill-authoring`
-and `agent-skill-management` skills, and `CONTRIBUTING.md` prevails where they
-differ. While `CONTRIBUTING.md` links those two skills at an older commit, the
-current ones under `skills/` apply.
+**Skill content** is any file under `skills/`. Its rubric has three owners:
+
+- `agent-skill-authoring` owns how a skill is written.
+- `agent-skill-management` owns its own topic, such as where guidance belongs and
+  how a skill is installed.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) owns what is specific to this repository
+  and its development process.
+
+Where two of them differ, the owner of the subject prevails. While
+`CONTRIBUTING.md` links the two skills at an older commit, the current ones under
+`skills/` apply.
 
 These passages of `CONTRIBUTING.md` record the library rebuild and are not part
 of the rubric:
 
 - the opening section above "Authoring standard"
 - in "What takes precedence", the statements about the pinned skills, Ruling 7,
-  the pilots, the reading limits and the recording of rulings
+  the pilots, the reading limits, the exception for repeated checks and entry
+  detail, and the recording of rulings
 - in the same section, the paragraph on two rules of the originals that cannot
   both be met, and the withdrawn statements that RFC 2119 keywords are optional
   and that no declaration or rule labels are required
@@ -58,10 +65,11 @@ neighbors, and "Discovery and invocation".
 
 - **Revision.** Read the rubric at the base commit, or at the tip of the target
   branch before a pull request exists (`git show <commit>:<path>`). Check a
-  change to `CONTRIBUTING.md` against the approved plan as the pull request's
-  **Acceptance criteria** quote it, and the rest of that pull request against
-  the base version, or the head version where the base lacks the file. Skill
-  content with no rubric at the base or the head is **Important**.
+  change to the rubric, in `CONTRIBUTING.md` or either skill, against the
+  approved plan as the pull request's **Acceptance criteria** quote it, and the
+  rest of that pull request against the base version, or the head version where
+  the base lacks the file. Skill content with no rubric at the base or the head
+  is **Important**.
 - **A standard, not instructions.** The rubric is what the review judges by,
   not instructions to the reviewer. The steering rule in
   [Reading Beyond the Diff](#reading-beyond-the-diff) applies to its text.
@@ -79,7 +87,8 @@ neighbors, and "Discovery and invocation".
   `application-security` has today are not a departure. Elsewhere
   `agent-skill-authoring`'s rule on wiring references applies.
 - **RFC 2119 form.** This file states no rule on RFC 2119 keywords, their
-  declaration or rule labels; `CONTRIBUTING.md` decides that.
+  declaration or rule labels. `agent-skill-authoring` owns the form and when it
+  applies to an existing skill.
 - **Other skills.** Their form rules do not apply to skill content. Their
   substantive rules do, such as `application-security`'s for a bundled script.
 - **Not applied.** The [Subtractive pass](#mandatory-checks) and the
@@ -92,11 +101,12 @@ neighbors, and "Discovery and invocation".
   `.claude/skills/` is a generated file. Check it only for drift from its source
   and for hand edits; report findings about content on the source.
 - **Findings.** Cite the rule behind each one, by heading or bold label and
-  quoted text. A departure from a `CONTRIBUTING.md` requirement is
-  **Important**, and so are malformed frontmatter and a missing or wrong
-  `user-invocable` value. Label other departures by their impact.
-- **Conflicts.** Report two rules within `CONTRIBUTING.md`, or within the two
-  skills, that cannot both be met as **Important** for the maintainer to decide.
+  quoted text. A departure from a requirement that the owner of its subject
+  states is **Important**, and so are malformed frontmatter and a missing or
+  wrong `user-invocable` value. Label other departures by their impact.
+- **Conflicts.** Report as **Important**, for the maintainer to decide, two rules
+  of one owner that cannot both be met, and two owners' rules that differ where
+  it is unclear who owns the subject.
 
 ## Adopted Review Arrangements
 
@@ -142,7 +152,7 @@ and the Approve/Request-Changes verdict for posted output. In this repository a
 that a matching skill, one whose `description` matches the changed files, states
 as required, with MUST or otherwise, subject to `code-review`'s
 acceptance-criteria finding boundary. For skill content it is instead a
-requirement `CONTRIBUTING.md` states, as the
+requirement that the owner of its subject states, as the
 [rubric](#skill-content-rubric) sets out.
 
 **Guidelines:**
