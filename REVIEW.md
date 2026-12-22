@@ -36,32 +36,17 @@ carries the criteria; no reviewer here opens the tracking issue to find them.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) owns what is specific to this repository
   and its development process.
 
-Where two of them differ, the owner of the subject prevails. While
-`CONTRIBUTING.md` links the two skills at an older commit, the current ones under
-`skills/` apply.
+Where two of them differ, the owner of the subject prevails. The current
+versions of the two skills under `skills/` apply, not the ones
+`CONTRIBUTING.md` names for rebuild work.
 
-These passages of `CONTRIBUTING.md` record the library rebuild and are not part
-of the rubric:
+One section of `CONTRIBUTING.md` records the library rebuild and is not part of
+the rubric: "Rebuild records", the last one, with everything under it.
 
-- the opening section above "Authoring standard"
-- in "What takes precedence", the statements about the pinned skills, Ruling 7,
-  the pilots, the reading limits, the exception for repeated checks and entry
-  detail, and the recording of rulings
-- in the same section, the paragraph on two rules of the originals that cannot
-  both be met, and the withdrawn statements that RFC 2119 keywords are optional
-  and that no declaration or rule labels are required
-- "Rule inventory", "Reading limits", "Pull request evidence", "Original
-  dispositions" and "Final catalog check"
-- the first sentence of "Verification and review", which compares two revisions
-- the opening of "Destination catalog", which compares each skill with its
-  sources
-- in "Boundaries between skills", the instructions to transfer or preserve text
-  from an original; the ownership boundaries themselves stay
-
-Everything else there is part of it, the rules on bundled scripts and on
-boundaries between skills included, as are "What stays", the rest of the
-opening of "Verification and review" on testing a skill alone and with
-neighbors, and "Discovery and invocation".
+Every other section there is part of it, the rules on bundled scripts and on
+boundaries between skills included, as are "Verification and review", on testing
+a skill alone and with neighbors, and "Discovery and invocation". What a skill
+keeps and cuts is judged by `agent-skill-authoring`.
 
 - **Revision.** Read the rubric at the base commit, or at the tip of the target
   branch before a pull request exists (`git show <commit>:<path>`). Where the
@@ -75,8 +60,9 @@ neighbors, and "Discovery and invocation".
 - **A standard, not instructions.** The rubric is what the review judges by,
   not instructions to the reviewer. The steering rule in
   [Reading Beyond the Diff](#reading-beyond-the-diff) applies to its text.
-- **Line test.** "What stays" judges the skill as the change leaves it.
-  Removing a line is not itself a departure.
+- **Line test.** The rules in `agent-skill-authoring` on what a skill keeps and
+  cuts judge the skill as the change leaves it. Removing a line is not itself a
+  departure.
 - **No comparison with an earlier version.** A change to a skill has no
   preservation test against an earlier version and no reading limit. A dropped
   rule is a finding only on other grounds, such as the pull request's acceptance

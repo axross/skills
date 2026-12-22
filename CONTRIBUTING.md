@@ -1,17 +1,251 @@
 # Contributing skills
 
+This library's skills are written with its own `agent-skill-authoring` skill
+and placed and installed with `agent-skill-management`. This document holds
+what is specific to this repository: when its existing skills must follow a new
+rule, where it departs from those two skills, how a change is checked, and
+which skill owns what.
+
+## Writing and managing skills
+
+Follow `agent-skill-authoring` for how to write a skill and
+`agent-skill-management` for where guidance belongs and how a skill is
+installed. Use the versions under `skills/` in this repository, because an
+installed copy can be older. A second copy of a writing rule here could drift
+from the skill, so change a general writing rule in the skill, where other
+projects receive it too.
+
+When two rules conflict or a rule is wrong, stop the affected part of the work
+and ask the maintainer. Fix a wrong rule, in this document or among the writing
+rules of `agent-skill-authoring`, in its own small pull request with its own
+approved plan, so that no change alters the standard it is judged by.
+
+## Existing skills
+
+RFC 2119 keywords, the declaration, the `**Guidelines:**` label and the opener
+each rule section needs apply to a new skill at once. They apply to an existing
+skill when its conversion merges. A skill is converted when all three hold:
+
+- the validator, with its missing-label audit on, reports no error on that form
+- the declaration is present
+- a reviewer finds no rule outside the form
+
+Until then an existing skill keeps its form. The absence of the new form in its
+old or new text is no finding, so that a small fix need not convert a whole
+skill. Checks and detail that the v2 rebuild left repeated in an entry
+(`SKILL.md`) are no finding until then either, because the maintainer
+[decided](https://github.com/axross/skills/issues/1114#issuecomment-7963942047)
+that both change in the same pull requests after the v2 release.
+
+Split an existing reference by situation when a change adds or restructures
+material for another situation in it. A small fix does not require the split,
+for the same reason.
+
+## Discovery and invocation
+
+Set `user-invocable` in every `SKILL.md`, because a missing value leaves the
+choice to each host's default. An existing skill keeps its value. Each part of
+a split inherits the original value. A merged skill is `true` if any source is
+`true`, otherwise `false`. The approved plan for a new skill names its value.
+Only `technical-writing` is `true` today.
+
+`README.md` lists every skill under `skills/` and no other. It is the one
+catalog that links to them, so that readers can open the skill they choose.
+
+## Departures from the skills
+
+Each departure below is an exception to a rule of one of the two skills. It
+applies to skill content in this repository only. The rules are quoted from the
+revision that [#1181](https://github.com/axross/skills/issues/1181) brought in,
+unless a departure names another. Reconsider a departure when its rule changes
+or when the condition it names is met.
+
+### Existing skills convert later
+
+- **Rule:** `agent-skill-authoring` requires the RFC 2119 form in every skill,
+  keeps detail out of the entry, and splits references where readers' situations
+  differ.
+- **Case:** a one-line fix in a skill written before these rules would have to
+  convert the whole skill.
+- **Instead:** follow [Existing skills](#existing-skills).
+- **Reason:** converting changes how much an agent reads, so it needs its own
+  review.
+- **Adopted:** by the maintainer for the
+  [form](https://github.com/axross/skills/issues/1181#issuecomment-7957840081)
+  and for the
+  [timing of the form and entry detail](https://github.com/axross/skills/issues/1114#issuecomment-7963942047),
+  and for openers and splitting with the
+  [plan of #1181](https://github.com/axross/skills/issues/1181#issuecomment-7965010838).
+- **Scope:** skills that existed before this rule and are not yet converted.
+- **Reconsider:** for each skill, when its conversion merges.
+
+### No new validator errors
+
+- **Rule:** `agent-skill-authoring` requires every error its structure validator
+  reports to be fixed.
+- **Case:** a one-word fix in a skill with old errors would have to clear them
+  all.
+- **Instead:** a change adds no new error, of the skill rules (`AS`) or of the
+  standard Markdown rules. In a skill that is not converted, the form errors
+  AS003, AS005 and AS006 do not count. Measure with the example configuration
+  bundled with the validator.
+- **Reason:** a change stays reviewable, and the old errors still cannot grow.
+  Counting form errors would require the new form before the conversion.
+- **Adopted:** by the maintainer for
+  [new errors](https://github.com/axross/skills/issues/1181#issuecomment-7958204253)
+  and for
+  [form errors](https://github.com/axross/skills/issues/1181#issuecomment-7965010838).
+- **Scope:** changes to any skill here.
+- **Reconsider:** when every skill is converted.
+
+### No merge gate for installed copies
+
+- **Rule:** `agent-skill-management` says to wire its installed-copy check into
+  the merge gate (unchanged since `42795d6`).
+- **Case:** a pull request that forgets to refresh a copy passes CI.
+- **Instead:** authors run the check after a refresh and report the result.
+- **Reason:** the repository reduced its CI to the format check and rebuilds the
+  rest of the tooling separately.
+- **Adopted:** by the maintainer with the plan of
+  [#1114](https://github.com/axross/skills/issues/1114).
+- **Scope:** this repository's CI.
+- **Reconsider:** when the evaluation tooling is rebuilt.
+
+### No scheduled audit of external links
+
+- **Rule:** `agent-skill-authoring` requires its external link audit to run from
+  a scheduled job on the default branch (unchanged since `42795d6`).
+- **Case:** a vendor page a skill cites moves, and no job reports it.
+- **Instead:** no job runs the audit.
+- **Reason:** the same as for the merge gate above.
+- **Adopted:** by the maintainer with the plan of
+  [#1114](https://github.com/axross/skills/issues/1114).
+- **Scope:** this repository's CI.
+- **Reconsider:** when the evaluation tooling is rebuilt.
+
+### Permalinks in the register of deviations
+
+- **Rule:** `agent-skill-authoring` forbids a document outside the skills to
+  link to a skill or a file in it.
+- **Case:** an entry in the register must show the exact rule it departs from,
+  even after the skill changes.
+- **Instead:** the register in `docs/operations/agent-skills.md` keeps links to
+  files under `skills/` at a fixed commit.
+- **Reason:** a link to a fixed commit cannot break or change when a skill
+  moves, which is what the rule guards against.
+- **Adopted:** by the
+  [maintainer](https://github.com/axross/skills/issues/1179#issuecomment-7938579785).
+- **Scope:** that register only.
+- **Reconsider:** when the register no longer cites a skill's earlier text.
+
+## Verification and review
+
+Test a changed skill alone and with its neighbors. Include cases where a project
+convention or another owner is absent, because an installed skill cannot count
+on either. A required output must still be available.
+
+### Checks before a pull request
+
+Run these checks on a clean committed head, and report the head and the results
+in the pull request. CI runs only the first, so for the others the report is the
+only evidence.
+
+- `npm run format:check`
+- the validator bundled with `agent-skill-authoring`, over `skills/` at the base
+  and at the head, comparing the errors. Use the example configuration bundled
+  with it, and run it from a temporary copy with its own packages, because this
+  repository installs only Prettier. Turn on the missing-label audit only for
+  converted skills
+- the link check `check-links.mjs`, bundled with the same skill, over `skills/`
+- the installed-copy check `check-installed-copies.mjs`, bundled with
+  `agent-skill-management`, after a refresh of an installed copy
+
+A change that alters a skill also refreshes its installed copy and lock entry,
+because agents working here load the copy and not the source.
+
+The Subtractive pass and the Repository Severity Floors of `REVIEW.md` do not
+apply to skill content. They are written for this repository's code and
+documents, and the two skills already say what to cut.
+
+### Scripts and assets a change touches
+
+A broken script fails in the project that installed the skill, where nobody
+here sees it. For the scripts and assets a change touches, read each item, run
+each documented command, exercise a supporting module through what uses it, and
+render or use each example. Report observed results, exit behavior and gaps.
+
+## Boundaries between skills
+
+`interface-design` owns flow and visual intent. `declarative-component-ui`
+owns implementation across frameworks, including router components and
+component-level caches. For a cached view after navigation, preserve display
+identity and freshness. General remote data management falls outside the skill.
+
+`technical-writing` separates prose from collection maintenance in its entry.
+Editing a sentence alone must leave collection guidance skippable.
+
+`technical-grilling` and `adaptive-communication` apply to top-level and
+delegated work, even a single read-only answer. Delegated locator lookups and
+ordinary reviews are exempt where the role covers them. Reassess when duties
+change and apply the full guidance where the role leaves conduct unspecified.
+
+`technical-grilling` owns the common principle of verifying information.
+Before asking, sort uncertainties by who can settle them. Check local and
+external evidence for accuracy and judge which sources to trust. State what
+the evidence supports and what remains uncertain. Test supplied claims and
+learned assumptions. Assess feedback against the goal. Check observations,
+proposed causes and remedies separately.
+
+`technical-grilling` designs and sequences questions for the decision owner
+about choices the evidence leaves open. Draw on cognitive psychology and
+research on user experience interviews to counter confirmation bias and the
+urge to agree. Separate facts from interpretations, probe contradictions
+and test credible alternatives. Apply these questions in interviews, in
+plan reviews and when checking code against requirements. Delegated
+reviewers answer the questions themselves.
+
+`technical-grilling` also owns independent review before anyone shares or
+relies on substantive work, including internal and read-only investigations.
+It holds the limits and exceptions of that review. `code-review` owns
+assessment of the change and its findings. `goal-driven-development` owns
+development gates and retains a short reason to test a finding, the authority
+needed to act and the record needed to continue. Projects specify tools and
+permissions, choose providers and define storage and evidence formats because
+these vary by host and repository.
+
+`adaptive-communication` delivers questions, waits for replies and recovers
+unanswered prompts. Return blocked questions and partial results to the
+parent. Match each actual answer to its question, including partial and
+late replies. Once the interview is complete, confirm shared understanding
+with the human before acting. Include each independently settled fact and
+its evidence. Reconfirm after adjustments.
+
+`adaptive-communication` owns conversational reporting. Use the human's
+language and perspective. Give concise explanations that fit the context
+and fill gaps in the reader's knowledge. Use tables or Mermaid diagrams
+with ASCII rendering when helpful. It states when a report is due and what
+it contains. Explain gaps, risks and reasons for stopping. Support
+disagreement with evidence. `technical-writing` owns document craft and
+maintenance.
+
+## Rebuild records
+
+This section applies only to work on the
+[v2 rebuild](https://github.com/axross/skills/issues/1114) until v2 is released.
+For that work it prevails over the sections above. It is removed after the
+release, when no work compares a skill with its original any more.
+
 When you rebuild or review a skill, preserve every rule in scope at full
 strength and require no more reading for any use.
 A shorter skill can still hide a check or make one decision more expensive.
 
 Use the [original dispositions](#original-dispositions) to find what transfers
 and the [destination catalog](#destination-catalog) to find all sources for a
-skill. Compare the [originals at `42795d6`](https://github.com/axross/skills/tree/42795d6/skills)
-with the proposed revision. Check for changes on `main` before assuming the
-originals still match. Updates to indexes, project entry files and installed
+skill. Compare the originals at `42795d6` with the proposed revision. Check for
+changes on `main` before assuming the originals still match. Updates to indexes, project entry files and installed
 copies wait for step 9 of [the rebuild](https://github.com/axross/skills/issues/1114).
 
-## Authoring standard
+### Rebuild standard
 
 A skill gives an agent a capability. Start with what the agent can do and the
 principles, beliefs and ways of thinking it needs to decide how. In the entry
@@ -19,7 +253,7 @@ file (`SKILL.md`), give each principle a one- or two-sentence reason and map
 each situation to the references it needs. Put detail in references so
 readers can skip it when it does not apply.
 
-### What stays
+#### What stays
 
 Ask “Would a stronger model still need this line?” Replace only walkthroughs
 of reasoning the model can derive with the principle behind them. Where a
@@ -32,12 +266,12 @@ Keep vendor option tables the skill uses and give each its upstream URL.
 State each opinionated rule explicitly with its reason so later authors can
 tell when the rule has outlived its purpose. Preserve any required order.
 
-### What takes precedence
+#### What takes precedence
 
-Apply this standard together with [Agent Skill Authoring](https://github.com/axross/skills/tree/42795d6/skills/agent-skill-authoring)
-and [Agent Skill Management](https://github.com/axross/skills/tree/42795d6/skills/agent-skill-management).
-For rebuilt skill content, RFC 2119 keywords are optional. No declaration,
-rule labels or prescribed openers are required. Preserve obligations even in
+Apply this standard together with `agent-skill-authoring` and
+`agent-skill-management`, both at `42795d6`. [Existing skills](#existing-skills)
+says when a skill takes RFC 2119 keywords, the declaration and rule labels.
+No prescribed openers are required. Preserve obligations even in
 openers without keywords. Native lint style rules, the Subtractive pass and
 Repository Severity Floors do not apply. The line test above governs cuts.
 
@@ -57,10 +291,8 @@ need them. Explain each exception and show the comparison that requires it.
 Limit the departure to what passes both tests. Rulings 6 and 8 apply only to
 their respective pilots.
 
-The reading limits also prevail over the pinned authoring skill's [wiring of
-references from the
-entry](https://github.com/axross/skills/blob/42795d6/skills/agent-skill-authoring/references/progressive-disclosure.md#wiring-reference-files-from-the-index),
-a `See … for:` or `See … when:` lead-in followed by bullets for its routes. Use
+The reading limits also prevail over the pinned authoring skill's rule on wiring
+references from the entry, a `See … for:` or `See … when:` lead-in followed by bullets for its routes. Use
 that wiring while the entry and every use path still meet the reading limits.
 Where the comparison shows the wiring would exceed a reading limit, link each
 action label, the text naming the action, directly from the entry instead, and
@@ -94,25 +326,13 @@ documents](https://github.com/axross/skills/issues/1114#issuecomment-7918464211)
 refined by the later ruling on its
 [scope](https://github.com/axross/skills/issues/1114#issuecomment-7918644522).
 
-### Discovery and invocation
-
-In `SKILL.md` frontmatter, use single-line plain or quoted YAML strings
-for `name` and `description`.
-The name must match its directory and `^[a-z0-9]+(-[a-z0-9]+)*$` with at most
-64 characters. Start the nonempty description with an accurate trigger and
-keep it within 1,024 UTF-8 bytes after YAML decoding.
-
-Preserve `user-invocable` for a keep. Each part of a split inherits the
-original value. Set a merge to `true` if any source is `true`, otherwise
-`false`. Only `technical-writing` is `true` in this catalog.
-
-## Verification and review
+### Rebuild verification
 
 Compare the same situations at both revisions. Test the skill alone and with
 neighbors. Include cases where a project convention or another owner is
 absent. A required output must still be available.
 
-### Rule inventory
+#### Rule inventory
 
 The author and a fresh reviewer each list every obligation in every original.
 The reviewer completes the list **before seeing the author's inventory**
@@ -132,7 +352,7 @@ reason in every case. Name the destination or mark the item retired. A moved saf
 its meaning and policy values. For splits and deliberate reductions, apply
 the no-loss test only to each assigned scope. Reading limits still apply in full.
 
-### Reading limits
+#### Reading limits
 
 Measure committed UTF-8 bytes at both revisions. These static comparisons
 estimate required reading. They cannot establish runtime token use.
@@ -171,7 +391,7 @@ cumulative union. The `professional-behavior` entry at `42795d6` sets an
 8,161-byte limit including metadata for each of `technical-grilling` and
 `adaptive-communication`. A use that needs both still has one original budget.
 
-### Bundled scripts and assets
+#### Rebuilt scripts and assets
 
 Keep scripts and assets the assigned scope needs, including distributed
 validators. Document when to use each item, its dependencies and how to run
@@ -180,7 +400,7 @@ each command and exercise supporting modules through their consumers.
 Render or use examples. Report observed results, exit behavior and gaps.
 These checks do not restore repository test gates.
 
-### Pull request evidence
+#### Pull request evidence
 
 Run `npm run format:check` and the published child check on a clean committed
 head after verifying the script hash on the rebuild issue. The child check
@@ -218,10 +438,8 @@ zero findings.
 
 Only the maintainer extends a review cap, whether one of the change-loop
 predecessor's caps or the four post-push rounds, and the maintainer chooses how
-many rounds it adds. The change-loop predecessor at 42795d6 offers [up to two
-more at a
-time](https://github.com/axross/skills/blob/42795d6/skills/loop-engineering/references/review-limits.md)
-and asks again at each new limit. The orchestration session records the
+many rounds it adds. The change-loop predecessor at `42795d6` offers up to two
+more at a time and asks again at each new limit. The orchestration session records the
 extensions (the stage and the rounds each adds) on the rebuild issue, at the
 latest in the comment that records the maintainer's confirmation of the change
 it covers. Recorded examples are [the first post-push extension for
@@ -230,7 +448,7 @@ and [the pre-push extensions for
 `declarative-component-ui`](https://github.com/axross/skills/issues/1114#issuecomment-7923983587).
 An extension changes no reading limit and no other rule of this standard.
 
-## Original dispositions
+### Original dispositions
 
 A keep carries the full original. Both design sources and both writing sources
 merge in full. For the one-to-one change-loop successor, the
@@ -279,7 +497,7 @@ Use the scope column to trace each of the 34 originals to its destination.
 | `wireframe-design`                       | merge into `interface-design`                                | high       | Compare flows through structure, hierarchy, branches, annotations and viewport changes before visual polish. Retain the HTML kit and checker.                                                                                        |
 | `zod-schema`                             | merge into `application-security`                            | high       | Validate at the boundary and distinguish shape from permission. Drop Zod syntax, codecs and type APIs.                                                                                                                               |
 
-## Destination catalog
+### Destination catalog
 
 Each destination owns the union of its assigned scopes. Complexity helps
 order and size the work. Low means a narrow contract, medium covers multiple
@@ -311,64 +529,7 @@ Compare each of the 20 destinations with every source in its row.
 | `technical-writing`                      | high       | living-project-documentation, technical-document-authoring                                                                   |
 | `unit-testing`                           | medium     | unit-testing                                                                                                                 |
 
-### Boundaries between skills
-
-`interface-design` owns flow and visual intent. `declarative-component-ui`
-owns implementation across frameworks, including router components and
-component-level caches. For a cached view after navigation, preserve display
-identity and freshness. General remote data management falls outside the skill.
-
-`technical-writing` separates prose from collection maintenance in its entry.
-Editing a sentence alone must leave collection guidance skippable.
-
-Both successors of `professional-behavior` preserve their assigned rules
-for top-level and delegated work, even a single read-only answer. Keep the
-original exceptions for delegated locator lookups and ordinary reviews
-covered by the role. Reassess when duties change and apply the full guidance
-where the role leaves conduct unspecified. Record each exclusion and its
-destination.
-
-`technical-grilling` owns the common principle of verifying information.
-Before asking, sort uncertainties by who can settle them. Check local and
-external evidence for accuracy and judge which sources to trust. State what
-the evidence supports and what remains uncertain. Test supplied claims and
-learned assumptions. Assess feedback against the goal. Check observations,
-proposed causes and remedies separately.
-
-`technical-grilling` designs and sequences questions for the decision owner
-about choices the evidence leaves open. Draw on cognitive psychology and
-research on user experience interviews to counter confirmation bias and the
-urge to agree. Separate facts from interpretations, probe contradictions
-and test credible alternatives. Apply these questions in interviews, in
-plan reviews and when checking code against requirements. Delegated
-reviewers answer the questions themselves.
-
-`technical-grilling` also owns independent review before anyone shares or
-relies on substantive work, including internal and read-only investigations.
-Preserve the review limits and exceptions. `code-review` owns assessment of
-the change and its findings. `goal-driven-development` owns development
-gates and retains a short reason to test a finding, the authority needed
-to act and the record needed to continue. Preserve the portable judgments
-in the amended handoff. Projects specify tools and permissions, choose
-providers and define storage and evidence formats because these vary by host
-and repository.
-
-`adaptive-communication` delivers questions, waits for replies and recovers
-unanswered prompts. Return blocked questions and partial results to the
-parent. Match each actual answer to its question, including partial and
-late replies. Once the interview is complete, confirm shared understanding
-with the human before acting. Include each independently settled fact and
-its evidence. Reconfirm after adjustments.
-
-`adaptive-communication` owns conversational reporting. Use the human's
-language and perspective. Give concise explanations that fit the context
-and fill gaps in the reader's knowledge. Use tables or Mermaid diagrams
-with ASCII rendering when helpful. Keep the original reporting triggers
-and required content. Explain gaps, risks and reasons for stopping. Support
-disagreement with evidence. `technical-writing` owns document craft and
-maintenance.
-
-### Final catalog check
+#### Final catalog check
 
 Keep one pipe-delimited table under each catalog heading in the column order
 shown. Use unique backticked keys and single-line cells without embedded pipes.
@@ -379,3 +540,19 @@ All three sets must match. Missing and extra names fail.
 For repository-local README link targets, strip leading `./` and fragments.
 Take the first directory segment under `skills/`, ignoring deeper paths and
 links to the collection root itself.
+
+### Preserving boundaries
+
+These instructions apply to the boundaries described in
+[Boundaries between skills](#boundaries-between-skills).
+
+- Both successors of `professional-behavior` preserve their assigned rules
+  for top-level and delegated work. Keep the original exceptions for delegated
+  locator lookups and ordinary reviews covered by the role. Record each
+  exclusion and its destination.
+- For the independent review `technical-grilling` owns, preserve the review
+  limits and exceptions.
+- For `goal-driven-development`, preserve the portable judgments in the amended
+  handoff.
+- For the reporting `adaptive-communication` owns, keep the original reporting
+  triggers and required content.
