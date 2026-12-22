@@ -1,5 +1,8 @@
---- type: Procedure title: Development Workflow description: Required change and
-review gates from issue intake to a mergeable topic branch. ---
+---
+type: Procedure
+title: Development Workflow
+description: Required change and review gates from issue intake to a mergeable topic branch.
+---
 
 # Development Workflow
 
