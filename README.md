@@ -44,7 +44,12 @@ owns the repository's approval, verification, and review gates.
 
 ## Skill catalog
 
+Start with the decision you need to make. Each entry opens the source of
+an installable skill.
+
 ### Investigating and communicating
+
+Use these skills when you need evidence, a human decision, or a clear handoff.
 
 #### [`technical-grilling`](./skills/technical-grilling/SKILL.md)
 
@@ -65,6 +70,9 @@ command output. Choose a bounded query and recognize when a fallback or fuller
 read is necessary.
 
 ### Delivering a change
+
+Choose the skill for the work in front of you, from defining success and
+assigning work to implementing and recording a change.
 
 #### [`goal-driven-development`](./skills/goal-driven-development/SKILL.md)
 
@@ -95,6 +103,9 @@ recover an incomplete or uncertain issue, pull-request, or review operation.
 
 ### Reviewing and testing
 
+To choose a test, start with the behavior you need to observe. To review a
+change, start with the evidence that supports its claims.
+
 #### [`code-review`](./skills/code-review/SKILL.md)
 
 Review the actual change for correctness, maintainability, security, and
@@ -117,6 +128,9 @@ Exercise user journeys or client workflows against a real build, using stable
 locators, meaningful assertions, and deterministic test data.
 
 ### Designing and implementing software
+
+Choose by the decision you own, from interface intent to component behavior,
+security boundaries, or operational signals.
 
 #### [`interface-design`](./skills/interface-design/SKILL.md)
 
@@ -147,6 +161,9 @@ metrics, and error reports that preserve meaningful context and respect data
 boundaries.
 
 ### Writing documentation and authoring skills
+
+Choose the guidance for the artifact you maintain, whether it is a document,
+a skill definition, or a skill installation.
 
 #### [`technical-writing`](./skills/technical-writing/SKILL.md)
 
