@@ -349,35 +349,31 @@ update, and step 10 its release.
 ### Deviation — Claude Code host mechanics restated in CLAUDE.md
 
 - **Rule:** `agent-skill-management` › Agent entry-file contract ›
-  [What an entry file carries](https://github.com/axross/skills/blob/6d01295b3dce94a847a94798b0d5d4963f3c01e9/skills/agent-skill-management/references/entry-file-contract.md#what-an-entry-file-carries),
-  checked at 6d01295, which forbids an entry file from restating a rule that a
+  [What an entry file carries](https://github.com/axross/skills/blob/fa0a9b2c362c8d57f2476a1f2e2afcac337c73e8/skills/agent-skill-management/references/entry-file-contract.md#what-an-entry-file-carries),
+  read at fa0a9b2, which forbids an entry file from restating a rule that a
   loaded skill owns. `CLAUDE.md` is an entry file in that sense: Claude Code
   loads it in every session and it imports `AGENTS.md`.
-- **Counterexample:** `CLAUDE.md` "Waiting on a Pull Request" unsubscribes at
-  four points: the ready transition, the round cap, the waiting bound, or the
-  end of a run that cannot be marked ready. The skill's
-  [Waiting Bound](https://github.com/axross/skills/blob/6d01295b3dce94a847a94798b0d5d4963f3c01e9/skills/loop-engineering/references/post-push-review.md#waiting-bound)
-  names three stops: the ready transition, non-convergence at the round cap, and
-  the waiting bound. The two lists already diverge, and the fourth stop is
-  adopted with the passage.
+- **Counterexample:** `CLAUDE.md` "Host Mechanics" says that a subagent returns
+  an unresolved decision to the main agent. `adaptive-communication` owns that
+  rule.
 - **What this repository does instead:** `CLAUDE.md` keeps five passages that
-  each pair a host tool with a rule a skill owns, and routes to the skill for the
-  rest:
-  1. the subscription bullets in "Waiting on a Pull Request", which restate
-     Waiting Bound's teardown rule;
-  2. the scheduling-tool list in the same section, which restates Waiting
-     Bound's check-in rule;
+  each pair a host tool with a rule another source owns, and routes to the owner
+  for the rest:
+  1. the subscription bullets in "Waiting on a Pull Request", which restate when
+     a watch ends. [Waiting](./development-workflow.md#waiting) and
+     `goal-driven-development` ("Waiting for a machine result") own that rule;
+  2. the scheduling-tool list in the same section, which restates the check-in
+     rule of the same two owners;
   3. the Host Mechanics bullet that a subagent returns an unresolved decision to
-     the main agent, which restates Asking the Human ›
-     [Returning a Question You Cannot Ask](https://github.com/axross/skills/blob/6d01295b3dce94a847a94798b0d5d4963f3c01e9/skills/professional-behavior/references/asking-the-human.md#returning-a-question-you-cannot-ask);
+     the main agent, which restates `adaptive-communication` ("Returning a
+     Question You Cannot Ask");
   4. the answers "Subagents Before the Plan Gate" and "Confirming Delivery at
-     the Plan Gate" record in run state, which restate the recording rule of
-     [Run State and Reporting](https://github.com/axross/skills/blob/6d01295b3dce94a847a94798b0d5d4963f3c01e9/skills/loop-engineering/references/run-state-and-reporting.md#semantic-run-state);
+     the Plan Gate" record in run state, which restate the recording rules of
+     [Operation-grant records](./github-delivery.md#operation-grant-records) and
+     `goal-driven-development` ("Authority for an effect");
   5. the "Reviewer Instances" subsection, which pairs the agent id, `/tasks` and
-     the host's task-stop tool with the
-     [review child cleanup procedure](https://github.com/axross/skills/blob/42795d63d857ea17367a5b28495066107f1db9eb/skills/multiagent-orchestration/references/review-sessions.md#review-session-and-thread-cleanup).
-     [Loop Engineering](https://github.com/axross/skills/blob/6d01295b3dce94a847a94798b0d5d4963f3c01e9/skills/loop-engineering/references/review-workflow.md#review-session-and-thread-cleanup)
-     owned that procedure when the maintainer adopted this exception.
+     the host's task-stop tool with `multiagent-orchestration` ("Review Session
+     and Thread Cleanup").
 - **Why:** each passage names the host instrument that carries the rule, which a
   skill may not name, and this repository places Claude Code guidance in
   `CLAUDE.md`. Keeping the passages as the template has them keeps later syncs
@@ -387,12 +383,13 @@ update, and step 10 its release.
 - **Scope:** the five passages above. A restatement elsewhere in `CLAUDE.md` is
   judged under the validity rules this register's introduction states, not
   covered by this entry.
-- **Adoption evidence:** the maintainer's approval at #770's plan gate
-  (provenance), confirmed by the maintainer's merge of the pull request that
-  resolves #770. Origin only, not evidence here: `axross/claude-loop-template#79`
+- **Adoption evidence:** the maintainer's merge of the pull request that
+  resolves #770 adopted the five passages. The owners named here are adopted by
+  the maintainer's merge into `main` of the rebuild's final pull request, linked
+  from #1114. Origin only, not evidence here: `axross/claude-loop-template#79`
   and `axross/claude-loop-template#80`, where the template adopted the same file.
-- **Reassess when:** the entry-file contract or any of the skill sections the
-  five passages restate changes, or `CLAUDE.md` changes one of the passages.
+- **Reassess when:** the entry-file contract or any of the sections the five
+  passages restate changes, or `CLAUDE.md` changes one of the passages.
 - **Status:** Active.
 
 ### Deviation — relative links from docs/ to repository files
