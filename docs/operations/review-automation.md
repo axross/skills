@@ -6,7 +6,7 @@ description: Check the Claude GitHub App, verify review posts and diagnose incom
 
 # Claude CI Reviewer Controls
 
-Maintainers need access to the PR and Actions logs to verify a review.
+Verifying a review needs access to the PR and Actions logs.
 Look for a successful run and an identifiable [review result](../../REVIEW.md#adopted-review-arrangements)
 for the same request and material. [Code Review](./code-review.md#run-the-claude-reviewer)
 covers invocation and telemetry. App installation and permission changes
