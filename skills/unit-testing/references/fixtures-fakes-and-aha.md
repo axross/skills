@@ -41,12 +41,12 @@ function createRecordingGateway() {
 
 ## Mocks And Spies
 
-Mocks suit costly, external, nondeterministic or framework-owned boundaries. Never use them to bypass internal logic. Leaks affect later tests.
+Mocks suit costly, external, nondeterministic or framework-owned boundaries. Never mock away internal logic. Leaks taint later tests.
 
 **Guidelines:**
 
-- SHOULD use manual fakes for large boundary objects, filesystem/network boundaries, clocks, and loggers.
+- SHOULD use manual fakes for large boundary objects, filesystem/network boundaries, clocks, and loggers. They show inputs and calls directly.
 - SHOULD NOT mock neighboring pure helpers unless the test specifically covers how the unit handles that dependency's failure.
 - MUST keep module replacements visible near affected imports or uses when the runner supports module mocking.
-- SHOULD prefer checked mock signatures for non-trivial arguments or results where language and tools allow, to catch drift.
+- SHOULD prefer checked mock signatures for non-trivial arguments or results where supported, to catch drift.
 - SHOULD use the runner's cleanup, teardown, or scoped replacement mechanism to restore spies and replaced globals.

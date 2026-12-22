@@ -4,7 +4,7 @@ Make states observable from outside. Test practices govern assertion choice, wai
 
 ## Test identifiers
 
-Give every test target a stable hook, including roots, controls and asserted content. Omit hooks with no test use. Prefer kebab-case unless project casing dictates otherwise. Derive from stable nonsensitive identifiers, never user data, so copy changes and reordering do not break tests or expose personal information.
+Give every test target a stable hook, including roots, controls and asserted content. Omit hooks with no test use. Prefer kebab-case unless project casing dictates otherwise. A common separator makes multiword hooks predictable. Derive from stable nonsensitive identifiers, never user data, so copy changes and reordering do not break tests or expose personal information.
 
 ## Naming
 

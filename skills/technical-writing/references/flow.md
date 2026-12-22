@@ -35,7 +35,7 @@ Strategy, direction, and decision documents ask the reader to invest attention o
 
 ## Headings That Map to Reader Tasks
 
-Headings are entry points from search and tables of contents. Help readers identify the answer or subject a section contains, using terms they recognize. Choose the heading's form for the section's purpose, not one grammatical form for the whole document. A procedure can have task-based step headings and noun-phrase headings for prerequisites; a reference policy can organize rules by named subjects.
+Headings are entry points from search and tables of contents. Use familiar terms to identify the answer or subject. Match each heading's form to its section's purpose. A procedure can have task-based step headings and noun-phrase headings for prerequisites; a reference policy can organize rules by named subjects.
 
 **Good Examples:**
 
@@ -63,7 +63,7 @@ Headings are entry points from search and tables of contents. Help readers ident
 - SHOULD use subject or term names, usually noun phrases, for reference sections, including policies.
 - SHOULD use questions or headings that name the issue being explained for explanation sections.
 - SHOULD choose heading forms by section purpose; supporting sections such as `Prerequisites` need not take the same form as procedural steps.
-- SHOULD use sentence case, not title case, and SHOULD NOT end a heading in punctuation.
+- SHOULD use sentence case, not title case, and SHOULD NOT end a heading in punctuation. Both choices reduce visual noise when scanning a contents list.
 - MUST NOT stack headings with no body text between them (an H2 immediately followed by an H3 with nothing in between); add at least one sentence of orientation under each heading.
 - MUST NOT skip heading levels (jumping from H2 to H4); the hierarchy is also the document's outline for accessibility tools.
 - SHOULD parallel headings in form within a section — if one H3 is a question, sibling H3s SHOULD also be questions.

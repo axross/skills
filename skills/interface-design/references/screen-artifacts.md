@@ -87,7 +87,7 @@ The kit ships assembled breadboards for common screens in **both canvases** — 
 
 ## Options-Comparison Layout
 
-When a wireframe is presented as a set of options to choose between, the comparison must let the reviewer weigh candidates side by side. The kit's `.grid-options` renders each option as a `.card` with a label, a mockup (in either canvas), a rationale, and its trade-offs; the recommended option gets `.card.rec` and a `.badge`.
+Wireframe options must let reviewers compare candidates side by side. The kit's `.grid-options` renders each option as a `.card` with a label, a mockup (in either canvas), a rationale, and its trade-offs; the recommended option gets `.card.rec` and a `.badge`.
 
 **Example**
 
@@ -100,7 +100,7 @@ When a wireframe is presented as a set of options to choose between, the compari
 **Guidelines:**
 
 - SHOULD present at least three options, each differing on a structural axis — hierarchy, layout, or visual treatment — not merely decoration.
-- SHOULD give every option a sketch, a rationale, and its trade-offs, and mark exactly one recommended.
+- SHOULD give every option a sketch, a rationale, and its trade-offs, and mark exactly one recommended. A single mark makes the preferred direction clear.
 - SHOULD make every non-recommended option a genuinely implementable alternative, never a straw-man that exists only to lose.
 - SHOULD render screens shared across all options once, above the option grid, rather than repeating them in each card.
 - SHOULD follow the host workflow's conventions for how the options round is recorded and how the recommended option is marked, when this skill runs inside a broader design-review or delivery workflow.
