@@ -29,9 +29,18 @@ says.
 
 ### Gates
 
-Every change MUST pass these gates in this order: tracking issue, recorded
-plan, plan review, human plan approval, verified implementation, pre-push
-review, draft pull request, post-push review, addressing and Ready.
+Every change MUST pass these gates in this order:
+
+1. Tracking issue
+2. Recorded plan
+3. Plan review
+4. Human plan approval
+5. Verified implementation
+6. Pre-push review
+7. Draft pull request
+8. Post-push review
+9. Addressing
+10. Ready
 
 The gates have no size threshold and no self-approval shortcut. They also apply
 to a small documentation edit and to a headless session. A read-only question,
@@ -309,10 +318,20 @@ The body of the tracking issue holds the plan. Use
 
 ### Section order
 
-The plan MUST use this order: Summary; Todo; Background with Assumptions; Goals
-and Non-goals; Functional requirements with UI design, System design and
-Alternatives considered; Non-functional requirements; Acceptance criteria;
-Verification strategy; Open questions. Functional requirements, its
+The plan MUST use this order:
+
+1. Summary
+2. Todo
+3. Background with Assumptions
+4. Goals and Non-goals
+5. Functional requirements with UI design, System design and Alternatives
+   considered
+6. Non-functional requirements
+7. Acceptance criteria
+8. Verification strategy
+9. Open questions
+
+Functional requirements, its
 subsections and Non-functional requirements are conditional. MUST give a reason
 for each one you omit.
 
@@ -536,7 +555,7 @@ reaction, a private reply and the driver's summary do not.
   that [REVIEW.md](../../REVIEW.md) adopts for the route.
 - MUST accept the items that a completed review does not mention as satisfied
   for this gate. MUST NOT request a round only to get a statement on each check.
-  This accepts the risk of an omission the reviewer did not report. It does not
+  This rule accepts the risk of an omission the reviewer did not report. It does not
   prove that a check ran.
 - MUST keep the gate unresolved when no identifiable post exists, when the post
   says that required material or scope was not checked, or when a known

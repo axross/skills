@@ -174,8 +174,8 @@ line break or a colon. It also works in
 
 ## Publish deferred pre-push handoffs
 
-At the pre-push limit the human can decline to fix a finding. That ends
-pre-push review with risks still open, so the record of the decision must reach
+At the pre-push limit the human can decline to fix a finding. That decision
+ends pre-push review with risks still open, so the record of the decision must reach
 the human. `goal-driven-development` ("Deferral for draft delivery") says what
 the record holds. Publish it as one complete record on the PR.
 

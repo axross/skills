@@ -44,9 +44,10 @@ plan approval, added scope and operation grants. Rules:
   [Rules for every change](./docs/operations/development-workflow.md#rules-for-every-change)
   before planning, assigning work, editing or resuming. Their values replace
   the defaults of `goal-driven-development`.
-- An actor implementing an assignment takes its repository rules from its brief
-  and the [commit section](./docs/operations/development-workflow.md#commit-messages-and-pull-request-titles).
-- MUST read that section before writing a commit message or pull request title.
+- An implementer takes its repository rules from its brief and the
+  [commit section](./docs/operations/development-workflow.md#commit-messages-and-pull-request-titles).
+- Every actor MUST read that section before writing a commit message or pull
+  request title.
 
 This file is the maintainer's standing request that every change run delegate
 as `multiagent-orchestration` ("Delegation Matrix") sets out. Apply the matrix

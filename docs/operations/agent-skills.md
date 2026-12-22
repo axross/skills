@@ -189,8 +189,8 @@ or reload behavior.
 ## When `npx skills` Fails to Resolve
 
 In a fresh container, or with a stale npx cache, a bare `npx skills …` aborts
-with `npm error could not determine executable to run`. That is a resolution
-failure, not a broken command. Run the commands above as written, version
+with `npm error could not determine executable to run`. That error is a
+resolution failure, not a broken command. Run the commands above as written, version
 included.
 
 If `npx --yes skills@1.7.6 …` itself fails to resolve, report the failure and
@@ -272,7 +272,7 @@ update, and step 10 its release.
   [The host entry](../../CLAUDE.md#confirming-delivery-at-the-plan-gate)
   identifies which requests are due, on plan revision and resumption too.
 - **Why and scope:** reopening a session can leave its conversation without
-  the explicit request the host requires. This concerns only PR creation and
+  the explicit request the host requires. This entry concerns only PR creation and
   subagent spawning under that condition.
 - **Adoption evidence:** the maintainer's approval at #770's plan gate,
   confirmed by the merge resolving #770.
