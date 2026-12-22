@@ -298,8 +298,8 @@ the failing job's log has GitHub's actual error.
 No test checks these. Every `uses:` in `.github/workflows/` and in a composite's
 steps, however YAML spells the key:
 
-- is a local composite, `$/.github/actions/<name>`, whose lowercase, digit and
-  hyphen name has an action file, or an exact `owner/repo@ref` of the table
+- is a local composite, `$/.github/actions/<name>`, whose
+  `[a-z0-9][a-z0-9-]*` name has an action file, or an exact `owner/repo@ref` of the table
   under [Select a reference](#select-a-reference), used where that table says;
 - is never a `./` path, commit SHA, other tag, branch, `docker://` image or
   job-level `uses:`.

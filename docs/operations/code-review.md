@@ -172,8 +172,7 @@ or live report-conformance checks.
 
 A change to this document, to [Claude CI Reviewer Controls](./review-automation.md),
 to [`REVIEW.md`](../../REVIEW.md), to
-[`claude-review.yaml`](../../.github/workflows/claude-review.yaml), to the
-scripts under [`.github/scripts/`](../../.github/scripts), or to the
+[`claude-review.yaml`](../../.github/workflows/claude-review.yaml), or to the
 skills a selected route reads is reviewed the same way anything else is: through
 whichever route the session's host selects. A proposed change to the review
 arrangement still needs review outside the author's context; selecting a route

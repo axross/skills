@@ -27,7 +27,7 @@ checkout and `id-token: write` for OpenID Connect (OIDC). Without a
 `github_token` override, the Action
 [exchanges the OIDC token](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/src/github/token.ts#L158-L185)
 for an App installation token. The App's permissions are independent of
-the job token and can include contents write.
+the job token and can include `contents: write`.
 
 <a id="the-tool-list-and-the-reader"></a>
 
