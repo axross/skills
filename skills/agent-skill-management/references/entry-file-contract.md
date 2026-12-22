@@ -21,11 +21,11 @@ routing, so it has none. Items 3 to 5 read as one passage.
 >
 > 3\. This repository's agent-comment marker is `<marker>`.
 >
-> 4\. Its default branch is `<default branch>`, which agents never push to (`<delivery-defaults topic>`);
+> 4\. Its default branch is `<default branch>`, which agents never push to (`<delivery-defaults topic>` in `<change-loop capability>`);
 >
 > 5\. merging is left to `<merging human>`.
 >
-> 6\. This file is the maintainer's standing request that every change run delegate as `<delegation topic>` sets out; the matrix grants no authorization.
+> 6\. This file is the maintainer's standing request that every change run delegate as `<delegation topic>` in `<actor-orchestration capability>` sets out; the matrix grants no authorization.
 
 The agent-comment marker is the fixed string that labels a comment an agent
 wrote, and the delegation matrix is the actor-orchestration capability's allocation of

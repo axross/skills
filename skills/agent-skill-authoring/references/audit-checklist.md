@@ -53,7 +53,7 @@ identify writing and budget questions for review.
 - MUST treat exit 1 as a completed run with standard or mandatory errors. Fix the reported violations.
 - MUST investigate exit 2 before claiming coverage. An invalid input, configuration or tool failure, or an incomplete requested corpus measurement can produce this exit even when rule findings are also present.
 - MUST identify the declared roots when reporting a full run and label file- or rule-focused results as partial.
-- MUST document each bundled script or asset, a supporting module through what uses it: when to use it, dependencies, how to run or use it, expected output and exit behavior.
+- MUST document each bundled script or asset (a supporting module through what uses it), since whoever installs it has no other guide: when to use it, dependencies, how to run or use it, expected output and exit behavior.
 - MUST run any script under a skill's `scripts/` that a change touches and confirm its documented exit codes.
 - SHOULD review warning-only findings in context. Advisories allow exit 0.
 
@@ -68,7 +68,7 @@ A skill that pins a version or mirrors a vendor's option surface should cite the
 node skills/agent-skill-authoring/scripts/link-freshness/check.mjs --dry-run
 ```
 
-It reports four verdicts and **fails on one**: `alive` (2xx), `moved` (2xx reached through a permanent redirect — informational, since the link still serves the reader), `unverifiable` (403, 429, 5xx, timeout, DNS, TLS — the host refused to answer), and `dead` (404 or 410 surviving a retry). Only `dead` fails the run. That split is the design rather than leniency: a documentation corpus cites dozens of publishers, several of which rate-limit or block datacentre egress by policy, and an audit that went red whenever one throttled a runner would be red most weeks — and a check that cries wolf gets bypassed rather than repaired.
+It reports four verdicts and **fails on one**: `alive` (2xx), `moved` (2xx reached through a permanent redirect — informational, since the link still serves the reader), `unverifiable` (403, 429, 5xx, timeout, DNS, TLS — the host refused to answer), and `dead` (404 or 410 surviving a retry). Only `dead` fails the run. A documentation corpus cites dozens of publishers, several of which rate-limit or block datacentre egress by policy, and an audit that went red whenever one throttled a runner would be red most weeks — and a check that cries wolf gets bypassed rather than repaired.
 
 It follows redirects **by hand**, because automatic following hides each hop's status and the audit needs to tell a permanent move from a temporary one. Following by hand means re-requesting whatever host a `location` header names, and that header is written by a remote server. Every hop, the first included, is therefore re-validated against `scripts/link-freshness/address-guard.mjs`, which refuses loopback, RFC 1918, carrier-grade NAT, link-local (`169.254.169.254`), and their IPv6 and IPv4-mapped equivalents. That file also states the DNS-rebinding window the check does **not** close, and why the residual risk is bounded to blind reachability probing.
 
@@ -123,7 +123,7 @@ For a changed route, apply [Check What Each Reader Receives](./checkpoint-placem
 - SHOULD treat a self-contained `skills/`-sourced skill's restatement of a rule another skill owns — repo-native or portable — as the sanctioned Portable Source Exception (see [scoping-and-mece.md](./scoping-and-mece.md)) rather than a defect, provided it defers to the owner where present and reads as a summary rather than a second source of truth.
 - SHOULD flag a skill that presents as a document rather than as a capability — a document-style name, `description` opening, or H1 paragraph — per [capability-framing.md](./capability-framing.md).
 - MUST identify stale project assumptions, old framework guidance, missing commands, or paths that do not exist.
-- SHOULD flag general advice without a reason or fact, and walkthroughs a model could derive.
+- SHOULD flag general advice without a reason or fact, and explanation a model could derive.
 - SHOULD prefer a topic-based cross-reference over copied doctrine when another skill owns the detailed rule.
 - SHOULD note where examples, tables, diagrams, or command snippets would make abstract guidance easier to apply.
 

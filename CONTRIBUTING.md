@@ -54,10 +54,10 @@ catalog that links to them, so that readers can open the skill they choose.
 
 ## Departures from the skills
 
-Each departure below is an exception to a rule of one of the two skills. It
-applies to skill content in this repository only. The rules are quoted from the
-revision that [#1181](https://github.com/axross/skills/issues/1181) brought in,
-unless a departure names another. Reconsider a departure when its rule changes
+Each departure below is an exception to a rule of one of the two skills, within
+the scope it states. The rules are stated as of the change for
+[#1181](https://github.com/axross/skills/issues/1181), unless a departure names
+another revision. Reconsider a departure when its rule changes
 or when the condition it names is met.
 
 ### Existing skills convert later
@@ -173,6 +173,7 @@ A broken script fails in the project that installed the skill, where nobody
 here sees it. For the scripts and assets a change touches, read each item, run
 each documented command, exercise a supporting module through what uses it, and
 render or use each example. Report observed results, exit behavior and gaps.
+These checks are the author's and add no test gate to CI.
 
 ## Boundaries between skills
 
@@ -232,8 +233,10 @@ maintenance.
 
 This section applies only to work on the
 [v2 rebuild](https://github.com/axross/skills/issues/1114) until v2 is released.
-For that work it prevails over the sections above. It is removed after the
-release, when no work compares a skill with its original any more.
+That is every pull request into one of the rebuild's branches, and the one that
+releases v2 into `main`. For that work it prevails over the sections above. It
+is removed after the release, when no work compares a skill with its original
+any more.
 
 When you rebuild or review a skill, preserve every rule in scope at full
 strength and require no more reading for any use.

@@ -43,10 +43,10 @@ versions of the two skills under `skills/` apply, not the ones
 One section of `CONTRIBUTING.md` records the library rebuild and is not part of
 the rubric: "Rebuild records", the last one, with everything under it.
 
-Every other section there is part of it, the rules on bundled scripts and on
-boundaries between skills included, as are "Verification and review", on testing
-a skill alone and with neighbors, and "Discovery and invocation". What a skill
-keeps and cuts is judged by `agent-skill-authoring`.
+Everything else there is part of it, the rules on bundled scripts and on
+boundaries between skills included, as are "Verification and review" and
+"Discovery and invocation". `agent-skill-authoring` owns what a skill keeps and
+cuts.
 
 - **Revision.** Read the rubric at the base commit, or at the tip of the target
   branch before a pull request exists (`git show <commit>:<path>`). Where the

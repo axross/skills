@@ -31,7 +31,7 @@ External links from untrusted input can become clickable UI, so validation is a 
 - MUST make every substantive rule section demonstrate its topic before listing requirements, regardless of heading depth.
 - SHOULD write each section intro as rationale — why the rule exists — rather than a restatement of its first guideline bullet.
 - MUST give each opinionated rule its reason, so later authors can tell when it has outlived its purpose. One reason can open a section whose rules share it.
-- MUST put RFC-2119 guideline bullets after the description, under a `**Guidelines:**` label.
+- MUST put RFC-2119 guideline bullets after the description, under a `**Guidelines:**` label that readers and the validator look for.
 - MUST distinguish substantive rule sections from reference routing: substantive sections use description-then-guidelines, while reference routes use the forms in [progressive-disclosure.md](./progressive-disclosure.md#wiring-reference-files-from-the-index).
 - MAY use H3, H4, or deeper headings when hierarchy improves readability.
 - SHOULD use standard Markdown such as prose, lists, blockquotes, tables, code snippets, or Mermaid diagrams when that explains the topic better than plain prose.
@@ -41,7 +41,7 @@ External links from untrusted input can become clickable UI, so validation is a 
 
 ## RFC-2119 Keywords
 
-RFC-2119 keywords mark how strongly a rule applies. They let future agents distinguish absolute requirements from preferred defaults and true options.
+RFC-2119 keywords mark how strongly a rule applies, so agents can tell absolute requirements from preferred defaults and true options.
 
 | Keyword      | Synonym           | Meaning                                                                        |
 | ------------ | ----------------- | ------------------------------------------------------------------------------ |
@@ -62,7 +62,7 @@ RFC-2119 keywords mark how strongly a rule applies. They let future agents disti
 
 ## Decision-Language vs Implementation-Language
 
-Different skills need different levels of procedural detail. A design-governance skill should explain choices and trade-offs; a mechanics skill should give concrete command shapes.
+A design-governance skill should explain choices and trade-offs; a mechanics skill should give concrete command shapes. An order nobody needs goes stale; losing a needed one breaks the task.
 
 **Decision-language Example:**
 
@@ -89,7 +89,7 @@ A skill adds the author's judgment to the model's own. Other reasoning a model c
 - MUST start from what the agent can do and the principles, beliefs and ways of thinking it needs to decide how.
 - MUST keep the author's principles, facts and reasoned opinions, even ones a model could guess.
 - MUST otherwise focus on project-specific conventions, non-obvious edge cases, and required local tools or APIs.
-- MUST keep the tool names, commands, fragile command forms, options, formats, scripts, assets and useful examples the capability needs.
+- MUST keep the tool names, commands, fragile command forms, options, formats, scripts, assets and useful examples the capability needs, distributed validators included.
 - MUST replace a walkthrough the model can derive with the principle behind it. Where a reader would expect steps, say why they are omitted.
 - MUST NOT otherwise explain what the model can derive, or give general advice that carries no reason or fact.
 - SHOULD cut a line a stronger model would not need, unless it holds a principle, fact or reasoned opinion.
@@ -129,7 +129,7 @@ Name a default and explain exceptions only when they matter. Early warnings prev
 
 ## Precise Verbs
 
-Precise verbs make requirements testable. "Validate every skill's frontmatter with the structure validator" is enforceable; "handle skill discovery" leaves too much to interpretation.
+Precise verbs make requirements testable. "Validate every skill's frontmatter with the structure validator" is enforceable; "handle skill discovery" is not.
 
 **Guidelines:**
 
