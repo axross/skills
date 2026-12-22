@@ -179,7 +179,7 @@ Run every check below on every review and raise findings within its scope —
 the checks are not skippable. The first two are this repository's specifics
 for `code-review`'s mandatory checks; the refactoring check uses its review
 lenses, and the subtractive pass makes the subtractive principle in the
-maintainability lens (What to Flag: Review Lenses) mandatory here, walking this
+maintainability lens (Maintainability and Design) mandatory here, walking this
 repository's own fixed lens list:
 
 - **Skill conformance** — the "project rule" the skill's mandatory checks
