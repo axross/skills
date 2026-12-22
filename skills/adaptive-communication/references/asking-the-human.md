@@ -4,7 +4,7 @@ For interviews and mid-task choices, follow question design where available. Che
 
 ## Presenting a Decision
 
-A parent can relay a decision but cannot answer it. Never supply the answer, even as an assumption.
+A parent can relay a decision but cannot answer it. Never supply the answer, even as an assumption. A few options let the reader compare consequences without feeling overwhelmed.
 
 > Listing “Include archived rows?” under **Open questions** and exporting them anyway takes the choice away.
 

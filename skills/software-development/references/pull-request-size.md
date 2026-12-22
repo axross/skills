@@ -22,7 +22,7 @@ Count changed files and their lines after [Exceptions](#exceptions). Count addit
 
 ## Exceptions
 
-A reviewer can regenerate a lockfile or recognize an already reviewed revert. Apply each exception narrowly so one mechanical edit cannot hide unrelated changes.
+A reviewer can regenerate a lockfile or recognize an already reviewed revert. A file’s length can overstate the work of checking what depends on it when the whole file goes away. Apply each exception narrowly so one mechanical edit cannot hide unrelated changes.
 
 - By file, in any pull request: lockfiles; generated or vendored files, including installed skill copies; and deleted files.
 - By pull request, only when the whole pull request is one: a revert of merged changes, or a mechanical bulk change such as a rename or a search-and-replace.

@@ -36,7 +36,7 @@ A fresh reviewer avoids the author's assumptions only if given the artifact and 
 
 ## Improvement and the Round Limit
 
-A round starts with a request for a fresh assessment of the current revision, followed when available by the author's response and corrections. The initial draft costs no round. Recheck the whole current artifact independently because fixes can introduce new defects.
+A fresh assessment request for this revision starts a round, including any author reply and fixes. The initial draft costs none. Recheck the whole revision independently since fixes can introduce defects. The cap ends revision cycles and exposes open concerns at handoff.
 
 **Guidelines:**
 
