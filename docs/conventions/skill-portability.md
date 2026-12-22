@@ -81,12 +81,12 @@ changing these surfaces:
 
 ## Adding a Dependency
 
-Treat a dependency change as a supply-chain decision. The
-[working agreement](../../AGENTS.md) and [review policy](../../REVIEW.md)
-govern whose review is required. Inspect the resolved graph and any lifecycle
-hooks, exercise a clean consumer installation with scripts disabled when
-qualifying a shipped dependency, and record the dependency delta and the
-reviewer's decision in the pull request.
+Treat a dependency change as a supply-chain decision.
+[Development Workflow](../operations/development-workflow.md) recommends
+human review in addition to post-push review for these changes. Inspect the
+resolved graph and any lifecycle hooks, exercise a clean consumer installation
+with scripts disabled when qualifying a shipped dependency, and record the
+dependency delta and the reviewer's decision in the pull request.
 
 Most bundled validators use Node's standard library. The protected
 Markdownlint runner ships as a private package with the owning skill.

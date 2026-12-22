@@ -74,7 +74,7 @@ description: Terms used across the skill library, its agent runtimes, and the re
 
 **Post-push review** — review of the opened pull request through the repository's selected route. The reviewer posts the result that provides completion evidence. The initial budget is four rounds. [Code Review](./operations/code-review.md) owns the provider arrangements and [Development Workflow](./operations/development-workflow.md) owns the transition to Ready.
 
-**Plan amendment** — a separately approved plan changing another issue's approved plan. An amendment carries approval of the proposed changes only when it identifies the target's verified starting revision, quotes the replacements verbatim, and names the resulting revision. Otherwise the changed target plan needs separate approval. Use [Development Workflow](./operations/development-workflow.md) for the local procedure and [GitHub Delivery](./operations/github-delivery.md) for the recorded plan and archive boundary.
+**Plan amendment** — a proposal to change another issue's approved plan. Use `goal-driven-development`'s **What did the human agree to?** to determine whether approval carries over to the amended revision. [Development Workflow](./operations/development-workflow.md) owns the local procedure, and [GitHub Delivery](./operations/github-delivery.md) owns the recorded plan and archive boundary.
 
 **Pre-push review** — a private review of the verified initial implementation by a fresh reviewer before the first push. The initial budget is three rounds. Findings go to the driver for disposition.
 
