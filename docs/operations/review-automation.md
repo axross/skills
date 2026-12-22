@@ -71,19 +71,20 @@ enforcement, App access or publication.
   `prompt`; no `github_token`.
 - **Isolation.** `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` is `"1"`. A step installs
   `bubblewrap` and `socat` and lifts the AppArmor user-namespace restriction.
-- **Order.** The isolation step, `actions/checkout@v4`, the target check and the Claude
-  action, none with `if` or `continue-on-error`; no other action.
+- **Order.** The isolation step, `actions/checkout@v4`, the target check and the
+  Claude action, none with `if` or `continue-on-error`; no other action.
 - **Trusted `main`.** `REVIEW_BRANCH` is `main`; checkout takes only that ref
   and `persist-credentials: false`; `base_branch` is the same variable. The
-  target check gets the PR number from the event and the checkout's commit,
-  within 5 minutes.
-- **Target check.** A failure stops the job before Claude runs. It requires `AGENTS.md`, `CLAUDE.md`, `REVIEW.md`,
-  `.claude/skills/code-review/SKILL.md` and `docs/operations/code-review.md`. It
-  accepts only an open PR, drafts included, from a successful public lookup,
-  with the requested number and repository, base `main`, a recorded base equal
-  to the checkout and lowercase 40-character base and head SHAs. It fetches
-  nothing. A base mismatch names both commits and says to merge `main`; success
-  prints the PR, base and head.
+  target check has `timeout-minutes: 5`, the event's PR number and the
+  checkout's commit.
+- **Target check.** A failure stops the job before Claude runs. It requires
+  `AGENTS.md`, `CLAUDE.md`, `REVIEW.md`, `.claude/skills/code-review/SKILL.md`
+  and `docs/operations/code-review.md`. It accepts only an open PR, drafts
+  included, from a successful public lookup, with the requested number and
+  repository, base `main`, a recorded base equal to the checkout and lowercase
+  40-character base and head SHAs. It fetches nothing. Another base branch is
+  refused with a message; a base mismatch names both commits and says to merge
+  `main`; success prints the PR, base and head.
 - **Plugin.** `code-review@claude-code-plugins` from
   `https://github.com/anthropics/claude-code.git`, run as
   `/code-review:code-review` on the event's PR URL with `--comment`.
@@ -94,9 +95,10 @@ enforcement, App access or publication.
   code; writes only advisory comments (`gh pr comment`, inline `--body`) and
   inline findings on this PR, no code edit, commit, push or PR creation. It has
   no `$`, backtick or backslash.
-- **Arguments.** `--append-system-prompt`, one `--allowedTools`, one `--disallowedTools`,
-  `--permission-mode default`, `--max-turns 200` and the telemetry `--settings`,
-  nothing else: extra lists accumulate and a later mode overrides.
+- **Arguments.** `--append-system-prompt`, one `--allowedTools`, one
+  `--disallowedTools`, `--permission-mode default`, `--max-turns 200` and the
+  telemetry `--settings`, nothing else: extra lists accumulate and a later mode
+  overrides.
 - **Allowed tools.** `mcp__github_inline_comment__create_inline_comment`,
   `Read`, `Grep`, `Glob`; in `Bash`, `gh pr view:*`, `gh pr diff:*` and
   `gh pr comment:*`.
@@ -134,8 +136,8 @@ For same-repository PRs, check the run and posted result together:
 4. Check for [required notices](../../REVIEW.md#adopted-review-arrangements).
    If the reviewer missed a notice, the driver posts it on the PR under
    applicable authorization, including any findings whose delivery failed
-   or remains uncertain. If posting is unavailable, report the blocker to
-   the maintainer. A driver's notice cannot complete the review.
+   or remains uncertain. If posting is unavailable, report that to the
+   maintainer. A driver's notice cannot complete the review.
 
 Keep the review incomplete for a missing or partial result, failed delivery
 or unchecked required scope. Apply the review completion evidence rules in
@@ -159,10 +161,10 @@ in force while the token can write contents.
 
 The workflow selects `anthropics/claude-code-action@v1`, and the
 [workflow lockfile](./ci-actions.md) fixes it to a commit.
-The Action source links above and below refer to the inspected commit
-`bbf0250c`, which `v1` resolved to then; inspect them again when a re-lock
-advances it. The CLI and marketplace plugin can change independently at
-runtime. Recheck tool denials and plugin behavior when a review stops posting.
+The Action source links here show `bbf0250c`, which `v1` resolved to at
+inspection; recheck them when a re-lock advances it. The CLI and marketplace
+plugin can change at runtime. Recheck tool denials and plugin behavior when a
+review stops posting.
 
 Treat subprocess isolation as best effort. Tool rules
 cannot narrow the App token itself or guarantee that a command targets only

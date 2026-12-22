@@ -26,11 +26,11 @@ gate set means editing all four by hand, and a reviewer's job is to check that a
 change did.
 
 Cold merge-check jobs MUST prepare dependencies with `npm ci` before their gate.
-No check enforces this, so a reviewer checks it.
 A manifest and lockfile mismatch then fails instead of repairing the committed
 lockfile before verification. The existing `cache: npm` reuses downloaded
 package content, not an installed `node_modules` tree, so that cache does not
-weaken the frozen install.
+weaken the frozen install. No check enforces the `npm ci` rule, so a reviewer
+checks it.
 
 Warm agent startup is a different boundary: SessionStart retains `npm install`
 for dependency reuse, and orb setup skips an unchanged warm restore. Replacing
