@@ -18,8 +18,8 @@ GitHub documents
 [workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles).
 The repository's "Require lockfile"
 Actions policy is off until a maintainer turns it on;
-[#1113](https://github.com/axross/skills/issues/1113) records when, and how to
-turn it off. While it is off, a workflow missing from the lockfile
+[#1113](https://github.com/axross/skills/issues/1113) records when that
+happens and how to undo it. While it is off, a workflow missing from the lockfile
 still starts and runs its actions unlocked;
 [Actions Merge Checks](#verify-the-lockfile) is what flags it on its pull
 request.
@@ -371,7 +371,7 @@ No test checks these.
 
 ## Why a locked commit is enough
 
-The supply-chain guidance prefers a full commit SHA where immutable action
+`application-security` prefers a full commit SHA where immutable action
 identity is required. Its concern is the identity the runner executes, not
 where the SHA is written. For a locked workflow the runner uses the commit in the
 lockfile, not whatever the tag points at when the job starts, and the entry
@@ -381,7 +381,7 @@ as a lockfile diff that the maintainer reads. That gives the same immutable
 selection and a visible review point without a SHA and a release label in every
 workflow file.
 
-The guidance's other requirements stand unchanged: assess the action's job
+That skill's other requirements stand unchanged: assess the action's job
 exposure, and do not treat locking as proof of what the action later downloads.
 
 ## What the lockfile does not establish

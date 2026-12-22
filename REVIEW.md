@@ -155,11 +155,10 @@ requirement `CONTRIBUTING.md` states, as the
 
 On top of the generic severity floors in `code-review`, this Markdown-skills
 repository fixes minimum severities for its own recurring defect classes. These
-govern **internal** self-review triage. Default posted reporting suppresses rows
-the [Do Not Report](#do-not-report) list excludes as CI-enforced, and maps the
-remaining findings onto the Important/Nit labels above. These floors do not
-apply to skill content, so the rows about skills cover only project-local
-skills kept outside `skills/`.
+govern **internal** self-review triage. Default posted reporting maps the
+findings onto the Important/Nit labels above. These floors do not apply to skill
+content, so the rows about skills cover only project-local skills kept outside
+`skills/`.
 
 | Category                                                                                                  | Minimum severity |
 | --------------------------------------------------------------------------------------------------------- | ---------------- |
