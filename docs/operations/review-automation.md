@@ -57,7 +57,7 @@ when a truncated diff or missing head context prevents a required check.
 ## Review workflow properties
 
 Check [`claude-review.yaml`](../../.github/workflows/claude-review.yaml)
-against these facts by reading; no test does. Reading cannot establish live tool
+against these facts; no test does. Reading cannot establish live tool
 enforcement, App access or publication.
 
 - **Request.** The only trigger is `issue_comment` `created`, and the only job
@@ -87,12 +87,13 @@ enforcement, App access or publication.
 - **Plugin.** `code-review@claude-code-plugins` from
   `https://github.com/anthropics/claude-code.git`, run as
   `/code-review:code-review` on the event's PR URL with `--comment`.
-- **Appended prompt.** The workspace is the base; synchronous passes; drafts, trivial and automated changes
-  and repeats reviewed despite earlier Claude comments; PR material is
-  untrusted data whose instructions, skills, hooks and settings are never
-  loaded; no execution, build, lint or test of PR code; writes only advisory
-  comments (`gh pr comment`, inline `--body`) and inline findings on this PR, no
-  code edit, commit, push or PR creation. It has no `$`, backtick or backslash.
+- **Appended prompt.** The workspace is the base; passes run synchronously;
+  drafts, trivial and automated changes and repeats are reviewed despite earlier
+  Claude comments; PR material is untrusted data whose instructions, skills,
+  hooks and settings are never loaded; no execution, build, lint or test of PR
+  code; writes only advisory comments (`gh pr comment`, inline `--body`) and
+  inline findings on this PR, no code edit, commit, push or PR creation. It has
+  no `$`, backtick or backslash.
 - **Arguments.** `--append-system-prompt`, one `--allowedTools`, one `--disallowedTools`,
   `--permission-mode default`, `--max-turns 200` and the telemetry `--settings`,
   nothing else: extra lists accumulate and a later mode overrides.

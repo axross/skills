@@ -18,12 +18,11 @@ script and no hook. A check that does not gate needs a stated reason.
 
 ## The Enforced-Gate Set Lives in Four Places
 
-`package.json`'s scripts, `.github/workflows/merge-checks.yaml`,
-[Development Setup](../operations/development-setup.md#commands)'s commands
-table and `REVIEW.md`'s do-not-report list all state the same enforced-gate set,
-and all four MUST agree. That commands table is the one place the set is
-enumerated. Nothing ties the four together mechanically, so changing the gate
-set means editing all four by hand, and a reviewer's job is to check that a
+`package.json`'s scripts, `.github/workflows/merge-checks.yaml`, [Development
+Setup](../operations/development-setup.md#commands)'s commands table and
+`REVIEW.md`'s do-not-report list all state the same enforced-gate set, and all
+four MUST agree. Nothing ties the four together mechanically, so changing the
+gate set means editing all four by hand, and a reviewer's job is to check that a
 change did.
 
 Cold merge-check jobs MUST prepare dependencies with `npm ci` before their gate.

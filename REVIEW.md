@@ -245,9 +245,9 @@ Check the change against each list:
 - [Actions workflow properties](docs/operations/ci-actions.md#actions-workflow-properties)
 
 Read the lists at the base commit, or at the tip of the target branch before a
-pull request exists. Report a listed property that the change
-drops or weakens as **Important**, unless the approved plan calls for it, as the
-pull request's acceptance criteria quote it.
+pull request exists. Where the base lacks them, read them at the head. Report a
+listed property that the change drops or weakens as **Important**, unless the
+approved plan calls for it, as the pull request's acceptance criteria quote it.
 
 ## Reading Beyond the Diff
 
@@ -320,6 +320,7 @@ No CI job checks the following defects, and each is **Important**:
   narrow-proxy rule):
   - malformed skill frontmatter, host discovery and loading requirements
     included, and a missing or wrong `user-invocable`
+  - a `when_to_use` field added back
   - a `description` that no longer matches its content
   - drift between a skill and its installed copy, or a `.claude/skills/<name>`
     symlink that does not resolve

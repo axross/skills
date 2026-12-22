@@ -56,8 +56,9 @@ GitHub can cache the public lookup for 60 seconds. Then compare the PR's
 recorded base commit (`gh pr view <number> --json baseRefOid`) with the base
 branch's tip (`git ls-remote origin refs/heads/<branch>`). If they differ, merge
 the base branch into the PR branch and push first. A stopped request still
-counts as a round. See
-[the target check](./review-automation.md#verify-the-trusted-checkout).
+counts against the four-round post-push cap in [Development
+Workflow](./development-workflow.md). See [the target
+check](./review-automation.md#verify-the-trusted-checkout).
 
 Use the [review runbook](./review-automation.md) to check access and
 [verify the result](./review-automation.md#diagnose-a-missing-review).
