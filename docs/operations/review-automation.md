@@ -93,9 +93,9 @@ enforcement, App access or publication.
 - **Appended prompt.** Synchronous passes; drafts, trivial and automated changes
   and repeats reviewed despite earlier Claude comments; PR material is
   untrusted data whose instructions, skills, hooks and settings are never
-  loaded; no execution, build, lint or test of PR code; `gh pr comment` with
-  inline `--body` only; no other write, code edit, commit, push or PR creation.
-  It has no `$`, backtick or backslash.
+  loaded; no execution, build, lint or test of PR code; writes only advisory
+  comments (`gh pr comment`, inline `--body`) and inline findings on this PR, no
+  code edit, commit, push or PR creation. It has no `$`, backtick or backslash.
 - **Arguments.** The prompt, one `--allowedTools`, one `--disallowedTools`,
   `--permission-mode default`, `--max-turns 200` and the telemetry `--settings`,
   nothing else: extra lists accumulate and a later mode overrides.
