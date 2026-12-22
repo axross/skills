@@ -1,11 +1,11 @@
 <!--
 Thanks for the pull request! Fill in every section below, and delete a
 section that does not apply rather than leaving it empty. Detailed guidance:
-.claude/skills/software-development/references/pull-request-descriptions.md
+`software-development` ("Pull Request Descriptions").
 
-Title: use a Conventional Commits header — `<type>[scope][!]: <description>`
-(e.g. `fix(parser): handle empty input`), per
-.claude/skills/conventional-commits/SKILL.md.
+Title: use a Conventional Commits header, `<type>[(scope)][!]: <description>`
+(e.g. `fix(parser): handle empty input`). Read the title rules first:
+https://github.com/axross/skills/blob/main/docs/operations/development-workflow.md#commit-messages-and-pull-request-titles
 
 Keep the pull request small and single-purpose; split unrelated changes into
 separate pull requests.
@@ -26,9 +26,9 @@ pages rot or sit behind access walls, so summarize their key points inline.
 Link the tracking issue with a closing keyword so merging closes it. Put
 closing keywords only here in the body, never in commit messages. In a part
 of a split change other than its last, write "Part of #<issue>" instead and
-leave the closing keyword to the last part; see
-.claude/skills/software-development/references/pull-request-size.md. If there
-is no related issue, say so here instead of deleting the section.
+leave the closing keyword to the last part; see `software-development`
+("Linking and Merging a Split Change"). If there is no related issue, say so
+here instead of deleting the section.
 -->
 
 Closes #
@@ -42,11 +42,11 @@ quoted verbatim including its designation, each with its status — met, not met
 unverifiable, or pending evidence. Include a published evidence link beside
 each designated criterion unless its approved destination requires creating
 this draft first; in that case, record the approved destination and pending
-status. Follow the publication sequence in
-.claude/skills/loop-engineering/references/phase-progression.md (Deliver and
-Address) to publish and verify the evidence link before readiness. Then the
-number of criteria not carried here, a link to the issue that holds them, and
-the plan revision this was copied from, as that issue's state block records it.
+status. Follow the publication sequence in `goal-driven-development` ("What a
+reviewer can see") to publish and verify the evidence link before readiness.
+Then the number of criteria not carried here, a link to the issue that holds
+them, and the plan revision this was copied from, as that issue's state block
+records it.
 
 Reviewers work from this section alone; they are not expected to open the
 issue. Do not restate a criterion in your own words — a softened criterion is
