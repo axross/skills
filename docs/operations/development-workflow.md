@@ -456,7 +456,8 @@ may be stored during a wait and the handoff of a deferred finding.
   coverage may leave out verified Minor or Nit fixes recorded in the ledger.
   Post-push review covers them. A Critical or Major fix still needs a fresh
   round or the human's decision.
-- MUST name the step at the limit as pushing for draft delivery.
+- At the limit, MUST describe the option to proceed as ending the review to push
+  for draft delivery.
 - MUST report this review as private, and its independence as partial. MUST NOT
   present it as post-push review.
 - MUST NOT cite this review or a later post-push review as the reason to leave a

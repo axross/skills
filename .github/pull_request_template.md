@@ -4,7 +4,8 @@ section that does not apply rather than leaving it empty. Detailed guidance:
 `software-development` ("Pull Request Descriptions").
 
 Title: use a Conventional Commits header, `<type>[(scope)][!]: <description>`
-(e.g. `fix(parser): handle empty input`). Read the title rules first:
+(e.g. `fix(parser): handle empty input`). Read the title rules first, in
+docs/operations/development-workflow.md ("Commit messages and pull request titles"):
 https://github.com/axross/skills/blob/main/docs/operations/development-workflow.md#commit-messages-and-pull-request-titles
 
 Keep the pull request small and single-purpose; split unrelated changes into

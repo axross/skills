@@ -2,7 +2,7 @@
 
 If the import or startup reminder is unavailable, identify the intended checkout
 and read its scoped AGENTS.md directly. For a change, acquire the
-`goal-driven-development` guidance and the workflow rules it routes before
+`goal-driven-development` guidance and the workflow rules AGENTS.md routes before
 planning, assigning change work or editing. Use the entry's
 `multiagent-orchestration` guidance when assigning work at a change checkpoint.
 
