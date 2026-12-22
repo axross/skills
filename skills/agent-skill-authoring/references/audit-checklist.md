@@ -24,7 +24,7 @@ A useful audit moves from inventory to mechanics to judgment. Mechanical checks 
 ## Runnable Structure Validator
 
 Install the [bundled CLI2 package](./markdownlint-setup.md) and declare the
-collections the project ships or reads. From a project with the sample standard
+collections the project ships or reads. With the sample standard
 rules installed, check both a source collection and an installed collection:
 
 **Example:**
@@ -37,9 +37,8 @@ rules installed, check both a source collection and an installed collection:
 Every immediate skill needs a readable parent. The runner inventories those
 parents and every Markdown file below their `references/` directories.
 It reports each declared path, including both copies when the bytes match.
-Compare the checked paths and each collection's parent list with the intended
-inputs. Use a separate file comparison to confirm that installed scripts,
-assets and prose match their sources.
+Compare the checked paths and parent lists with the intended inputs. Compare
+files separately to confirm that installed copies match their sources.
 
 The [rule profiles](./markdownlint-execution.md) define AS001–AS013 for YAML,
 document anatomy, routes, examples, fences, local links and reference layout.
@@ -54,12 +53,13 @@ identify writing and budget questions for review.
 - MUST treat exit 1 as a completed run with standard or mandatory errors. Fix the reported violations.
 - MUST investigate exit 2 before claiming coverage. An invalid input, configuration or tool failure, or an incomplete requested corpus measurement can produce this exit even when rule findings are also present.
 - MUST identify the declared roots when reporting a full run and label file- or rule-focused results as partial.
+- MUST document each bundled script or asset, a supporting module through what uses it: when to use it, dependencies, how to run or use it, expected output and exit behavior.
 - MUST run any script under a skill's `scripts/` that a change touches and confirm its documented exit codes.
 - SHOULD review warning-only findings in context. Advisories allow exit 0.
 
 ## External Link Freshness Audit
 
-A skill that pins a version or mirrors a vendor's option surface should cite the upstream page rather than reproduce it, because a reproduced table goes stale where a reader can see it. The link that replaces the table rots the other way — silently — and the protected skill checks and the repository-wide `check-links.mjs` both work offline. This skill bundles `scripts/link-freshness/check.mjs` to close that gap, a dependency-light Node audit (standard library only) that probes every external URL the tree cites.
+A skill that pins a version or mirrors a vendor's option surface should cite the upstream page and list only the options it uses. The link rots silently, and the protected skill checks and the repository-wide `check-links.mjs` both work offline. This skill bundles `scripts/link-freshness/check.mjs` to close that gap, a Node audit (standard library only) that probes every external URL the tree cites.
 
 **Example:**
 
@@ -96,7 +96,7 @@ find .claude/skills -name '*.md' -print | sort  # or .agents/skills
 
 - MUST check that every skill's frontmatter parses as YAML.
 - MUST assess any invocation-control fields under [frontmatter-and-naming.md](./frontmatter-and-naming.md#invocation-control-and-discovery-fields); missing host extensions are not portable-format failures.
-- MUST check parent reference routes against the [routing format](./progressive-disclosure.md#wiring-reference-files-from-the-index): a topic heading, a `See ... for:` or `See ... when` link, descriptive bullets without RFC-2119-style requirement keywords, and no routing Guidelines block.
+- MUST check parent reference routes against the [routing format](./progressive-disclosure.md#wiring-reference-files-from-the-index): a topic heading, a `See ... for:` or `See ... when` link or the direct form it permits, descriptive bullets without RFC-2119-style requirement keywords, and no routing Guidelines block.
 - MUST check that every substantive rule section has a `**Guidelines:**` block after its explanation or demonstration.
 - MUST check that every guideline bullet begins with an RFC-2119 keyword.
 - MUST check that relative Markdown links outside fenced code blocks resolve; this skill's `scripts/check-links.mjs` automates the check (see [cross-referencing.md](./cross-referencing.md)).
@@ -105,11 +105,11 @@ find .claude/skills -name '*.md' -print | sort  # or .agents/skills
 
 ## Content Review
 
-Content review asks whether each skill owns one coherent responsibility and supplies information the agent would not reliably infer. A portable capability does not need project-specific commands to earn its place.
+Content review asks whether each skill owns one coherent responsibility and supplies principles, facts or reasoned opinions beyond ordinary model behavior. A portable capability does not need project-specific commands to earn its place.
 
 **Review Questions:**
 
-> Does this rule belong here, or should this skill link to a source-of-truth skill?
+> Does this rule belong here, or should this skill name a source-of-truth skill?
 
 > Does the guidance describe the project it now lives in, not the project it was imported from?
 
@@ -123,7 +123,7 @@ For a changed route, apply [Check What Each Reader Receives](./checkpoint-placem
 - SHOULD treat a self-contained `skills/`-sourced skill's restatement of a rule another skill owns — repo-native or portable — as the sanctioned Portable Source Exception (see [scoping-and-mece.md](./scoping-and-mece.md)) rather than a defect, provided it defers to the owner where present and reads as a summary rather than a second source of truth.
 - SHOULD flag a skill that presents as a document rather than as a capability — a document-style name, `description` opening, or H1 paragraph — per [capability-framing.md](./capability-framing.md).
 - MUST identify stale project assumptions, old framework guidance, missing commands, or paths that do not exist.
-- SHOULD flag generic advice that does not add project-specific value.
+- SHOULD flag general advice without a reason or fact, and walkthroughs a model could derive.
 - SHOULD prefer a topic-based cross-reference over copied doctrine when another skill owns the detailed rule.
 - SHOULD note where examples, tables, diagrams, or command snippets would make abstract guidance easier to apply.
 
@@ -131,7 +131,7 @@ For a changed route, apply [Check What Each Reader Receives](./checkpoint-placem
 
 Apply this checklist to the changed capability and the routes it changes, not as a mandate to migrate every neighboring skill. Record the inspected passages and dispositions with the review evidence; a checklist result is a static assessment, not proof that a host loaded or executed a skill.
 
-The checklist asks the following questions, each governed by its linked owner:
+Each question is governed by its linked owner:
 
 - Can a judgment rule, a project gate choice, a scheduler API instruction, and an installation step be assigned to distinct [content owners](./scoping-and-mece.md#portable-meaning-project-choices-and-host-execution)?
 - Does the [migration mapping](./scoping-and-mece.md#classify-before-migrating) account for mixed paragraphs, preserved safeguards, and explicitly excluded conflicts rather than treating a rename as separation?

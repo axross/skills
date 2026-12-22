@@ -25,7 +25,7 @@ A skill should describe one unit of work that is loaded, applied, and revised to
 
 ## Mutual Exclusivity
 
-Mutual exclusivity prevents drift. When two skills need the same guidance, choose one source of truth and make the other skill link to it under a clear trigger condition.
+Mutual exclusivity prevents drift. When two skills need the same guidance, choose one source of truth and make the other skill name it under a clear trigger condition.
 
 **Guidelines:**
 
@@ -133,7 +133,7 @@ Within its declared scope, a skill should cover the practical cases an agent wil
 
 ## When to Split
 
-Splitting is a remedy for bloat or mixed topics, not a formatting preference. A split should make the skill easier to load selectively.
+Splitting is a remedy for bloat or mixed topics and situations, not a formatting preference. A split should make the skill easier to load selectively.
 
 **Example:**
 
