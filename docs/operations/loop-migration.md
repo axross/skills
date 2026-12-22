@@ -61,11 +61,14 @@ less:
   review, verification, pre-push review and post-push review, including
   independence and recovery when a reviewer is unavailable.
 - **`multiagent-orchestration` alone.** Start from the caller's actual task. The
-  delegation matrix applies to standalone tasks. A qualified reader investigates
-  a long log, the driver handles an exact lookup, and an eligible writer or
-  reviewer takes the matching assignment. The caller supplies any required plan,
-  approval or delivery workflow. `technical-grilling` still governs the review of
-  a substantive deliverable.
+  delegation matrix applies to standalone tasks:
+  - A qualified reader investigates a long log.
+  - The driver handles an exact lookup.
+  - An eligible writer or reviewer takes the matching assignment.
+
+  The caller supplies any required plan, approval or delivery workflow.
+  `technical-grilling` still governs the review of a substantive deliverable.
+
 - **Both skills.** Install both from the same revision of this library, so that
   they fit together. At each checkpoint of a change, use the selected assignment
   and its result once. Outside a change, host guidance decides who investigates
@@ -104,9 +107,13 @@ With both installed, each checkpoint works as follows:
 - **Recovery and reporting.** `goal-driven-development` recovers the pending
   checkpoint, revision, grants, consumed rounds and effects, an uncertain write
   included. Its reports state the status of all three reviews.
-  `multiagent-orchestration` distinguishes a partial contribution, separately
-  owned work and a transfer to a successor. It also reports how certain the model
-  and effort of each delegated role are.
+  `multiagent-orchestration` distinguishes:
+  - a partial contribution
+  - separately owned work
+  - a transfer to a successor
+
+  That skill also reports how certain the model and effort of each delegated role
+  are.
 
 At a review limit without convergence, a human decides.
 [Decision at a limit](./development-workflow.md#decision-at-a-limit) says who and

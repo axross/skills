@@ -67,9 +67,14 @@ resources, the `Recovery` field carries only these durable ones:
 - installs
 - series dependencies
 
-For a separately created review thread, its durable thread identity or URL,
-posted-result locator and closure status are permitted review metadata, not
-transient worker handles. Keep those under `Review` or `Recovery`, so a failed
+For a separately created review thread, these are permitted review metadata, not
+transient worker handles:
+
+- its durable thread identity or URL
+- its posted-result locator
+- its closure status
+
+Keep that metadata under `Review` or `Recovery`, so a failed
 cleanup stays recoverable after the caller's session ends.
 
 The block carries ordinary labeled text, not a new machine schema. Put the run
@@ -154,9 +159,15 @@ The `Review` entry records only safe correlation metadata:
 - the closure status and the last observed stage
 
 Put the pending question or the decision locator under `Waiting` or `Recovery`,
-and partial or unknown effects under `Recovery`. No entry carries issue text,
-credentials, raw API or model output, or rejected output. These limits do not
-remove other required material from a permitted internal plan or handoff.
+and partial or unknown effects under `Recovery`. No entry carries:
+
+- issue text
+- credentials
+- raw API or model output
+- rejected output
+
+These limits do not remove other required material from a permitted internal plan
+or handoff.
 
 `goal-driven-development` ("Private pre-push findings") decides which finding
 details may be stored during a wait. This block MUST NOT store more than that,

@@ -583,8 +583,12 @@ unavailable route leaves the gate unmet.
 
 ## Review completion evidence
 
-A posted result completes post-push review. A service's "Completed" label, a
-reaction, a private reply and the driver's summary do not.
+A posted result completes post-push review. None of these does:
+
+- a service's "Completed" label
+- a reaction
+- a private reply
+- the driver's summary
 
 **Guidelines:**
 
@@ -618,11 +622,16 @@ Classify each item that the reviewer reports as not checked:
 - **Required, and no reviewer on the route can read it.** MUST hold the gate,
   unless a route exclusion covers it.
 
-A **route exclusion** names the route, the excluded scope and the reason, and a
-human adopted it. MUST read it from the default branch and cite it there. One
-that exists only in the change's own edit does not count. An exclusion never
-exempts delivered material that changes later. That material still needs review,
-or the gate stays unmet.
+A **route exclusion** is an exclusion that a human adopted and that names:
+
+- the route
+- the excluded scope
+- the reason
+
+MUST read the exclusion from the default branch and cite it there. One that
+exists only in the change's own edit does not count. An exclusion never exempts
+delivered material that changes later. That material still needs review, or the
+gate stays unmet.
 
 MUST record each such item's class with the review result, and the exclusion's
 default-branch locator if one applies.
@@ -732,9 +741,12 @@ The Claude Code definitions are under `.claude/agents/`:
 - `investigator.md` supplies a reader for a bounded investigation question. An
   exact local lookup does not need it, and a host can prohibit that purpose.
 
-Each definition keeps some context out of another actor. The implementer does
-not inherit the planning context, the reviewer does not inherit the
-implementer's reasoning, and a large payload stays out of the driver's context.
+Each definition keeps some context out of another actor:
+
+- The implementer does not inherit the planning context.
+- The reviewer does not inherit the implementer's reasoning.
+- The driver's context does not receive a large payload.
+
 A cheaper model is a secondary benefit. Do not report what delegation saved, or
 how many findings post-push review caught that pre-push review missed. No run can
 observe either figure.
