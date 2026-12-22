@@ -84,7 +84,7 @@ It exits 0 when no link was confirmed dead, 1 when one was, and 2 on a bad invoc
 
 ## Structural Checks
 
-Interpret YAML, anatomy, route, target and anchor findings via [profiles](./markdownlint-execution.md). Apply this checklist manually too. Judge host extensions against policy, handoff topics, unlabelled or nested rules and example quality. In Node, import `countObligations` from `scripts/guidelines.mjs`. It counts top-level Guidelines dash items matching `RFC2119_RE`, excluding SHALL and SHALL NOT. A count gives no verdict.
+Interpret YAML, anatomy, route, target and anchor findings via [profiles](./markdownlint-execution.md). Apply this checklist manually too. Judge host extensions against policy, handoff topics, unlabelled or nested rules and example quality. In Node, import `countObligations(text)` from `scripts/guidelines.mjs`. It counts top-level Guidelines dash items matching `RFC2119_RE`, excluding SHALL and SHALL NOT. A count gives no verdict.
 
 **Example:**
 

@@ -157,7 +157,8 @@ only evidence.
   and at the head, comparing the errors. Use the example configuration bundled
   with it, and run it from a temporary copy with its own packages, because this
   repository installs only Prettier. Turn on the missing-label audit only for
-  new and converted skills
+  new and converted skills, because an existing skill owes the form only once it
+  converts
 - the link check `check-links.mjs`, bundled with the same skill, over `skills/`
 - the installed-copy check `check-installed-copies.mjs`, bundled with
   `agent-skill-management`, after a refresh of an installed copy
