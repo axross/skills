@@ -63,7 +63,7 @@ checks: the head reader (`read-head.sh`), the guard
 that runs them. They sit beside the workflow rather than under a skill because
 they wire this repository's CI reviewer and ship with no skill, and outside
 `tests/` because that directory is the suite that gates a merge, which this
-check is not (see [Verification Gates](./verification-gates.md#the-review-workflow-check)).
+check is not (see [Verification Gates](./verification-gates.md)).
 [Claude CI Reviewer Controls](../operations/review-automation.md) says how to
 run and change them.
 
