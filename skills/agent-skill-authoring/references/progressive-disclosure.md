@@ -138,7 +138,7 @@ See [input-validation.md](./references/input-validation.md) for:
 **Guidelines:**
 
 - MUST use a `See ... for:` or `See ... when:` lead-in followed by descriptive bullets for a parent reference route, except as below.
-- MAY instead link each action label directly in an entry organized by action where several decisions share one reference. Give each decision its own cue, so none is missed.
+- MAY instead link the words naming each action in an entry organized by action where several decisions share one reference, for brevity. Give each decision its own cue so none is missed.
 - MUST use a stable leading-dot relative link that resolves from the parent file, such as `./references/input-validation.md`.
 - MUST use the reference file name as the link label in `See` routes, such as `[input-validation.md](./references/input-validation.md)`.
 - MUST keep routing bullets descriptive and free of RFC-2119-style requirement keywords. Keep Guidelines labels, including empty or read-obligation-only blocks, separate from routing.
@@ -178,7 +178,7 @@ To test a changed route on both tasks, see [Check What Each Reader Receives](./c
 
 ## Anti-Patterns
 
-Each names a failure mode and its cost, and should still end in concrete guidelines.
+Name each failure mode and its cost, and end in concrete guidelines, not only warnings.
 
 **Anti-Pattern Examples:**
 

@@ -123,7 +123,7 @@ For a changed route, apply [Check What Each Reader Receives](./checkpoint-placem
 - SHOULD treat a self-contained `skills/`-sourced skill's restatement of a rule another skill owns — repo-native or portable — as the sanctioned Portable Source Exception (see [scoping-and-mece.md](./scoping-and-mece.md)) rather than a defect, provided it defers to the owner where present and reads as a summary rather than a second source of truth.
 - SHOULD flag a skill that presents as a document rather than as a capability — a document-style name, `description` opening, or H1 paragraph — per [capability-framing.md](./capability-framing.md).
 - MUST identify stale project assumptions, old framework guidance, missing commands, or paths that do not exist.
-- SHOULD flag general advice without a reason or fact, and explanation a model could derive.
+- SHOULD flag general advice and derivable text without a principle, fact or reasoned opinion.
 - SHOULD prefer a topic-based cross-reference over copied doctrine when another skill owns the detailed rule.
 - SHOULD note where examples, tables, diagrams, or command snippets would make abstract guidance easier to apply.
 

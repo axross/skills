@@ -4,7 +4,7 @@ Apply this reference when authoring or editing a `SKILL.md` frontmatter block or
 
 ## Required Fields
 
-The [Agent Skills specification](https://agentskills.io/specification) requires `name` and `description`. They form the portable discovery contract; an individual host accepting their omission does not relax that contract. Its limit for `description` is 1,024 characters; the byte limit below is stricter, for compatibility.
+The [Agent Skills specification](https://agentskills.io/specification) requires `name` and `description`. They form the portable discovery contract; an individual host accepting their omission does not relax that contract. Its limit for `description` is 1,024 characters; the string form and byte cap below aid compatibility.
 
 **Example:**
 

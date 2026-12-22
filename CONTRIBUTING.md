@@ -26,7 +26,8 @@ RFC 2119 keywords, the declaration, the `**Guidelines:**` label and the opener
 each rule section needs apply to a new skill at once. They apply to an existing
 skill when its conversion merges. A skill is converted when all three hold:
 
-- the validator, with its missing-label audit on, reports no error on that form
+- the validator bundled with `agent-skill-authoring`, with its missing-label
+  audit on, reports no error on that form
 - the declaration is present
 - a reviewer finds no rule outside the form
 
@@ -39,8 +40,8 @@ that the form and this detail change in the same pull requests after the v2
 release.
 
 Split an existing reference by situation when a change adds or restructures
-material for another situation in it. A small fix does not require the split, so
-that it need not restructure a reference.
+material for another situation in it. A small fix does not require the split,
+because restructuring changes what each reader loads and needs its own review.
 
 ## Discovery and invocation
 
@@ -90,7 +91,7 @@ or when the condition it names is met.
   standard Markdown rules. In an existing skill that is not converted, the form
   errors AS003, AS005 and AS006 do not count. Measure with the example configuration
   bundled with the validator.
-- **Reason:** a change stays reviewable, and the old errors still cannot grow.
+- **Reason:** a change stays reviewable, and other errors still cannot grow.
   Counting form errors would require the new form before the conversion.
 - **Adopted:** by the maintainer for
   [new errors](https://github.com/axross/skills/issues/1181#issuecomment-7958204253)
@@ -246,8 +247,9 @@ A shorter skill can still hide a check or make one decision more expensive.
 Use the [original dispositions](#original-dispositions) to find what transfers
 and the [destination catalog](#destination-catalog) to find all sources for a
 skill. Compare the originals at `42795d6` with the proposed revision. Check for
-changes on `main` before assuming the originals still match. Updates to indexes, project entry files and installed
-copies wait for step 9 of [the rebuild](https://github.com/axross/skills/issues/1114).
+changes on `main` before assuming the originals still match. Updates to indexes,
+project entry files and installed copies wait for step 9 of [the
+rebuild](https://github.com/axross/skills/issues/1114).
 
 ### Rebuild standard
 
@@ -296,17 +298,18 @@ Limit the departure to what passes both tests. Rulings 6 and 8 apply only to
 their respective pilots.
 
 The reading limits also prevail over the pinned authoring skill's rule on wiring
-references from the entry, a `See … for:` or `See … when:` lead-in followed by bullets for its routes. Use
-that wiring while the entry and every use path still meet the reading limits.
-Where the comparison shows the wiring would exceed a reading limit, link each
-action label, the text naming the action, directly from the entry instead, and
-keep a separate cue for each decision even when several decisions share one
-reference, so that none stops being discoverable. In `application-security`, for
-example, a mutation without an outbound fetch still needs the CSRF section of
-the fetch reference. Report the entry and body bytes of both forms against the
-limits in the pull request. `application-security` [applied this exception and
-reported both forms](https://github.com/axross/skills/pull/1151#issuecomment-7904174614),
-and the maintainer [confirmed the
+references from the entry, a `See … for:` or `See … when:` lead-in followed by
+bullets for its routes. Use that wiring while the entry and every use path still
+meet the reading limits. Where the comparison shows the wiring would exceed a
+reading limit, link each action label, the text naming the action, directly from
+the entry instead, and keep a separate cue for each decision even when several
+decisions share one reference, so that none stops being discoverable. In
+`application-security`, for example, a mutation without an outbound fetch still
+needs the CSRF section of the fetch reference. Report the entry and body bytes
+of both forms against the limits in the pull request. `application-security`
+[applied this exception and reported both
+forms](https://github.com/axross/skills/pull/1151#issuecomment-7904174614), and
+the maintainer [confirmed the
 exception](https://github.com/axross/skills/issues/1114#issuecomment-7904399847).
 
 If either test still fails or a conflict remains, stop the affected work and
