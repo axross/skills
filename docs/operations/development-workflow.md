@@ -250,7 +250,7 @@ to config.json.
 - MUST write the breaking footer as uppercase `BREAKING CHANGE` or
   `BREAKING-CHANGE`, then `: ` and what breaks.
 - MUST treat either marker as breaking for every type. It means a MAJOR release,
-  also from a `0.x` version, unless the project explicitly adopts another
+  also from a `0.x` version, unless the project explicitly adopts another pre-1.0
   mapping.
 - MUST explain the impact and the migration in the commit, and carry both into
   the release notes.
