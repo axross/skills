@@ -2,7 +2,7 @@
   "name": "skills",
   "version": "0.0.0",
   "private": true,
-  "description": "An opinionated library of agent skills.",
+  "description": "Distributable agent skills for software development and review.",
   "scripts": {
     "format": "prettier --write \"**/*.{md,json,yaml,yml}\"",
     "format:check": "prettier --check \"**/*.{md,json,yaml,yml}\""

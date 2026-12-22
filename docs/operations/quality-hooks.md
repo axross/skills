@@ -1,16 +1,16 @@
 ---
 type: Procedure
 title: Quality Hooks
-description: Diagnose skipped edit repairs and blocking Stop checks in the host that ran the session.
+description: Diagnose skipped format-on-edit repair and a formatting failure that blocks Stop.
 ---
 
 # Quality Hooks
 
 Identify the host and event before diagnosing a file that still needs repair.
 In Claude Code, the [local settings example](../../.claude/settings.local-example.json)
-registers both PostToolUse and Stop. Session bootstrap copies the example to
-local settings in a cloud session. [Codex](../../.codex/hooks.json) registers
-the shared Stop check. Amp uses explicit repair commands. For startup,
+registers both PostToolUse and Stop. Bootstrap copies the example into local
+settings when enabled. [Codex](../../.codex/hooks.json) registers the shared Stop
+check. Amp uses the [formatting commands](./development-setup.md#commands). For startup,
 effective settings and host trust, see [Agent Sessions](./agent-sessions.md#the-session-start-hook).
 
 ## An edit escaped repair
@@ -29,50 +29,40 @@ effective settings and host trust, see [Agent Sessions](./agent-sessions.md#the-
    skips traversal, unresolved paths and glob- or control-sensitive names,
    including brackets, braces, wildcards, backslashes and extglob syntax.
    Spaces are supported. Resolution requires `realpath -ez`.
-3. Identify the pass that should have run. For Markdown, lint repair uses
-   `--no-globs` with an ordinary project-relative argument to preserve lint
-   ignores and avoid selecting additional files. The installed Prettier CLI
-   checks exclusions for both path identities, then formats only the selected
-   target. Measurements can receive Markdown lint repair and are excluded
-   from formatting. Hand-authored evaluation material outside excluded trees
-   remains eligible.
-4. Run the [repository checks](./development-setup.md#commands) on the result.
-   A skipped or failed repair exits zero. For mechanical issues use the
-   documented formatting or lint repair command and inspect its changes.
-   For a duplicate heading, empty link or other structural finding, choose the
-   correct repair in the document. Path checks cover selection of the target
-   at the time of repair and provide no lock against concurrent writers.
+3. Check the available tools and Prettier exclusions. The script uses `jq` to
+   read the payload, skips when npm or the installed Prettier binary is missing,
+   and checks both path identities with Prettier before formatting the resolved
+   target. JSON and YAML edits fall outside the edit hook's file selection.
+4. Run `npm run format:check` to see which files still need formatting. A
+   skipped or failed repair exits zero. Use the documented
+   [formatting command](./development-setup.md#commands) to repair formatting,
+   then inspect the diff and rerun the check. Path checks select a target at the
+   time of repair and provide no lock against concurrent writers.
 
 ## Stop blocked completion
 
-The [Stop script](../../.claude/hooks/check.sh) checks Git status and, when
-an upstream is configured, changes from the upstream merge base to HEAD.
-Changes to `.md` or `.js` files, the protected package under
-`skills/agent-skill-authoring/scripts/markdownlint/`, `markdownlint-rules.json`
-or `.markdownlint-cli2.jsonc` trigger the check. It skips when npm is
-unavailable or neither source reports a matching path.
+The [Stop script](../../.claude/hooks/check.sh) selects changes to `.md`, `.json`,
+`.yaml` and `.yml` files. It checks Git status, including untracked files, and,
+when there are no matching local changes, the diff from the configured upstream
+merge base to `HEAD`. A local remote-tracking ref can be stale. The script skips
+if npm is unavailable or neither source reports a matching path. JavaScript is
+eligible for format-on-edit and falls outside Stop's file selection.
 
 When triggered, Stop runs these checks from the repository root:
 
 ```sh
-npm run lint
-node skills/agent-skill-authoring/scripts/markdownlint/cli.mjs \
-  --config markdownlint-rules.json \
-  --collection skills --collection .agents/skills --corpus
-node ./skills/agent-skill-authoring/scripts/check-links.mjs
+npm run format:check
 ```
 
-A failed command blocks completion with hook exit 2. Run the failing command
-separately for full diagnostics. The protected check uses the same declared
-roots, rules and corpus report as the suite. Its warning-only results allow
-completion. Stop performs read-only checks, so a finding in a pushed commit
-requires an author to correct it.
+This runs the full configured format check. A failure writes diagnostics to
+stderr and returns exit 2. Run the command directly for the full output. The
+hook never repairs files. Correct the formatting in the working tree and include
+the fix in the commit before relying on a passing check for delivery.
 [Claude exit-code contract](https://code.claude.com/docs/en/hooks#exit-code-2)
+· [Codex hook reference](https://developers.openai.com/codex/hooks/)
 
-The [hook fixtures](../../tests/repository/quality-hooks.test.mjs) exercise
-the shell commands, their selection rules and exit status. A live dispatch
-claim also needs the effective host registration and the event for that
-session. To establish delivery or review
-completion, use the evidence in [Development Workflow](./development-workflow.md).
-Local remote-tracking refs may be stale, and a synchronous `systemMessage`
-is displayed to the user.
+For a structural Markdown or link problem, use the applicable utility in
+[Development Setup](./development-setup.md#tools-shipped-with-skills). Those
+utilities run separately from Stop. Verify dispatch against the effective host
+registration and event, then use [Development Workflow](./development-workflow.md)
+for delivery evidence.

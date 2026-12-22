@@ -284,8 +284,7 @@ Use the scope column to trace each of the 34 originals to its destination.
 Each destination owns the union of its assigned scopes. Complexity helps
 order and size the work. Low means a narrow contract, medium covers multiple
 situations and high indicates complex integration, extensive references or
-sensitive decisions. Every child prototyping, creating or writing skills uses
-Codex with the latest GPT Astra at medium effort regardless of rating.
+sensitive decisions.
 
 Compare each of the 20 destinations with every source in its row.
 
