@@ -19,7 +19,7 @@ Consult the project's verification-evidence practices when a review finding depe
 - MUST NOT deep-link into another skill's `references/`; name the owning topic and let that skill surface the detail.
 - MUST keep the topic phrasing specific enough to resolve to exactly one owning skill; where neighboring skills share a topic space (e.g. end-to-end vs. unit testing), keep the distinguishing token that separates them.
 - MUST use leading-dot relative paths for links inside the same skill, such as `./references/topic.md`; these stay relative because they move with the skill.
-- MUST NOT link to a skill or any file in it, which can move, from a non-skill document such as an entry file; name the skill and any topic. Only a catalog where readers choose a skill may link, so they can open it. A relative path may name a file or directory.
+- MUST NOT link to a skill or any file in it, which can move, from a non-skill document such as an entry file; name the skill and any topic. Only a catalog where readers choose a skill MAY link, so they can open it. An unlinked relative path MAY name a file or directory.
 
 ## No Content Duplication
 

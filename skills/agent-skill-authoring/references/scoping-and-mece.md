@@ -160,7 +160,7 @@ Consolidation removes dead-weight routing. Two skills that trigger on the same p
 - SHOULD consolidate skills whose descriptions trigger on the same prompts and whose bodies substantially overlap.
 - SHOULD consolidate a forwarding-only skill into the skill it forwards to.
 - MUST pick and document the source-of-truth skill during consolidation.
-- MUST update cross-references and index links in the same change.
+- MUST update cross-references and index entries in the same change.
 
 ## Section-Length Ceiling
 

@@ -53,7 +53,7 @@ identify writing and budget questions for review.
 - MUST treat exit 1 as a completed run with standard or mandatory errors. Fix the reported violations.
 - MUST investigate exit 2 before claiming coverage. An invalid input, configuration or tool failure, or an incomplete requested corpus measurement can produce this exit even when rule findings are also present.
 - MUST identify the declared roots when reporting a full run and label file- or rule-focused results as partial.
-- MUST document each bundled script or asset (a supporting module through what uses it), since whoever installs it has no other guide: when to use it, dependencies, how to run or use it, expected output and exit behavior.
+- MUST document each bundled script or asset (a supporting module through what uses it): when to use it, dependencies, how to run or use it, expected output and exit behavior. Whoever installs it has no other guide.
 - MUST run any script under a skill's `scripts/` that a change touches and confirm its documented exit codes.
 - SHOULD review warning-only findings in context. Advisories allow exit 0.
 

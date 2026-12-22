@@ -35,11 +35,12 @@ old or new text is no finding, so that a small fix need not convert a whole
 skill. Checks and detail that the v2 rebuild left repeated in an entry
 (`SKILL.md`) are no finding until then either, because the maintainer
 [decided](https://github.com/axross/skills/issues/1114#issuecomment-7963942047)
-that both change in the same pull requests after the v2 release.
+that the form and this detail change in the same pull requests after the v2
+release.
 
 Split an existing reference by situation when a change adds or restructures
-material for another situation in it. A small fix does not require the split,
-for the same reason.
+material for another situation in it. A small fix does not require the split, so
+that it need not restructure a reference.
 
 ## Discovery and invocation
 
@@ -86,8 +87,8 @@ or when the condition it names is met.
 - **Case:** a one-word fix in a skill with old errors would have to clear them
   all.
 - **Instead:** a change adds no new error, of the skill rules (`AS`) or of the
-  standard Markdown rules. In a skill that is not converted, the form errors
-  AS003, AS005 and AS006 do not count. Measure with the example configuration
+  standard Markdown rules. In an existing skill that is not converted, the form
+  errors AS003, AS005 and AS006 do not count. Measure with the example configuration
   bundled with the validator.
 - **Reason:** a change stays reviewable, and the old errors still cannot grow.
   Counting form errors would require the new form before the conversion.
@@ -155,7 +156,7 @@ only evidence.
   and at the head, comparing the errors. Use the example configuration bundled
   with it, and run it from a temporary copy with its own packages, because this
   repository installs only Prettier. Turn on the missing-label audit only for
-  converted skills
+  new and converted skills
 - the link check `check-links.mjs`, bundled with the same skill, over `skills/`
 - the installed-copy check `check-installed-copies.mjs`, bundled with
   `agent-skill-management`, after a refresh of an installed copy
