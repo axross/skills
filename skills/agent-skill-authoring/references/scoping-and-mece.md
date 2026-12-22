@@ -139,8 +139,8 @@ Splitting is a remedy for bloat or mixed topics and situations, not a formatting
 
 ```mermaid
 flowchart TD
-  A[Skill is hard to scan] --> B{Distinct topics?}
-  B -->|yes| C[Move topics to reference files]
+  A[Skill is hard to scan] --> B{Distinct topics or situations?}
+  B -->|yes| C[Move each to its own reference file]
   B -->|no| D[Tighten prose and bullets]
 ```
 
