@@ -66,7 +66,8 @@ less:
   reviewer takes the matching assignment. The caller supplies any required plan,
   approval or delivery workflow. `technical-grilling` still governs the review of
   a substantive deliverable.
-- **Both skills.** At each checkpoint of a change, use the selected assignment
+- **Both skills.** Install both from the same revision of this library, so that
+  they fit together. At each checkpoint of a change, use the selected assignment
   and its result once. Outside a change, host guidance decides who investigates
   or reviews. For example, a standalone request to review an existing pull
   request follows the host's review guidance and opens no checkpoint.
