@@ -159,7 +159,8 @@ gh api repos/axross/skills/issues/<number> --jq '
 '
 ```
 
-The expression accepts any skill name and any suffix after it. It also works in
+The expression accepts any hyphenated name in lowercase letters, followed by a
+line break or a colon. It also works in
 `jq`. It never returns the agent-comment marker.
 
 **Guidelines:**

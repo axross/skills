@@ -209,7 +209,7 @@ process.exit(errors.length ? 1 : 0);
 
 Exit `0` means the message passed. A warning does not fail it. On any other
 exit, MUST correct the message, or supply one the command can read, and run it
-again. The command ignores lines that start with `#`, as Git does.
+again. The command ignores lines that start with `#`.
 
 The command cannot judge meaning. MUST still check that the type and scope fit
 the diff, that one space follows the colon, and that the footers are correct.
@@ -372,7 +372,8 @@ These three terms cover every review of a change:
   reviewer or the review service posts its own result, and that post is the
   completion evidence. This review gates Ready.
 
-Each round uses a fresh reviewer that is not the author, not a fork of the
+Each review runs once per requested round. Each round uses a fresh reviewer that
+is not the author, not a fork of the
 author's session and not resumed. A post-push reviewer gets no pre-push
 findings. An unavailable route leaves the gate unmet, and no other route
 replaces it.
