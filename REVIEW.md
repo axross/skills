@@ -96,9 +96,9 @@ neighbors, and "Discovery and invocation".
 - **Not applied.** The [Subtractive pass](#mandatory-checks) and the
   [Repository Severity Floors](#repository-severity-floors) do not apply to skill
   content.
-- **Authoring checks.** No CI job runs the checks the two authoring skills
-  mention, so a missing run is not a CI failure. Their duty to validate a change
-  stands.
+- **Authoring checks.** Apart from the Prettier format check, no CI job runs the
+  checks the two authoring skills mention, so a missing run is not a CI failure.
+  Their duty to validate a change stands.
 - **Installed copies.** A copy of a distributed skill under `.agents/skills/` or
   `.claude/skills/` is a generated file. Check it only for drift from its source
   and for hand edits; report findings about content on the source.
