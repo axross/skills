@@ -47,7 +47,7 @@ listed in `skills-lock.json`.
 
 The repository-local tier is currently empty. Registering a local skill means passing its name to the installed-copy check as
 `--local <name>` from
-[`tests/repository/gates.mjs`](../../tests/repository/gates.mjs), which
+`tests/repository/gates.mjs`, which
 otherwise treats an installed skill with no source as drift.
 
 [agent-skill-management](../../skills/agent-skill-management/SKILL.md) covers
@@ -114,7 +114,7 @@ another copy to maintain.
 
 [Scenario Layout](./scenario-layout.md#scenario-patches) defines patch
 ownership and the history changes required when a diff adds or removes files.
-Follow [Scenario Patches](../evaluation/scenario-patches.md) to generate and
+Follow Scenario Patches to generate and
 verify the diff for the current mock.
 
 ## Where a Judgment Script Lives
