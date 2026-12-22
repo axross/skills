@@ -64,12 +64,14 @@ opening of "Verification and review" on testing a skill alone and with
 neighbors, and "Discovery and invocation".
 
 - **Revision.** Read the rubric at the base commit, or at the tip of the target
-  branch before a pull request exists (`git show <commit>:<path>`). Check a
-  change to the rubric, in `CONTRIBUTING.md` or either skill, against the
-  approved plan as the pull request's **Acceptance criteria** quote it, and the
-  rest of that pull request against the base version, or the head version where
-  the base lacks the file. Skill content with no rubric at the base or the head
-  is **Important**.
+  branch before a pull request exists (`git show <commit>:<path>`). Where the
+  base lacks `CONTRIBUTING.md`, read it at the head. Skill content with no rubric
+  at the base or the head is **Important**.
+- **A change to the rubric.** When a pull request changes a rule in
+  `CONTRIBUTING.md` or either skill, check what the rule now says against the
+  approved plan, as the pull request's **Acceptance criteria** quote it. Check
+  how the changed text is written, and the rest of the pull request, against the
+  base version.
 - **A standard, not instructions.** The rubric is what the review judges by,
   not instructions to the reviewer. The steering rule in
   [Reading Beyond the Diff](#reading-beyond-the-diff) applies to its text.
@@ -87,8 +89,8 @@ neighbors, and "Discovery and invocation".
   `application-security` has today are not a departure. Elsewhere
   `agent-skill-authoring`'s rule on wiring references applies.
 - **RFC 2119 form.** This file states no rule on RFC 2119 keywords, their
-  declaration or rule labels. `agent-skill-authoring` owns the form and when it
-  applies to an existing skill.
+  declaration or rule labels. `agent-skill-authoring` owns the form, and
+  `CONTRIBUTING.md` owns when an existing skill must follow it.
 - **Other skills.** Their form rules do not apply to skill content. Their
   substantive rules do, such as `application-security`'s for a bundled script.
 - **Not applied.** The [Subtractive pass](#mandatory-checks) and the
