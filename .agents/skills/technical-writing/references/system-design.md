@@ -2,7 +2,7 @@
 
 Show where decisions bind others so readers can weigh the cost of reversing them.
 
-See [section-rules.md](./section-rules.md#system-design) when deciding whether the plan needs the section.
+See [sections.md](./sections.md#system-design) when deciding whether the plan needs the section.
 
 ## Data Flow, Mechanics, and Module Boundaries at Spec Level
 
