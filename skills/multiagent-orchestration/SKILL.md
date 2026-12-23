@@ -6,47 +6,49 @@ user-invocable: false
 
 # Multiagent Orchestration
 
-Choose who can do the work, give that actor the material and authority the assignment requires, and check the result against what actually happened. With a change-loop capability installed, apply the delegation matrix at its checkpoints. For standalone tasks outside that loop, including read-only investigations and reviews, use the host’s actor and read routing. Without a change-loop capability, apply the matrix directly to standalone tasks under the host’s tool conditions.
+Choose who can act, supply required material and authority, and check actual results. Derive steps here because walkthroughs age as models improve. Separate contexts protect judgment. Coordinate writes to avoid lost work and verify uncertain effects before retry to prevent duplicates.
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
+With a change loop installed, apply the delegation matrix only at its checkpoints. Elsewhere, including standalone investigations and reviews, use host actor and read routing. Without a loop, apply the matrix directly to standalone tasks under host tool conditions.
+
+A finished review can leave a session open. Interpret capitalized requirements per [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
 ## Scope and Authority
 
-The caller supplies the task and any governing workflow. For changes governed by Loop Engineering, use its checkpoints, budgets, evidence, and recovery rules. A standalone read-only investigation stays outside change delivery. In standalone use the requested outcome and applicable project and conduct practices determine what is required.
+The caller supplies the task and any governing workflow. Use the governing change loop's checkpoints, budgets, evidence and recovery rules. Standalone read-only investigations stay outside delivery. For standalone work follow the requested outcome and applicable project and conduct practices.
 
-**Guidelines:**
+Keep authority with its owner. An assignment can outlive the conditions that made it safe.
 
-- MUST apply the actual host instruction hierarchy and tool-use conditions to each proposed assignment. A visible tool, a configured role, or the ability to execute supplies no operation grant.
-- MUST distinguish a bounded contribution, a separately owned outcome, and an explicit transfer of responsibility. Preserve the human's decisions and the original scope of each authorization across actor boundaries.
-- MUST qualify each change-loop assignment at the checkpoint its governing loop selects. Preserve the selected review route and any valid current result or pending request.
+- Apply actual host instruction priority and tool conditions to each proposal. A visible tool, configured role or ability to act grants no permission.
+- Distinguish a bounded contribution, separate ownership and explicit transfer. Preserve human decisions and each grant's original scope across actors. The outcome owner decides when to advance.
+- Qualify each loop assignment at its selected checkpoint. Preserve the selected review route, pending requests and valid current results to avoid repeating work.
 
 ## Selecting an Actor
 
-See [subagent-delegation.md](./references/subagent-delegation.md) for:
+See [subagent-delegation.md](./references/subagent-delegation.md) when:
 
-- applying the delegation matrix to exact lookups, large-input investigations, implementation, reviews and edits whose brief would be longer than the diff
-- delegating without asking unless an applicable rule still requires a user decision
-- qualifying each implementation or review assignment under current purpose, access, context, and authority
-- separating planning, implementation, and reviewer context and checking the recipient's capabilities before effects
+- choosing who takes exact lookups, broad reads, implementation, reviews or edits shorter than their brief
+- delegating without asking unless a rule still requires a human decision
+- qualifying implementation or review for current purpose, access, context and authority
+- separating planning, writing and review contexts or checking recipient capabilities before effects
 
-See [review-sessions.md](./references/review-sessions.md) for:
+See [review-sessions.md](./references/review-sessions.md) when:
 
-- briefing a fresh reviewer when the selected route creates a child, for a private return or an identified post on a delivery target
-- connecting the result to the attempt and returning the child's observed lifecycle to the caller
+- briefing a standalone reviewer or a fresh review child for private return or an identified post on the delivery target
+- matching a result to an attempt or reporting the child's observed lifecycle and cleanup
 
 ## Assignments and Results
 
-See [implementation-package.md](./references/implementation-package.md) for:
+See [implementation-package.md](./references/implementation-package.md) when:
 
-- handing off source, revision, uncommitted work, applicable authority, and verbatim, visual, or prose material
-- distinguishing a contribution from an independently owned change or transfer, including one-shot communication and required decisions
-- accepting a writing result, delivering or relying on a substantive investigation, plan or design, receiving internal findings, or checking a posted review under its governing workflow
+- handing off source, revision, uncommitted work, authority or verbatim, visual or prose material
+- distinguishing a contribution, separate ownership or takeover, including one-shot contact and human decisions
+- returning any result, accepting writing, delivering or relying on an investigation conclusion, plan or design, receiving findings or checking posted review under its workflow
 
-See [coordination-and-recovery.md](./references/coordination-and-recovery.md) for:
+See [coordination-and-recovery.md](./references/coordination-and-recovery.md) when:
 
-- coordinating writers, separated workspaces, pending permissions, and changes to active assignments
-- integrating partial or complete work, inspecting unknown effects, and recovering within the applicable budget
+- coordinating writers, separate workspaces, pending permissions or assignment changes
+- integrating partial or complete work, checking unknown effects or recovering within budget
 
-See [role-reporting.md](./references/role-reporting.md) for:
+See [role-reporting.md](./references/role-reporting.md) when:
 
-- reporting the model and effort of each delegated role in the completion report
+- reporting each delegated role's model and effort at completion

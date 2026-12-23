@@ -1,10 +1,10 @@
 # Plan Document Template
 
-Use this skeleton to draft or review a complete PRD or tracking-issue plan. Each section is required unless its annotation marks it conditional. For an omitted conditional section, give a one-line reason.
+Use this skeleton for a complete PRD or tracking-issue plan. All sections are required unless marked conditional. Give each omission a one-line reason so reviewers can spot gaps.
 
 **Guidelines:**
 
-- MUST keep the section order and nesting exactly as the skeleton shows; the structure is canonical, not a suggestion.
+- MUST keep the section order and nesting exactly as the skeleton shows. Reviewers can find and compare matching sections across plans.
 - MUST fill every required slot, and either fill or explicitly omit-with-reason every conditional slot; do not leave a slot silently empty.
 - MUST delete the italic annotations before the document is considered final.
 - SHOULD right-size the whole document to the change: a small fix keeps every section to a line or two; a cross-cutting feature earns full detail. See [problem-and-scope.md › Right-Sizing Scope](./problem-and-scope.md#right-sizing-scope).

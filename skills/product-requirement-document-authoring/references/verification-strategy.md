@@ -6,7 +6,7 @@ Where a project's change-loop practices require a criterion to carry an external
 
 ## Ordered, Executable Steps
 
-A verification strategy is a numbered sequence a reviewer can follow without improvising: each step names a command to run or an observable check to make, in the order that catches failures earliest. "Run the e2e suite" is a step; "make sure it works" is not. The ordered form is what separates this section from the acceptance criteria it verifies — criteria are judged, steps are executed.
+Give the reviewer a numbered sequence that catches failures early without requiring guesswork. “Run the e2e suite” names an action. “Make sure it works” leaves the reviewer to invent one. Include the expected result so a different reviewer can recognize failure.
 
 **Guidelines:**
 
@@ -16,7 +16,7 @@ A verification strategy is a numbered sequence a reviewer can follow without imp
 
 ## Steps to Reproduce for Bug Work
 
-For a bug, verification starts before the fix: the strategy opens with the steps that reproduce the defect — the same discipline Mozilla's bug-writing guidelines mandate for reports — followed by the post-fix expectation over those same steps. A fix whose defect was never reproduced verifies nothing; the repro is what turns "it seems fixed" into "the observed failure no longer occurs".
+Follow Mozilla’s reproduction discipline. Unless the steps expose the original defect, a passing run after the fix cannot show that the defect disappeared. Keep the conditions and actions constant so only the expected result changes.
 
 **Guidelines:**
 
@@ -26,7 +26,7 @@ For a bug, verification starts before the fix: the strategy opens with the steps
 
 ## Verification Gates
 
-"Done" includes passing your project's own gates, not only the feature behavior. The gates the changed surface requires — typically format/lint, the relevant test suites (unit, integration, and end-to-end as applicable), and a build — are defined by your project's own development and verification conventions; this section names which of them apply to the change and why any is skipped. Keep the gate names at the level the spec's reader can run them, and defer the exact command syntax to your project's tooling docs.
+Passing the feature checks can still leave a broken build. Use the project’s development and verification conventions to identify required gates, typically format/lint, applicable unit, integration and end-to-end suites, and build. Give readers enough information to run them while leaving command syntax to project tooling docs.
 
 **Guidelines:**
 
@@ -46,7 +46,7 @@ In this example, the editor project's development guide gives the following inst
 
 ## Coverage to Add or Update
 
-The spec names the test coverage the work adds or updates — which suites, which behaviors — so the reviewer can check the coverage landed, not just that existing tests still pass. How those tests are written belongs to your project's own testing conventions; this section only names the coverage at spec level.
+A passing suite may never exercise the new behavior. Name the suite and behavior together so a reviewer can tell whether the promised coverage actually landed. Project testing conventions govern how to write those tests.
 
 **Guidelines:**
 

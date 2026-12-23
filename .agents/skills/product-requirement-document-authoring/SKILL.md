@@ -6,11 +6,11 @@ user-invocable: false
 
 # Product Requirement Document Authoring
 
-When drafting or reviewing product requirements, choose the reference for the section or decision in your task. For a complete PRD or tracking-issue plan, start with the [plan document template](#plan-document-template).
+Turn a request into an outcome someone can check. To draft or review one decision, choose its reference below. For a complete PRD or tracking-issue plan, start with the [plan document template](#plan-document-template).
 
-Design sections describe hierarchy, interaction states, accessibility and responsive intent for a UI, or data flow and shared-state ownership for a system. Verification strategy names coverage and checks. Follow the project's UI conventions for component structure, styling and markup, its architecture conventions for wiring and module placement, and its testing conventions for test names, structure, fixtures and locators.
+Design describes UI hierarchy, interaction states, accessibility and responsive intent or system data flow and shared-state ownership. Verification names coverage and checks. Follow project conventions for UI component structure, styling and markup, architectural wiring and module placement, and test names, structure, fixtures and locators. Even without conventions, leave those choices open so the spec survives a change of implementation.
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
+Read requirement keywords as in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
 ## Beneficiary Framing
 
@@ -32,53 +32,67 @@ See [beneficiary-framing.md](./references/beneficiary-framing.md) for:
 
 ## Summary, Todo, and Background Framing
 
+Define the need first so a proposed solution cannot silently set scope.
+
 See [problem-and-scope.md](./references/problem-and-scope.md) for:
 
-- framing a beneficiary’s problem in Background, stating Assumptions, and bounding the change in Goals and Non-goals
-- drafting or reviewing the standalone Summary, static Todo, or trailing Open questions, including risks and mitigations
-- sizing a spec to the change or turning a vague quality claim into a checkable statement
+- Background, Assumptions, Goals and Non-goals
+- standalone Summary, static Todo and final Open questions, risks and mitigations
+- sizing the spec or replacing vague claims with checks
 
 ## Functional Requirements Craft
 
+A task can finish while the user still lacks the promised behavior.
+
 See [functional-requirements.md](./references/functional-requirements.md) for:
 
-- specifying a change in user-observable behavior, from primary flow to relevant empty, error, and edge states
-- deciding whether Functional requirements applies, including when it must host UI design or System design despite unchanged observable behavior
+- observable behavior changes, primary flow and relevant empty, error and edge states
+- inclusion, even for unchanged behavior needing UI or System design
 
 ## UI Design Section Framing
 
+The default view hides failure and recovery.
+
 See [ui-design-framing.md](./references/ui-design-framing.md) for:
 
-- drafting or reviewing UI design when a change adds, removes, or materially alters a user-visible surface
-- specifying hierarchy, interaction states, accessibility, responsive behavior, or copy for that surface
-- recording a design choice and linking the wireframes, mockups, or prototype considered
+- adding, removing or materially altering a visible surface
+- hierarchy, interaction states, accessibility, responsive intent and copy
+- recording choices and linking wireframes, mockups or prototypes
 
 ## System Design Section Framing
 
+Show where decisions bind others so readers can weigh the cost of reversing them.
+
 See [system-design-framing.md](./references/system-design-framing.md) for:
 
-- specifying a change that crosses a module, service, or team boundary, is costly to reverse, or has a mechanism intricate enough to need a diagram or snippet
-- recording data flow, shared-state ownership, or a plausible alternative to a design decision
-- setting a measurable Non-functional requirement for performance, scale, security, or reliability, even if no System design section is warranted
+- a module, service or team boundary crossing, a costly reversal or intricate mechanics a diagram or snippet clarifies
+- data flow, shared-state ownership and alternatives
+- measurable performance, scale, security or reliability constraints even without System design
 
 ## Acceptance Criteria Craft
 
+Test the promised property so harmless edits still pass.
+
 See [acceptance-criteria.md](./references/acceptance-criteria.md) for:
 
-- turning a stated requirement or scope boundary into a criterion a reviewer can judge from the diff or running product
-- checking that the criteria cover relevant states and name the property an adjacent surface must retain
-- sizing the checklist and tracing each criterion to the behavior already specified
+- criteria a reviewer can judge from the diff or running product
+- relevant states and properties adjacent surfaces must retain
+- checklist size and tracing criteria to requirements or scope
 
 ## Verification Strategy Craft
 
+Repeatable checks let another reviewer confirm the result.
+
 See [verification-strategy.md](./references/verification-strategy.md) for:
 
-- drafting or reviewing the ordered Verification strategy, including bug reproduction, coverage changes, and project gates
-- mapping a criterion that requires external verification to its method and evidence destination
+- ordered steps, bug reproduction, coverage changes and gates
+- mapping criteria to external verification methods and evidence destinations
 
 ## Plan Document Template
 
+Explain omissions so a gap is visible.
+
 See [template.md](./references/template.md) for:
 
-- starting a complete PRD or tracking-issue plan from an annotated Markdown skeleton
-- checking a complete document’s section order, nesting, and reasons for omitting conditional sections
+- starting a complete PRD or tracking-issue plan
+- checking order, nesting and conditional omissions

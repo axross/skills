@@ -1,6 +1,6 @@
 name: Actions Merge Checks
 
-# an advisory check, outside the three merge gates: it reports a pull request
+# an advisory check, outside the one merge gate: it reports a pull request
 # whose workflow lockfile no longer matches its workflows. it runs only when a
 # change touches the workflows or the local composites, and gates nothing. see
 # docs/operations/ci-actions.md for what the check catches and what it misses,

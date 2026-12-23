@@ -4,7 +4,7 @@ Apply this reference when drafting or reviewing the document sections that state
 
 ## Summary
 
-The Summary is the document's funnel mouth: RFC and design-doc practice converges on opening with a short overview a reader can stop after — Rust RFCs limit it to one paragraph, IETF's style guide requires an abstract that stands alone without the body, and Google design docs open with context a relative newcomer can absorb. A Summary earns its place when a reader who reads nothing else still knows what the work is and what goal it serves.
+Assume a newcomer stops after one paragraph. Can they explain the work and its purpose? This combines the Rust RFC length limit, the IETF standalone abstract and the context Google design docs give a new reader.
 
 **Guidelines:**
 
@@ -14,7 +14,7 @@ The Summary is the document's funnel mouth: RFC and design-doc practice converge
 
 ## Todo
 
-Todo is the reader's early map of the work: an actionable list of the deliverables or change surfaces needed to carry the Summary through. It answers "what will be changed or created?" without taking over the jobs of requirements (what must be true when finished), acceptance criteria (what observable outcomes prove completion), or verification strategy (how those outcomes will be checked). It is fixed when the plan is approved rather than maintained as an implementation-progress tracker.
+Give readers an actionable list of what will change or be created. Requirements describe the finished behavior, criteria show what proves it and verification explains how to check it. Keeping Todo fixed after approval preserves the agreed scope as work progresses.
 
 **Guidelines:**
 
@@ -25,7 +25,7 @@ Todo is the reader's early map of the work: an actionable list of the deliverabl
 
 ## Background
 
-Background states the circumstances that make the work worth doing — neutrally, without embedding the chosen solution. Problem-first ordering is universal across RFC templates and PRD practice, and a brief that smuggles the solution into the problem statement forecloses design judgment that belongs later. Concise bullets beat prose paragraphs for scannability, and where the renderer supports diagrams (GitHub renders mermaid natively in issues and Markdown), a small diagram is often the clearest way to show a situation — a failing data flow, a tangled dependency, a before/after shape.
+State the circumstances neutrally so another solution can still meet the same need. Bullets make causes easy to scan and links keep the evidence available without burying the problem. Where the renderer supports it, a diagram can reveal a failing data flow, tangled dependency or before/after shape at a glance. GitHub renders Mermaid in issues and Markdown.
 
 **Guidelines:**
 
@@ -37,9 +37,9 @@ Background states the circumstances that make the work worth doing — neutrally
 
 ## Goals and Non-goals
 
-Goals make the work's purpose checkable: each names an achievable outcome the reader can hold the finished work against. Non-goals are deliberate exclusions of things that could reasonably have been included, not disclaimers or goals restated in the negative. Keeping both in one section puts the scope boundary in one place, without repetitive labels or nested sections.
+Each goal names an achievable outcome against which readers can judge the finished work. A non-goal excludes a plausible addition, so a later request for it prompts a scope decision. Disclaimers and inverted goals draw no useful boundary.
 
-The section has two forms, and each marks an item's role differently. The standard one is a single flat list, where the opening verb does that marking. A two-column table is the alternative, available only where the items pair up: there the column headers mark the roles, so the opening verbs are free to vary.
+Keep the boundary in one place. Readers can distinguish roles by the opening verb in a list or by the column header when comparing pairs. Repeated labels and nested groups obscure that distinction.
 
 **Guidelines:**
 
@@ -53,7 +53,7 @@ The section has two forms, and each marks an item's role differently. The standa
 
 ## Assumptions vs. Open Questions
 
-Assumptions and open questions are easy to conflate but serve different readers and live in different places. An assumption is a stated belief the plan relies on and would need to revisit if wrong — it sits early, under Background, where the reader forms their model of the work. An open question is an unresolved item; a _blocking_ one is asked before the plan is finalized, while a non-blocking one is recorded in the trailing Open questions section (see below).
+An assumption is a belief the plan depends on. Put it where the reader first encounters the problem so they can see what to revisit if it proves false. Ask blocking questions before finalizing the plan and keep non-blocking ones at the end.
 
 **Guidelines:**
 
@@ -63,7 +63,7 @@ Assumptions and open questions are easy to conflate but serve different readers 
 
 ## Open Questions and Risks
 
-The document ends with an Open questions section — the RFC tradition's "Unresolved questions", explicitly TBD-friendly so drafting is never blocked on having every answer. It is the document's historical margin: unresolved non-blocking items, and known hazards recorded as risks with their mitigation, kept where humans and AI agents can salvage them later. A known hazard is a risk, not a question — write it with its mitigation rather than as an open-ended unknown.
+As in the RFC tradition’s “Unresolved questions”, non-blocking questions can remain TBD. End with a record that people and agents can recover later. Separate non-blocking unknowns from known hazards so readers can act on the mitigations.
 
 **Guidelines:**
 
@@ -73,7 +73,7 @@ The document ends with an Open questions section — the RFC tradition's "Unreso
 
 ## Right-Sizing Scope
 
-Formality tracks risk and reversibility, not a fixed template. Cross-team, irreversible, or high-blast-radius changes warrant a fuller document with alternatives and non-goals; a small, easily reversible change warrants a short line per section. Shape Up's appetite-first approach — fixing the time or resource budget and shaping scope to fit it — is a disciplined way to right-size scope instead of letting an open-ended feature list dictate it.
+Spend detail where a wrong decision would cost most. Cross-team, irreversible or high-impact changes need alternatives and non-goals spelled out. A small reversible change may take a line per section. Shape Up’s appetite-first approach fixes the time or resource budget and shapes scope to fit it.
 
 **Guidelines:**
 
@@ -83,7 +83,7 @@ Formality tracks risk and reversibility, not a fixed template. Cross-team, irrev
 
 ## Concrete, Checkable Language
 
-Vague quality adjectives are a measured defect, not a style nitpick: empirical requirements-smell research ties subjective terms like "user-friendly," "fast," "intuitive," or "seamless" directly to lower testability and higher downstream defect risk. Classic requirements guidance names the same failure mode as words to avoid without a measurable follow-up.
+Two reviewers can agree that a page should feel fast and disagree about whether it does. Research on requirements smells links subjective terms to poor testability and greater downstream defect risk. Give each claim one clear meaning so a failed check identifies what to fix.
 
 **Guidelines:**
 

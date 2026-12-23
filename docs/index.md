@@ -1,65 +1,58 @@
 ---
 okf_version: "0.3"
 title: Skills engineering documentation
-description: Engineering decisions and operating procedures for maintaining and evaluating this skill library.
+description: Engineering decisions and operating procedures for maintaining this skill library.
 ---
 
 # Documentation
 
-To measure a skill, diagnose a missing result or prepare a scenario, start with
-[Evaluation](./evaluation/index.md). To contribute a change, follow
-[Development Workflow](./operations/development-workflow.md). The
-[glossary](./glossary.md) defines the terms used across these guides.
-Normative requirements follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
+To contribute a change, start with [Development Setup](./operations/development-setup.md)
+for the toolchain, then follow [Development Workflow](./operations/development-workflow.md).
+For a change to a skill, also follow [Contributing Skills](../CONTRIBUTING.md).
+The [glossary](./glossary.md) defines terms used across these guides.
 
-## Specifications
-
-- [Skill Evaluation](./specs/skill-evaluation.md) defines what a measurement
-  stores and when an ordinary measurement has a comparable predecessor.
-- [Treatment Comparison](./specs/treatment-comparison.md) defines how to
-  interpret a declared comparison, including missing observations and effects
-  the report can support.
+This collection follows Open Knowledge Format (OKF) v0.3. For its bundle
+structure and how to maintain the index and glossary, see
+`technical-writing`'s topics **OKF v0.3 requirements**, **The index**, and
+**The glossary**. Normative requirements follow
+[RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
 ## Conventions
 
 - [Directory Structure](./conventions/directory-structure.md) locates skill
-  sources, installed copies, validators and agent definitions. For a new
-  evaluation patch or judgment, use [scenario layout](./conventions/scenario-layout.md).
-- [Verification Gates](./conventions/verification-gates.md) explains which
-  checks block a merge, which produce advisory reports or scheduled audits, and
-  why the Actions Relock maintenance workflow is none of them.
-- [Marked Counts](./conventions/marked-counts.md) explains how to keep a number
-  in prose synchronized with its source.
-- [Skill Portability](./conventions/skill-portability.md) defines the boundaries
-  of a distributable skill.
+  sources, installed copies, validators, and agent definitions.
+- [Verification Gates](./conventions/verification-gates.md) explains what
+  the merge workflow checks and what still needs separate evidence.
+- [Skill Portability](./conventions/skill-portability.md) defines the
+  boundaries of a distributable skill.
 - [Decision Placement](./conventions/decision-placement.md) explains where to
   record a decision made during implementation.
 
 ## Operations
 
-- **Run an evaluation.** [Evaluation](./evaluation/index.md) covers dispatch,
-  artifact recovery, local probes, judgment, comparison and study preparation.
-- **Make and verify a change.** Start with [Development Setup](./operations/development-setup.md)
-  for the toolchain and commands, then [Development Workflow](./operations/development-workflow.md)
-  for the change loop. [GitHub Delivery](./operations/github-delivery.md) covers
-  tracking issues, pull requests and review evidence. [Skill Validator Migration](./operations/skill-validator-migration.md)
-  records the structural gate cutover and where to find each former check.
+- **Make and deliver a change.** Use [Development Setup](./operations/development-setup.md)
+  for commands and [Development Workflow](./operations/development-workflow.md)
+  for approval, verification, and review.
+  [GitHub Delivery](./operations/github-delivery.md) covers tracking issues,
+  pull requests, and review evidence.
 - **Start or troubleshoot an agent session.** [Agent Sessions](./operations/agent-sessions.md)
-  covers provisioning, startup and telemetry. For a skipped edit repair or
-  blocking Stop check, use [quality hooks](./operations/quality-hooks.md).
+  covers provisioning, startup, and telemetry. For a skipped edit repair or
+  blocking Stop check, use [Quality Hooks](./operations/quality-hooks.md).
   [Agent Skills](./operations/agent-skills.md) covers installation, discovery,
-  loading failures and adopted exceptions.
-- **Choose a host operation or recover interrupted work.** Use
-  [Development Loop Responsibilities](./operations/loop-migration.md) for the
-  decision owner and recovery route, [Amp Execution](./operations/amp-execution.md)
-  for Amp, or [Claude Code Execution](./operations/claude-code-execution.md)
-  for Claude Code and Codex.
+  loading failures, and adopted exceptions.
+- **Choose a host operation or recover interrupted work.** See
+  [development responsibilities](./operations/loop-migration.md) for the
+  decision owner and recovery route,
+  [Amp Execution](./operations/amp-execution.md) for Amp, and
+  [Claude Code Execution](./operations/claude-code-execution.md) for Claude
+  Code and Codex.
 - **Run a review or update CI.** [Code Review](./operations/code-review.md)
-  covers provider setup, review threads and report requirements. For the Claude
-  reviewer, [Claude CI Reviewer Controls](./operations/review-automation.md)
-  covers App access, offline tests and how to verify review posts.
-  [CI Actions](./operations/ci-actions.md) covers the workflow lockfile: the
-  accepted action references, locking, reading a lockfile diff, verifying an
-  update and the weekly Actions Relock route that reports moved references.
+  covers provider setup, review threads, and report requirements.
+  [Claude CI Reviewer Controls](./operations/review-automation.md) covers the
+  review workflow and its safeguards.
+  [CI Actions](./operations/ci-actions.md) covers the workflow lockfile,
+  action reference selection and updates, and the weekly Actions Relock.
 
 For installation and the skill catalog, see the [repository README](../README.md).
+For past evaluation procedures and study evidence, see the
+[archived evaluation index](https://github.com/axross/skills/blob/42795d63d857ea17367a5b28495066107f1db9eb/docs/evaluation/index.md).

@@ -1,144 +1,112 @@
 ---
 type: Convention
 title: Skill Portability
-description: Constraints on distributable skill content, host configuration and dependency changes.
+description: Constraints on distributable skill content, host configuration, and dependency changes.
 ---
 
 # Skill Portability
 
-Every skill in this repository is a distributable skill: it installs into
-other projects, and [agent-skill-authoring](../../skills/agent-skill-authoring/SKILL.md)
-and [agent-skill-management](../../skills/agent-skill-management/SKILL.md) own
-what that means in general — a distributable skill names no file, command, or
-layout belonging to the repository it was written in, and carries no
-`count:` marker (see [Marked Counts](./marked-counts.md)). What follows is
-this repository's own answer: which of its configuration surfaces a skill's
-portability actually depends on, and which host reads less of a skill than
-the other.
+Every skill here is distributable. A consumer should be able to install a
+skill on its own and use it without this repository's files, layout, or
+project commands. Use `agent-skill-authoring`'s **Scoping and MECE**,
+**Cross-Referencing and Discovery**, and **Portable Source Exception** for
+the bounds of a portable rule, and `agent-skill-management`'s **Is the
+Material a Skill?** and **Choosing a Tier** when placing guidance.
 
 ## What a Skill Deliberately Does Not Carry
 
-A distributable skill is not only barred from naming this repository's files —
-it is also barred from assigning a priority order to instructions in a host it
-cannot inspect. The active host's actual instruction hierarchy determines that
-order. Host entry guidance MUST explain how to apply that hierarchy, not claim
-authority to define or override it. A project's description of an instruction
-as generic framing does not lower its priority; its actual source and priority
-determine how a conflict is resolved.
+The active host determines instruction precedence and available tools.
+A distributable skill MUST leave that ordering to the host. Project entry
+guidance explains how to apply the actual hierarchy. Calling a higher-level
+instruction generic framing leaves its priority where the host placed it.
 
-A project that adopts Loop Engineering receives the gates — a human-approved plan before edits,
-required verification, mandatory post-push review, a ready state only after
-convergence — within that hierarchy and the tool's usage conditions. Compatible
-gates remain applicable. A gate that cannot be satisfied without violating a
-higher-priority instruction or tool condition MUST be reported as unmet, not
-waived or resolved by declaring project policy superior. Placing a declaration
-in an entry file changes neither its authority nor the active host's rules.
+The project's gates apply within that hierarchy and the tool's usage
+conditions. Here they include human approval before edits, required
+verification, independent reviews, and the evidence required to mark a pull
+request Ready. Report any gate a higher-priority instruction or tool
+condition makes impossible as unmet. [Development Workflow](../operations/development-workflow.md)
+owns these gates and how injected instructions affect them. Such an
+instruction can constrain how a task runs. Its presence leaves applicable
+gates and stopping limits in force. `goal-driven-development`'s **Who may
+act?** and **Which results can you wait for?** cover the portable judgment.
 
 A skill may still state exactly two things about an injected instruction,
 without naming a host tool or ranking instruction sources: that it constrains
 mechanics and never skips or relaxes one of the skill's gates, and that it does
-not extend the skill's own stop conditions. [Injected Instructions and
-Gates](../../skills/loop-engineering/references/phase-progression.md#injected-instructions-and-gates)
-is the instance in this library and owns the conditions of each.
+not extend the skill's own stop conditions. They are allowed because a skill
+installed alone may have no project guidance beside it to keep an injected
+instruction from being read as waiving its gates or moving its stops.
 
-Non-code deliverable review belongs to conduct's output-quality practice, including read-only requests. It does not by itself enroll those requests in the change loop; eligible reviewer mechanisms still follow host guidance.
+For independent review of non-code deliverables, use `technical-grilling`'s
+**Reviewing Deliverables**. That review can apply to read-only work. Use
+`adaptive-communication` for asking and reporting. Host guidance decides
+which tools an agent may use for questions, waiting, and delegation.
 
-The skill states its own constraints; host entry or operations guidance explains
-their application using the actual host instructions. This keeps host-specific
-comparisons out of an installable skill without making the entry file an
-authority over the runtime. A per-host instrument — a question tool, a wait
-mechanism, a delegation actor — follows the same split, which is why
 [Claude Code Execution](../operations/claude-code-execution.md) and
-[Amp Execution](../operations/amp-execution.md) exist beside the skills rather
-than inside them.
-
-This repository's [`CLAUDE.md`](../../CLAUDE.md) imports the
-[project entry](../../AGENTS.md) and holds the Claude Code host mechanics, and
-the shared [session-start reminder](../../.claude/hooks/session-start.sh) routes
-to that entry too. The entry identifies the applicable Loop
-guidance. Loop defines which effects need an operation grant and how to verify it.
-[Agent Sessions](../operations/agent-sessions.md#the-session-start-hook)
-describes when the host can deliver the reminder and how to recover.
+[Amp Execution](../operations/amp-execution.md) describe host-specific
+mechanics. This repository's [Claude Code instructions](../../CLAUDE.md)
+import the [working agreement](../../AGENTS.md). The shared
+[session-start reminder](../../.claude/hooks/session-start.sh) points to
+that agreement. [Agent Sessions](../operations/agent-sessions.md#the-session-start-hook)
+describes how startup reaches it. [GitHub Delivery](../operations/github-delivery.md)
+owns the repository's operation-grant records and evidence.
 
 ## The Description Byte Cap and Codex's Truncation
 
-Every skill here carries Claude Code's `user-invocable` extension, but none
-carries `when_to_use`: a trigger placed only in that extension would be
-invisible to other hosts. The shared discovery trigger lives in `description`.
+Each skill carries Claude Code's `user-invocable` field. All hosts that
+discover skills by description get their selection cue from
+`description`. A host-specific `when_to_use` field would hide that cue
+from hosts that ignore it.
 
-Codex reads a skill's `name` and `description` and nothing else. Codex refuses to
-load a skill whose `description`
-exceeds 1,024 bytes, and
-[AS001](../../skills/agent-skill-authoring/references/markdownlint-execution.md#interpret-as001-and-as010)
-enforces that cap on the decoded YAML string. Codex also truncates per-skill descriptions to fit its whole listing
-into a context budget, so the front of a `description` is the part that
-reliably arrives — every skill here front-loads its trigger for that reason.
+Keep the decoded UTF-8 description within this library's 1,024-byte cap and
+put the trigger first. Codex uses the name and description for discovery and
+may shorten the catalog it supplies to the model when its description budget
+is limited. A cue buried at the end can disappear. See
+`agent-skill-authoring`'s **Frontmatter and Naming**, **Description Writing**,
+and **Interpret AS001 and AS010**. AS001 is part of the distributed
+Markdownlint checker. [Development Setup](../operations/development-setup.md)
+identifies the checks this repository runs.
 
-Codex's default sandbox additionally runs commands with network disabled. Of
-the scripts bundled across this repository's skills, that limitation affects
-only `link-freshness/check.mjs`, and its `--dry-run` mode needs no network.
+The link freshness utility needs network access for a live run. Its
+`--dry-run` mode inventories the URLs without fetching them when the host
+restricts network access. Use `agent-skill-authoring`'s **Auditing and
+Validation** for the tool.
 
 ## Configuration Surfaces That Fail Globally
 
-A small mismatch in one of these breaks skill discovery outright for every
-skill at once, not just one rendered page — refresh the owning host's current
-docs before editing one, per Fast-Moving Dependencies below:
+A shared configuration edit can change what a host loads or what the
+formatter checks. Refresh the owning tool's official documentation before
+changing these surfaces:
 
-- Any `SKILL.md` frontmatter — a malformed block, or a field Claude Code or
-  Codex parses differently than expected, stops that skill from loading.
-- `.claude/settings*.json` and the hooks under `.claude/hooks/` — these
-  configure how every Claude Code session in this repository starts, not one
-  skill's behavior.
-- `markdownlint-rules.json`, `.markdownlint-cli2.jsonc`, `.prettierrc.json`, and `.prettierignore` — a
-  change here changes what every Markdown file in the repository is checked
-  and formatted against, skills included.
+- `SKILL.md` frontmatter controls discovery for that skill. A malformed
+  field can prevent loading or change how one host handles invocation.
+- `.claude/settings*.json`, `.codex/hooks.json`, and the hooks under
+  `.claude/hooks/` set session behavior or checks for many contributors at
+  once.
+- `.prettierrc.json` and `.prettierignore` change formatting or formatter
+  coverage across the repository, including skill files.
 
 ## Adding a Dependency
 
-A dependency added here is a supply-chain decision before it is a technical
-one — which is why [AGENTS.md](../../AGENTS.md) singles this surface out for a
-human reviewer in addition to the post-push review. Most bundled validators
-use only Node's standard library. The protected Markdownlint package has pinned
-runtime dependencies. Its [consumer setup guide](../../skills/agent-skill-authoring/references/markdownlint-setup.md)
-lists supported versions and documents local installation. Its private
-package ships with the owning skill, not `node_modules` or author-checkout
-imports. Network access is needed only for dependency acquisition; subsequent
-validation runs offline. The repository lockfile records the qualified graph.
-Anything joining that graph is weighed on what it drags in rather than on how
-well known it is.
+Treat a dependency change as a supply-chain decision.
+[Development Workflow](../operations/development-workflow.md) recommends
+human review in addition to post-push review for these changes. Inspect the
+resolved graph and any lifecycle hooks, exercise a clean consumer installation
+with scripts disabled when qualifying a shipped dependency, and record the
+dependency delta and the reviewer's decision in the pull request.
 
-Review the complete runtime graph on each upgrade. CLI2 and markdownlint
-bring in micromark and configuration loaders. A replacement must preserve
-the runner's warning and offline-execution contracts. Inspect the resolved
-packages for lifecycle hooks and exercise a clean consumer installation
-with scripts disabled. Record the dependency delta and the reviewer's decision
-in the pull request. The lockfile identifies the exact versions in use.
-
-The evaluation instrument's runtime dependency is another worked example.
-`@cfworker/json-schema`, pinned at 4.1.1, validates a scenario against
-`tools/evaluation/scenario.schema.json`: no transitive dependencies, native
-ESM, draft 2020-12 including the two keywords that schema actually leans on.
-`ajv` — the ecosystem's standard, and the better-known answer — was rejected
-because it brings four transitive packages and is CommonJS, both paid
-permanently to buy compilation speed that matters to a service validating on
-every request and not to a validator run once per process over fewer than
-thirty documents. Writing an evaluator by hand was rejected too: it would
-have meant maintaining a partial implementation of a published specification,
-when the point of writing standard JSON Schema is that a tool outside this
-repository reads the same file the same way. What that trades away is reach —
-a defect in the smaller package is likelier to be found here first than
-already fixed upstream — bounded by a validator that runs offline, over files
-this repository authors, gating no deployment, and swappable at one import
-and one `validate` call because the schema itself is standard.
+Most bundled validators use Node's standard library. The protected
+Markdownlint runner ships as a private package with
+`agent-skill-authoring`. Install it outside this repository, as
+[Development Setup](../operations/development-setup.md#tools-shipped-with-skills)
+describes. The loaded Markdownlint and CLI2 graph includes parsing and
+configuration packages. On an upgrade, check whether the runner still works
+offline after installation and keeps its warning and exit behavior.
 
 ## Fast-Moving Dependencies
 
-Some dependencies move fast enough that memory of their configuration surface
-is unreliable. Consult the current official docs before changing behavior
-these govern, rather than recalling a prior version's rules:
-
-| Dependency                   | Refresh docs before changing                                                                             |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Claude Code                  | Skill format and frontmatter, hook and settings configuration, slash-command behavior, MCP configuration |
-| markdownlint-cli2 / Prettier | Lint and format configuration, suppression syntax, rule names                                            |
-| Vitest                       | Suite configuration, runner and matcher APIs, CLI flags                                                  |
+| Dependency                        | Refresh the official documentation before changing                               |
+| --------------------------------- | -------------------------------------------------------------------------------- |
+| Claude Code or Codex              | Skill discovery, metadata and invocation, settings, hooks, or tool configuration |
+| Prettier                          | Formatter configuration, exclusions, or command behavior                         |
+| Distributed Markdownlint and CLI2 | Consumer setup, runner configuration, supported rules, or suppression syntax     |

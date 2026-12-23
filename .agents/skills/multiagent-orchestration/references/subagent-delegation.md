@@ -1,34 +1,34 @@
 # Selecting and Qualifying Actors
 
-When a change-loop capability is installed, apply the matrix at its checkpoints. For a standalone task outside the installed loop, the host selects actors and routes reads; the matrix and its defaults apply only at loop checkpoints. When no change-loop capability is installed, use the matrix for the actual task, including standalone investigations, writing and reviews. In all cases the active host supplies the invocation mechanisms and tool-use conditions.
+With an installed change loop, apply the matrix and defaults only at its checkpoints. The host selects actors and routes standalone reads and work outside that loop. Without a loop use the matrix for actual tasks, including standalone investigations, writing and reviews. The active host always supplies invocation mechanisms and tool conditions.
 
 ## Checkpoint Qualification
 
-Qualify one proposed assignment at its checkpoint, or for the standalone task when the matrix applies there. A configured role or visible tool alone establishes neither permitted purpose nor access to current material.
+Qualify one assignment at its checkpoint or standalone task where the matrix applies. A role or visible tool proves neither permission for that purpose nor access to current material.
 
 For a wide search with no permission requirement, use an eligible reader without asking first. If a rule requires an explicit request, “Use readers for this investigation” can cover several searches. An applicable ban in global, project or runtime instructions rules out the reader.
 
 **Guidelines:**
 
-- MUST identify the checkpoint or standalone task, assignment purpose, proposed invocation route, applicable eligibility conditions, role and material access, and required authorization before relying on that route.
-- MUST start an available, eligible subagent the task calls for without asking unless an applicable rule requires a user decision. Silence about subagents alone does not require a question. Reuse any request that satisfies the rule for this assignment. If the user still needs to decide, ask about starting the subagent and hold only that assignment until answered.
-- MUST skip a prohibited, refused or unavailable assignment. Use a permitted fallback or report the unmet requirement without asking for an override or inventing work to appear eligible.
-- MUST record the determination and its grounds for that assignment, including which condition failed when no route qualifies. Distinguish missing capability, prohibited purpose, missing material, missing authorization, failed execution, and unknown outcome through [the handoff result contract](./implementation-package.md).
-- MUST record whether each selected review ran and which actual current artifact, required materials, and policy it covered; qualify completion under [the review-result contract](./implementation-package.md#review-result), not from a role name or zero findings alone.
-- MUST requalify after a relevant purpose, material, policy, or capability change, preserving earlier results and the applicable retry and review budgets. Requalification does not renew authorization or make stale coverage current.
+- Before relying on a route identify the checkpoint or standalone task, purpose, proposed invocation route, eligibility conditions, role and material access and required authorization.
+- Start an available eligible subagent the task calls for without asking unless a rule requires a user decision. Silence creates no gate. Reuse any request satisfying that rule here. If a choice remains, ask about starting the subagent and hold only that assignment until answered.
+- Skip prohibited, refused or unavailable assignments. Use a permitted fallback or report the unmet requirement. Never ask for an override or invent work to appear eligible.
+- Record each determination and grounds, including the failed condition if no route qualifies. Distinguish missing capability, prohibited purpose, missing material, missing authorization, failed execution and unknown outcome under the [handoff result contract](./implementation-package.md).
+- Record whether each selected review ran, the actual current artifact, required material and policy covered. Apply the [review-result contract](./implementation-package.md#review-result) because even zero findings from a named reviewer can hide gaps.
+- Requalify on relevant purpose, material, policy or capability changes. Preserve earlier results and applicable retry and review budgets. Requalification cannot renew authority or refresh stale coverage.
 
 ## Conditional Host Defaults
 
-Use applicable host guidance for the current operation, without requiring a private setting, plugin, named actor, or adapter. Without such guidance, the bounded default is eligible subagent implementation, with driver execution only when delegation is unavailable or disallowed, or when the brief would be longer than the diff, as the [delegation matrix](#delegation-matrix) states. A review still requires an eligible fresh non-author context; driver execution is not that context.
+Hosts differ in what they expose. Use applicable guidance for this operation without requiring private settings, plugins, named actors or adapters. Absent guidance default to eligible subagent implementation. The driver implements only if delegation is unavailable or disallowed or the brief exceeds the diff, per the [delegation matrix](#delegation-matrix). Review still needs a fresh eligible non-author context separate from driver execution.
 
 **Guidelines:**
 
-- MUST follow applicable host guidance within actual tool conditions; when that guidance is absent, use the bounded defaults above and current permitted tool contracts, reporting any required capability that cannot be established.
-- MUST NOT require a universal actor ranking, role name, model, tool, separate checkout, live conversation, or resumable child, or use another invocation mechanism to evade a prohibited purpose.
+- Follow host guidance within actual tool conditions. Without guidance use these defaults and current permitted tool contracts, reporting any required capability you cannot establish.
+- Require no universal actor ranking, role name, model, tool, separate checkout, live conversation or resumable child. Never switch mechanisms to evade a prohibited purpose.
 
 ## Delegation Matrix
 
-This matrix applies only where [Checkpoint Qualification](#checkpoint-qualification) already qualifies delegation for the assignment, and grants no authorization: it neither permits a tool, a publication or an operation grant nor qualifies a route. Use only the rows that the task calls for. Approval and publication apply when the governing task requires them.
+Apply only needed rows after [qualification](#checkpoint-qualification). The matrix qualifies no route and grants no tool use, publication or other authority. Approval and publication depend on the governing task.
 
 | Actor    | Work it holds                                                                                                                                                                                                                                            | Work it does not hold                                                                                                                                         |
 | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -39,12 +39,12 @@ This matrix applies only where [Checkpoint Qualification](#checkpoint-qualificat
 
 **Guidelines:**
 
-- MUST assign work to the actor the table names, subject to the exceptions it states and to a post-push reviewer posting its own review.
-- MUST bound a brief or handback by its shape, never by a numeric token cap: a reader hands back its conclusion and locators, and a writer hands back the result record the [execution result contract](./implementation-package.md#execution-result) defines.
+- Assign as shown, honoring the exceptions and the post-push reviewer's own publication. This keeps large inputs out of planning and the author's reasoning out of review.
+- Bound briefs and returns by shape. Never impose numeric token caps because they can cut evidence. Readers return conclusions and locators. Writers return the [execution record](./implementation-package.md#execution-result).
 
 ## Compatibility Preflight
 
-An executor should fail before effects, not after them. Preflight checks the assignment's required reads, writes, commands, return path, and material fidelity against actual permitted capabilities.
+Check required reads, writes, commands, return path and material fidelity against actual permitted capabilities. A late failure can leave partial effects.
 
 When preflight concerns applicable skill material in a controlled internal actor,
 consult the project's actor-local skill-acquisition practices, where present,
@@ -54,5 +54,5 @@ judging-actor context rules here still apply.
 
 **Guidelines:**
 
-- MUST confirm access to every required material at its declared fidelity before execution; visual access means the image is actually rendered to the actor.
-- MUST return a non-complete result before editing when source, revision, uncommitted diff, required material, permission, or return path does not match the assignment.
+- Before execution confirm access to every required item at declared fidelity. Visual access requires rendering the image to the actor.
+- Return a non-complete result before editing for any source, revision, uncommitted diff, required material, permission or return-path mismatch.

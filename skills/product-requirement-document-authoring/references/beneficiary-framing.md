@@ -8,7 +8,7 @@ If a spec requires a named component, renaming it can appear to break the requir
 
 ## The Acceptance-Criterion Exception
 
-Not every path or identifier is an implementation detail smuggled into the spec. Where a rule must live in a particular file — a lint config, a CI workflow, a fixed public entry point — or an exported name is itself part of the contract a caller depends on, that path or identifier **is** the observable outcome, not a stand-in for it. Naming it is correct in that case, because omitting it would understate the requirement rather than raise its abstraction level. What stays out of the exception is a path or identifier named only because that happens to be where today's implementation puts the beneficiary-observable outcome — the outcome is the requirement, and the file it currently lives in is not.
+Ask what would break if the path or identifier changed while behavior elsewhere stayed the same. Lint tooling may read only a particular config, CI may discover a workflow in a fixed location, and callers may depend on a public entry point or exported name. In those cases the path or name belongs in the acceptance criterion. Leaving it out would let a broken integration pass. Exclude a location whose only significance is where the current implementation happens to live.
 
 **Examples:**
 
@@ -18,7 +18,7 @@ Not every path or identifier is an implementation detail smuggled into the spec.
 
 ## The System Design Illustrative-Snippet Exception
 
-A System design section is explicitly invited to show a cache-key shape, a function or hook signature, or a state-machine sketch when a diagram or snippet clarifies a mechanism prose cannot — see [system-design-framing.md](./system-design-framing.md). That invitation and the naming prohibition coexist because they answer different questions. The prohibition bars naming an implementation vehicle **as the requirement itself** — "add a `RelatedArticles` component" standing in for what a reader sees. An illustrative snippet names a shape **in service of** describing a mechanism the section has already earned the right to describe, without pre-writing the implementation the coding phase will produce.
+A diagram or snippet in [System design](./system-design-framing.md) can show a cache-key shape, a function or hook signature, or a state-machine sketch when prose alone obscures the mechanism. Show the part a reviewer needs to understand and leave the implementation open. “Add a `RelatedArticles` component” still fails because the component name says nothing about what the reader sees.
 
 **Examples:**
 
@@ -30,4 +30,4 @@ A snippet that drifts from a shape into a real, buildable module or file name ha
 
 ## Raising Abstraction Without Losing Concreteness
 
-An observable outcome is a **stronger** requirement than an implementation step, not a vaguer one: "the reader sees up to three related articles" is checkable against the running product in a way "add a `RelatedArticles` component" is not, since the latter is satisfied by any component under that name regardless of what it does. Writing at the beneficiary's altitude is a demand for more concrete, checkable outcomes, never license to soften a requirement into an adjective — pair it with the checkable-language rule in [problem-and-scope.md › Concrete, Checkable Language](./problem-and-scope.md#concrete-checkable-language) rather than trading one for the other.
+“Add a `RelatedArticles` component” passes even if it shows nothing useful. “The reader sees up to three related articles” gives the reviewer a limit to check in the running product. Demand at least that precision when removing a mechanism. Replacing it with an adjective loses the test. Apply [Concrete, Checkable Language](./problem-and-scope.md#concrete-checkable-language) alongside beneficiary framing.

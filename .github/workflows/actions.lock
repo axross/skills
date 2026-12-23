@@ -11,23 +11,10 @@ workflows:
         - 'actions/download-artifact@v4'
         - 'actions/upload-artifact@v4'
         - 'github/gh-actions-lock@verify/v0.5.1'
-    '.github/workflows/branch-governance-audit.yaml':
-        - 'actions/github-script@v7'
     '.github/workflows/claude-review.yaml':
         - 'actions/checkout@v4'
         - 'anthropics/claude-code-action@v1'
-    '.github/workflows/evaluation-dispatch.yaml':
-        - 'actions/checkout@v4'
-        - 'actions/download-artifact@v4'
-        - 'actions/setup-node@v4'
-        - 'actions/upload-artifact@v4'
-    '.github/workflows/link-freshness.yaml':
-        - 'actions/checkout@v4'
-        - 'actions/setup-node@v4'
     '.github/workflows/merge-checks.yaml':
-        - 'actions/checkout@v4'
-        - 'actions/setup-node@v4'
-    '.github/workflows/review-workflow-check.yaml':
         - 'actions/checkout@v4'
         - 'actions/setup-node@v4'
 dependencies:
@@ -41,11 +28,6 @@ dependencies:
         commit: 'sha1-d3f86a106a0bac45b974a628896c90dbdf5c8093'
         owner_id: 44036562
         repo_id: 192626254
-    'actions/github-script@v7':
-        ref: 'v7'
-        commit: 'sha1-f28e40c7f34bde8b3046d885e986cb6290c5673b'
-        owner_id: 44036562
-        repo_id: 205262760
     'actions/setup-node@v4':
         ref: 'v4'
         commit: 'sha1-49933ea5288caeca8642d1e84afbd3f7d6820020'

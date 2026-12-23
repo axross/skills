@@ -1,4 +1,4 @@
-# Node toolchain (Prettier + markdownlint) installed via `npm install`.
+# Node toolchain (Prettier) installed via `npm install`.
 node_modules/
 
 # Local agent harness state materialized by .claude/hooks/session-start.sh.

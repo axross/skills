@@ -4,7 +4,7 @@ Apply this reference when drafting or reviewing the **UI design** section of a s
 
 ## When to Include a UI Design Section
 
-Not every change earns a UI design section, and forcing one onto a non-view-affected change is its own form of waste. Google's design-doc guidance ties documentation weight to a change's actual complexity and risk rather than applying it uniformly, and Basecamp's "Don't Do Dead Documents" argues a document only earns its keep when it will actually shape a decision. When a section is warranted, keep it at breadboard fidelity — Shape Up's "fat marker sketch" technique is deliberately coarse because too much early detail forecloses design and engineering judgment that belongs later.
+Include UI design for additions, removals or material changes to a visible surface. A section that shapes no decision wastes attention, as Basecamp argues in “Don't Do Dead Documents”. Match detail to risk and complexity as in Google’s design docs. Shape Up’s deliberately coarse “fat marker sketch” leaves room for design and engineering judgment.
 
 **Guidelines:**
 
@@ -14,7 +14,7 @@ Not every change earns a UI design section, and forcing one onto a non-view-affe
 
 ## Design Record and Linked Design Artifacts
 
-When the change goes through a design-exploration step — wireframes, mockups, or a prototype reviewed before build — the UI design section is the natural home for the durable design record: it names the options that were considered, the option chosen, and links to the design artifacts (wireframe, hi-fi mockup, prototype) so the designs and the decision trail stay reachable from the spec after the exploration is over. A link to a living design source beats a prose paraphrase that drifts out of date, but keep an inline description or a checked-in image as a fallback for readers who cannot open the linked tool.
+After reviewing wireframes, mockups or a prototype before build, preserve the options, choice and artifacts together in UI design. A living link avoids a stale paraphrase. An inline description or checked-in image keeps the decision understandable to readers without tool access.
 
 **Guidelines:**
 
@@ -24,7 +24,7 @@ When the change goes through a design-exploration step — wireframes, mockups, 
 
 ## State Before Mechanics
 
-A UI design section describes hierarchy, layout intent, and content priority in spec terms — what's primary, what's secondary, what's optional — not specific components, class names, or markup. That separation is what keeps this section from duplicating your project's UI and component conventions: the spec states _what_ the surface must convey, the implementation owns _how_ it's built.
+Describe what the surface conveys. A reader can judge which content takes priority without knowing the components, classes or markup the project uses to convey it.
 
 **Guidelines:**
 
@@ -34,7 +34,7 @@ A UI design section describes hierarchy, layout intent, and content priority in 
 
 ## Interaction States
 
-Real interfaces spend most of their life outside the default state. Design systems converge on a shared minimum taxonomy — Shopify Polaris ties each state to a "signifier" that sets expectations before an action happens, and requires that whatever happens on hover also happens on focus; Material Design defines hover, focus, pressed, and disabled treatments, with disabled excluded from hover/focus response in that component model. NN/g's research grounds two of these in evidence: users tolerate waits far better with visible feedback, so any action that can plausibly exceed about a second needs a specified loading state, and a well-designed empty state explains the absence and offers a next action rather than rendering nothing. Error-state content needs to be visible, precise, and constructive without blaming the user.
+Users need to know what an action will do and whether it worked. Polaris pairs each state with a signifier and gives keyboard focus the same feedback as hover. Material Design treats hover, focus and pressed separately and excludes disabled controls from hover and focus responses in its model. NN/g finds people tolerate waits better with visible feedback. Specify loading whenever an action could take more than about a second. Explain an empty state and offer a next action. Make errors visible, precise, constructive and free of blame.
 
 Disabled activation and keyboard focusability are separate. Native disabled semantics can remove keyboard focus, while some composite widgets intentionally keep disabled items focusable ([WAI-ARIA keyboard-interface practice](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#focusabilityofdisabledcontrols)). Both block activation; any actual retained focus stays visible. For detailed interaction and visible-focus design, consult the applicable design capability when available; otherwise the spec-level outcomes below remain sufficient.
 
@@ -48,7 +48,7 @@ Disabled activation and keyboard focusability are separate. Native disabled sema
 
 ## Accessibility Intent
 
-Accessibility intent belongs in the spec as testable outcomes, not a compliance footnote or implementation instructions. GOV.UK's accessibility-acceptance-criteria practice exists because generic "must meet WCAG" language gets skipped, while criteria that extract the specific rule relevant to the change and link back to WCAG for context actually get used and tested against. WCAG's own success-criterion language is precise enough to cite directly — "keyboard focus indicator is visible" (SC 2.4.7) and "no loss of content or functionality without requiring two-dimensional scrolling" (SC 1.4.10) are both spec-ready sentences on their own.
+A generic “must meet WCAG” is easy to skip. GOV.UK links the relevant WCAG rule to a specific test. For example, check for a visible keyboard focus indicator (SC 2.4.7) or reflow without loss of content or functionality or a need for two-dimensional scrolling (SC 1.4.10).
 
 **Guidelines:**
 
@@ -58,7 +58,7 @@ Accessibility intent belongs in the spec as testable outcomes, not a compliance 
 
 ## Responsive Behavior Intent
 
-Responsive intent belongs in the spec as content/layout behavior at defined viewport ranges, not fixed device names or pixel breakpoints — breakpoints belong where content or layout breaks, not at arbitrary device widths. WCAG's reflow criterion gives a concrete, citable floor: no layout requires two-dimensional scrolling at narrow viewports or high zoom.
+Content can stop fitting at different widths on the same device. Define ranges by where the layout breaks and preserve WCAG reflow at narrow widths and high zoom.
 
 **Guidelines:**
 
@@ -67,7 +67,7 @@ Responsive intent belongs in the spec as content/layout behavior at defined view
 
 ## Copy and Microcopy Constraints
 
-A spec includes enough copy detail to size and review the surface, without becoming the final content-design pass. "Intent text" — realistic-length, purpose-accurate draft copy — communicates length and tone without the risk that a reviewer mistakes polished placeholder copy for the final string. Durable voice/tone rules belong in a standalone style guide the spec can point to, not be re-authored per spec.
+Use purpose-accurate draft copy to judge fit, tone and comprehension. Polished placeholders can be mistaken for approved strings. Keep durable voice and tone rules in a separate style guide the spec can reference.
 
 **Guidelines:**
 

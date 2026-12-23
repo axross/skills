@@ -1,14 +1,8 @@
 # Scenario Catalog (example)
 
-This is an example journey catalog for the scenario-coverage discipline. Copy it into
-the project's e2e directory (for example `e2e/scenarios.md`) and edit it to list the
-project's real journeys. It is the coverage **denominator**: one row per user or client
-journey, joined to tests by the stable dotted `Id`.
+Copy this Markdown file into the project's E2E directory (e.g. `e2e/scenarios.md`). Replace the rows with real journeys, one per user or client journey. Keep untested journeys with honest priorities to expose gaps.
 
-The project's coverage gate reads the table below. Parse the columns `Id`, `Title`,
-`Area`, and `Priority` (case-insensitive header, any order) and ignore the rest, so
-other columns can be added freely. Priority is `must` | `should` | `may`. Keep
-genuinely-untested journeys here with an honest priority so the report shows real gaps.
+This table supplies the denominator to your project's coverage gate. It has no executable or exit status. Parse Id, Title, Area and Priority case-insensitively by header in any order, ignoring extra columns. Join tests by stable dotted Id. This example marks manual journeys in the title. Priority remains `must`, `should` or `may`.
 
 | Id                       | Title                                     | Area     | Priority |
 | ------------------------ | ----------------------------------------- | -------- | -------- |

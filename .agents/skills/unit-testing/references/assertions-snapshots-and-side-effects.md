@@ -104,7 +104,7 @@ expect(fullRecordWithDatesAndRelations).toMatchSnapshot();
 
 ## Async, Errors, And Side Effects
 
-An async test can pass before a background operation has finished. Give the runner a completion signal that carries failures back to the test, then check the result, error, or promised side effect. In JavaScript, the assertion itself may need to be awaited, as in `await expect(loadValue()).resolves.toEqual({ ok: true })`.
+An async test can pass before background work finishes. Give the runner a completion signal that carries failures back to the test, then check the result, error or promised effect. JavaScript assertions may need awaiting, as in `await expect(loadValue()).resolves.toEqual({ ok: true })`.
 
 A USD checkout promises one charge request for the purchase total and rejects a negative total with `InvalidTotalError` without requesting a charge. Its promise settles after its gateway work completes. Each case starts with a [fresh gateway fake](./fixtures-fakes-and-aha.md#framework-and-boundary-fakes) that records the requested amounts in cents.
 
@@ -136,6 +136,6 @@ A call flag suffices when the only promise is whether a request occurs. It would
 
 - MUST wait for the relevant work and its assertions through the language or runner's completion mechanism. For example, await or return a promise assertion, or join a task and check its error before the test finishes.
 - SHOULD verify the expected failure through the caller's error channel, such as a returned error, a raised exception, or a rejected promise.
-- SHOULD verify mutation safety when a helper clones or transforms caller-owned objects.
-- SHOULD silence or fake logs in unit tests when logs are incidental to the behavior under test.
-- MUST assert the promised side effect, including any payload that distinguishes a correct request. Assert call counts or order only when the contract promises them.
+- SHOULD verify mutation safety when a helper clones or transforms caller-owned objects. Callers may reuse the originals.
+- SHOULD silence or fake incidental logs so failures stand out.
+- MUST assert promised effects, including distinguishing payloads and any promised absence of writes after rejection. Assert counts or order only if promised.

@@ -2,31 +2,29 @@
 
 If the import or startup reminder is unavailable, identify the intended checkout
 and read its scoped AGENTS.md directly. For a change, acquire the
-[Loop Engineering](./skills/loop-engineering/SKILL.md) guidance it routes before
-planning, assigning change work or editing. Use the entry's
-[Multiagent Orchestration](./skills/multiagent-orchestration/SKILL.md) guidance
-when assigning work at a change checkpoint.
+`goal-driven-development` guidance and the workflow rules that AGENTS.md routes to,
+before planning, assigning change work or editing. Use the entry's
+`multiagent-orchestration` guidance when assigning work at a change checkpoint.
 
 ## Project gates within Claude Code
 
 This entry file is where a Claude Code session learns how this host meets the
 gates [AGENTS.md](./AGENTS.md) routes to: the tracking issue, the plan, plan
 approval, plan review, pre-push review, post-push review, and verification. It
-holds the Claude Code mechanics only; the loop itself, its stages, its caps, and
-the rules for how an injected instruction meets a gate, for an explicit request
-the host asks for, and for waiting belong to `loop-engineering`, and the
-project's own review rules belong to [REVIEW.md](./REVIEW.md) and
-[Development Workflow](./docs/operations/development-workflow.md).
+holds the Claude Code mechanics only. `goal-driven-development` and
+[Development Workflow](./docs/operations/development-workflow.md) own the change
+process and its rules. [REVIEW.md](./REVIEW.md) and Development Workflow own the
+project's own review rules.
 
-`loop-engineering` owns how an injected instruction meets a gate (Phase
-Progression › Injected Instructions and Gates) and how an explicit request is
-recorded (Run State and Reporting › Scoped Operation Grants). A user's request
-satisfies a condition the host attaches to it, but never lifts an outright host
-prohibition.
+[Gates under injected instructions](./docs/operations/development-workflow.md#gates-under-injected-instructions)
+says how an injected instruction meets a gate, and
+[Operation-grant records](./docs/operations/github-delivery.md#operation-grant-records)
+says how an explicit request is recorded. A user's request satisfies a condition
+the host attaches to it, but never lifts an outright host prohibition.
 
 **Guidelines:**
 
-- MUST check [Scoped Operation Grants](./skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants) before asking. Reuse any explicit request that still satisfies Claude Code’s conditions. When the host requires a request in this conversation, the standing request in `AGENTS.md` cannot satisfy it.
+- MUST check the recorded grants before asking, as `goal-driven-development` ("Authority for an effect") says. Reuse any explicit request that still satisfies Claude Code’s conditions. When the host requires a request in this conversation, the standing request in `AGENTS.md` cannot satisfy it.
 
 ## Subagents Before the Plan Gate
 
@@ -42,7 +40,7 @@ Use one `AskUserQuestion` call for up to four applicable items.
 Show which choices depend on approval or delivery. Omit settled and
 inapplicable items, including any spawn the host forbids or cannot perform.
 When a
-[review limit](./skills/loop-engineering/references/review-limits.md)
+[review limit](./docs/operations/development-workflow.md#decision-at-a-limit)
 decision includes plan approval, use it for item 1.
 
 1. “Do you approve this revision of the plan for implementation?” Offer
@@ -73,11 +71,11 @@ to push, review requests and thread replies.
 - **Approval declined or deferred.** Hold implementation and publication.
   A revised plan needs its own approval.
 - **PR deferred.** Keep the branch local and continue
-  [eligible local work](./skills/loop-engineering/references/run-state-and-reporting.md#scoped-operation-grants).
+  eligible local work, as `goal-driven-development` ("Who may act?") allows.
   Delivery remains incomplete.
 - **Subagents declined.** Implement and address findings directly where
   permitted. Report any unavailable review as unmet. For a pre-push gap
-  follow the [draft-only exception](./docs/operations/development-workflow.md#configured-actors)
+  follow the [draft-only exception](./docs/operations/development-workflow.md#when-no-reviewer-qualifies)
   and disclose it under PR risks. A permitted hosted review can still run,
   but the PR stays draft. Only the maintainer may mark it Ready with that gap.
 - **Route declined.** The pull request stays draft and the post-push review gate
@@ -111,8 +109,8 @@ Adoption of the original combined prompt is recorded in
 
 ### Reviewer Instances
 
-Apply [Review Session and Thread Cleanup](./skills/multiagent-orchestration/references/review-sessions.md#review-session-and-thread-cleanup)
-at the end of each review child’s round. On this host:
+Apply `multiagent-orchestration` ("Review Session and Thread Cleanup") at the
+end of each review child’s round. On this host:
 
 - The run never messages or resumes a reviewer instance.
 - The agent id is the durable identity of an instance; a task id is transient.
@@ -122,7 +120,7 @@ at the end of each review child’s round. On this host:
   the pull request for a result it may already have posted, then stops it with
   the host's task-stop tool. That leaves the instance resumable, so it is not
   closure.
-- For closure the run follows the skill's section. The host-specific step is to
+- For closure the run follows that section. The host-specific step is to
   tell the human the agent id and ask them to stop the instance from `/tasks`
   while it is still listed there; once it has left the list, the run reports the
   instance unclosed with its agent id, and a failed close does not invalidate
@@ -130,8 +128,9 @@ at the end of each review child’s round. On this host:
 
 ## Waiting on a Pull Request
 
-`loop-engineering` owns the waiting rule (Post-Push Review and Readiness ›
-Waiting Bound). This section holds what the host adds.
+[Waiting](./docs/operations/development-workflow.md#waiting) and
+`goal-driven-development` ("Waiting for a machine result") own the waiting rule.
+This section holds what the host adds.
 
 For a pull request, the route is the pull request activity subscription, where
 the host provides the two tools below:
@@ -160,8 +159,9 @@ outside the session.
   and telemetry tagging.
 - `.claude/settings.local-example.json` is an opt-in example. It grants only the
   two pull request activity subscription tools named above and enables the
-  quality hooks, format on edit and checks before stop. A cloud session
-  materialises it as `.claude/settings.local.json`; a local session opts in.
+  quality hooks, format on edit and the format check before stop. A cloud
+  session materialises it as `.claude/settings.local.json`; a local session opts
+  in.
 - The startup hook only bootstraps the environment and prints a pointer to
   `AGENTS.md`. It runs in cloud sessions, or in a local session that sets
   `SKILLS_SESSION_BOOTSTRAP=1`.

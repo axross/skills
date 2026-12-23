@@ -4,7 +4,7 @@ Apply this reference when drafting or reviewing the **Functional requirements** 
 
 ## When to Include the Section
 
-Functional requirements exist to pin down user-observable behavior, so the section applies whenever the work changes or adds such behavior. It is also the **container** for the nested UI design and System design subsections, so it stays present whenever it must host one of them — even for behavior-preserving work whose intricate mechanics warrant a System design subsection. Only a change that alters no observable behavior _and_ warrants neither subsection — a refactor with a self-evident diff, a config move, a dependency bump — omits the section; padding it with restatements of unchanged behavior buries the spec's real content.
+Two questions decide inclusion. What changes for the user? Does a design decision need a home? Even behavior-preserving work can require System design for intricate mechanics. A self-evident refactor, config move or dependency bump with neither a behavior change nor a design need gains nothing from repeating what already works.
 
 **Guidelines:**
 
@@ -24,7 +24,7 @@ Functional requirements exist to pin down user-observable behavior, so the secti
 
 ## Guide-Level Before Reference-Level
 
-The Rust RFC template splits explanation into guide-level (how a user experiences the feature, as if teaching it) and reference-level (the precise, formal detail), in that order — because a reader who first understands the experienced behavior can then absorb precision without getting lost. A spec's Functional requirements section benefits from the same ordering: lead with the requirements a user would recognize, then the precise edge-case and boundary rules.
+Teach the experience before specifying its limits. The Rust RFC template puts guide-level explanation before formal reference detail because a reader who understands the normal case can see what a tie-break or boundary rule changes.
 
 **Guidelines:**
 
@@ -33,7 +33,7 @@ The Rust RFC template splits explanation into guide-level (how a user experience
 
 ## Coverage: Primary Flow and the States Around It
 
-A requirements list that covers only the happy path leaves the riskiest behavior unspecified — SVPG's spec rule is that the description must be accurate for the full user experience, including what happens when things are empty, fail, or sit at a boundary. The matching acceptance criteria (see [acceptance-criteria.md](./acceptance-criteria.md)) can only be as complete as the requirements they trace to.
+Walk the experience through absence, failure and boundary cases. SVPG calls for accuracy across the whole experience. A missing fallback also leaves a gap in the [acceptance criteria](./acceptance-criteria.md) that trace back here.
 
 **Guidelines:**
 

@@ -1,424 +1,203 @@
 # skills
 
-An opinionated library of agent skills.
-
-These are **agent skills** in the [agentskills.io](https://agentskills.io/home)
-format — self-contained capabilities you install into a coding agent so it
-plans, builds, reviews, and verifies work the way you want it done.
-The <!-- count:distributable-skills -->thirty-four<!-- /count --> here cover the
-whole arc: handling what the agent does not know, turning a request into a spec,
-driving that spec to a reviewed pull request, keeping the code maintainable and
-secure, testing it, designing and building its UI, standing up the application
-around it and the server state behind it, writing the documents that explain it
-and keeping them true, and authoring more skills. They install into any agent the
-[`skills` CLI](https://github.com/vercel-labs/skills) supports.
-
-The library is Markdown-first — the skills _are_ the deliverable — with a little
-JavaScript tooling to keep them formatted, linted, and link-checked.
+An opinionated library of 20 [Agent Skills](https://agentskills.io/home) for
+coding agents. Each skill gives the agent ways to make a class of decisions,
+with examples and tools where they help. This repository ships the same
+skill sources for Claude Code, Codex, Amp, and other supported agents.
 
 ## Getting started
 
-Install skills into your own project with the
-[vercel-labs/skills](https://github.com/vercel-labs/skills) CLI. Take them one at
-a time — each is self-contained, and several are opinionated enough to be worth
-choosing deliberately:
+Use the [skills CLI](https://github.com/vercel-labs/skills) from your project
+directory. This command installs `code-review` for Codex.
 
 ```bash
-npx skills add axross/skills --agent <your-agent> --skill code-review
+npx skills add axross/skills --agent codex --skill code-review
 ```
 
-Replace `<your-agent>` with your agent's identifier — `claude-code`, `codex`,
-and around seventy-five others; the CLI's
-[supported agents](https://github.com/vercel-labs/skills#supported-agents) list
-has them all, along with the directory each installs into. Note that a host
-reads only what its own format defines: Codex routes on `description` alone and
-caps it at 1,024 bytes. Every skill here therefore states its trigger in
-`description` and carries no `when_to_use`, so it routes the same on either
-host. Browse what is on offer in the [skill catalog](#skill-catalog)
-below, or ask the CLI:
+Use another ID, such as `claude-code` or `amp`, to target a different host.
+The CLI's [supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+reference lists the IDs and installation locations.
+
+Browse the [catalog](#skill-catalog) or ask the CLI to list the available skills
+before installing.
 
 ```bash
 npx skills add axross/skills --list
 ```
 
-To take the whole library, or to install into every agent you have set up, pass
-`'*'` in place of a name:
+Use `'*'` for both selectors to install the whole catalog for every agent.
 
 ```bash
 npx skills add axross/skills --agent '*' --skill '*'
 ```
 
-Add `--copy` if your environment does not support symlinks — the skills then
-land as real directories instead of links.
+Add `--copy` to install files in place of symlinks. See the CLI's
+[command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
+for other installation options.
 
-**Wiring them in.** An installed skill is discovered on its own: agents read its
-`description` and load it when a task matches, so nothing else is
-required. But discovery makes a skill _available_, not _binding_ — if you want
-one to govern how work happens rather than merely inform it, say so in your own
-agent instructions. This repository is a worked example:
-[`AGENTS.md`](./AGENTS.md) requires `loop-engineering` for changes and
-`multiagent-orchestration` to assign work at the change’s checkpoints.
-You can install either skill on its own. How an injected instruction
-meets those gates is stated in
-[Injected Instructions and Gates](./skills/loop-engineering/references/phase-progression.md#injected-instructions-and-gates).
+Hosts use the available skill descriptions to choose which bodies to load.
+If a skill must govern a task, name when to use it in your agent instructions.
+For example, this repository's [working agreement](./AGENTS.md) routes changes
+through `goal-driven-development` and assigns checkpoint work through
+`multiagent-orchestration`. [Development Workflow](./docs/operations/development-workflow.md)
+owns the repository's approval, verification, and review gates.
 
 ## Skill catalog
 
-Every skill in the library, grouped by what you would reach for it to do. They
-all install the same way, and every one of them has its source under
-[`skills/`](./skills) — see
-[`docs/conventions/directory-structure.md`](./docs/conventions/directory-structure.md)
-and [`docs/operations/agent-skills.md`](./docs/operations/agent-skills.md) if
-you contribute here.
+Start with the decision you need to make. Each entry opens the source of
+an installable skill.
 
-Each skill gets its own section rather than a row in a per-category table;
-[Decision Placement](./docs/conventions/decision-placement.md#which-document-receives-it)
-records the trade-off.
+### Investigating and communicating
 
-### Working with you
+Use these skills when you need evidence, a human decision, or a clear handoff.
 
-`professional-behavior` applies to human-facing work, including read-only
-questions. Delegated work follows the conduct guidance its assignment requires.
-`effective-data-querying` applies to how the agent reads what it is given, so a
-large file or a long command output costs only the part the task needs.
+#### [`technical-grilling`](./skills/technical-grilling/SKILL.md)
 
-#### `professional-behavior`
+Investigate uncertain claims, distinguish facts from decisions, and design
+questions that surface the human's constraints. Get independent scrutiny
+before relying on a plan or other substantive deliverable.
 
-Keeps it honest about what it actually knows — looking things up instead of
-guessing, checking current sources instead of trusting memory, asking you
-instead of deciding for you, and reporting back so you can tell which is
-which. Adds bounded author-independent review before investigation, plan, or
-design deliverables are handed back or relied on, including read-only work.
-See [`SKILL.md`](./skills/professional-behavior/SKILL.md).
+#### [`adaptive-communication`](./skills/adaptive-communication/SKILL.md)
 
-#### `effective-data-querying`
+Deliver decision questions and reports in a form the reader can use. Recover
+unanswered questions, confirm decisions, and explain results at the right level
+of detail.
 
-Reads only what a task needs from a file or a command's output. It asks `jq`,
-`yq`, `treemd` or `rg` for the answer — one value, one file name, one section —
-instead of printing everything, and falls back to `git grep`, `grep` and a
-line-ranged read when those tools do not run. See
-[`SKILL.md`](./skills/effective-data-querying/SKILL.md).
+#### [`effective-data-querying`](./skills/effective-data-querying/SKILL.md)
+
+Extract the value, section, count, or evidence a task needs from files and
+command output. Choose a bounded query and recognize when a fallback or fuller
+read is necessary.
 
 ### Delivering a change
 
-These skills span one change's whole path from a vague request to a merged
-pull request — writing the spec, running the plan-build-review loop
-that carries it there, and the commit and GitHub conventions the result has
-to meet.
-
-#### `loop-engineering`
-
-Runs a whole change for you — plan, build, verify, fix — pausing for your
-sign-off before it writes any code. Three defined reviews keep it honest: plan
-review of every deliverable before approval, pre-push review of the verified
-implementation before the first push, and post-push review of the opened pull
-request. Applicable instructions or skills select each review route; otherwise
-the post-push review fallback uses a fresh reviewer context through the host's
-supported tools. Waits for CI and review use a subscription route where one
-exists, not self-scheduled timers. Includes Codex, Claude Code and Amp
-examples and review-session cleanup. See
-[`SKILL.md`](./skills/loop-engineering/SKILL.md).
-
-`loop-engineering` drives long, many-turn runs, so set
-`CLAUDE_CODE_AUTO_COMPACT_WINDOW=500000` and
-`CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=false` wherever you run it — not
-configuration the skill requires, but a way to cut what a long run spends on
-carrying context and on per-turn work around the session. [Agent
-Sessions](./docs/operations/agent-sessions.md#recommended-environment-variables)
-gives the reasoning and where to set them.
+Choose the skill for the work in front of you, from defining success and
+assigning work to implementing and recording a change.
 
-#### `multiagent-orchestration`
+#### [`goal-driven-development`](./skills/goal-driven-development/SKILL.md)
 
-Choose a reader for a wide investigation, a writer for implementation, or a
-fresh reviewer for a selected review. Check what the actor may do, which
-materials it can inspect, and what work came back. On its own, the skill
-applies its delegation matrix to standalone tasks. With a change loop
-installed, it applies the matrix at change checkpoints. The host selects
-the route for work outside the loop. See
-[`SKILL.md`](./skills/multiagent-orchestration/SKILL.md).
+Define success, identify the evidence that justifies advancing, and recover
+interrupted work. Use the project's workflow for its concrete gates and
+handoffs. If a long Claude Code session needs tuning, see
+[Agent Sessions](./docs/operations/agent-sessions.md#recommended-environment-variables).
 
-#### `product-requirement-document-authoring`
+#### [`multiagent-orchestration`](./skills/multiagent-orchestration/SKILL.md)
 
-Turns a vague ask into a spec someone can build from and check against, with
-acceptance criteria that are actually verifiable. See
-[`SKILL.md`](./skills/product-requirement-document-authoring/SKILL.md).
+Choose an eligible investigator, implementer, or independent reviewer. Give
+each actor the right material and authority, then verify its handoff.
 
-#### `software-development`
+#### [`product-requirement-document-authoring`](./skills/product-requirement-document-authoring/SKILL.md)
 
-The baseline every project-touching task runs on: keep the change scoped,
-format and lint it, hold a comment to what the code cannot say for itself,
-find out how the project is really run, and describe the result so a
-reviewer can follow it. See
-[`SKILL.md`](./skills/software-development/SKILL.md).
+Turn a need into a scoped plan or specification with observable acceptance
+criteria and a verification strategy.
 
-#### `conventional-commits`
+#### [`software-development`](./skills/software-development/SKILL.md)
 
-One header contract for commit messages and pull request titles, with a
-validator that catches a malformed header before it reaches your history.
-See [`SKILL.md`](./skills/conventional-commits/SKILL.md).
+Follow the project's documented commands, keep a change focused, and verify
+preserved behavior and the output readers or callers actually get.
 
-#### `github-operation`
+#### [`github-operation`](./skills/github-operation/SKILL.md)
 
-Keeps an agent's GitHub writes safe when it shares your login — a default
-channel with a bounded fallback, comments marked as its own, and history it
-never rewrites. See [`SKILL.md`](./skills/github-operation/SKILL.md).
+Choose a permitted GitHub channel, verify the target and stored result, and
+recover an incomplete or uncertain issue, pull-request, or review operation.
 
-### Writing a document
+### Reviewing and testing
 
-Three skills divide the same territory by tense and by grain, so none of them
-overlaps the others. `product-requirement-document-authoring` owns the **diff** —
-a spec's sections and the phrasing of a requirement about to be built.
-`living-project-documentation` owns the **steady state** — the documents that say
-what the project is and how it works now, and the mechanism that corrects them
-when a change makes them wrong. `technical-document-authoring` owns the
-**sentences** inside whatever you are writing.
+To choose a test, start with the behavior you need to observe. To review a
+change, start with the evidence that supports its claims.
 
-#### `living-project-documentation`
+#### [`code-review`](./skills/code-review/SKILL.md)
 
-Organizes engineering documentation as an Open Knowledge Format (OKF) v0.3
-bundle. The [Scheduler placement convention](./skills/living-project-documentation/assets/docs-example/contributing/documentation.md#choose-a-subject)
-shows how a contributor chooses the subject that owns a claim. Follow reader
-questions from their entry points to check that a move preserves the answer,
-its limits and supported bookmarks. See [`SKILL.md`](./skills/living-project-documentation/SKILL.md).
+Review the actual change for correctness, maintainability, security, and
+coverage. Test suspected defects and report findings with precise evidence
+and remedies.
 
-#### `technical-document-authoring`
+#### [`quality-assurance`](./skills/quality-assurance/SKILL.md)
 
-Makes a design doc, RFC, ADR, runbook, or README worth reading: one document
-type instead of four blurred together, the answer at the top, sentences
-nobody has to reparse, and words a non-native reader gets on the first pass.
-See [`SKILL.md`](./skills/technical-document-authoring/SKILL.md).
+Decide whether verification distinguishes success from likely failure. Check
+artifacts, manual observations, and the CI steps that actually ran.
 
-### Reviewing a change
+#### [`unit-testing`](./skills/unit-testing/SKILL.md)
 
-Two different questions about the same diff: `code-review` judges whether
-the change itself is correct and well-designed, while `quality-assurance`
-judges whether the verification behind it is adequate.
+Test caller-visible behavior with focused assertions, fixtures, and fakes.
+Cover regressions without tying tests to private implementation details.
 
-#### `code-review`
+#### [`end-to-end-testing`](./skills/end-to-end-testing/SKILL.md)
 
-Reads a diff the way a reviewer would and reports only what holds up: ranked
-severity, `file:line` evidence, a fix for each finding. See
-[`SKILL.md`](./skills/code-review/SKILL.md).
+Exercise user journeys or client workflows against a real build, using stable
+locators, meaningful assertions, and deterministic test data.
 
-#### `quality-assurance`
+### Designing and implementing software
 
-Asks whether a change was actually verified rather than merely written —
-which checks ran, which were skipped, and what risk that leaves. See
-[`SKILL.md`](./skills/quality-assurance/SKILL.md).
+Choose by the decision you own, from interface intent to component behavior,
+security boundaries, or operational signals.
 
-### Writing code that lasts
+#### [`interface-design`](./skills/interface-design/SKILL.md)
 
-The lenses to run over code once it works: keeping it cheap to change
-later, safe against input and dependencies you do not control, and legible
-once it is running in production.
+Work from flows and wireframes to production interface design. Use realistic
+labels, explicit states, layout comparisons, and accessibility constraints
+to make design choices testable.
 
-#### `code-maintainability`
+#### [`declarative-component-ui`](./skills/declarative-component-ui/SKILL.md)
 
-Catches what makes code expensive later: parts bundled into one unit that
-never belonged together, vague names, sprawling files, magic numbers, dead
-code, comments that do not earn their place, and abstractions reached for too
-early. See
-[`SKILL.md`](./skills/code-maintainability/SKILL.md).
+Implement declarative web or native components, styles, navigation, and
+data-backed views. Preserve displayed state and freshness as users interact.
 
-#### `application-security`
+#### [`code-maintainability`](./skills/code-maintainability/SKILL.md)
 
-An OWASP Top 10 lens for writing and reviewing alike — secrets, untrusted
-input, injection, SSRF, access control, and what your dependencies drag in.
-See [`SKILL.md`](./skills/application-security/SKILL.md).
+Keep code easy to change by giving rules clear owners, controlling
+dependencies and complexity, and making failures visible in application code
+and scripts.
 
-#### `software-instrumentation`
+#### [`application-security`](./skills/application-security/SKILL.md)
 
-Makes behavior visible once it is running: structured logs at the right
-level, errors caught where they can be handled, and events worth tracking.
-See [`SKILL.md`](./skills/software-instrumentation/SKILL.md).
+Write and review secure application boundaries, including validation,
+authorization, injection prevention, data exposure, and dependency trust.
 
-### Building images and automating tasks
+#### [`software-instrumentation`](./skills/software-instrumentation/SKILL.md)
 
-#### `dockerfile-authoring`
+Choose telemetry that answers operational questions. Design events, logs,
+metrics, and error reports that preserve meaningful context and respect data
+boundaries.
 
-Follow a build artifact into the final image and check that the configured
-user can start it. See [`SKILL.md`](./skills/dockerfile-authoring/SKILL.md).
+### Writing documentation and authoring skills
 
-#### `shell-script-authoring`
+Choose the guidance for the artifact you maintain, whether it is a document,
+a skill definition, or a skill installation.
 
-Trace arguments, exit status, and cleanup through POSIX shell, Bash, and
-PowerShell scripts. See [`SKILL.md`](./skills/shell-script-authoring/SKILL.md).
+#### [`technical-writing`](./skills/technical-writing/SKILL.md)
 
-#### `github-actions-workflow-authoring`
+Write clear software documents and maintain engineering collections. Use its
+guidance on subject placement, reader routes, and Open Knowledge Format
+(OKF) to keep a collection useful as the project changes.
 
-Trace an event through job conditions, dependencies, permissions, and step
-inputs to determine what runs. See [`SKILL.md`](./skills/github-actions-workflow-authoring/SKILL.md).
+#### [`agent-skill-authoring`](./skills/agent-skill-authoring/SKILL.md)
 
-### Testing
+Write portable skill bodies, descriptions, and references. Audit boundaries,
+validate structure, and design evaluations that distinguish adoption evidence
+from synthetic checks. For the distributed Markdown checks, use its
+consumer setup guidance.
 
-`unit-testing` and `end-to-end-testing` decide what is worth testing and at
-what grain; `jest-testing` and `vitest-testing` are the runner mechanics
-underneath either one, on Jest and Vitest respectively.
+#### [`agent-skill-management`](./skills/agent-skill-management/SKILL.md)
 
-#### `unit-testing`
-
-Fast, isolated tests written from the caller's side, so a refactor does not
-break them and a bug does. See [`SKILL.md`](./skills/unit-testing/SKILL.md).
-
-#### `end-to-end-testing`
-
-Tests that drive the whole system like a real user — locators that do not
-rot, no sleeps, and no live network. See
-[`SKILL.md`](./skills/end-to-end-testing/SKILL.md).
-
-#### `jest-testing`
-
-The runner under the first two, on Jest 30: which API expresses a decision,
-which option makes the suite find and transform your files, and which of
-its silent failures explains a green run that tested nothing. See
-[`SKILL.md`](./skills/jest-testing/SKILL.md).
-
-#### `vitest-testing`
-
-The runner underneath both, on Vitest 4: which option, which `vi` call,
-which flag — what a version bump silently stopped reading, and how to drive
-it without hanging on watch mode. See
-[`SKILL.md`](./skills/vitest-testing/SKILL.md).
-
-### Designing a UI
-
-These skills follow one interface from grey-box layout through a real visual
-design system to the component and stylesheet that implement it in React.
-
-#### `wireframe-design`
-
-Grey-box screens and flows, with a self-contained HTML kit, so layout gets
-settled before anyone argues about color. See
-[`SKILL.md`](./skills/wireframe-design/SKILL.md).
-
-#### `high-fidelity-ui-design`
-
-For when the greys become a real interface — semantic tokens, dark mode,
-readable type, WCAG contrast, visible focus, and states for every way a
-control can behave. See
-[`SKILL.md`](./skills/high-fidelity-ui-design/SKILL.md).
-
-#### `react-component-styling`
-
-Builds that interface for real: which styles a component owns and which its
-caller does, tokens that survive a theme swap, and surfaces that hold up at
-any width, pointer, or gamut. See
-[`SKILL.md`](./skills/react-component-styling/SKILL.md).
-
-#### `react-component-development`
-
-The component underneath the styling: how its files are laid out, what its
-props promise, where its state lives, how a test reaches it, and when a
-long list earns virtualizing. See
-[`SKILL.md`](./skills/react-component-development/SKILL.md).
-
-### Building an app
-
-The framework- and library-specific group. These skills pin a version and state
-it, so a rule that inverts on the next major is a rule you can see rather than
-one you inherit.
-
-#### `expo-app-development`
-
-The Expo app around the components: where files live, how a URL becomes a
-screen, what the native build contains, and how it reaches a device —
-checked against the SDK the app actually has. See
-[`SKILL.md`](./skills/expo-app-development/SKILL.md).
-
-#### `next-app-development`
-
-The framework layer under the components, on Next.js 16's App Router: which
-code runs on the server, what reaches the browser, how data is fetched,
-cached, and invalidated — and, for a reviewer, what each of those seams
-looks like when it goes wrong. See
-[`SKILL.md`](./skills/next-app-development/SKILL.md).
-
-#### `tanstack-query-development`
-
-The server state behind all of it, on TanStack Query v5: where a query
-lives, what identifies it in the cache, when it refetches, what a write
-invalidates, and how a failure surfaces — plus the review checks for each
-of those going wrong. See
-[`SKILL.md`](./skills/tanstack-query-development/SKILL.md).
-
-#### `sentry-instrumentation`
-
-The Sentry layer under all four: which package, which option, which file,
-which token — what it is allowed to collect, how a minified frame gets a
-name back, and which of its silent misconfigurations only surface during an
-incident. See [`SKILL.md`](./skills/sentry-instrumentation/SKILL.md).
-
-#### `amplitude-instrumentation`
-
-The product-analytics vendor beside it: which Amplitude package, what
-`init` fixes for good, how identity and sessions resolve, what autocapture
-already collects, and which mistakes cost money. See
-[`SKILL.md`](./skills/amplitude-instrumentation/SKILL.md).
-
-#### `zod-schema`
-
-The type layer over everything untrusted, on Zod 4: where the one parse
-goes, why the schema makes the type rather than the other way round, how a
-wire format is decoded and encoded back, which coercions quietly lie — and
-what a passing parse still does not make safe. See
-[`SKILL.md`](./skills/zod-schema/SKILL.md).
-
-### Authoring skills
-
-`agent-skill-authoring` writes a skill's content so an agent actually finds
-and follows it; `agent-skill-management` decides where that skill lives, how
-it is installed and refreshed, how to verify its active source and content,
-what each controlled internal actor has acquired and retained, how to recover
-missing material, and what to do when one you do not own needs a fix.
-
-#### `agent-skill-authoring`
-
-How to write a skill an agent will actually find and follow: framing,
-frontmatter, discovery text, a validator that checks the structure, and an
-audit that catches a cited vendor URL going 404. It also helps authors design
-rule-revision comparisons with frozen tasks, treatments, scorers and opportunities,
-without treating synthetic controls as live adoption evidence. See
-[`SKILL.md`](./skills/agent-skill-authoring/SKILL.md). To run its protected
-Markdown checks in your own project, follow the [consumer setup](./skills/agent-skill-authoring/references/markdownlint-setup.md).
-
-#### `agent-skill-management`
-
-Where a skill's source belongs, how it gets installed and refreshed, and how
-to distinguish file drift from unexpected active content. Covers same-name
-collisions and missing discovery, complete acquisition and retained text in
-controlled internal actors and recovery, qualifying skill-acquisition
-safeguards, what an agent entry file carries, plus what to do when you want to
-change a skill you do not own. See
-[`SKILL.md`](./skills/agent-skill-management/SKILL.md).
-
-## How this library evaluates its skills
-
-A skill's usefulness has to be checked rather than assumed, and the checking
-cannot be done by reading it. This library measures the skill outcome, not only
-its textual properties: an evaluation scenario gives a model a real task inside
-a real project, once with the skill under test installed and once without, and
-checks the difference against declared, checkable expectations. That is the
-axis worth comparing libraries on — whether a skill's usefulness is _measured_
-or merely asserted.
-
-Use the [evaluation guides](./docs/evaluation/index.md) to dispatch a scenario,
-recover a rejected bundle, run a local probe, judge stored results or compare two
-treatments. [Skill Evaluation](./docs/specs/skill-evaluation.md) explains what
-each measurement establishes.
+Choose where a skill belongs, install and refresh it, and diagnose which copy
+an agent actually loads. Recover missing material and distinguish a repository
+exception from a change to the skill.
 
 ## Development
 
-Development here is agent-assisted via
-[Claude Code](https://claude.com/claude-code), Codex, or Amp, working through this
-repository's own change loop. After `npm install`, run `npm run check` for
-format, native Markdown lint and the Vitest suite. The suite runs the protected
-skill checks over both `skills` and `.agents/skills`. Start with the guides below:
+Install dependencies with `npm install`, or use `npm ci` to reproduce the
+committed lockfile. Run `npm run format:check` to check the Prettier merge
+gate and `npm run format` to apply formatting.
 
-- [Development Setup](./docs/operations/development-setup.md) — local setup,
-  the toolchain, and the commands that verify a change.
-- [Development Workflow](./docs/operations/development-workflow.md) — the loop's
-  stages and how it is wired here.
-- [Agent Skills](./docs/operations/agent-skills.md) — installing and refreshing a
-  skill while you contribute here.
-- [Documentation index](./docs/index.md) — everything else about this repository,
-  and which document holds what.
+- [Development Setup](./docs/operations/development-setup.md) covers the
+  toolchain and commands.
+- [Development Workflow](./docs/operations/development-workflow.md) covers
+  approval, verification, review, and the repository's naming conventions
+  for commits and pull requests.
+- [Contributing Skills](./CONTRIBUTING.md) covers what a skill change must
+  follow and check here.
+- [Agent Skills](./docs/operations/agent-skills.md) covers working with source
+  and installed copies.
+- [Documentation](./docs/index.md) indexes the repository's conventions and
+  operating guides.
