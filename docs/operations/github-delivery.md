@@ -67,16 +67,6 @@ resources, the `Recovery` field carries only these durable ones:
 - installs
 - series dependencies
 
-For a separately created review thread, these are permitted review metadata, not
-transient worker handles:
-
-- its durable thread identity or URL
-- its posted-result locator
-- its closure status
-
-Keep that metadata under `Review` or `Recovery`, so a failed
-cleanup stays recoverable after the caller's session ends.
-
 The block carries ordinary labeled text, not a new machine schema. Put the run
 state that `goal-driven-development` ("How can work resume?") requires into
 these fields, and include conditional evidence only when relevant:
@@ -114,7 +104,7 @@ stays separate from the authorization scope.
 
 For a post-push review request, the record MUST name:
 
-- the exact trigger or review-thread creation
+- the exact trigger
 - the direct publication effects on the PR
 - its limit
 
@@ -153,7 +143,7 @@ The `Review` entry records only safe correlation metadata:
 
 - the round, with the consumed and authorized round counts
 - the route
-- the trigger comment ID and actor, or the durable review-thread identity
+- the trigger comment ID and actor
 - the workflow run ID and attempt, where applicable
 - the reviewed snapshot and a sanitized result locator
 - the closure status and the last observed stage
@@ -224,7 +214,7 @@ the record holds. Publish it as one complete record on the PR.
 - MUST retain in that comment the pre-push round and reviewed material identity; each finding's ID, severity, citation, substance, suggested fix and `deferred` disposition; the decision reason and supporting evidence; and locators for the human decision and the tracking Issue.
 - MUST preserve corrections in later marked comments rather than overwriting the evidence the human already received.
 - MUST keep compact handoff status and locators in the PR's state block, so a resumed run finds the record without reading every comment.
-- MUST treat publication as an effect under the recovered operation grant. Without authorization, retain the full ledger in the current permitted internal handoff, report its substance and the exact blocked effect to the human, and keep delivery incomplete; an orb-local artifact is not a durable substitute.
+- MUST treat publication as an effect under the recovered operation grant. Without authorization, retain the full ledger in the current permitted internal handoff, report its substance and the exact blocked effect to the human, and keep delivery incomplete; a session-local artifact is not a durable substitute.
 - MUST NOT feed the comment to a fresh pre-push assignment or treat it as replacement input for post-push review; public readability does not imply reviewer invisibility.
 - MUST report a missing record as lost evidence, as `goal-driven-development` ("Deferral for draft delivery") says. Add only verified GitHub process and decision locators, and the blocked publication effects.
 
@@ -276,7 +266,6 @@ Use the following destinations after resolving the target under `github-operatio
 | Skipped required checks and residual risk | PR **Risks and breaking changes**                                                 |
 | Full verification report                  | Session report, with evidence locators in the state block                         |
 | Hosted post-push review request           | Dedicated marked PR comment carrying the selected trigger phrase and nothing else |
-| Amp post-push review request              | Fresh review child thread; direct PR post and thread closure under Code Review    |
 | Fix evidence and finding reply            | The finding's PR review thread                                                    |
 | Draft/ready status and PR metadata        | The PR, never the tracking issue                                                  |
 
@@ -340,5 +329,5 @@ attribution policy.
 
 When external writes are not authorized or no permitted route can perform them,
 return prepared content and the exact blocked operation to the human. Do not
-silently store required issue/PR state only in an orb-local file and call the
+silently store required issue/PR state only in a session-local file and call the
 delivery gate satisfied.

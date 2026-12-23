@@ -42,10 +42,10 @@ For independent review of non-code deliverables, use `technical-grilling`'s
 `adaptive-communication` for asking and reporting. Host guidance decides
 which tools an agent may use for questions, waiting, and delegation.
 
-[Claude Code Execution](../operations/claude-code-execution.md) and
-[Amp Execution](../operations/amp-execution.md) describe host-specific
-mechanics. This repository's [Claude Code instructions](../../CLAUDE.md)
-import the [working agreement](../../AGENTS.md). The shared
+[Claude Code Execution](../operations/claude-code-execution.md) describes
+host-specific mechanics. This repository's
+[Claude Code instructions](../../CLAUDE.md) import the
+[working agreement](../../AGENTS.md). The shared
 [session-start reminder](../../.claude/hooks/session-start.sh) points to
 that agreement. [Agent Sessions](../operations/agent-sessions.md#the-session-start-hook)
 describes how startup reaches it. [GitHub Delivery](../operations/github-delivery.md)

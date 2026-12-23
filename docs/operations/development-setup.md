@@ -13,11 +13,11 @@ and the command reference that workflow's checks run.
 
 ## Local setup
 
-1. Install Node 26, the major declared in [`package.json`](../../package.json) and read by CI.
+1. Install Node 26, the major declared in [`package.json`](../../package.json) and read by CI. `package.json` is the only committed Node version source, so do not add a second toolchain pin.
 2. Run `npm install` to prepare the checkout. Use `npm ci` for a clean install from the committed lockfile.
 3. Run `npm run format:check`. Setup is complete when Prettier reports that the matched files use its style.
 
-Skills are Markdown sources under `skills/`. Use [Agent Skills](./agent-skills.md) to refresh installed copies after editing a distributable skill. Use [Agent Sessions](./agent-sessions.md) for Amp provisioning and Claude Code or Codex startup, and the [documentation index](../index.md) for project terminology and conventions.
+Skills are Markdown sources under `skills/`. Use [Agent Skills](./agent-skills.md) to refresh installed copies after editing a distributable skill. Use [Agent Sessions](./agent-sessions.md) for Claude Code or Codex startup, and the [documentation index](../index.md) for project terminology and conventions.
 
 ## Commands
 

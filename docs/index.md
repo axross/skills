@@ -36,18 +36,17 @@ structure and how to maintain the index and glossary, see
   [GitHub Delivery](./operations/github-delivery.md) covers tracking issues,
   pull requests, and review evidence.
 - **Start or troubleshoot an agent session.** [Agent Sessions](./operations/agent-sessions.md)
-  covers provisioning, startup, and telemetry. For a skipped edit repair or
+  covers startup and telemetry. For a skipped edit repair or
   blocking Stop check, use [Quality Hooks](./operations/quality-hooks.md).
   [Agent Skills](./operations/agent-skills.md) covers installation, discovery,
   loading failures, and adopted exceptions.
 - **Choose a host operation or recover interrupted work.** See
   [development responsibilities](./operations/loop-migration.md) for the
-  decision owner and recovery route,
-  [Amp Execution](./operations/amp-execution.md) for Amp, and
+  decision owner and recovery route, and
   [Claude Code Execution](./operations/claude-code-execution.md) for Claude
   Code and Codex.
 - **Run a review or update CI.** [Code Review](./operations/code-review.md)
-  covers provider setup, review threads, and report requirements.
+  covers provider setup, invocation, failure handling, and report requirements.
   [Claude CI Reviewer Controls](./operations/review-automation.md) covers the
   review workflow and its safeguards.
   [CI Actions](./operations/ci-actions.md) covers the workflow lockfile,
