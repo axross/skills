@@ -49,7 +49,7 @@
     "github-operation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "dffac7cc3954db48336a47e41202331a174bb52c7fbfe1134e43987458122702"
+      "computedHash": "2822e0b3136a0ccb53873b5ad68788360e670df1a39edc12d8cdfb08005e1996"
     },
     "goal-driven-development": {
       "source": "./skills",
@@ -79,7 +79,7 @@
     "software-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "223b94e93daa4316272e964f3be3717c6bd51b450bf2db667abbb3cb94256eae"
+      "computedHash": "276b3e93c7af707c28fa7bee84dc8f988d694cf901e9951d43ada0cd98a43772"
     },
     "software-instrumentation": {
       "source": "./skills",

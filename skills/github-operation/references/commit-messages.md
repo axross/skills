@@ -12,7 +12,7 @@ A rule may exist only in configuration. A tool's name, or the label "Conventiona
 - what people wrote: contributor documents and the agent file
 
 - MUST look for both kinds, reading the configuration and the version in use, such as the locked package or the action reference and its inputs.
-- MUST check the [GitHub rules for the branch](https://docs.github.com/en/rest/repos/rules#get-rules-for-a-branch) where you can read them. A `commit_message_pattern` rule is in no repository file.
+- MUST check, where you can read them, the [GitHub rules](https://docs.github.com/en/rest/repos/rules#get-rules-for-a-branch) for the branch you push and the one the message merges into. A `commit_message_pattern` rule is in no repository file.
 
 ## Settle What to Write
 
@@ -29,7 +29,9 @@ What the release tool reads decides what gets released, and the written rule sta
 
 A release that the tool makes for every commit, or by the repository's own configuration, is the repository's choice and needs no question.
 
-Where the repository states no rule and nothing reads its messages, history shows a habit, not a rule. You MAY follow its style, but MUST write a plain summary and state a breaking change in words.
+Where the repository states no rule and nothing reads its messages, history shows a habit, not a rule. You MAY follow its style, but MUST write a plain summary.
+
+- MUST state a breaking change in words wherever no rule or tool names a mark for it.
 
 ## Write a Conventional Commit
 
@@ -46,9 +48,9 @@ BREAKING CHANGE: <what breaks and how to adapt>
 Choose the type from what the change delivers. `feat` adds a feature and drives a minor release. `fix` corrects a bug and drives a patch release. Types such as `docs`, `refactor`, `test`, `build`, `ci` and `chore` describe other work, within the set the repository allows.
 
 - MUST use `feat` for a new feature and `fix` for a bug fix.
-- MUST mark a breaking change, whatever its type, with both a `BREAKING CHANGE:` footer after a blank line and `!` before the header's colon, so that a reader of either sees it.
-- MUST NOT leave the footer out except where the message cannot take one, as in a title.
-- MUST NOT leave `!` out except where a tool that reads the header is found not to parse it, as with [semantic-release's default preset](#semantic-release), or where the repository's rule forbids it.
+- MUST mark a breaking change, whatever its type, with both a `BREAKING CHANGE:` footer after a blank line and `!` before the header's colon, so that a reader of either sees it. The next two rules are the only exceptions.
+- MUST leave the footer out only where the message cannot take one, as in a title.
+- MUST leave `!` out where a tool that reads the header is found not to parse it, as with [semantic-release's default preset](#semantic-release), or where the repository's rule forbids it, and only there.
 - MUST, where a title cannot show a break to the tool, say so there in plain words and tell the human the footer the merge message needs.
 - MUST write a pull request title as a header of the same form.
 - MUST, where the repository says nothing else, write an imperative description with no final period, in a header of about 72 characters.
@@ -68,9 +70,9 @@ The `conventionalcommits` preset (10.4.3) [reads `!`](https://github.com/convent
 
 ### codacy/git-version
 
-Its `minor-identifier` and `major-identifier` inputs set the marks. Unless the workflow sets them, the defaults come from the action version referenced. A separate input, `tool-version`, chooses the program that matches them and defaults to the latest release. It tests body lines too, ignores letter case and counts any other commit as a patch.
+Its `minor-identifier` and `major-identifier` inputs set the marks. Unless the workflow sets them, the defaults come from the action version referenced. Where nothing passes them, as when the tool is run directly, they come from the tool's own version. A separate input, `tool-version`, chooses the program that matches them and defaults to the latest release. It tests body lines too and counts any other commit as a patch. It lowercases each line before matching, so a configured mark with a capital letter never matches.
 
-- With the action at [2.8.8](https://github.com/codacy/git-version/blob/2.8.8/action.yml) or earlier, the defaults are `feature:` (minor, anywhere on a line) and `breaking:` (major). `feat:`, `!` and a breaking footer do nothing there.
+- With the action from 2.5.3 to [2.8.8](https://github.com/codacy/git-version/blob/2.8.8/action.yml), the defaults are `feature:` (minor, anywhere on a line) and `breaking:` (major). `feat:`, `!` and a breaking footer do nothing there.
 - From [tool version 2.8.4](https://github.com/codacy/git-version/blob/2.8.4/src/git-version.cr), `breaking:` counts only at the start of a line. Before it, `breaking:` counts anywhere.
 - The action at [2.9.0](https://github.com/codacy/git-version/blob/2.9.0/action.yml) also reads `feat:`, `!` and a breaking footer.
 

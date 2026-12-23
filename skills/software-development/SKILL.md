@@ -101,7 +101,7 @@ See [current-docs.md](./references/current-docs.md) for:
 
 ## Commit Messages
 
-Headers can drive releases. For commits and PR titles, follow the repository's rule, including how it marks a breaking change. Where it has none, summarize the change and flag breaks explicitly. Where GitHub practices are available, use them to find the rule and the text a merge keeps.
+Headers can drive releases. For commits and PR titles, follow the repository's rule, including how it marks a breaking change. Where it is silent, summarize the change and flag breaks explicitly. Where GitHub practices are available, use them to find the rule and the text a merge keeps.
 
 Put no closing keyword or `@`-mention in a commit you write unless the repository's rule asks for one, since copies can trigger automation and notifications again. A PR body still links its issue, even where GitHub copies the body into a commit.
 
