@@ -49,8 +49,8 @@ structure and how to maintain the index and glossary, see
   covers provider setup, review threads, and report requirements.
   [Claude CI Reviewer Controls](./operations/review-automation.md) covers the
   review workflow and its safeguards.
-  [CI Actions](./operations/ci-actions.md) owns action reference selection
-  and updates.
+  [CI Actions](./operations/ci-actions.md) covers the workflow lockfile,
+  action reference selection and updates, and the weekly Actions Relock.
 
 For installation and the skill catalog, see the [repository README](../README.md).
 For past evaluation procedures and study evidence, see the
