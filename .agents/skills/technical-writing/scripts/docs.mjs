@@ -221,7 +221,7 @@ export async function loadDocs(dir, sourceRoot, { wholeRoot = false } = {}) {
       if (error.code !== "ERR_MODULE_NOT_FOUND") throw error;
       if (wholeRoot || documents.some(hasOkfMarker))
         throw new Error(
-          "OKF checks require parser dependencies. Follow references/validators.md#set-up-the-node-checks in the installed skill to prepare a temporary copy of the scripts.",
+          "OKF checks require parser dependencies. Follow references/check-setup.md#set-up-the-node-checks in the installed skill to prepare a temporary copy of the scripts.",
         );
     }
   }

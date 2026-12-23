@@ -46,7 +46,7 @@ Use the following ownership map when a capability crosses these boundaries:
 | Approval state, phase transitions, required evidence contracts, and recovery meaning             | Change-loop capability                                              |
 | Project-specific delivery gates, post-push review independence, branch choices, and local limits | Project policy                                                      |
 | Tools, actor selection, workspaces, communication, waits, and runtime operations                 | Applicable host execution guidance                                  |
-| Requirements and acceptance criteria                                                             | Requirements-authoring capability                                   |
+| Requirements and acceptance criteria                                                             | Writing capability's requirements guidance                          |
 | Implementation and verification evidence generation                                              | Development capability                                              |
 | Change assessment and evidence sufficiency                                                       | Code-review and QA capabilities, respectively                       |
 | Technical rules for a domain                                                                     | That domain's capability                                            |
@@ -87,7 +87,7 @@ For each affected passage, record its current locator, content class, detailed o
 
 A self-contained skill authored for installation into other projects (a `skills/`-sourced skill) is a sanctioned exception to strict mutual exclusivity: it MAY restate a rule another skill owns, because it must stand alone where that owner is absent. The exception is bounded — the restating skill still defers to the owner when one is present, and it is not a license to duplicate freely.
 
-The exception covers two shapes. The familiar one is a portable skill restating a rule a **repo-native** skill owns. The second is one portable skill restating a rule **another portable skill** owns, which applies when the restating skill advertises self-containment and would otherwise ship a hole where the owner is not installed: a change-loop skill's condensed plan-document structure restates what a product-requirement skill owns in full, and defers to it by topic when that skill is present. What stays forbidden is duplication that buys nothing — the same rule in two skills where neither needs to stand alone.
+The exception covers two shapes. The familiar one is a portable skill restating a rule a **repo-native** skill owns. The second is one portable skill restating a rule **another portable skill** owns, which applies when the restating skill advertises self-containment and would otherwise ship a hole where the owner is not installed: a change-loop skill's condensed plan-document structure restates what a writing skill's requirements guidance owns in full, and defers to it by topic when that skill is present. What stays forbidden is duplication that buys nothing — the same rule in two skills where neither needs to stand alone.
 
 **Guidelines:**
 
