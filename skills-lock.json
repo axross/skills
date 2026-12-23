@@ -54,7 +54,7 @@
     "goal-driven-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "8678066c21a6465a2f58809cff7b42d453d74430ea4151ad475ad5d40e2c2bd4"
+      "computedHash": "75b7e2168b464be77d8fd4c27d4635b404aa45aec4dd18515e4e366ed31a148e"
     },
     "interface-design": {
       "source": "./skills",
