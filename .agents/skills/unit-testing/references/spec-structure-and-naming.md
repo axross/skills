@@ -42,7 +42,7 @@ class ShippingFeeTests(unittest.TestCase):
 
 ## JavaScript Suite and Case Titles
 
-In JavaScript or TypeScript suites that use `describe`, the full name combines the enclosing subject and conditions with the test-case title.
+In JavaScript or TypeScript suites using `describe`, the full name combines subject, conditions and case title. Consistent punctuation identifies the subject's kind.
 
 ```ts
 describe("shippingFee()", () => {
@@ -58,16 +58,16 @@ describe("shippingFee()", () => {
 });
 ```
 
-A title like `shippingFee handles inputs` omits both the threshold and the promised fee.
+`shippingFee handles inputs` hides the threshold and fee.
 
 **Guidelines:**
 
-- MUST explicitly import the hooks, assertions, case function, and mocking APIs used in the file when the JavaScript runner supports those imports.
+- MUST explicitly import used hooks, assertions, case function and mocking APIs when the runner allows, so their source is clear.
 - MUST use the project's chosen test-case function (`it` or `test`) and its table-driven spelling consistently.
 - MUST group scenarios with `describe(...)` by the exported function, method, handler object, schema, codec, object contract, or type contract under test.
 - MUST suffix function, method, or callable handler names in `describe(...)` or test-case titles with `()`, such as `describe("formatTags()")`, `describe("deleteRecordTool()")`, or `it("calls sanitize()")`.
 - MUST NOT suffix non-callable subjects with `()`: schemas, codecs, object contracts, and type names stay bare, such as `describe("RecordResponse")`, and UI-component subjects take angle brackets instead, such as `describe("<RecordHeader>")`, when the project's unit suite renders components.
-- MUST write test-case names as sentence-like behavior statements that describe what the scenario verifies or ensures.
+- MUST write sentence-like case names stating the behavior each scenario verifies.
 - SHOULD NOT repeat the outer `describe(...)` subject in every child test-case name.
 - MUST name condition-specific scenarios with the relevant condition, such as `when input is a paginated response`, `when index is invalid`, or `when an optional flag is enabled`.
 - MUST group multiple scenarios that share the same condition or situation under a nested `describe("when ...")` block.

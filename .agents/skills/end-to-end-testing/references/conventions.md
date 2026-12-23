@@ -1,12 +1,10 @@
 # E2E Test Conventions
 
-_Code examples use Playwright APIs (`getByTestId`, `getByRole`, `expect.poll`, `test.step`) as the concrete form. Translate them to the project's runner; the conventions in the prose are framework-neutral._
+Translate Playwright examples (`getByTestId`, `getByRole`, `expect.poll`, `test.step`) to the project's runner. The same choices apply.
 
 ## Locator Fallback Hierarchy
 
-Elements are targeted by stable test-id hooks scoped through their container, so copy edits and markup reshuffles never break a spec. When a hook is missing, the fallback order goes through accessibility, then copy: role-based locators cover accessible controls that cannot carry a test id, and text matching is reserved for assertions about the copy itself. Document structure is a last resort reserved for DOM the project cannot instrument.
-
-The same ordering applies across UI stacks:
+Prefer hooks that survive wording and markup changes. Apply this order across stacks. API references include [Playwright](https://playwright.dev/docs/locators), [Cypress](https://docs.cypress.io/app/core-concepts/best-practices), [Maestro](https://docs.maestro.dev/reference/selectors/core-selectors) and [Detox](https://wix.github.io/Detox/docs/api/matchers/).
 
 | Priority       | Web (Playwright/Cypress)                 | Mobile (Maestro/Detox)                |
 | -------------- | ---------------------------------------- | ------------------------------------- |
@@ -18,14 +16,14 @@ The same ordering applies across UI stacks:
 **Guidelines:**
 
 - MUST use the runner's stable test-id locator as the default for locating elements.
-- MUST use kebab-case for test IDs.
-- MUST use chained/scoped locators to narrow scope — for example, scope a header lookup to its page container instead of querying the header globally.
-- MUST use role-based locators, matching by accessible name, for accessible controls (buttons, options, menu items) that cannot carry a test id — for example, elements portaled out of the component's own markup.
+- MUST use kebab-case for test IDs to keep hook names predictable.
+- MUST chain or scope locators to a container so a duplicate elsewhere cannot match (e.g. scope a header to its page).
+- MUST use role and accessible name for accessible controls that cannot take IDs (e.g. portaled buttons, options or menu items). This preserves their accessible identity.
 - MUST NOT use text-matching locators except when the assertion is about the copy itself, such as an empty-state message.
 - MUST add a new test id to the component when no stable hook exists rather than reaching for a structural selector.
-- MAY scope a structural locator inside a test-id-anchored container as a last resort for third-party-rendered DOM the project cannot instrument; leave a comment naming why no stable hook was possible.
+- MAY scope a structural locator inside a test-id-anchored container as a last resort for third-party-rendered DOM the project cannot instrument. Leave a comment naming why no stable hook was possible.
 
-The item summary opens a portaled menu. The application controls the portal container, but the menu library exposes its items only by role and name.
+The app owns the portal, but its menu library exposes only roles and names.
 
 **Example:**
 
@@ -42,15 +40,11 @@ test("Opening item actions shows a Share option", async ({ page }) => {
 });
 ```
 
-Protocol / HTTP-level suites have no locators: address an operation by its API identity (tool name, endpoint, method) and assert the response contract instead. See [test-environment.md](./test-environment.md).
+Protocol and HTTP suites have no locators. Address an operation by its API identity (tool name, endpoint, method) and assert the response contract instead. See [test-environment.md](./test-environment.md).
 
 ## Assertions
 
-Prefer the runner's native auto-waiting assertions (visibility, focus, attribute, class, text, count, HTTP status) over pulling state back into the test for manual comparison. Native assertions auto-wait and produce clearer failure messages; assert focus directly on the locator instead of reading `document.activeElement` and comparing it yourself.
-
-Assert the outcome the user or client observes — the visible UI, or the tool/response contract — not server internals. Keep copy assertions as loose as correctness allows so unrelated wording edits do not break the test.
-
-**Guidelines:**
+Prefer native auto-waiting assertions for retries and clear failures. Check visibility, focus, attributes, classes, text, counts or HTTP status. Assert focus on the locator instead of comparing `document.activeElement`. Internals can change without affecting the client. Exact text can break on harmless edits.
 
 - MUST prefer native auto-waiting assertions over evaluating state and comparing it manually in the test.
 - MUST assert the user- or client-observable outcome (rendered UI, HTTP status/body, tool result), not internal log lines or private identifiers.
@@ -72,9 +66,7 @@ expect(serverLogLines).toContain("url-guard rejected");
 
 ## Waiting: Poll, Never Sleep
 
-A fixed sleep is the primary source of e2e flakiness: too short and the test races the app on a slow machine, too long and the suite crawls, and either way the number is a guess that rots. Native auto-waiting assertions already retry until a deadline. For state no native assertion covers — scroll position, computed styles, a hydration flag, an animation or transition settling — re-sample the value until it reaches the expected state, bounded by a timeout.
-
-**Guidelines:**
+A fixed sleep races slow machines and stalls fast ones. Native assertions retry to a deadline. Bound polling with a timeout too, whether waiting for scroll position, computed styles, hydration or an animation or transition to settle.
 
 - MUST NOT use a fixed sleep (`waitForTimeout`, an arbitrary `sleep`) to "let the animation finish" or "wait for hydration".
 - MUST use a polling / wait-for-condition helper to re-sample state until the expected value is reached when no native assertion covers it.
@@ -113,7 +105,7 @@ await expect
 
 ## Setup and Cleanup Hooks
 
-Case-independent setup and cleanup belong in hooks so every test starts from the same state and test bodies show only the behavior under test.
+Hooks keep test bodies about behavior and prevent state leaking between cases.
 
 **Guidelines:**
 

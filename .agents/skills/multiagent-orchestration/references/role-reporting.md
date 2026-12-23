@@ -2,7 +2,7 @@
 
 ## Model and Effort Certainty
 
-Whether an actor is _capable_ and which model it _ran_ are separate questions, and a host may answer the second only partially. Reporting a configured value as a confirmed one turns an unverified assumption into a claim the human cannot audit, so each is classified rather than asserted:
+Capability and actual model use are separate questions. The host may reveal only part of what ran. Classify each value so a human can distinguish a measured result from a setting.
 
 - `verified` — a runtime, transcript, or telemetry reading confirms the actual value
 - `declared` — configuration or a spawn argument states the value, but what ran could not be independently confirmed
@@ -10,7 +10,7 @@ Whether an actor is _capable_ and which model it _ran_ are separate questions, a
 
 **Guidelines:**
 
-- MUST classify model and effort with one of those three values, independently of each other, for every role the run delegates to, and MUST NOT report a `declared` value as `verified`.
-- MUST treat a spawn-time model argument that overrides an actor definition's pinned value as discarding that pin, and MUST NOT report the pinned value as what that run used — it is not even `declared` for that run. Record the override and its reason.
-- MUST NOT require a runtime-verified value before delegating; a stricter policy than this belongs to a project or host that wants it.
-- MUST fold the classification into the completion report for every role the run delegated to, rather than into a separate activity log beside it.
+- Classify model and effort independently for every delegated role using these three labels. Never upgrade a declaration to verification.
+- A spawn-time model override discards the definition's pin. Never report that pin as used or even declared for the run. Record the override and why it applied.
+- Require no runtime verification before delegation. Only project or host policy may impose that stronger condition.
+- Include each role's classifications in the completion report so the reader need not reconstruct them from a separate activity log.
