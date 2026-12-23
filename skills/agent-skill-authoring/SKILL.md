@@ -80,7 +80,11 @@ See [body-content-style.md](./references/body-content-style.md) for:
 
 ## Progressive Disclosure
 
-Use the entry to identify the capability, state unconditional rules and route readers to detail. Let each actor skip unrelated passages and files by task, role and phase (Agent Skill Tree-shaking). A bypassable procedure can hide a prerequisite.
+Use the entry to identify the capability, state unconditional rules and route readers to detail. Keep skills and agent entry files tree-shakable: let each reader skip what their task, role and phase do not need. Unneeded text bloats their context and distracts from the rules that matter. A bypassable procedure can hide a prerequisite.
+
+See [tree-shaking.md](./references/tree-shaking.md) for:
+
+- placing text in a skill or an entry file such as `AGENTS.md`, or judging one, by what typical tasks load but do not need
 
 See [checkpoint-placement.md](./references/checkpoint-placement.md) for:
 

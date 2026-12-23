@@ -30,7 +30,7 @@ Split a mixed incident before assigning ownership. Who a project requires an age
 | The material is…                                                                      | Route it to                                                                                        |
 | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | What the product is, means, does, and is constrained by                               | The project's own living documentation of the product                                              |
-| A project-specific obligation for agents alone                                        | The project's agent instructions, such as `AGENTS.md`                                              |
+| A project-specific obligation for agents alone                                        | The project's agent instructions, such as `AGENTS.md`, or a document they route to                 |
 | How human contributors and agents lay out, write, build, operate, and run the project | The project's contributor documentation                                                            |
 | An actual personal, host, or environment preference or configured value               | That owner's supported configuration surface and workflow                                          |
 | A capability that needs discovery while a matching task or surface is being worked on | Its existing skill owner, or [Choosing a Tier](#choosing-a-tier) below if a new skill is justified |
@@ -44,7 +44,8 @@ Portability cannot decide whether you need a skill. A repository layout guide an
 - MUST decide this before [Choosing a Tier](#choosing-a-tier), even for additions to an existing skill.
 - MUST split mixed guidance by project scope, intended actor, and actual environment dependence before assigning each statement its owner.
 - MUST keep reusable procedures with their capability owner, out of project instructions and personal settings. Use the supported configuration workflow for actual settings.
-- MUST NOT create a skill when always-loaded instructions can already route to the material on demand. One line there costs nothing in other sessions' skill listings.
+- MUST NOT create a skill when always-loaded instructions can already route to the material on demand. One line there costs the project's sessions little and other projects' skill listings nothing.
+- MUST place an agent-only obligation that only some tasks need as [Agent Entry Files](#agent-entry-files) says, since every session loads the entry file.
 - MUST retire a reclassified skill under applicable change gates. Move its content to the owning instructions, documentation or supported configuration and remove the skill so readers get one answer.
 
 ## Choosing a Tier
@@ -156,6 +157,7 @@ See [entry-file-contract.md](./references/entry-file-contract.md) for:
 
 - writing or auditing routing, bootstrap order, comment marker, default branch, merging human and delegation request
 - canonical items 2–6 with or without change-loop or orchestration guidance
+- adding text to an entry file or trimming one, since every session loads all of it
 
 ## Lockfile Changes and Installed-Copy Drift
 
