@@ -29,7 +29,7 @@ What the release tool reads decides what gets released, and the written rule sta
 
 A release that the tool makes for every commit, or by the repository's own configuration, is the repository's choice and needs no question.
 
-Without any rule, history shows a habit, not a rule. You MAY follow its style, but MUST write a plain summary and state a breaking change in words.
+Where the repository states no rule and nothing reads its messages, history shows a habit, not a rule. You MAY follow its style, but MUST write a plain summary and state a breaking change in words.
 
 ## Write a Conventional Commit
 
@@ -46,7 +46,7 @@ BREAKING CHANGE: <what breaks and how to adapt>
 Choose the type from what the change delivers. `feat` adds a feature and drives a minor release. `fix` corrects a bug and drives a patch release. Types such as `docs`, `refactor`, `test`, `build`, `ci` and `chore` describe other work, within the set the repository allows.
 
 - MUST use `feat` for a new feature and `fix` for a bug fix.
-- MUST mark a breaking change, whatever its type, with both a `BREAKING CHANGE: ` footer after a blank line and `!` before the header's colon, so that a reader of either sees it.
+- MUST mark a breaking change, whatever its type, with both a `BREAKING CHANGE:` footer after a blank line and `!` before the header's colon, so that a reader of either sees it.
 - MUST NOT leave the footer out except where the message cannot take one, as in a title.
 - MUST NOT leave `!` out except where a tool that reads the header is found not to parse it, as with [semantic-release's default preset](#semantic-release), or where the repository's rule forbids it.
 - MUST, where a title cannot show a break to the tool, say so there in plain words and tell the human the footer the merge message needs.
@@ -76,10 +76,10 @@ Its `minor-identifier` and `major-identifier` inputs set the marks. Unless the w
 
 ## Keep Stray Marks Out
 
-A mark in a body line, a pull request body or a commit list can release a version too. semantic-release reads `BREAKING CHANGE` in any capitals at the start of any body line, so "Breaking change: none" releases a major version. With `conventional-commits-parser` [before 7.1.2](https://github.com/conventional-changelog/conventional-changelog/blob/conventional-commits-parser-v7.1.1/packages/conventional-commits-parser/src/regex.ts), no colon is needed and spaces, `*` or `|` may come first. A wrapped line starting "Breaking change detection" or a table row then does the same. [From 7.1.2](https://github.com/conventional-changelog/conventional-changelog/blob/conventional-commits-parser-v7.1.2/packages/conventional-commits-parser/src/regex.ts), it needs the colon.
+A mark in a body line, a pull request body or a commit list can release a version too. semantic-release reads `BREAKING CHANGE` in any capitals at the start of any body line, so "Breaking change: none" releases a major version. With `conventional-commits-parser` [before 7.1.2](https://github.com/conventional-changelog/conventional-changelog/blob/conventional-commits-parser-v7.1.1/packages/conventional-commits-parser/src/regex.ts), no colon is needed and spaces, `*` or `|` may come first. A wrapped line starting "Breaking change detection" or a table row then does the same. [From 7.1.2](https://github.com/conventional-changelog/conventional-changelog/blob/conventional-commits-parser-v7.1.2/packages/conventional-commits-parser/src/regex.ts), it needs the colon, and still accepts a leading `* `.
 
 - MUST NOT put a mark the change does not call for into a message, or into a body or commit list that reaches one. Reword text that only quotes or discusses a mark.
-- MUST NOT, unless the change is breaking, start any line of a message, or of a body that reaches one, with "breaking change".
+- MUST NOT, unless the change is breaking, start any line of a message, or of a body that reaches one, with "breaking change", even after spaces, `*` or `|`.
 
 ## Follow the Text Through the Merge
 
@@ -91,7 +91,7 @@ Which text reaches the default branch depends on the merge method the human pick
 
 Without write access, the REST repository response omits these settings, while the [GraphQL `Repository` object](https://docs.github.com/en/graphql/reference/repos#object-repository) returns them.
 
-- MUST read the merge method and these settings, and shape every source you control so that the default message is right.
+- MUST establish the merge method and read these settings, then shape every source you control so that the default message is right.
 - MUST, where the method or the settings cannot be established, put the mark in every candidate source that can hold it, and say so.
 - MUST report what you could not set. Merging is the human's.
 
