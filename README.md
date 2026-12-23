@@ -98,6 +98,7 @@ preserved behavior and the output readers or callers actually get.
 
 #### [`github-operation`](./skills/github-operation/SKILL.md)
 
+Write commit messages and pull request titles to the repository's own rules.
 Choose a permitted GitHub channel, verify the target and stored result, and
 recover an incomplete or uncertain issue, pull-request, or review operation.
 
