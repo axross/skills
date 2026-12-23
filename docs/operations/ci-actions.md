@@ -16,13 +16,13 @@ references.
 
 GitHub documents
 [workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles).
-The repository's "Require lockfile"
-Actions policy is off until a maintainer turns it on;
-[#1113](https://github.com/axross/skills/issues/1113) records when that
-happens and how to undo it. While it is off, a workflow missing from the lockfile
-still starts and runs its actions unlocked;
-[Actions Merge Checks](#verify-the-lockfile) is what flags it on its pull
-request.
+The repository's "Require lockfile" Actions policy is on for every workflow: a
+workflow missing from the lockfile ends in `startup_failure` without running any
+job, and [Actions Merge Checks](#verify-the-lockfile) flags it on its pull
+request. To turn the policy off, a maintainer disables it under the
+repository's Settings, Actions, Policies;
+[#1113](https://github.com/axross/skills/issues/1113) records how it was turned
+on and checked.
 
 ## Select a reference
 
