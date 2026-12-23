@@ -96,7 +96,7 @@ find .claude/skills -name '*.md' -print | sort  # or .agents/skills
 
 - MUST check that every skill's frontmatter parses as YAML.
 - MUST assess any invocation-control fields under [frontmatter-and-naming.md](./frontmatter-and-naming.md#invocation-control-and-discovery-fields); missing host extensions are not portable-format failures.
-- MUST check parent reference routes against the [routing format](./progressive-disclosure.md#wiring-reference-files-from-the-index): a topic heading, a `See ... for:` or `See ... when` link or the direct form it permits, descriptive bullets without RFC-2119-style requirement keywords, and no routing Guidelines block.
+- MUST check parent reference routes against the [routing format](./progressive-disclosure.md#wiring-reference-files-from-the-index): a topic heading; the permitted direct form, or a `See ... for:` or `See ... when` link with descriptive bullets; no RFC-2119-style keywords in bullets; and no routing Guidelines block.
 - MUST check that every substantive rule section has a `**Guidelines:**` block after its explanation or demonstration.
 - MUST check that every guideline bullet begins with an RFC-2119 keyword.
 - MUST check that relative Markdown links outside fenced code blocks resolve; this skill's `scripts/check-links.mjs` automates the check (see [cross-referencing.md](./cross-referencing.md)).
