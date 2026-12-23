@@ -31,7 +31,7 @@ Choose a form that makes the behavior easy to follow. A flowchart can trace cach
 
 ## Alternatives Considered
 
-Nest **Alternatives considered** under System design when another approach could work. Explain what the choice makes harder and why you rejected each serious competitor. Future readers can then tell whether the trade-off still holds before reopening the decision. Compare the Rust RFC’s rationale and Michael Nygard’s ADR consequences. [Rust RFC template](https://github.com/rust-lang/rfcs/blob/master/0000-template.md), [Michael Nygard’s ADR format](https://github.com/architecture-decision-record/architecture-decision-record/blob/main/locales/en/templates/decision-record-template-by-michael-nygard/index.md)
+Nest **Alternatives considered** under System design when another approach could work. Explain what the choice makes harder and why you rejected each serious competitor. Future readers can then tell whether the trade-off still holds before reopening the decision. Compare the Rust RFC’s rationale and Michael Nygard’s ADR consequences. [Rust RFC template](https://github.com/rust-lang/rfcs/blob/master/0000-template.md), [Michael Nygard’s ADR format](https://github.com/architecture-decision-record/architecture-decision-record/blob/main/locales/en-001/templates/decision-record-template-by-michael-nygard/index.md)
 
 **Guidelines:**
 
