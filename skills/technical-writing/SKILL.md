@@ -8,9 +8,9 @@ user-invocable: true
 
 Order by engineers', reviewers' and operators' questions. Review by these rules, citing faulty passages.
 
-Choose the part, then the rows matching the request. Open only their files. Never grep `./references`. Combine all rows it asks for. When a task grows, read its new row before acting. `x` means `./references/x.md`.
+Choose the part, then every matching row. Open only their files. Never grep `./references`. When a task grows, read its new row before acting. `x` means `./references/x.md`.
 
-- **Specify a change**: a PRD, feature spec, plan, issue, requirement, criterion, or any part of a design doc or RFC
+- **Specify a change**: a PRD, feature spec, plan, issue, requirement, criterion, or any part of a design doc/RFC
 - **Maintain collections**: `docs/` pages, index, links, migration steps
 - **Write or review**: any other document, even a specification of current behavior
 
@@ -18,7 +18,7 @@ Defer extra skill/reference rules to skill authoring, chat, progress and complet
 
 ## Write or review
 
-Plain English shows exceptions even in specs. For one aspect, open its file alone:
+Plain English shows exceptions even in specs. For one aspect, open its file alone. `docs/` text also takes [its check](#maintain-collections):
 
 - [reader knowledge, access, scope, prerequisites, self-containment, tutorial/how-to/reference/explanation mixes](./references/reader.md)
 - [openings (runbook success, proposal decision, stakes, inaction cost), order, detail, concept timing](./references/structure.md)
@@ -36,7 +36,7 @@ Plain English shows exceptions even in specs. For one aspect, open its file alon
 - [code setup/output, commands, literals, UI labels, fence languages](./references/code.md)
 - [Mermaid, diagram prose, images, captions, alt text, color](./references/visuals.md)
 
-Prose skips collections, but text changed in `docs/` takes its check; a changed answer, its row. Writing or fully reviewing a passage: `passages`, `sentences`, `terms`, `tone`, `vocabulary`, contents' rows; a new section adds `headings`, `structure`. A whole document: all those, `reader`, `accessibility`, `doc-upkeep`, `publishing`.
+Prose skips collections; a changed answer takes its row plus the passage rows. Writing or fully reviewing a passage: `passages`, `sentences`, `terms`, `tone`, `vocabulary`, contents' rows; a new section adds `headings`, `structure`. A whole document: all those, `reader`, `accessibility`, `doc-upkeep`, `publishing`.
 
 ## Specify a change
 
@@ -57,30 +57,30 @@ Below, open `plan-wording` first:
 - [Summary or Todo](./references/summary-todo.md)
 - [UI design: hierarchy, states, accessibility, responsive, copy, choices, mockups](./references/ui-design.md)
 - [system design, data flow, shared state, alternatives](./references/system-design.md)
-- [non-functional requirement: performance, scale, security, reliability](./references/limits.md)
-- [how to verify: steps, bug reproduction, coverage, gates, external evidence](./references/verification.md)
+- [non-functional limit: performance, scale, security, reliability](./references/limits.md)
+- [verification: steps, bug reproduction, coverage, gates, external evidence](./references/verification.md)
 - [path/snippet exceptions, removing implementation detail, beneficiary rationale](./references/examples.md)
 - whole plan or issue: `template`, `sections`, its sections' rows
-- a plan's style, alone or with content, or part of a design doc or RFC, even one sentence: `plan-wording`, its section's row if any, [exceptions](./references/exceptions.md), writing files for what is asked
-- whole design doc or RFC: whole-document files, `sections`, `exceptions`, its sections' rows
+- tightening or restyling a plan, even adding content, or part of a design doc/RFC: `plan-wording`, its section's row if any, [exceptions](./references/exceptions.md), `sentences` to tighten, or the writing files asked for
+- whole design doc/RFC: whole-document files, `sections`, `exceptions`, its sections' rows
 
 ## Maintain collections
 
 Keep current behavior, constraints, procedures and exceptions findable. Plans give intent. Git commits and PRs log changes and checks. Check routes. Edits break links. `docs/` is the docs root.
 
 - [new collection: first index or guide](./references/start.md): with `page-format`, `page-types`, `indexes`
-- [adding, changing, splitting, merging, retiring answers, first guides](./references/placing.md)
+- [adding, changing, splitting, merging, retiring answers; first guides](./references/placing.md)
 - judging the whole collection: [assess](./references/assess.md), `page-format`, `page-types`, `placing`, `links`, `route`; if present, `indexes`, `evidence`, `glossary`, `operations`, `diagrams`
 - [migrating, even a valid bundle or only its steps](./references/migration.md): judging's files, `indexes`, `upkeep`
 - [links: callers, paths, fragments, IDs, citations, exports](./references/links.md); a moved page, renamed heading or stale link adds [route](./references/route.md)
-- [format or metadata only](./references/page-format.md)
-- [approval or export evidence](./references/evidence.md)
+- [format/metadata only](./references/page-format.md)
+- [approval/export evidence](./references/evidence.md)
 - [pre-plan: a change may make pages wrong](./references/upkeep.md)
 - [procedures, permissions, project rules, choices, guarantees, boundaries, contributors](./references/operations.md)
 - [page type](./references/page-types.md), [index](./references/indexes.md), [glossary](./references/glossary.md)
-- [where a collection's diagram goes, offline](./references/diagrams.md), with `visuals`
+- [a diagram's place, offline](./references/diagrams.md), with `visuals`
 
-Checks, diagnosis, page edits, new collections, migration and judging open [setup](./references/check-setup.md) and its format's check, even if you can't run it:
+Any check, diagnosis, page edit (even proposed), new collection, migration or judging also opens [setup](./references/check-setup.md) and its format's check, even if you can't run it:
 
 - plain pages: [check-focused](./references/check-focused.md)
 - OKF root, adoption or new OKF metadata: [check-docs](./references/check-docs.md), [check-root](./references/check-root.md)
