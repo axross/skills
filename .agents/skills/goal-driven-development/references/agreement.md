@@ -23,12 +23,12 @@ A written description loses the very differences a visual review tests.
 ## Asking for approval
 
 Give a summary short enough to read before answering, a few lines rather
-than the plan retold. Choose its content by what this decision turns on. That may be
-what changes and why, what users will notice, what is left out or removed,
-choices made on the human's behalf, risks and what is hard to undo, or
-what happens after approval. These are examples, not headings to fill.
-Leave the rest to the plan, but never omit or soften what could change
-the answer.
+than the plan retold. Choose its content by what this decision turns on.
+That may be what changes and why, what users will notice, what is left out
+or removed, choices made on the human's behalf, risks and what is hard to
+undo, or what happens after approval. These are examples, not headings to
+fill. Leave the rest to the plan, but never omit or soften what could
+change the answer.
 
 The summary stands beside the stored plan. Name its revision and where
 it is. Approval covers that full text, not the summary. For a revised
@@ -37,9 +37,10 @@ since the approved version where one exists and differs, and what that
 means for the decision.
 
 For an approval, the decision the question names is this revision and what
-the plan would change. Question delivery guidance owns wording and placement. Without it, use
-plain words in the human's language and keep the summary, revision and
-location where the human sees them while answering.
+the plan would change. Question delivery guidance owns wording and
+placement. Without it, use plain words in the human's language and keep
+the summary, revision and location where the human sees them while
+answering.
 
 ## Proof of an outcome
 
