@@ -188,6 +188,8 @@ Each provider's setup, invocation and failure handling are in
 
 For skill changes, loading diagnostics or skill-acquisition safeguards, load
 `agent-skill-management` and follow [Agent Skills](./docs/operations/agent-skills.md).
-For content and metadata changes, also load `agent-skill-authoring`. Source,
-installed copies, symlinks, and active loading have distinct evidence; their
-layout belongs to [Directory Structure](./docs/conventions/directory-structure.md).
+For a change under `skills/`, follow [CONTRIBUTING.md](./CONTRIBUTING.md),
+including its checks before a pull request. For content and metadata changes,
+also load `agent-skill-authoring`. Source, installed copies, symlinks, and
+active loading have distinct evidence; their layout belongs to
+[Directory Structure](./docs/conventions/directory-structure.md).

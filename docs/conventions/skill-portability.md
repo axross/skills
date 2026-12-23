@@ -97,7 +97,7 @@ dependency delta and the reviewer's decision in the pull request.
 
 Most bundled validators use Node's standard library. The protected
 Markdownlint runner ships as a private package with the owning skill.
-Install its dependencies using the **consumer setup** in
+Install it outside this repository, with the **consumer setup** in
 `agent-skill-authoring`. The loaded Markdownlint and CLI2 graph includes
 parsing and configuration packages. On an upgrade, check whether the
 runner still works offline after installation and keeps its warning and exit

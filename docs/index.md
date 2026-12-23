@@ -8,6 +8,7 @@ description: Engineering decisions and operating procedures for maintaining this
 
 To contribute a change, start with [Development Setup](./operations/development-setup.md)
 for the toolchain, then follow [Development Workflow](./operations/development-workflow.md).
+For a change to a skill, also follow [Contributing Skills](../CONTRIBUTING.md).
 The [glossary](./glossary.md) defines terms used across these guides.
 
 This collection follows Open Knowledge Format (OKF) v0.3. For its bundle
