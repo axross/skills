@@ -14,12 +14,9 @@ require separate authorization.
 
 ## Requirements
 
-Before merging the PR closing [#1091](https://github.com/axross/skills/issues/1091),
-the maintainer checks the Claude GitHub App's repository selection and actual
-permissions in GitHub settings. Record the non-sensitive result under the
-PR's **Acceptance criteria**. Keep the PR in draft until the evidence confirms
-access to `axross/skills` for reading review material and posting both PR
-comments and inline findings.
+The Claude GitHub App needs access to `axross/skills` for reading review
+material and posting both PR comments and inline findings. The maintainer
+confirms its repository selection and actual permissions in GitHub settings.
 
 The [workflow](../../.github/workflows/claude-review.yaml) uses
 `CLAUDE_CODE_OAUTH_TOKEN` for the model. The job has `contents: read` for

@@ -195,6 +195,8 @@ gate and `npm run format` to apply formatting.
 - [Development Workflow](./docs/operations/development-workflow.md) covers
   approval, verification, review, and the repository's naming conventions
   for commits and pull requests.
+- [Contributing Skills](./CONTRIBUTING.md) covers what a skill change must
+  follow and check here.
 - [Agent Skills](./docs/operations/agent-skills.md) covers working with source
   and installed copies.
 - [Documentation](./docs/index.md) indexes the repository's conventions and

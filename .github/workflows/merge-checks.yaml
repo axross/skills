@@ -1,7 +1,6 @@
 name: Merge Checks
 
-# the project's own CI: the Prettier format check that gates merges. this is the
-# CI the change loop's tail polls after a push.
+# the project's own CI: the Prettier format check that gates merges.
 
 on:
   pull_request:
