@@ -4,7 +4,7 @@
     "adaptive-communication": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "e9223a38a39a1318666715372e9e3483d663867f87a40519f355c6372c136039"
+      "computedHash": "e28727fb71d6eeba36fc170fe706f3ff78a6f16c90b573b40a3637b27675a739"
     },
     "agent-skill-authoring": {
       "source": "./skills",

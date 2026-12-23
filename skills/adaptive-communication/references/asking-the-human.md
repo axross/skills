@@ -21,7 +21,7 @@ A dedicated mechanism makes a choice or free-text reply easier to notice. Check 
 
 **Guidelines:**
 
-- MUST ask through the dedicated mechanism when its contract permits this question and the human can see there, or right before it, what decides the answer. If it returns the human's matching answer, apply it and continue.
+- MUST ask through the dedicated mechanism when its contract permits this question and the human can see there, or right before it, what [Presenting a Decision](#presenting-a-decision) keeps with the question. If it returns the human's matching answer, apply it and continue.
 - MUST use host-permitted turn output as the fallback when no dedicated mechanism qualifies, and hold dependent work until the human answers.
 - SHOULD prefer a more interruptive channel over turn output if the session permits one for that fallback.
 
