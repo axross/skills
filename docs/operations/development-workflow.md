@@ -45,6 +45,7 @@ Every change MUST pass these gates in this order:
 The gates have no size threshold and no self-approval shortcut. They also apply
 to a small documentation edit and to a headless session. A read-only question,
 investigation or review does not enter them unless it produces a project change.
+A documented route is not proof that every host path was exercised.
 
 **Guidelines:**
 
@@ -567,6 +568,9 @@ every commit on the branch. In `goal-driven-development`, "What needs another
 review?" covers which later changes need a fresh round.
 [GitHub Delivery](./github-delivery.md#finding-dispositions) owns the replies.
 
+Before the first request, check the change against
+[Human review for high-risk changes](#human-review-for-high-risk-changes).
+
 **Guidelines:**
 
 - MUST take every dismissal to a human, as
@@ -831,8 +835,7 @@ These changes SHOULD receive human review in addition to post-push review:
 gate, host operation and GitHub record. [GitHub Delivery](./github-delivery.md)
 owns the plan location, the state block, the handover to the pull request, the
 comment marker and the evidence destinations. `github-operation` covers access
-to GitHub and checking each write. A documented route is not proof that every
-host path was exercised.
+to GitHub and checking each write.
 
 ## Working Without an Agent
 
