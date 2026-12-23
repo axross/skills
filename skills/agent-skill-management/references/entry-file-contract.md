@@ -3,15 +3,16 @@
 When writing or auditing an always-loaded project entry file, separate
 the project's routes, values and people from reusable rules. Copying a
 rule here can leave it in force after its owner changes it. Point to
-the loaded skill instead. Each project supplies the values for the
+the loaded skill instead, by name and any topic, as `agent-skill-authoring`'s
+cross-referencing rules set out. Each project supplies the values for the
 placeholders below so agents know which local decisions apply before
 they act.
 
 ## What an entry file carries
 
-An entry file carries six items. Items 2 to 6 have a canonical line, shown
-below with placeholders for the project's own values; item 1 is project-specific
-routing, so it has none. Items 3 to 5 read as one passage.
+An entry file carries six items. Items 2 to 6 have canonical lines below with
+placeholders; item 1 is project-specific, so it has none. Items 3
+to 5 form one passage.
 
 **Example:**
 
@@ -27,12 +28,11 @@ routing, so it has none. Items 3 to 5 read as one passage.
 >
 > 6\. This file is the maintainer's standing request that every change run delegate as `<delegation topic>` in `<actor-orchestration capability>` sets out; the matrix grants no authorization.
 
-The agent-comment marker is the fixed string that labels a comment an agent
-wrote, and the delegation matrix is the actor-orchestration capability's allocation of
-work between the driver and its delegates. The `<conduct capability>` is the
-project's baseline for handling uncertainty, asking and reporting, and the
-`<development capability>` is its baseline for project work; a project without
-one omits that clause.
+The agent-comment marker is the fixed string labeling agent comments. The
+actor-orchestration capability's delegation matrix splits work between driver
+and delegates. The `<conduct capability>` is the project's baseline for
+uncertainty, asking and reporting; the `<development capability>`, for project
+work; a project without one omits that clause.
 
 **Guidelines:**
 
@@ -40,3 +40,4 @@ one omits that clause.
 - MAY add project detail to a canonical line, and MUST keep each of its elements.
 - MAY omit the conduct or development clause where that capability is absent. MUST state the default-branch rule plainly when the change-loop capability is absent. MUST omit the delegation standing request when the actor-orchestration capability is absent.
 - MUST NOT otherwise restate in the entry file a rule that a loaded skill owns; route to the capability instead.
+- MUST NOT link to a skill or its files; they can move.

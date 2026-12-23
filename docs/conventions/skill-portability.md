@@ -30,6 +30,13 @@ instruction can constrain how a task runs. Its presence leaves applicable
 gates and stopping limits in force. `goal-driven-development`'s **Who may
 act?** and **Which results can you wait for?** cover the portable judgment.
 
+A skill may still state exactly two things about an injected instruction,
+without naming a host tool or ranking instruction sources: that it constrains
+mechanics and never skips or relaxes one of the skill's gates, and that it does
+not extend the skill's own stop conditions. They are allowed because a skill
+installed alone may have no project guidance beside it to keep an injected
+instruction from being read as waiving its gates or moving its stops.
+
 For independent review of non-code deliverables, use `technical-grilling`'s
 **Reviewing Deliverables**. That review can apply to read-only work. Use
 `adaptive-communication` for asking and reporting. Host guidance decides
