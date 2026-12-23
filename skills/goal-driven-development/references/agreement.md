@@ -20,6 +20,25 @@ open. Obtain separate selection and approval for each round before building
 on it. Retain the selected originals and relevant states with the agreement.
 A written description loses the very differences a visual review tests.
 
+## Asking for approval
+
+Choose what the summary covers by what this decision turns on. Often that
+is what changes and why, what users will notice, what is left out or
+removed, choices made on the human's behalf, risks and what is hard to
+undo, and what happens after approval. These are examples, not headings
+to fill. Keep it brief enough to read before answering and never omit or
+soften what could change the answer.
+
+The summary stands beside the stored plan. Name its revision and where
+it is. Approval covers that full text, not the summary. For a revised
+plan, lead with what changed since the version the human last saw, and
+since the approved version where one exists and differs, and what that
+means for the decision.
+
+Question delivery guidance owns wording and placement. Without it, use
+plain words in the human's language and keep the summary, revision and
+location where the human sees them while answering.
+
 ## Proof of an outcome
 
 Prefer checks in the tree when equally decisive. For every condition that

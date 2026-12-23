@@ -4,7 +4,7 @@
     "adaptive-communication": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "e456452ad49b787cf55b21f9dedc56ca7e5f85f9b40b5378f0d76071077b1ecd"
+      "computedHash": "e1c10ab0495317d0c9dd073b29fd2cb75dc9454ec4246bb27451f34a848bf0ca"
     },
     "agent-skill-authoring": {
       "source": "./skills",
@@ -54,7 +54,7 @@
     "goal-driven-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "6ed8637666271541e7f3d51c80837600c76ef3a25c3af3bc8f6a9564a565cdbe"
+      "computedHash": "375853f9b810033e07c212c4b7169a061d711fc942de243831a79e7dac1f827b"
     },
     "interface-design": {
       "source": "./skills",

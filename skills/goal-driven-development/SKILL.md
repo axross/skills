@@ -64,11 +64,14 @@ Keep the exact plan, selected design and approval evidence together
 in an issue where required or durable conversation where sufficient.
 Plan changes immediately void approval and dependent results.
 Pause affected work for fresh independent review and human approval.
+Ask for each decision with a short summary of what it turns on, not
+a link alone.
 
 See [agreement.md](./references/agreement.md) for:
 
 - plan preparation, boundary states, design options, external evidence,
   fallbacks and series
+- what an approval or reapproval request shows the human
 - matching stored plans to approval before reliance or amendment,
   including cross-plan changes
 
