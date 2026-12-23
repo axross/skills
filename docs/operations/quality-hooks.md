@@ -24,7 +24,7 @@ effective settings and host trust, see [Agent Sessions](./agent-sessions.md#the-
    [Claude hook reference](https://code.claude.com/docs/en/hooks#posttooluse)
 2. Check both the original path and its resolved target. The trigger accepts
    existing regular `.md` and `.js` files inside the project. Installed skill
-   roots, dependencies, Git metadata, mocks and external symlinks are excluded.
+   roots, dependencies, Git metadata and external symlinks are excluded.
    An internal symlink is eligible only if both identities qualify. The script
    skips traversal, unresolved paths and glob- or control-sensitive names,
    including brackets, braces, wildcards, backslashes and extglob syntax.

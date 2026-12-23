@@ -10,13 +10,13 @@ Maintainers running this repository in Claude Code — and, for the instruments
 the two share, in Codex — use this reference to pick the instrument for a step
 whose _meaning_ another owner already fixed. It maps the portable contracts onto
 those hosts' operations; it grants no tool access and replaces no tool
-definition. [Development Workflow](./development-workflow.md)
-owns this repository's gates, [Loop Engineering](../../skills/loop-engineering/SKILL.md)
-owns transitions and evidence, [Multiagent Orchestration](../../skills/multiagent-orchestration/SKILL.md)
-maps change checkpoints to assignments, and [Professional Behavior](../../skills/professional-behavior/SKILL.md)
-owns decisions and question content. How an injected instruction interacts with
-a gate is stated in
-[Injected Instructions and Gates](../../skills/loop-engineering/references/phase-progression.md#injected-instructions-and-gates).
+definition. [Development Workflow](./development-workflow.md) owns this
+repository's gates and the values it uses. `goal-driven-development` owns
+transitions and evidence, and `multiagent-orchestration` maps change checkpoints
+to assignments. `technical-grilling` owns decisions and question design, and
+`adaptive-communication` owns how a question is delivered and answered.
+[Gates under injected instructions](./development-workflow.md#gates-under-injected-instructions)
+states how an injected instruction interacts with a gate.
 [Amp Execution](./amp-execution.md) is the counterpart for Amp; neither file's
 tool names carry over to the other host. [`CLAUDE.md`](../../CLAUDE.md) owns how
 a Claude Code session meets those gates, and this file defers to it wherever the
@@ -42,23 +42,29 @@ use this wording in its personal `CLAUDE.md`:
 
 > In top-level work, load the professional conduct baseline first. For delegated
 > work, follow the scoped project entry and the assigned role. If its conduct
-> guidance is insufficient, load the conduct skill and its applicable references.
+> guidance is insufficient, load the conduct skills and their applicable
+> references.
 > Reassess when the assignment changes.
 
 The project's [entry](../../AGENTS.md#response-approach) owns local role and
 skill routing. Give a plan reviewer the frozen plan and original request with
-the complete [plan requirements](../../skills/loop-engineering/references/plan-document.md)
-and [deliverable-review criteria](../../skills/professional-behavior/references/reviewing-deliverables.md).
-Assess the plan against both in its fresh review context. A worker producing the plan acquires the applicable conduct
-body and references before its result is relied on. Reuse a complete current
-text retained in that worker's own context. A parent's retrieval, a summary, or
-a skill name in the catalog does not establish that the worker has the text.
+the complete plan requirements and the deliverable-review criteria. The plan
+requirements are in
+[The canonical plan](./development-workflow.md#the-canonical-plan),
+`product-requirement-document-authoring` and `goal-driven-development` ("What
+approval covers"). The criteria are in `technical-grilling` ("Reviewing
+Deliverables"). Assess the plan against both in its fresh review context. A
+worker producing the plan acquires the applicable bodies and references of
+`technical-grilling` and `adaptive-communication` before its result is relied
+on. Reuse a complete current text retained in that worker's own context. A
+parent's retrieval, a summary, or a skill name in the catalog does not establish
+that the worker has the text.
 
 ## Ask the human through the question tool
 
-[Choosing the Route](../../skills/professional-behavior/references/asking-the-human.md#choosing-the-route)
-covers tool eligibility and fallback. For an accepted submission awaiting a
-human answer, see [Awaiting a Reply](../../skills/professional-behavior/references/asking-the-human.md#awaiting-a-reply).
+`adaptive-communication` ("Choosing the Route") covers tool eligibility and
+fallback. Its "Awaiting a Reply" covers an accepted submission that awaits a
+human answer.
 
 Claude Code's dedicated question mechanism is **`AskUserQuestion`**. It renders
 the options as a selectable choice and returns the answer inline, so the run
@@ -75,22 +81,22 @@ on it to wait for a decision.
   rather than on a guess about the environment.
 - Where `AskUserQuestion` is genuinely absent, the turn output is the route.
   This guide names no Claude Code channel more interruptive than it, so the
-  reference's preference for one has nothing to select here — a session that
+  skill's preference for one has nothing to select here — a session that
   finds such a channel establishes it from its own tool surface.
 - Establish that an answer came from the human before acting on it. A prompt
   that resolved without a human-authored answer — timed out, auto-dismissed,
   cancelled — is unanswered, and re-presenting it is what the rule requires;
   treating it as an answer is the fabrication
-  [Asking the Human](../../skills/professional-behavior/references/asking-the-human.md)
-  forbids outright.
+  that `adaptive-communication` ("Asking the Human") forbids outright.
 - In Claude Code, plan approval is asked through `AskUserQuestion` together with
-  the delivery confirmation that [`CLAUDE.md`](../../CLAUDE.md#confirming-delivery-at-the-plan-gate)
-  defines. Where the tool is absent or its usage conditions are unmet, the plan
-  approval and the confirmation's other questions go in turn output, and the gate
-  ends the turn and waits for a resume. A prompt that errored or returned no
-  human answer follows [Recovering an Unanswered Question](../../skills/professional-behavior/references/asking-the-human.md#recovering-an-unanswered-question).
-  For Codex, the gate is a whole plan the human reads at their own pace, so
-  it ends the turn and waits for a resume until its instrument is established.
+  the delivery confirmation that
+  [`CLAUDE.md`](../../CLAUDE.md#confirming-delivery-at-the-plan-gate) defines.
+  Where the tool is absent or its usage conditions are unmet, the plan approval
+  and the confirmation's other questions go in turn output, and the gate ends
+  the turn and waits for a resume. A prompt that errored or returned no human
+  answer follows `adaptive-communication` ("Recovering an Unanswered Question").
+  For Codex, the gate is a whole plan the human reads at their own pace, so it
+  ends the turn and waits for a resume until its instrument is established.
 - `EnterPlanMode` and `ExitPlanMode` write a local plan file. Neither satisfies
   the plan-approval gate, because the artifact the human approves is the plan
   recorded in the tracking issue. Codex's equivalent local plan mode, where its
@@ -98,12 +104,12 @@ on it to wait for a decision.
 
 ## Wait for CI and post-push review
 
-[Waiting Bound](../../skills/loop-engineering/references/post-push-review.md#waiting-bound)
-owns the rules for waiting. This section names the subscription routes that
-exist in Claude Code and states none of those rules again.
-[`CLAUDE.md`](../../CLAUDE.md#waiting-on-a-pull-request) "Waiting on a Pull
-Request" names the tools that open and end the first route and the scheduling
-tools the waiting rule covers.
+[Waiting](./development-workflow.md#waiting) and `goal-driven-development`
+("Waiting for a machine result") own the rules for waiting. This section names
+the subscription routes that exist in Claude Code and states none of those rules
+again. [`CLAUDE.md`](../../CLAUDE.md#waiting-on-a-pull-request) "Waiting on a
+Pull Request" names the tools that open and end the first route and the
+scheduling tools the waiting rule covers.
 
 Two subscription routes exist in Claude Code:
 
@@ -113,17 +119,18 @@ Two subscription routes exist in Claude Code:
 | A delegated worker's completion notification     | The worker's result, when it finishes                                | Anything the worker does not report                                                                             |
 
 A worker's notification route ends with its handback. Where the session provides
-neither route, the no-route case in Waiting Bound applies, and `CLAUDE.md` lists
-the scheduling tools it covers. Injected GitHub-integration guidance to
-subscribe until a pull request merges or closes is handled under
-[Injected Instructions and Gates](../../skills/loop-engineering/references/phase-progression.md#injected-instructions-and-gates).
+neither route, the no-route case in [Waiting](./development-workflow.md#waiting)
+applies, and `CLAUDE.md` lists the scheduling tools it covers.
+[Gates under injected instructions](./development-workflow.md#gates-under-injected-instructions)
+covers injected GitHub-integration guidance to subscribe until a pull request
+merges or closes.
 
 ## Choose the working location before touching files
 
-[Writing and Recovery](../../skills/loop-engineering/references/writer-ownership-and-recovery.md)
-requires the actual workspace identity to be established before writing, and
-leaves the arrangement to project policy and the assignment. This is that
-policy for Claude Code.
+`multiagent-orchestration` ("Writing Coordination") requires the actual
+workspace identity to be established before writing, and leaves the arrangement
+to project policy and the assignment. This section is that policy for Claude
+Code:
 
 - In a cloud session the checkout is already isolated and ephemeral, so
   implement directly in it.
@@ -134,18 +141,17 @@ policy for Claude Code.
   is the cost this rule exists to avoid. `EnterWorktree` and `ExitWorktree`
   manage one where the session exposes them; `git worktree add` is equivalent
   and needs no tool.
-- Either way, work on a branch outside the default branch. `claude/` is the
-  namespace [the branch-governance sweep](./development-workflow.md#the-branch-governance-sweep)
-  observes; a namespace never authorizes a push.
+- Either way, work on a branch outside the default branch. A branch namespace,
+  such as `claude/`, never authorizes a push.
 - Remove the worktree only once its branch is pushed and its work is accounted
   for. A worktree deleted with unpushed commits destroys the evidence the
   append-only recovery rules depend on.
-- After the change merges or closes, Loop's
-  [Release a Finished Change](../../skills/loop-engineering/references/phase-progression.md#release-a-finished-change)
-  decides whether the worktree goes. Inspect the active `ExitWorktree`
-  contract before proposing cleanup. Check its same-session requirement,
-  who can request removal, whether it also deletes the branch, and what it
-  does with commits missing from the original branch after a squash merge.
+- After the change merges or closes,
+  [Release of local resources](./development-workflow.md#release-of-local-resources)
+  decides whether the worktree goes. Inspect the active `ExitWorktree` contract
+  before proposing cleanup. Check its same-session requirement, who can request
+  removal, whether it also deletes the branch, and what it does with commits
+  missing from the original branch after a squash merge.
 
   - A worktree `EnterWorktree` created, in this session or an earlier one, is
     host-owned: keep it and its branch, and report them as removable.
@@ -155,12 +161,11 @@ policy for Claude Code.
 
 ## Route a read, and task an investigator
 
-The active host selects the route for a standalone investigation or review.
-For a delegated investigation, use Multiagent Orchestration's
-[assignment and material-fidelity contracts](../../skills/multiagent-orchestration/references/implementation-package.md).
-This section supplies the configured Claude Code
-actors. Amp uses its own routes, and Codex must establish its capabilities
-from its current session.
+The active host selects the route for a standalone investigation or review. For
+a delegated investigation, use the assignment and material-fidelity contracts of
+`multiagent-orchestration` ("Assignment" and "Material Fidelity"). This section
+supplies the configured Claude Code actors. Amp uses its own routes, and Codex
+must establish its capabilities from its current session.
 
 - [`.claude/agents/investigator.md`](../../.claude/agents/investigator.md) remains the configured reader for a bounded
   investigation question, invoked through the `Agent` tool as
@@ -176,19 +181,19 @@ from its current session.
   naming conventions where no project definition is needed.
 - Direct tools supply exact lookups or bounded extracts through an
   offset-and-limit read, field selection, or bounded grep.
-- The configured actor is not required for an exact lookup the parent can make in
-  one call, and is unavailable where the session exposes no eligible `Agent`
+- The configured actor is not required for an exact lookup the parent can make
+  in one call, and is unavailable where the session exposes no eligible `Agent`
   route. Use the permitted direct read for that question instead; unavailability
-  for that assignment does not skip a Loop review checkpoint.
+  for that assignment does not skip a review checkpoint of the change.
 
 ## Read the delegation determination
 
 The session's actual instruction sources and priorities, together with its tool
-usage conditions, determine whether a proposed spawn is permitted.
-At a change checkpoint, record the determination and its grounds under
-[Checkpoint Qualification](../../skills/multiagent-orchestration/references/subagent-delegation.md#checkpoint-qualification)
-and carry that evidence into [Loop run state](../../skills/loop-engineering/references/run-state-and-reporting.md).
-Check the following sources in the current session:
+usage conditions, determine whether a proposed spawn is permitted. At a change
+checkpoint, record the determination and its grounds as
+`multiagent-orchestration` ("Checkpoint Qualification") says, and carry that
+evidence into the run state as `goal-driven-development` ("Eligibility records")
+says. Check the following sources in the current session:
 
 - Whether the `Agent` tool appears in the session's own tool list, and which
   `subagent_type` values it accepts. An absent tool is a missing capability,
@@ -204,10 +209,9 @@ Check the following sources in the current session:
 
 ## Classify a spawned role's model and effort
 
-[Model and Effort Certainty](../../skills/multiagent-orchestration/references/role-reporting.md#model-and-effort-certainty)
-requires every spawned role's model and effort to be classified `verified`,
-`declared`, or `unknown`, and forbids reporting a declared value as verified.
-In Claude Code:
+`multiagent-orchestration` ("Model and Effort Certainty") requires every spawned
+role's model and effort to be classified `verified`, `declared`, or `unknown`,
+and forbids reporting a declared value as verified. In Claude Code:
 
 | Source                                                           | Certainty  |
 | ---------------------------------------------------------------- | ---------- |
@@ -219,10 +223,9 @@ In Claude Code:
 `.claude/agents/implementer.md`, `reviewer.md`, and `investigator.md` each pin
 `model:` and `effort:`, so a spawn that does not override them reads `declared`
 from that frontmatter. The override mechanism here is the `Agent` tool's own
-`model` argument, which is what the reference's rule on a discarded pin applies
-to.
-See [Development Workflow](./development-workflow.md#configured-actors) for
-the configured actor roles and assignment boundaries.
+`model` argument, which is what the skill's rule on a discarded pin applies to.
+See [Development Workflow](./development-workflow.md#configured-actors) for the
+configured actor roles and assignment boundaries.
 
 ## Keep host operations separate
 
