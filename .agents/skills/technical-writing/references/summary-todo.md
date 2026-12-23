@@ -1,5 +1,7 @@
 # Summary and Todo
 
+Read [plan-wording.md](./plan-wording.md) first. Its rules apply here too.
+
 **Todo** has no counterpart in the sources and is this skill's own addition. Sources for **Summary**: [Google's design-docs practice](https://www.industrialempathy.com/posts/design-docs-at-google/), the [Rust RFC template](https://github.com/rust-lang/rfcs/blob/master/0000-template.md), and the [RFC Style Guide (RFC 7322)](https://www.rfc-editor.org/rfc/rfc7322).
 
 ## Summary

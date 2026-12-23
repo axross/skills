@@ -1,5 +1,7 @@
 # Verification Strategy Craft
 
+Read [plan-wording.md](./plan-wording.md) first. Its rules apply here too.
+
 Repeatable checks let another reviewer confirm the result.
 
 Apply this reference when drafting or reviewing the **Verification strategy** section of a spec — the ordered list describing how to confirm the work is done. It follows Acceptance criteria: the criteria say _what_ done means; the strategy says _how_ a person or pipeline checks it. Sourced from test-planning and bug-reporting practice: the [ISTQB glossary on test strategy](https://glossary.istqb.org/en_US/term/test-strategy) and [test plan](https://glossary.istqb.org/en_US/term/test-plan), the [Kubernetes KEP template's test plan](https://github.com/kubernetes/enhancements/blob/master/keps/NNNN-kep-template/README.md), and [Mozilla's bug-writing guidelines](https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html).

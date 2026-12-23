@@ -1,5 +1,7 @@
 # System Design Section Framing
 
+Read [plan-wording.md](./plan-wording.md) first. Its rules apply here too.
+
 Show where decisions bind others so readers can weigh the cost of reversing them.
 
 See [sections.md](./sections.md#system-design) when deciding whether the plan needs the section.

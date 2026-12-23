@@ -1,5 +1,7 @@
 # Background
 
+Read [plan-wording.md](./plan-wording.md) first. Its rules apply here too.
+
 Define the need first so a proposed solution cannot silently set scope.
 
 Apply this reference when drafting or reviewing **Background** with its **Assumptions** subsection, before any UI, system-design, or implementation detail. See [assumptions.md](./assumptions.md) when writing that subsection. Sources: [Perforce's PRD guide](https://www.perforce.com/blog/alm/how-write-product-requirements-document-prd), [ProductPlan's problem-statement guide](https://www.productplan.com/learn/guide-to-writing-an-effective-problem-statement), [Intercom's "start with a problem statement"](https://www.intercom.com/blog/how-to-write-problem-statements/), and [GitHub's native mermaid rendering](https://github.blog/developer-skills/github/include-diagrams-markdown-files-mermaid/).

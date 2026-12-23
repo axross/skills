@@ -27,7 +27,7 @@ Plain English shows exceptions even in specs. For one aspect, even in a rewrite,
 - [writing links](./references/doc-links.md)
 - [accessibility](./references/accessibility.md)
 - [upkeep: stale/duplicate text, owner, review date](./references/doc-upkeep.md)
-- [before publishing](./references/publishing.md)
+- [publishing](./references/publishing.md)
 - [wordy, unclear sentences: actors, person, tense, sequence, verbs, filler, colon labels, pronouns](./references/sentences.md)
 - [terms, acronyms in a text](./references/terms.md)
 - [tone, blame, inclusion, dates, units](./references/tone.md)
@@ -45,7 +45,7 @@ A plan speaks from the beneficiary's viewpoint, naming no incidental implementat
 One file answers these:
 
 - [plan length or detail, vague claims](./references/plan-wording.md)
-- [whether a plan needs a section](./references/sections.md); order, nesting or omissions add [template](./references/template.md)
+- [whether a plan needs a section](./references/sections.md); order, nesting, omissions add [template](./references/template.md)
 
 Below, open `plan-wording` first:
 
@@ -68,7 +68,7 @@ Below, open `plan-wording` first:
 
 Keep current behavior, constraints, procedures and exceptions findable. Plans give intent. Git commits and PRs log changes and checks. Check routes. Edits break links. `docs/` is the docs root.
 
-- [new collection: first index or guide](./references/start.md): with `page-format`, `page-types`, `indexes`
+- [new collection: first index/guide](./references/start.md): with `page-format`, `page-types`, `indexes`
 - [adding, changing, splitting, merging, retiring answers; first guides](./references/placing.md)
 - judging a collection: [assess](./references/assess.md), `page-format`, `page-types`, `placing`, `links`, `route`; if present, `indexes`, `evidence`, `glossary`, `operations`, `diagrams`
 - [migrating, even a valid bundle or its steps](./references/migration.md): judging's files, `indexes`, `upkeep`
@@ -77,11 +77,11 @@ Keep current behavior, constraints, procedures and exceptions findable. Plans gi
 - [approval/export evidence](./references/evidence.md)
 - [pre-plan: change may make pages wrong](./references/upkeep.md)
 - [procedures, permissions, project rules, choices, guarantees, boundaries, contributors](./references/operations.md)
-- [page type](./references/page-types.md), [index](./references/indexes.md), [glossary](./references/glossary.md)
+- [page type](./references/page-types.md), [index and its links](./references/indexes.md), [glossary](./references/glossary.md)
 - [a diagram's place, offline](./references/diagrams.md), with `visuals`
 
 A check, diagnosis, page edit (even proposed), new collection, migration or judging also opens [setup](./references/check-setup.md) and its format's check, even if you can't run it:
 
 - plain pages: [check-focused](./references/check-focused.md)
-- OKF root, adoption or new OKF metadata: [check-docs](./references/check-docs.md), [check-root](./references/check-root.md)
+- OKF root, adoption, new OKF metadata: [check-docs](./references/check-docs.md), [check-root](./references/check-root.md)
 - export: `check-docs`, [check-export](./references/check-export.md)

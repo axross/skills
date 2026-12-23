@@ -1,5 +1,7 @@
 # Non-Functional Requirements
 
+Read [plan-wording.md](./plan-wording.md) first. Its rules apply here too.
+
 Include top-level **Non-functional requirements** whenever technical, architectural or security constraints matter beyond behavior, even without System design. A scoped target such as “95th percentile under 200ms” lets reviewers compare implementations. “Fast” or “scalable” cannot. [AWS ADR guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html) treats performance, availability and security requirements as consequences of a decision. Omit with a reason when none apply.
 
 **Guidelines:**

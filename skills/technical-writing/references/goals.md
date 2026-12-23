@@ -1,5 +1,7 @@
 # Goals and Non-goals
 
+Read [plan-wording.md](./plan-wording.md) first. Its rules apply here too.
+
 Source: [Product Talk on product outcomes](https://www.producttalk.org/product-outcomes/).
 
 Each goal names an achievable outcome against which readers can judge the finished work. A non-goal excludes a plausible addition, so a later request for it prompts a scope decision. Disclaimers and inverted goals draw no useful boundary.

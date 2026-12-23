@@ -1,5 +1,7 @@
 # Functional Requirements Craft
 
+Read [plan-wording.md](./plan-wording.md) first. Its rules apply here too.
+
 A task can finish while the user still lacks the promised behavior.
 
 Apply this reference when drafting or reviewing a requirement in the **Functional requirements** section of a spec. Sourced from RFC and product-spec practice: [Intercom's job stories](https://www.intercom.com/blog/using-job-stories-design-features-ui-ux/), the [EARS requirement notation](https://alistairmavin.com/ears/), and [ISO/IEC/IEEE 29148](https://www.iso.org/standard/72089.html). See [sections.md](./sections.md#functional-requirements) when deciding whether the plan needs the section.

@@ -1,5 +1,7 @@
 # Assumptions and Open Questions
 
+Read [plan-wording.md](./plan-wording.md) first. Its rules apply here too.
+
 ## Assumptions vs. Open Questions
 
 An assumption is a belief the plan depends on. Put it where the reader first encounters the problem so they can see what to revisit if it proves false. Ask blocking questions before finalizing the plan and keep non-blocking ones at the end.

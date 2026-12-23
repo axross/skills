@@ -1,5 +1,7 @@
 # Acceptance Criteria Craft
 
+Read [plan-wording.md](./plan-wording.md) first. Its rules apply here too.
+
 Test the promised property so harmless edits still pass.
 
 Apply this reference when drafting or reviewing the **Acceptance criteria** section — the checklist a reviewer uses to judge a finished change against a spec. It sits after the requirements sections (Functional and Non-functional requirements), so every criterion has something earlier in the document to trace to, and is followed by the Verification strategy section that describes how to check it (see [verification.md](./verification.md), when writing that section). Sourced from INVEST-adjacent testability practice and BDD/Gherkin acceptance-criteria craft: [LogRocket's INVEST guide](https://blog.logrocket.com/product-management/writing-meaningful-user-stories-invest-principle/), [Agile Alliance's INVEST glossary entry](https://agilealliance.org/glossary/invest/), [AltexSoft's acceptance-criteria guide](https://www.altexsoft.com/blog/acceptance-criteria-purposes-formats-and-best-practices/), [Adaptive US on acceptance criteria](https://www.adaptiveus.com/blog/how-to-leverage-nfrs-to-develop-acceptance-criteria), and [Cucumber's Gherkin style guide](https://cucumber.io/docs/bdd/better-gherkin/).
