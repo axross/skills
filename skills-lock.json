@@ -36,6 +36,11 @@
       "sourceType": "local",
       "computedHash": "b315386068880aa2a018fc38da50257ad3334c148b6fcacdc3f01cfce9eea5cd"
     },
+    "declarative-component-ui": {
+      "source": "./skills",
+      "sourceType": "local",
+      "computedHash": "582578fca43867dda88ba48300e064de533d2583d5b360f9ad5d594adcb3ecb7"
+    },
     "effective-data-querying": {
       "source": "./skills",
       "sourceType": "local",
@@ -45,11 +50,6 @@
       "source": "./skills",
       "sourceType": "local",
       "computedHash": "cd2e4830a047057f16f6fbcd5c09580b9ccd5626aa59965129d54eeaf81ecb9c"
-    },
-    "expo-app-development": {
-      "source": "./skills",
-      "sourceType": "local",
-      "computedHash": "aa6145f5a500b117d1f1a8b2e3f31171f6d951cc2a6b7764657e9db8fff353d6"
     },
     "github-operation": {
       "source": "./skills",
@@ -81,11 +81,6 @@
       "sourceType": "local",
       "computedHash": "ec0bf2b6ecf281dbcee7b2874746ea332dc4c4b8c3cb1e008e19d2e9d0eb3095"
     },
-    "next-app-development": {
-      "source": "./skills",
-      "sourceType": "local",
-      "computedHash": "0901a2a49ce2d6e18ed9d835c58226bc87344506ae2abf9675acea15e667f789"
-    },
     "product-requirement-document-authoring": {
       "source": "./skills",
       "sourceType": "local",
@@ -95,16 +90,6 @@
       "source": "./skills",
       "sourceType": "local",
       "computedHash": "5cbfc6e9f671b359e586060a4c18b72288c254bc1e906c59a4918a299cfe60ff"
-    },
-    "react-component-development": {
-      "source": "./skills",
-      "sourceType": "local",
-      "computedHash": "8591a7f1a1b392fe506451e4878399146a0b4cf222fe21d99cb3324e7cb257f3"
-    },
-    "react-component-styling": {
-      "source": "./skills",
-      "sourceType": "local",
-      "computedHash": "d5ae60204c84c876b9cd988ab607fdf5a4ad219d95490f5f8cac6f50bf088b3a"
     },
     "sentry-instrumentation": {
       "source": "./skills",
@@ -120,11 +105,6 @@
       "source": "./skills",
       "sourceType": "local",
       "computedHash": "d47088e2f7f938f3d17f8474796a80265532fffeea654b040a7b472c81953816"
-    },
-    "tanstack-query-development": {
-      "source": "./skills",
-      "sourceType": "local",
-      "computedHash": "6c1800a8a66cba32947023e58daf079e812d2efc3257ee15ef2b80856998c10c"
     },
     "technical-document-authoring": {
       "source": "./skills",
