@@ -17,10 +17,9 @@ to assignments. `technical-grilling` owns decisions and question design, and
 `adaptive-communication` owns how a question is delivered and answered.
 [Gates under injected instructions](./development-workflow.md#gates-under-injected-instructions)
 states how an injected instruction interacts with a gate.
-[Amp Execution](./amp-execution.md) is the counterpart for Amp; neither file's
-tool names carry over to the other host. [`CLAUDE.md`](../../CLAUDE.md) owns how
-a Claude Code session meets those gates, and this file defers to it wherever the
-two overlap, except the unavailable-tool and Codex cases, which stay here.
+[`CLAUDE.md`](../../CLAUDE.md) owns how a Claude Code session meets those
+gates, and this file defers to it wherever the two overlap, except the
+unavailable-tool and Codex cases, which stay here.
 
 **Codex reads this file too, for the instruments it shares.** A Codex session
 takes the same portable contracts and the same repository gates, and this file
@@ -164,8 +163,10 @@ Code:
 The active host selects the route for a standalone investigation or review. For
 a delegated investigation, use the assignment and material-fidelity contracts of
 `multiagent-orchestration` ("Assignment" and "Material Fidelity"). This section
-supplies the configured Claude Code actors. Amp uses its own routes, and Codex
-must establish its capabilities from its current session.
+supplies the configured Claude Code actors, and Codex must establish its
+capabilities from its current session. A standalone investigation or review
+assignment also follows the base-revision rule in
+[Delegation](./development-workflow.md#delegation).
 
 - [`.claude/agents/investigator.md`](../../.claude/agents/investigator.md) remains the configured reader for a bounded
   investigation question, invoked through the `Agent` tool as

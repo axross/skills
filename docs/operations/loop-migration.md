@@ -38,10 +38,10 @@ Each question has one governing source:
   `multiagent-orchestration` qualifies the actor, transfers the assignment and
   checks the result. The host supplies the permitted tool.
 - **Which host tool can carry out the assignment with the required materials and
-  permissions?** [Amp Execution](./amp-execution.md) and
-  [Claude Code and Codex Execution](./claude-code-execution.md) map the
-  assignment to tools the session exposes. [Agent Skills](./agent-skills.md)
-  covers installation and how to establish which skill the host loaded.
+  permissions?** [Claude Code and Codex Execution](./claude-code-execution.md)
+  maps the assignment to tools the session exposes.
+  [Agent Skills](./agent-skills.md) covers installation and how to establish
+  which skill the host loaded.
 - **Which reviewer runs, and what must the published review cover?**
   [AGENTS.md](../../AGENTS.md#code-review-rules) selects the route for the host.
   [Code Review operations](./code-review.md) owns setup and invocation, and

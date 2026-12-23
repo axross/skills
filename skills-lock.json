@@ -64,7 +64,7 @@
     "multiagent-orchestration": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "ec0bf2b6ecf281dbcee7b2874746ea332dc4c4b8c3cb1e008e19d2e9d0eb3095"
+      "computedHash": "9e3e024acfd66338142e0f994aa67a3fd91a6c2300d21184cf89dffe38c922da"
     },
     "product-requirement-document-authoring": {
       "source": "./skills",

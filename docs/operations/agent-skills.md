@@ -6,8 +6,8 @@ description: Install and refresh distributed skills, check discovery, source ide
 
 # Agent Skills
 
-This document holds this repository's skill procedures for Codex, Claude Code
-and Amp, and the register of departures that the maintainer adopted.
+This document holds this repository's skill procedures for Codex and Claude
+Code, and the register of departures that the maintainer adopted.
 [Directory Structure](../conventions/directory-structure.md) covers where the
 source and the two installed roots live; `agent-skill-management` covers the
 general lifecycle and evidence model these host procedures apply.
@@ -87,7 +87,8 @@ in Codex remains unverified by the listing.
    [skill location and precedence rules](https://code.claude.com/docs/en/skills#where-skills-live).
    Among ordinary roots the documented order is enterprise, then personal, then
    project. A same-name personal install can therefore mask a project pin.
-   Plugin-qualified names have a distinct scope.
+   Plugin-qualified names have a distinct scope. Do not change plugin
+   registration to repair this library's installation.
 2. Identify the intended source revision. Compare its body and applicable
    references with the project installation, inspect the relevant
    `skills-lock.json` entry and compare any same-name personal candidate.
@@ -122,53 +123,13 @@ Keep missing actor, reference or delivery evidence unknown. For an adopter
 comparison, keep private paths and transcripts local and share the result and
 its limits in aggregate.
 
-## Verify Amp's selected source and content
-
-Use [Amp's skill documentation](https://ampcode.com/docs/customize/skills)
-and check the active session's tool contracts. A child session can expose
-different tools from its parent.
-
-That documentation has Amp's current precedence, for diagnosing a collision. A
-local global skill can mask this project. The `.claude/skills/` name is not a
-compatibility defect; this repository's links resolve to the existing
-`.agents/skills/` content.
-
-After an authorized refresh, verify the intended skill in the active thread:
-
-1. Record the expected source path and a distinguishing passage from the updated
-   body. Compare the installed files against source and inspect the lockfile
-   diff.
-2. Ask Amp to list the available skills and where each came from. For a separate
-   shell inventory, use `amp skills list --json`; that inventory does not prove
-   the existing thread's state.
-3. Use the active thread's `reload_skills` tool. It rescans local directories and
-   refreshes server-managed skills. Running `amp skills list` in a shell does
-   **not** reload the thread.
-4. Invoke the intended skill with the thread's skill-loading tool. Compare the
-   returned base directory and body with the expected source and distinguishing
-   passage recorded in step 1 for this refresh.
-5. Evaluate the returned evidence using the evidence model named above.
-
-When the result is missing or unexpected, diagnose before changing files:
-
-- Inspect same-name sources and symlink targets; different path strings can
-  resolve to the same content. Identify the actual selected source rather than
-  treating every alias as a collision.
-- Check `amp.skills.disableClaudeCodeSkills` when only a Claude-compatible
-  location is missing. Disabled compatibility discovery does not disable this
-  repository's `.agents/skills/` root and does not justify adding another tree.
-- Check broken links, source access, and metadata diagnostics separately. Keep
-  standard metadata rules with skill authoring. For host extensions, consult
-  the active host's documentation rather than removing another host's fields
-  merely because Amp does not use them.
-- Treat plugin-bundled names such as `<plugin-name>:<skill-name>` as qualified
-  names, not bare-name collisions. Do not change plugin registration to repair
-  this library's installation.
-
 ## Exercise failure cases without changing global skills
 
 Run this matrix when changing the host integration or the loading evidence
-model. An ordinary skill-content refresh needs only the host procedure above.
+model. An ordinary skill-content refresh needs only the
+[discovery check](#check-discovery-in-codex-and-claude-code) and, for a
+collision in Claude Code, the
+[same-name diagnosis](#diagnose-a-same-name-skill-in-claude-code).
 
 Use an isolated test installation and distinct body passages to distinguish
 the expected and unexpected sources. Do not edit personal/global skills or
@@ -179,7 +140,6 @@ the available host, recording its scope separately from static walkthroughs:
 | --------------------------------------------------- | --------------------------------------------------------------------------------- |
 | Install passes, another same-name source wins       | Installation passes; active source mismatch                                       |
 | Disk changes while the session retains the old body | Source agreement passes; active body remains stale until reload and re-invocation |
-| Compatibility discovery is disabled                 | Claude-compatible candidate absent; no duplicate tree created                     |
 | Source or load evidence is hidden                   | Active verification unavailable, not success                                      |
 
 If an isolated host run is unavailable, record the unexecuted case and its

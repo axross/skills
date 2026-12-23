@@ -10,8 +10,8 @@ Identify the host and event before diagnosing a file that still needs repair.
 In Claude Code, the [local settings example](../../.claude/settings.local-example.json)
 registers both PostToolUse and Stop. Bootstrap copies the example into local
 settings when enabled. [Codex](../../.codex/hooks.json) registers the shared Stop
-check. Amp uses the [formatting commands](./development-setup.md#commands). For startup,
-effective settings and host trust, see [Agent Sessions](./agent-sessions.md#the-session-start-hook).
+check. For startup, effective settings and host trust, see
+[Agent Sessions](./agent-sessions.md#the-session-start-hook).
 
 ## An edit escaped repair
 
