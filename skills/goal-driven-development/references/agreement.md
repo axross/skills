@@ -22,12 +22,13 @@ A written description loses the very differences a visual review tests.
 
 ## Asking for approval
 
-Choose what the summary covers by what this decision turns on. Often that
-is what changes and why, what users will notice, what is left out or
-removed, choices made on the human's behalf, risks and what is hard to
-undo, and what happens after approval. These are examples, not headings
-to fill. Keep it brief enough to read before answering and never omit or
-soften what could change the answer.
+Give a summary short enough to read before answering, a few lines rather
+than the plan retold. Choose what this decision turns on and leave the
+rest to the plan. That may be what changes and why, what users will
+notice, what is left out or removed, choices made on the human's behalf,
+risks and what is hard to undo, or what happens after approval. These are
+examples, not headings to fill. However short, never omit or soften what
+could change the answer.
 
 The summary stands beside the stored plan. Name its revision and where
 it is. Approval covers that full text, not the summary. For a revised

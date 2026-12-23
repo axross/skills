@@ -11,7 +11,7 @@ A parent can relay a decision but cannot answer it. Never supply the answer, eve
 - MUST ask visibly. Never bury a question in prose, a document or a summary ending “let me know if you'd prefer otherwise”.
 - MUST give the host or parent the question, owner, why needed, affected or blocked work and 2–4 concrete options with consequences. Mark your default recommended with reasons and available evidence. Invite other answers even without a built-in choice.
 - MUST make turn output self-contained. Preserve labels, consequences and order where choices are allowed. For plain questions accept free text.
-- MUST summarize material the choice rests on, such as a plan, diff or report, so the human can decide without opening it. Say in plain words what bears on the answer, including what counts against your recommendation, then where the full text is, with a link where one exists.
+- MUST summarize material the choice rests on, such as a plan, diff or report, so the human can decide without opening it. Say briefly, in plain words, what bears on the answer, including what counts against your recommendation, then where the full text is, with a link where one exists.
 - MUST NOT let a summary replace what has to be seen to judge it, such as rendered options.
 - MUST keep with the question what is being decided, what could change the answer and where the full text is. A prompt can hide earlier text, so put these in the question or its options, even when a message before it says so too. What does not fit goes right before the prompt only where it stays visible there.
 
