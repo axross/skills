@@ -75,7 +75,7 @@ A closing keyword closes the issue on merge. A later revert can reopen it. Plain
 **Guidelines:**
 
 - MUST link the tracking issue with a closing keyword (e.g. `Closes #123`) in the pull request body when one exists, except in a part of a split change other than its last, which refers to the issue without one (e.g. `Part of #123`); [Linking and Merging a Split Change](./pull-request-size.md#linking-and-merging-a-split-change) owns that exception.
-- MUST NOT put closing keywords or `@`-mentions in commit messages — every copy, cherry-pick, and fork push of the commit re-fires the automation and re-pings the people.
+- MUST NOT put closing keywords or `@`-mentions in commit messages you write unless the repository's rule asks for one — every copy, cherry-pick, and fork push of the commit re-fires the automation and re-pings the people.
 - SHOULD link related non-tracking context (prior pull requests, discussions, design docs) as plain references without closing keywords.
 
 ## Acceptance Criteria and Residual Risk
@@ -108,7 +108,7 @@ Visible risks direct scrutiny and help affected readers plan recovery.
 
 **Guidelines:**
 
-- For breaking changes, MUST state what breaks, who is affected and how to migrate. Mark the title with the project's breaking marker or, if absent, plain words.
+- For breaking changes, MUST state what breaks, who is affected and how to migrate. Mark the title with the project's breaking marker. Use plain words instead only where the project has no marker or a tool that reads the title does not parse it.
 - SHOULD flag risky or contentious areas of the diff explicitly rather than letting the reviewer discover them.
 - SHOULD note rollback considerations when the change is hard to reverse (migrations, config, persisted formats).
 
