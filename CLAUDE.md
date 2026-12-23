@@ -44,7 +44,8 @@ When a
 decision includes plan approval, use it for item 1.
 
 1. “Do you approve this revision of the plan for implementation?” Offer
-   approval, revision and decline at ordinary approval.
+   approval, revision and decline at ordinary approval. For what this
+   question shows, follow `goal-driven-development` (“Asking for approval”).
 2. “If you approve, do you request a draft pull request and do you request
    subagents for these roles?” Ask only for requests still required by Claude
    Code. If both are missing, offer a draft PR with or without subagents

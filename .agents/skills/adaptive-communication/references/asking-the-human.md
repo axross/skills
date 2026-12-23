@@ -11,6 +11,9 @@ A parent can relay a decision but cannot answer it. Never supply the answer, eve
 - MUST ask visibly. Never bury a question in prose, a document or a summary ending “let me know if you'd prefer otherwise”.
 - MUST give the host or parent the question, owner, why needed, affected or blocked work and 2–4 concrete options with consequences. Mark your default recommended with reasons and available evidence. Invite other answers even without a built-in choice.
 - MUST make turn output self-contained. Preserve labels, consequences and order where choices are allowed. For plain questions accept free text.
+- MUST summarize material the choice rests on, such as a plan, diff or report, so the human can decide without opening it. Say briefly, in plain words, what bears on the answer, including what counts against your recommendation, then where the full text is, with a link where one exists.
+- MUST NOT let a summary replace what has to be seen to judge it, such as rendered options.
+- MUST keep with the question what is being decided, what could change the answer and where any full text is. A prompt can hide earlier text, so put these in the question or its options, even when a message before it says so too. What does not fit goes right before the prompt only where it stays visible there.
 
 ## Choosing the Route
 
@@ -18,7 +21,7 @@ A dedicated mechanism makes a choice or free-text reply easier to notice. Check 
 
 **Guidelines:**
 
-- MUST ask through the dedicated mechanism when its contract permits this question. If it returns the human's matching answer, apply it and continue.
+- MUST ask through the dedicated mechanism when its contract permits this question and the human can see there, or right before it, what [Presenting a Decision](#presenting-a-decision) keeps with the question. If it returns the human's matching answer, apply it and continue.
 - MUST use host-permitted turn output as the fallback when no dedicated mechanism qualifies, and hold dependent work until the human answers.
 - SHOULD prefer a more interruptive channel over turn output if the session permits one for that fallback.
 
