@@ -33,11 +33,11 @@ weaken the frozen install. No check enforces the `npm ci` rule, so a reviewer
 checks it.
 
 Warm agent startup is a different boundary: SessionStart retains `npm install`
-for dependency reuse, and orb setup skips an unchanged warm restore. Replacing
-these with `npm ci` would discard cached `node_modules`, not improve the cold
-gate. [Agent Sessions](../operations/agent-sessions.md) owns those lifecycle
-paths; [Development Setup](../operations/development-setup.md#commands) defines
-both dependency commands.
+for dependency reuse. Replacing it with `npm ci` would discard cached
+`node_modules`, not improve the cold gate.
+[Agent Sessions](../operations/agent-sessions.md) owns that lifecycle path;
+[Development Setup](../operations/development-setup.md#commands) defines both
+dependency commands.
 
 `merge-checks.yaml` excludes no path from the gate. An exclusion added to it
 MUST NOT key on a branch name: on a `pull_request` trigger, `branches` and

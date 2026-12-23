@@ -6,7 +6,7 @@
 JavaScript tooling. [README.md](./README.md) owns its catalog and links
 [Development Setup](./docs/operations/development-setup.md) for its commands;
 [docs/index.md](./docs/index.md) indexes project conventions and operations.
-Claude Code, Codex, and Amp use the same capability sources, not separate
+Claude Code and Codex use the same capability sources, not separate
 host-specific skill libraries.
 
 This repository's agent-comment marker is `<!-- ai-agent -->`. Its default
@@ -65,9 +65,6 @@ standalone investigation or review, follow the active host's
 
 Select guidance from the actual session, not a directory's host name:
 
-- **Amp:** consult [Amp Execution](./docs/operations/amp-execution.md) before
-  choosing execution, delegation, waiting, or recovery tools. Current tool
-  contracts determine availability and permitted purposes.
 - **Claude Code and Codex:** consult
   [Claude Code Execution](./docs/operations/claude-code-execution.md) before
   choosing a question, waiting, working-tree, delegation, or investigation
@@ -80,7 +77,7 @@ Select guidance from the actual session, not a directory's host name:
   symlinked skill root and the metadata each host reads. For Claude Code,
   [CLAUDE.md](./CLAUDE.md) is the entry file for how the host meets the
   project's gates. Qualify capabilities in the actual host; do not substitute
-  Amp APIs for another host's operations.
+  one host's APIs for another's.
 - **GitHub:** load `github-operation` for reads and writes. Consult
   [GitHub Delivery](./docs/operations/github-delivery.md) before plan/state
   storage or publication, including its marker usage before reading or posting
@@ -102,9 +99,12 @@ The maintainer’s merge into `main` of the PR closing
 GitHub App credential and the
 [Claude CI exceptions](./docs/operations/agent-skills.md#index-of-active-entries).
 
-For **this revision**, find the v2 rebuild's final PR, linked from
-[#1114](https://github.com/axross/skills/issues/1114). The maintainer’s
-merge of that PR into `main` adopts the renamed text.
+The maintainer’s merge of [PR #1193](https://github.com/axross/skills/pull/1193)
+adopted the text renamed for the v2 rebuild.
+
+For **this revision**, which removes the Amp route, find the PR closing
+[#1210](https://github.com/axross/skills/issues/1210). The maintainer’s merge of
+that PR into `main` adopts the text.
 
 At intake, before relying on an effect, and on resume, read this section from
 the live default branch independently of the task checkout. Verify the
@@ -135,9 +135,7 @@ itself relies on its conversational authorization.
   its configured Claude OAuth quota. The reviewer may use the Claude GitHub
   App token obtained via OpenID Connect to read review material and post only
   review comments and inline findings on that PR. The App may have broader
-  permissions, including contents write. In Amp, start a fresh qualified review
-  child thread for each round, using the configured Amp usage and its permitted
-  GitHub identity to publish an attributed, non-gating review.
+  permissions, including contents write.
 - The authorized CI and review triggers may consume ordinary Actions minutes
   and usage billed to the existing provider account or counted against its
   quota. The existing job or reviewer may
@@ -178,8 +176,6 @@ This repository's post-push review route is an override of the fallback in
   review on same-repository PRs targeting `main`. For other PRs the route is
   unavailable.
 - **Codex:** In Codex sessions, use `@codex review` for post-push review.
-- **Amp:** In Amp sessions, start a fresh review child thread for post-push
-  review.
 
 Each provider's setup, invocation and failure handling are in
 [Code Review operations](./docs/operations/code-review.md).

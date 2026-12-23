@@ -13,8 +13,8 @@ gives a value, the value replaces the skill's default. Where it is silent, the
 skill's rule applies.
 
 `multiagent-orchestration` covers how to qualify, brief and integrate an actor.
-[Claude Code Execution](./claude-code-execution.md) and
-[Amp Execution](./amp-execution.md) map each step to the tools a host exposes.
+[Claude Code Execution](./claude-code-execution.md) maps each step to the tools
+a host exposes.
 [GitHub Delivery](./github-delivery.md) owns where the plan and the delivery
 state are stored.
 
@@ -132,6 +132,9 @@ the assignment contents that `multiagent-orchestration` ("Assignment") requires:
   before editing when the plan revision, source or material does not match the
   brief.
 - MUST preserve unrelated changes.
+- MUST treat formatters, installed-copy generation, Git operations and tests
+  that write shared state as writes. MUST NOT run the repository-wide formatter
+  while another actor edits its inputs.
 - MUST return each of these to the driver, with the partial results:
   - scope change
   - finding against the plan
@@ -693,6 +696,10 @@ when a new push or equivalent revision starts fresh checks.
   further opt-in the host needs. An available timer, a review request or a round
   cap is no such permission. When a human declines or withdraws a watch, MUST
   NOT schedule a substitute.
+- MUST NOT treat a reached retry, round or waiting bound, or the timeout of a
+  tool call, as a reason to kill a shell command that is still working. This
+  does not change how a subscription or watch ends, or how a reviewer that still
+  runs is stopped.
 - MUST NOT subscribe to a pull request before it opens.
 - MUST end the subscription, and cancel a permitted check-in, in the same turn as
   the first of these stops:
@@ -731,6 +738,15 @@ nor skips another checkpoint. The driver implements when delegation is
 unavailable or disallowed, and makes an edit whose brief would be longer than
 the diff.
 
+The shared-writes rule among the
+[rules that bind an implementer](#rules-that-bind-an-implementer) binds the
+driver and every other actor too.
+
+**Guidelines:**
+
+- MUST tell local `main` from `origin/main` in every assignment, because the two
+  can differ.
+
 ### Configured Actors
 
 The Claude Code definitions are under `.claude/agents/`:
@@ -766,8 +782,7 @@ change here.
 
 They are configured candidates, not a ranking or a permission. A Claude Code
 session uses the matching actor when the assignment qualifies under the
-session's actual capabilities and permissions. For Amp, follow
-[Amp Execution](./amp-execution.md).
+session's actual capabilities and permissions.
 
 ## Recovery at a pending gate
 
