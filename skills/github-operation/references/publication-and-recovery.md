@@ -126,11 +126,11 @@ You review as the operator and cannot supply human approval or independent bot r
 
 ## Prepare Pull Requests Without Owning Their Workflow
 
-With squash merge the PR title becomes the permanent commit subject. API-created bodies do not inherit the template automatically. Follow project practices on content and timing so readers can distinguish unfinished work from a PR ready for a human merge.
+API-created bodies do not inherit the template automatically. Follow project practices on content and timing so readers can distinguish unfinished work from a PR ready for a human merge.
 
 - MUST NOT merge a pull request; merging is always the human's. Project policy may name the default branch and the merging human, and the change-loop delivery-defaults topic carries the same default.
 - SHOULD open work-in-progress PRs in draft when no project delivery convention is defined; otherwise follow that convention, which still decides draft versus ready, within the active host's permissions.
 - MUST, where the project uses change-loop practices that define a ready gate, perform the draft-to-ready transition itself once that gate is met, unless another skill or the project's agent instructions reserve it to a human; the gate's owner supplies the authority for that one effect, which does not extend to merging. Without such a gate, the authorization rules above govern, so ask rather than infer a grant.
-- MUST consult the project's Conventional Commits practices when authoring a PR title, if present; otherwise follow its documented title convention.
+- MUST write a PR title, and a body where the merge settings make it part of the commit message, under [commit-messages.md](./commit-messages.md).
 - MUST consult the project's pull-request-description practices and reproduce its applicable template when preparing a body. Without those practices, provide a concise, self-contained explanation, related issue where applicable, verification evidence, and risks rather than empty headings or placeholders.
 - MUST keep published descriptions current when the delivered scope or evidence changes, using the body-integrity and read-back checks above.
