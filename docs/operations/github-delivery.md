@@ -214,7 +214,7 @@ the record holds. Publish it as one complete record on the PR.
 - MUST retain in that comment the pre-push round and reviewed material identity; each finding's ID, severity, citation, substance, suggested fix and `deferred` disposition; the decision reason and supporting evidence; and locators for the human decision and the tracking Issue.
 - MUST preserve corrections in later marked comments rather than overwriting the evidence the human already received.
 - MUST keep compact handoff status and locators in the PR's state block, so a resumed run finds the record without reading every comment.
-- MUST treat publication as an effect under the recovered operation grant. Without authorization, retain the full ledger in the current permitted internal handoff, report its substance and the exact blocked effect to the human, and keep delivery incomplete; a session-local artifact is not a durable substitute.
+- MUST treat publication as an effect under the recovered operation grant. Without authorization, retain the full ledger in the current permitted internal handoff, report its substance and the exact blocked effect to the human, and keep delivery incomplete; a local artifact is not a durable substitute.
 - MUST NOT feed the comment to a fresh pre-push assignment or treat it as replacement input for post-push review; public readability does not imply reviewer invisibility.
 - MUST report a missing record as lost evidence, as `goal-driven-development` ("Deferral for draft delivery") says. Add only verified GitHub process and decision locators, and the blocked publication effects.
 
@@ -329,5 +329,5 @@ attribution policy.
 
 When external writes are not authorized or no permitted route can perform them,
 return prepared content and the exact blocked operation to the human. Do not
-silently store required issue/PR state only in a session-local file and call the
+silently store required issue/PR state only in a local file and call the
 delivery gate satisfied.
