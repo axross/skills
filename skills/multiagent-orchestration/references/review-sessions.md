@@ -15,7 +15,7 @@ Give the reviewer the actual stable revision, uncommitted diff, source or worksp
 
 A fresh session or thread can isolate judgment on shared infrastructure or accounts. Honor stronger project environment or account independence. A new name or model alone proves neither fresh context nor independence.
 
-For example, an Amp override can require a fresh review child thread. Give the thread locators for the pull request, policy and material, and ask it to post directly. Amp handoffs can carry selected author context, so check what the thread receives. Verify its post on the pull request, then follow [Review Session and Thread Cleanup](#review-session-and-thread-cleanup). The Amp example was verified against its [agent-to-agent](https://ampcode.com/docs/orbs/agent-to-agent) and [thread lifecycle](https://ampcode.com/docs/threads) documentation on 2026-11-05.
+For example, a project override can require a fresh review thread. Give the thread locators for the pull request, policy and material, and ask it to post directly. A new thread can start with some of the author's context, so check what it received. Verify its post on the pull request, then follow [Review Session and Thread Cleanup](#review-session-and-thread-cleanup).
 
 **Guidelines:**
 

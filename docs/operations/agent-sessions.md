@@ -1,36 +1,15 @@
 ---
 type: Procedure
 title: Agent Sessions
-description: Provision an Amp orb, verify session startup and configure telemetry and cost-related settings.
+description: Verify session startup and configure telemetry and cost-related settings.
 ---
 
 # Agent Sessions
 
-Use this guide to provision an Amp orb, verify that a Claude Code or Codex
-session loaded its project entry, or configure telemetry and cost settings.
-For an edit that escaped repair or a session blocked at Stop, follow
+Use this guide to verify that a Claude Code or Codex session loaded its project
+entry, or to configure telemetry and cost settings. For an edit that escaped
+repair or a session blocked at Stop, follow
 [Quality Hooks](./quality-hooks.md).
-
-## Amp orb provisioning
-
-The executable [`.agents/setup`](../../.agents/setup) provisions a fresh or
-stale Amp orb before the host starts an agent session. It installs the pinned
-mise v2026.9.1 Linux x64 binary after verifying its SHA-256 checksum, then uses
-an orb-local `~/.config/mise/skills.toml` to install Node 26. The checked-in
-`package.json` remains the repository's Node version source of truth; no second
-toolchain pin is committed.
-
-Setup records the repository-scoped mise configuration and activation in
-`~/.bash_profile`, once, so later login shells started in this repository use
-the provisioned Node toolchain. It runs the documented `npm install` command to
-restore dependencies. A marker derived from `package-lock.json` and the Node
-major skips that install on an unchanged warm filesystem, while setup still
-checks Node and npm before it exits.
-
-The repository has no `.agents/resume` because waking an orb requires no
-authentication, connection, or service repair. It has no `.amp/services.yaml`
-because the repository runs no long-lived development service. Add either
-lifecycle file only when the repository acquires the corresponding need.
 
 ## The Session-Start Hook
 
@@ -75,7 +54,7 @@ in with `CLAUDE_CODE_REMOTE=true`. Without that or the explicit
 `SKILLS_SESSION_BOOTSTRAP=1` opt-in, local invocations exit silently.
 The Codex registration sets that opt-in and its relative commands require the
 checkout root as the session working directory. Keep both registrations in
-step with the script. Amp orb provisioning uses the separate setup above.
+step with the script.
 
 Dispatch depends on the host loading the project settings and enabling the
 hooks. Interactive Claude Code requires workspace trust for settings hooks. Its

@@ -13,33 +13,13 @@ handling. For the Claude reviewer, its setup requirements, the runner
 controls, the read limits and the diagnosis of a missing review are in
 [Claude CI Reviewer Controls](./review-automation.md).
 
-| Session host | Answers as                                                            | Runs from                                                               |
-| ------------ | --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Claude Code  | Claude GitHub App (expect `claude[bot]`, verify on the PR)            | [`claude-review.yaml`](../../.github/workflows/claude-review.yaml) here |
-| Codex        | `chatgpt-codex-connector[bot]`                                        | The Codex GitHub integration, configured outside this repository        |
-| Amp          | The review thread's permitted GitHub identity, with agent attribution | A separately qualified Amp thread                                       |
+| Session host | Answers as                                                 | Runs from                                                               |
+| ------------ | ---------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Claude Code  | Claude GitHub App (expect `claude[bot]`, verify on the PR) | [`claude-review.yaml`](../../.github/workflows/claude-review.yaml) here |
+| Codex        | `chatgpt-codex-connector[bot]`                             | The Codex GitHub integration, configured outside this repository        |
 
 A route that fails or is unavailable leaves the post-push review gate unmet, as
 the review terms in [Development Workflow](./development-workflow.md) define.
-
-## Run the Amp reviewer
-
-After creating the draft PR, start a fresh review child thread through the
-qualified [Amp thread route](./amp-execution.md).
-Follow `multiagent-orchestration`, Post-Push Routes That Create a Review Child,
-for the assignment, its direct PR post and cleanup.
-The assignment selects `REVIEW.md` and the applicable review practices. The
-thread's workspace starts on the project's default branch, so direct it to read
-the PR's head material as data by retrieving it at the head revision, without
-checking out or executing the head, rather than review that initial checkout.
-That is an instruction to the child; this repository does not enforce it.
-
-Publication uses the qualified GitHub channel and REVIEW.md's Amp arrangement:
-a non-gating `COMMENT` review with the repository's agent attribution.
-To close the reviewer, Amp's thread menu supplies **Archive**, which retains the
-thread URL and history; use an equivalent permitted lifecycle tool when the
-active session exposes one. The [thread documentation](https://ampcode.com/docs/threads)
-describes that operation. No hosted bot trigger is posted for this route.
 
 ## Run the Claude reviewer
 

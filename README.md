@@ -3,7 +3,7 @@
 An opinionated library of 20 [Agent Skills](https://agentskills.io/home) for
 coding agents. Each skill gives the agent ways to make a class of decisions,
 with examples and tools where they help. This repository ships the same
-skill sources for Claude Code, Codex, Amp, and other supported agents.
+skill sources for Claude Code, Codex, and other supported agents.
 
 ## Getting started
 
@@ -14,7 +14,7 @@ directory. This command installs `code-review` for Codex.
 npx skills add axross/skills --agent codex --skill code-review
 ```
 
-Use another ID, such as `claude-code` or `amp`, to target a different host.
+Use another ID, such as `claude-code`, to target a different host.
 The CLI's [supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
 reference lists the IDs and installation locations.
 
