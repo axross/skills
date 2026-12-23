@@ -9,12 +9,12 @@
     "agent-skill-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "b2cc270e02bde5f7ee57e9462d472848570efa2e19988d071cfb0dc531528d94"
+      "computedHash": "96ebe1b577dd5f37580cd79927948e144f0106265abb9e5c3830d8c57402c642"
     },
     "agent-skill-management": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "ea340e34995355b9cd09718f51d5e8dc1293c8734036f0483683c13f13b3649e"
+      "computedHash": "187167d4cf0fac46af231f7c75ccc3f21048177a4450fa53c14dff6e1842daff"
     },
     "application-security": {
       "source": "./skills",

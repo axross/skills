@@ -58,7 +58,7 @@ says.
 
 **Guidelines:**
 
-- MUST NOT move out of such a file, merely to save loading, the items listed above, text every session needs or a rule whose neglect could do harm before the reader reaches another text.
+- MUST keep in the entry file, whether already there or being added, the items listed above, text every session needs and any rule whose neglect could do harm before a reader reaches the text it would move to. Saving a load is no reason to put them elsewhere.
 - MUST also leave text on a subject there when all of it together is about as short as the line that would replace it, unless a document the file already routes to covers that subject.
 - MUST put any other added text that only some tasks need, such as a rule, command or background, into a document, an existing repository-local skill that owns the subject, or a scoped instruction file. MUST leave a line that says when to read it, unless every host the project uses loads it before that work.
 - MUST do the same with existing text when the task is to trim the file. Otherwise report it and leave it, since a restructuring needs its own agreement.
