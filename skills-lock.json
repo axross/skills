@@ -16,11 +16,6 @@
       "sourceType": "local",
       "computedHash": "4a04130bee2fa134560ccc90261e407bf574a0df733ae4f6a2a10093e9d6368a"
     },
-    "amplitude-instrumentation": {
-      "source": "./skills",
-      "sourceType": "local",
-      "computedHash": "3d695ee301d0d9312d7b485f744182b9eca6e5e74cd90d7219a95df5cafbced2"
-    },
     "application-security": {
       "source": "./skills",
       "sourceType": "local",
@@ -66,16 +61,6 @@
       "sourceType": "local",
       "computedHash": "b4f4790daf3d583c30875bfc6c1a61f6f3153635376590981c2a6367276b5e07"
     },
-    "jest-testing": {
-      "source": "./skills",
-      "sourceType": "local",
-      "computedHash": "c9e6a5d6541c6a0ec963fd6e5bdb3f9493cd416ddff2d5da93e7017e7fa0cfd9"
-    },
-    "living-project-documentation": {
-      "source": "./skills",
-      "sourceType": "local",
-      "computedHash": "786afd5208aff32ca402cd1d204fef06fe51e1822a277744ec34b1f1a7ed32af"
-    },
     "multiagent-orchestration": {
       "source": "./skills",
       "sourceType": "local",
@@ -91,11 +76,6 @@
       "sourceType": "local",
       "computedHash": "5cbfc6e9f671b359e586060a4c18b72288c254bc1e906c59a4918a299cfe60ff"
     },
-    "sentry-instrumentation": {
-      "source": "./skills",
-      "sourceType": "local",
-      "computedHash": "6b3a212fe213af123df5192abbae08710e4b1ec3e4f7bdbfbf20f171d5f9e242"
-    },
     "software-development": {
       "source": "./skills",
       "sourceType": "local",
@@ -104,27 +84,22 @@
     "software-instrumentation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "d47088e2f7f938f3d17f8474796a80265532fffeea654b040a7b472c81953816"
-    },
-    "technical-document-authoring": {
-      "source": "./skills",
-      "sourceType": "local",
-      "computedHash": "cd1e22a757cd0c5e36532055bf52bf0717b73bc72ef4fe6b1efaaa1731f2a793"
+      "computedHash": "84e8d671566456500960035f3bbb1d173e0a48ad99831acc7779f5e1c6fd07ca"
     },
     "technical-grilling": {
       "source": "./skills",
       "sourceType": "local",
       "computedHash": "2c9a2cf6603f3caa21be8fa0c0629818211ce58d356de2215a109209f360e028"
     },
+    "technical-writing": {
+      "source": "./skills",
+      "sourceType": "local",
+      "computedHash": "7208023b005a333a1086810b559500b3553e56df3da49719f847150c3b1e2bf5"
+    },
     "unit-testing": {
       "source": "./skills",
       "sourceType": "local",
       "computedHash": "e4391e60dedb8081b742e612bb90e879aef261c5681e67317da07d004c6aae7f"
-    },
-    "vitest-testing": {
-      "source": "./skills",
-      "sourceType": "local",
-      "computedHash": "b177771e5c59ea01f998a2731588a8c97c601933ed0b3c18094658b309240c8a"
     }
   }
 }
