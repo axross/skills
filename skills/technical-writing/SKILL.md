@@ -12,13 +12,13 @@ Choose the part, then every matching row. Open only their files. Exclude this sk
 
 - **Specify a change**: a PRD, feature spec, plan, issue, requirement, criterion, or part of a design doc/RFC
 - **Maintain collections**: `docs/` pages, index, links, migration
-- **Write or review**: any other document, even a spec of current behavior
+- **Write or review**: other documents, even specs of current behavior
 
 Defer extra skill/reference rules to skill authoring, chat, progress and completion to reporting, UI accessibility to design. Summarize to curb drift. If unowned, use these rules. Use [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html) keywords.
 
 ## Write or review
 
-Plain English shows exceptions even in specs. For one aspect, even in a rewrite, open its file alone, or for text in `docs/` three: its file, `check-setup`, `check-focused` (OKF: `check-docs`, `check-root`):
+Plain English shows exceptions even in specs. Outside plans/RFCs, for one aspect with no new facts, open its file alone, or for `docs/` text three: its file, `check-setup`, `check-focused` (OKF: `check-docs`, `check-root`):
 
 - [reader knowledge, access, scope, prerequisites, self-containment, tutorial/how-to/reference/explanation mixes](./references/reader.md)
 - [openings (runbook success, proposal decision, stakes, inaction cost), order, detail, concept timing](./references/structure.md)
@@ -36,15 +36,15 @@ Plain English shows exceptions even in specs. For one aspect, even in a rewrite,
 - [code setup/output, commands, literals, UI labels, fence languages](./references/code.md)
 - [Mermaid, diagram prose, images, captions, alt text, color](./references/visuals.md)
 
-Prose skips collections; a changed answer: its row and the passage rows. Writing or fully reviewing a passage: `passages`, `sentences`, `terms`, `tone`, `vocabulary`, contents' rows; a new section adds `headings`, `structure`. A whole document: all those, `reader`, `accessibility`, `doc-upkeep`, `publishing`.
+Prose skips collections; a new/changed fact in `docs/`: its row (`placing`), the passage rows. Writing or fully reviewing a passage: `passages`, `sentences`, `terms`, `tone`, `vocabulary`, contents' rows; a new section adds `headings`, `structure`. A whole document: all those, `reader`, `accessibility`, `doc-upkeep`, `publishing`.
 
 ## Specify a change
 
-A plan speaks from the beneficiary's viewpoint, naming no incidental implementation detail. These files suffice for plans, even tables and steps. Plan rules beat writing rules, except for a design doc's or RFC's opening, order and Summary lead.
+A plan speaks from the beneficiary's viewpoint, naming no incidental implementation detail. These files suffice for plans. Plan rules beat writing rules, except for a design doc's or RFC's opening, order and Summary lead.
 
 One file answers these:
 
-- [plan length or detail, vague claims](./references/plan-wording.md)
+- [plan length, vague claims](./references/plan-wording.md)
 - [whether a plan needs a section](./references/sections.md); order, nesting, omissions add [template](./references/template.md)
 
 Below, open `plan-wording` first:
@@ -53,7 +53,7 @@ Below, open `plan-wording` first:
 - [one functional requirement](./references/requirement.md); the section adds [flow, empty/error/edge states, order](./references/coverage.md)
 - [Goals and Non-goals](./references/goals.md)
 - [Background](./references/background.md)
-- [assumptions, open questions, risks, mitigations](./references/assumptions.md)
+- [assumptions, open questions, risks/mitigations](./references/assumptions.md)
 - [Summary or Todo](./references/summary-todo.md)
 - [UI design: hierarchy, states, accessibility, responsive, copy, choices, mockups](./references/ui-design.md)
 - [system design, data flow, shared state, alternatives](./references/system-design.md)
@@ -61,7 +61,7 @@ Below, open `plan-wording` first:
 - [verification: steps, reproduction, coverage, gates, external evidence](./references/verification.md)
 - [path/snippet exceptions, implementation detail, beneficiary rationale](./references/examples.md)
 - whole plan or issue: `template`, `sections`, its sections' rows
-- tightening or restyling a plan, even adding content, or part of a design doc/RFC: `plan-wording`, its section's row if any, [exceptions](./references/exceptions.md), `sentences` to tighten, other writing files as asked
+- tightening or restyling a plan, even one sentence, or part of a design doc/RFC: `plan-wording`, its section's file (a criterion: `criterion`), [exceptions](./references/exceptions.md), `sentences`, writing files as asked
 - whole design doc/RFC: whole-document files, `sections`, `exceptions`, its sections' rows
 
 ## Maintain collections
@@ -78,7 +78,7 @@ Keep current behavior, constraints, procedures and exceptions findable. Plans gi
 - [pre-plan: change may make pages wrong](./references/upkeep.md)
 - [procedures, permissions, project rules, choices, guarantees, boundaries, contributors](./references/operations.md)
 - [page type](./references/page-types.md), [index and its links](./references/indexes.md), [glossary](./references/glossary.md)
-- [a diagram's place, offline](./references/diagrams.md), with `visuals`
+- [diagram's place, offline](./references/diagrams.md), with `visuals`
 
 A check, diagnosis, page edit (even proposed), new collection, migration or judging also opens [setup](./references/check-setup.md) and its format's check, even if you can't run it:
 

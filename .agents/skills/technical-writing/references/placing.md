@@ -1,5 +1,7 @@
 # Placing an Edit
 
+To write the answer's text, also read [passages](./passages.md), [sentences](./sentences.md), [terms](./terms.md), [tone](./tone.md) and [vocabulary](./vocabulary.md).
+
 ## Choose the home for an edit
 
 For a first operations guide in an established collection, start at its
