@@ -108,19 +108,13 @@ jobs:
             else error("Cannot verify the pull request")
             end' <<<"$pr")
           IFS=$'\t' read -r base_ref base_sha head_sha <<<"$fields"
-          case "$base_ref" in
-            "${REVIEW_BRANCH:?}")
-              expected=${CHECKOUT_SHA:?}
-              ;;
-            *)
-              echo "The pull request targets a branch this review does not accept: it checks out $REVIEW_BRANCH and reviews only pull requests into it." >&2
-              exit 1
-              ;;
-          esac
-          [[ "$expected" =~ ^[0-9a-f]{40}$ ]] || { echo "Cannot resolve the expected base commit." >&2; exit 1; }
-          if [[ "$base_sha" != "$expected" ]]; then
+          if [[ "$base_ref" != "${REVIEW_BRANCH:?}" ]]; then
+            echo "The pull request targets a branch this review does not accept: it checks out $REVIEW_BRANCH and reviews only pull requests into it." >&2
+            exit 1
+          fi
+          if [[ "$base_sha" != "${CHECKOUT_SHA:?}" ]]; then
             {
-              echo "The pull request records base commit $base_sha, but $base_ref is at $expected."
+              echo "The pull request records base commit $base_sha, but $base_ref is at $CHECKOUT_SHA."
               echo "Merge $base_ref into the pull request branch, push, and request the review again."
             } >&2
             exit 1
