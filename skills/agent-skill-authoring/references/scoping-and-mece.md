@@ -25,7 +25,7 @@ A skill should describe one unit of work that is loaded, applied, and revised to
 
 ## Mutual Exclusivity
 
-Mutual exclusivity prevents drift. When two skills need the same guidance, choose one source of truth and make the other skill link to it under a clear trigger condition.
+Mutual exclusivity prevents drift. When two skills need the same guidance, choose one source of truth and make the other skill name it under a clear trigger condition.
 
 **Guidelines:**
 
@@ -133,14 +133,14 @@ Within its declared scope, a skill should cover the practical cases an agent wil
 
 ## When to Split
 
-Splitting is a remedy for bloat or mixed topics, not a formatting preference. A split should make the skill easier to load selectively.
+Splitting is a remedy for bloat or mixed topics and situations, not a formatting preference. A split should make the skill easier to load selectively.
 
 **Example:**
 
 ```mermaid
 flowchart TD
-  A[Skill is hard to scan] --> B{Distinct topics?}
-  B -->|yes| C[Move topics to reference files]
+  A[Skill is hard to scan] --> B{Distinct topics or situations?}
+  B -->|yes| C[Move each to its own reference file]
   B -->|no| D[Tighten prose and bullets]
 ```
 
@@ -160,7 +160,7 @@ Consolidation removes dead-weight routing. Two skills that trigger on the same p
 - SHOULD consolidate skills whose descriptions trigger on the same prompts and whose bodies substantially overlap.
 - SHOULD consolidate a forwarding-only skill into the skill it forwards to.
 - MUST pick and document the source-of-truth skill during consolidation.
-- MUST update cross-references and index links in the same change.
+- MUST update cross-references and index entries in the same change.
 
 ## Section-Length Ceiling
 

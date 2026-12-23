@@ -14,10 +14,12 @@ For session checks start with [active loading](#discovery-and-active-loading). A
 
 Keep the advertised routes accurate and make unfinished maintenance visible.
 
+**Guidelines:**
+
 - MUST sync any written skill index per project authoring conventions on addition, rename, move or removal in either tier. Without one, each `description` alone advertises applicability and no index is owed.
 - MUST finish tasks touching skills or loading by reporting maintenance as **performed** (source, installed copy or lockfile changed), **skipped** (unneeded, say why) or **blocked** (needed, state obstacle).
 
-Interpret MUST, MUST NOT, SHOULD, SHOULD NOT, MAY and their synonyms per [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
+The RFC 2119 keywords in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
 ## Is the Material a Skill?
 
@@ -109,14 +111,18 @@ The next install replaces local edits to a generated copy. Keep `SKILL.md` and `
 
 ## Uninstall or Retire a Distributable Skill
 
-A shared path may serve several hosts. See [uninstall-or-retire.md](./references/uninstall-or-retire.md) for:
+A shared path may serve several hosts.
+
+See [uninstall-or-retire.md](./references/uninstall-or-retire.md) for:
 
 - removing one install or link while preserving source and other readers
 - retiring owned source, managed installs, lock entries and catalog listing
 
 ## Discovery and Active Loading
 
-Hosts can select a different copy. See [active-loading.md](./references/active-loading.md) for:
+Hosts can select a different copy.
+
+See [active-loading.md](./references/active-loading.md) for:
 
 - checking session origin and body, including after refresh
 - diagnosing missing discovery, masking or stale text before install changes
@@ -124,7 +130,9 @@ Hosts can select a different copy. See [active-loading.md](./references/active-l
 
 ## Actor-local Acquisition and Recovery
 
-A parent’s load can leave a worker without text. See [actor-local-acquisition.md](./references/actor-local-acquisition.md) for:
+A parent’s load can leave a worker without text.
+
+See [actor-local-acquisition.md](./references/actor-local-acquisition.md) for:
 
 - checking one actor's full applicable body and references or recovering after truncation or context loss
 - separating acquisition from output assessment
@@ -132,7 +140,9 @@ A parent’s load can leave a worker without text. See [actor-local-acquisition.
 
 ## Proposing a Change to an Installed Skill
 
-A proposal grants no exception. See [installed-rule-changes.md](./references/installed-rule-changes.md) for:
+A proposal grants no exception.
+
+See [installed-rule-changes.md](./references/installed-rule-changes.md) for:
 
 - tracing a suspected wrong, missing or outdated loaded rule to the owner who can correct it
 - choosing a local convention, adopted deviation or upstream proposal
@@ -140,14 +150,18 @@ A proposal grants no exception. See [installed-rule-changes.md](./references/ins
 
 ## Agent Entry Files
 
-Route generic rules so local copies cannot go stale. See [entry-file-contract.md](./references/entry-file-contract.md) for:
+Route generic rules so local copies cannot go stale.
+
+See [entry-file-contract.md](./references/entry-file-contract.md) for:
 
 - writing or auditing routing, bootstrap order, comment marker, default branch, merging human and delegation request
 - canonical items 2–6 with or without change-loop or orchestration guidance
 
 ## Lockfile Changes and Installed-Copy Drift
 
-Locks miss later edits on disk. See [refresh-and-drift.md](./references/refresh-and-drift.md) for:
+Locks miss later edits on disk.
+
+See [refresh-and-drift.md](./references/refresh-and-drift.md) for:
 
 - choosing a CLI version or retrying an unresolved install command
 - interpreting local paths, content hashes or pins in lock changes

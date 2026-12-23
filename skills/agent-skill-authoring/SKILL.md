@@ -74,7 +74,8 @@ See [body-content-style.md](./references/body-content-style.md) for:
 
 - revising or writing substantive body or reference sections
 - balancing concise explanation, examples and guideline bullets
-- citing upstream URLs for version pins and vendor options
+- deciding what to keep or cut, and giving opinionated rules a reason
+- citing upstream URLs for version pins and choosing which vendor options to list
 - placing RFC-2119 bullets in detailed references apart from parent routing
 
 ## Progressive Disclosure
@@ -87,8 +88,9 @@ See [checkpoint-placement.md](./references/checkpoint-placement.md) for:
 
 See [progressive-disclosure.md](./references/progressive-disclosure.md) for:
 
-- choosing a single file or independent references using size thresholds
-- separating load-bearing rules from elaboration and keeping unconditional rules in the entry
+- splitting references by readers' situations or size, or keeping a single file
+- linking an action label directly instead of a `See` route
+- separating load-bearing rules from elaboration and choosing which rules, reasons and examples stay in the entry
 - naming the decision and decisive fact in a route even when a required element is missing
 - separating RFC-2119 bullets and Guidelines blocks from routing
 
@@ -132,6 +134,7 @@ Prefer checking structure first in audits. A working link can still point to the
 See [audit-checklist.md](./references/audit-checklist.md) for:
 
 - auditing multiple skills or reporting skill-tree quality
+- documenting or running bundled scripts and assets
 - validating collections and reporting findings, incomplete checks and editorial judgments
 - scheduling `scripts/link-freshness/check.mjs` for stale vendor URLs, why only confirmed dead links fail and how a `pull_request` trigger enables request forgery
 - checking inventory, discovery, section anatomy, RFC-2119 bullets, cross-skill topics and relative links

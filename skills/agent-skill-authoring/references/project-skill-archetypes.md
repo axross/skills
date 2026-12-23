@@ -69,7 +69,7 @@ Express UI/design decisions in design language. Tables beat open prose for repea
 - MUST express appearance choices as decision tables (role → use, decision shape → control) rather than open-ended prose.
 - MUST require a non-color channel (icon, wording, shape) alongside any color that carries meaning.
 - SHOULD state budget rules as countable limits an agent can verify on a rendered surface.
-- MUST keep the skill in design vocabulary and link the component skill for implementation mechanics, per the ownership triangle.
+- MUST keep the skill in design vocabulary and name the component skill for implementation mechanics, per the ownership triangle.
 
 ## Growth Guidance
 
