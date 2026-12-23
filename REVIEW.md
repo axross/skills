@@ -71,9 +71,6 @@ cuts.
   what "Discovery and invocation" says for the skill, or changes without the
   approved plan calling for it. Reintroducing `when_to_use` is a finding: the
   trigger belongs in `description`.
-- **Reference wiring.** The direct links from action labels that
-  `application-security` already has at the base are not a departure. Elsewhere
-  `agent-skill-authoring`'s rule on wiring references applies.
 - **RFC 2119 form.** This file states no rule on RFC 2119 keywords, their
   declaration or rule labels. `agent-skill-authoring` owns the form, and
   `CONTRIBUTING.md` owns when an existing skill must follow it.
