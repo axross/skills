@@ -696,9 +696,9 @@ when a new push or equivalent revision starts fresh checks.
   further opt-in the host needs. An available timer, a review request or a round
   cap is no such permission. When a human declines or withdraws a watch, MUST
   NOT schedule a substitute.
-- MUST NOT kill a shell command that still works only because a retry, round or
-  waiting bound, or the timeout of a tool call, was reached. This does not
-  change how a reviewer that still runs is stopped.
+- MUST NOT treat a reached retry, round or waiting bound, or the timeout of a
+  tool call, as a reason to kill a shell command that is still working. This
+  does not change how a reviewer that still runs is stopped.
 - MUST NOT subscribe to a pull request before it opens.
 - MUST end the subscription, and cancel a permitted check-in, in the same turn as
   the first of these stops:

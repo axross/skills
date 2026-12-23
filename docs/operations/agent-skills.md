@@ -128,7 +128,8 @@ its limits in aggregate.
 Run this matrix when changing the host integration or the loading evidence
 model. An ordinary skill-content refresh needs only the
 [discovery check](#check-discovery-in-codex-and-claude-code) and, for a
-collision, the [same-name diagnosis](#diagnose-a-same-name-skill-in-claude-code).
+collision in Claude Code, the
+[same-name diagnosis](#diagnose-a-same-name-skill-in-claude-code).
 
 Use an isolated test installation and distinct body passages to distinguish
 the expected and unexpected sources. Do not edit personal/global skills or
