@@ -52,8 +52,8 @@ Each question has one governing source:
 
 ## Choose the installation
 
-This repository uses both skills below. A project that installs only one gets
-less:
+This repository uses both skills below. Each choice of installation works as
+follows:
 
 - **`goal-driven-development` alone.** The driver implements the approved plan
   directly. If project policy requires a delegated writer, the driver stops

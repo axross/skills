@@ -74,8 +74,9 @@ These rules apply before any planning or editing:
 - MUST preserve and inspect edits that exist without the required approval,
   then return to the missing plan or approval. Until then, MUST NOT reset them
   or continue dependent edits. MUST NOT claim that approval was given earlier.
-- MUST work on a topic branch. MUST NOT push to `main`. Merging is left to the
-  maintainer, and no gate, grant or Ready state authorizes it.
+- MUST work on a topic branch. MUST NOT push to `main`. A branch namespace such
+  as `claude/` never authorizes a push. Merging is left to the maintainer, and
+  no gate, grant or Ready state authorizes it.
 
 ### Values that replace the skill's defaults
 
@@ -848,5 +849,4 @@ Working without an agent does not lower the bar:
 5. Obtain review before merge.
 
 For the default branch and merging, agents follow
-[AGENTS.md](../../AGENTS.md#project-overview). They preserve pushed history. A
-branch namespace such as `claude/` never authorizes a push.
+[AGENTS.md](../../AGENTS.md#project-overview). They preserve pushed history.
