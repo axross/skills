@@ -41,7 +41,7 @@ Give the reader a way to tell whether to continue or take another action.
 
 **Good Example:**
 
-> Check that Python 3 is available before running the [service URL example](./code.md#code-examples):
+> Check that Python 3 is available before running the service URL example:
 >
 > 1. Open a terminal.
 > 2. Run `python3 --version`. The output should start with `Python 3.`

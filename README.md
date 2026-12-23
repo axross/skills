@@ -1,6 +1,6 @@
 # skills
 
-An opinionated library of 20 [Agent Skills](https://agentskills.io/home) for
+An opinionated library of 19 [Agent Skills](https://agentskills.io/home) for
 coding agents. Each skill gives the agent ways to make a class of decisions,
 with examples and tools where they help. This repository ships the same
 skill sources for Claude Code, Codex, and other supported agents.

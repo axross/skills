@@ -39,6 +39,4 @@ Good docs are edited, not just written: a first pass gets the content down and a
 
 - MUST write at least two drafts — a first pass to get the content down, a second pass to cut and reorder. Single-draft docs read as single-draft docs.
 - SHOULD take a break (hours, ideally a day) between drafting and editing; editing immediately after drafting reads past the same blind spots that produced the draft.
-- SHOULD read the document aloud or use text-to-speech on the final pass — the ear catches awkward phrasing, run-on sentences, and missing words that the eye has already accepted.
 - SHOULD cut on the second pass before adding — the first instinct on review is to clarify by adding more words; the better instinct is usually to remove the unclear sentence and rewrite shorter.
-- SHOULD ask a target reader to skim the document and report what they think it says — the gap between intent and reception is the highest-value editing signal.

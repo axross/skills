@@ -1,6 +1,6 @@
 # Structure and Flow
 
-Apply these rules in two modes. **Author:** lay the document out — the order of sections, the headings, the paragraph sizing, and the path a reader walks from arrival to answer. **Review:** read the draft the way its reader will, top-down and impatient, and raise as a finding every place the answer is buried, a heading fails to say what it answers, or a section appears with no reason to be there.
+Apply these rules in two modes. **Author:** lay the document out — the order of sections and the path a reader walks from arrival to answer. **Review:** read the draft the way its reader will, top-down and impatient, and raise as a finding every place the answer is buried or a section appears with no reason to be there.
 
 ## Lead With the Answer
 
