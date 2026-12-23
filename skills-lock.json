@@ -49,7 +49,7 @@
     "github-operation": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "e93cb0b8b94577cce57091b479e5b6af62dcbef7f7fb9d7cf52ab00c8fa4eafb"
+      "computedHash": "40adb4673f2077e813c3ea6a10ab131ecd82df0ef810763156e525a0c70b685d"
     },
     "goal-driven-development": {
       "source": "./skills",

@@ -53,7 +53,7 @@ Choose the type from what the change delivers. `feat` adds a feature and drives 
 - MUST leave `!` out where a tool that reads the header is found not to parse it, as with [semantic-release's default preset](#semantic-release), or where the repository's rule forbids it, and only there.
 - MUST, where a title cannot show a break to the tool, say so there in plain words and tell the human the footer the merge message needs.
 - MUST write a pull request title as a header of the same form.
-- MUST, where the repository says nothing else, write an imperative description with no final period, in a header of about 72 characters.
+- MUST, where the repository says nothing else, write an imperative description with no final period, in a header of about 72 characters, so headers read alike in history and release notes and are not cut off in one-line views.
 
 ## Check What the Tool Reads
 
@@ -70,11 +70,11 @@ The `conventionalcommits` preset (10.4.3) [reads `!`](https://github.com/convent
 
 ### codacy/git-version
 
-Its `minor-identifier` and `major-identifier` inputs set the marks. Unless the workflow sets them, the defaults come from the action version referenced. Where nothing passes them, as when the tool is run directly, they come from the tool's own version. A separate input, `tool-version`, chooses the program that matches them and defaults to the latest release. It tests body lines too and counts any other commit as a patch. It lowercases each line before matching, so a configured mark with a capital letter never matches.
+Its `minor-identifier` and `major-identifier` inputs set the marks. Unless the workflow sets them, the defaults come from the action version referenced. Where nothing passes them, as when the tool is run directly, they come from the tool's own version. A separate input, `tool-version`, chooses the program that matches them and defaults to the latest release. It tests body lines too and counts any other commit as a patch. It lowercases each line before matching, so a configured plain string with a capital letter never matches and a `/regex/` has to match lowercase text.
 
 - With the action from 2.5.3 to [2.8.8](https://github.com/codacy/git-version/blob/2.8.8/action.yml), the defaults are `feature:` (minor, anywhere on a line) and `breaking:` (major). `feat:`, `!` and a breaking footer do nothing there.
 - From [tool version 2.8.4](https://github.com/codacy/git-version/blob/2.8.4/src/git-version.cr), a major mark, `breaking:` or a configured string, counts only at the start of a line. Before it, it counts anywhere.
-- The action at [2.9.0](https://github.com/codacy/git-version/blob/2.9.0/action.yml) also reads `feat:`, `!` and a breaking footer, and its default marks, `feature:` included, count only at the start of a line.
+- The action at [2.9.0](https://github.com/codacy/git-version/blob/2.9.0/action.yml) also reads `feat:`, `!` and a breaking footer, and its default marks, `feature:` included, count only at the start of a line, though a tool pinned below 2.9.0 can match the `breaking` ones anywhere.
 
 ## Keep Stray Marks Out
 
