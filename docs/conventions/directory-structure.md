@@ -81,7 +81,7 @@ Execution**, **Markdownlint Rule Coverage**, **Interpret AS001 and AS010**,
 and **Interpreting Authoring Advisories**. Its consumer setup instructions
 describe how to install the runner's dependencies. Its **Auditing and
 Validation** topic also covers the offline link checker and the link
-freshness checker. [Development Setup](../operations/development-setup.md#commands)
+freshness checker. [Development Setup](../operations/development-setup.md#tools-shipped-with-skills)
 distinguishes these tools from the repository format gate.
 
 A validator earns its place when detection requires evidence beyond the

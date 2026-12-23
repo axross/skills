@@ -96,12 +96,12 @@ with scripts disabled when qualifying a shipped dependency, and record the
 dependency delta and the reviewer's decision in the pull request.
 
 Most bundled validators use Node's standard library. The protected
-Markdownlint runner ships as a private package with the owning skill.
-Install it outside this repository, with the **consumer setup** in
-`agent-skill-authoring`. The loaded Markdownlint and CLI2 graph includes
-parsing and configuration packages. On an upgrade, check whether the
-runner still works offline after installation and keeps its warning and exit
-behavior.
+Markdownlint runner ships as a private package with
+`agent-skill-authoring`. Install it outside this repository, as
+[Development Setup](../operations/development-setup.md#tools-shipped-with-skills)
+describes. The loaded Markdownlint and CLI2 graph includes parsing and
+configuration packages. On an upgrade, check whether the runner still works
+offline after installation and keeps its warning and exit behavior.
 
 ## Fast-Moving Dependencies
 
