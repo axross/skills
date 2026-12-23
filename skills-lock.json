@@ -4,17 +4,17 @@
     "adaptive-communication": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "e456452ad49b787cf55b21f9dedc56ca7e5f85f9b40b5378f0d76071077b1ecd"
+      "computedHash": "f217d82bc318f3e4611b2baf6483db07df05409d9aef7a09000400e7c6feb3ba"
     },
     "agent-skill-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "4cf6d9c11cd4b185a8ca1b56948dad5e03b25aa8b266789cced235df59d8182c"
+      "computedHash": "a7e72907e51a283d006e5e6cbeec7d8e52c40f7aec46044bc0efd707dbfafe0d"
     },
     "agent-skill-management": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "4a04130bee2fa134560ccc90261e407bf574a0df733ae4f6a2a10093e9d6368a"
+      "computedHash": "4cc7402da0611505a6f44db4e3f0eb2f5241ef3b9243e636f91084553fad32fb"
     },
     "application-security": {
       "source": "./skills",
@@ -54,7 +54,7 @@
     "goal-driven-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "6ed8637666271541e7f3d51c80837600c76ef3a25c3af3bc8f6a9564a565cdbe"
+      "computedHash": "0298ff20a38f6833bc3bb1a9c8f26eb5d055ef9cfbeb67c18c223eddee314fcd"
     },
     "interface-design": {
       "source": "./skills",
