@@ -201,3 +201,8 @@ gate and `npm run format` to apply formatting.
   and installed copies.
 - [Documentation](./docs/index.md) indexes the repository's conventions and
   operating guides.
+
+## License
+
+The skills and everything else in this repository are available under the
+[MIT License](./LICENSE).
