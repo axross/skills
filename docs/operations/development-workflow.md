@@ -698,7 +698,8 @@ when a new push or equivalent revision starts fresh checks.
   NOT schedule a substitute.
 - MUST NOT treat a reached retry, round or waiting bound, or the timeout of a
   tool call, as a reason to kill a shell command that is still working. This
-  does not change how a reviewer that still runs is stopped.
+  does not change how a subscription or watch ends, or how a reviewer that still
+  runs is stopped.
 - MUST NOT subscribe to a pull request before it opens.
 - MUST end the subscription, and cancel a permitted check-in, in the same turn as
   the first of these stops:
