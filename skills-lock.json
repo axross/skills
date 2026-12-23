@@ -59,7 +59,7 @@
     "interface-design": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "b4f4790daf3d583c30875bfc6c1a61f6f3153635376590981c2a6367276b5e07"
+      "computedHash": "b85139d45acb0a11c836dab30e8ec98a0124748aa0b72425623c9e36c8307267"
     },
     "multiagent-orchestration": {
       "source": "./skills",
