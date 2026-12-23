@@ -6,99 +6,112 @@ user-invocable: false
 
 # Effective Data Querying
 
-Use this capability whenever you are about to read a file or run a command whose output will enter your context. Everything a read prints is paid for in tokens, and most reads need one value, a count, a yes or no, a location or one section, not the whole payload. A query tool runs outside your context: let it read the file or the output, and read back only its answer.
+Use this capability whenever you are about to read a file or run a command whose output will enter your context. Most reads need one small answer, not the whole payload. A query tool runs outside your context: let it read the file or the output, and read back only its answer.
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
+This skill holds principles, tool facts and rules with their reasons. Other combinations of these tools are yours to work out, since recipes go stale as tools and models change.
 
-## Query before you read
+"MUST", "MUST NOT", "SHOULD" and "SHOULD NOT" follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
-Before each read, name the question it answers. When the answer is a value, a count, a presence check, a location or one part of a document, ask a tool for that answer. Read the whole content only when the task needs all of it, such as reviewing every line of a short file, or when the content is small: below a few kilobytes, reading it directly costs fewer tokens and turns than querying it.
+## Principles
 
-**Guidelines:**
+### Name the question before each read
 
-- MUST check the size of a file or of a saved output before printing it, unless it is known to be small (`wc -c`, `wc -l`), and choose a query or a ranged read when it is not.
-- MUST ask a command whose output is not known to be small for a summary form (`--stat`, `--name-only`) or machine-readable output (`--json`, `--format`, `--porcelain`) and select from it, rather than printing its human-oriented report and reading the answer out of it.
-- SHOULD filter where the data is produced — an API query parameter, a `--limit`, a field list — and save the output of a slow, paid or rate-limited command once to a file in a temporary or scratch directory, not the repository, then query the file as often as needed.
-- MUST bound what a query prints in bytes as well as lines (`head -c`, truncating long strings inside the query) unless the answer is known to be small: one minified or compact line can be megabytes. A capped, limited or truncated result is partial; widen it when the task is exhaustive or judges full content.
-- SHOULD answer several questions about one input in one invocation, and MUST NOT launch a tool once per item in a shell loop when the tool can iterate itself.
-- MUST NOT read absence from empty output or `null`; test presence explicitly with an exit status (`rg -q`, `treemd -s … > /dev/null`) or a predicate (`has("key")` in jq), keeping stderr visible so that an error is not read as absence, unless the tool's reference names empty output as its only test.
-- MUST read in full a document whose rules you are to follow — an agent instruction file, a skill, a reference its routing selects — as the skill-selection and instruction-acquisition practice decides which material applies, querying it only to find where that material starts; and MUST NOT truncate or filter out part of a body, description or file that a later write-back, stored-body or plan-identity comparison, or byte comparison depends on, since the owning skill's fidelity rules govern it.
+Everything printed costs tokens, and what you do not need also competes for judgment. When the answer is a value, a count, a presence check, a location or one part of a document, ask a tool for it. Read the whole content only when the task needs all of it, such as reviewing every line of a short file, or when it is small: below a few kilobytes, reading costs fewer tokens and turns than querying.
+
+- SHOULD filter where the data is produced (an API query parameter, `--limit`, a field list), and save the output of a slow, paid or rate-limited command once to a file in a temporary or scratch directory, not the repository, then query the file as often as needed.
+- SHOULD answer several questions about one input in one invocation, since each invocation parses it again.
+- MUST NOT launch a tool once per item in a shell loop when the tool can iterate itself, since the loop pays a process start per item.
+
+### Know the size before you print
+
+A command's default report is written for a person and often costs many times its summary.
+
+- MUST check the size of a file or saved output before printing it, unless it is known to be small (`wc -c -l`), and choose a query or a ranged read when it is not.
+- MUST ask a command whose output is not known to be small for a summary form (`--stat`, `--name-only`) or machine-readable output (`--json`, `--format`, `--porcelain`) and select from it, rather than printing its human-oriented report.
+- MUST bound what a query prints in bytes as well as lines (`head -c`, truncating long strings inside the query) unless the answer is known to be small: one minified or compact line can be megabytes.
+- MUST treat a capped, limited or truncated result as partial, and widen it when the task is exhaustive or judges full content.
+
+### Absence needs proof
+
+Empty output can also mean a wrong path, a missing tool or a discarded error.
+
+- MUST NOT read absence from empty output or `null`; test presence with an exit status (`rg -q`, `treemd -s … > /dev/null`) or a predicate (`has("key")` in jq), keeping stderr visible so that an error is not read as absence, unless the tool's reference names empty output as its only test.
+
+### Fidelity outranks savings
+
+A rule you never saw is a rule you break, and a filtered copy written back loses content.
+
+- MUST read in full a document whose rules you are to follow — an agent instruction file, a skill, a reference its routing selects — as the skill-selection and instruction-acquisition practice decides which material applies, querying it only to find where that material starts.
+- MUST NOT truncate or filter out part of a body, description or file that a later write-back, stored-body or plan-identity comparison, or byte comparison depends on, since the owning skill's fidelity rules govern it; read it in full, or save both sides to files and compare them with `cmp` or `shasum` without printing them.
 
 ## Choosing a route
 
-Match the route to what you were about to read, and use the first tool in its row that runs. A tool runs when its version command succeeds in the shell that will run the query, and, for `yq`, names mikefarah. `command -v` is not enough: a version manager's shim exists even when no version is configured for the current directory, and a host can provide a tool, such as a bundled `rg`, as a function of its own top-level shell that scripts, `bash -c` and `xargs` cannot see.
+In the row for what you are about to read, use the first tool that runs.
 
-| About to read                               | Use when it runs                                                                      | Otherwise                                                     |
-| ------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| JSON, JSON Lines, an API response           | `jq`                                                                                  | a search with `rg` or `grep`, then a ranged read              |
-| YAML or TOML                                | `yq` (mikefarah)                                                                      | a ranged read, located with a search                          |
-| A Markdown document or documentation tree   | `treemd`                                                                              | a frontmatter or heading search with `rg`, then a ranged read |
-| Files in a tree, to find where something is | `rg`                                                                                  | `git grep`; `grep -rIn` with exclusions                       |
-| Any other format (XML, HTML, CSV, …)        | `rg` to locate, then a ranged read                                                    | `grep -n`, then a ranged read                                 |
-| A report from `gh`, `git`, `npm`, …         | the command's own summary form, structured output and selection                       | —                                                             |
-| A directory tree or file listing            | a count first (`git ls-files \| wc -l`), then a capped list                           | `find` with `-maxdepth`                                       |
-| A long log, test run, build or CI output    | save it to a file, then search, tail or count it                                      | —                                                             |
-| A file, in order to change part of it       | the owning tool's command, or `yq -i` if its diff preview changes only the edited key | a text edit of a range located with a search or outline       |
+| About to read                      | Use when it runs                                      | Otherwise                                         |
+| ---------------------------------- | ----------------------------------------------------- | ------------------------------------------------- |
+| JSON, JSON Lines, an API response  | `jq`                                                  | a search with `rg` or `grep`, then a ranged read  |
+| YAML or TOML                       | `yq` (mikefarah)                                      | a ranged read, located with a search              |
+| A Markdown document or tree        | `treemd`                                              | `rg` for frontmatter or headings, then a range    |
+| A file tree, to locate something   | `rg`                                                  | `git grep`; `grep -rIn` with exclusions           |
+| Other formats (XML, HTML, CSV, …)  | `rg` to locate, then a ranged read                    | `grep -n`, then a ranged read                     |
+| A `gh`, `git`, `npm`, … report     | its own summary form, structured output and selection | —                                                 |
+| A directory tree or file listing   | a count (`git ls-files \| wc -l`), then a capped list | `find` with `-maxdepth`                           |
+| Long log, test, build or CI output | save it to a file, then search, tail or count it      | —                                                 |
+| A file, to change part of it       | owning tool; `yq -i` if its diff shows only that key  | a text edit of a range found by search or outline |
 
-**Guidelines:**
+- MUST run the tool's version command (`jq --version`, `yq --version`, `rg --version`, `treemd --version`) once per tool and shell, in the shell that will run the query, before relying on it: it must succeed, and for `yq` name mikefarah. `command -v` is not enough: a version manager's shim exists even when no version is configured for the current directory, and a host can provide a tool, such as a bundled `rg`, as a function of its own top-level shell that scripts, `bash -c` and `xargs` cannot see.
+- SHOULD fall back down the row when a tool does not run, and read a file whole only when it is small and no route is left.
+- MUST NOT install a missing tool yourself, mid-task or because a report suggested it: that changes the machine, so its human and install rules decide.
+- MUST report once per task, in the completion report and not mid-task, each of `jq`, `yq`, `treemd` and `rg` that your own shell does not find (`command -v`, or `Get-Command` in PowerShell, finds nothing) and the task used a fallback for. The cost recurs every session, and the human cannot see it otherwise. MUST name the fallback, and estimate as an upper bound what the tool could have saved: the bytes the fallback printed, noted as you fall back, against the answer's size, or say it cannot be estimated; never invent a percentage.
+- MUST put that in your handback as a delegated actor, and MUST carry each such handback into the one report as the actor reporting to the human.
+- Owe no report for a tool that is found but does not run, another program named `yq`, a tool only a sub-shell cannot see, or one the environment forbids: these are environment faults, which the machine's or project's own rules cover.
 
-- MUST run the tool's version command (`jq --version`, `yq --version`, `rg --version`, `treemd --version`) once per tool and shell, in the shell that will run the query, before relying on it.
-- SHOULD fall back down the row rather than install a tool, and read a file whole only when it is small and no route is left.
+## Map
 
-## Reading files
+### Reading files
 
 See [reading-files.md](./references/reading-files.md) for:
 
-- checking size and line count, and reading a range with `sed -n` or a host read tool's offset and limit instead of the whole file
-- lockfiles, minified files and logs, and the shape probe before an extraction
+- a large file, lockfile, dump or log: `sed -n` ranges, byte bounds for minified lines, and a shape probe before extraction
 
-## Command output
+### Command output
 
 See [command-output.md](./references/command-output.md) for:
 
-- the summary forms and field selection of `gh`, `git` and `npm`, with measured savings, and the jq-compatible filter `gh --jq` embeds
-- an exit status as the answer to a yes-or-no question
-- file listings: counting before listing, and capping the list
-- saving test, build and CI logs once and querying them, and text-only output
+- summary forms and field selection of `gh`, `git` and `npm`, and what `gh --jq` accepts
+- exit-status answers, capped listings, test, build and CI logs saved once, and text-only output
 
-## Searching
+### Searching
 
 See [searching.md](./references/searching.md) for:
 
-- answering "which files" or "how many" with `rg -l`, `rg -c` or `rg -q` before printing any matching line
-- capping minified lines with `-M` or a bounded `-o` regex, and matches per file with `-m`
-- adding `--hidden -g '!.git'` for an exhaustive search, since the default skips `.github/` and other dot-directories
-- the `git grep` and `grep` fallbacks, and handing the files found to a structured query
+- `rg -l`, `-c` or `-q` before any matching line, then `-M`, a bounded `-o` regex and `-m`
+- `--hidden -g '!.git'` for an exhaustive search, since the default skips `.github/`; the `git grep` and `grep` fallbacks, and handing files to a structured query
 
-## Editing without reading everything
+### Editing
 
 See [editing.md](./references/editing.md) for:
 
-- changing one value with the owning tool, `yq -i` or jq through a temporary file, and previewing the diff
-- locating the lines to change with a search or a Markdown outline before a text edit
+- changing one value with the owning tool, `yq -i` or jq, previewing the diff, and locating lines before a text edit
 
-## Markdown
+### Markdown
 
 See [markdown.md](./references/markdown.md) for:
 
-- finding which document in a tree answers a question from its frontmatter `description`, and the `rg` fallback with its incomplete-value rule
-- an outline with line ranges, one section by title or by a link's `#anchor`, and the section around a search hit
-- a row or column of a large table, the links of an index, a frontmatter field, presence and code blocks
-- duplicate titles and substring matches, where `treemd` returns the first or more than one match
+- which document in a tree answers a question, from frontmatter `description`; an outline with line ranges; one section by title, `#anchor` or search hit
+- table rows, links, frontmatter fields, presence and code blocks, duplicate titles and substring matches, where `treemd` returns the first or several, and the `rg` fallbacks
 
-## jq
+### jq
 
 See [jq.md](./references/jq.md) for:
 
-- a bounded probe of an unknown document, and value, count and presence queries
-- keeping filters to jq 1.7 built-ins, since the jq that runs may be an older system copy
-- why only `-n` with `inputs` and `limit` or `first` reliably stops a JSON Lines run early, since `| head` depends on SIGPIPE handling
-- why `jq -e` on a filter that prints nothing exits 4, not 1, and `@tsv` for uniform records
+- a bounded probe, value, count and presence queries, keeping to jq 1.7 built-ins, `--arg`, `@tsv`, and `jq -e` exiting 4 on no output
+- stopping a JSON Lines run early, which only `-n` with `inputs` and `limit` or `first` does reliably
 
-## yq
+### yq
 
 See [yq.md](./references/yq.md) for:
 
-- confirming that `yq` is the mikefarah program, since another program installs under the same name
-- `-o=json -I0` for any structural answer, since comments travel with keys and a TOML file cannot print a list as TOML
-- a missing key printing `null` with exit 0, multi-document files, and why `--front-matter=extract` is the wrong reader for Markdown
+- telling mikefarah's `yq` from the other `yq`; `-o=json -I0` for structural answers, since comments travel with keys and TOML cannot print a list; `null` with exit 0 for a missing key, and multi-document files
+- why `--front-matter=extract` misreads Markdown

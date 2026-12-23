@@ -31,7 +31,7 @@ Choose a form that makes the behavior easy to follow. A flowchart can trace cach
 
 ## Alternatives Considered
 
-**Alternatives considered** is the System design section's conditional subsection, included when a plausible competing approach exists. Mature spec-writing traditions treat the alternatives you rejected as being as valuable as the one you chose: the Rust RFC template devotes a dedicated "Rationale and alternatives" section to justifying the chosen design against the road not taken, and Michael Nygard's ADR format builds the same expectation into "Consequences" — a decision record is incomplete if it doesn't make clear what became harder. The practical reason is institutional memory: a record of a rejected alternative stops a future engineer from re-litigating a path already closed off. [Rust RFC template](https://github.com/rust-lang/rfcs/blob/master/0000-template.md), [Michael Nygard’s ADR format](https://github.com/architecture-decision-record/architecture-decision-record/blob/main/locales/en/templates/decision-record-template-by-michael-nygard/index.md)
+Nest **Alternatives considered** under System design when another approach could work. Explain what the choice makes harder and why you rejected each serious competitor. Future readers can then tell whether the trade-off still holds before reopening the decision. Compare the Rust RFC’s rationale and Michael Nygard’s ADR consequences. [Rust RFC template](https://github.com/rust-lang/rfcs/blob/master/0000-template.md), [Michael Nygard’s ADR format](https://github.com/architecture-decision-record/architecture-decision-record/blob/main/locales/en-001/templates/decision-record-template-by-michael-nygard/index.md)
 
 **Guidelines:**
 
@@ -41,7 +41,7 @@ Choose a form that makes the behavior easy to follow. A flowchart can trace cach
 
 ## Non-Functional Requirements
 
-The document's top-level **Non-functional requirements** section carries the technical, architectural, and security requirements that matter beyond functional behavior — as short, measurable targets, not a rehearsal of the implementation that will satisfy them. AWS's ADR guidance treats performance, availability, and security requirements as consequences of a decision, not decisions in themselves, and standard NFR-writing practice replaces vague adjectives like "fast" or "scalable" with a stated number and scope, e.g., "95th percentile under 200ms". The section is conditional: a change with no meaningful non-functional surface omits it with a stated reason rather than inventing constraints. [AWS ADR guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html)
+Include top-level **Non-functional requirements** whenever technical, architectural or security constraints matter beyond behavior, even without System design. A scoped target such as “95th percentile under 200ms” lets reviewers compare implementations. “Fast” or “scalable” cannot. [AWS ADR guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html) treats performance, availability and security requirements as consequences of a decision. Omit with a reason when none apply.
 
 **Guidelines:**
 

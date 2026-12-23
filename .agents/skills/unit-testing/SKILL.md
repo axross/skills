@@ -6,96 +6,114 @@ user-invocable: false
 
 # Unit Testing
 
-Use unit tests to exercise a small contract from a caller's point of view, independently of framework wiring, the data layer, or the browser. Follow the language and runner's conventions for discovery, grouping, assertions, and completion. Examples use JavaScript test blocks, Go subtests, and Python test methods.
+Test a small contract as a caller would, apart from framework wiring, the data layer and the browser. A good test catches a broken promise and survives a harmless rewrite.
 
-For runner configuration, pools, isolation, coverage providers, reporters, or mocking and fake-timer APIs, use the project's runner-specific guidance where available.
+Follow language and runner conventions for discovery, grouping, assertions and completion. Examples use JavaScript blocks, Go subtests and Python methods. Use project runner guidance where available for configuration, pools, isolation, coverage providers, reporters, mocking and fake-timer APIs.
 
-Start a suite audit with the caller's contracts and the existing tests. A question about one assertion, a type guarantee, or a declarative view can go directly to its own reference.
+Start audits with caller contracts and existing tests. For a single decision, go straight to its reference. As models improve, walkthroughs of steps they can infer become obsolete. Derive steps from the fault in question, preserving required order.
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
+Interpret MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY and OPTIONAL as in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
 ## Testing Scope
 
+Choose the smallest boundary that can expose the fault. A fake can record a write request even if storage would lose the data.
+
 See [testing-scope.md](./references/testing-scope.md) for:
 
-- deciding whether a behavior belongs in unit, component, integration, or e2e coverage, with a decision diagram
-- keeping pure helper tests small while routing browser, data-layer, and framework behavior to broader tests
-- recognizing when a unit test would be lower confidence than an integration or e2e check
-- preserving relevant intermediate states and completion ordering in frame-dependent test doubles, without native-evidence claims
-- public geometry/configuration checks when a renderer is unavailable, without replacement production UI or pixel-evidence claims
+- unit, component, integration or e2e choice (diagram)
+- keeping pure helper tests small while routing browser, data-layer and framework behavior to broader tests
+- when integration or e2e gives more confidence
+- preserving intermediate states and frame or completion order in frame-dependent doubles without claiming native behavior
+- checking public geometry or configuration without a renderer, replacement UI or pixel claims
 
 ## Auditing Test Cases
 
+Trace each plausible fault to a surviving assertion. Deleting two duplicates together can lose the only check.
+
 See [auditing-test-cases.md](./references/auditing-test-cases.md) for:
 
-- deciding which cases or assertions to keep, consolidate, trim, move, or delete
-- finding a plausible fault that no assertion detects, even on an executed line
-- comparing equivalent inputs, threshold values, known regressions, and the failures a retained test can diagnose
-- checking which tests still detect a fault after a group of removals, including when to try a targeted mutation
+- keeping, consolidating, trimming, moving or deleting cases or assertions
+- finding missed faults even on executed lines
+- comparing equivalent inputs, thresholds, past regressions and diagnostic value
+- testing combined removals and when to try a targeted mutation
 
 ## Declarative UI
 
+Check event wiring. A button can send the wrong action.
+
 See [declarative-ui.md](./references/declarative-ui.md) for:
 
-- choosing among a view, transition, component, and platform check for a declarative UI contract
-- exercising a control's real event mapping, following its state transition, and distinguishing an effect request from execution
+- choosing view, transition, component or platform checks
+- tracing a control's actual event mapping through state changes and separating effect requests from execution
 
 ## Spec Structure and Naming
 
+Name the expected behavior so a failure identifies the case.
+
 See [spec-structure-and-naming.md](./references/spec-structure-and-naming.md) for:
 
-- naming a subject, condition, and expected behavior using the host runner's conventions
-- giving table rows distinct failure diagnostics in native subtests or parameterized cases
-- applying JavaScript `describe` and test-title conventions in suites that use them
+- naming subject, condition and outcome per runner
+- identifying failing rows in named subtests or parameterized cases
+- JavaScript `describe` and case titles in suites that use them
 
 ## Behavior and Implementation Details
 
+Check the public contract. Private details can change while the result stays correct.
+
 See [behavior-and-implementation-details.md](./references/behavior-and-implementation-details.md) for:
 
-- deciding whether a downstream request, its arguments, or its ordering is part of the caller's contract
-- recognizing tests coupled to private helpers, dependency internals, or callback mechanics
-- deciding whether several events reproduce one lifecycle fault
-- exact values promised by external specifications or project public contracts versus copied private literals
+- deciding whether callers rely on downstream requests, arguments or order
+- spotting coupling to private helpers, dependency internals or callback mechanics
+- grouping events for one lifecycle fault
+- distinguishing exact external spec or project promises from private literals
 
 ## Fixtures, Fakes, and AHA
 
+Keep the decisive input visible. A factory can repair a malformed case.
+
 See [fixtures-fakes-and-aha.md](./references/fixtures-fakes-and-aha.md) for:
 
-- choosing a representative valid input or preserving malformed input for rejection or recovery
-- building a fresh boundary fake that records the evidence an assertion needs
-- deciding when to share fixtures, helpers, or constants and when to keep setup local
+- realistic valid inputs or malformed inputs for rejection or recovery
+- fresh boundary fakes that capture assertion evidence
+- sharing fixtures, helpers or constants versus local setup
 - choosing and restoring mocks or spies
 
 ## Assertions, Snapshots, and Side Effects
 
+Wait for the relevant work and assertions. A test can pass before the wrong charge goes out.
+
 See [assertions-snapshots-and-side-effects.md](./references/assertions-snapshots-and-side-effects.md) for:
 
-- verifying a promised side effect after completion, including its payload or the absence of a write after rejection
-- choosing assertions for returned values and async errors
-- deriving an expected result independently of the implementation
-- choosing an assertion that distinguishes a branch, including a negative case where it adds evidence
-- deciding when snapshots are appropriate and how to keep them focused
+- checking promised effects and payloads or no write after rejection
+- asserting return values and async errors
+- deriving independent expectations
+- distinguishing branches and deciding when negative checks add evidence
+- deciding when to use snapshots and how to focus them
 
 ## Schemas and Types
 
+Check actual guarantees. A type can allow a wrong date.
+
 See [schemas-and-types.md](./references/schemas-and-types.md) for:
 
-- testing schemas, codecs, decoded response shapes, and collection/list response decoding
-- handling type-only modules and compile-time contracts
-- deciding whether a representation and the configured checker rule out a specific error, and which runtime checks still matter
+- schemas, codecs, decoded response shapes and collection/list responses
+- type-only modules and compile-time contracts
+- errors excluded by representation and configured checker, and remaining runtime checks
 
 ## Review Checklist
 
+Check what ran and what it proved. Full coverage can omit a file.
+
 See [review-checklist.md](./references/review-checklist.md) for:
 
-- implementation self-review or code review for unit tests
-- checking structure, naming, fixtures, mocks, assertions, and scope
-- interpreting line and branch coverage, missing files, exclusions, and project-specific coverage gates
-- reporting residual risk when unit tests cannot cover the behavior with enough confidence
+- implementation self-review or code review
+- structure, naming, fixtures, mocks, assertions and scope
+- line and branch coverage, omissions, exclusions and project gates
+- reporting residual risk when unit tests give too little confidence
 
 ## Project Defaults
 
-These defaults are intentionally short. Follow the linked references for examples, edge cases, and review criteria. Where a rule says "the project's convention", follow the existing local pattern; if none exists, establish one and keep it consistent.
+A passing command can miss a misnamed file. Checks catch different errors. Follow local patterns for project conventions. Where absent, establish one and apply it consistently. See the references for examples, edge cases and review criteria.
 
 **Guidelines:**
 

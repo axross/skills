@@ -1,10 +1,10 @@
 # E2E Test Structure
 
-_Code examples use Playwright-shaped file names and APIs as the concrete form. Translate them to the project's runner; the structure conventions in the prose are framework-neutral._
+Translate Playwright filenames and APIs to the project's runner. Layout choices apply across frameworks.
 
 ## A Dedicated E2E Directory
 
-E2E tests boot a running system and are slower and differently configured than unit tests, so they live apart from the unit suite with their own runner configuration and their own collection glob. Mixing them forces one config to serve two very different jobs.
+Starting a real system slows tests and requires distinct configuration. Separate collection keeps both suites independent.
 
 ```
 <root>
@@ -17,11 +17,11 @@ E2E tests boot a running system and are slower and differently configured than u
 
 - MUST keep e2e tests in their own top-level directory (for example `e2e/`), separate from colocated or `src/`-based unit tests.
 - MUST give the e2e suite its own runner configuration that collects only the e2e glob, so a unit run never boots the e2e server and vice versa.
-- MUST keep reusable e2e helpers and fixtures in a shared location every suite can reach (for example `e2e/helpers/`).
+- MUST share reusable helpers and fixtures where all suites can reach them (e.g. `e2e/helpers/`) to avoid divergent setups.
 
 ## Route-Tree Layout (Default)
 
-Tests are easiest to find when their location mirrors the surface they cover. The default layout groups suites by route, so a route change points directly at the tests that guard it.
+Mirror routes so a changed route points straight to its tests. Keep unrelated setup and global checks easy to find at the root.
 
 ```
 e2e/
@@ -44,7 +44,7 @@ e2e/
 
 ## Purpose-Based Layout
 
-A route tree adds empty hierarchy when the app has one route or its value lives in cross-route journeys. Purpose-named suites keep the cheapest signal first: smoke proves the app boots and the core loop works, happy-path walks the main journeys end to end, regressions hold named guards for previously shipped bugs, and feature-area suites cover one surface in depth.
+Single-route and cross-route journeys gain little from a route tree. Group by purpose so cheap failures surface first, shipped bugs stay visible and feature suites can probe one surface in depth.
 
 ```
 e2e/
@@ -58,12 +58,12 @@ e2e/
 **Guidelines:**
 
 - SHOULD organize suites by purpose (`smoke`, `happy-path`, `regressions`, `<feature-area>`) instead of by route in single-route or journey-centric apps.
-- MUST treat the smoke suite as the first gate: if it fails, deeper suites are not worth running.
+- MUST treat the smoke suite as the first gate: stop before deeper suites if smoke fails.
 - SHOULD guard each previously shipped bug with a named regression test instead of folding the check into an unrelated case.
 
 ## File Naming
 
-File names follow the runner's discovery convention so the test-file matcher picks them up without extra configuration, and read as a journey list rather than a screen list.
+Follow the runner's naming convention for automatic discovery. Make the file list read like a list of journeys rather than a list of screens.
 
 **Guidelines:**
 
@@ -73,11 +73,11 @@ File names follow the runner's discovery convention so the test-file matcher pic
 
 ## Test Case and Step Structure
 
-One behavior per test keeps failures diagnosable, and named steps turn a multi-phase journey's report into a readable narrative. Steps earn their keep only when a test has phases to narrate — wrapping a single arrange → act → assert in one step adds noise, not structure.
+One behavior isolates failures. Named phases show where a journey broke, but one wrapper around a single check adds noise.
 
 **Guidelines:**
 
-- MUST define one test case per behavior, and name it concisely as a sentence about the observable outcome, not the implementation ("refuses a non-public URL", not "calls the guard").
+- MUST define one case per behavior and name it with a short sentence about the observable outcome ("refuses a non-public URL"). Never name it after implementation ("calls the guard").
 - MUST wrap each meaningful action/assertion group of a multi-phase scenario (two or more distinct arrange/act/assert phases) in a step, using the runner's step or labeling feature, at human-understandable granularity; steps can nest.
 - MAY omit steps in a short atomic test (a single arrange → act → assert).
 - MUST NOT pad an atomic test with a one-step wrapper just to satisfy step structure.

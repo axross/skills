@@ -1,10 +1,10 @@
 # E2E Test Environment and Fixtures
 
-Apply this reference to the runtime the tests execute against: how the suite obtains a running system, drives it, keeps it deterministic, and shares expensive setup. These concerns are separate from how an individual test case is written (see [conventions.md](./conventions.md)).
+Use these choices for runtime fidelity, deterministic inputs and shared setup. For individual cases see [conventions.md](./conventions.md).
 
 ## Drive the Real System Under Test
 
-An e2e suite's value is fidelity: it must fail when a real user or client would fail. Drive the system through the same client it exposes to the outside world — a browser for a web UI, a device driver for a mobile app, the real protocol client for a service — never a hand-rolled substitute that can silently drift from real behavior.
+The suite must fail where a real user or client would. A substitute can drift and hide those failures.
 
 **Guidelines:**
 
@@ -31,14 +31,14 @@ afterAll(async () => {
 
 ## Own the Server Lifecycle in One Place
 
-The suite needs a running system before the first test. Own that lifecycle in one place — a global setup, or the runner's built-in server manager — and wait for readiness by polling an observable signal, never a fixed sleep. Individual test files import the base URL and never boot servers themselves.
+Before the first test, establish which process is ready. A foreign server can answer on a shared port. Never rely on sleep. Test files import the base URL and never boot servers.
 
 **Guidelines:**
 
 - MUST start the system under test from one place (a global-setup module, or the runner's built-in server block) and expose its base URL to the test files.
 - MUST poll a readiness signal with a bounded deadline. When the suite launches a server on a shared address, verify that the ready response came from that launch.
-- MUST stop the server the suite started and wait for it to exit, both when setup fails and after the run.
-- SHOULD prefer the runner's built-in server manager when it has one (for example Playwright's `webServer`), and hand-roll a spawn-and-poll global setup only when the runner has no equivalent.
+- MUST stop your server and wait for exit on setup failure and after the run so later runs inherit no listener.
+- SHOULD prefer built-in lifecycle support like Playwright's [webServer](https://playwright.dev/docs/test-webserver) to avoid custom cleanup. Write spawn-and-poll setup only if the runner lacks an equivalent.
 
 **Example — spawn, poll until ready, tear down:**
 
@@ -110,18 +110,18 @@ export async function teardown() {
 
 ## Deterministic by Default
 
-The suite runs on every merge, so a dependency on a live third-party site makes CI fail on someone else's outage. Exercise failure paths with deterministic, offline-safe inputs, and push journeys that genuinely need the external network into a manual bucket instead of writing flaky automated tests.
+The E2E suite runs on every merge. Use offline-safe failure fixtures so third-party outages cannot break it. Check external journeys manually.
 
 **Guidelines:**
 
 - MUST NOT depend on a live external website or third-party service in the automated suite; a single outage elsewhere should never redden this build.
 - SHOULD exercise failure paths with deterministic inputs — reserved-TLD hostnames (`.invalid`, RFC 2606) for unresolvable-host journeys, guard-blocked addresses for refusal journeys — rather than real endpoints.
 - MUST verify journeys that require the external network by hand. When tracking [scenario coverage](./scenario-coverage.md), mark those catalog entries as `manual`.
-- MUST NOT weaken a security guard (an SSRF check, a test-only bypass) to make a fixture reachable when the guard's behavior is part of what the suite verifies.
+- MUST NOT weaken a guard under test to reach a fixture. Even a test-only SSRF bypass invalidates that check.
 
 ## Reuse One Authenticated Session
 
-Re-authenticating in every test is slow and adds a failure mode unrelated to the behavior under test. Authenticate once, persist the session, and let every test and its helpers share it.
+Repeated logins add time and unrelated failures. Protect credentials and [saved sessions](https://playwright.dev/docs/auth) from repository access.
 
 **Guidelines:**
 
@@ -140,14 +140,14 @@ test.use({ storageState: authenticatedStorageState });
 
 ## Reusable Data and API Helpers
 
-Hard-coded expected values drift as content changes; fetching the same record through the API keeps UI assertions accurate without editing the spec every time the data moves. Centralizing request wiring in named helpers keeps auth state, URL construction, and response validation consistent, so test cases read as behavior instead of HTTP plumbing.
+Content changes can invalidate hard-coded expectations. Centralize authentication, URL construction and validation in named helpers so tests describe behavior.
 
 **Guidelines:**
 
 - SHOULD fetch expected values from the system's own API and compare them against the UI, rather than hard-coding values that drift.
-- MUST define API/data helpers in a shared location (for example `e2e/helpers/api/`), kebab-case file names, named exports.
+- MUST define API/data helpers in a shared location (for example `e2e/helpers/api/`), kebab-case file names, named exports. Shared paths and consistent casing make files predictable. Named exports make imports searchable.
 - SHOULD validate the response shape in the helper (a schema parse) so a drifted API surfaces as a clear helper failure, not a confusing assertion mismatch.
-- SHOULD call data helpers from a before-each hook rather than the test body when the data is not specific to the case.
+- SHOULD call data helpers from a before-each hook rather than the test body for case-independent data to keep setup out of the behavior.
 
 **Example — a validated, auth-sharing data helper:**
 

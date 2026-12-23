@@ -32,7 +32,7 @@ A reviewer can count the articles on the page. Three meet the upper bound and fo
 
 ## Coverage: Happy Path, Edge Cases, Non-Effects
 
-Most defects live outside the primary flow, so a criteria set that only covers the happy path leaves the riskiest behavior unverified. Boundary-value analysis — testing at and just past a limit — is the standard technique for surfacing these cases. When a change sits next to something that must stay untouched, an explicit "X is unaffected" criterion closes the gap a happy-path-only checklist would leave open.
+Many defects hide beyond the primary flow. Boundary-value analysis checks a limit and the first value past it to expose boundary errors. A happy path can still pass while a neighboring surface breaks, so give that surface its own criterion.
 
 **Guidelines:**
 
@@ -42,7 +42,7 @@ Most defects live outside the primary flow, so a criteria set that only covers t
 
 ## Unaffected Criteria: Property, Not Proxy
 
-An "X is unaffected" criterion is easiest to reach for as a mechanical proxy — matching this file's own push toward concrete, checkable phrasing, "these paragraphs stay byte-identical" reads as strictly verifiable. But a proxy is satisfied or violated on its own terms, not the reason the surface must stay untouched: it cannot separate a change that breaks that reason from a repair the change under review made unavoidable, and it forbids both alike. Name the property the surface must keep instead, so the criterion can still tell the two apart when they diverge.
+A byte comparison can reject an essential link repair yet pass unchanged text that points to a deleted target. Ask what must remain true and what repair the change makes unavoidable. When the proxy and the property diverge, record why the criterion changed so the next reviewer can check the same promise.
 
 **Example:**
 
@@ -60,7 +60,7 @@ Both forms are judged from the diff — the property form asks a reviewer to che
 
 ## Right-Sized Checklists
 
-A checklist that needs far more than a handful of criteria is usually a sign the underlying story should split; too few leaves testable gaps that surface as bugs later. Practitioner guidance converges on roughly three to seven or eight criteria as a starting rubric, not a hard ceiling. Verification gates — your project's format/lint/test/build commands — are part of "done" but not part of this checklist: they live in the Verification strategy section, keeping the criteria purely about the change's observable outcomes.
+Too few criteria leave gaps. A long list may describe several stories or repeat one outcome. Practitioner estimates of three to seven or eight are a starting point. Keep project gates with the steps that run them so reviewers can see which outcomes distinguish this change.
 
 **Guidelines:**
 
@@ -71,7 +71,7 @@ A checklist that needs far more than a handful of criteria is usually a sign the
 
 ## Traceability
 
-An acceptance criterion that names a behavior the rest of the spec never mentioned is either a hidden scope addition or a sign the spec is incomplete. Definition of Done and acceptance criteria are complementary, not interchangeable — DoD is the fixed, cross-cutting bar every change must clear, while acceptance criteria are the criteria specific to this change's stated requirement.
+If no earlier section backs a criterion, either the spec is incomplete or the checklist expands scope. A project’s Definition of Done sets the bar across changes. Criteria identify the outcomes particular to this one.
 
 **Guidelines:**
 

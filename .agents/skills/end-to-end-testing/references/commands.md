@@ -1,10 +1,10 @@
 # E2E Test Commands
 
-The examples use `npm run test:e2e` as the project's wrapper script. Substitute the project's own script or the runner invocation directly — `npx playwright test`, `npx cypress run`, `npx vitest run --config vitest.e2e.config.ts`, or `maestro test e2e/flows`.
+Replace the example wrapper `npm run test:e2e` with the project script or direct runner command (`npx playwright test`, `npx cypress run`, `npx vitest run --config vitest.e2e.config.ts` or `maestro test e2e/flows`).
 
 ## Running E2E Tests
 
-Run the full suite for local verification:
+A focused run can miss regressions elsewhere. Verify locally with the full suite.
 
 ```bash
 npm run test:e2e
@@ -13,18 +13,18 @@ npm run test:e2e
 **Guidelines:**
 
 - MUST run the full e2e suite after a change affects a user-facing output surface, an endpoint the suite drives, or e2e coverage.
-- MUST report that the run was skipped, and why, when the suite cannot run in the current environment (for example, a mobile suite with no simulator, or a browser suite with no browser binary) — do not claim e2e verification that did not happen.
+- MUST report a skipped run and why (e.g. missing simulator or browser binary) if the environment cannot run the suite. Never claim unperformed E2E verification.
 - SHOULD run only the affected file or a tagged subset while iterating, then finish with the full run before claiming completion.
 
 **Example — running one journey while iterating**
 
-For the catalog journey `cards.browse`, select its complete tag. Playwright matches a regular expression against a space-separated string that includes the tags. The escaped dot and token boundaries keep similar IDs out of the run. [Playwright grep](https://playwright.dev/docs/api/class-testconfig#test-config-grep)
+[Playwright grep](https://playwright.dev/docs/api/class-testconfig#test-config-grep) matches a regex against space-separated fields including tags. Escape the dot and bound the full tag to exclude similar IDs.
 
 ```bash
 npx playwright test --grep '/(^|\s)@scenario:cards\.browse(\s|$)/'
 ```
 
-Without a catalog, run the file that asserts the journey, such as the card-list spec below. A smoke tag selects a group when you want to exercise several journeys together.
+Without a catalog, run the file that asserts the journey, such as the card-list spec below. Smoke tags select groups ([Maestro tags](https://docs.maestro.dev/maestro-flows/workspace-management/test-discovery-and-tags)).
 
 ```bash
 npx playwright test e2e/tests/routes/cards/page.test.ts
@@ -39,7 +39,7 @@ After either focused run, use the full-suite command above for final verificatio
 
 ## Iterating Without Rebuilding
 
-A suite that runs against a production build (see [test-environment.md](./test-environment.md)) rebuilds the app on every full run. When the application code has not changed, reuse the existing build.
+For a [production build](./test-environment.md), every full run rebuilds. Reuse output to save time only while app code stays unchanged.
 
 **Guidelines:**
 
@@ -58,7 +58,7 @@ npx vitest run --config vitest.e2e.config.ts
 
 ## Updating Snapshots
 
-Runners that capture visual or serialized snapshots compare against a stored baseline. Regenerate the baseline only when the output change is intentional.
+Regenerating a baseline can bless a defect. Review the new expectation as carefully as the code.
 
 ```bash
 npm run test:e2e -- --update-snapshots
@@ -66,20 +66,20 @@ npm run test:e2e -- --update-snapshots
 
 **Guidelines:**
 
-- MUST update snapshots only when the visual or serialized output change is intentional; a diff you did not intend is a regression, not a stale snapshot.
+- MUST update visual or serialized snapshots only for intentional changes. Treat unexpected diffs as regressions.
 - MUST review the regenerated baseline before committing it, the same as any other change.
-- SHOULD state, in the change description, the reason the expected output moved.
+- SHOULD state why the expected output changed in the change description so reviewers can judge intent.
 
 ## Targeting an Environment
 
-By default the suite runs against a locally managed server. A base-URL environment variable retargets it at a deployed environment without editing tests.
+Default to a local server. An inherited base-URL variable can redirect external-server suites without test edits.
 
 **Guidelines:**
 
 - SHOULD run against a local production build (build, start, then test) when verifying production-only behavior that the dev server does not reproduce.
-- MUST keep the local production server running for the whole run when the runner does not start it itself.
+- MUST keep that server up throughout the run if the runner doesn't start it.
 - SHOULD set the base-URL environment variable only when intentionally testing a deployed environment instead of the local app.
-- MUST NOT point a suite that boots and owns its own server at a deployed environment; that suite manages a local server and cannot target a remote one.
+- MUST NOT target deployments from a suite that boots and owns its server. It controls only the local process.
 
 **Example — local production build, then a deployed target:**
 
