@@ -1,0 +1,14 @@
+---
+import * as lucide from "@lucide/astro";
+
+interface Props {
+  /** A Lucide icon name, such as `scan-search`. */
+  name: string;
+}
+
+const exportName = Astro.props.name.replace(/(^|-)(\w)/g, (_, __, letter) => letter.toUpperCase());
+const Lucide = (lucide as unknown as Record<string, typeof lucide.Code>)[exportName];
+if (!Lucide) throw new Error(`Unknown Lucide icon "${Astro.props.name}"`);
+---
+
+<Lucide aria-hidden="true" stroke-width="1.8" />

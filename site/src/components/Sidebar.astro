@@ -1,0 +1,84 @@
+---
+import { toLang, ui } from "../i18n";
+import { getSkillsByArea } from "../skills";
+import SkillIcon from "./SkillIcon.astro";
+
+const lang = toLang(Astro.locals.starlightRoute.locale);
+const areas = await getSkillsByArea(lang);
+---
+
+<div class="side">
+  {
+    areas.map((area) => (
+      <div>
+        <p id={`side-${area.id}`}>{area.label}</p>
+        <ul aria-labelledby={`side-${area.id}`}>
+          {area.skills.map((skill) => (
+            <li>
+              <a href={skill.href} aria-current={skill.href === Astro.url.pathname ? "page" : undefined}>
+                <SkillIcon name={skill.icon} />
+                <span>
+                  {skill.title}
+                  {skill.onGitHub && <span class="sr-only">{ui[lang].onGitHub}</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  ul {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  p {
+    margin: 0;
+    padding: 16px 10px 5px;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 560;
+    line-height: 1.4;
+  }
+  .side > div:first-child p {
+    padding-top: 2px;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 5px 10px;
+    border-radius: 9px;
+    color: var(--mu);
+    font-size: 14.5px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  a:hover {
+    background: var(--hv);
+    color: var(--ink);
+  }
+  a[aria-current="page"] {
+    background: color-mix(in srgb, var(--ac) 9%, transparent);
+    color: var(--ac);
+    font-weight: 550;
+  }
+  a :global(svg) {
+    width: 17px;
+    height: 17px;
+    flex: none;
+  }
+  @media (min-width: 50rem) {
+    a {
+      min-height: 36px;
+    }
+  }
+</style>

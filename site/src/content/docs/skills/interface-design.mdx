@@ -1,0 +1,47 @@
+---
+title: Interface Design
+description: Design screens from a rough sketch to the finished look.
+skill: interface-design
+area: build
+icon: pen-tool
+sidebar:
+  order: 1
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro question="Can you design the order history screen?">
+
+<strong>Layout first, colors later.</strong> Here are two grayscale sketches to compare.
+
+</SkillIntro>
+
+## When to use it
+
+- You have an idea for a screen but no design yet
+- You want to compare a few layouts before anyone writes code
+- A finished screen is hard to use on a phone or with a keyboard
+
+## What changes
+
+<Compare
+  rows={[
+    [
+      "Picks colors and fonts before the layout is settled",
+      "The agent settles the structure with words or rough sketches before it moves on to color and type.",
+    ],
+    [
+      "Draws only the screen where everything works",
+      "Empty, loading and error states are designed along with success.",
+    ],
+    [
+      "Fills the screen with placeholder text",
+      "Realistic labels, including long ones, show whether the layout holds.",
+    ],
+    [
+      "Judges contrast and focus by eye",
+      "Text contrast and touch targets are checked against numbers, and keyboard focus must stay visible.",
+    ],
+  ]}
+/>

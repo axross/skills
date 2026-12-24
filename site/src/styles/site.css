@@ -1,0 +1,178 @@
+/* The chosen design's colors, type and page frame, applied to Starlight. */
+
+:root {
+  color-scheme: dark;
+  --bg: light-dark(#f4f4f3, #121212);
+  --pn: light-dark(#fbfbfa, #191919);
+  --up: light-dark(#fff, #222);
+  --ln: light-dark(#dededb, #303030);
+  --ink: light-dark(#141413, #f1f1ef);
+  --mu: light-dark(#5c5c58, #a6a6a1);
+  --hv: light-dark(#eaeae7, #262626);
+  --sh: light-dark(#0000001a, #000000a0);
+  --ac: light-dark(#076b43, #4ade9b);
+
+  --sl-font:
+    "Geist Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", "Yu Gothic UI", Meiryo;
+  --sl-font-mono: "Geist Mono Variable";
+  --sl-nav-height: 61px;
+  --sl-nav-pad-x: 0px;
+  --sl-nav-pad-y: 0px;
+  --sl-sidebar-width: 290px;
+  --sl-main-pad: 0;
+  --sl-mobile-toc-height: 0rem;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+/* Starlight's own parts, such as the search dialog, take the same colors. */
+:root,
+:root[data-theme="light"] {
+  --sl-color-white: var(--ink);
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: var(--ink);
+  --sl-color-gray-3: var(--mu);
+  --sl-color-gray-4: var(--mu);
+  --sl-color-gray-5: var(--ln);
+  --sl-color-gray-6: var(--pn);
+  --sl-color-gray-7: var(--pn);
+  --sl-color-black: var(--up);
+  --sl-color-accent: var(--ac);
+  --sl-color-accent-high: var(--ac);
+  --sl-color-accent-low: var(--hv);
+  --sl-color-text: var(--ink);
+  --sl-color-text-accent: var(--ac);
+  --sl-color-text-invert: var(--bg);
+  --sl-color-bg: var(--bg);
+  --sl-color-bg-nav: var(--bg);
+  --sl-color-bg-sidebar: var(--bg);
+  --sl-color-hairline: var(--ln);
+  --sl-color-hairline-light: var(--ln);
+  --sl-color-hairline-shade: var(--ln);
+}
+
+/* Room for the skill menu's row, in the place of the mobile table of contents. */
+@media (max-width: 49.999rem) {
+  :root[data-has-sidebar] {
+    --sl-mobile-toc-height: 3rem;
+  }
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.7;
+}
+:lang(ja) :is(p, li, dd, td) {
+  line-break: strict;
+  word-break: auto-phrase;
+}
+:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Frame: Starlight's panels become plain blocks inside the design's sheet. */
+.content-panel,
+.content-panel + .content-panel {
+  padding: 0;
+  border: 0;
+}
+.content-panel > .sl-container {
+  max-width: none;
+  margin-inline: 0;
+}
+[data-has-sidebar] .header {
+  padding-inline-end: 0;
+}
+[data-has-sidebar] .sidebar-pane {
+  border: 0;
+  background: var(--bg);
+}
+[data-has-sidebar] .sidebar-content {
+  padding: 22px 12px 20px 14px;
+}
+@media (max-width: 49.999rem) {
+  [data-has-sidebar] .sidebar-pane {
+    inset-block-start: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height));
+  }
+}
+
+/* The missing-page message: a centered column under its headline. */
+:root:not([data-has-sidebar]) .sl-markdown-content > p {
+  max-width: 36em;
+  margin: 16px auto 0;
+  padding-inline: 24px;
+  text-align: center;
+}
+
+/* Starlight reserves room for the word "Cancel"; the Japanese word is wider. */
+@media (max-width: 49.999rem) {
+  #starlight__search:lang(ja) {
+    --sl-search-cancel-space: 6.5rem;
+  }
+}
+
+/* Headings and lists written in Markdown on a skill page. The site's own
+   components sit in `.not-content`, so these rules skip them. */
+.sl-markdown-content h2:not(:where(.not-content *)) {
+  margin-top: 0;
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+  margin-top: 42px;
+  margin-bottom: 12px;
+}
+.sl-markdown-content :is(ul, ol):not(:where(.not-content *)) {
+  margin-block: 12px 0;
+  padding-left: 20px;
+}
+.sl-markdown-content li:not(:where(.not-content *)) {
+  margin-block: 8px;
+}
+.sl-markdown-content li:not(:where(.not-content *))::marker {
+  color: var(--mu);
+}
+
+/* A table of contents in the design's line style. */
+starlight-toc h2 {
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 560;
+}
+starlight-toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+starlight-toc a {
+  display: block;
+  padding: 5px 0 5px 14px;
+  border-left: 1px solid var(--ln);
+  border-radius: 0;
+  color: var(--mu);
+  font-size: 14px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+starlight-toc a:hover {
+  color: var(--ink);
+}
+starlight-toc a[aria-current="true"] {
+  border-color: var(--ac);
+  color: var(--ac);
+}

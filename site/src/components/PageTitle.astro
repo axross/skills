@@ -1,0 +1,36 @@
+---
+const { id, entry } = Astro.locals.starlightRoute;
+// The home page draws its own headline.
+const home = id === "" || id === "ja";
+const { title, description, skill } = entry.data;
+---
+
+{
+  !home && (
+    <div class:list={["not-content", { plain: !skill }]}>
+      <h1 id="_top">{title}</h1>
+      {skill && <p>{description}</p>}
+    </div>
+  )
+}
+
+<style>
+  h1 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(29px, 4.4cqi, 42px);
+    font-weight: 640;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  p {
+    margin: 10px 0 0;
+    color: var(--mu);
+    font-size: 18px;
+  }
+  .plain {
+    padding: 56px 24px 0;
+    text-align: center;
+  }
+</style>

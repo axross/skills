@@ -8,3 +8,8 @@ node_modules/
 /.claude/settings.local.json
 .env.local
 .env.*.local
+
+# The website's build output and tool caches (`site/`).
+/site/dist/
+/site/.astro/
+/site/.wrangler/

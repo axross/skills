@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "axross-skills",
+  "compatibility_date": "2026-12-17",
+  // Static files only. The production address stays off: no route, and no
+  // `workers.dev` address. Pull requests are seen on preview addresses.
+  "workers_dev": false,
+  "preview_urls": true,
+  "previews": {},
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

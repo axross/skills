@@ -1,0 +1,206 @@
+---
+// One dark terminal split in two, styled like a simplified Codex session. The
+// conversation is invented, and the note under it says so.
+import { ui, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+  en: {
+    with: "With Code Review",
+    question: "Can I merge this change?",
+    plainAnswer:
+      "Looks good overall. Clearer variable names would make it easier to read. You may also want to consider error handling.",
+    verdict: "Not ready to merge.",
+    reason: " One problem needs a fix.",
+    finding: [
+      ["What happens", "Pressing Submit twice creates two orders"],
+      ["Who is hurt", "Anyone ordering on a slow connection"],
+      ["Fix", "Send a key with each order and accept the same key only once"],
+    ],
+  },
+  ja: {
+    with: "Code Review あり",
+    question: "この変更、マージしていい？",
+    plainAnswer:
+      "全体的によさそうです。変数名をもう少しわかりやすくすると、さらに読みやすくなります。エラー処理も検討してみてください。",
+    verdict: "まだマージできません。",
+    reason: "直すべき点が1つあります。",
+    finding: [
+      ["起きること", "送信ボタンを2回押すと、注文が2件できる"],
+      ["困る人", "通信が遅い場所で注文する人"],
+      ["直し方", "注文ごとの番号を送り、同じ番号は1回だけ受け付ける"],
+    ],
+  },
+}[lang];
+---
+
+<div class="terminal">
+  <section>
+    <h2><span>{ui[lang].withoutSkill}</span></h2>
+    <p class="line asked"><i aria-hidden="true">›</i><span>{copy.question}</span></p>
+    <p class="line done"><i aria-hidden="true">•</i><span><b>Ran</b> git diff main...HEAD</span></p>
+    <p class="line next"><i aria-hidden="true">•</i><span>{copy.plainAnswer}</span></p>
+  </section>
+  <section class="with">
+    <h2><span>{copy.with}</span></h2>
+    <p class="line asked"><i aria-hidden="true">›</i><span>{copy.question}</span></p>
+    <p class="line done">
+      <i aria-hidden="true">•</i><span><b>Read</b> SKILL.md (code-review skill)</span>
+    </p>
+    <p class="line done"><i aria-hidden="true">•</i><span><b>Ran</b> git diff main...HEAD</span></p>
+    <p class="line done">
+      <i aria-hidden="true">•</i><span><b>Read</b> src/checkout/submit.ts</span>
+    </p>
+    <p class="line next">
+      <i aria-hidden="true">•</i><span><b>{copy.verdict}</b>{copy.reason}</span>
+    </p>
+    <div class="finding">
+      <p class="dim">src/checkout/submit.ts:42</p>
+      <dl>
+        {
+          copy.finding.map(([term, text]) => (
+            <Fragment>
+              <dt>{term}</dt>
+              <dd>{text}</dd>
+            </Fragment>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+</div>
+<p class="invented">{ui[lang].invented}</p>
+
+<style>
+  .terminal {
+    --dim: #a3a3a0;
+    --green: #4ade9b;
+    --rule: #5a5a57;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1040px;
+    margin: 44px auto 0;
+    padding: 12px 6px 10px;
+    border: 1px solid light-dark(#161616, #4a4a47);
+    border-radius: 10px;
+    background: light-dark(#161616, #000);
+    box-shadow: 0 30px 60px -30px var(--sh);
+    color: #e9e9e7;
+    font:
+      13.5px/1.55 "M PLUS 1 Code Variable",
+      "BIZ UDGothic",
+      Osaka-Mono,
+      "MS Gothic",
+      ui-monospace,
+      monospace;
+    text-align: left;
+    overflow-wrap: anywhere;
+    /* As Starlight does for code: no added space between Japanese and Latin. */
+    text-autospace: no-autospace;
+  }
+  section,
+  section :global(*) {
+    text-autospace: no-autospace;
+  }
+  section {
+    padding-inline: 14px;
+    min-width: 0;
+  }
+  section + section {
+    border-left: 1px solid var(--rule);
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 1ch;
+    margin: 0 0 10px;
+    color: var(--dim);
+    font: inherit;
+  }
+  h2::before,
+  h2::after {
+    content: "";
+    width: 2ch;
+    height: 1px;
+    background: var(--rule);
+  }
+  h2::after {
+    flex: 1;
+  }
+  .with h2 {
+    color: var(--green);
+  }
+  p,
+  dl,
+  dd {
+    margin: 0;
+  }
+  .line {
+    display: grid;
+    grid-template-columns: 2ch minmax(0, 1fr);
+  }
+  i {
+    font-style: normal;
+  }
+  .asked {
+    margin: 0 -6px;
+    padding: 7px 6px;
+    background: #343432;
+  }
+  .asked i,
+  .dim,
+  dt {
+    color: var(--dim);
+  }
+  .asked + .line,
+  .next {
+    margin-top: 1.05em;
+  }
+  .done i {
+    color: var(--green);
+  }
+  b {
+    color: #fff;
+    font-weight: 600;
+  }
+  .finding {
+    margin-top: 1.05em;
+    padding-left: 2ch;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 14ch minmax(0, 1fr);
+  }
+  dl:lang(ja) {
+    grid-template-columns: 11ch minmax(0, 1fr);
+  }
+  span:lang(ja),
+  dd:lang(ja) {
+    line-break: strict;
+    word-break: normal;
+  }
+  .invented {
+    margin: 16px 0 0;
+    color: var(--mu);
+    font-size: 13.5px;
+    line-height: 1.6;
+    text-align: center;
+  }
+  @media (max-width: 43.75rem) {
+    .terminal {
+      grid-template-columns: minmax(0, 1fr);
+      font-size: 13px;
+    }
+    section + section {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      border-left: 0;
+    }
+  }
+</style>

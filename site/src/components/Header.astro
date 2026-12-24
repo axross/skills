@@ -1,0 +1,204 @@
+---
+import Languages from "@lucide/astro/icons/languages";
+import Moon from "@lucide/astro/icons/moon";
+import Sun from "@lucide/astro/icons/sun";
+import { Icon } from "@astrojs/starlight/components";
+import Search from "virtual:starlight/components/Search";
+import { prefix, toLang, ui } from "../i18n";
+
+const { locale, id } = Astro.locals.starlightRoute;
+const lang = toLang(locale);
+const other = lang === "ja" ? "en" : "ja";
+
+// The same page in the other language. A missing page has no counterpart, so
+// the switch leads to the other home page.
+const path = Astro.url.pathname.replace(/^\/ja(?=\/|$)/, "");
+const notFound = id === "404" || id === "ja/404";
+const otherHref = `${prefix(other)}${notFound ? "/" : path || "/"}`;
+---
+
+<div class="bar">
+  <a class="logo" href={`${prefix(lang)}/`}>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect class="accent" x="2" y="2" width="9" height="9" rx="2.5"></rect>
+      <rect x="13" y="2" width="9" height="9" rx="2.5"></rect>
+      <rect x="2" y="13" width="9" height="9" rx="2.5"></rect>
+      <rect x="13" y="13" width="9" height="9" rx="2.5"></rect>
+    </svg>
+    axross/skills
+  </a>
+  <a class="skills" href={`${prefix(lang)}/#skills`}>{ui[lang].skills}</a>
+  <span class="space"></span>
+  <Search />
+  <a class="tool language" href={otherHref} lang={other} hreflang={other}>
+    <Languages aria-hidden="true" />
+    {other === "ja" ? "日本語" : "English"}
+  </a>
+  <button type="button" class="tool theme" aria-label={ui[lang].theme} hidden>
+    <Moon class="moon" aria-hidden="true" />
+    <Sun class="sun" aria-hidden="true" />
+  </button>
+  <a class="tool" href="https://github.com/axross/skills" aria-label="GitHub">
+    <Icon name="github" />
+  </a>
+</div>
+
+<script is:inline>
+  // Shown only when it can work. The choice is the one Starlight reads on load.
+  (() => {
+    const button = document.querySelector("button.theme");
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const root = document.documentElement;
+      const theme = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = theme;
+      try {
+        localStorage.setItem("starlight-theme", theme);
+      } catch {}
+    });
+  })();
+</script>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 24px;
+    white-space: nowrap;
+  }
+  .space {
+    flex: 1;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 14px;
+    font-weight: 620;
+    font-size: 16.5px;
+    letter-spacing: -0.02em;
+  }
+  .logo svg {
+    width: 21px;
+    height: 21px;
+    fill: var(--ink);
+  }
+  .logo .accent {
+    fill: var(--ac);
+  }
+  .skills {
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: var(--mu);
+    font-size: 15px;
+  }
+  .skills:hover {
+    color: var(--ink);
+  }
+  .tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    color: var(--mu);
+    font: inherit;
+    font-size: 14.5px;
+    cursor: pointer;
+  }
+  .tool:hover {
+    background: var(--hv);
+    color: var(--ink);
+  }
+  .tool[hidden] {
+    display: none;
+  }
+  .tool :global(svg) {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+  :global([data-theme="dark"]) .theme .sun,
+  :global([data-theme="light"]) .theme .moon {
+    display: none;
+  }
+
+  .bar :global(button[data-open-modal]) {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    color: var(--mu);
+    font-size: 18px;
+  }
+  @media (min-width: 50rem) {
+    .bar :global(button[data-open-modal]) {
+      justify-content: flex-start;
+      gap: 9px;
+      width: 230px;
+      height: 38px;
+      margin-right: 6px;
+      padding: 0 9px 0 12px;
+      border: 1px solid var(--ln);
+      border-radius: 10px;
+      background: var(--pn);
+      font-size: 14.5px;
+    }
+    .bar :global(button[data-open-modal]:hover) {
+      border-color: var(--mu);
+      color: var(--mu);
+    }
+    .bar :global(button[data-open-modal] > kbd) {
+      border: 1px solid var(--ln);
+      border-radius: 5px;
+      background: var(--up);
+      font: 12px/1.6 var(--sl-font-mono);
+    }
+  }
+
+  @media (max-width: 49.999rem) {
+    .bar {
+      gap: 0;
+      padding-inline: 14px 6px;
+    }
+    .logo {
+      gap: 8px;
+      margin-right: 2px;
+      font-size: 15.5px;
+    }
+    .skills {
+      padding: 8px 6px;
+      font-size: 14px;
+    }
+    .tool {
+      min-width: 38px;
+      padding: 0 6px;
+    }
+    .language :global(svg) {
+      display: none;
+    }
+  }
+  @media (max-width: 400px) {
+    .skills {
+      display: none;
+    }
+  }
+</style>
