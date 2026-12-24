@@ -62,15 +62,6 @@ export const pendingSkills: {
     ja: "どのエージェントに何を任せるかを決め、結果を確かめます。",
   },
   {
-    id: "product-requirement-document-authoring",
-    area: "deliver",
-    icon: "clipboard-list",
-    order: 3,
-    title: "Product Requirement Document Authoring",
-    en: "Turn a need into a plan whose result can be checked.",
-    ja: "要望を、できたかどうか確かめられる計画にします。",
-  },
-  {
     id: "software-development",
     area: "deliver",
     icon: "code",
@@ -157,8 +148,8 @@ export const pendingSkills: {
     icon: "file-text",
     order: 1,
     title: "Technical Writing",
-    en: "Write software documents that readers can use.",
-    ja: "読む人の役に立つ、ソフトウェアの文書を書きます。",
+    en: "Write plans, requirements and documents that readers can use.",
+    ja: "読む人の役に立つ計画、要件、文書を書きます。",
   },
   {
     id: "agent-skill-authoring",
