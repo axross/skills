@@ -4,7 +4,7 @@ Read [plan-wording.md](./plan-wording.md) first. Its rules apply here too.
 
 Show where decisions bind others so readers can weigh the cost of reversing them.
 
-See [sections.md](./sections.md#system-design) to decide whether the plan needs it or alternatives.
+See [sections.md](./sections.md) to decide whether the plan needs it or alternatives.
 
 ## Data Flow, Mechanics, and Module Boundaries at Spec Level
 

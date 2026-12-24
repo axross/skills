@@ -42,13 +42,13 @@ Prose skips collections, bar `docs/` checks; a new/changed fact in `docs/`: its 
 
 Plans take the beneficiary's viewpoint, naming no incidental implementation detail. Plans add writing rows only as below. Plan rules beat writing rules, except a design doc/RFC's opening, order and Summary lead.
 
-Stand-alone rows:
+Stand-alone:
 
 - [plan length, vague claims](./references/plan-wording.md)
 - [whether a plan needs a section](./references/sections.md)
 - section order, nesting, omissions: `sections`, [template](./references/template.md)
 
-Open `plan-wording` first:
+Any section opens `plan-wording`:
 
 - [one acceptance criterion, tracing](./references/criterion.md); a list adds [states, unaffected, size, repeats](./references/criteria-list.md)
 - [one functional requirement](./references/requirement.md); the section adds [flow, empty/error/edge states, order](./references/coverage.md)
