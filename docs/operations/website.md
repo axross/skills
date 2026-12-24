@@ -102,7 +102,7 @@ The dashboard holds the rest. Changing it needs the maintainer's account.
 
 | Setting           | Value                                 |
 | ----------------- | ------------------------------------- |
-| Worker name       | `axross-skills`                       |
+| Worker name       | `skills`                              |
 | Repository        | `axross/skills`                       |
 | Production branch | `main`                                |
 | Root directory    | `site`                                |
@@ -119,7 +119,7 @@ only committed Node version source. Change both together.
 
 ### Set it up
 
-1. Create a Worker named `axross-skills` from Cloudflare's starter. Turn off its
+1. Create a Worker named `skills` from Cloudflare's starter. Turn off its
    `workers.dev` address and turn on its preview addresses.
 2. Give the Cloudflare GitHub App access to `axross/skills`.
 3. Connect the repository to the Worker with the settings above. While `main`
