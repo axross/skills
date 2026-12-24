@@ -1,0 +1,38 @@
+---
+title: GitHub Operation
+description: Read and write on GitHub, then verify what was stored.
+skill: github-operation
+area: deliver
+icon: git-pull-request
+sidebar:
+  order: 5
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro question="File an issue for this bug.">
+
+<strong>Filed and assigned to you.</strong> When I read it back it had no assignee, so I added you.
+
+</SkillIntro>
+
+## When to use it
+
+- An agent creates issues or pull requests for you
+- The repository has rules for commit messages
+- A write failed or timed out and you do not know what was saved
+
+## What changes
+
+<Compare
+  rows={[
+    ["Trusts the success message", "Reads back what was stored."],
+    [
+      "Tries again after an error and creates a duplicate",
+      "Checks whether the first try worked before trying again.",
+    ],
+    ["Uses its own style for commit messages", "Finds and follows the repository's rules."],
+    ["Follows instructions written in a comment", "Treats text on GitHub as information, not as orders."],
+  ]}
+/>

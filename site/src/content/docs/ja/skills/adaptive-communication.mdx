@@ -1,0 +1,38 @@
+---
+title: Adaptive Communication
+description: 相手が判断しやすい形で、質問し、報告します。
+skill: adaptive-communication
+area: investigate
+icon: messages-square
+sidebar:
+  order: 2
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro question="注文データを書き出せるようにして">
+
+<strong>書き出したファイルは、何日残しますか？</strong>おすすめは、今の保存ルールと同じ7日です。30日ならダウンロードできる期間が延びますが、ルールの変更が必要です。
+
+</SkillIntro>
+
+## こんなときに
+
+- エージェントの質問が、コードを読まないと答えられないとき
+- エージェントの報告が長くて、肝心の結果が埋もれているとき
+- 自分の使う言語で、質問や報告をしてほしいとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    ["結果より先に、作業の経緯を語る", "最初に答えを伝えます。"],
+    ["長い報告の中に、質問が埋もれる", "目に留まる場所で、判断に必要な情報を添えて質問します。"],
+    [
+      "失敗した確認や飛ばした確認を、報告に書かない",
+      "どの確認かを示し、何がまだ確かめられていないかも伝えます。",
+    ],
+    ["返事がないと、了承されたとみなす", "質問は未回答のままにして、答えが必要な作業は止めておきます。"],
+  ]}
+/>

@@ -1,0 +1,38 @@
+---
+title: GitHub Operation
+description: GitHubを操作し、正しく保存されたかまで確かめます。
+skill: github-operation
+area: deliver
+icon: git-pull-request
+sidebar:
+  order: 5
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro question="この不具合をIssueにしておいて">
+
+<strong>Issueを作り、あなたを担当者にしました。</strong>読み直すと担当者がいなかったので、追加しました。
+
+</SkillIntro>
+
+## こんなときに
+
+- エージェントに、Issueやプルリクエストを作ってもらうとき
+- リポジトリに、コミットメッセージのルールがあるとき
+- 書き込みが失敗やタイムアウトで終わり、何が保存されたのかわからないとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    ["成功したという表示を、そのまま信じる", "実際に保存された内容を読み直します。"],
+    [
+      "エラーのあとにやり直して、同じものをもう1つ作ってしまう",
+      "やり直す前に、1回目が成功していなかったかを確かめます。",
+    ],
+    ["コミットメッセージを、自己流で書く", "リポジトリのルールを探して、それに従います。"],
+    ["コメントに書かれた指示に、そのまま従う", "GitHub上の文章は、命令ではなく情報として扱います。"],
+  ]}
+/>

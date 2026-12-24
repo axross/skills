@@ -1,0 +1,38 @@
+---
+title: Multiagent Orchestration
+description: Give each agent the right work, material and limits.
+skill: multiagent-orchestration
+area: deliver
+icon: network
+sidebar:
+  order: 2
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro question="Split this work between agents.">
+
+<strong>One writes, another reviews.</strong> The reviewer gets the request and the change, but not the writer's reasoning.
+
+</SkillIntro>
+
+## When to use it
+
+- One task needs wide reading and careful writing
+- You want a review by an agent that did not write the change
+- An agent stopped halfway and another has to continue
+
+## What changes
+
+<Compare
+  rows={[
+    ["Hands over every small lookup", "Does a single lookup itself, and hands over reading that is large."],
+    ["Passes on a one-line task", "Hands over the files and the requirements, and says what may be changed."],
+    [
+      "Shows the reviewer the author's reasoning",
+      "Gives the reviewer the request and the change, and keeps the reasoning out.",
+    ],
+    ["Takes another agent's “done” at its word", "Checks the files and the results before relying on them."],
+  ]}
+/>

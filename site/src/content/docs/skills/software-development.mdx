@@ -1,0 +1,41 @@
+---
+title: Software Development
+description: Keep a change focused and prove what it preserves.
+skill: software-development
+area: deliver
+icon: code
+sidebar:
+  order: 4
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro question="Let this function take a currency.">
+
+<strong>Three places already call it.</strong> I'll make the currency optional, so those calls work as before.
+
+</SkillIntro>
+
+## When to use it
+
+- You change code that others already use
+- One bug shows up in more than one place
+- You need to know how the installed version of a library behaves
+
+## What changes
+
+<Compare
+  rows={[
+    ["Changes a function and breaks its other callers", "Keeps the behavior that existing callers rely on."],
+    [
+      "Guesses the command for tests or a build",
+      "Looks for the documented command, and asks when there is none.",
+    ],
+    [
+      "Answers from memory of the latest version",
+      "Checks the documentation for the version that is installed.",
+    ],
+    ["Tidies unrelated code along the way", "Changes only what the task needs."],
+  ]}
+/>

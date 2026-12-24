@@ -1,0 +1,41 @@
+---
+title: Goal-Driven Development
+description: Define success first, and advance only on evidence.
+skill: goal-driven-development
+area: deliver
+icon: goal
+sidebar:
+  order: 1
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro question="All tests pass. Are we done?">
+
+<strong>Not yet.</strong> Customers reported that large exports stop halfway, and no test tries a large one.
+
+</SkillIntro>
+
+## When to use it
+
+- You hand over a change from request to pull request
+- “All checks pass” but the problem is still there
+- Work has to resume after an interruption
+
+## What changes
+
+<Compare
+  rows={[
+    [
+      "Starts building, then decides what “done” means",
+      "Agrees on observable criteria with you before building.",
+    ],
+    ["Changes the plan quietly along the way", "Asks for approval again when the plan changes."],
+    ["Counts any passing check as proof", "Picks checks that can tell success from failure."],
+    [
+      "Keeps going round in review, or merges by itself",
+      "Asks you if review has not settled after a set number of rounds, and leaves the merge to you.",
+    ],
+  ]}
+/>

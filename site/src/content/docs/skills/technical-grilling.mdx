@@ -1,0 +1,41 @@
+---
+title: Technical Grilling
+description: Test claims against evidence and bring hidden decisions to the surface.
+skill: technical-grilling
+area: investigate
+icon: flame
+sidebar:
+  order: 1
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro question="This page is slow. Add a cache.">
+
+<strong>A cache would only hide the cause.</strong> The page asks the database once for every row, 200 times in all. Shall I fetch the rows together first?
+
+</SkillIntro>
+
+## When to use it
+
+- You ask for a fix and are not sure of the cause
+- A request leaves choices open
+- Others will act on the result of an investigation
+
+## What changes
+
+<Compare
+  rows={[
+    ["Builds on what the request assumes", "Checks the assumption first, and says early when it is wrong."],
+    [
+      "Asks about everything, or decides for you",
+      "Looks up what the project or a current source can answer, and asks you only what is yours to decide.",
+    ],
+    [
+      "Settles on the first explanation that fits",
+      "Looks for a check that would tell two explanations apart.",
+    ],
+    ["States a guess like a fact", "Says what it verified, what it inferred and what it does not know."],
+  ]}
+/>

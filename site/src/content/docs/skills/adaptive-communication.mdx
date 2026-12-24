@@ -1,0 +1,38 @@
+---
+title: Adaptive Communication
+description: Ask and report in a way the reader can act on.
+skill: adaptive-communication
+area: investigate
+icon: messages-square
+sidebar:
+  order: 2
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro question="Let people export their orders.">
+
+<strong>How long should we keep the exported files?</strong> I suggest 7 days, the same as your current policy. 30 days leaves more time to download them, but the policy would have to change.
+
+</SkillIntro>
+
+## When to use it
+
+- An agent asks questions you cannot answer without reading the code
+- Its reports are long and bury the result
+- You want it to ask and report in your language
+
+## What changes
+
+<Compare
+  rows={[
+    ["Tells the story of the work before the result", "Puts the answer first."],
+    [
+      "Buries a question in a long report",
+      "Puts the question where you will see it, with what you need to decide.",
+    ],
+    ["Leaves a failed or skipped check out of the report", "Names it, and what stays unproven."],
+    ["Treats silence as a yes", "Keeps the question open and holds the work that depends on it."],
+  ]}
+/>
