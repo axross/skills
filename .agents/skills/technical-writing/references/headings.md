@@ -24,7 +24,7 @@ Headings are entry points from search and tables of contents. Use familiar terms
 
 - MUST make each heading identify the answer or subject its section contains, considering the document title, heading hierarchy, and conventions familiar to the intended reader.
 - MUST use terms the intended reader recognizes or searches for, rather than implementation-internal labels unfamiliar to that reader.
-- SHOULD match heading form to section purpose: task-based headings for procedural sections in tutorials, how-to guides, and runbooks; subject or term names, usually noun phrases, for reference sections, including policies; questions, or headings that name the issue being explained, for explanation sections.
+- SHOULD match heading form to section purpose: task-based for procedural sections in tutorials, how-to guides and runbooks; subject or term names, usually noun phrases, for reference sections, including policies; questions, or headings naming the issue explained, for explanations.
 - SHOULD choose heading forms by section purpose; supporting sections such as `Prerequisites` need not take the same form as procedural steps.
 - SHOULD use sentence case, not title case, and SHOULD NOT end a heading in punctuation. Both choices reduce visual noise when scanning a contents list.
 - MUST NOT stack headings with no body text between them (an H2 immediately followed by an H3 with nothing in between); add at least one sentence of orientation under each heading.

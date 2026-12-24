@@ -89,7 +89,7 @@
     "technical-writing": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "be9ef20e0895ad883e5b1205f343afb192c519af82faa718380ddb86d63f52c3"
+      "computedHash": "cff576a08ba6c130f3da7257be6758d8fe9a368995a23283a94155800833c317"
     },
     "unit-testing": {
       "source": "./skills",
