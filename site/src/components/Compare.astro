@@ -15,7 +15,7 @@ const t = ui[toLang(Astro.locals.starlightRoute.locale)];
   <table role="table">
     <thead role="rowgroup">
       <tr role="row">
-        <th role="columnheader" scope="col">{t.withoutSkill}</th>
+        <th role="columnheader" scope="col">{t.withoutSkill}</th>{" "}
         <th role="columnheader" scope="col">{t.withSkill}</th>
       </tr>
     </thead>
@@ -25,7 +25,7 @@ const t = ui[toLang(Astro.locals.starlightRoute.locale)];
           <tr role="row">
             <td role="cell" data-label={t.withoutSkill}>
               {without}
-            </td>
+            </td>{" "}
             <td role="cell" data-label={t.withSkill}>
               {withSkill}
             </td>

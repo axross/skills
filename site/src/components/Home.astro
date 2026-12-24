@@ -73,8 +73,8 @@ const copy = {
       {
         copy.headline.map((line, i) => (
           <Fragment>
-            {/* Search reads the lines as one text, so they need a space. */}
-            {i > 0 && " "}
+            {/* Search reads the lines as one text, so English needs a space. */}
+            {i > 0 && lang === "en" && " "}
             <span>
               {line.map((phrase, j) => (
                 <Fragment>
@@ -100,7 +100,7 @@ const copy = {
     <div class="actions">
       <a class="button primary" href={`${prefix(lang)}/#skills`}>
         {copy.browse}<ArrowRight aria-hidden="true" />
-      </a>
+      </a>{" "}
       <a class="button" href="https://github.com/axross/skills">{copy.github}</a>
     </div>
     <Terminal lang={lang} />
