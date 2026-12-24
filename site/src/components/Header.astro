@@ -60,6 +60,18 @@ const otherHref = `${prefix(other)}${noCounterpart ? "/" : path || "/"}`;
         localStorage.setItem("starlight-theme", theme);
       } catch {}
     });
+    // Follow the system until the reader chooses.
+    matchMedia("(prefers-color-scheme: dark)").addEventListener(
+      "change",
+      ({ matches }) => {
+        let chosen;
+        try {
+          chosen = localStorage.getItem("starlight-theme");
+        } catch {}
+        if (!chosen)
+          document.documentElement.dataset.theme = matches ? "dark" : "light";
+      },
+    );
   })();
 </script>
 

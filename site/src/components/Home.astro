@@ -71,15 +71,19 @@ const copy = {
   <div class="wrap opening">
     <h1 id="_top">
       {
-        copy.headline.map((line) => (
-          <span>
-            {line.map((phrase, i) => (
-              <Fragment>
-                {i > 0 && <wbr />}
-                {phrase}
-              </Fragment>
-            ))}
-          </span>
+        copy.headline.map((line, i) => (
+          <Fragment>
+            {/* Search reads the lines as one text, so they need a space. */}
+            {i > 0 && " "}
+            <span>
+              {line.map((phrase, j) => (
+                <Fragment>
+                  {j > 0 && <wbr />}
+                  {phrase}
+                </Fragment>
+              ))}
+            </span>
+          </Fragment>
         ))
       }
     </h1>
@@ -119,7 +123,7 @@ const copy = {
                       <SkillIcon name={skill.icon} />
                     </span>
                     <span>
-                      <b>{skill.title}</b>
+                      <b>{skill.title}</b>{" "}
                       <span class="description">{skill.description}</span>
                       {skill.onGitHub && <span class="sr-only">{ui[lang].onGitHub}</span>}
                     </span>

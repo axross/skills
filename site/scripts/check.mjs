@@ -1,6 +1,6 @@
 // Run after `astro build`. Fails on an internal link with no target, and warns
 // where the pages and `skills/` disagree.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -50,11 +50,13 @@ const parse = (file) => {
   return read.get(file);
 };
 
-// The file Cloudflare would serve for a root-relative path.
+// The file Cloudflare would serve for a root-relative path. Names are compared
+// exactly, because some file systems ignore case.
+const built = new Set(files(dist));
 function target(pathname) {
   const path = join(dist, decodeURIComponent(pathname));
-  return [path, join(path, "index.html"), `${path}.html`].find(
-    (file) => existsSync(file) && statSync(file).isFile(),
+  return [path, join(path, "index.html"), `${path}.html`].find((file) =>
+    built.has(file),
   );
 }
 
@@ -62,7 +64,7 @@ const broken = [];
 const warnings = [];
 const repositoryFile = "https://github.com/axross/skills/blob/main/";
 
-for (const file of files(dist)) {
+for (const file of built) {
   const name = relative(dist, file).split(sep).join("/");
   let links;
   if (name.endsWith(".html")) ({ links } = parse(file));
@@ -82,7 +84,6 @@ for (const file of files(dist)) {
         .slice(repositoryFile.length)
         .split(/[?#]/)[0]
         .split("/");
-      // Compare names exactly: some file systems ignore case.
       const found =
         path.length === 3 &&
         path[0] === "skills" &&
