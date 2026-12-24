@@ -133,7 +133,7 @@ const copy = {
 }[lang];
 ---
 
-<div class="not-content page">
+<div class="not-content home">
   <div class="hero">
     <div class="wrap opening">
       <h1 id="_top">
@@ -246,7 +246,7 @@ const copy = {
   }
 
   /* The light and the dots lie behind the opening, across the whole page. */
-  .page {
+  .home {
     isolation: isolate;
   }
   .hero {
@@ -264,20 +264,20 @@ const copy = {
     background:
       radial-gradient(
         38% 46% at 10% 70%,
-        light-dark(#a9c3e8, #27477a),
+        var(--light-blue),
         transparent 72%
       ),
       radial-gradient(
         36% 44% at 92% 58%,
-        light-dark(#d3c1ec, #4a3a72),
+        var(--light-violet),
         transparent 72%
       ),
       radial-gradient(
         46% 36% at 56% 92%,
-        light-dark(#f3cfb9, #5a3b45),
+        var(--light-peach),
         transparent 74%
       ),
-      light-dark(#f3f4f8, #12141a);
+      var(--light-base);
     mask-image: linear-gradient(#000 78%, transparent 96%);
   }
   .hero::after {

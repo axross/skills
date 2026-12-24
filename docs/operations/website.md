@@ -58,7 +58,8 @@ Write the body like the
 [Code Review page](../../site/src/content/docs/skills/code-review.mdx):
 `SkillIntro` with an [example conversation](#write-the-example-conversation),
 then a "When to use it" list and a "What changes" table in `Compare`. Every
-statement MUST agree with the skill's `SKILL.md`.
+statement, and everything an agent does with the skill in the conversation, MUST
+agree with the skill's `SKILL.md` and references.
 
 [`pending-skills.ts`](../../site/src/data/pending-skills.ts) is temporary. It
 holds the same facts for the skills that have no page yet, and their entries
@@ -95,7 +96,7 @@ The `steps` of a subagent hold only `read`, `run`, `search` and `write`. An
 answer can also have these fields:
 
 - `warn: true` on an answer that tells the user to stop. Its first sentence and
-  bullet take the warning color.
+  the dot before it take the warning color.
 - `list`, a list of texts, or `finding`, one finding such as
   `{ severity: "Major", place: "src/a.ts:42", problem: "…", fix: "…" }`. An
   answer cannot have both.
@@ -158,14 +159,13 @@ Keep the comparison fair:
 - Both sides get the same request and the same project.
 - The side without the skill does plausible work. It makes no invented blunder
   and misses only what the skill adds.
-- What an agent does with the skill MUST agree with the skill's `SKILL.md` and
-  references.
 - The conversation is invented. The note under it says so, and the text claims
   no measured effect.
 
 On a Japanese page, write the conversation in Japanese. Keep commands and file
 names in English, as an agent prints them. Write paths as plain text: the page
-breaks a long one after a slash.
+breaks a long one after a slash. Keep paths out of `answer` and `agent`, which
+are not broken that way.
 
 The home page shows the same kind of conversation, held in
 [`Home.astro`](../../site/src/components/Home.astro).
@@ -186,7 +186,8 @@ Japanese page with the English one.
 
 The build also fails when an [example conversation](#write-the-example-conversation)
 has a step of an unknown kind, a missing or unknown field, a value of the wrong
-type, or a list that does not end in an answer. The message names the page and
+type, a `chosen` that is not one of its `choices`, or a list that does not end in
+an answer. The message names the page and
 the step. [`terminal.ts`](../../site/src/terminal.ts) holds this check, because
 the build does not check types.
 

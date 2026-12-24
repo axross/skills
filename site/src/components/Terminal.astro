@@ -21,11 +21,14 @@ interface Props {
   with: Step[];
   /** The name of the side with the skill, instead of "With the skill". */
   withName?: string;
-  /** Draws the soft light inside the window, where nothing is behind it. */
-  ownLight?: boolean;
+  /**
+   * On a skill page: narrower than 48rem, so always one window, and with its
+   * own soft light, because nothing is behind it.
+   */
+  inPage?: boolean;
 }
 
-const { request, without, withName, ownLight } = Astro.props;
+const { request, without, withName, inPage } = Astro.props;
 const withSteps = Astro.props.with;
 checkConversation(Astro.url.pathname, request, { without, with: withSteps });
 
@@ -50,9 +53,9 @@ const call = (step: ToolStep) => {
 };
 ---
 
-<div class:list={["terminal", { "own-light": ownLight }]}>
+<div class:list={["terminal", { "in-page": inPage }]}>
   <figure class="windows" aria-label={t.terminal.example}>
-    <fieldset class="tabs">
+    <fieldset class="tabs" data-pagefind-ignore>
       <legend class="sr-only">{t.terminal.tabs}</legend>
       {
         sides.map(({ side, name }) => (
@@ -78,7 +81,7 @@ const call = (step: ToolStep) => {
             data-side={side}
             data-pagefind-ignore={side === "without" ? "all" : undefined}
           >
-            <div class="bar">
+            <div class="bar" data-pagefind-ignore>
               <span class="dots" aria-hidden="true">
                 <i />
                 <i />
@@ -189,7 +192,9 @@ const call = (step: ToolStep) => {
                       <ul>
                         {answer.list.map((item) => (
                           <li>
-                            <PathText text={item} />
+                            <span>
+                              <PathText text={item} />
+                            </span>
                           </li>
                         ))}
                       </ul>
@@ -214,7 +219,7 @@ const call = (step: ToolStep) => {
                   </div>
                 </div>
               </div>
-              <p class="prompt" aria-hidden="true">
+              <p class="prompt" aria-hidden="true" data-pagefind-ignore>
                 <i>›</i>
                 {side === "with" && <span class="cursor" />}
               </p>
@@ -551,7 +556,7 @@ const call = (step: ToolStep) => {
     gap: 6px;
     margin-top: 12px;
   }
-  .terminal:not(.own-light) .answer {
+  .terminal:not(.in-page) .answer {
     margin-top: 16px;
   }
   .place {
@@ -586,58 +591,58 @@ const call = (step: ToolStep) => {
   }
 
   /* On a skill page nothing is behind the window, so it carries its own light. */
-  .own-light {
+  .in-page {
     max-width: min(740px, 47rem);
     margin: 26px 0;
   }
-  .own-light .window {
+  .in-page .window {
     border-color: transparent;
     background:
       linear-gradient(var(--tint), var(--tint)),
       radial-gradient(
         52% 60% at 0% 78%,
-        light-dark(#a9c3e8, #27477a),
+        var(--light-blue),
         transparent 74%
       ),
       radial-gradient(
         50% 58% at 100% 22%,
-        light-dark(#d3c1ec, #4a3a72),
+        var(--light-violet),
         transparent 74%
       ),
       radial-gradient(
         56% 44% at 72% 104%,
-        light-dark(#f3cfb9, #5a3b45),
+        var(--light-peach),
         transparent 76%
       ),
-      light-dark(#f3f4f8, #12141a);
+      var(--light-base);
     background-origin: border-box;
     box-shadow:
       0 0 0 1px light-dark(#0000001f, #ffffff24),
       0 14px 28px -22px light-dark(#1f2c4a59, transparent);
     line-height: 1.6;
   }
-  .own-light .body {
+  .in-page .body {
     padding-bottom: 20px;
   }
-  .own-light .finding {
+  .in-page .finding {
     margin-top: 10px;
   }
-  .own-light .answer:not(.warn) strong {
+  .in-page .answer:not(.warn) strong {
     color: var(--s);
     font-weight: 650;
   }
-  .own-light .invented {
+  .in-page .invented {
     margin-top: 10px;
     text-align: left;
   }
 
   @media (43.75rem <= width <= 60rem) {
-    .terminal:not(.own-light) .body {
+    .terminal:not(.in-page) .body {
       padding-inline: 18px;
     }
   }
   @media (width <= 60rem) {
-    .terminal:not(.own-light) {
+    .terminal:not(.in-page) {
       margin-top: 36px;
     }
   }
@@ -655,7 +660,7 @@ const call = (step: ToolStep) => {
     .body {
       padding: 14px 16px;
     }
-    .own-light .body {
+    .in-page .body {
       padding: 13px 14px 15px;
     }
   }
@@ -732,7 +737,7 @@ const call = (step: ToolStep) => {
             width: 8px;
             height: 8px;
           }
-          .terminal:not(.own-light) .bar {
+          .terminal:not(.in-page) .bar {
             padding-inline: 9px;
           }
           .tabs {
@@ -795,12 +800,14 @@ const call = (step: ToolStep) => {
   @media (forced-colors: active) {
     .window {
       --tint: Canvas;
-      border-color: CanvasText;
     }
     input[value]:checked + span {
       forced-color-adjust: none;
       background: Highlight;
       color: HighlightText;
+    }
+    input:focus-visible + span {
+      outline-color: HighlightText;
     }
   }
 
@@ -808,7 +815,7 @@ const call = (step: ToolStep) => {
     .terminal {
       color-scheme: light;
     }
-    .window {
+    .terminal .window {
       --tint: var(--solid);
       break-inside: avoid;
       border-color: var(--line);

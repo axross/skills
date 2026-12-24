@@ -6,8 +6,10 @@ interface Props {
   text: string;
 }
 
-// A path is a run of ASCII characters that has a slash.
-const parts = Astro.props.text.split(/([!-~]*\/[!-~]*)/);
+// A path is a run of ASCII characters that has a slash. Japanese punctuation
+// after it stays with it, so that no line starts with a comma or a full stop.
+const parts = Astro.props.text.split(/([!-~]*\/[!-~]*[、。，．）」』】！？：]*)/);
+// About the length that still fits on one line at the narrowest width, 320px.
 const LONG = 26;
 ---
 

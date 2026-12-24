@@ -26,7 +26,7 @@ const [, program, args, option] = installCommand(skill).match(/^(\S+)(.*) (--ski
 ---
 
 <div class="not-content">
-  <Terminal {...Astro.props} ownLight />
+  <Terminal {...Astro.props} inPage />
 
   <copy-command data-copied={t.copied} data-failed={t.copyFailed}>
     <div class="command">
