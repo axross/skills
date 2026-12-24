@@ -11,11 +11,36 @@ sidebar:
 import Compare from "../../../../components/Compare.astro";
 import SkillIntro from "../../../../components/SkillIntro.astro";
 
-<SkillIntro question="この関数で、通貨を選べるようにして">
-
-<strong>この関数は、すでに3か所で使われています。</strong>通貨の指定は省略できるようにして、その3か所の動きは変えません。
-
-</SkillIntro>
+<SkillIntro
+  request="この関数で、通貨を選べるようにして"
+  without={[
+    { read: "src/lib/price.ts" },
+    { write: "src/lib/price.ts" },
+    { run: "npm test" },
+    {
+      answer: "できました。",
+      text: "formatPrice の2つ目の引数で、通貨を指定できるようにしました。テストは通っています。",
+    },
+  ]}
+  with={[
+    { read: "software-development/SKILL.md" },
+    { read: "src/lib/price.ts" },
+    { say: "変える前に、どこから使われているかと、今の表示を確かめます。" },
+    { search: "formatPrice" },
+    { read: "README.md" },
+    { run: "node scripts/print-prices.js" },
+    { write: "src/lib/price.ts" },
+    { write: "tests/price.test.ts" },
+    { run: "node scripts/print-prices.js" },
+    { run: "npm run format" },
+    { run: "npm run lint" },
+    { run: "npm test" },
+    {
+      answer: "この関数は、すでに3か所で使われています。",
+      text: "通貨の指定は省略できるようにしたので、3か所の表示は前と同じです。別の通貨を指定した場合は、追加したテストで確かめています。",
+    },
+  ]}
+/>
 
 ## こんなときに
 

@@ -11,11 +11,54 @@ sidebar:
 import Compare from "../../../components/Compare.astro";
 import SkillIntro from "../../../components/SkillIntro.astro";
 
-<SkillIntro question="Some customers are charged twice. Let the button be pressed only once.">
-
-<strong>That would not stop every double charge.</strong> In two of the three cases in the logs, the button was pressed once, and the app sent the request again after a timeout. Shall I make the server ignore the repeat first?
-
-</SkillIntro>
+<SkillIntro
+  request="Some customers are charged twice. Let the button be pressed only once."
+  without={[
+    { read: "src/checkout/PayButton.tsx" },
+    { write: "src/checkout/PayButton.tsx" },
+    { run: "npm test" },
+    {
+      answer: "Done.",
+      text: "The button can now be pressed only once.",
+    },
+  ]}
+  with={[
+    { read: "technical-grilling/SKILL.md" },
+    { read: "src/checkout/PayButton.tsx" },
+    { say: "Before changing the button, I'll check how the double charges happened." },
+    { run: "grep charge logs/payments.log" },
+    { read: "src/api/charge.ts" },
+    {
+      agent: "Reviewer",
+      task: "Some customers are charged twice, and the request is to let the pay button be pressed only once. Find what is wrong or missing in this finding: two of the three double charges came from the app sending the request again, not from a second press.",
+      steps: [
+        { run: "grep charge logs/payments.log" },
+        { read: "src/api/charge.ts" },
+      ],
+      result: "I found nothing wrong. The server also accepts the same request twice.",
+    },
+    {
+      question: "That would not stop every double charge. In two of the three cases in the logs, the button was pressed once, and the app sent the request again after a timeout. The third was a second press. What should I fix?",
+      choices: [
+        "The server, so that it ignores the repeat, and then the button (recommended)",
+        "Only the button, as asked: the repeats would still charge twice",
+      ],
+      chosen: "The server, so that it ignores the repeat, and then the button (recommended)",
+    },
+    {
+      question: "Let me confirm before I change anything. The logs show the app's resend caused two of the three double charges. I'll make the server ignore a repeat, then let the button be pressed only once. Nothing else changes.",
+      choices: ["Go ahead", "Change something"],
+      chosen: "Go ahead",
+    },
+    { write: "src/api/charge.ts" },
+    { write: "src/checkout/PayButton.tsx" },
+    { run: "npm test" },
+    {
+      answer: "Done, for the resends too.",
+      text: "The server now ignores a repeated request, and the button can be pressed only once. Tests pass.",
+    },
+  ]}
+/>
 
 ## When to use it
 

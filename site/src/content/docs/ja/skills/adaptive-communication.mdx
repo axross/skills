@@ -11,11 +11,46 @@ sidebar:
 import Compare from "../../../../components/Compare.astro";
 import SkillIntro from "../../../../components/SkillIntro.astro";
 
-<SkillIntro question="注文データを書き出せるようにして">
-
-<strong>書き出したファイルは、何日残しますか？</strong>おすすめは、今の保存ルールと同じ7日です。30日ならダウンロードできる期間が延びますが、ルールの変更が必要です。
-
-</SkillIntro>
+<SkillIntro
+  request="注文データを書き出せるようにして"
+  without={[
+    { read: "src/api/orders.ts" },
+    { write: "src/api/export.ts" },
+    { write: "src/orders/ExportButton.tsx" },
+    { run: "npm test" },
+    {
+      answer: "できました。",
+      text: "書き出しを追加しました。変更点：",
+      list: [
+        "書き出し用のAPIを追加",
+        "注文一覧の画面に書き出しボタンを追加",
+        "書き出したファイルは30日間残します。変えたい場合は教えてください。",
+      ],
+    },
+  ]}
+  with={[
+    { read: "adaptive-communication/SKILL.md" },
+    { read: "src/api/orders.ts" },
+    { read: "docs/data-retention.md" },
+    {
+      question: "書き出したファイルは、何日残しますか？今の保存ルールでは、お客さまのファイルは7日です。",
+      choices: ["今のルールと同じ7日（おすすめ）", "30日：ダウンロードできる期間は延びるが、ルールの変更が必要"],
+      chosen: "今のルールと同じ7日（おすすめ）",
+    },
+    {
+      question: "作る前に確認させてください。書き出し用のAPIと、注文一覧の画面のボタンを追加します。ファイルは7日で削除します。ほかは変えません。",
+      choices: ["この内容で進める", "直したいところがある"],
+      chosen: "この内容で進める",
+    },
+    { write: "src/api/export.ts" },
+    { write: "src/orders/ExportButton.tsx" },
+    { run: "npm test" },
+    {
+      answer: "書き出し機能を追加しました。",
+      text: "書き出し用のAPIと、注文一覧の画面のボタンです。ファイルは7日で削除する設定です。テストは通りましたが、実際のダウンロードは試していません。",
+    },
+  ]}
+/>
 
 ## こんなときに
 

@@ -11,11 +11,54 @@ sidebar:
 import Compare from "../../../../components/Compare.astro";
 import SkillIntro from "../../../../components/SkillIntro.astro";
 
-<SkillIntro question="一部のお客さまに二重請求が起きているので、ボタンを1回しか押せないようにして">
-
-<strong>それだけでは防ぎきれません。</strong>ログにある二重請求3件のうち2件は、ボタンを押したのは1回だけで、タイムアウトのあとにアプリがリクエストを送り直していました。先に、送り直された分をサーバー側で処理しないようにしましょうか？
-
-</SkillIntro>
+<SkillIntro
+  request="一部のお客さまに二重請求が起きているので、ボタンを1回しか押せないようにして"
+  without={[
+    { read: "src/checkout/PayButton.tsx" },
+    { write: "src/checkout/PayButton.tsx" },
+    { run: "npm test" },
+    {
+      answer: "できました。",
+      text: "ボタンは1回しか押せないようになりました。",
+    },
+  ]}
+  with={[
+    { read: "technical-grilling/SKILL.md" },
+    { read: "src/checkout/PayButton.tsx" },
+    { say: "ボタンを直す前に、二重請求がどう起きたのかを確かめます。" },
+    { run: "grep charge logs/payments.log" },
+    { read: "src/api/charge.ts" },
+    {
+      agent: "レビュー担当",
+      task: "一部のお客さまに二重請求が起きていて、依頼は支払いボタンを1回しか押せないようにすることです。「二重請求3件のうち2件は、2度押しではなくアプリの送り直しが原因」という調査結果に、誤りや抜けがないか調べてください。",
+      steps: [
+        { run: "grep charge logs/payments.log" },
+        { read: "src/api/charge.ts" },
+      ],
+      result: "誤りは見つかりませんでした。サーバー側も、同じリクエストを2回受け付けています。",
+    },
+    {
+      question: "それだけでは防ぎきれません。ログにある二重請求3件のうち2件は、ボタンを押したのは1回だけで、タイムアウトのあとにアプリがリクエストを送り直していました。残りの1件は2度押しです。何を直しますか？",
+      choices: [
+        "サーバーで送り直しを処理しないようにしてから、ボタンも直す（おすすめ）",
+        "依頼どおりボタンだけ直す：送り直しの二重請求は残る",
+      ],
+      chosen: "サーバーで送り直しを処理しないようにしてから、ボタンも直す（おすすめ）",
+    },
+    {
+      question: "直す前に確認させてください。ログでは、二重請求3件のうち2件はアプリの送り直しが原因です。サーバーで送り直しを処理しないようにしてから、ボタンを1回しか押せないようにします。ほかは変えません。",
+      choices: ["この内容で進める", "直したいところがある"],
+      chosen: "この内容で進める",
+    },
+    { write: "src/api/charge.ts" },
+    { write: "src/checkout/PayButton.tsx" },
+    { run: "npm test" },
+    {
+      answer: "送り直しの分も直しました。",
+      text: "サーバーは同じ支払いを2回処理しなくなり、ボタンも1回しか押せません。テストは通っています。",
+    },
+  ]}
+/>
 
 ## こんなときに
 

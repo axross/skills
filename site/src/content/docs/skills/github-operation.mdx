@@ -11,11 +11,30 @@ sidebar:
 import Compare from "../../../components/Compare.astro";
 import SkillIntro from "../../../components/SkillIntro.astro";
 
-<SkillIntro question="File an issue for this bug.">
-
-<strong>Filed and assigned to you.</strong> When I read it back it had no assignee, so I added you.
-
-</SkillIntro>
+<SkillIntro
+  request="File an issue for this bug."
+  without={[
+    { write: "/tmp/bug.md" },
+    { run: 'gh issue create --title "Large exports stop halfway" --body-file /tmp/bug.md --assignee @me' },
+    {
+      answer: "Done.",
+      text: "Issue #52 is filed and assigned to you.",
+    },
+  ]}
+  with={[
+    { read: "github-operation/SKILL.md" },
+    { write: "/tmp/bug.md" },
+    { run: 'gh issue create --title "Large exports stop halfway" --body-file /tmp/bug.md --assignee @me' },
+    { run: "gh issue view 52 --json body,assignees" },
+    { say: "The text was saved, but there is no assignee. I'll add you." },
+    { run: "gh issue edit 52 --add-assignee @me" },
+    { run: "gh issue view 52 --json assignees" },
+    {
+      answer: "Filed, but not assigned to you.",
+      text: "GitHub dropped the assignee twice. Your account may not have push access.",
+    },
+  ]}
+/>
 
 ## When to use it
 

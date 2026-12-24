@@ -11,11 +11,30 @@ sidebar:
 import Compare from "../../../../components/Compare.astro";
 import SkillIntro from "../../../../components/SkillIntro.astro";
 
-<SkillIntro question="この不具合をIssueにしておいて">
-
-<strong>Issueを作り、あなたを担当者にしました。</strong>読み直すと担当者がいなかったので、追加しました。
-
-</SkillIntro>
+<SkillIntro
+  request="この不具合をIssueにしておいて"
+  without={[
+    { write: "/tmp/bug.md" },
+    { run: 'gh issue create --title "Large exports stop halfway" --body-file /tmp/bug.md --assignee @me' },
+    {
+      answer: "できました。",
+      text: "Issue #52を作り、あなたを担当者にしました。",
+    },
+  ]}
+  with={[
+    { read: "github-operation/SKILL.md" },
+    { write: "/tmp/bug.md" },
+    { run: 'gh issue create --title "Large exports stop halfway" --body-file /tmp/bug.md --assignee @me' },
+    { run: "gh issue view 52 --json body,assignees" },
+    { say: "本文は保存されていますが、担当者がいません。追加します。" },
+    { run: "gh issue edit 52 --add-assignee @me" },
+    { run: "gh issue view 52 --json assignees" },
+    {
+      answer: "Issueは作れましたが、担当者にはできていません。",
+      text: "2回とも反映されませんでした。push権限がない可能性があります。",
+    },
+  ]}
+/>
 
 ## こんなときに
 

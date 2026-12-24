@@ -11,11 +11,30 @@ sidebar:
 import Compare from "../../../components/Compare.astro";
 import SkillIntro from "../../../components/SkillIntro.astro";
 
-<SkillIntro question="All tests pass. Are we done?">
-
-<strong>Not yet.</strong> Customers reported that large exports stop halfway, and no test tries a large one.
-
-</SkillIntro>
+<SkillIntro
+  request="All tests pass. Are we done?"
+  without={[
+    { run: "npm test" },
+    {
+      answer: "Yes, done.",
+      text: "All 48 tests pass.",
+    },
+  ]}
+  with={[
+    { read: "goal-driven-development/SKILL.md" },
+    { say: "Passing tests alone don't show it's done. First I'll check what this change was meant to fix." },
+    { run: "gh issue view 31" },
+    { search: "export" },
+    { read: "tests/export.test.ts" },
+    { write: "tests/export.test.ts" },
+    { run: "npm test" },
+    {
+      answer: "Not yet.",
+      text: "Customers reported that large exports stop halfway. I added a test with a large export, and it fails.",
+      warn: true,
+    },
+  ]}
+/>
 
 ## When to use it
 

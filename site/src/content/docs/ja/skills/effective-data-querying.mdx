@@ -11,11 +11,26 @@ sidebar:
 import Compare from "../../../../components/Compare.astro";
 import SkillIntro from "../../../../components/SkillIntro.astro";
 
-<SkillIntro question="このログに、エラーは何件ある？">
-
-<strong>12件です。</strong>検索ツールで数えたので、8万行を自分で読まずに済みました。
-
-</SkillIntro>
+<SkillIntro
+  request="このログに、エラーは何件ある？"
+  without={[
+    { run: "grep ERROR logs/app.log | head" },
+    {
+      answer: "10件です。",
+      text: "ほとんどはデータベースのタイムアウトです。",
+    },
+  ]}
+  with={[
+    { read: "effective-data-querying/SKILL.md" },
+    { run: "rg --version" },
+    { run: "wc -l logs/app.log" },
+    { run: "rg -c ERROR logs/app.log" },
+    {
+      answer: "12件です。",
+      text: "検索ツールで数えたので、8万行を自分で読まずに済みました。",
+    },
+  ]}
+/>
 
 ## こんなときに
 

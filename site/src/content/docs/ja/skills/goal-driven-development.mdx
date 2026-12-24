@@ -11,11 +11,30 @@ sidebar:
 import Compare from "../../../../components/Compare.astro";
 import SkillIntro from "../../../../components/SkillIntro.astro";
 
-<SkillIntro question="テストは全部通ったよ。これで完了？">
-
-<strong>まだです。</strong>お客さまから「件数が多いと書き出しが途中で止まる」と報告がありましたが、多い件数で試すテストがありません。
-
-</SkillIntro>
+<SkillIntro
+  request="テストは全部通ったよ。これで完了？"
+  without={[
+    { run: "npm test" },
+    {
+      answer: "はい、完了です。",
+      text: "48件のテストがすべて通っています。",
+    },
+  ]}
+  with={[
+    { read: "goal-driven-development/SKILL.md" },
+    { say: "テストが通っただけでは、完了とは言えません。まず、何を直す変更だったのかを確かめます。" },
+    { run: "gh issue view 31" },
+    { search: "export" },
+    { read: "tests/export.test.ts" },
+    { write: "tests/export.test.ts" },
+    { run: "npm test" },
+    {
+      answer: "まだです。",
+      text: "お客さまから「件数が多いと書き出しが途中で止まる」と報告がありました。件数の多い書き出しを試すテストを追加したところ、失敗します。",
+      warn: true,
+    },
+  ]}
+/>
 
 ## こんなときに
 

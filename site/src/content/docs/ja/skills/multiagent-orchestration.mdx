@@ -11,11 +11,62 @@ sidebar:
 import Compare from "../../../../components/Compare.astro";
 import SkillIntro from "../../../../components/SkillIntro.astro";
 
-<SkillIntro question="この作業を、エージェントで分担して">
-
-<strong>実装する担当と、レビューする担当を分けます。</strong>レビュー担当には依頼と変更内容を渡し、実装担当の考えは渡しません。
-
-</SkillIntro>
+<SkillIntro
+  request="注文手続きの画面にクーポンの入力欄を追加して。作業はエージェントで分担して"
+  without={[
+    {
+      agent: "実装担当",
+      task: "注文手続きの画面にクーポンの入力欄を追加してください。",
+      steps: [
+        { write: "src/checkout/Coupon.tsx" },
+        { run: "npm test" },
+        { run: "git commit" },
+      ],
+      result: "コミットしました。テストはすべて通っています。有効期限の確認も入れています。",
+    },
+    {
+      agent: "レビュー担当",
+      task: "実装担当の報告を読んで、変更をレビューしてください。",
+      steps: [{ run: "git diff main...HEAD" }],
+      result: "報告どおりです。問題ありません。",
+    },
+    {
+      answer: "完了しました。",
+      text: "レビューで問題は見つかりませんでした。",
+    },
+  ]}
+  with={[
+    { read: "multiagent-orchestration/SKILL.md" },
+    { read: "docs/coupons.md" },
+    {
+      agent: "実装担当",
+      task: "注文手続きの画面にクーポンの入力欄を追加してください。クーポンのルールに従い、期限切れのクーポンは使えないようにしてください。変えてよいのは注文手続きのコードだけです。テストを実行し、自分で差分を見直してコミットしてください。push はしないでください。何を確認したかを報告してください。",
+      steps: [
+        { read: "docs/coupons.md" },
+        { write: "src/checkout/Coupon.tsx" },
+        { run: "npm test" },
+        { run: "git commit" },
+      ],
+      result: "自分で見直してコミットしました。テストはすべて通っています。期限切れのクーポンは使えません。",
+    },
+    { run: "git diff main...HEAD" },
+    { run: "npm test" },
+    {
+      agent: "レビュー担当",
+      task: "依頼は、注文手続きの画面にクーポンの入力欄を追加することです。この依頼とクーポンのルールに沿って、変更を確かめてください。実装担当の報告は渡しません。",
+      steps: [
+        { read: "docs/coupons.md" },
+        { run: "git diff main...HEAD" },
+      ],
+      result: "問題が1件あります。期限切れのクーポンが、まだ使えます。",
+    },
+    {
+      answer: "まだ完了していません。",
+      text: "期限切れのクーポンが使えるので、直してから、もう一度レビューする必要があります。",
+      warn: true,
+    },
+  ]}
+/>
 
 ## こんなときに
 
