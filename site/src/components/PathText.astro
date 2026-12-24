@@ -9,11 +9,13 @@ interface Props {
 }
 
 // A path is a run of ASCII characters that has a slash. A flag is a run that
-// begins with a hyphen, after any opening brackets, quotes or backticks.
-// Japanese brackets and punctuation around either stay with it, so that no line
-// starts with a comma or ends with an opening bracket.
+// begins, after any opening brackets, quotes or backticks, with a hyphen that an
+// ASCII character follows. Japanese brackets and punctuation around either stay
+// with it, so that no line starts with a comma or ends with an opening bracket.
+// A line can break beside a kept run where it could not in plain text, so a flag
+// takes more of these marks than a path does.
 const parts = Astro.props.text.split(
-  /([「『（【]*(?:[!-~]*\/[!-~]*|(?<![!-~])["'`(\[{]*-[!-~]*)[、。，．）」』】！？：]*)/,
+  /([「『（【]*[!-~]*\/[!-~]*[、。，．）」』】！？：]*|[「『（【〔〈《［｛“‘]*(?<![!-~])["'`(\[{]*-[!-~]+[、。，．）」』】〕〉》］｝”’！？：；・…]*)/,
 );
 // About the length that still fits on one line at the narrowest width, 320px.
 const LONG = 26;
