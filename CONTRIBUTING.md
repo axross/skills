@@ -185,8 +185,12 @@ owns implementation across frameworks, including router components and
 component-level caches. For a cached view after navigation, preserve display
 identity and freshness. General remote data management falls outside the skill.
 
-`technical-writing` separates prose from collection maintenance in its entry.
-Editing a sentence alone must leave collection guidance skippable.
+`technical-writing` separates writing or reviewing a document, specifying a
+change and maintaining a collection in its entry, so each part is readable
+alone. Editing a sentence alone must leave plan guidance skippable, and
+collection guidance too, except the checks that a `docs/` page needs. For a
+plan, the plan rules win over the writing rules, except for a design doc's or
+RFC's opening, order and Summary lead.
 
 `technical-grilling` and `adaptive-communication` apply to top-level and
 delegated work, even a single read-only answer. Delegated locator lookups and

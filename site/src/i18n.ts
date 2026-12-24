@@ -21,6 +21,20 @@ const en = {
   withSkill: "With the skill",
   commonExamples:
     "The left column shows common examples. It does not always happen.",
+  /** The example conversation. Screen readers hear the names and the kinds. */
+  terminal: {
+    example: "Example conversation",
+    tabs: "Show the conversation",
+    request: "Request: ",
+    message: "Message: ",
+    question: "Question: ",
+    answer: "Answer: ",
+    agent: "Started a subagent: ",
+    task: "Task",
+    result: "Result",
+    fix: "Fix",
+    chosen: "your answer",
+  },
 };
 
 const ja: typeof en = {
@@ -35,9 +49,22 @@ const ja: typeof en = {
   copyFailed:
     "コピーできませんでした。コマンドを選択した状態にしたので、手でコピーしてください。",
   withoutSkill: "スキルなし",
-  withSkill: "スキルを使う",
+  withSkill: "スキルあり",
   commonExamples:
     "左の列は、起こりがちな例です。必ずそうなるわけではありません。",
+  terminal: {
+    example: "会話の例",
+    tabs: "会話の表示",
+    request: "依頼：",
+    message: "途中の報告：",
+    question: "質問：",
+    answer: "回答：",
+    agent: "サブエージェントを起動：",
+    task: "指示",
+    result: "結果",
+    fix: "直し方",
+    chosen: "あなたの回答",
+  },
 };
 
 export const ui = { en, ja };

@@ -18,13 +18,13 @@ const usage = `Usage: check-docs.mjs --validator <validate.py> [--source-root <c
 Check OKF v0.3 format and engineering documentation, including untyped and
 indexless trees. Defaults to ./docs. Each evidence path is bundle-relative.
 Install the pinned validator, python3, PyYAML and the Node parsers as described
-in references/validators.md. Exit 0 for a structural pass, 1 for required
-findings, or 2 for incomplete checks or a bad invocation.`;
+in references/check-setup.md and references/check-docs.md. Exit 0 for a
+structural pass, 1 for required findings, or 2 for incomplete checks or a bad
+invocation.`;
 
 const validatorDigest =
   "7f92df7d6a2118a5b7e5c388aa97de48f6ad31b942abc9e2fc7d344830661f49";
-const reviewRule =
-  "references/bundle.md#review-the-declared-type";
+const reviewRule = "references/page-types.md#review-the-declared-type";
 
 /**
  * run the pinned validator on the original tree and retain all diagnostic levels.

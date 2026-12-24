@@ -50,7 +50,7 @@ skill routing. Give a plan reviewer the frozen plan and original request with
 the complete plan requirements and the deliverable-review criteria. The plan
 requirements are in
 [The canonical plan](./development-workflow.md#the-canonical-plan),
-`product-requirement-document-authoring` and `goal-driven-development` ("What
+`technical-writing` and `goal-driven-development` ("What
 approval covers"). The criteria are in `technical-grilling` ("Reviewing
 Deliverables"). Assess the plan against both in its fresh review context. A
 worker producing the plan acquires the applicable bodies and references of

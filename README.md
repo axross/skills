@@ -1,6 +1,6 @@
 # skills
 
-An opinionated library of 20 [Agent Skills](https://agentskills.io/home) for
+An opinionated library of 19 [Agent Skills](https://agentskills.io/home) for
 coding agents. Each skill gives the agent ways to make a class of decisions,
 with examples and tools where they help. This repository ships the same
 skill sources for Claude Code, Codex, and other supported agents.
@@ -86,11 +86,6 @@ handoffs. If a long Claude Code session needs tuning, see
 Choose an eligible investigator, implementer, or independent reviewer. Give
 each actor the right material and authority, then verify its handoff.
 
-#### [`product-requirement-document-authoring`](./skills/product-requirement-document-authoring/SKILL.md)
-
-Turn a need into a scoped plan or specification with observable acceptance
-criteria and a verification strategy.
-
 #### [`software-development`](./skills/software-development/SKILL.md)
 
 Follow the project's documented commands, keep a change focused, and verify
@@ -168,9 +163,11 @@ a skill definition, or a skill installation.
 
 #### [`technical-writing`](./skills/technical-writing/SKILL.md)
 
-Write clear software documents and maintain engineering collections. Use its
-guidance on subject placement, reader routes, and Open Knowledge Format
-(OKF) to keep a collection useful as the project changes.
+Write and review software documents, turn a need into a scoped plan or
+specification with observable acceptance criteria and a verification
+strategy, and maintain engineering collections. Use its guidance on subject
+placement, reader routes, and Open Knowledge Format (OKF) to keep a
+collection useful as the project changes.
 
 #### [`agent-skill-authoring`](./skills/agent-skill-authoring/SKILL.md)
 

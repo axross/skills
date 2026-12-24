@@ -342,9 +342,9 @@ operations wait for the human.
 
 ## The canonical plan
 
-The body of the tracking issue holds the plan. Use
-`product-requirement-document-authoring` for how to write each section, and
-`goal-driven-development` ("What approval covers") for preparing it.
+The body of the tracking issue holds the plan. Use `technical-writing` for how
+to write each section, and `goal-driven-development` ("What approval covers")
+for preparing it.
 
 ### Section order
 

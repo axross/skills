@@ -11,6 +11,11 @@
   --hv: light-dark(#eaeae7, #262626);
   --sh: light-dark(#0000001a, #000000a0);
   --ac: light-dark(#076b43, #4ade9b);
+  /* The soft light behind or inside a terminal window. */
+  --light-base: light-dark(#f3f4f8, #12141a);
+  --light-blue: light-dark(#a9c3e8, #27477a);
+  --light-violet: light-dark(#d3c1ec, #4a3a72);
+  --light-peach: light-dark(#f3cfb9, #5a3b45);
 
   --sl-font:
     "Geist Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
