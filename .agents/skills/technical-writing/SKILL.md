@@ -40,12 +40,13 @@ Prose skips collections; a new/changed fact in `docs/`: its row (`placing`), the
 
 ## Specify a change
 
-A plan speaks from the beneficiary's viewpoint, naming no incidental implementation detail. These files suffice for plans. Plan rules beat writing rules, except for a design doc's or RFC's opening, order and Summary lead.
+Plans take the beneficiary's viewpoint, naming no incidental implementation detail. These suffice for plans. Plan rules beat writing rules, except for a design doc's or RFC's opening, order and Summary lead.
 
-One file answers these:
+These rows stand alone:
 
 - [plan length, vague claims](./references/plan-wording.md)
-- [whether a plan needs a section](./references/sections.md); order, nesting, omissions add [template](./references/template.md)
+- [whether a plan needs a section](./references/sections.md)
+- section order, nesting, omissions: `sections`, [template](./references/template.md)
 
 Below, open `plan-wording` first:
 
@@ -80,7 +81,7 @@ Keep current behavior, constraints, procedures and exceptions findable. Plans gi
 - [page type](./references/page-types.md), [index and its links](./references/indexes.md), [glossary](./references/glossary.md)
 - [diagram's place, offline](./references/diagrams.md), with `visuals`
 
-A check, diagnosis, page edit (even proposed), new collection, migration or judging also opens [setup](./references/check-setup.md) and its format's check, even if you can't run it:
+A check, diagnosis, page edit (even proposed), new collection, migration or judging also opens [setup](./references/check-setup.md) and its format's check, even if not run:
 
 - plain pages: [check-focused](./references/check-focused.md)
 - OKF root, adoption, new OKF metadata: [check-docs](./references/check-docs.md), [check-root](./references/check-root.md)
