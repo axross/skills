@@ -52,10 +52,11 @@ import SkillIntro from "../../../../components/SkillIntro.astro";
     },
     { write: "src/api/charge.ts" },
     { write: "src/checkout/PayButton.tsx" },
+    { write: "tests/charge.test.ts" },
     { run: "npm test" },
     {
       answer: "送り直しの分も直しました。",
-      text: "サーバーは同じ支払いを2回処理しなくなり、ボタンも1回しか押せません。テストは通っています。",
+      text: "同じリクエストを2回送るテストを追加し、支払いが1回だけになることを確かめました。テストはすべて通っています。",
     },
   ]}
 />

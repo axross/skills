@@ -52,10 +52,11 @@ import SkillIntro from "../../../components/SkillIntro.astro";
     },
     { write: "src/api/charge.ts" },
     { write: "src/checkout/PayButton.tsx" },
+    { write: "tests/charge.test.ts" },
     { run: "npm test" },
     {
       answer: "Done, for the resends too.",
-      text: "The server now ignores a repeated request, and the button can be pressed only once. Tests pass.",
+      text: "A new test sends the same request twice, and the customer is charged once. All tests pass.",
     },
   ]}
 />

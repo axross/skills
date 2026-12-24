@@ -26,11 +26,11 @@ import SkillIntro from "../../../../components/SkillIntro.astro";
     { write: "/tmp/bug.md" },
     { run: 'gh issue create --title "Large exports stop halfway" --body-file /tmp/bug.md --assignee @me' },
     { run: "gh issue view 52 --json body,assignees" },
-    { say: "本文は保存されていますが、担当者がいません。追加します。" },
+    { say: "本文は保存されていますが、担当者がいません。あなたを追加します。" },
     { run: "gh issue edit 52 --add-assignee @me" },
     { run: "gh issue view 52 --json assignees" },
     {
-      answer: "Issueは作れましたが、担当者にはできていません。",
+      answer: "Issue #52は作れましたが、あなたを担当者にはできていません。",
       text: "2回とも反映されませんでした。push権限がない可能性があります。",
     },
   ]}
