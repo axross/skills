@@ -1,6 +1,10 @@
 /** The steps of an example conversation, as a page's author writes them. */
 export type ToolStep =
-  { read: string } | { run: string } | { search: string } | { write: string };
+  | { read: string }
+  | { run: string }
+  | { search: string }
+  | { write: string }
+  | { skill: string };
 
 export interface AnswerStep {
   /** The first sentence, shown in bold. */
@@ -21,6 +25,14 @@ export type Step =
   | AnswerStep;
 
 // The build does not check types, so `checkConversation` checks the data.
+
+// The names of the folders under `skills/` that hold a `SKILL.md`. They are
+// listed, not looked up, as a file system that ignores case would find a
+// mistyped one. Only the paths are used; `?raw` keeps the Markdown unparsed.
+const skillFolders = new Set(
+  Object.keys(import.meta.glob("../../skills/*/SKILL.md", { query: "?raw" }))
+    .map((path) => path.split("/").at(-2)),
+);
 
 interface Field {
   expected: string;
@@ -51,6 +63,7 @@ const tools: Record<string, Shape> = {
   run: { run: text },
   search: { search: text },
   write: { write: text },
+  skill: { skill: text },
 };
 const kinds: Record<string, Shape> = {
   ...tools,
@@ -89,6 +102,8 @@ export function checkConversation(
   page: string,
   request: unknown,
   sides: { without: unknown; with: unknown },
+  /** The site's list of skills, by ID. */
+  skills: ReadonlyMap<string, unknown>,
 ) {
   const fail = (where: string, problem: string): never => {
     throw new Error(
@@ -128,6 +143,15 @@ export function checkConversation(
         `unknown kind of step with "${Object.keys(step).join('", "')}". Use one of ${names.join(", ")}`,
       );
     checkFields(step, allowed[kind], where);
+    if (kind === "skill") {
+      const id = step.skill as string;
+      if (!skillFolders.has(id) || !skills.has(id)) {
+        fail(
+          where,
+          `unknown skill "${id}". Use the name of a folder under skills/ that has a SKILL.md and is in the site's list of skills`,
+        );
+      }
+    }
     return kind;
   };
 

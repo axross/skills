@@ -4,7 +4,18 @@
 // pair of radio buttons in the title bar switches between them. A browser that
 // cannot do that, and a printed page, get one window under the other.
 import "@fontsource-variable/m-plus-1-code";
+import Bot from "@lucide/astro/icons/bot";
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import Eye from "@lucide/astro/icons/eye";
+import MessageCircle from "@lucide/astro/icons/message-circle";
+import Pencil from "@lucide/astro/icons/pencil";
+import Prompt from "@lucide/astro/icons/terminal";
+import QuestionMark from "@lucide/astro/icons/question-mark";
+import Reply from "@lucide/astro/icons/reply";
+import Search from "@lucide/astro/icons/search";
+import Warning from "@lucide/astro/icons/triangle-exclamation-point";
 import { toLang, ui } from "../i18n";
+import { getSkills } from "../skills";
 import {
   checkConversation,
   type AnswerStep,
@@ -12,6 +23,7 @@ import {
   type ToolStep,
 } from "../terminal";
 import PathText from "./PathText.astro";
+import SkillIcon from "./SkillIcon.astro";
 
 interface Props {
   request: string;
@@ -33,10 +45,18 @@ interface Props {
 
 const { request, without, withName, inPage } = Astro.props;
 const withSteps = Astro.props.with;
-checkConversation(Astro.url.pathname, request, { without, with: withSteps });
 
 const lang = toLang(Astro.locals.starlightRoute.locale);
 const t = ui[lang];
+const skills = new Map(
+  (await getSkills(lang)).map((skill) => [skill.id, skill]),
+);
+checkConversation(
+  Astro.url.pathname,
+  request,
+  { without, with: withSteps },
+  skills,
+);
 const sides = [
   { side: "without", name: t.withoutSkill, steps: without },
   { side: "with", name: withName ?? t.withSkill, steps: withSteps },
@@ -44,15 +64,25 @@ const sides = [
 const group = `conversation-${crypto.randomUUID()}`;
 
 // Commands and their verbs stay English in every language.
-const verbs = {
-  read: "Read",
-  run: "Ran",
-  search: "Searched",
-  write: "Wrote",
+const tools = {
+  read: { verb: "Read", Icon: Eye },
+  run: { verb: "Ran", Icon: Prompt },
+  search: { verb: "Searched", Icon: Search },
+  write: { verb: "Wrote", Icon: Pencil },
 };
+// Loading a skill shows the skill's title and card icon.
 const call = (step: ToolStep) => {
   const [[kind, target]] = Object.entries(step);
-  return { verb: verbs[kind as keyof typeof verbs], target };
+  if (kind !== "skill") {
+    return { ...tools[kind as keyof typeof tools], iconProps: {}, target };
+  }
+  const { title, icon } = skills.get(target)!;
+  return {
+    verb: t.terminal.loadedSkill,
+    Icon: SkillIcon,
+    iconProps: { name: icon },
+    skill: title,
+  };
 };
 ---
 
@@ -97,7 +127,9 @@ const call = (step: ToolStep) => {
               <div class="steps" role="list" aria-label={name}>
                 <div class="work" role="presentation">
                   <div class="step request" role="listitem">
-                    <i aria-hidden="true">›</i>
+                    <i aria-hidden="true">
+                      <ChevronRight />
+                    </i>
                     <div>
                       <span class="sr-only">{t.terminal.request}</span>
                       <PathText text={request} />
@@ -106,7 +138,9 @@ const call = (step: ToolStep) => {
                   {steps.slice(0, -1).map((step) =>
                     "say" in step ? (
                       <div class="step say" role="listitem">
-                        <i aria-hidden="true">•</i>
+                        <i aria-hidden="true">
+                          <MessageCircle />
+                        </i>
                         <div>
                           <span class="sr-only">{t.terminal.message}</span>
                           <PathText text={step.say} />
@@ -114,7 +148,9 @@ const call = (step: ToolStep) => {
                       </div>
                     ) : "question" in step ? (
                       <div class="step question" role="listitem">
-                        <i aria-hidden="true">?</i>
+                        <i aria-hidden="true">
+                          <QuestionMark />
+                        </i>
                         <div>
                           <p>
                             <span class="sr-only">{t.terminal.question}</span>
@@ -140,7 +176,9 @@ const call = (step: ToolStep) => {
                       </div>
                     ) : "agent" in step ? (
                       <div class="step agent" role="listitem">
-                        <i aria-hidden="true">•</i>
+                        <i aria-hidden="true">
+                          <Bot />
+                        </i>
                         <div>
                           {t.terminal.agent}
                           <strong>{step.agent}</strong>
@@ -152,11 +190,17 @@ const call = (step: ToolStep) => {
                               </span>
                             </p>
                             <ul>
-                              {step.steps.map(call).map(({ verb, target }) => (
-                                <li class="step tool">
-                                  <i aria-hidden="true">•</i>
+                              {step.steps.map(call).map(({ verb, Icon, iconProps, skill, target }) => (
+                                <li class:list={["step", "tool", { skill }]}>
+                                  <i aria-hidden="true">
+                                    <Icon {...iconProps} />
+                                  </i>
                                   <div>
-                                    <b>{verb}</b> <PathText text={target} />
+                                    <b>{verb}</b>{skill ? (
+                                      <span class="skill-name">{skill}</span>
+                                    ) : (
+                                      <Fragment>{" "}<PathText text={target} /></Fragment>
+                                    )}
                                   </div>
                                 </li>
                               ))}
@@ -171,11 +215,17 @@ const call = (step: ToolStep) => {
                         </div>
                       </div>
                     ) : (
-                      [step as ToolStep].map(call).map(({ verb, target }) => (
-                        <div class="step tool" role="listitem">
-                          <i aria-hidden="true">•</i>
+                      [step as ToolStep].map(call).map(({ verb, Icon, iconProps, skill, target }) => (
+                        <div class:list={["step", "tool", { skill }]} role="listitem">
+                          <i aria-hidden="true">
+                            <Icon {...iconProps} />
+                          </i>
                           <div>
-                            <b>{verb}</b> <PathText text={target} />
+                            <b>{verb}</b>{skill ? (
+                              <span class="skill-name">{skill}</span>
+                            ) : (
+                              <Fragment>{" "}<PathText text={target} /></Fragment>
+                            )}
                           </div>
                         </div>
                       ))
@@ -186,7 +236,9 @@ const call = (step: ToolStep) => {
                   class:list={["step", "answer", { warn: answer.warn }]}
                   role="listitem"
                 >
-                  <i aria-hidden="true">•</i>
+                  <i aria-hidden="true">
+                    {answer.warn ? <Warning /> : <Reply />}
+                  </i>
                   <div>
                     <span class="sr-only">{t.terminal.answer}</span>
                     <strong>{answer.answer}</strong>
@@ -438,15 +490,29 @@ const call = (step: ToolStep) => {
 
   /* Conversation */
   .body {
+    /* The column of the step icons, the space beside it, and the height of an
+       icon's middle below the top of its step's first line. */
+    --icons: 20px;
+    --beside: 9px;
+    --middle: 0.825em;
     padding: 16px 22px 18px;
   }
   .step {
     display: grid;
-    grid-template-columns: 2ch minmax(0, 1fr);
+    grid-template-columns: var(--icons) minmax(0, 1fr);
+    column-gap: var(--beside);
     text-wrap: pretty;
   }
   .step > i {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(2 * var(--middle));
     color: var(--d);
+  }
+  .step > i :global(svg) {
+    width: 15px;
+    height: 15px;
   }
   .step > div {
     min-width: 0;
@@ -455,32 +521,50 @@ const call = (step: ToolStep) => {
     line-break: strict;
     word-break: auto-phrase;
   }
-  .request {
-    margin: 0 -10px 14px;
+  /* The line joins each step to the next one before the answer, and stops 3px
+     short of each icon. An icon reaches 7.5px above and below its middle. */
+  .work > .step,
+  .sub li.step {
+    position: relative;
+    padding-block: 5px;
+  }
+  .work > .step:not(:last-child)::after,
+  .sub li.step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--icons) / 2 - 0.5px);
+    top: calc(5px + var(--middle) + 10.5px);
+    bottom: calc(10.5px - 5px - var(--middle));
+    width: 1px;
+    background: var(--line);
+  }
+  .work > .request {
+    margin: 0 -10px 3px;
     padding: 8px 10px;
     border-radius: 6px;
     background: var(--q);
   }
+  .work > .request:not(:last-child)::after {
+    left: calc(10px + var(--icons) / 2 - 0.5px);
+    top: calc(8px + var(--middle) + 10.5px);
+    bottom: calc(10.5px - 3px - 5px - var(--middle));
+  }
   .tool {
     color: var(--d);
-  }
-  .tool > i {
-    color: var(--g);
   }
   .tool b {
     color: var(--t);
     font-weight: 500;
   }
-  .say,
-  .question,
-  .agent {
-    margin-block: 10px;
+  .tool.skill b {
+    color: inherit;
   }
-  .agent + .agent {
-    margin-top: 12px;
+  .tool.skill > i,
+  .skill-name {
+    color: var(--ac);
   }
-  .work > :last-child {
-    margin-bottom: 0;
+  .skill-name {
+    font-weight: 600;
   }
   .say > i {
     color: var(--t);
@@ -514,7 +598,7 @@ const call = (step: ToolStep) => {
     color: var(--d);
   }
   .agent > i {
-    color: var(--g);
+    color: var(--t);
   }
   .agent strong {
     font-weight: 600;
@@ -525,8 +609,6 @@ const call = (step: ToolStep) => {
     grid-template-columns: auto minmax(0, 1fr);
     gap: 3px 1ch;
     margin-top: 4px;
-    padding-left: 14px;
-    border-left: 1px solid var(--line);
   }
   .sub .row {
     display: contents;
@@ -543,7 +625,7 @@ const call = (step: ToolStep) => {
     color: var(--d);
   }
   .answer {
-    margin-top: 14px;
+    margin-top: 10px;
   }
   .answer > i {
     color: var(--t);
@@ -572,23 +654,29 @@ const call = (step: ToolStep) => {
     gap: 6px;
     margin-top: 12px;
   }
-  .terminal:not(.in-page) .answer {
-    margin-top: 16px;
-  }
   .place {
     color: var(--d);
   }
   .place b {
+    display: inline-block;
+    margin-right: 2px;
+    padding: 0 5px;
+    border: 1px solid color-mix(in srgb, var(--w) 55%, transparent);
+    border-radius: 4px;
     color: var(--w);
+    font-size: 0.86em;
     font-weight: 600;
+    line-height: 1.5;
   }
   .prompt {
     display: none;
-    grid-template-columns: 2ch 1fr;
+    grid-template-columns: var(--icons) 1fr;
+    column-gap: var(--beside);
     margin-top: 18px;
   }
   .prompt i {
     color: var(--d);
+    text-align: center;
   }
   .cursor {
     width: 1ch;
