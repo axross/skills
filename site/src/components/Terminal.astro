@@ -70,7 +70,6 @@ const tools = {
   search: { verb: "Searched", Icon: Search },
   write: { verb: "Wrote", Icon: Pencil },
 };
-// Loading a skill shows the skill's title and card icon.
 const call = (step: ToolStep) => {
   const [[kind, target]] = Object.entries(step);
   if (kind !== "skill") {
@@ -491,11 +490,19 @@ const call = (step: ToolStep) => {
 
   /* Conversation */
   .body {
-    /* The column of the step icons, the space beside it, and the height of an
-       icon's middle below the top of its step's first line. */
+    /* The column of the step icons and the space beside it. */
     --icons: 20px;
     --beside: 9px;
+    /* An icon's size, the height of its middle below the top of its step's first
+       line, how far from that middle the line stops, and the line's width. */
+    --icon-size: 15px;
     --middle: calc(var(--leading) * 0.5em);
+    --clearance: calc(var(--icon-size) / 2 + 3px);
+    --line-width: 1px;
+    --step-pad: 5px;
+    --request-pad-block: 8px;
+    --request-pad-inline: 10px;
+    --request-gap: 3px;
     padding: 16px 22px 18px;
   }
   .step {
@@ -512,8 +519,8 @@ const call = (step: ToolStep) => {
     color: var(--d);
   }
   .step > i :global(svg) {
-    width: 15px;
-    height: 15px;
+    width: var(--icon-size);
+    height: var(--icon-size);
   }
   .step > div {
     min-width: 0;
@@ -522,33 +529,37 @@ const call = (step: ToolStep) => {
     line-break: strict;
     word-break: auto-phrase;
   }
-  /* The line joins each step to the next one before the answer, and stops 3px
-     short of each icon. An icon reaches 7.5px above and below its middle. */
+  /* The line joins each step to the next one before the answer, and stops
+     short of each icon. */
   .work > .step,
   .sub li.step {
     position: relative;
-    padding-block: 5px;
+    padding-block: var(--step-pad);
   }
   .work > .step:not(:last-child)::after,
   .sub li.step:not(:last-child)::after {
     content: "";
     position: absolute;
-    left: calc(var(--icons) / 2 - 0.5px);
-    top: calc(5px + var(--middle) + 10.5px);
-    bottom: calc(10.5px - 5px - var(--middle));
-    width: 1px;
+    left: calc(var(--icons) / 2 - var(--line-width) / 2);
+    top: calc(var(--step-pad) + var(--middle) + var(--clearance));
+    bottom: calc(var(--clearance) - var(--step-pad) - var(--middle));
+    width: var(--line-width);
     background: var(--line);
   }
   .work > .request {
-    margin: 0 -10px 3px;
-    padding: 8px 10px;
+    margin: 0 calc(-1 * var(--request-pad-inline)) var(--request-gap);
+    padding: var(--request-pad-block) var(--request-pad-inline);
     border-radius: 6px;
     background: var(--q);
   }
   .work > .request:not(:last-child)::after {
-    left: calc(10px + var(--icons) / 2 - 0.5px);
-    top: calc(8px + var(--middle) + 10.5px);
-    bottom: calc(10.5px - 3px - 5px - var(--middle));
+    left: calc(
+      var(--request-pad-inline) + var(--icons) / 2 - var(--line-width) / 2
+    );
+    top: calc(var(--request-pad-block) + var(--middle) + var(--clearance));
+    bottom: calc(
+      var(--clearance) - var(--request-gap) - var(--step-pad) - var(--middle)
+    );
   }
   .tool {
     color: var(--d);

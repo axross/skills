@@ -28,7 +28,7 @@ export type Step =
 
 // The names of the folders under `skills/` that hold a `SKILL.md`. They are
 // listed, not looked up, as a file system that ignores case would find a
-// mistyped one. Only the paths are used; `?raw` keeps the Markdown unparsed.
+// mistyped one. `?raw` keeps the Markdown unparsed.
 const skillFolders = new Set(
   Object.keys(import.meta.glob("../../skills/*/SKILL.md", { query: "?raw" }))
     .map((path) => path.split("/").at(-2)),
