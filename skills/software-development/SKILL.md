@@ -72,7 +72,7 @@ Readers rely on current behavior even while a project plans its replacement. Rou
 **Guidelines:**
 
 - MUST consult the project's living documentation capability, where available, whenever a change touches behavior that documentation describes. Follow its own reading and correction rules for the product, domain vocabulary, behavior, decisions and any conventions and operations in that tree. Without it this route adds no obligation.
-- MUST distinguish future specifications from current descriptions. Use product requirements practices for what to build and living documentation for what exists. When both apply, use each for its own time frame. Without a requirements practice, keep proposed behavior distinct from current facts.
+- MUST distinguish future specifications from current descriptions. Use technical writing practices for both: their requirements guidance for what to build and their living documentation guidance for what exists. When both apply, use each for its own time frame. Without such practices, keep proposed behavior distinct from current facts.
 
 ## Verification
 
