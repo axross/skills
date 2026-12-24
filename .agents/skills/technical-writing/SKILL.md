@@ -62,7 +62,7 @@ Any section opens `plan-wording`:
 - [verification: steps, reproduction, coverage, gates, external evidence](./references/verification.md)
 - [path/snippet exceptions, implementation detail, beneficiary rationale](./references/examples.md)
 - whole plan/issue: `template`, `sections`, its sections' rows
-- design doc/RFC part, or a plan's wording, links or other style, even a sentence: `plan-wording`, its section's rows, [exceptions](./references/exceptions.md), then the writing files it lists for the request
+- design doc/RFC part, or a plan's wording, links, code, diagrams or style, even a sentence: `plan-wording`, its section's rows, [exceptions](./references/exceptions.md), then what it lists for the request
 - whole design doc/RFC: whole-document files, `sections`, `exceptions`, its sections' rows
 
 ## Maintain collections

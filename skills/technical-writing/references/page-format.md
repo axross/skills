@@ -33,5 +33,5 @@ seen. See the [OKF v0.3 specification](https://github.com/open-knowledge-format/
 
 - MUST write a concept as UTF-8 Markdown with a YAML 1.2 core-schema mapping between lines containing exactly `---`. Its only universally required field is a nonempty string `type`. Keys must be unique.
 - MUST reserve `index.md` and `log.md` at every depth. Nested indexes and logs have no frontmatter. An existing OKF log uses newest-first YYYY-MM-DD headings. Git-backed living docs use the commit history for changes. Leave the optional log out when bootstrapping.
-- MAY declare `okf_version: "0.3"`, a title and a description on the root index. Preserve its existing frontmatter when refreshing the index.
+- MAY declare `okf_version: "0.3"`, a title and a description on the root index.
 - SHOULD edit only the metadata the change affects, preserving existing extension keys and values.
