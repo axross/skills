@@ -46,7 +46,7 @@ Either condition calls for **System design** under **Functional requirements**.
 
 ## Non-functional requirements
 
-Include the section whenever technical, architectural or security constraints matter beyond behavior, even without System design.
+Include the top-level section whenever technical, architectural or security constraints matter beyond behavior, even without System design.
 
 **Guidelines:**
 
@@ -56,4 +56,4 @@ Include the section whenever technical, architectural or security constraints ma
 
 **Guidelines:**
 
-- MUST end the document with an Open questions section; "None" is a valid entry and still worth stating. The body of a design doc or RFC also ends with it; an appendix may follow. See [assumptions.md](./assumptions.md#open-questions-and-risks) when writing it.
+- MUST NOT omit the section, even with nothing to ask. The body of a design doc or RFC also ends with it; an appendix may follow. See [assumptions.md](./assumptions.md#open-questions-and-risks) when writing it.

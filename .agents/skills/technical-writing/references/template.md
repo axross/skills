@@ -2,7 +2,7 @@
 
 Also read [sections.md](./sections.md), even to check only the order or nesting.
 
-Use this skeleton for a complete PRD or tracking-issue plan. All sections are required unless marked conditional. Give each omission a one-line reason so reviewers can spot gaps. The conditional slots state their conditions briefly; read [sections.md](./sections.md) for the full ones before including or omitting a section.
+Use this skeleton for a complete PRD or tracking-issue plan. The conditional slots state their conditions briefly; read [sections.md](./sections.md) for the full ones and for how to record an omission.
 
 **Guidelines:**
 

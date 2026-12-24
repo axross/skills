@@ -4,7 +4,7 @@ Read [plan-wording.md](./plan-wording.md) first. Its rules apply here too.
 
 Show where decisions bind others so readers can weigh the cost of reversing them.
 
-See [sections.md](./sections.md#system-design) when deciding whether the plan needs the section.
+See [sections.md](./sections.md#system-design) to decide whether the plan needs it or alternatives.
 
 ## Data Flow, Mechanics, and Module Boundaries at Spec Level
 
@@ -21,10 +21,10 @@ Choose a form that makes the behavior easy to follow. A flowchart can trace cach
 
 ## Alternatives Considered
 
-Nest **Alternatives considered** under System design when another approach could work. Explain what the choice makes harder and why you rejected each serious competitor. Future readers can then tell whether the trade-off still holds before reopening the decision. Compare the Rust RFC’s rationale and Michael Nygard’s ADR consequences. [Rust RFC template](https://github.com/rust-lang/rfcs/blob/master/0000-template.md), [Michael Nygard’s ADR format](https://github.com/architecture-decision-record/architecture-decision-record/blob/main/locales/en-001/templates/decision-record-template-by-michael-nygard/index.md)
+Nest **Alternatives considered** under System design. Explain what the choice makes harder and why you rejected each serious competitor. Future readers can then tell whether the trade-off still holds before reopening the decision. Compare the Rust RFC’s rationale and Michael Nygard’s ADR consequences. [Rust RFC template](https://github.com/rust-lang/rfcs/blob/master/0000-template.md), [Michael Nygard’s ADR format](https://github.com/architecture-decision-record/architecture-decision-record/blob/main/locales/en-001/templates/decision-record-template-by-michael-nygard/index.md)
 
 **Guidelines:**
 
-- MUST include the Alternatives considered subsection when a plausible competing approach exists, listing each realistic alternative that was seriously evaluated and why it was rejected; MUST omit it, with a stated reason, when no plausible competitor exists.
+- MUST list each realistic alternative that was seriously evaluated and why it was rejected.
 - SHOULD record a rejected alternative even when the current answer seems obvious, since the record's value is in preventing the same alternative from being re-proposed later.
 - SHOULD reduce a comparison to the 2–4 criteria that actually drove the decision (cost, latency, blast radius, ownership) rather than an exhaustive feature matrix.

@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: Writing, tightening, reviewing software docs, pages, PRDs, specs, RFCs, design docs, plans, tracking issues, requirements, acceptance criteria ("refine this issue", "is this requirement testable", "how do I verify this is done"), doc collections. Reporting owns chat reports. Not for creating or assigning GitHub issues. Except plans and requirements, excludes blogs, talks, newsletters, other published or personal work, marketing, fiction, non-software papers and product guides. Project conventions govern UI markup, architectural wiring, module placement and test mechanics. Covers manuals, passive voice, first runbooks, stale links, missing answers, evidence, exports, OKF.
+description: Writing, tightening, reviewing software docs, pages, PRDs, specs, RFCs, design docs, plans, tracking issues, requirements, acceptance criteria ("refine this issue", "is this requirement testable", "how do I verify this is done"), doc collections. Reporting owns chat reports. GitHub ops own creating and assigning issues. Except plans and requirements, excludes blogs, talks, newsletters, other published or personal work, marketing, fiction, non-software papers and product guides. Project conventions govern UI markup, architectural wiring, module placement and test mechanics. Covers manuals, passive voice, first runbooks, stale links, missing answers, evidence, exports, OKF.
 user-invocable: true
 ---
 
@@ -62,7 +62,7 @@ Open `plan-wording` first:
 - [verification: steps, reproduction, coverage, gates, external evidence](./references/verification.md)
 - [path/snippet exceptions, implementation detail, beneficiary rationale](./references/examples.md)
 - whole plan/issue: `template`, `sections`, its sections' rows
-- design doc/RFC part, or a plan's wording, layout, terms or tone, even a sentence: `plan-wording`, its section's rows, [exceptions](./references/exceptions.md), then the writing files it lists for the request
+- design doc/RFC part, or a plan's wording, links or other style, even a sentence: `plan-wording`, its section's rows, [exceptions](./references/exceptions.md), then the writing files it lists for the request
 - whole design doc/RFC: whole-document files, `sections`, `exceptions`, its sections' rows
 
 ## Maintain collections
