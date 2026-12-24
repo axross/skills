@@ -1,5 +1,7 @@
 # Conventions and Operations
 
+Changing a page, even as a proposal, also needs [check-setup.md](./check-setup.md) and its format's check: [plain](./check-focused.md) or [OKF](./check-root.md).
+
 ## Placing a project rule
 
 Where a violation appears helps identify who needs the rule. A client

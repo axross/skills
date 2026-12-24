@@ -6,19 +6,19 @@ user-invocable: true
 
 # Technical Writing
 
-Order by engineers', reviewers' and operators' questions. Review by these rules, citing faulty passages.
+Order by engineers', reviewers' and operators' questions. Review by these, citing faulty passages.
 
-Choose the part, then every matching row. Open only their files. Exclude this skill from search. When a task grows, read its new row first. `x` means `./references/x.md`.
+Choose the part, then every matching row. Open only their files. Exclude this skill from search. As a task grows, read its new row first. `x` means `./references/x.md`.
 
 - **Specify a change**: a PRD, feature spec, plan, issue, requirement, criterion, or part of a design doc/RFC
 - **Maintain collections**: `docs/` pages, index, links, migration
 - **Write or review**: other documents, even specs of current behavior
 
-Defer extra skill/reference rules to skill authoring, chat, progress and completion to reporting, UI accessibility to design. Summarize to curb drift. If unowned, use these rules. Use [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html) keywords.
+Defer extra skill/reference rules to skill authoring, chat, progress and completion to reporting, UI accessibility to design. Summarize to curb drift. If unowned, use these. Use [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html) keywords.
 
 ## Write or review
 
-Plain English shows exceptions even in specs. Outside plans/RFCs, for one aspect with no new facts, open its file alone, or for `docs/` text three: its file, `check-setup`, `check-focused` (OKF: `check-docs`, `check-root`):
+Plain English shows exceptions even in specs. Outside plans/design docs, for one aspect with no new facts, open its file alone, or for `docs/` text: its file, `check-setup`, `check-focused` (OKF: `check-docs`, `check-root`):
 
 - [reader knowledge, access, scope, prerequisites, self-containment, tutorial/how-to/reference/explanation mixes](./references/reader.md)
 - [openings (runbook success, proposal decision, stakes, inaction cost), order, detail, concept timing](./references/structure.md)
@@ -36,19 +36,19 @@ Plain English shows exceptions even in specs. Outside plans/RFCs, for one aspect
 - [code setup/output, commands, literals, UI labels, fence languages](./references/code.md)
 - [Mermaid, diagram prose, images, captions, alt text, color](./references/visuals.md)
 
-Prose skips collections; a new/changed fact in `docs/`: its row (`placing`), the passage rows. Writing or fully reviewing a passage: `passages`, `sentences`, `terms`, `tone`, `vocabulary`, contents' rows; a new section adds `headings`, `structure`. A whole document: all those, `reader`, `accessibility`, `doc-upkeep`, `publishing`.
+Prose skips collections; a new/changed fact in `docs/`: its row (`placing`), the passage rows. Writing or fully reviewing a passage: `passages`, `sentences`, `terms`, `tone`, `vocabulary`, contents' rows; new sections add `headings`, `structure`. A whole document: all those, `reader`, `accessibility`, `doc-upkeep`, `publishing`.
 
 ## Specify a change
 
-Plans take the beneficiary's viewpoint, naming no incidental implementation detail. These suffice for plans. Plan rules beat writing rules, except for a design doc's or RFC's opening, order and Summary lead.
+Plans take the beneficiary's viewpoint, naming no incidental implementation detail. Plans need no other rows. Plan rules beat writing rules, except a design doc's or RFC's opening, order and Summary lead.
 
-These rows stand alone:
+Stand-alone rows:
 
 - [plan length, vague claims](./references/plan-wording.md)
 - [whether a plan needs a section](./references/sections.md)
 - section order, nesting, omissions: `sections`, [template](./references/template.md)
 
-Below, open `plan-wording` first:
+Open `plan-wording` first:
 
 - [one acceptance criterion, tracing](./references/criterion.md); a list adds [states, unaffected, size, repeats](./references/criteria-list.md)
 - [one functional requirement](./references/requirement.md); the section adds [flow, empty/error/edge states, order](./references/coverage.md)
@@ -61,13 +61,13 @@ Below, open `plan-wording` first:
 - [non-functional limit: performance, scale, security, reliability](./references/limits.md)
 - [verification: steps, reproduction, coverage, gates, external evidence](./references/verification.md)
 - [path/snippet exceptions, implementation detail, beneficiary rationale](./references/examples.md)
-- whole plan or issue: `template`, `sections`, its sections' rows
-- tightening or restyling a plan, even one sentence, or part of a design doc/RFC: `plan-wording`, its section's file (a criterion: `criterion`), [exceptions](./references/exceptions.md), `sentences`, writing files as asked
+- whole plan/issue: `template`, `sections`, its sections' rows
+- a design doc/RFC part, or tightening/restyling a plan, even a sentence: `plan-wording`, its section's file (a criterion: `criterion`), [exceptions](./references/exceptions.md); only rewording adds `sentences`, new design doc/RFC prose the passage files, layout its row
 - whole design doc/RFC: whole-document files, `sections`, `exceptions`, its sections' rows
 
 ## Maintain collections
 
-Keep current behavior, constraints, procedures and exceptions findable. Plans give intent. Git commits and PRs log changes and checks. Check routes. Edits break links. `docs/` is the docs root.
+Keep current behavior, constraints, procedures and exceptions findable. Plans give intent. Commits/PRs log changes and checks. Check routes. Edits break links. `docs/` is the docs root.
 
 - [new collection: first index/guide](./references/start.md): with `page-format`, `page-types`, `indexes`
 - [adding, changing, splitting, merging, retiring answers; first guides](./references/placing.md)

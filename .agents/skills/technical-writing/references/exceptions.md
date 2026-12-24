@@ -1,6 +1,6 @@
 # Exceptions for Plans
 
-Even to change only the wording, first read [plan-wording.md](./plan-wording.md) and the reference of the section the text belongs to, such as [criterion.md](./criterion.md) for an acceptance criterion or [requirement.md](./requirement.md) for a requirement. A section without a reference, such as a rollout, needs none.
+Even to change only the wording, first read [plan-wording.md](./plan-wording.md) and the reference of the section the text belongs to, such as [criterion.md](./criterion.md) for an acceptance criterion or [requirement.md](./requirement.md) for a requirement. A section without a reference, such as a rollout, needs none. A review of a section needs no writing reference as well, unless its wording is in question.
 
 Read this when a writing rule applies to a plan, a design doc or an RFC. The plan rules win over every writing rule that conflicts with them, except for the opening, the order and the lead of the Summary of a design doc or RFC. The known conflicts follow, and this general rule settles any other. Each item gives the rule for a plan, then the rule that other documents keep and that gives way to it.
 

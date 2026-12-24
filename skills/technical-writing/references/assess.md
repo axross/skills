@@ -1,5 +1,7 @@
 # Assess the collection
 
+After listing the tree, also read the reference for each kind of page it holds: [indexes](./indexes.md), [glossary](./glossary.md), [procedures or conventions](./operations.md), [evidence](./evidence.md), [diagrams](./diagrams.md).
+
 Before moving files, scan the requested tree, its entry points, and the
 questions in support handoffs and caller comments. Try the published root,
 an actual caller and a contributor placing a neighboring claim. Sketch the
