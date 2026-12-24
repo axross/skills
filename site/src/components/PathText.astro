@@ -6,15 +6,18 @@ interface Props {
   text: string;
 }
 
-// A path is a run of ASCII characters that has a slash. Japanese punctuation
-// after it stays with it, so that no line starts with a comma or a full stop.
-const parts = Astro.props.text.split(/([!-~]*\/[!-~]*[、。，．）」』】！？：]*)/);
+// A path is a run of ASCII characters that has a slash. Japanese brackets
+// and punctuation around it stay with it, so that no line starts with a comma
+// or ends with an opening bracket.
+const parts = Astro.props.text.split(
+  /([「『（【]*[!-~]*\/[!-~]*[、。，．）」』】！？：]*)/,
+);
 // About the length that still fits on one line at the narrowest width, 320px.
 const LONG = 26;
 ---
 
 {/* Whitespace between the tags would show up inside the path. */}
-{parts.map((part, i) => i % 2 ? <span class:list={{ whole: part.length <= LONG }}>{part.split(/(?<=[^/]\/)(?=.)/).map((segment, j) => <Fragment>{j > 0 && <wbr />}<span class="whole">{segment}</span></Fragment>)}</span> : part)}
+{parts.map((part, i) => i % 2 ? <span class:list={{ whole: part.length <= LONG }}>{part.split(/(?<=[^/]\/+)(?=[^/])/).map((segment, j) => <Fragment>{j > 0 && <wbr />}<span class="whole">{segment}</span></Fragment>)}</span> : part)}
 
 <style>
   .whole {

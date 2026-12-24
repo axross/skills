@@ -55,11 +55,23 @@ const tools: Record<string, Shape> = {
 const kinds: Record<string, Shape> = {
   ...tools,
   say: { say: text },
-  question: { question: text, choices: texts, chosen: text },
+  question: {
+    question: text,
+    choices: {
+      expected: "a list of different texts",
+      ok: (value) =>
+        texts.ok(value) &&
+        new Set(value as string[]).size === (value as string[]).length,
+    },
+    chosen: text,
+  },
   agent: {
     agent: text,
     task: text,
-    steps: { expected: "a list of tool calls", ok: Array.isArray },
+    steps: {
+      expected: "a list of tool calls",
+      ok: (value) => Array.isArray(value) && value.length > 0,
+    },
     result: text,
   },
   answer: {

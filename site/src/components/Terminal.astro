@@ -19,7 +19,10 @@ interface Props {
   without: Step[];
   /** The steps with it. */
   with: Step[];
-  /** The name of the side with the skill, instead of "With the skill". */
+  /**
+   * The name of the side with the skill, instead of "With the skill". On a
+   * phone there is room for about 16 letters.
+   */
   withName?: string;
   /**
    * On a skill page: narrower than 48rem, so always one window, and with its
@@ -168,13 +171,14 @@ const call = (step: ToolStep) => {
                         </div>
                       </div>
                     ) : (
-                      <div class="step tool" role="listitem">
-                        <i aria-hidden="true">•</i>
-                        <div>
-                          <b>{call(step as ToolStep).verb}</b>{" "}
-                          <PathText text={call(step as ToolStep).target} />
+                      [step as ToolStep].map(call).map(({ verb, target }) => (
+                        <div class="step tool" role="listitem">
+                          <i aria-hidden="true">•</i>
+                          <div>
+                            <b>{verb}</b> <PathText text={target} />
+                          </div>
                         </div>
-                      </div>
+                      ))
                     ),
                   )}
                 </div>
@@ -360,6 +364,7 @@ const call = (step: ToolStep) => {
   }
   .title {
     justify-self: end;
+    white-space: nowrap;
   }
 
   /* Tabs. They are shown only where the layout rules below can work. */
@@ -553,6 +558,7 @@ const call = (step: ToolStep) => {
   }
   .finding {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 6px;
     margin-top: 12px;
   }
@@ -728,7 +734,8 @@ const call = (step: ToolStep) => {
           }
         }
       }
-      @media (width <= 22.5rem) {
+      /* Smaller dots and names, up to where the longest names fit beside them. */
+      @media (width < 24rem) {
         @container (width < 48rem) {
           .dots {
             gap: 4px;
@@ -808,6 +815,11 @@ const call = (step: ToolStep) => {
     }
     input:focus-visible + span {
       outline-color: HighlightText;
+    }
+    .question li.chosen > i {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background: CanvasText;
     }
   }
 
