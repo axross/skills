@@ -1,6 +1,6 @@
 # Headings That Map to Reader Tasks
 
-Headings are entry points from search and tables of contents. Use familiar terms to identify the answer or subject. Match each heading's form to its section's purpose. A procedure can have task-based step headings and noun-phrase headings for prerequisites; a reference policy can organize rules by named subjects.
+Headings are entry points from search and tables of contents. Use familiar terms to identify the answer or subject. Match each heading's form to its section's purpose. A procedure can have task-based step headings and noun-phrase headings for prerequisites; a reference policy can organize rules by named subjects. When reviewing, raise a heading that fails to say what it answers.
 
 **Good Examples:**
 

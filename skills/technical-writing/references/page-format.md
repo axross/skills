@@ -1,5 +1,7 @@
 # Page Format
 
+Changing a page's metadata, even as a proposal, also needs [check-setup.md](./check-setup.md) and its format's check: [plain](./check-focused.md) or OKF ([setup](./check-docs.md), [check](./check-root.md)).
+
 ## Detect before proposing
 
 “Adopt OKF for our engineering docs” calls for reviewing the populated

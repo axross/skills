@@ -1,6 +1,6 @@
 # Conventions and Operations
 
-Changing a page, even as a proposal, also needs [check-setup.md](./check-setup.md) and its format's check: [plain](./check-focused.md) or [OKF](./check-root.md).
+Improving/changing a page, even as a proposal, also needs [check-setup.md](./check-setup.md) and its format's check: [plain](./check-focused.md) or OKF ([setup](./check-docs.md), [check](./check-root.md)).
 
 ## Placing a project rule
 

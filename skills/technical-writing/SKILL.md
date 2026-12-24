@@ -6,19 +6,19 @@ user-invocable: true
 
 # Technical Writing
 
-Order by engineers', reviewers' and operators' questions. Review by these, citing faulty passages.
+Order by engineers', reviewers' and operators' questions. Review by these rules; cite faulty passages.
 
 Choose the part, then every matching row. Open only their files. Exclude this skill from search. As a task grows, read its new row first. `x` means `./references/x.md`.
 
-- **Specify a change**: a PRD, feature spec, plan, issue, requirement, criterion, or part of a design doc/RFC
+- **Specify a change**: PRD, feature spec, plan, issue, requirement, criterion, any design doc/RFC
 - **Maintain collections**: `docs/` pages, index, links, migration
 - **Write or review**: other documents, even specs of current behavior
 
-Defer extra skill/reference rules to skill authoring, chat, progress and completion to reporting, UI accessibility to design. Summarize to curb drift. If unowned, use these. Use [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html) keywords.
+Defer extra skill/reference rules to skill authoring, chat, progress and completion to reporting, UI accessibility to design. Summarize to curb drift. If unowned, use these rules. Use [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html) keywords.
 
 ## Write or review
 
-Plain English shows exceptions even in specs. Outside plans/design docs, for one aspect with no new facts, open its file alone, or for `docs/` text: its file, `check-setup`, `check-focused` (OKF: `check-docs`, `check-root`):
+Plain English shows exceptions even in specs. Outside plans/design docs/RFCs, for one aspect with no new facts, open its file alone, or for `docs/` text: its file, `check-setup`, `check-focused` (OKF: `check-docs`, `check-root`):
 
 - [reader knowledge, access, scope, prerequisites, self-containment, tutorial/how-to/reference/explanation mixes](./references/reader.md)
 - [openings (runbook success, proposal decision, stakes, inaction cost), order, detail, concept timing](./references/structure.md)
@@ -40,7 +40,7 @@ Prose skips collections; a new/changed fact in `docs/`: its row (`placing`), the
 
 ## Specify a change
 
-Plans take the beneficiary's viewpoint, naming no incidental implementation detail. Plans need no other rows. Plan rules beat writing rules, except a design doc's or RFC's opening, order and Summary lead.
+Plans take the beneficiary's viewpoint, naming no incidental implementation detail. Drafts/reviews need no other rows. Plan rules beat writing rules, except a design doc/RFC's opening, order and Summary lead.
 
 Stand-alone rows:
 
@@ -62,7 +62,7 @@ Open `plan-wording` first:
 - [verification: steps, reproduction, coverage, gates, external evidence](./references/verification.md)
 - [path/snippet exceptions, implementation detail, beneficiary rationale](./references/examples.md)
 - whole plan/issue: `template`, `sections`, its sections' rows
-- a design doc/RFC part, or tightening/restyling a plan, even a sentence: `plan-wording`, its section's file (a criterion: `criterion`), [exceptions](./references/exceptions.md); only rewording adds `sentences`, new design doc/RFC prose the passage files, layout its row
+- design doc/RFC part, or tightening/restyling plans, even a sentence: `plan-wording`, its section's file (criterion: `criterion`), [exceptions](./references/exceptions.md), then the writing files it lists for the request
 - whole design doc/RFC: whole-document files, `sections`, `exceptions`, its sections' rows
 
 ## Maintain collections
@@ -71,7 +71,7 @@ Keep current behavior, constraints, procedures and exceptions findable. Plans gi
 
 - [new collection: first index/guide](./references/start.md): with `page-format`, `page-types`, `indexes`
 - [adding, changing, splitting, merging, retiring answers; first guides](./references/placing.md)
-- judging a collection: [assess](./references/assess.md), `page-format`, `page-types`, `placing`, `links`, `route`; if present, `indexes`, `evidence`, `glossary`, `operations`, `diagrams`
+- judging a collection: [assess](./references/assess.md), `page-format`, `page-types`, `placing`, `links`, `route`; list the tree, then open those of `indexes`, `evidence`, `glossary`, `operations`, `diagrams` it holds
 - [migrating, even a valid bundle or its steps](./references/migration.md): judging's files, `indexes`, `upkeep`
 - [links: callers, paths, fragments, IDs, citations, exports](./references/links.md); moved page, renamed heading, stale link adds [route](./references/route.md)
 - [format/metadata only](./references/page-format.md)
