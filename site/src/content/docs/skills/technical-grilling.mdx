@@ -11,9 +11,9 @@ sidebar:
 import Compare from "../../../components/Compare.astro";
 import SkillIntro from "../../../components/SkillIntro.astro";
 
-<SkillIntro question="This page is slow. Add a cache.">
+<SkillIntro question="Some customers are charged twice. Let the button be pressed only once.">
 
-<strong>A cache would only hide the cause.</strong> The page asks the database once for every row, 200 times in all. Shall I fetch the rows together first?
+<strong>That would not stop every double charge.</strong> In two of the three cases in the logs, the button was pressed once, and the app sent the request again after a timeout. Shall I make the server ignore the repeat first?
 
 </SkillIntro>
 

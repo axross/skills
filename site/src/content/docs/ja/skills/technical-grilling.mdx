@@ -11,9 +11,9 @@ sidebar:
 import Compare from "../../../../components/Compare.astro";
 import SkillIntro from "../../../../components/SkillIntro.astro";
 
-<SkillIntro question="この画面が遅いので、キャッシュを足して">
+<SkillIntro question="一部のお客さまに二重請求が起きているので、ボタンを1回しか押せないようにして">
 
-<strong>キャッシュでは、原因が隠れるだけです。</strong>1行ごとにデータベースへ問い合わせていて、合計200回です。先に、まとめて取るようにしますか？
+<strong>それだけでは防ぎきれません。</strong>ログにある二重請求3件のうち2件は、ボタンを押したのは1回だけで、タイムアウトのあとにアプリがリクエストを送り直していました。先に、サーバー側で2回目の支払いを処理しないようにしましょうか？
 
 </SkillIntro>
 
