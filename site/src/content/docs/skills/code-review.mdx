@@ -1,0 +1,44 @@
+---
+title: Code Review
+description: Judge whether a change is ready to merge, from evidence.
+skill: code-review
+area: review
+icon: scan-search
+sidebar:
+  order: 1
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro question="Can I merge this change?">
+
+<strong>Not ready to merge.</strong> Pressing Submit twice creates two orders.
+
+</SkillIntro>
+
+## When to use it
+
+- You want a second look before merging a pull request
+- You want the agent to check its own work before handing it over
+- You run reviews in CI and want findings backed by evidence
+
+## What changes
+
+<Compare
+  rows={[
+    [
+      "Stops at “this might break”",
+      "Each finding traces from an input to a result that hurts someone, or names the rule it breaks.",
+    ],
+    [
+      "Reports every suspicion as it comes",
+      "The agent tries to disprove its own suspicion before reporting it.",
+    ],
+    ["Mixes taste with serious problems", "The most harmful problems come first."],
+    [
+      "Approves its own change alone",
+      "When the agent changed sign-in or secrets itself, its own review alone never clears the change.",
+    ],
+  ]}
+/>

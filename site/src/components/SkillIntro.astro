@@ -1,0 +1,193 @@
+---
+// The top of a skill page, under its title: an example exchange, the install
+// command and the link to the skill's source. The slot is the agent's answer.
+import CheckIcon from "@lucide/astro/icons/check";
+import Copy from "@lucide/astro/icons/copy";
+import { Icon } from "@astrojs/starlight/components";
+import { toLang, ui } from "../i18n";
+import { installCommand, skillMdUrl } from "../skills";
+
+interface Props {
+  question: string;
+}
+
+const { locale, entry } = Astro.locals.starlightRoute;
+const t = ui[toLang(locale)];
+const skill = entry.data.skill!;
+// Split so that a narrow screen never breaks a line inside `--skill`.
+const [, program, args, option] = installCommand(skill).match(/^(\S+)(.*) (--skill)/)!;
+---
+
+<div class="not-content">
+  <div class="example">
+    <p class="question">{Astro.props.question}</p>
+    <div class="answer"><slot /></div>
+    <p class="note">{t.invented}</p>
+  </div>
+
+  <copy-command data-copied={t.copied} data-failed={t.copyFailed}>
+    <div class="command">
+      <code><span class="program">{program}</span>{args} <span class="option">{option}</span> {skill}</code>
+      <button type="button" aria-label={t.copy} hidden>
+        <Copy class="idle" aria-hidden="true" />
+        <CheckIcon class="done" aria-hidden="true" />
+      </button>
+    </div>
+    <p role="status"></p>
+  </copy-command>
+
+  <a class="source" href={skillMdUrl(skill)}><Icon name="github" />SKILL.md</a>
+</div>
+
+<script>
+  class CopyCommand extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector("button")!;
+      const code = this.querySelector("code")!;
+      const status = this.querySelector<HTMLElement>("[role=status]")!;
+      let reset = 0;
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(code.textContent!);
+          this.dataset.state = "copied";
+          status.textContent = this.dataset.copied!;
+          reset = window.setTimeout(() => {
+            delete this.dataset.state;
+            status.textContent = "";
+          }, 2000);
+        } catch {
+          getSelection()!.selectAllChildren(code);
+          this.dataset.state = "failed";
+          status.textContent = this.dataset.failed!;
+        }
+      });
+    }
+  }
+  customElements.define("copy-command", CopyCommand);
+</script>
+
+<style>
+  p {
+    margin: 0;
+  }
+  .example {
+    display: grid;
+    gap: 6px;
+    margin-block: 26px;
+    padding: 2px 0 2px 20px;
+    border-left: 2px solid var(--ac);
+    color: var(--ink);
+    font-size: 16px;
+  }
+  .answer :global(p) {
+    margin: 0;
+  }
+  .answer :global(strong) {
+    font-weight: 600;
+  }
+  .question,
+  .note {
+    color: var(--mu);
+  }
+  .note {
+    margin-top: 4px;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  copy-command {
+    display: block;
+  }
+  .command {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 7px 7px 16px;
+    border: 1px solid var(--ln);
+    border-radius: 12px;
+    background: var(--up);
+  }
+  code {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink);
+    font-family: var(--sl-font-mono), ui-monospace, Menlo, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .program {
+    color: var(--ac);
+  }
+  .option {
+    white-space: nowrap;
+  }
+  button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--mu);
+    cursor: pointer;
+  }
+  button[hidden] {
+    display: none;
+  }
+  button:hover {
+    background: var(--hv);
+    color: var(--ink);
+  }
+  button svg {
+    width: 18px;
+    height: 18px;
+  }
+  .done,
+  [data-state="copied"] .idle {
+    display: none;
+  }
+  [data-state="copied"] .done {
+    display: block;
+    color: var(--ac);
+  }
+  /* The success message is for screen readers. The icon shows it to the eye. */
+  [role="status"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  [data-state="failed"] [role="status"] {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-top: 8px;
+    clip-path: none;
+    color: var(--ink);
+    font-size: 14.5px;
+  }
+  .source {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    margin-top: 14px;
+    padding: 0 14px;
+    border: 1px solid var(--ln);
+    border-radius: 11px;
+    background: var(--up);
+    box-shadow: 0 1px 2px var(--sh);
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 560;
+    text-decoration: none;
+  }
+  .source:hover {
+    border-color: var(--mu);
+  }
+</style>

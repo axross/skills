@@ -1,0 +1,383 @@
+---
+import "@fontsource-variable/m-plus-1-code";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import { prefix, toLang, ui } from "../i18n";
+import { getSkillsByArea } from "../skills";
+import SkillIcon from "./SkillIcon.astro";
+import Terminal from "./Terminal.astro";
+
+const lang = toLang(Astro.locals.starlightRoute.locale);
+const areas = await getSkillsByArea(lang);
+const count = areas.reduce((sum, area) => sum + area.skills.length, 0);
+
+// The Japanese headline and lead are split into phrases. With `keep-all`, a line
+// wraps only between them.
+const copy = {
+  en: {
+    headline: [["Better judgment"], ["for coding agents"]],
+    lead: [
+      `${count} open source skills that show your agent how to weigh a decision, not just which steps to follow. Install only the ones you need.`,
+    ],
+    browse: "Browse the skills",
+    github: "View on GitHub",
+    reasons: [
+      ["Judgment, not recipes", "A skill explains what to weigh and why."],
+      [
+        "One skill, one kind of decision",
+        "Every skill works on its own. Start with one and add others when you need them.",
+      ],
+      [
+        "Ready for your agent",
+        "Works with Claude Code and Codex, and with other agents that read Agent Skills.",
+      ],
+    ],
+  },
+  ja: {
+    headline: [
+      ["コーディング", "エージェントに、"],
+      ["より", "確かな", "判断を"],
+    ],
+    lead: [
+      `${count}個の`,
+      "オープンソースの",
+      "スキルが、",
+      "手順だけでなく",
+      "「どう考えて",
+      "決めるか」を",
+      "エージェントに",
+      "伝えます。",
+      "必要なものだけを",
+      "入れて",
+      "使えます。",
+    ],
+    browse: "スキルを見る",
+    github: "GitHubで見る",
+    reasons: [
+      ["手順書ではなく、考え方", "何をどう比べて決めるのかを、理由と一緒に伝えます。"],
+      [
+        "1つのスキルに、1種類の判断",
+        "どのスキルも単独で使えます。まず1つ入れて、必要になったら足せます。",
+      ],
+      [
+        "いつものエージェントで",
+        "Claude CodeとCodexのほか、Agent Skillsを読めるエージェントで使えます。",
+      ],
+    ],
+  },
+}[lang];
+---
+
+<div class="not-content">
+  <div class="wrap opening">
+    <h1 id="_top">
+      {
+        copy.headline.map((line, i) => (
+          <Fragment>
+            {/* Search reads the lines as one text, so English needs a space. */}
+            {i > 0 && lang === "en" && " "}
+            <span>
+              {line.map((phrase, j) => (
+                <Fragment>
+                  {j > 0 && <wbr />}
+                  {phrase}
+                </Fragment>
+              ))}
+            </span>
+          </Fragment>
+        ))
+      }
+    </h1>
+    <p class="lead">
+      {
+        copy.lead.map((phrase, i) => (
+          <Fragment>
+            {i > 0 && <wbr />}
+            {phrase}
+          </Fragment>
+        ))
+      }
+    </p>
+    <div class="actions">
+      <a class="button primary" href={`${prefix(lang)}/#skills`}>
+        {copy.browse}<ArrowRight aria-hidden="true" />
+      </a>{" "}
+      <a class="button" href="https://github.com/axross/skills">{copy.github}</a>
+    </div>
+    <Terminal lang={lang} />
+  </div>
+
+  <div class="wrap">
+    <h2 id="skills">{ui[lang].allSkills(count)}</h2>
+    <div class="areas">
+      {
+        areas.map((area) => (
+          <section aria-labelledby={`area-${area.id}`}>
+            <h3 id={`area-${area.id}`}>
+              {area.label} <small>{area.skills.length}</small>
+            </h3>
+            <ul>
+              {area.skills.map((skill) => (
+                <li>
+                  <a href={skill.href}>
+                    <span class="tile">
+                      <SkillIcon name={skill.icon} />
+                    </span>
+                    <span>
+                      <b>{skill.title}</b>{" "}
+                      <span class="description">{skill.description}</span>
+                      {skill.onGitHub && <span class="sr-only">{ui[lang].onGitHub}</span>}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="reasons">
+    <div class="wrap">
+      {
+        copy.reasons.map(([title, text]) => (
+          <div>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .wrap {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--ink);
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .actions :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .opening {
+    padding-block: 60px 56px;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(36px, 4.6vw, 60px);
+    font-weight: 640;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  h1 span {
+    display: block;
+  }
+  h1:lang(ja) {
+    font-size: clamp(28px, 3.7vw, 48px);
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .lead {
+    max-width: 36em;
+    margin: 18px auto 0;
+    color: var(--mu);
+    font-size: 17.5px;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+  .lead:lang(ja) {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1px solid var(--ln);
+    border-radius: 11px;
+    background: var(--up);
+    box-shadow: 0 1px 2px var(--sh);
+    color: var(--ink);
+    font-size: 15.5px;
+    font-weight: 560;
+  }
+  .button:hover {
+    border-color: var(--mu);
+  }
+  .primary {
+    border-color: var(--ac);
+    background: var(--ac);
+    color: var(--bg);
+  }
+  .primary:hover {
+    border-color: var(--ac);
+    opacity: 0.88;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: 26px;
+    font-weight: 620;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+  }
+  .areas {
+    display: grid;
+    gap: 34px;
+  }
+  h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  small {
+    color: var(--mu);
+    font-size: 13.5px;
+    font-weight: 400;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    min-width: 0;
+  }
+  li a {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--ln);
+    border-radius: 15px;
+    background: var(--pn);
+  }
+  li a:hover {
+    border-color: var(--mu);
+    background: var(--up);
+  }
+  .tile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--ln);
+    border-radius: 10px;
+    background: var(--up);
+    box-shadow: 0 2px 4px var(--sh);
+    color: var(--ac);
+  }
+  .tile :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  b {
+    display: block;
+    color: var(--ink);
+    font-size: 15.5px;
+    font-weight: 580;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .description {
+    display: block;
+    color: var(--mu);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .description:lang(ja) {
+    line-break: strict;
+    word-break: auto-phrase;
+  }
+
+  .reasons {
+    margin-top: 72px;
+    border-top: 1px solid var(--ln);
+  }
+  .reasons .wrap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 44px;
+    padding-block: 52px;
+  }
+  .reasons h2 {
+    margin: 0;
+    font-size: 18.5px;
+    font-weight: 600;
+    letter-spacing: normal;
+    line-height: 1.4;
+  }
+  .reasons p {
+    margin-top: 6px;
+    color: var(--mu);
+    font-size: 15.5px;
+  }
+
+  @media (max-width: 62.5rem) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 60rem) {
+    .opening {
+      padding-block: 40px;
+    }
+    .reasons .wrap {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+  }
+  @media (max-width: 40rem) {
+    .wrap {
+      padding-inline: 16px;
+    }
+  }
+  @media (max-width: 37.5rem) {
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    li a {
+      padding: 13px;
+    }
+  }
+</style>

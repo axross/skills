@@ -1,0 +1,60 @@
+---
+import Menu from "@lucide/astro/icons/menu";
+import X from "@lucide/astro/icons/x";
+import { toLang, ui } from "../i18n";
+import { getSkills } from "../skills";
+
+const lang = toLang(Astro.locals.starlightRoute.locale);
+const count = (await getSkills(lang)).length;
+---
+
+{/* A row under the header instead of Starlight's round button. It opens the same pane. */}
+<button type="button" popovertarget="starlight__sidebar" class="pick print:hidden">
+  <Menu class="open" aria-hidden="true" />
+  <X class="close" aria-hidden="true" />
+  {ui[lang].allSkills(count)}
+</button>
+
+<style>
+  button {
+    position: fixed;
+    z-index: var(--sl-z-index-toc);
+    inset: var(--sl-nav-height) 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: var(--sl-mobile-toc-height);
+    padding: 0 18px;
+    border: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 550;
+    cursor: pointer;
+  }
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+  button:has(~ :popover-open) .open,
+  button:not(:has(~ :popover-open)) .close {
+    display: none;
+  }
+  @media (min-width: 50rem) {
+    button {
+      display: none;
+    }
+  }
+</style>
+
+<style is:global>
+  body:has(#starlight__sidebar:popover-open) {
+    overflow: hidden;
+  }
+  @media (min-width: 50rem) {
+    body:has(#starlight__sidebar:popover-open) {
+      overflow: auto;
+    }
+  }
+</style>

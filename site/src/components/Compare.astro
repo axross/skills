@@ -1,0 +1,129 @@
+---
+// "What changes": work without the skill beside work with it.
+import { toLang, ui } from "../i18n";
+
+interface Props {
+  /** Each row is `[without the skill, with the skill]`. */
+  rows: [string, string][];
+}
+
+const t = ui[toLang(Astro.locals.starlightRoute.locale)];
+---
+
+{/* The roles keep the table's meaning when narrow screens stack it. */}
+<div class="not-content">
+  <table role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col">{t.withoutSkill}</th>{" "}
+        <th role="columnheader" scope="col">{t.withSkill}</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {
+        Astro.props.rows.map(([without, withSkill]) => (
+          <tr role="row">
+            <td role="cell" data-label={t.withoutSkill}>
+              {without}
+            </td>{" "}
+            <td role="cell" data-label={t.withSkill}>
+              {withSkill}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>{t.commonExamples}</p>
+</div>
+
+<style>
+  table {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--ln);
+    border-radius: 14px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--up);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+    text-align: left;
+  }
+  th,
+  td {
+    padding: 13px 16px;
+    vertical-align: top;
+  }
+  th:first-child {
+    width: 44.4%;
+  }
+  th {
+    padding-block: 9px;
+    background: var(--bg);
+    color: var(--mu);
+    font-size: 14px;
+    font-weight: 560;
+    text-align: left;
+  }
+  th + th {
+    color: var(--ac);
+  }
+  th,
+  tbody tr:not(:last-child) td {
+    border-bottom: 1px solid var(--ln);
+  }
+  th + th,
+  td + td {
+    border-left: 1px solid var(--ln);
+  }
+  td:first-child {
+    color: var(--mu);
+  }
+  p {
+    margin: 10px 0 0;
+    color: var(--mu);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  @media (max-width: 30rem) {
+    table,
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    tbody tr:not(:last-child) {
+      border-bottom: 1px solid var(--ln);
+    }
+    tbody tr:not(:last-child) td {
+      border-bottom: 0;
+    }
+    td + td {
+      padding-top: 0;
+      border-left: 0;
+    }
+    td:first-child {
+      padding-bottom: 4px;
+    }
+    /* The empty alternative text keeps the repeated label from being read twice. */
+    td::before {
+      display: block;
+      content: attr(data-label);
+      content: attr(data-label) / "";
+      font-size: 13px;
+      font-weight: 560;
+    }
+    td + td::before {
+      color: var(--ac);
+    }
+  }
+</style>
