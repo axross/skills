@@ -59,7 +59,7 @@ A card's `icon`, on a page or in `pending-skills.ts`, MUST NOT be one that marks
 a kind of step in an [example conversation](#write-the-example-conversation):
 `chevron-right`, `eye`, `terminal`, `search`, `pencil`, `message-circle`,
 `question-mark`, `bot`, `reply` or `triangle-exclamation-point`, which is also
-named `triangle-alert`.
+named `triangle-alert` and `alert-triangle`.
 
 Write the body like the
 [Code Review page](../../site/src/content/docs/skills/code-review.mdx):
@@ -209,8 +209,8 @@ has a step of an unknown kind, a missing or unknown field, a value of the wrong
 type, a `chosen` that is not one of its `choices`, or a list that does not end in
 an answer. It also fails when a `skill` step, a subagent's included, names an ID
 that is not exactly the name of a folder under `skills/` with a `SKILL.md`, letter
-case included, or that the site's list of skills does not hold: the skill pages
-and `pending-skills.ts`. The message names the page and the step.
+case included, or that the site's list of skills, made from the skill pages and
+`pending-skills.ts`, does not hold. The message names the page and the step.
 [`terminal.ts`](../../site/src/terminal.ts) holds these checks, because the build
 does not check types.
 
