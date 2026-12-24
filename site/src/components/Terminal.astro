@@ -325,6 +325,7 @@ const call = (step: ToolStep) => {
     --solid: light-dark(#fff, #141615);
     /* What lies over whatever is behind the window: solid, or glass below. */
     --tint: var(--solid);
+    --leading: 1.65;
     overflow: hidden;
     border: 1px solid light-dark(#ffffffd9, #ffffff30);
     border-radius: 16px;
@@ -337,7 +338,7 @@ const call = (step: ToolStep) => {
       0 10px 24px -12px light-dark(transparent, #000000a0);
     color: var(--t);
     font:
-      15px/1.65 "Geist Mono Variable",
+      15px/var(--leading) "Geist Mono Variable",
       "M PLUS 1 Code Variable",
       "BIZ UDGothic",
       Osaka-Mono,
@@ -494,7 +495,7 @@ const call = (step: ToolStep) => {
        icon's middle below the top of its step's first line. */
     --icons: 20px;
     --beside: 9px;
-    --middle: 0.825em;
+    --middle: calc(var(--leading) * 0.5em);
     padding: 16px 22px 18px;
   }
   .step {
@@ -723,7 +724,7 @@ const call = (step: ToolStep) => {
     box-shadow:
       0 0 0 1px light-dark(#0000001f, #ffffff24),
       0 14px 28px -22px light-dark(#1f2c4a59, transparent);
-    line-height: 1.6;
+    --leading: 1.6;
   }
   .in-page .body {
     padding-bottom: 20px;
