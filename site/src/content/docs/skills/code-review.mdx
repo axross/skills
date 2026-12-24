@@ -11,11 +11,41 @@ sidebar:
 import Compare from "../../../components/Compare.astro";
 import SkillIntro from "../../../components/SkillIntro.astro";
 
-<SkillIntro question="Can I merge this change?">
-
-<strong>Not ready to merge.</strong> Pressing Submit twice creates two orders.
-
-</SkillIntro>
+<SkillIntro
+  request="Can I merge this change?"
+  without={[
+    { run: "git diff main...HEAD" },
+    { read: "src/checkout/submit.ts" },
+    {
+      answer: "Yes, it looks good to merge.",
+      text: "A few suggestions:",
+      list: [
+        "Rename d to something clearer",
+        "Add a comment to submit()",
+        "Consider more error handling",
+      ],
+    },
+  ]}
+  with={[
+    { read: "code-review/SKILL.md" },
+    { run: "git diff main...HEAD" },
+    { read: "src/checkout/submit.ts" },
+    { say: "Pressing Submit twice might create two orders. I'll check whether the server prevents it." },
+    { search: "createOrder" },
+    { read: "src/api/orders.ts" },
+    {
+      answer: "No, not yet.",
+      text: "The server accepts the second order.",
+      warn: true,
+      finding: {
+        severity: "Major",
+        place: "src/checkout/submit.ts:42",
+        problem: "On a slow connection, pressing Submit twice creates two orders.",
+        fix: "Give each checkout an ID, and have the server create only one order per ID.",
+      },
+    },
+  ]}
+/>
 
 ## When to use it
 

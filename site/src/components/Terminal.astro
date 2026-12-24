@@ -1,206 +1,819 @@
 ---
-// One dark terminal split in two, styled like a simplified Codex session. The
-// conversation is invented, and the note under it says so.
-import { ui, type Lang } from "../i18n";
+// An invented conversation without a skill and with it, in terminal windows.
+// Where there is room they are two windows side by side. Where there is less, a
+// pair of radio buttons in the title bar switches between them. A browser that
+// cannot do that, and a printed page, get one window under the other.
+import "@fontsource-variable/m-plus-1-code";
+import { toLang, ui } from "../i18n";
+import {
+  checkConversation,
+  type AnswerStep,
+  type Step,
+  type ToolStep,
+} from "../terminal";
+import PathText from "./PathText.astro";
 
 interface Props {
-  lang: Lang;
+  request: string;
+  /** The steps without the skill. The last one is the answer. */
+  without: Step[];
+  /** The steps with it. */
+  with: Step[];
+  /** The name of the side with the skill, instead of "With the skill". */
+  withName?: string;
+  /** Draws the soft light inside the window, where nothing is behind it. */
+  ownLight?: boolean;
 }
 
-const { lang } = Astro.props;
+const { request, without, withName, ownLight } = Astro.props;
+const withSteps = Astro.props.with;
+checkConversation(Astro.url.pathname, request, { without, with: withSteps });
 
-const copy = {
-  en: {
-    with: "With Code Review",
-    question: "Can I merge this change?",
-    plainAnswer:
-      "Looks good overall. Clearer variable names would make it easier to read. You may also want to consider error handling.",
-    verdict: "Not ready to merge.",
-    reason: " One problem needs a fix.",
-    finding: [
-      ["What happens", "Pressing Submit twice creates two orders"],
-      ["Who is hurt", "Anyone ordering on a slow connection"],
-      ["Fix", "Send a key with each order and accept the same key only once"],
-    ],
-  },
-  ja: {
-    with: "Code Review あり",
-    question: "この変更、マージしていい？",
-    plainAnswer:
-      "全体的によさそうです。変数名をもう少しわかりやすくすると、さらに読みやすくなります。エラー処理も検討してみてください。",
-    verdict: "まだマージできません。",
-    reason: "直すべき点が1つあります。",
-    finding: [
-      ["起きること", "送信ボタンを2回押すと、注文が2件できる"],
-      ["困る人", "通信が遅い場所で注文する人"],
-      ["直し方", "注文ごとの番号を送り、同じ番号は1回だけ受け付ける"],
-    ],
-  },
-}[lang];
+const lang = toLang(Astro.locals.starlightRoute.locale);
+const t = ui[lang];
+const sides = [
+  { side: "without", name: t.withoutSkill, steps: without },
+  { side: "with", name: withName ?? t.withSkill, steps: withSteps },
+];
+const group = `conversation-${crypto.randomUUID()}`;
+
+// Commands and their verbs stay English in every language.
+const verbs = {
+  read: "Read",
+  run: "Ran",
+  search: "Searched",
+  write: "Wrote",
+};
+const call = (step: ToolStep) => {
+  const [[kind, target]] = Object.entries(step);
+  return { verb: verbs[kind as keyof typeof verbs], target };
+};
 ---
 
-<div class="terminal">
-  <section>
-    <h2><span>{ui[lang].withoutSkill}</span></h2>
-    <p class="line asked"><i aria-hidden="true">›</i><span>{copy.question}</span></p>
-    <p class="line done"><i aria-hidden="true">•</i><span><b>Ran</b> git diff main...HEAD</span></p>
-    <p class="line next"><i aria-hidden="true">•</i><span>{copy.plainAnswer}</span></p>
-  </section>
-  <section class="with">
-    <h2><span>{copy.with}</span></h2>
-    <p class="line asked"><i aria-hidden="true">›</i><span>{copy.question}</span></p>
-    <p class="line done">
-      <i aria-hidden="true">•</i><span><b>Read</b> SKILL.md (code-review skill)</span>
-    </p>
-    <p class="line done"><i aria-hidden="true">•</i><span><b>Ran</b> git diff main...HEAD</span></p>
-    <p class="line done">
-      <i aria-hidden="true">•</i><span><b>Read</b> src/checkout/submit.ts</span>
-    </p>
-    <p class="line next">
-      <i aria-hidden="true">•</i><span><b>{copy.verdict}</b>{copy.reason}</span>
-    </p>
-    <div class="finding">
-      <p class="dim">src/checkout/submit.ts:42</p>
-      <dl>
-        {
-          copy.finding.map(([term, text]) => (
-            <Fragment>
-              <dt>{term}</dt>{" "}
-              <dd>{text}</dd>{" "}
-            </Fragment>
-          ))
-        }
-      </dl>
-    </div>
-  </section>
+<div class:list={["terminal", { "own-light": ownLight }]}>
+  <figure class="windows" aria-label={t.terminal.example}>
+    <fieldset class="tabs">
+      <legend class="sr-only">{t.terminal.tabs}</legend>
+      {
+        sides.map(({ side, name }) => (
+          <label>
+            <input
+              type="radio"
+              name={group}
+              value={side}
+              checked={side === "with"}
+              autocomplete="off"
+            />
+            <span data-label={name}>{name}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    {
+      sides.map(({ side, name, steps }) => {
+        const answer = steps.at(-1) as AnswerStep;
+        return (
+          <div
+            class="window"
+            data-side={side}
+            data-pagefind-ignore={side === "without" ? "all" : undefined}
+          >
+            <div class="bar">
+              <span class="dots" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span class="name">{name}</span>
+              <span class="title">~/shop</span>
+            </div>
+            <div class="body">
+              <div class="steps" role="list" aria-label={name}>
+                <div class="work" role="presentation">
+                  <div class="step request" role="listitem">
+                    <i aria-hidden="true">›</i>
+                    <div>
+                      <span class="sr-only">{t.terminal.request}</span>
+                      <PathText text={request} />
+                    </div>
+                  </div>
+                  {steps.slice(0, -1).map((step) =>
+                    "say" in step ? (
+                      <div class="step say" role="listitem">
+                        <i aria-hidden="true">•</i>
+                        <div>
+                          <span class="sr-only">{t.terminal.message}</span>
+                          <PathText text={step.say} />
+                        </div>
+                      </div>
+                    ) : "question" in step ? (
+                      <div class="step question" role="listitem">
+                        <i aria-hidden="true">?</i>
+                        <div>
+                          <p>
+                            <span class="sr-only">{t.terminal.question}</span>
+                            <PathText text={step.question} />
+                          </p>
+                          <ul>
+                            {step.choices.map((choice) => (
+                              <li class:list={{ chosen: choice === step.chosen }}>
+                                <i aria-hidden="true" />
+                                <span>
+                                  <PathText text={choice} />{" "}
+                                  {choice === step.chosen && (
+                                    <em>
+                                      <span aria-hidden="true">← </span>
+                                      {t.terminal.chosen}
+                                    </em>
+                                  )}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    ) : "agent" in step ? (
+                      <div class="step agent" role="listitem">
+                        <i aria-hidden="true">•</i>
+                        <div>
+                          {t.terminal.agent}
+                          <strong>{step.agent}</strong>
+                          <div class="sub">
+                            <p class="row">
+                              <em>{t.terminal.task}</em>{" "}
+                              <span>
+                                <PathText text={step.task} />
+                              </span>
+                            </p>
+                            <ul>
+                              {step.steps.map(call).map(({ verb, target }) => (
+                                <li class="step tool">
+                                  <i aria-hidden="true">•</i>
+                                  <div>
+                                    <b>{verb}</b> <PathText text={target} />
+                                  </div>
+                                </li>
+                              ))}
+                            </ul>
+                            <p class="row">
+                              <em>{t.terminal.result}</em>{" "}
+                              <span>
+                                <PathText text={step.result} />
+                              </span>
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div class="step tool" role="listitem">
+                        <i aria-hidden="true">•</i>
+                        <div>
+                          <b>{call(step as ToolStep).verb}</b>{" "}
+                          <PathText text={call(step as ToolStep).target} />
+                        </div>
+                      </div>
+                    ),
+                  )}
+                </div>
+                <div
+                  class:list={["step", "answer", { warn: answer.warn }]}
+                  role="listitem"
+                >
+                  <i aria-hidden="true">•</i>
+                  <div>
+                    <span class="sr-only">{t.terminal.answer}</span>
+                    <strong>{answer.answer}</strong>
+                    {lang === "en" && " "}
+                    <PathText text={answer.text} />
+                    {answer.list && (
+                      <ul>
+                        {answer.list.map((item) => (
+                          <li>
+                            <PathText text={item} />
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {answer.finding && (
+                      <div class="finding">
+                        <p class="place">
+                          <b>{answer.finding.severity}</b>{" "}
+                          <PathText text={answer.finding.place} />
+                        </p>
+                        <p>
+                          <PathText text={answer.finding.problem} />
+                        </p>
+                        <p class="row">
+                          <em>{t.terminal.fix}</em>{" "}
+                          <span>
+                            <PathText text={answer.finding.fix} />
+                          </span>
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+              <p class="prompt" aria-hidden="true">
+                <i>›</i>
+                {side === "with" && <span class="cursor" />}
+              </p>
+            </div>
+          </div>
+        );
+      })
+    }
+  </figure>
+  <p class="invented">{t.invented}</p>
 </div>
-<p class="invented">{ui[lang].invented}</p>
 
 <style>
   .terminal {
-    --dim: #a3a3a0;
-    --green: #4ade9b;
-    --rule: #5a5a57;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 1040px;
-    margin: 44px auto 0;
-    padding: 12px 6px 10px;
-    border: 1px solid light-dark(#161616, #4a4a47);
-    border-radius: 10px;
-    background: light-dark(#161616, #000);
-    box-shadow: 0 30px 60px -30px var(--sh);
-    color: #e9e9e7;
+    container-type: inline-size;
+    max-width: 72rem;
+    margin: 48px auto 0;
+    text-align: left;
+    /* As Starlight does for code: no added space between Japanese and Latin. */
+    text-autospace: no-autospace;
+  }
+  figure,
+  fieldset,
+  p,
+  ul {
+    margin: 0;
+    padding: 0;
+  }
+  ul {
+    list-style: none;
+  }
+  i,
+  em {
+    font-style: normal;
+  }
+
+  /* Window */
+  .window {
+    --t: light-dark(#262725, #ececea);
+    --s: light-dark(#0c0d0c, #fff);
+    --d: light-dark(#50534f, #c6c6c2);
+    --r: light-dark(#0000001c, #ffffff24);
+    --g: light-dark(#066039, #5fe3a7);
+    --q: light-dark(#0000000a, #ffffff0d);
+    --w: light-dark(#844400, #ffc48a);
+    --line: light-dark(#0000003d, #ffffff40);
+    --solid: light-dark(#fff, #141615);
+    /* What lies over whatever is behind the window: solid, or glass below. */
+    --tint: var(--solid);
+    overflow: hidden;
+    border: 1px solid light-dark(#ffffffd9, #ffffff30);
+    border-radius: 16px;
+    background: var(--tint);
+    box-shadow:
+      0 0 0 1px light-dark(#0000001f, #000000b0),
+      inset 0 1px 0 light-dark(#fff, #ffffff1f),
+      0 18px 36px -22px light-dark(#0b1f1659, transparent),
+      0 40px 80px -28px light-dark(transparent, #000000d0),
+      0 10px 24px -12px light-dark(transparent, #000000a0);
+    color: var(--t);
     font:
-      13.5px/1.55 "M PLUS 1 Code Variable",
+      15px/1.65 "Geist Mono Variable",
+      "M PLUS 1 Code Variable",
       "BIZ UDGothic",
       Osaka-Mono,
       "MS Gothic",
       ui-monospace,
       monospace;
-    text-align: left;
     overflow-wrap: anywhere;
-    /* As Starlight does for code: no added space between Japanese and Latin. */
-    text-autospace: no-autospace;
   }
-  section,
-  section :global(*) {
-    text-autospace: no-autospace;
+  .window + .window {
+    margin-top: 14px;
   }
-  section {
-    padding-inline: 14px;
+  /* Glass only where the browser can blur. The two forms are apart because the
+     CSS minifier drops the prefixed one when one rule has both. */
+  @supports (-webkit-backdrop-filter: blur(1px)) {
+    .window {
+      --tint: light-dark(#ffffff94, #1416158a);
+      -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    }
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    .window {
+      --tint: light-dark(#ffffff94, #1416158a);
+      backdrop-filter: blur(24px) saturate(1.4);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .window {
+      --tint: var(--solid);
+      backdrop-filter: none;
+    }
+  }
+
+  /* Title bar */
+  .bar {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    column-gap: 14px;
+    height: 44px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--r);
+    background: light-dark(#ffffff40, #ffffff0d);
+    color: var(--d);
+    font-size: 13px;
+  }
+  .dots {
+    display: flex;
+    gap: 8px;
+  }
+  .dots i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: light-dark(#00000030, #ffffff40);
+  }
+  .name {
+    position: relative;
+    display: grid;
+    align-self: stretch;
+    align-items: center;
+    padding: 0 12px;
+    color: var(--t);
+    font: 600 14px/1.6 var(--sl-font);
+  }
+  [data-side="with"] .name {
+    color: var(--ac);
+  }
+  .name::after,
+  input:checked + span::after {
+    content: "";
+    position: absolute;
+    inset: auto 12px 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: currentColor;
+  }
+  .title {
+    justify-self: end;
+  }
+
+  /* Tabs. They are shown only where the layout rules below can work. */
+  .tabs {
+    display: none;
+    min-width: 0;
+    height: 44px;
+    padding-left: 72px;
+    border: 0;
+    font: 14px/1.4 var(--sl-font);
+  }
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  input + span {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    height: 100%;
+    padding: 3px 16px 0;
+    color: light-dark(var(--mu), #c6c6c2);
+    white-space: nowrap;
+  }
+  /* A tab is as wide as its bold name, so choosing one moves neither. */
+  input + span::before {
+    content: attr(data-label);
+    content: attr(data-label) / "";
+    height: 0;
+    visibility: hidden;
+    font-weight: 600;
+  }
+  input:checked + span {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  input[value="with"]:checked + span {
+    color: var(--ac);
+  }
+  @media (hover: hover) {
+    label:hover input:not(:checked) + span {
+      color: var(--ink);
+    }
+  }
+  input:focus-visible + span {
+    outline: 2px solid var(--ac);
+    outline-offset: -4px;
+  }
+  label:last-child span {
+    border-top-right-radius: 14px;
+  }
+
+  /* Conversation */
+  .body {
+    padding: 16px 22px 18px;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 2ch minmax(0, 1fr);
+    text-wrap: pretty;
+  }
+  .step > i {
+    color: var(--d);
+  }
+  .step > div {
     min-width: 0;
   }
-  section + section {
-    border-left: 1px solid var(--rule);
+  .body:lang(ja) {
+    line-break: strict;
+    word-break: auto-phrase;
   }
-  h2 {
-    display: flex;
-    align-items: center;
-    gap: 1ch;
-    margin: 0 0 10px;
-    color: var(--dim);
-    font: inherit;
+  .request {
+    margin: 0 -10px 14px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--q);
   }
-  h2::before,
-  h2::after {
-    content: "";
-    width: 2ch;
-    height: 1px;
-    background: var(--rule);
+  .tool {
+    color: var(--d);
   }
-  h2::after {
-    flex: 1;
+  .tool > i {
+    color: var(--g);
   }
-  .with h2 {
-    color: var(--green);
+  .tool b {
+    color: var(--t);
+    font-weight: 500;
   }
-  p,
-  dl,
-  dd {
-    margin: 0;
+  .say,
+  .question,
+  .agent {
+    margin-block: 10px;
   }
-  .line {
+  .agent + .agent {
+    margin-top: 12px;
+  }
+  .work > :last-child {
+    margin-bottom: 0;
+  }
+  .say > i {
+    color: var(--t);
+  }
+  li {
     display: grid;
     grid-template-columns: 2ch minmax(0, 1fr);
   }
-  i {
-    font-style: normal;
+  .question > i {
+    color: var(--w);
   }
-  .asked {
-    margin: 0 -6px;
-    padding: 7px 6px;
-    background: #343432;
+  .question li {
+    color: var(--d);
   }
-  .asked i,
-  .dim,
-  dt {
-    color: var(--dim);
+  .question li > i {
+    width: 9px;
+    height: 9px;
+    margin-top: 0.46em;
+    border: 1.5px solid var(--d);
+    border-radius: 50%;
   }
-  .asked + .line,
-  .next {
-    margin-top: 1.05em;
+  .question li.chosen {
+    color: var(--t);
   }
-  .done i {
-    color: var(--green);
+  .question li.chosen > i {
+    border-color: var(--g);
+    background: var(--g);
   }
-  b {
-    color: #fff;
+  .question em {
+    display: inline-block;
+    color: var(--d);
+  }
+  .agent > i {
+    color: var(--g);
+  }
+  .agent strong {
     font-weight: 600;
   }
-  .finding {
-    margin-top: 1.05em;
-    padding-left: 2ch;
-  }
-  dl {
+  /* The labels of the task and the result share one column. */
+  .sub {
     display: grid;
-    grid-template-columns: 14ch minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 3px 1ch;
+    margin-top: 4px;
+    padding-left: 14px;
+    border-left: 1px solid var(--line);
   }
-  dl:lang(ja) {
-    grid-template-columns: 11ch minmax(0, 1fr);
+  .sub .row {
+    display: contents;
   }
-  span:lang(ja),
-  dd:lang(ja) {
-    line-break: strict;
-    word-break: normal;
+  .sub ul {
+    grid-column: 1 / -1;
   }
+  .row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1ch;
+  }
+  .row em {
+    color: var(--d);
+  }
+  .answer {
+    margin-top: 14px;
+  }
+  .answer > i {
+    color: var(--t);
+  }
+  .answer strong {
+    font-weight: 560;
+  }
+  .answer.warn > i,
+  .answer.warn strong {
+    color: var(--w);
+  }
+  .answer.warn strong {
+    font-weight: 650;
+  }
+  .answer ul {
+    margin-top: 2px;
+  }
+  .answer li::before {
+    content: "-";
+    content: "-" / "";
+    color: var(--d);
+  }
+  .finding {
+    display: grid;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .terminal:not(.own-light) .answer {
+    margin-top: 16px;
+  }
+  .place {
+    color: var(--d);
+  }
+  .place b {
+    color: var(--w);
+    font-weight: 600;
+  }
+  .prompt {
+    display: none;
+    grid-template-columns: 2ch 1fr;
+    margin-top: 18px;
+  }
+  .prompt i {
+    color: var(--d);
+  }
+  .cursor {
+    width: 1ch;
+    height: 1.2em;
+    margin-top: 0.22em;
+    background: var(--d);
+    opacity: 0.7;
+  }
+
   .invented {
-    margin: 16px 0 0;
+    margin-top: 22px;
     color: var(--mu);
     font-size: 13.5px;
     line-height: 1.6;
     text-align: center;
   }
-  @media (max-width: 43.75rem) {
-    .terminal {
-      grid-template-columns: minmax(0, 1fr);
-      font-size: 13px;
+
+  /* On a skill page nothing is behind the window, so it carries its own light. */
+  .own-light {
+    max-width: min(740px, 47rem);
+    margin: 26px 0;
+  }
+  .own-light .window {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--tint), var(--tint)),
+      radial-gradient(
+        52% 60% at 0% 78%,
+        light-dark(#a9c3e8, #27477a),
+        transparent 74%
+      ),
+      radial-gradient(
+        50% 58% at 100% 22%,
+        light-dark(#d3c1ec, #4a3a72),
+        transparent 74%
+      ),
+      radial-gradient(
+        56% 44% at 72% 104%,
+        light-dark(#f3cfb9, #5a3b45),
+        transparent 76%
+      ),
+      light-dark(#f3f4f8, #12141a);
+    background-origin: border-box;
+    box-shadow:
+      0 0 0 1px light-dark(#0000001f, #ffffff24),
+      0 14px 28px -22px light-dark(#1f2c4a59, transparent);
+    line-height: 1.6;
+  }
+  .own-light .body {
+    padding-bottom: 20px;
+  }
+  .own-light .finding {
+    margin-top: 10px;
+  }
+  .own-light .answer:not(.warn) strong {
+    color: var(--s);
+    font-weight: 650;
+  }
+  .own-light .invented {
+    margin-top: 10px;
+    text-align: left;
+  }
+
+  @media (43.75rem <= width <= 60rem) {
+    .terminal:not(.own-light) .body {
+      padding-inline: 18px;
     }
-    section + section {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--rule);
-      border-left: 0;
+  }
+  @media (width <= 60rem) {
+    .terminal:not(.own-light) {
+      margin-top: 36px;
+    }
+  }
+  @media (width < 43.75rem) {
+    .window {
+      font-size: 14px;
+    }
+    .bar {
+      height: 48px;
+      padding-inline: 12px;
+    }
+    .title {
+      display: none;
+    }
+    .body {
+      padding: 14px 16px;
+    }
+    .own-light .body {
+      padding: 13px 14px 15px;
+    }
+  }
+  @media (width < 22.5rem) {
+    .sub,
+    .sub .row,
+    .row em {
+      display: block;
+    }
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* One window or two, by the terminal's own width. Without all three features
+     both windows stay visible, one below the other, with no tabs. */
+  @supports selector(:has(a)) and (grid-template-rows: subgrid) and
+    (container-type: inline-size) {
+    @media screen {
+      /* One window: both share one cell, so the height is the longer one's. */
+      @container (width < 48rem) {
+        .windows {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .window {
+          grid-area: 1 / 1;
+          min-width: 0;
+        }
+        .window + .window {
+          margin-top: 0;
+        }
+        .window[data-side="without"],
+        .windows:has(input[value="without"]:checked) [data-side="with"] {
+          visibility: hidden;
+        }
+        .windows:has(input[value="without"]:checked) [data-side="without"] {
+          visibility: visible;
+        }
+        .name {
+          visibility: hidden;
+        }
+        .windows .body {
+          padding-top: 12px;
+        }
+        /* The tabs lie over the title bar. */
+        .tabs {
+          display: flex;
+          grid-area: 1 / 1;
+          align-self: start;
+          z-index: 1;
+        }
+      }
+      @media (width < 43.75rem) {
+        @container (width < 48rem) {
+          .tabs {
+            height: 48px;
+            padding-left: 70px;
+          }
+          label {
+            flex: 1;
+          }
+          input + span {
+            padding-inline: 12px;
+          }
+        }
+      }
+      @media (width <= 22.5rem) {
+        @container (width < 48rem) {
+          .dots {
+            gap: 4px;
+          }
+          .dots i {
+            width: 8px;
+            height: 8px;
+          }
+          .terminal:not(.own-light) .bar {
+            padding-inline: 9px;
+          }
+          .tabs {
+            padding-left: 52px;
+            font-size: 13px;
+          }
+          input + span {
+            padding-inline: 7px;
+          }
+          input:checked + span::after {
+            inset-inline: 7px;
+          }
+        }
+      }
+      @media (width < 22.5rem) {
+        @container (width < 48rem) {
+          .tabs {
+            font-size: 12px;
+          }
+        }
+      }
+
+      /* Two windows that share rows, so the answers start on the same line. */
+      @container (width >= 48rem) {
+        .windows {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-rows: auto auto 1fr auto;
+          column-gap: 14px;
+        }
+        .window,
+        .body,
+        .steps {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: subgrid;
+        }
+        .window {
+          grid-row: 1 / -1;
+        }
+        .window + .window {
+          margin-top: 0;
+        }
+        .body {
+          grid-row: 2 / -1;
+        }
+        .steps {
+          grid-row: span 2;
+        }
+        .answer {
+          align-self: start;
+        }
+        .prompt {
+          display: grid;
+        }
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .window {
+      --tint: Canvas;
+      border-color: CanvasText;
+    }
+    input[value]:checked + span {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+
+  @media print {
+    .terminal {
+      color-scheme: light;
+    }
+    .window {
+      --tint: var(--solid);
+      break-inside: avoid;
+      border-color: var(--line);
+      box-shadow: none;
+      backdrop-filter: none;
     }
   }
 </style>

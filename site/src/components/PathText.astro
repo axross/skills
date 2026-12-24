@@ -1,0 +1,22 @@
+---
+// Text in which a path breaks only after a slash, and only when it does not fit.
+// A short path moves to the next line whole. A long one starts where it is.
+
+interface Props {
+  text: string;
+}
+
+// A path is a run of ASCII characters that has a slash.
+const parts = Astro.props.text.split(/([!-~]*\/[!-~]*)/);
+const LONG = 26;
+---
+
+{/* Whitespace between the tags would show up inside the path. */}
+{parts.map((part, i) => i % 2 ? <span class:list={{ whole: part.length <= LONG }}>{part.split(/(?<=[^/]\/)(?=.)/).map((segment, j) => <Fragment>{j > 0 && <wbr />}<span class="whole">{segment}</span></Fragment>)}</span> : part)}
+
+<style>
+  .whole {
+    display: inline-block;
+    max-width: 100%;
+  }
+</style>
