@@ -125,16 +125,12 @@ body {
 /* Headings and lists written in Markdown on a skill page. The site's own
    components sit in `.not-content`, so these rules skip them. */
 .sl-markdown-content h2:not(:where(.not-content *)) {
-  margin-top: 0;
+  margin-block: 42px 12px;
   color: var(--ink);
   font-size: 23px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.35;
-}
-.sl-markdown-content .sl-heading-wrapper.level-h2 {
-  margin-top: 42px;
-  margin-bottom: 12px;
 }
 .sl-markdown-content :is(ul, ol):not(:where(.not-content *)) {
   margin-block: 12px 0;

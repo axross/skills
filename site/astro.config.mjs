@@ -26,6 +26,7 @@ export default defineConfig({
         ja: { label: "日本語", lang: "ja" },
       },
       pagination: false,
+      markdown: { headingLinks: false },
       customCss: [
         "@fontsource-variable/geist",
         "@fontsource-variable/geist-mono",
