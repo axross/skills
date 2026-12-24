@@ -2,6 +2,7 @@
 import Languages from "@lucide/astro/icons/languages";
 import Moon from "@lucide/astro/icons/moon";
 import Sun from "@lucide/astro/icons/sun";
+import { getCollection } from "astro:content";
 import { Icon } from "@astrojs/starlight/components";
 import Search from "virtual:starlight/components/Search";
 import { prefix, toLang, ui } from "../i18n";
@@ -10,11 +11,14 @@ const { locale, id } = Astro.locals.starlightRoute;
 const lang = toLang(locale);
 const other = lang === "ja" ? "en" : "ja";
 
-// The same page in the other language. A missing page has no counterpart, so
-// the switch leads to the other home page.
+// The same page in the other language, or the other home page when there is
+// none. Starlight fills in a missing Japanese page, but not an English one.
 const path = Astro.url.pathname.replace(/^\/ja(?=\/|$)/, "");
-const notFound = id === "404" || id === "ja/404";
-const otherHref = `${prefix(other)}${notFound ? "/" : path || "/"}`;
+const pages = await getCollection("docs");
+const noCounterpart =
+  /^(ja\/)?404$/.test(id) ||
+  (id.startsWith("ja/") && !pages.some((page) => `ja/${page.id}` === id));
+const otherHref = `${prefix(other)}${noCounterpart ? "/" : path || "/"}`;
 ---
 
 <div class="bar">
@@ -69,6 +73,10 @@ const otherHref = `${prefix(other)}${notFound ? "/" : path || "/"}`;
     margin-inline: auto;
     padding-inline: 24px;
     white-space: nowrap;
+  }
+  /* Search results are inside the bar, and they have to wrap. */
+  .bar :global(dialog) {
+    white-space: normal;
   }
   .space {
     flex: 1;

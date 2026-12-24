@@ -29,7 +29,8 @@ Run these in `site/` with the Node major that the root
 
 The `overrides` in `site/package.json` hold `css-select`, `css-what` and
 `domutils`, which `astro` depends on through `svgo`, at versions without known
-problems. Remove an override once `npm audit` reports nothing without it.
+problems. `css-select` and `css-what` are one major version above what `svgo`
+declares, so check the build after updating Astro. Remove an override once `npm audit` reports nothing without it.
 
 No page loads anything from another site, sets a cookie or measures visits.
 Keep it that way.
@@ -80,11 +81,17 @@ Japanese page with the English one.
 
 ## Cloudflare
 
-Cloudflare Workers Builds serves the built files. The production address stays
-off, and each pull request that changes `site/` gets a preview address. The
-address is on `workers.dev`, where Cloudflare
+Cloudflare Workers Builds builds each push that changes `site/`, and Cloudflare
+Workers serves the result. A push to a branch other than the production branch
+updates that branch's preview address, which Cloudflare also posts on the pull
+request. The address is on `workers.dev`, where Cloudflare
 [sends a `noindex` header](https://developers.cloudflare.com/workers/previews/),
 so search engines leave previews out.
+
+The production `workers.dev` address stays off and there is no domain. Preview
+addresses stay on, and turning the production address off
+[does not turn off](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
+the address of an individual version, so anyone who has one can open it.
 
 [`wrangler.jsonc`](../../site/wrangler.jsonc) declares static files only, no
 route, `workers_dev` off, `preview_urls` on, an empty `previews` block and the
@@ -130,6 +137,7 @@ can edit Workers, KV, R2 and the routes of every domain in the account. Code in
 any pushed branch, and in the site's packages, runs in a build with that token,
 so review a dependency change with that in mind.
 
-Cloudflare ignores the watch path for a push with no file changes, with 20 or
+Cloudflare [ignores the watch path](https://developers.cloudflare.com/workers/ci-cd/builds/build-watch-paths/)
+for a push with no file changes, with 20 or
 more commits, or with 3,000 or more files. Such a push to a branch without
 `site/` gets a failed Cloudflare check, which does not block a merge.
