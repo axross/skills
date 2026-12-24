@@ -11,11 +11,36 @@ sidebar:
 import Compare from "../../../components/Compare.astro";
 import SkillIntro from "../../../components/SkillIntro.astro";
 
-<SkillIntro question="Can you design the order history screen?">
-
-<strong>Layout first, colors later.</strong> Here are three grayscale sketches to compare.
-
-</SkillIntro>
+<SkillIntro
+  request="Can you design the order history screen?"
+  without={[
+    { read: "src/api/orders.ts" },
+    { write: "src/orders/History.tsx" },
+    { write: "src/orders/history.css" },
+    {
+      answer: "Here it is.",
+      text: "A blue header, and the orders as cards with shadows, newest first.",
+    },
+  ]}
+  with={[
+    { read: "interface-design/SKILL.md" },
+    { read: "src/api/orders.ts" },
+    {
+      question: "What do people open this screen for most?",
+      choices: ["Check a delivery", "Buy something again", "Find a receipt"],
+      chosen: "Check a delivery",
+    },
+    { read: "interface-design/assets/wireframe-kit.html" },
+    { write: "/tmp/order-history.html" },
+    {
+      run: "node interface-design/scripts/check-wireframe.mjs /tmp/order-history.html",
+    },
+    {
+      answer: "Layout first, colors later.",
+      text: "Here are three grayscale sketches on one page. I recommend the list layout, which shows the delivery date first. The page also shows the loading, error and no-orders screens.",
+    },
+  ]}
+/>
 
 ## When to use it
 

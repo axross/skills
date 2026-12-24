@@ -1,14 +1,21 @@
 ---
-// The top of a skill page, under its title: an example exchange, the install
-// command and the link to the skill's source. The slot is the agent's answer.
+// The top of a skill page, under its title: an example conversation, the install
+// command and the link to the skill's source.
 import CheckIcon from "@lucide/astro/icons/check";
 import Copy from "@lucide/astro/icons/copy";
 import { Icon } from "@astrojs/starlight/components";
 import { toLang, ui } from "../i18n";
 import { installCommand, skillMdUrl } from "../skills";
+import type { Step } from "../terminal";
+import Terminal from "./Terminal.astro";
 
 interface Props {
-  question: string;
+  /** What the user asks on both sides. */
+  request: string;
+  /** The steps without the skill. The last one is the answer. */
+  without: Step[];
+  /** The steps with it. */
+  with: Step[];
 }
 
 const { locale, entry } = Astro.locals.starlightRoute;
@@ -19,11 +26,7 @@ const [, program, args, option] = installCommand(skill).match(/^(\S+)(.*) (--ski
 ---
 
 <div class="not-content">
-  <div class="example">
-    <p class="question">{Astro.props.question}</p>
-    <div class="answer"><slot /></div>
-    <p class="note">{t.invented}</p>
-  </div>
+  <Terminal {...Astro.props} inPage />
 
   <copy-command data-copied={t.copied} data-failed={t.copyFailed}>
     <div class="command">
@@ -71,30 +74,6 @@ const [, program, args, option] = installCommand(skill).match(/^(\S+)(.*) (--ski
 <style>
   p {
     margin: 0;
-  }
-  .example {
-    display: grid;
-    gap: 6px;
-    margin-block: 26px;
-    padding: 2px 0 2px 20px;
-    border-left: 2px solid var(--ac);
-    color: var(--ink);
-    font-size: 16px;
-  }
-  .answer :global(p) {
-    margin: 0;
-  }
-  .answer :global(strong) {
-    font-weight: 600;
-  }
-  .question,
-  .note {
-    color: var(--mu);
-  }
-  .note {
-    margin-top: 4px;
-    font-size: 13.5px;
-    line-height: 1.6;
   }
   copy-command {
     display: block;

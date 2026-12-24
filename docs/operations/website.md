@@ -56,14 +56,119 @@ the page's frontmatter, so no code changes.
 
 Write the body like the
 [Code Review page](../../site/src/content/docs/skills/code-review.mdx):
-`SkillIntro` with an invented example exchange, then a "When to use it" list and
-a "What changes" table in `Compare`. Every statement MUST agree with the skill's
-`SKILL.md`.
+`SkillIntro` with an [example conversation](#write-the-example-conversation),
+then a "When to use it" list and a "What changes" table in `Compare`. Every
+statement, and everything an agent does with the skill in the conversation, MUST
+agree with the skill's `SKILL.md` and references.
 
 [`pending-skills.ts`](../../site/src/data/pending-skills.ts) is temporary. It
 holds the same facts for the skills that have no page yet, and their entries
 link to `SKILL.md` on GitHub. A page takes precedence over its entry, so adding
 a page needs no edit to the file.
+
+## Write the example conversation
+
+A skill page opens with an invented conversation with an agent, once without the
+skill and once with it. `SkillIntro` takes it as data, so a page holds no markup
+or styling for it:
+
+| Prop      | Value                                 |
+| --------- | ------------------------------------- |
+| `request` | What the user asks, the same for both |
+| `without` | The list of steps without the skill   |
+| `with`    | The list of steps with the skill      |
+
+A step is an object whose key names its kind. The last step of each list MUST be
+an answer, and no other step can be one.
+
+| Kind     | Step                                                                               | What a visitor sees                             |
+| -------- | ---------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Read     | `{ read: "src/api/orders.ts" }`                                                    | `Read` and the file                             |
+| Run      | `{ run: "npm test" }`                                                              | `Ran` and the command                           |
+| Search   | `{ search: "createOrder" }`                                                        | `Searched` and the term                         |
+| Write    | `{ write: "src/orders/History.tsx" }`                                              | `Wrote` and the file                            |
+| Message  | `{ say: "I'll check the server." }`                                                | What the agent says while it works              |
+| Question | `{ question: "Which one?", choices: ["A", "B"], chosen: "A" }`                     | The choices, with "your answer" beside `chosen` |
+| Subagent | `{ agent: "Writer", task: "…", steps: [{ run: "npm test" }], result: "…" }`        | The role, then its task, tool calls and result  |
+| Answer   | `{ answer: "No, not yet.", text: "One problem to fix.", warn: true, list: ["…"] }` | `answer` in bold, then `text` on the same line  |
+
+The `steps` of a subagent hold only `read`, `run`, `search` and `write`. An
+answer can also have these fields:
+
+- `warn: true` on an answer that tells the user to stop. Its first sentence and
+  the dot before it take the warning color.
+- `list`, a list of texts, or `finding`, one finding such as
+  `{ severity: "Major", place: "src/a.ts:42", problem: "…", fix: "…" }`. An
+  answer cannot have both.
+
+This example has two subagents:
+
+```mdx
+<SkillIntro
+  request="Add a coupon field to checkout. Split the work between agents."
+  without={[
+    {
+      agent: "Writer",
+      task: "Add a coupon field to checkout.",
+      steps: [
+        { write: "src/checkout/Coupon.tsx" },
+        { run: "npm test" },
+        { run: "git commit" },
+      ],
+      result: "Committed. All tests pass. It also checks the expiry date.",
+    },
+    {
+      agent: "Reviewer",
+      task: "Read the writer's report and review the change.",
+      steps: [{ run: "git diff main...HEAD" }],
+      result: "It matches the report. No problems.",
+    },
+    { answer: "All done.", text: "The review found no problems." },
+  ]}
+  with={[
+    { read: "multiagent-orchestration/SKILL.md" },
+    {
+      agent: "Writer",
+      task: "Add a coupon field to checkout. Change only src/checkout/.",
+      steps: [
+        { write: "src/checkout/Coupon.tsx" },
+        { run: "npm test" },
+        { run: "git commit" },
+      ],
+      result:
+        "Self-reviewed and committed. All tests pass. It also checks the expiry date.",
+    },
+    { run: "git diff main...HEAD" },
+    {
+      agent: "Reviewer",
+      task: "Check the change against the request and the project's rules. The writer's report is not included.",
+      steps: [{ run: "git diff main...HEAD" }],
+      result: "One problem: an expired coupon still works.",
+    },
+    {
+      answer: "Not finished yet.",
+      text: "The expiry check doesn't work. I'll have it fixed and reviewed again.",
+      warn: true,
+    },
+  ]}
+/>
+```
+
+Keep the comparison fair:
+
+- Both sides get the same request and the same project.
+- The side without the skill does plausible work. It makes no invented blunder
+  and misses only what the skill adds.
+- The conversation is invented. The note under it says so, and the text claims
+  no measured effect.
+
+On a Japanese page, write the conversation in Japanese. Keep commands and file
+names in English, as an agent prints them. Write paths as plain text: the page
+breaks a long one after a slash. Keep paths out of `answer` and `agent`, which
+are not broken that way.
+
+The home page shows the same kind of conversation, held in
+[`Home.astro`](../../site/src/components/Home.astro).
 
 ## What the build checks
 
@@ -78,6 +183,13 @@ sources.
 
 It reads the sources for the page pairs because Starlight fills in a missing
 Japanese page with the English one.
+
+The build also fails when an [example conversation](#write-the-example-conversation)
+has a step of an unknown kind, a missing or unknown field, a value of the wrong
+type, a `chosen` that is not one of its `choices`, or a list that does not end in
+an answer. The message names the page and
+the step. [`terminal.ts`](../../site/src/terminal.ts) holds this check, because
+the build does not check types.
 
 ## Cloudflare
 

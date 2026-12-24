@@ -11,11 +11,41 @@ sidebar:
 import Compare from "../../../../components/Compare.astro";
 import SkillIntro from "../../../../components/SkillIntro.astro";
 
-<SkillIntro question="この変更、マージしていい？">
-
-<strong>まだマージできません。</strong>送信ボタンを2回押すと、注文が2件できます。
-
-</SkillIntro>
+<SkillIntro
+  request="この変更、マージしていい？"
+  without={[
+    { run: "git diff main...HEAD" },
+    { read: "src/checkout/submit.ts" },
+    {
+      answer: "はい、マージして大丈夫そうです。",
+      text: "いくつか提案があります：",
+      list: [
+        "変数 d の名前をわかりやすくする",
+        "submit() にコメントを付ける",
+        "エラー処理の追加を検討する",
+      ],
+    },
+  ]}
+  with={[
+    { read: "code-review/SKILL.md" },
+    { run: "git diff main...HEAD" },
+    { read: "src/checkout/submit.ts" },
+    { say: "送信ボタンを2回押すと、注文が重なるかもしれません。サーバー側で防いでいるかを確かめます。" },
+    { search: "createOrder" },
+    { read: "src/api/orders.ts" },
+    {
+      answer: "いいえ、まだです。",
+      text: "サーバーは2件目の注文も受け付けてしまいます。",
+      warn: true,
+      finding: {
+        severity: "Major",
+        place: "src/checkout/submit.ts:42",
+        problem: "通信が遅いときに送信ボタンを2回押すと、注文が2件できます。",
+        fix: "注文手続きごとに番号を付け、サーバーでは同じ番号の注文を1件だけ作るようにします。",
+      },
+    },
+  ]}
+/>
 
 ## こんなときに
 
