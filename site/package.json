@@ -1,0 +1,26 @@
+{
+  "name": "skills-website",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The website that introduces the skills in this repository.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/m-plus-1-code": "^5.3.2",
+    "@lucide/astro": "^1.96.0",
+    "astro": "^7.5.3",
+    "wrangler": "^4.177.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
+  }
+}

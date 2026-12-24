@@ -1,0 +1,7 @@
+---
+// The table of contents at wide widths only. The chosen design has none on a
+// narrow screen, where the skill menu takes the row under the header.
+import TableOfContents from "virtual:starlight/components/TableOfContents";
+---
+
+{Astro.locals.starlightRoute.toc && <TableOfContents />}

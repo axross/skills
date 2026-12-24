@@ -45,6 +45,9 @@ structure and how to maintain the index and glossary, see
   decision owner and recovery route, and
   [Claude Code Execution](./operations/claude-code-execution.md) for Claude
   Code and Codex.
+- **Work on the website.** [Website](./operations/website.md) covers the
+  commands for `site/`, what a skill page declares, the build check, and the
+  Cloudflare settings.
 - **Run a review or update CI.** [Code Review](./operations/code-review.md)
   covers provider setup, invocation, failure handling, and report requirements.
   [Claude CI Reviewer Controls](./operations/review-automation.md) covers the

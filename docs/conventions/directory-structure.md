@@ -20,9 +20,13 @@ and workflow helpers live outside both tiers.
 ├── .agents/skills/<name>/       # generated copy
 ├── .claude/skills/<name>        # symlink into .agents/skills/<name>/
 ├── .claude/agents/              # Claude Code agent definitions
+├── site/                        # the website, a separate project
 ├── docs/                        # conventions and procedures
 └── .github/workflows/           # repository workflows
 ```
+
+`site/` introduces the skills and reads `skills/` only to check its pages.
+[Website](../operations/website.md) describes it.
 
 ## The Two Skill Tiers
 

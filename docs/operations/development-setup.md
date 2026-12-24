@@ -62,6 +62,11 @@ bash .github/actions/report-actions-relock/test-report-actions-relock.sh
 bash .github/scripts/test-ci-log.sh
 ```
 
+### Website
+
+`site/` is a separate project with its own dependencies and commands.
+[Website](./website.md) covers them. Merge Checks does not build it.
+
 ## Tools shipped with skills
 
 Use these utilities when the task calls for them. They are distributed with their owning skills and run separately from Merge Checks.
