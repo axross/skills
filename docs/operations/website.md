@@ -98,6 +98,10 @@ route, `workers_dev` off, `preview_urls` on, an empty `previews` block and the
 `404-page` handling of missing pages. Cloudflare then answers with the nearest
 `404.html`, and the build writes one for each language.
 
+On a preview, only a browser's page load gets that `404.html`. Any other request,
+such as `curl`, gets a plain `Not found`. Send `Sec-Fetch-Mode: navigate` to test
+it from the command line.
+
 The dashboard holds the rest. Changing it needs the maintainer's account.
 
 | Setting           | Value                                 |
