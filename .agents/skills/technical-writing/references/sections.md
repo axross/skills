@@ -1,5 +1,7 @@
 # When a Plan Needs a Section
 
+A design doc's or RFC's order follows [structure.md](./structure.md).
+
 All sections are required unless marked conditional. Give each omission a one-line reason so reviewers can spot gaps. The conditional sections follow, then the closing Open questions section.
 
 ## Functional requirements
