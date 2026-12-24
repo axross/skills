@@ -2,12 +2,13 @@
 
 Even to change only the wording, first read [plan-wording.md](./plan-wording.md) and the reference of the section the text belongs to, such as [criterion.md](./criterion.md) for an acceptance criterion or [requirement.md](./requirement.md) for a requirement. A section without a reference, such as a rollout, needs none.
 
-Then read the writing references for what the request asks, and no others:
+Then read the writing references for every case that matches the request. The cases add up. A whole design doc or RFC takes the files that the entry lists for it instead.
 
 - **Rewording existing text:** [sentences.md](./sentences.md).
-- **New prose in a design doc or RFC, even two sentences:** [passages.md](./passages.md), [sentences.md](./sentences.md), [terms.md](./terms.md), [tone.md](./tone.md) and [vocabulary.md](./vocabulary.md).
-- **Layout, a diagram, or one aspect it names:** only the reference for that, even when a caption or a sentence comes with it, such as [lists.md](./lists.md), [visuals.md](./visuals.md) or [terms.md](./terms.md).
-- **Reviewing a section:** none, unless the request names its wording or layout.
+- **New prose in a design doc or RFC, even two sentences:** [passages.md](./passages.md), [sentences.md](./sentences.md), [terms.md](./terms.md), [tone.md](./tone.md) and [vocabulary.md](./vocabulary.md). Add [lists.md](./lists.md), [code.md](./code.md), [doc-links.md](./doc-links.md) or [visuals.md](./visuals.md) for what the text holds, and [headings.md](./headings.md) and [structure.md](./structure.md) for a new section.
+- **Layout, a diagram, or one aspect the request names, to change or to check:** the reference for that, such as [lists.md](./lists.md), [visuals.md](./visuals.md) or [terms.md](./terms.md). A caption or a sentence that comes with it is not new prose.
+- **Reviewing a section that has its own reference, or any section of a plan:** none, unless the request names its wording, its layout or one aspect.
+- **Reviewing another section of a design doc or RFC, such as a rollout:** the references for new prose.
 
 Read this when a writing rule applies to a plan, a design doc or an RFC. The plan rules win over every writing rule that conflicts with them, except for the opening, the order and the lead of the Summary of a design doc or RFC. The known conflicts follow, and this general rule settles any other. Each item gives the rule for a plan, then the rule that other documents keep and that gives way to it.
 

@@ -1,8 +1,8 @@
 # Sentence and Word Craft
 
-For `docs/` text, also read [setup](./check-setup.md) and its format's [check](./check-focused.md).
+For `docs/` text, also read [setup](./check-setup.md), [check](./check-focused.md) (OKF: [docs](./check-docs.md), [root](./check-root.md)).
 
-For a sentence in a plan, issue, design doc or RFC, also read [exceptions.md](./exceptions.md) and the files it names before you write.
+In a plan, issue, design doc or RFC, follow [exceptions.md](./exceptions.md) first.
 
 Apply these rules in two modes. **Author:** write at the sentence and word level — voice, tense, person, sentence length, terminology consistency, and pronoun discipline. **Review:** read for the places a reader has to stop and reparse, and raise each as a finding on the sentence that causes it. These rules compound in both modes: each one removes a small ambiguity, and together they decide whether a paragraph reads cleanly or makes the reader work.
 

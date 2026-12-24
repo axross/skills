@@ -36,11 +36,11 @@ Plain English shows exceptions even in specs. Outside plans/design docs/RFCs, fo
 - [code setup/output, commands, literals, UI labels, fence languages](./references/code.md)
 - [Mermaid, diagram prose, images, captions, alt text, color](./references/visuals.md)
 
-Prose skips collections; a new/changed fact in `docs/`: its row (`placing`), the passage rows. Writing or fully reviewing a passage: `passages`, `sentences`, `terms`, `tone`, `vocabulary`, contents' rows; new sections add `headings`, `structure`. A whole document: all those, `reader`, `accessibility`, `doc-upkeep`, `publishing`.
+Prose skips collections, bar those checks; a new/changed fact in `docs/`: its row (`placing`), the passage rows. Writing or fully reviewing a passage: `passages`, `sentences`, `terms`, `tone`, `vocabulary`, contents' rows; new sections add `headings`, `structure`. A whole document: all those, `reader`, `accessibility`, `doc-upkeep`, `publishing`.
 
 ## Specify a change
 
-Plans take the beneficiary's viewpoint, naming no incidental implementation detail. Drafts/reviews need no other rows. Plan rules beat writing rules, except a design doc/RFC's opening, order and Summary lead.
+Plans take the beneficiary's viewpoint, naming no incidental implementation detail. Only tightening/restyling a plan adds writing rows. Plan rules beat writing rules, except a design doc/RFC's opening, order and Summary lead.
 
 Stand-alone rows:
 
@@ -62,7 +62,7 @@ Open `plan-wording` first:
 - [verification: steps, reproduction, coverage, gates, external evidence](./references/verification.md)
 - [path/snippet exceptions, implementation detail, beneficiary rationale](./references/examples.md)
 - whole plan/issue: `template`, `sections`, its sections' rows
-- design doc/RFC part, or tightening/restyling plans, even a sentence: `plan-wording`, its section's file (criterion: `criterion`), [exceptions](./references/exceptions.md), then the writing files it lists for the request
+- design doc/RFC part, or tightening/restyling plans, even a sentence: `plan-wording`, its section's rows, [exceptions](./references/exceptions.md), then the writing files it lists for the request
 - whole design doc/RFC: whole-document files, `sections`, `exceptions`, its sections' rows
 
 ## Maintain collections
