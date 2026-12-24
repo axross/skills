@@ -1,16 +1,19 @@
 ---
-// Text in which a path breaks only after a slash, and only when it does not fit.
-// A short path moves to the next line whole. A long one starts where it is.
+// Text in which a path breaks only after a slash, and only when it does not fit,
+// and a command flag such as `--body-file` only when it is longer than a line.
+// A short path and a flag move to the next line whole. A long path starts where
+// it is.
 
 interface Props {
   text: string;
 }
 
-// A path is a run of ASCII characters that has a slash. Japanese brackets
-// and punctuation around it stay with it, so that no line starts with a comma
-// or ends with an opening bracket.
+// A path is a run of ASCII characters that has a slash. A flag is a run that
+// begins with a hyphen, after any opening brackets, quotes or backticks.
+// Japanese brackets and punctuation around either stay with it, so that no line
+// starts with a comma or ends with an opening bracket.
 const parts = Astro.props.text.split(
-  /([「『（【]*[!-~]*\/[!-~]*[、。，．）」』】！？：]*)/,
+  /([「『（【]*(?:[!-~]*\/[!-~]*|(?<![!-~])["'`(\[{]*-[!-~]*)[、。，．）」』】！？：]*)/,
 );
 // About the length that still fits on one line at the narrowest width, 320px.
 const LONG = 26;
