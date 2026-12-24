@@ -29,7 +29,7 @@ Each question has one governing source:
   [Development Workflow](./development-workflow.md#rules-for-every-change)
   selects this repository's gates, and its values replace the skill's defaults.
 - **How does a contributor prepare a plan or ask for a decision?**
-  `product-requirement-document-authoring` owns the plan's structure, and
+  `technical-writing` owns the plan's structure, and
   [The canonical plan](./development-workflow.md#the-canonical-plan) fixes its
   format here. `technical-grilling` covers how to design the question.
   `adaptive-communication` covers how to ask it and attribute the answer to the

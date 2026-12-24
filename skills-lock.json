@@ -9,7 +9,7 @@
     "agent-skill-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "96ebe1b577dd5f37580cd79927948e144f0106265abb9e5c3830d8c57402c642"
+      "computedHash": "a7e72907e51a283d006e5e6cbeec7d8e52c40f7aec46044bc0efd707dbfafe0d"
     },
     "agent-skill-management": {
       "source": "./skills",
@@ -66,11 +66,6 @@
       "sourceType": "local",
       "computedHash": "9e3e024acfd66338142e0f994aa67a3fd91a6c2300d21184cf89dffe38c922da"
     },
-    "product-requirement-document-authoring": {
-      "source": "./skills",
-      "sourceType": "local",
-      "computedHash": "4f3a89728deaadbc0b9c634eff826866c431844f2403b52ade7f6cedf561fc38"
-    },
     "quality-assurance": {
       "source": "./skills",
       "sourceType": "local",
@@ -79,7 +74,7 @@
     "software-development": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "276b3e93c7af707c28fa7bee84dc8f988d694cf901e9951d43ada0cd98a43772"
+      "computedHash": "87d35eae6efdda8081a5bb231118cc163dc86be35710bc172b5f64d28507679a"
     },
     "software-instrumentation": {
       "source": "./skills",
@@ -94,7 +89,7 @@
     "technical-writing": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "7208023b005a333a1086810b559500b3553e56df3da49719f847150c3b1e2bf5"
+      "computedHash": "cff576a08ba6c130f3da7257be6758d8fe9a368995a23283a94155800833c317"
     },
     "unit-testing": {
       "source": "./skills",
