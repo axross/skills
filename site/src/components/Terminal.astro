@@ -378,6 +378,7 @@ const call = (step: ToolStep) => {
   }
   label {
     position: relative;
+    min-width: 0;
     cursor: pointer;
   }
   input {
@@ -396,7 +397,9 @@ const call = (step: ToolStep) => {
     height: 100%;
     padding: 3px 16px 0;
     color: light-dark(var(--mu), #c6c6c2);
-    white-space: nowrap;
+    /* A name wraps only for a visitor who enlarges or spaces out the text. */
+    line-height: 1.2;
+    text-align: center;
   }
   /* A tab is as wide as its bold name, so choosing one moves neither. */
   input + span::before {
@@ -421,6 +424,13 @@ const call = (step: ToolStep) => {
   input:focus-visible + span {
     outline: 2px solid var(--ac);
     outline-offset: -4px;
+  }
+  /* WebKit stops matching :focus-visible once an arrow key moves the choice. */
+  @supports (font: -apple-system-body) {
+    input:focus + span {
+      outline: 2px solid var(--ac);
+      outline-offset: -4px;
+    }
   }
   label:last-child span {
     border-top-right-radius: 14px;
@@ -727,7 +737,7 @@ const call = (step: ToolStep) => {
             padding-left: 70px;
           }
           label {
-            flex: 1;
+            flex: 1 1 auto;
           }
           input + span {
             padding-inline: 12px;
@@ -833,6 +843,9 @@ const call = (step: ToolStep) => {
       border-color: var(--line);
       box-shadow: none;
       backdrop-filter: none;
+    }
+    .question li.chosen > i {
+      print-color-adjust: exact;
     }
   }
 </style>
