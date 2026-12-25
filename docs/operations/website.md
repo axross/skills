@@ -216,9 +216,10 @@ does not check types.
 
 A change under `skills/` starts a build, as one under `site/` does (see
 [Cloudflare](#cloudflare)). A pull request that adds, renames or removes a
-skill, or changes its `# ` heading, therefore fails its own build until the pages
-match, with the conversations that name the skill. A failed build does not block
-the merge, and the old site then stays up.
+skill, or changes its `# ` heading, therefore fails its own build until its
+pages match. A rename or removal also needs every conversation that names the
+skill to change. A failed build does not block the merge, and the old site then
+stays up.
 
 ## Cloudflare
 
