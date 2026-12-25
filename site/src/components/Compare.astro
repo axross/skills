@@ -9,7 +9,7 @@ interface Props {
 
 const t = ui[toLang(Astro.locals.starlightRoute.locale)];
 
-// The build does not check types. `filter` skips a hole, so a removed cell
+// the build does not check types. `filter` skips a hole, so a removed cell
 // counts as missing.
 Astro.props.rows.forEach((row, index) => {
   const filled = (cell: unknown) =>

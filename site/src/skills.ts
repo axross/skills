@@ -18,7 +18,7 @@ export const skillMdUrl = (id: string) =>
 export const installCommand = (id: string) =>
   `npx skills add axross/skills --skill ${id}`;
 
-/** Every skill in one language. A Japanese page wins over its English one. */
+/** every skill in one language. a Japanese page wins over its English one. */
 export async function getSkills(lang: Lang): Promise<Skill[]> {
   const skills = new Map<string, Skill>();
 

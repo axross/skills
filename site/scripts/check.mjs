@@ -1,4 +1,4 @@
-// Run after `astro build`. Fails on an internal link with no target, and where
+// run after `astro build`. fails on an internal link with no target, and where
 // the pages and `skills/` disagree.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
@@ -8,7 +8,7 @@ const site = fileURLToPath(new URL("..", import.meta.url));
 const dist = join(site, "dist");
 const pages = join(site, "src/content/docs");
 const skills = join(site, "../skills");
-// Listed, not looked up, as some file systems ignore case.
+// listed, not looked up, as some file systems ignore case.
 const skillIds = readdirSync(skills).filter((skill) =>
   existsSync(join(skills, skill, "SKILL.md")),
 );
