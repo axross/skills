@@ -327,6 +327,9 @@ const t = {
     input:checked + .choice :global(svg) {
       color: HighlightText;
     }
+    input:focus-visible + .choice {
+      outline-color: CanvasText;
+    }
     .showcase[data-state="on"] input:checked + .choice::after {
       background: HighlightText;
     }

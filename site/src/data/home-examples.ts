@@ -128,7 +128,7 @@ export const homeExamples: Record<Lang, Example[]> = {
         { run: checkWireframe },
         {
           question:
-            "Layout first, colors later. The page I made shows three grayscale sketches, plus the loading, error and no-orders screens. Please ask a few people to find a delivery date in each. Which sketch was easiest?",
+            "Layout first, colors later. The page I made shows three grayscale sketches, plus the loading, error and no-orders screens. Please ask about five customers to find a delivery date in each. Which sketch was easiest?",
           choices: [
             "The list, with the delivery date first",
             "The cards, with large product photos",
@@ -263,7 +263,7 @@ export const homeExamples: Record<Lang, Example[]> = {
         { run: checkWireframe },
         {
           question:
-            "色より先に、配置を決めましょう。白黒の下書き3案と、読み込み中、エラー、注文がないときの画面を、1つのページに並べました。何人かに、届く日を探してもらってください。いちばん迷わなかったのはどれですか？",
+            "色より先に、配置を決めましょう。白黒の下書き3案と、読み込み中、エラー、注文がないときの画面を、1つのページに並べました。お客さま5人ほどに、届く日を探してもらってください。いちばん迷わなかったのはどれですか？",
           choices: [
             "一覧：届く日がいちばん上に出る",
             "カード：商品の写真が大きい",
