@@ -239,7 +239,8 @@ Check a statement against its source again when you change it, and when a new
 release may affect it. The versions below are the ones last checked, on
 2026-12-25. The
 [evidence for each statement](https://github.com/axross/skills/issues/1244#issuecomment-8059289151)
-is on the tracking issue.
+is on the tracking issue. The following table gives the source for each group
+of statements:
 
 | Statements about                                          | Source                                                                                                                                                                                               |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
