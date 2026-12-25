@@ -342,7 +342,8 @@ follows:
   content of a path that the diff with whole files does not list, or lists with a
   mode change alone. A merge keeps that content. A path through a symbolic link
   is judged by the file it resolves to at the head. The exception does not cover
-  a file that `main` renamed and the PR edits. There the reviewer reports a gap.
+  a file that `main` renamed and the PR edits. There the reviewer reports a gap if
+  a check depends on the file under its new name.
 - **Adoption and status.** Active only from the maintainer's merge into `main`
   of the PR for [#1239](https://github.com/axross/skills/issues/1239). Reassess
   if that rule changes, that diff stops listing every changed path, or a round

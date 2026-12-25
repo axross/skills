@@ -162,7 +162,8 @@ the `oven-sh/setup-bun` entry under its `uses:`, and any `actions/*` entry that
 a job in `claude-review.yaml` or the `propose` and `report` jobs of
 `actions-relock.yaml` uses, since those jobs hold
 `CLAUDE_CODE_OAUTH_TOKEN`, the token for the usage records, the optional relock
-token or write permissions.
+token or write permissions. For the Claude Action, check also what the
+[review workflow depends on](./review-automation.md#residual-risks).
 
 ## Verify the lockfile
 

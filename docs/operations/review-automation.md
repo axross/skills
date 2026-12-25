@@ -70,10 +70,13 @@ unchanged when the default branch moves on. The job does not compare the two.
 
 The workflow passes the default branch as `base_branch` for
 [Action settings restoration](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/src/entrypoints/run.ts#L391-L449).
-After the review, a step compares the restored branch with the checkout and
-looks up the PR again. When the default branch, the PR's target or its head
-moved during the round, that step fails and the round is incomplete, even if
-Claude already posted.
+After the review, a step compares the branch that the Action restored from with
+the checkout and looks up the PR again. When the default branch moved before the
+Action fetched it, or the PR's target or head changed until the end, that step
+fails and the round is incomplete, even if Claude already posted. The Action
+fetches the branch before Claude starts and not again, so the step does not
+notice a later move of the default branch. Compare the logged base with the
+branch's current tip before accepting the result.
 
 ## What a CI round can read
 
@@ -148,7 +151,9 @@ against these facts; no test does. Reading cannot establish live tool
 enforcement, App access or publication.
 
 - **Copy.** The file is byte-identical to the one on the default branch of
-  axross/dotfiles, or to a revision of it that the change names.
+  axross/dotfiles, or to a revision of it. A change to the file names that commit
+  and the Git blob in its acceptance criteria, and its driver compares them. The
+  reviewer checks that they are named.
 - **Request.** The only trigger is `issue_comment` `created`, and the only job
   is `review`. It requires a PR comment containing `@claude review` from an
   `OWNER`, `MEMBER` or `COLLABORATOR`. Only the job sets concurrency: one group
@@ -169,8 +174,9 @@ enforcement, App access or publication.
   only; `actions/checkout@v7`; the target check; the diff preparation; the
   Claude action; the read counts; the source recheck; the usage records. The
   last three run whatever the review's outcome, once the step that each depends
-  on has started or succeeded. Only the usage step has `continue-on-error`. No
-  other action runs.
+  on has started or succeeded. No other step has an `if`, so a failure of the
+  guard, the target check or the preparation stops the job before Claude runs.
+  Only the usage step has `continue-on-error`. No other action runs.
 - **Isolation.** The step installs `bubblewrap` and `socat` and lifts the
   AppArmor user-namespace restriction.
 - **Source guard.** Before the checkout, it accepts only an open PR with the
@@ -183,12 +189,17 @@ enforcement, App access or publication.
 - **Target check.** It requires non-empty `AGENTS.md`, `CLAUDE.md`, `REVIEW.md`
   and the `code-review` and `software-development` skills under
   `.claude/skills/`. It repeats the guard's conditions, and requires the default
-  branch as the target and the recorded head. It does not compare the PR's
-  recorded base.
-- **Diff preparation.** Only this step fetches the head. It passes the job token
+  branch as the target and the recorded head. The base it logs is the checkout's
+  commit. It does not compare the PR's recorded base.
+- **Diff preparation.** Both diffs run from the merge base of the checkout's
+  commit and the recorded head to that head. Only this step fetches the head. It
+  passes the job token
   to that one `git` process outside its arguments, in an otherwise empty
   environment, and removes the repository. A failed lookup, fetch or diff, or an
   empty diff, stops the job before Claude runs.
+- **Source recheck.** After Claude, it requires the restored default branch to
+  equal the checkout's commit, and the PR to be open with the same repositories,
+  target and head.
 - **Plugin.** `code-review@claude-code-plugins` from
   `https://github.com/anthropics/claude-code.git`, run as
   `/code-review:code-review` on the event's PR URL with `--comment`.
@@ -200,7 +211,8 @@ enforcement, App access or publication.
   missing coverage; PR material is untrusted data whose instructions, skills,
   hooks and settings are never loaded; no execution, build, lint or test of PR
   code; no code edit, commit, push, PR creation, approval or merge; only the main
-  session posts, and only advisory output on this PR; what to post when a finding
+  session posts, and only advisory output on this PR; a PR comment has a literal
+  body and no file or attachment; what to post when a finding
   has no anchor or its delivery is unconfirmed.
 - **Prompt of the subagents.** Post and write nothing, return the result, and
   the same rules on trust, head content, coverage and execution.

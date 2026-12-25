@@ -24,7 +24,8 @@ the review terms in [Development Workflow](./development-workflow.md) define.
 ## Run the Claude reviewer
 
 Post `@claude review` in a dedicated comment on an open same-repository PR
-targeting `main`, by an owner, member, collaborator or Dependabot. The workflow
+targeting `main` whose author is an owner, member, collaborator or Dependabot.
+The workflow
 [refuses any other PR](./review-automation.md#diagnose-a-missing-review), and the
 Action checks the requester's write access.
 The [workflow](../../.github/workflows/claude-review.yaml) matches the phrase
@@ -33,10 +34,11 @@ A new matching request supersedes a running review of that PR. Unrelated
 comments leave the run alone.
 
 A request needs no wait after a push, and the PR may record an older base than
-the tip of `main`. Do not push, retarget the PR or merge into `main` until the
-round ends, because a move during the round leaves it incomplete. A stopped
+the tip of `main`. Do not push or retarget the PR until the round ends, because
+that leaves the round incomplete. A stopped
 request still counts against the four-round post-push cap in [Development
-Workflow](./development-workflow.md). "Source guard" and "Target check" under
+Workflow](./development-workflow.md). "Source guard", "Target check" and
+"Diff preparation" under
 [Review workflow properties](./review-automation.md#review-workflow-properties)
 say what stops a request.
 
