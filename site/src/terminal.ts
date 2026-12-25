@@ -6,6 +6,12 @@ export type ToolStep =
   | { write: string }
   | { skill: string };
 
+/** how each side of a short example ends, in a few words. */
+export interface Outcomes {
+  without: string;
+  with: string;
+}
+
 export interface AnswerStep {
   /** The first sentence, shown in bold. */
   answer: string;

@@ -186,9 +186,11 @@ const t = {
     visibility: hidden;
     font-weight: 600;
   }
-  label:hover .choice {
-    border-color: var(--mu);
-    color: var(--ink);
+  @media (hover: hover) and (pointer: fine) {
+    label:hover .choice {
+      border-color: var(--mu);
+      color: var(--ink);
+    }
   }
   input:checked + .choice {
     border-color: var(--ac);
@@ -231,7 +233,14 @@ const t = {
     width: 17px;
     height: 17px;
   }
-  .toggle:hover {
+  @media (hover: hover) and (pointer: fine) {
+    .toggle:hover {
+      color: var(--ink);
+    }
+  }
+  .toggle:active {
+    border-radius: 10px;
+    background: var(--up);
     color: var(--ink);
   }
   .toggle:focus-visible {
@@ -373,15 +382,15 @@ const t = {
       ...showcase.querySelectorAll<HTMLInputElement>('[name="showcase"]'),
     ];
 
-    let on = true;
-    let hovered = false;
-    let inView = false;
+    let isOn = true;
+    let isHovered = false;
+    let isInView = false;
     let ticks = 0;
     const turn = (value: boolean) => {
-      on = value;
+      isOn = value;
       ticks = 0;
-      showcase.dataset.state = on ? "on" : "off";
-      toggle.ariaLabel = (on ? toggle.dataset.pause : toggle.dataset.play)!;
+      showcase.dataset.state = isOn ? "on" : "off";
+      toggle.ariaLabel = (isOn ? toggle.dataset.pause : toggle.dataset.play)!;
     };
     // with reduced motion there is no change and no button to start it.
     const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -393,28 +402,30 @@ const t = {
     if (!still.matches) turn(true);
     still.addEventListener("change", obey);
 
-    toggle.addEventListener("click", () => turn(!on));
+    toggle.addEventListener("click", () => turn(!isOn));
 
-    // using the examples in any other way stops the change for good.
+    // a click, a touch, a key press or keyboard focus anywhere else stops the
+    // change for good.
     for (const type of ["pointerdown", "click", "keydown", "focusin", "change"]) {
       showcase.addEventListener(type, ({ target }) => {
-        if (on && !toggle.contains(target as Node)) turn(false);
+        if (isOn && !toggle.contains(target as Node)) turn(false);
       });
     }
 
-    // these only hold the time.
+    // the mouse over the terminal, also while it scrolls a conversation, and
+    // buttons out of view only hold the time.
     panels.addEventListener("pointerenter", ({ pointerType }) => {
-      hovered = pointerType === "mouse";
+      isHovered = pointerType === "mouse";
     });
     panels.addEventListener("pointerleave", () => {
-      hovered = false;
+      isHovered = false;
     });
     new IntersectionObserver((entries) => {
-      inView = entries.at(-1)!.isIntersecting;
+      isInView = entries.at(-1)!.isIntersecting;
     }).observe(picker);
 
     setInterval(() => {
-      if (on && inView && !hovered && !document.hidden) ticks += 1;
+      if (isOn && isInView && !isHovered && !document.hidden) ticks += 1;
       if (ticks === TICKS) {
         ticks = 0;
         const next = radios.findIndex((radio) => radio.checked) + 1;

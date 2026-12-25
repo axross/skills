@@ -197,7 +197,9 @@ it does so wherever only one window fits.
 The home page shows three conversations of the same kind, held in
 [`home-examples.ts`](../../site/src/data/home-examples.ts). A visitor picks one
 with a button that names its skill. The next one also appears every 30 seconds,
-until the visitor presses the pause button or uses the examples in another way.
+until the visitor presses the pause button, or clicks, touches or uses the
+keyboard elsewhere in the examples. The mouse over the terminal only holds the
+time.
 [`Showcase.astro`](../../site/src/components/Showcase.astro) holds the rules for
 that.
 

@@ -21,6 +21,7 @@ import { getSkills } from "../skills";
 import {
   checkConversation,
   type AnswerStep,
+  type Outcomes,
   type Step,
   type ToolStep,
 } from "../terminal";
@@ -43,7 +44,7 @@ interface Props {
    * line stands above the conversation, and on a phone in the tab. the window
    * then never gets taller than the screen, and the conversation scrolls in it.
    */
-  outcomes?: { without: string; with: string };
+  outcomes?: Outcomes;
   /** a class for the whole terminal, for the caller's layout. */
   class?: string;
   /**
@@ -202,14 +203,14 @@ const call = (step: ToolStep) => {
                           </p>
                           <ul role="list">
                             {step.choices.map((choice) => {
-                              const chosen = choice === step.chosen;
+                              const isChosen = choice === step.chosen;
                               return (
-                                <li class:list={{ chosen }}>
+                                <li class:list={{ chosen: isChosen }}>
                                   <i aria-hidden="true" data-pagefind-ignore>
-                                    {chosen ? <Check /> : "-"}
+                                    {isChosen ? <Check /> : "-"}
                                   </i>
                                   <span>
-                                    {chosen && (
+                                    {isChosen && (
                                       <span class="sr-only" data-pagefind-ignore>
                                         {t.terminal.chosen}
                                       </span>

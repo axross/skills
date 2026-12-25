@@ -1,12 +1,12 @@
 import type { Lang } from "../i18n";
-import type { Step } from "../terminal";
+import type { Outcomes, Step } from "../terminal";
 
 export interface Example {
   /** the skill's ID. */
   skill: string;
   request: string;
   /** how each side ends, in a few words. a phone shows it in half its width. */
-  outcomes: { without: string; with: string };
+  outcomes: Outcomes;
   without: Step[];
   with: Step[];
 }
