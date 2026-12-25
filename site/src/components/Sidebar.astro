@@ -1,13 +1,22 @@
 ---
-import { toLang } from "../i18n";
+import Download from "@lucide/astro/icons/download";
+import { installPath, toLang, ui } from "../i18n";
 import { getSkillsByArea } from "../skills";
 import SkillIcon from "./SkillIcon.astro";
 
 const lang = toLang(Astro.locals.starlightRoute.locale);
 const areas = await getSkillsByArea(lang);
+const install = installPath(lang);
 ---
 
 <div class="side">
+  <a
+    href={install}
+    aria-current={install === Astro.url.pathname ? "page" : undefined}
+  >
+    <Download aria-hidden="true" />
+    <span>{ui[lang].install}</span>
+  </a>
   {
     areas.map((area) => (
       <div>
@@ -44,9 +53,6 @@ const areas = await getSkillsByArea(lang);
     font-size: 13.5px;
     font-weight: 560;
     line-height: 1.4;
-  }
-  .side > div:first-child p {
-    padding-top: 2px;
   }
   a {
     display: flex;

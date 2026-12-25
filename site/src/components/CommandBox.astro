@@ -1,0 +1,152 @@
+---
+// a one-line command, or a line for an instruction file, with a button that
+// copies it.
+import CheckIcon from "@lucide/astro/icons/check";
+import Copy from "@lucide/astro/icons/copy";
+import { toLang, ui } from "../i18n";
+
+interface Props {
+  command?: string;
+  /** a sentence to copy, shown without command coloring. */
+  line?: string;
+}
+
+const t = ui[toLang(Astro.locals.starlightRoute.locale)];
+const { command, line } = Astro.props;
+const [program, ...args] = command?.split(" ") ?? [];
+const label = line ? t.copyLine + line : t.copy + command;
+---
+
+<copy-command
+  class="not-content"
+  data-copied={line ? t.copiedLine : t.copied}
+  data-failed={line ? t.copyLineFailed : t.copyFailed}
+>
+  <div class="command">
+    {
+      line ? (
+        <code>{line}</code>
+      ) : (
+        <code><span class="program">{program}</span>{args.map((arg) => <Fragment>{" "}<span class={arg.startsWith("--") ? "option" : "argument"}>{arg}</span></Fragment>)}</code>
+      )
+    }
+    <button type="button" aria-label={label} hidden>
+      <Copy class="idle" aria-hidden="true" />
+      <CheckIcon class="done" aria-hidden="true" />
+    </button>
+  </div>
+  <p role="status"></p>
+</copy-command>
+
+<script>
+  class CopyCommand extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector("button")!;
+      const code = this.querySelector("code")!;
+      const status = this.querySelector<HTMLElement>("[role=status]")!;
+      let reset = 0;
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(code.textContent!);
+          this.dataset.state = "copied";
+          status.textContent = this.dataset.copied!;
+          reset = window.setTimeout(() => {
+            delete this.dataset.state;
+            status.textContent = "";
+          }, 2000);
+        } catch {
+          getSelection()!.selectAllChildren(code);
+          this.dataset.state = "failed";
+          status.textContent = this.dataset.failed!;
+        }
+      });
+    }
+  }
+  customElements.define("copy-command", CopyCommand);
+</script>
+
+<style>
+  p {
+    margin: 0;
+  }
+  copy-command {
+    display: block;
+  }
+  .command {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 7px 7px 16px;
+    border: 1px solid var(--ln);
+    border-radius: 12px;
+    background: var(--up);
+  }
+  code {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink);
+    font-family: var(--sl-font-mono), ui-monospace, Menlo, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .program {
+    color: var(--ac);
+  }
+  /* a flag or a name moves to the next line whole, unless it is longer than a line. */
+  .option,
+  .argument {
+    display: inline-block;
+    max-width: 100%;
+  }
+  button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--mu);
+    cursor: pointer;
+  }
+  button[hidden] {
+    display: none;
+  }
+  button:hover {
+    background: var(--hv);
+    color: var(--ink);
+  }
+  button svg {
+    width: 18px;
+    height: 18px;
+  }
+  .done,
+  [data-state="copied"] .idle {
+    display: none;
+  }
+  [data-state="copied"] .done {
+    display: block;
+    color: var(--ac);
+  }
+  /* the success message is for screen readers. the icon shows it to the eye. */
+  [role="status"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  [data-state="failed"] [role="status"] {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-top: 8px;
+    clip-path: none;
+    color: var(--ink);
+    font-size: 14.5px;
+  }
+</style>

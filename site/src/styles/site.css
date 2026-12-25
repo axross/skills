@@ -177,3 +177,8 @@ starlight-toc a[aria-current="true"] {
   border-color: var(--ac);
   color: var(--ac);
 }
+
+/* inline code, such as `-g`, is not split, and no punctuation is left to start a line. */
+.sl-markdown-content code:not(pre code, .not-content code) {
+  white-space: nowrap;
+}

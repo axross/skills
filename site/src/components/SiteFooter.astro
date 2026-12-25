@@ -1,6 +1,13 @@
+---
+import { installPath, toLang, ui } from "../i18n";
+
+const lang = toLang(Astro.locals.starlightRoute.locale);
+---
+
 <footer class="not-content">
   <div>
     <span>MIT License</span>
+    <a href={installPath(lang)}>{ui[lang].install}</a>
     <a href="https://github.com/axross/skills">GitHub</a>
   </div>
 </footer>

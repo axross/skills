@@ -1,0 +1,133 @@
+---
+title: Install skills
+description: Add one skill or all of them to Claude Code, Codex or another agent.
+---
+
+import CommandBox from "../../components/CommandBox.astro";
+
+A skill is a folder of instructions that a coding agent reads when a task calls
+for it. You install skills with the
+[skills CLI](https://github.com/vercel-labs/skills). It needs Node.js 22.20 or
+later and Git.
+
+## Install a skill
+
+Run this in your project's folder. It installs Unit Testing.
+[Each skill's page](/#skills) has its own command.
+
+<CommandBox command="npx skills add axross/skills --skill unit-testing" />
+
+The first time, `npx` asks whether to download `skills`. Answer `y`. The command
+then asks some of these, depending on what is on your machine:
+
+- **Where.** `Project` installs into this folder, so you can commit the skill
+  for your team. `Global` installs for all your projects.
+- **Which agents.** Not asked if it finds only one. Make sure yours are
+  checked: type to search, Space checks one and Enter confirms. When it finds
+  your agents, those that read `.agents/skills/`, such as Codex, are already
+  included.
+- **How.** Choose `Symlink`. It keeps one copy of the files. If someone on your
+  team uses Windows, choose `Copy to all agents`: Git there may not restore
+  links.
+- **Whether to go ahead.** Check the Installation Summary, and any security
+  assessment shown with it, and choose `Yes`. If something is flagged, read it
+  first: `No` is then selected.
+
+After your first install, it may also offer to install `find-skills`, a skill
+from the makers of the CLI, into your home folder. `Yes` is selected at first, so
+answer `No` to keep only the skills you chose.
+
+## Several skills, or all of them
+
+Leave out `--skill` to pick from a list, or name several skills:
+
+<CommandBox command="npx skills add axross/skills --skill unit-testing end-to-end-testing" />
+
+`"*"` means all of them:
+
+<CommandBox command='npx skills add axross/skills --skill "*"' />
+
+Code Review, alone or with the rest, replaces Claude Code's own
+`/code-review` command.
+
+To see what you can install:
+
+<CommandBox command="npx skills add axross/skills --list" />
+
+## Choose the agent
+
+With `--agent`, the command does not ask which agents. Claude Code is
+`claude-code` and Codex is `codex`. `--agent "*"` means every agent: in a
+project, that is `.agents/skills/`, Claude Code and any other agent with a folder
+there. Do not use it with `Global`, which creates a folder in your home directory
+for every agent the CLI knows.
+
+<CommandBox command="npx skills add axross/skills --skill unit-testing --agent claude-code codex" />
+
+Claude Code and Codex are supported. Other agents that read Agent Skills can
+use the skills too. See the
+[agent IDs](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+
+## Check that your agent uses it
+
+1. Start a new session in your project.
+2. Check that the agent sees the skill. In Claude Code, ask
+   `What skills are available?` In Codex, run `/skills`, or type `$` and look
+   for it.
+3. Give it a task the skill is for, such as adding a test for Unit Testing. Look
+   for the agent loading the skill, or reading its `SKILL.md`. If it does not,
+   name it: type `$unit-testing` in Codex, or ask Claude to use the unit-testing
+   skill.
+
+In Claude Code, most of these skills are not `/` commands. Claude loads them
+itself.
+
+## When a skill must always apply
+
+An agent picks a skill when a task seems to fit it, and it can miss one. With
+many skills installed, Claude Code may also drop some descriptions (`/doctor`
+shows this). Name the skills that must apply in the instruction file the agent reads:
+`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex. This guides the agent but
+does not force it.
+
+<CommandBox line="Load the unit-testing skill before you write or change a test." />
+
+If your project has `AGENTS.md`, and no `CLAUDE.md`, `.claude/CLAUDE.md` or
+`CLAUDE.local.md` in it or above it, write the line in `AGENTS.md`. (Your own
+`~/.claude/CLAUDE.md` does not count.) Recent versions of Claude Code read
+`AGENTS.md` too, and adding one of those three files would stop that.
+
+This matters more in Codex CLI 0.176.0 and later: by default, the first list of
+skills it gives the model has each name and location, but no description.
+
+## Update and remove
+
+See what is installed:
+
+<CommandBox command="npx skills list" />
+
+Update skills. It asks whether to update this project's, the global ones or both:
+
+<CommandBox command="npx skills update" />
+
+Update just one skill:
+
+<CommandBox command="npx skills update unit-testing" />
+
+Remove a skill:
+
+<CommandBox command="npx skills remove unit-testing" />
+
+For skills you installed for all projects, add `-g` to `list` and `remove`.
+
+## Where the files go
+
+- **Claude Code** reads `.claude/skills/` in the project and `~/.claude/skills/`
+  for all your projects.
+- **Codex** reads `.agents/skills/` in the project and `~/.agents/skills/` for
+  all your projects.
+
+If you chose `Symlink` when it asked, the files are in `.agents/skills/` and
+`.claude/skills/` links to them, even if you use only Claude Code. A project install also writes
+`skills-lock.json`. Commit it with every skill folder the command made, so that
+no link points at nothing.
