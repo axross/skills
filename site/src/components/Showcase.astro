@@ -22,9 +22,17 @@ const lang = toLang(Astro.locals.starlightRoute.locale);
 const skills = new Map(
   (await getSkills(lang)).map((skill) => [skill.id, skill]),
 );
+if (examples.length !== 3) {
+  throw new Error(
+    `home-examples.ts: "${lang}" needs 3 examples and has ${examples.length}.`,
+  );
+}
 const items = examples.map(({ skill, ...conversation }) => {
-  const { title, icon } = skills.get(skill)!;
-  return { title, icon, conversation };
+  const card = skills.get(skill);
+  if (!card) {
+    throw new Error(`home-examples.ts: "${lang}" names no skill "${skill}".`);
+  }
+  return { title: card.title, icon: card.icon, conversation };
 });
 const t = {
   en: {
@@ -306,6 +314,23 @@ const t = {
     transform: scaleX(var(--done, 0));
     transform-origin: left;
   }
+
+  /* Forced colors drop the green, so the chosen button takes the colors of a
+     selection. */
+  @media (forced-colors: active) {
+    input:checked + .choice {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+    input:checked + .choice :global(svg) {
+      color: HighlightText;
+    }
+    .showcase[data-state="on"] input:checked + .choice::after {
+      background: HighlightText;
+    }
+  }
 </style>
 
 <script>
@@ -315,8 +340,7 @@ const t = {
   const TICKS = 150;
 
   const showcase = document.querySelector<HTMLElement>(".showcase");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (showcase && !still && CSS.supports("selector(:has(a))")) {
+  if (showcase && CSS.supports("selector(:has(a))")) {
     const picker = showcase.querySelector("fieldset")!;
     const toggle = showcase.querySelector<HTMLButtonElement>(".toggle")!;
     const panels = showcase.querySelector<HTMLElement>(".panels")!;
@@ -334,8 +358,16 @@ const t = {
       showcase.dataset.state = on ? "on" : "off";
       toggle.ariaLabel = (on ? toggle.dataset.pause : toggle.dataset.play)!;
     };
-    turn(true);
-    toggle.hidden = false;
+    // With reduced motion there is no change and no button to start it.
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const obey = () => {
+      turn(false);
+      toggle.hidden = still.matches;
+    };
+    obey();
+    if (!still.matches) turn(true);
+    still.addEventListener("change", obey);
+
     toggle.addEventListener("click", () => turn(!on));
 
     // Using the examples in any other way stops the change for good.
