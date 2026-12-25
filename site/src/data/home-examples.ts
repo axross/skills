@@ -1,0 +1,280 @@
+import type { Lang } from "../i18n";
+import type { Step } from "../terminal";
+
+export interface Example {
+  /** The skill's ID. */
+  skill: string;
+  request: string;
+  without: Step[];
+  with: Step[];
+}
+
+const checkWireframe =
+  "node interface-design/scripts/check-wireframe.mjs /tmp/order-history.html";
+
+/** The home page's example conversations, in the order of their buttons. */
+export const homeExamples: Record<Lang, Example[]> = {
+  en: [
+    {
+      skill: "technical-grilling",
+      request:
+        "Some customers are charged twice. Let the button be pressed only once.",
+      without: [
+        { read: "src/checkout/PayButton.tsx" },
+        { write: "src/checkout/PayButton.tsx" },
+        { run: "npm test" },
+        { answer: "Done.", text: "The button can now be pressed only once." },
+      ],
+      with: [
+        { skill: "technical-grilling" },
+        { run: "grep charge logs/payments.log" },
+        { read: "src/api/charge.ts" },
+        { read: "src/checkout/PayButton.tsx" },
+        {
+          agent: "Reviewer",
+          task: "Request: let the button be pressed only once. Finding: of 3 double charges, 1 was a second press and 2 were resent by the app. What is wrong or missing?",
+          steps: [{ run: "grep charge logs/payments.log" }],
+          result: "Nothing. The log shows the same.",
+        },
+        {
+          question:
+            "Only one of the three double charges was a second press. The app sent the other two again on its own. What should I fix?",
+          choices: [
+            "The server and the button: stops all three (recommended)",
+            "Only the button: stops one of the three",
+          ],
+          chosen: "The server and the button: stops all three (recommended)",
+        },
+        {
+          question: "I'll make the server ignore a repeat, then change the button. Start?",
+          choices: ["Start", "Change something"],
+          chosen: "Start",
+        },
+        { write: "src/api/charge.ts" },
+        { write: "src/checkout/PayButton.tsx" },
+        { write: "tests/charge.test.ts" },
+        { run: "npm test" },
+        {
+          answer: "Done.",
+          text: "Pressing twice or resending now charges only once. New tests cover both.",
+        },
+      ],
+    },
+    {
+      skill: "goal-driven-development",
+      request: "Large exports stop halfway. Fix it.",
+      without: [
+        { read: "src/api/export.ts" },
+        { write: "src/api/export.ts" },
+        { run: "npm test" },
+        {
+          answer: "Done.",
+          text: "I raised the time limit for exports, and all tests pass.",
+        },
+      ],
+      with: [
+        { skill: "goal-driven-development" },
+        { read: "src/api/export.ts" },
+        {
+          question: "My plan, checked by a separate reviewer: write the file piece by piece. It counts as fixed when an export of 100,000 orders finishes. Go ahead, and open a pull request?",
+          choices: ["Go ahead", "Change the plan"],
+          chosen: "Go ahead",
+        },
+        { write: "src/api/export.ts" },
+        { write: "tests/export.test.ts" },
+        { run: "npm test" },
+        { run: "git commit" },
+        {
+          agent: "Reviewer",
+          task: "Request: fix large exports that stop halfway. Fixed when 100,000 orders finish. Look for problems.",
+          steps: [{ run: "git diff main" }],
+          result: "No problems found.",
+        },
+        { run: "git push" },
+        { run: "gh pr create --draft" },
+        { say: "I've asked for a review of the pull request." },
+        { run: "gh pr checks" },
+        { run: "gh pr view --comments" },
+        { run: "gh pr ready" },
+        {
+          answer: "The pull request is ready.",
+          text: "A new test exports 100,000 orders to the end. The checks and the review passed too. Merging is up to you.",
+        },
+      ],
+    },
+    {
+      skill: "interface-design",
+      request: "Can you design the order history screen?",
+      without: [
+        { read: "src/api/orders.ts" },
+        { write: "src/orders/History.tsx" },
+        { write: "src/orders/history.css" },
+        {
+          answer: "Here it is.",
+          text: "A blue header, and the orders as cards with shadows, newest first.",
+        },
+      ],
+      with: [
+        { skill: "interface-design" },
+        { read: "src/api/orders.ts" },
+        {
+          question: "What do people open this screen for most?",
+          choices: ["Check a delivery", "Buy something again", "Find a receipt"],
+          chosen: "Check a delivery",
+        },
+        { read: "interface-design/assets/wireframe-kit.html" },
+        { write: "/tmp/order-history.html" },
+        { run: checkWireframe },
+        {
+          question:
+            "Layout first, colors later. The page I made shows three grayscale sketches. Which one should I build?",
+          choices: [
+            "A list, with the delivery date first (recommended)",
+            "Cards, with large product photos",
+            "A table, with the most orders at once",
+          ],
+          chosen: "A list, with the delivery date first (recommended)",
+        },
+        { read: "src/theme/tokens.css" },
+        { write: "src/orders/History.tsx" },
+        {
+          answer: "Done.",
+          text: "The delivery date comes first. The colors are your app's own, in light and dark. I also made the loading, error and no-orders screens.",
+        },
+      ],
+    },
+  ],
+  ja: [
+    {
+      skill: "technical-grilling",
+      request:
+        "一部のお客さまに二重請求が起きているので、ボタンを1回しか押せないようにして",
+      without: [
+        { read: "src/checkout/PayButton.tsx" },
+        { write: "src/checkout/PayButton.tsx" },
+        { run: "npm test" },
+        {
+          answer: "できました。",
+          text: "ボタンは1回しか押せないようになりました。",
+        },
+      ],
+      with: [
+        { skill: "technical-grilling" },
+        { run: "grep charge logs/payments.log" },
+        { read: "src/api/charge.ts" },
+        { read: "src/checkout/PayButton.tsx" },
+        {
+          agent: "レビュー担当",
+          task: "依頼は、ボタンを1回しか押せないようにすること。調べると、二重請求3件のうち、1件は2度押し、2件はアプリの送り直しでした。誤りや抜けを探して。",
+          steps: [{ run: "grep charge logs/payments.log" }],
+          result: "誤りや抜けはありません。ログの内容と合っています。",
+        },
+        {
+          question:
+            "二重請求3件のうち、2度押しが原因なのは1件だけです。残りの2件は、アプリが自動で送り直したものでした。どこまで直しますか？",
+          choices: [
+            "サーバーとボタン：3件とも防げる（おすすめ）",
+            "ボタンだけ：防げるのは1件",
+          ],
+          chosen: "サーバーとボタン：3件とも防げる（おすすめ）",
+        },
+        {
+          question: "サーバーが同じ支払いを二重に受け付けないようにしてから、ボタンを直します。始めますか？",
+          choices: ["始める", "内容を変える"],
+          chosen: "始める",
+        },
+        { write: "src/api/charge.ts" },
+        { write: "src/checkout/PayButton.tsx" },
+        { write: "tests/charge.test.ts" },
+        { run: "npm test" },
+        {
+          answer: "できました。",
+          text: "2度押しでも送り直しでも、請求は1回だけになります。どちらもテストを加えて確かめました。",
+        },
+      ],
+    },
+    {
+      skill: "goal-driven-development",
+      request: "件数が多いと書き出しが途中で止まるので、直して",
+      without: [
+        { read: "src/api/export.ts" },
+        { write: "src/api/export.ts" },
+        { run: "npm test" },
+        {
+          answer: "できました。",
+          text: "書き出しの制限時間を延ばしました。テストはすべて通っています。",
+        },
+      ],
+      with: [
+        { skill: "goal-driven-development" },
+        { read: "src/api/export.ts" },
+        {
+          question: "計画です（別の担当も確認済み）。少しずつ書き出す形に直し、10万件の注文を最後まで書き出せたら完了とします。これで直して、プルリクエストを作ってよいですか？",
+          choices: ["それで進める", "計画を変える"],
+          chosen: "それで進める",
+        },
+        { write: "src/api/export.ts" },
+        { write: "tests/export.test.ts" },
+        { run: "npm test" },
+        { run: "git commit" },
+        {
+          agent: "レビュー担当",
+          task: "依頼は、途中で止まる書き出しを直すこと。10万件を最後まで書き出せたら完了。問題を探して。",
+          steps: [{ run: "git diff main" }],
+          result: "問題は見つかりませんでした。",
+        },
+        { run: "git push" },
+        { run: "gh pr create --draft" },
+        { say: "プルリクエストのレビューを依頼しました。" },
+        { run: "gh pr checks" },
+        { run: "gh pr view --comments" },
+        { run: "gh pr ready" },
+        {
+          answer: "プルリクエストの準備ができました。",
+          text: "10万件の注文を最後まで書き出せることを、新しいテストで確かめました。自動チェックとレビューも通っています。マージするかどうかは、お任せします。",
+        },
+      ],
+    },
+    {
+      skill: "interface-design",
+      request: "注文履歴の画面をデザインしてくれる？",
+      without: [
+        { read: "src/api/orders.ts" },
+        { write: "src/orders/History.tsx" },
+        { write: "src/orders/history.css" },
+        {
+          answer: "できました。",
+          text: "青い見出しと、影の付いたカードで、注文を新しい順に並べました。",
+        },
+      ],
+      with: [
+        { skill: "interface-design" },
+        { read: "src/api/orders.ts" },
+        {
+          question: "この画面は、何のために開くことがいちばん多いですか？",
+          choices: ["配達の状況を見る", "同じ物をまた買う", "領収書を探す"],
+          chosen: "配達の状況を見る",
+        },
+        { read: "interface-design/assets/wireframe-kit.html" },
+        { write: "/tmp/order-history.html" },
+        { run: checkWireframe },
+        {
+          question:
+            "色より先に、配置を決めましょう。白黒の下書きを3案、1つのページに並べました。どれで作りますか？",
+          choices: [
+            "一覧：届く日がいちばん上に出る（おすすめ）",
+            "カード：商品の写真が大きい",
+            "表：一度にたくさんの注文が見える",
+          ],
+          chosen: "一覧：届く日がいちばん上に出る（おすすめ）",
+        },
+        { read: "src/theme/tokens.css" },
+        { write: "src/orders/History.tsx" },
+        {
+          answer: "できました。",
+          text: "届く日がいちばん上に出ます。色はアプリで決めてあるものを使い、明るい表示にも暗い表示にも合わせました。読み込み中、エラー、注文がないときの画面も作りました。",
+        },
+      ],
+    },
+  ],
+};

@@ -33,18 +33,13 @@ interface Props {
   /** The steps with it. */
   with: Step[];
   /**
-   * The name of the side with the skill, instead of "With the skill". On a
-   * phone there is room for about 16 letters.
-   */
-  withName?: string;
-  /**
    * On a skill page: narrower than 48rem, so always one window, and with its
    * own soft light, because nothing is behind it.
    */
   inPage?: boolean;
 }
 
-const { request, without, withName, inPage } = Astro.props;
+const { request, without, inPage } = Astro.props;
 const withSteps = Astro.props.with;
 
 const lang = toLang(Astro.locals.starlightRoute.locale);
@@ -60,7 +55,7 @@ checkConversation(
 );
 const sides = [
   { side: "without", name: t.withoutSkill, steps: without },
-  { side: "with", name: withName ?? t.withSkill, steps: withSteps },
+  { side: "with", name: t.withSkill, steps: withSteps },
 ];
 const group = `conversation-${crypto.randomUUID()}`;
 
@@ -860,7 +855,7 @@ const call = (step: ToolStep) => {
           visibility: hidden;
         }
         .windows:has(input[value="without"]:checked) [data-side="without"] {
-          visibility: visible;
+          visibility: inherit;
         }
         .name {
           visibility: hidden;
@@ -891,7 +886,7 @@ const call = (step: ToolStep) => {
         }
       }
       /* Smaller dots and names, up to where the longest names fit beside them. */
-      @media (width < 24rem) {
+      @media (width < 27.5rem) {
         @container (width < 48rem) {
           .dots {
             gap: 4px;
@@ -915,10 +910,14 @@ const call = (step: ToolStep) => {
           }
         }
       }
-      @media (width < 22.5rem) {
+      /* No dots on the narrowest phones: the names need their room. */
+      @media (width < 23rem) {
         @container (width < 48rem) {
+          .dots {
+            visibility: hidden;
+          }
           .tabs {
-            font-size: 12px;
+            padding-left: 0;
           }
         }
       }

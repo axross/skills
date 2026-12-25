@@ -18,7 +18,7 @@ const en = {
   copied: "Copied the command.",
   copyFailed: "Could not copy. The command is selected, so copy it yourself.",
   withoutSkill: "Without the skill",
-  withSkill: "With the skill",
+  withSkill: "Better with the skill",
   commonExamples:
     "The left column shows common examples. It does not always happen.",
   /** The example conversation. Screen readers hear the names and the kinds. */
@@ -50,7 +50,7 @@ const ja: typeof en = {
   copyFailed:
     "コピーできませんでした。コマンドを選択した状態にしたので、手でコピーしてください。",
   withoutSkill: "スキルなし",
-  withSkill: "スキルあり",
+  withSkill: "スキルで改善",
   commonExamples:
     "左の列は、起こりがちな例です。必ずそうなるわけではありません。",
   terminal: {

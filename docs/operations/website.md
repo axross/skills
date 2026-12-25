@@ -187,8 +187,17 @@ text: the page breaks a long path after a slash, and keeps a command flag such a
 and `agent`, and command flags out of `answer`, `agent` and a finding's
 `severity`, which are not broken that way.
 
-The home page shows the same kind of conversation, held in
-[`Home.astro`](../../site/src/components/Home.astro).
+In every conversation the two sides are named "Without the skill" and "Better
+with the skill", in Japanese 「スキルなし」 and 「スキルで改善」. The columns of
+the "What changes" table have the same names. Both read them from
+[`i18n.ts`](../../site/src/i18n.ts).
+
+The home page shows three conversations of the same kind, held in
+[`home-examples.ts`](../../site/src/data/home-examples.ts). A visitor picks one
+with a button that names its skill. The next one also appears every 30 seconds,
+until the visitor presses the pause button or uses the examples in another way.
+[`Showcase.astro`](../../site/src/components/Showcase.astro) holds the rules for
+that.
 
 ## What the build checks
 

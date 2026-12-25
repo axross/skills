@@ -1,0 +1,369 @@
+---
+// Example conversations of a few skills, and the buttons that choose one. All
+// lie in one grid cell, so the height is the tallest one's and nothing below
+// moves. Radio buttons and CSS do the choosing, so it works without JavaScript.
+// The script only moves on to the next example every 30 seconds. A browser
+// without `:has()`, and a printed page, get all examples one below another.
+import Pause from "@lucide/astro/icons/pause";
+import Play from "@lucide/astro/icons/play";
+import type { Example } from "../data/home-examples";
+import { toLang } from "../i18n";
+import { getSkills } from "../skills";
+import SkillIcon from "./SkillIcon.astro";
+import Terminal from "./Terminal.astro";
+
+interface Props {
+  /** Three examples. The styles below count on that number. */
+  examples: Example[];
+}
+
+const { examples } = Astro.props;
+const lang = toLang(Astro.locals.starlightRoute.locale);
+const skills = new Map(
+  (await getSkills(lang)).map((skill) => [skill.id, skill]),
+);
+const items = examples.map(({ skill, ...conversation }) => {
+  const { title, icon } = skills.get(skill)!;
+  return { title, icon, conversation };
+});
+const t = {
+  en: {
+    pick: "Pick a skill to see the difference",
+    pause: "Pause the examples",
+    play: "Change the examples automatically",
+  },
+  ja: {
+    pick: "スキルを選んで、違いを見る",
+    pause: "自動の切り替えを止める",
+    play: "自動で切り替える",
+  },
+}[lang];
+---
+
+<div class="showcase">
+  <fieldset data-pagefind-ignore>
+    <legend class="sr-only">{t.pick}</legend>
+    <div class="lead-in">
+      <span aria-hidden="true">{t.pick}</span>
+      <button
+        type="button"
+        class="toggle"
+        data-pause={t.pause}
+        data-play={t.play}
+        aria-label={t.pause}
+        hidden
+      >
+        <Pause aria-hidden="true" />
+        <Play aria-hidden="true" />
+      </button>
+    </div>
+    <div class="choices">
+      {
+        items.map(({ title, icon }, i) => (
+          <label>
+            <input
+              type="radio"
+              name="showcase"
+              value={i}
+              checked={i === 0}
+              autocomplete="off"
+            />
+            <span class="choice">
+              <SkillIcon name={icon} />
+              <span class="name" data-label={title}>
+                {title}
+              </span>
+            </span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <div class="panels">
+    {
+      /* Search reads the first example only, as the others are hidden. */
+      items.map(({ title, conversation }, i) => (
+        <div
+          class="panel"
+          data-panel={i}
+          data-pagefind-ignore={i > 0 ? "" : undefined}
+        >
+          <p class="skill" data-pagefind-ignore>
+            {title}
+          </p>
+          <Terminal {...conversation} />
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .showcase {
+    margin-top: 28px;
+  }
+  fieldset {
+    display: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .lead-in {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    color: var(--mu);
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+  .choices {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  label {
+    position: relative;
+    min-width: 0;
+    cursor: pointer;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 100%;
+    min-height: 46px;
+    padding: 6px 16px;
+    border: 1px solid var(--ln);
+    border-radius: 11px;
+    background: var(--pn);
+    color: var(--mu);
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .choice :global(svg) {
+    flex: none;
+    width: 17px;
+    height: 17px;
+  }
+  .choice .name {
+    display: grid;
+    min-width: 0;
+    justify-items: center;
+  }
+  /* As wide as the bold name, so choosing moves nothing. */
+  .choice .name::before {
+    content: attr(data-label);
+    content: attr(data-label) / "";
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 600;
+  }
+  label:hover .choice {
+    border-color: var(--mu);
+    color: var(--ink);
+  }
+  input:checked + .choice {
+    border-color: var(--ac);
+    background: var(--up);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  input:checked + .choice :global(svg) {
+    color: var(--ac);
+  }
+  input:focus-visible + .choice {
+    outline: 2px solid var(--ac);
+    outline-offset: 2px;
+  }
+
+  /* WebKit stops matching :focus-visible once an arrow key moves the choice. */
+  @supports (font: -apple-system-body) {
+    input:focus + .choice {
+      outline: 2px solid var(--ac);
+      outline-offset: 2px;
+    }
+  }
+
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--mu);
+    cursor: pointer;
+  }
+  .toggle[hidden] {
+    display: none;
+  }
+  .toggle :global(svg) {
+    grid-area: 1 / 1;
+    width: 17px;
+    height: 17px;
+  }
+  .toggle:hover {
+    color: var(--ink);
+  }
+  .toggle:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: -4px;
+    border-radius: 10px;
+  }
+  .toggle :global(.lucide-play),
+  .showcase[data-state="off"] .toggle :global(.lucide-pause) {
+    visibility: hidden;
+  }
+  .showcase[data-state="off"] .toggle :global(.lucide-play) {
+    visibility: visible;
+  }
+
+  .skill {
+    margin: 28px 0 0;
+    font-weight: 600;
+  }
+  .panels :global(.terminal:not(.in-page)) {
+    margin-top: 18px;
+  }
+  @supports selector(:has(a)) {
+    @media screen {
+      fieldset {
+        display: block;
+      }
+      .skill {
+        display: none;
+      }
+      .panels {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .panel {
+        grid-area: 1 / 1;
+        display: grid;
+        min-width: 0;
+        visibility: hidden;
+      }
+      .showcase:has(input[value="0"]:checked) [data-panel="0"],
+      .showcase:has(input[value="1"]:checked) [data-panel="1"],
+      .showcase:has(input[value="2"]:checked) [data-panel="2"] {
+        visibility: visible;
+      }
+      .panel :global(.terminal) {
+        display: grid;
+        grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+        width: 100%;
+      }
+    }
+  }
+
+  @media (max-width: 43.75rem) {
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .choice {
+      min-height: 54px;
+      padding: 6px 4px;
+      font-size: 13px;
+      text-align: center;
+    }
+    .choice :global(svg) {
+      display: none;
+    }
+  }
+  @media (max-width: 22.5rem) {
+    .choices {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .choice {
+      min-height: 46px;
+    }
+  }
+
+  /* The bar fills while the next change comes nearer. */
+  .showcase[data-state="on"] input:checked + .choice::after {
+    content: "";
+    position: absolute;
+    inset: auto 10px 0;
+    height: 2px;
+    background: var(--ac);
+    transform: scaleX(var(--done, 0));
+    transform-origin: left;
+  }
+</style>
+
+<script>
+  // 30 seconds, counted in ticks and not by the clock: a hidden tab or a
+  // sleeping computer then adds nothing.
+  const TICK_MS = 200;
+  const TICKS = 150;
+
+  const showcase = document.querySelector<HTMLElement>(".showcase");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (showcase && !still && CSS.supports("selector(:has(a))")) {
+    const picker = showcase.querySelector("fieldset")!;
+    const toggle = showcase.querySelector<HTMLButtonElement>(".toggle")!;
+    const panels = showcase.querySelector<HTMLElement>(".panels")!;
+    const radios = [
+      ...showcase.querySelectorAll<HTMLInputElement>('[name="showcase"]'),
+    ];
+
+    let on = true;
+    let hovered = false;
+    let inView = false;
+    let ticks = 0;
+    const turn = (value: boolean) => {
+      on = value;
+      ticks = 0;
+      showcase.dataset.state = on ? "on" : "off";
+      toggle.ariaLabel = (on ? toggle.dataset.pause : toggle.dataset.play)!;
+    };
+    turn(true);
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => turn(!on));
+
+    // Using the examples in any other way stops the change for good.
+    for (const type of ["click", "keydown", "focusin", "change"]) {
+      showcase.addEventListener(type, ({ target }) => {
+        if (on && !toggle.contains(target as Node)) turn(false);
+      });
+    }
+
+    // These only hold the time.
+    panels.addEventListener("pointerenter", ({ pointerType }) => {
+      hovered = pointerType === "mouse";
+    });
+    panels.addEventListener("pointerleave", () => {
+      hovered = false;
+    });
+    new IntersectionObserver((entries) => {
+      inView = entries.at(-1)!.isIntersecting;
+    }).observe(picker);
+
+    setInterval(() => {
+      if (on && inView && !hovered && !document.hidden) ticks += 1;
+      if (ticks === TICKS) {
+        ticks = 0;
+        const next = radios.findIndex((radio) => radio.checked) + 1;
+        radios[next % radios.length].checked = true;
+      }
+      showcase.style.setProperty("--done", String(ticks / TICKS));
+    }, TICK_MS);
+  }
+</script>
