@@ -25,9 +25,12 @@ Run these commands from the project root and keep using the same shell.
 ```bash
 validator_tmp=$(mktemp -d /tmp/technical-writing.XXXXXXXX) &&
   cp -R "$skill_dir/scripts" "$validator_tmp/" &&
-  scripts_dir="$validator_tmp/scripts" &&
+  scripts_dir=$(cd "$validator_tmp/scripts" && pwd -P) &&
   npm ci --prefix "$scripts_dir" --ignore-scripts
 ```
+
+`pwd -P` resolves symlinks before npm reads the lockfile. On macOS, passing
+`/tmp` through `--prefix` can make npm report a missing `scripts` package.
 
 Keep the temporary directory through the last checkout or export check.
 Afterward, remove it with `rm -rf "$validator_tmp"`.
