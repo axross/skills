@@ -321,6 +321,8 @@ const call = (step: ToolStep) => {
     --t: light-dark(#262725, #ececea);
     --s: light-dark(#0c0d0c, #fff);
     --d: light-dark(#50534f, #c6c6c2);
+    /* dim on purpose, below 4.5:1: a choice that was not picked. */
+    --faint: light-dark(#83867f, #82827e);
     --r: light-dark(#0000001c, #ffffff24);
     --q: light-dark(#0000000a, #ffffff0d);
     --w: light-dark(#844400, #ffc48a);
@@ -514,7 +516,7 @@ const call = (step: ToolStep) => {
     );
     padding: 16px 22px 18px;
   }
-  /* How far the icon stands below its usual place, in this step and the next. */
+  /* how far the icon stands below its usual place, in this step and the next. */
   .step {
     --drop: 0px;
     --next-drop: 0px;
@@ -602,7 +604,7 @@ const call = (step: ToolStep) => {
     display: grid;
     grid-template-columns: 2ch minmax(0, 1fr);
   }
-  /* The icon stands beside the heading, inside the frame's edge. */
+  /* the icon stands beside the heading, inside the frame's edge. */
   .question {
     --drop: var(--question-drop);
   }
@@ -636,8 +638,7 @@ const call = (step: ToolStep) => {
     padding: 4px 6px;
     border: 1px solid transparent;
     border-radius: 6px;
-    /* Dim on purpose, below 4.5:1: the chosen item is the one to read. */
-    color: light-dark(#83867f, #82827e);
+    color: var(--faint);
   }
   @media (prefers-contrast: more) {
     .question li {
