@@ -1,0 +1,78 @@
+---
+title: End-to-End Testing
+description: Walk a real user journey against a real build.
+skill: end-to-end-testing
+area: review
+icon: route
+sidebar:
+  order: 4
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="The checkout test waits 3 seconds and fails when the server is slow. Can you make it wait 10?"
+  without={[
+    { read: "e2e/checkout.spec.ts" },
+    { write: "e2e/checkout.spec.ts" },
+    { run: "npx playwright test checkout" },
+    {
+      answer: "Yes, done.",
+      text: "It now waits 10 seconds, and it passes.",
+    },
+  ]}
+  with={[
+    { skill: "end-to-end-testing" },
+    { read: "end-to-end-testing/references/conventions.md" },
+    { read: "e2e/checkout.spec.ts" },
+    { say: "A fixed wait can still be too short on a slow day, and it wastes time on a fast one." },
+    {
+      question: "Wait for the order number to appear instead of a longer fixed time?",
+      choices: [
+        "Yes, wait for the order number",
+        "No, just make it 10 seconds",
+      ],
+      chosen: "Yes, wait for the order number",
+    },
+    { write: "e2e/checkout.spec.ts" },
+    { run: "npx playwright test checkout" },
+    { run: "npx playwright test" },
+    { search: "waitForTimeout" },
+    { read: "e2e/sign-up.spec.ts" },
+    { read: "e2e/reset-password.spec.ts" },
+    {
+      answer: "Fixed, without a fixed wait.",
+      text: "The test now goes on as soon as the order number appears, with a 10-second limit, and all tests pass. Two other tests wait a fixed time too.",
+    },
+  ]}
+/>
+
+## When to use it
+
+- You want proof that a journey such as sign-up works in the running app
+- An end-to-end test passes one time and fails the next
+- You want to know which important journeys have no test yet
+
+## What changes
+
+<Compare
+  rows={[
+    [
+      "Starts with whatever is easiest to test",
+      "Starts with the journeys where a failure matters most.",
+    ],
+    [
+      "Replaces parts of the app with fakes until the test passes",
+      "Drives the running app through the browser, device or client that people use.",
+    ],
+    [
+      "Finds things on the screen by their wording or position",
+      "Prefers test IDs that are meant to stay the same.",
+    ],
+    [
+      "Depends on an outside service, so its outage fails the run",
+      "Keeps outside services out of the automated run, and checks those journeys by hand.",
+    ],
+  ]}
+/>
