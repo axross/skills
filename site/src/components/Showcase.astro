@@ -254,7 +254,9 @@ const t = {
     margin: 28px 0 0;
     font-weight: 600;
   }
+  /* the width is given, as a grid item with auto margins would shrink. */
   .showcase .panels :global(.example) {
+    width: 100%;
     margin-top: 18px;
   }
   @supports selector(:has(a)) {

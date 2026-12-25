@@ -201,19 +201,19 @@ until the visitor presses the pause button or uses the examples in another way.
 [`Showcase.astro`](../../site/src/components/Showcase.astro) holds the rules for
 that.
 
-They must show the difference at a glance:
+The conversations must show the difference at a glance:
 
 - Keep only the steps that show the difference. The note under the terminal says
   that some are left out.
-- `outcomes` says how each side ends. It stands above the conversation, or,
-  where only one window fits, in the tab at half the width. Keep it to a few
+- Say in `outcomes` how each side ends. The line stands above the conversation,
+  or, where only one window fits, in the tab at half the width. Keep it to a few
   words, let both sides answer the same concern, and claim nothing that the
   conversation does not show.
-- The side without the skill can use `reply` for what the user finds afterwards.
+- Use `reply` on the side without the skill for what the user finds afterwards.
   The rules for a fair comparison above still hold.
-- The terminal fits a screen of at least 515px in height. A conversation that does not fit
-  scrolls inside its window. At 1280px by 800px each one SHOULD fit without
-  scrolling.
+- Keep each conversation short. At 1280px by 800px it SHOULD fit without
+  scrolling. The terminal fits a screen of at least 515px in height, and a longer
+  conversation scrolls inside its window.
 
 ## What the build checks
 
