@@ -13,9 +13,9 @@ interface Props {
 // ASCII character follows. Japanese brackets and punctuation around either stay
 // with it, so that no line starts with a comma or ends with an opening bracket.
 // A line can break beside a kept run where it could not in plain text, so a flag
-// takes more of these marks than a path does.
+// takes more of these marks than a path does, and a `’s` after it.
 const parts = Astro.props.text.split(
-  /([「『（【]*[!-~]*\/[!-~]*[、。，．）」』】！？：]*|[「『（【〔〈《［｛“‘]*(?<![!-~])["'`(\[{]*-[!-~]+[、。，．）」』】〕〉》］｝”’！？：；・…]*)/,
+  /([「『（【]*[!-~]*\/[!-~]*[、。，．）」』】！？：]*|[「『（【〔〈《［｛〝〘〖｟“‘]*(?<![!-~])["'`(\[{]*-[!-~]+(?:[、。，．）」』】〕〉》］｝〟〙〗｠”！？：；・…‥〜]|’[A-Za-z]*)*)/,
 );
 // About the length that still fits on one line at the narrowest width, 320px.
 const LONG = 26;
