@@ -1,0 +1,66 @@
+---
+title: Software Development
+description: Keep a change focused and prove what it preserves.
+skill: software-development
+area: deliver
+icon: code
+sidebar:
+  order: 4
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="Let this function take a currency."
+  without={[
+    { read: "src/lib/price.ts" },
+    { write: "src/lib/price.ts" },
+    { run: "npm test" },
+    {
+      answer: "Done.",
+      text: "formatPrice now takes a currency as its second argument. Tests pass.",
+    },
+  ]}
+  with={[
+    { skill: "software-development" },
+    { read: "src/lib/price.ts" },
+    { say: "Before changing it, I'll check what calls it and what it prints now." },
+    { search: "formatPrice" },
+    { read: "README.md" },
+    { run: "node scripts/print-prices.js" },
+    { write: "src/lib/price.ts" },
+    { write: "tests/price.test.ts" },
+    { run: "node scripts/print-prices.js" },
+    { run: "npm run format" },
+    { run: "npm run lint" },
+    { run: "npm test" },
+    {
+      answer: "Three places already call it.",
+      text: "I made the currency optional, and they print the same prices as before. A new test covers another currency.",
+    },
+  ]}
+/>
+
+## When to use it
+
+- You change code that others already use
+- One bug shows up in more than one place
+- You need to know how the installed version of a library behaves
+
+## What changes
+
+<Compare
+  rows={[
+    ["Changes a function and breaks its other callers", "Keeps the behavior that existing callers rely on."],
+    [
+      "Guesses the command for tests or a build",
+      "Looks for the documented command, and asks when there is none.",
+    ],
+    [
+      "Answers from memory of the latest version",
+      "Checks the documentation for the version that is installed.",
+    ],
+    ["Tidies unrelated code along the way", "Changes only what the task needs."],
+  ]}
+/>

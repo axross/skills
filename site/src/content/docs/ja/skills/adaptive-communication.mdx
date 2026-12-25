@@ -1,0 +1,73 @@
+---
+title: Adaptive Communication
+description: 相手が判断しやすい形で、質問し、報告します。
+skill: adaptive-communication
+area: investigate
+icon: messages-square
+sidebar:
+  order: 2
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="注文データを書き出せるようにして"
+  without={[
+    { read: "src/api/orders.ts" },
+    { write: "src/api/export.ts" },
+    { write: "src/orders/ExportButton.tsx" },
+    { run: "npm test" },
+    {
+      answer: "できました。",
+      text: "書き出しを追加しました。変更点：",
+      list: [
+        "書き出し用のAPIを追加",
+        "注文一覧の画面に書き出しボタンを追加",
+        "書き出したファイルは30日間残します。変えたい場合は教えてください。",
+      ],
+    },
+  ]}
+  with={[
+    { skill: "adaptive-communication" },
+    { read: "src/api/orders.ts" },
+    { read: "docs/data-retention.md" },
+    {
+      question: "書き出したファイルは、何日残しますか？今の保存ルールでは、お客さまのファイルは7日です。",
+      choices: ["今のルールと同じ7日（おすすめ）", "30日：ダウンロードできる期間は延びるが、ルールの変更が必要"],
+      chosen: "今のルールと同じ7日（おすすめ）",
+    },
+    {
+      question: "作る前に確認させてください。書き出し用のAPIと、注文一覧の画面のボタンを追加します。ファイルは7日で削除します。ほかは変えません。",
+      choices: ["この内容で進める", "直したいところがある"],
+      chosen: "この内容で進める",
+    },
+    { write: "src/api/export.ts" },
+    { write: "src/orders/ExportButton.tsx" },
+    { run: "npm test" },
+    {
+      answer: "書き出し機能を追加しました。",
+      text: "書き出し用のAPIと、注文一覧の画面のボタンです。ファイルは7日で削除する設定です。テストは通りましたが、実際のダウンロードは試していません。",
+    },
+  ]}
+/>
+
+## こんなときに
+
+- エージェントの質問に、コードを読まないと答えられないとき
+- エージェントの報告が長くて、肝心の結果が埋もれているとき
+- 自分の使う言語で、質問や報告をしてほしいとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    ["結果より先に、作業の経緯を語る", "最初に答えを伝えます。"],
+    ["長い報告の中に、質問が埋もれる", "目に留まる場所で、判断に必要な情報を添えて質問します。"],
+    [
+      "失敗した確認や飛ばした確認を、報告に書かない",
+      "どの確認かを示し、何がまだ確かめられていないかも伝えます。",
+    ],
+    ["返事がないと、了承されたとみなす", "質問は未回答のままにして、答えが必要な作業は止めておきます。"],
+  ]}
+/>

@@ -1,0 +1,111 @@
+---
+title: Goal-Driven Development
+description: Define success first, and advance only on evidence.
+skill: goal-driven-development
+area: deliver
+icon: goal
+sidebar:
+  order: 1
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="Large exports stop halfway. Please fix it."
+  without={[
+    { read: "src/export.ts" },
+    { write: "src/export.ts" },
+    { run: "npm test" },
+    {
+      answer: "Fixed.",
+      text: "All tests pass.",
+    },
+  ]}
+  with={[
+    { skill: "goal-driven-development" },
+    { run: "gh issue list --search export && gh pr list --search export" },
+    { run: "gh issue view 31 --comments" },
+    { read: "AGENTS.md" },
+    { read: "src/export.ts" },
+    { say: "This is issue #31, with no pull request or plan yet. From the code, only the first page of rows is read, so a large export is cut short. Your project keeps plans in the issue. I'll plan the fix first." },
+    { write: "plan.md" },
+    {
+      agent: "Plan reviewer",
+      task: "Large exports stop halfway. Check the cause and that this plan solves it.",
+      steps: [
+        { read: "plan.md" },
+        { read: "src/export.ts" },
+      ],
+      result: "I found no gap.",
+    },
+    { run: "gh issue comment 31 --body-file plan.md" },
+    {
+      question: "The plan is in issue #31: read every page of rows. It's solved when a test exporting 50,000 rows gets every row. May I build it, push a branch, open a draft pull request, watch its checks, and mark it ready once they and the reviews pass? I recommend all of it, so only the merge is left to you.",
+      choices: [
+        "Yes, all of it (recommended)",
+        "Build it, but don't push",
+        "Change the plan first",
+      ],
+      chosen: "Yes, all of it (recommended)",
+    },
+    { run: "git switch -c fix-large-exports" },
+    { write: "tests/export.test.ts" },
+    { run: "npm test" },
+    { write: "src/export.ts" },
+    { run: "npm test" },
+    { run: "git diff main" },
+    {
+      agent: "Code reviewer",
+      task: "Large exports stop halfway. Check the change against that and the approved plan. My reasoning is left out.",
+      steps: [
+        { read: "plan.md" },
+        { run: "git diff main" },
+      ],
+      result: "I found no problem.",
+    },
+    { run: 'git commit -am "Fix large exports" && git push -u origin fix-large-exports' },
+    { write: "pr.md" },
+    { run: 'gh pr create --draft --title "Fix large exports" --body-file pr.md' },
+    {
+      agent: "PR reviewer",
+      task: "Large exports stop halfway. Check the whole pull request against that and the approved plan, and post your review.",
+      steps: [
+        { run: "gh pr view 48" },
+        { run: "gh pr diff 48" },
+        { run: 'gh pr review 48 --comment --body "No findings."' },
+      ],
+      result: "Posted. No findings.",
+    },
+    { say: "The check results have arrived. I'll read them and the review." },
+    { run: "gh pr view 48 --json reviews,mergeable,statusCheckRollup" },
+    { run: "gh pr ready 48" },
+    {
+      answer: "Pull request #48 is ready to merge.",
+      text: "The new test failed before the fix and passes now, and the checks and reviews found nothing. I haven't tried real customer data. Merging is yours.",
+    },
+  ]}
+/>
+
+## When to use it
+
+- You hand over a change from request to pull request
+- “All checks pass” but the problem is still there
+- Work has to resume after an interruption
+
+## What changes
+
+<Compare
+  rows={[
+    [
+      "Starts building, then decides what “done” means",
+      "Agrees on observable criteria with you before building.",
+    ],
+    ["Changes the plan quietly along the way", "Asks for approval again when the plan changes."],
+    ["Counts any passing check as proof", "Picks checks that can tell success from failure."],
+    [
+      "Reviews only its own work, or merges by itself",
+      "Has a separate reviewer check the plan, the change and the pull request, and leaves the merge to you.",
+    ],
+  ]}
+/>

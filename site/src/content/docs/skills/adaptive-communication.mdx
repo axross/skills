@@ -1,0 +1,76 @@
+---
+title: Adaptive Communication
+description: Ask and report in a way the reader can act on.
+skill: adaptive-communication
+area: investigate
+icon: messages-square
+sidebar:
+  order: 2
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="Let people export their orders."
+  without={[
+    { read: "src/api/orders.ts" },
+    { write: "src/api/export.ts" },
+    { write: "src/orders/ExportButton.tsx" },
+    { run: "npm test" },
+    {
+      answer: "Done.",
+      text: "I added the export. What changed:",
+      list: [
+        "A new export API",
+        "An export button on the orders page",
+        "Exported files are kept for 30 days. Tell me if you want something else.",
+      ],
+    },
+  ]}
+  with={[
+    { skill: "adaptive-communication" },
+    { read: "src/api/orders.ts" },
+    { read: "docs/data-retention.md" },
+    {
+      question: "How long should we keep the exported files? The current policy keeps customer files for 7 days.",
+      choices: [
+        "7 days, like the current policy (recommended)",
+        "30 days: more time to download, but the policy must change",
+      ],
+      chosen: "7 days, like the current policy (recommended)",
+    },
+    {
+      question: "Before I build it: a new export API and a button on the orders page, with files deleted after 7 days. Nothing else changes.",
+      choices: ["Go ahead", "Change something"],
+      chosen: "Go ahead",
+    },
+    { write: "src/api/export.ts" },
+    { write: "src/orders/ExportButton.tsx" },
+    { run: "npm test" },
+    {
+      answer: "I added the export.",
+      text: "A new API and a button on the orders page, set to delete files after 7 days. Tests pass, but I haven't tried an actual download.",
+    },
+  ]}
+/>
+
+## When to use it
+
+- An agent asks questions you cannot answer without reading the code
+- The agent’s reports are long and bury the result
+- You want the agent to ask and report in your language
+
+## What changes
+
+<Compare
+  rows={[
+    ["Tells the story of the work before the result", "Puts the answer first."],
+    [
+      "Buries a question in a long report",
+      "Puts the question where you will see it, with what you need to decide.",
+    ],
+    ["Leaves a failed or skipped check out of the report", "Names it, and what stays unproven."],
+    ["Treats silence as a yes", "Keeps the question open and holds the work that depends on it."],
+  ]}
+/>

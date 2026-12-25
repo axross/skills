@@ -1,0 +1,56 @@
+---
+title: Effective Data Querying
+description: ファイルや実行結果から、必要な情報だけを取り出します。
+skill: effective-data-querying
+area: investigate
+icon: list-filter
+sidebar:
+  order: 3
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="このログに、エラーは何件ある？"
+  without={[
+    { run: "grep ERROR logs/app.log | head" },
+    {
+      answer: "10件です。",
+      text: "ほとんどはデータベースのタイムアウトです。",
+    },
+  ]}
+  with={[
+    { skill: "effective-data-querying" },
+    { run: "rg --version" },
+    { run: "wc -l logs/app.log" },
+    { run: "rg -c ERROR logs/app.log" },
+    {
+      answer: "12件です。",
+      text: "検索ツールで数えたので、8万行を自分で読まずに済みました。",
+    },
+  ]}
+/>
+
+## こんなときに
+
+- ログやデータのファイルが、長すぎて読み切れないとき
+- コマンドが、必要な分よりずっと多くの内容を出力するとき
+- 長く作業するうちに、出力がどんどんたまっていくとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    [
+      "値を1つ知るために、ファイル全体を表示する",
+      "必要な値や件数、該当する部分だけを、ツールで取り出します。",
+    ],
+    ["表示してから、出力の長さに気づく", "先に大きさを確かめ、表示する量に上限をつけます。"],
+    [
+      "途中で切れた一覧を、全部だと思い込む",
+      "一部だけのものとして扱い、全部が必要な作業なら範囲を広げます。",
+    ],
+    ["長い指示ファイルを、冒頭しか読まない", "守るべきルールは、最後まで全部読みます。"],
+  ]}
+/>

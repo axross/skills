@@ -1,0 +1,89 @@
+---
+title: Multiagent Orchestration
+description: Give each agent the right work, material and limits.
+skill: multiagent-orchestration
+area: deliver
+icon: network
+sidebar:
+  order: 2
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="Add a coupon field to checkout. Split the work between agents."
+  without={[
+    {
+      agent: "Writer",
+      task: "Add a coupon field to checkout.",
+      steps: [
+        { write: "src/checkout/Coupon.tsx" },
+        { run: "npm test" },
+        { run: "git commit" },
+      ],
+      result: "Committed. All tests pass. It also checks the expiry date.",
+    },
+    {
+      agent: "Reviewer",
+      task: "Read the writer's report and review the change.",
+      steps: [{ run: "git diff main...HEAD" }],
+      result: "It matches the report. No problems.",
+    },
+    {
+      answer: "All done.",
+      text: "The review found no problems.",
+    },
+  ]}
+  with={[
+    { skill: "multiagent-orchestration" },
+    { read: "docs/coupons.md" },
+    {
+      agent: "Writer",
+      task: "Add a coupon field to checkout, following the coupon rules: expired coupons must not work. Change only the checkout code. Run the tests, review your own diff and commit, but don't push. Report what you checked.",
+      steps: [
+        { read: "docs/coupons.md" },
+        { write: "src/checkout/Coupon.tsx" },
+        { run: "npm test" },
+        { run: "git commit" },
+      ],
+      result: "Self-reviewed and committed. All tests pass. Expired coupons are refused.",
+    },
+    { run: "git diff main...HEAD" },
+    { run: "npm test" },
+    {
+      agent: "Reviewer",
+      task: "The request was to add a coupon field to checkout. Check the change against it and the coupon rules. The writer's report is not included.",
+      steps: [
+        { read: "docs/coupons.md" },
+        { run: "git diff main...HEAD" },
+      ],
+      result: "One problem: an expired coupon still works.",
+    },
+    {
+      answer: "Not finished yet.",
+      text: "An expired coupon still works, so it needs a fix and another review.",
+      warn: true,
+    },
+  ]}
+/>
+
+## When to use it
+
+- One task needs wide reading and careful writing
+- You want a review by an agent that did not write the change
+- An agent stopped halfway and another has to continue
+
+## What changes
+
+<Compare
+  rows={[
+    ["Hands over every small lookup", "Does a single lookup itself, and hands over reading that is large."],
+    ["Passes on a one-line task", "Hands over the files and the requirements, and says what may be changed."],
+    [
+      "Shows the reviewer the writer’s reasoning",
+      "Gives the reviewer the request and the change, and keeps the reasoning out.",
+    ],
+    ["Takes another agent’s “done” at its word", "Checks the files and the results before relying on them."],
+  ]}
+/>

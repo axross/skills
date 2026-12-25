@@ -1,0 +1,107 @@
+---
+title: Goal-Driven Development
+description: 成功の条件を先に決め、根拠を見ながら進めます。
+skill: goal-driven-development
+area: deliver
+icon: goal
+sidebar:
+  order: 1
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="件数が多いと書き出しが途中で止まるので、直して"
+  without={[
+    { read: "src/export.ts" },
+    { write: "src/export.ts" },
+    { run: "npm test" },
+    {
+      answer: "直しました。",
+      text: "テストはすべて通っています。",
+    },
+  ]}
+  with={[
+    { skill: "goal-driven-development" },
+    { run: "gh issue list --search export && gh pr list --search export" },
+    { run: "gh issue view 31 --comments" },
+    { read: "AGENTS.md" },
+    { read: "src/export.ts" },
+    { say: "この件はIssue #31にあります。プルリクエストも計画もまだありません。コードを見る限り、最初の1ページ分の行しか読まないため、件数が多いと途中で切れます。このプロジェクトでは、計画をIssueに残します。まず計画を立てます。" },
+    { write: "plan.md" },
+    {
+      agent: "計画のレビュー担当",
+      task: "件数が多いと書き出しが途中で止まります。原因の見立てと、この計画で解決できるかを確かめてください。",
+      steps: [
+        { read: "plan.md" },
+        { read: "src/export.ts" },
+      ],
+      result: "抜けは見つかりませんでした。",
+    },
+    { run: "gh issue comment 31 --body-file plan.md" },
+    {
+      question: "計画はIssue #31に書きました。すべてのページの行を読むように直し、5万件を書き出すテストで全件がそろえば解決とします。この計画で作って、ブランチをpushし、下書きのプルリクエストを作ってよいですか？そのあとチェックの結果を待ち、レビューとチェックが通ればReadyにします。あなたに残るのはマージだけになるので、すべておすすめします。",
+      choices: ["すべてよい（おすすめ）", "作るだけで、pushはしない", "先に計画を直す"],
+      chosen: "すべてよい（おすすめ）",
+    },
+    { run: "git switch -c fix-large-exports" },
+    { write: "tests/export.test.ts" },
+    { run: "npm test" },
+    { write: "src/export.ts" },
+    { run: "npm test" },
+    { run: "git diff main" },
+    {
+      agent: "コードのレビュー担当",
+      task: "件数が多いと書き出しが途中で止まります。この依頼と承認された計画に照らして、変更を確かめてください。私の考えは渡しません。",
+      steps: [
+        { read: "plan.md" },
+        { run: "git diff main" },
+      ],
+      result: "問題は見つかりませんでした。",
+    },
+    { run: 'git commit -am "Fix large exports" && git push -u origin fix-large-exports' },
+    { write: "pr.md" },
+    { run: 'gh pr create --draft --title "Fix large exports" --body-file pr.md' },
+    {
+      agent: "プルリクエストのレビュー担当",
+      task: "件数が多いと書き出しが途中で止まります。この依頼と承認された計画に照らして、プルリクエスト全体を確かめ、結果を投稿してください。",
+      steps: [
+        { run: "gh pr view 48" },
+        { run: "gh pr diff 48" },
+        { run: 'gh pr review 48 --comment --body "No findings."' },
+      ],
+      result: "投稿しました。指摘はありません。",
+    },
+    { say: "チェックの結果の通知が届きました。結果とレビューを確かめます。" },
+    { run: "gh pr view 48 --json reviews,mergeable,statusCheckRollup" },
+    { run: "gh pr ready 48" },
+    {
+      answer: "プルリクエスト #48 は、マージできる状態になりました。",
+      text: "追加したテストは、直す前は失敗し、直したあとは通ります。チェックとレビューで問題は出ていません。お客さまの実データでは試していません。マージはお任せします。",
+    },
+  ]}
+/>
+
+## こんなときに
+
+- 依頼からプルリクエストまで、変更をまるごと任せるとき
+- 「チェックはすべて通った」のに、問題が直っていないとき
+- 中断した作業を、再開しなければならないとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    [
+      "作り始めてから、何ができれば「完了」かを決める",
+      "作り始める前に、できたかどうか確かめられる条件を、あなたと決めます。",
+    ],
+    ["途中で、黙って計画を変える", "計画が変わるときは、もう一度承認を求めます。"],
+    ["どんなチェックでも、通れば証拠とみなす", "成功と失敗を見分けられる確かめ方を選びます。"],
+    [
+      "自分の作業を自分だけで確かめて終わるか、自分でマージしてしまう",
+      "計画、変更、プルリクエストを別の担当に確かめてもらい、マージはあなたに任せます。",
+    ],
+  ]}
+/>
