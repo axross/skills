@@ -1,0 +1,67 @@
+---
+title: Application Security
+description: 入力や権限の境目を守る、安全なコードを書きます。
+skill: application-security
+area: build
+icon: shield-check
+sidebar:
+  order: 4
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="請求書を /invoices/123 で開けるページを作った。問題ない？"
+  without={[
+    { read: "src/app/invoices/[id]/page.tsx" },
+    { read: "src/db/invoices.ts" },
+    { run: "npm test" },
+    {
+      answer: "大丈夫そうです。",
+      text: "いくつか提案があります：",
+      list: ["読み込み中の表示を足す", "金額に通貨を付けて表示する", "請求書がない場合のテストを足す"],
+    },
+  ]}
+  with={[
+    { skill: "application-security" },
+    { read: "application-security/references/privacy-and-exposure.md" },
+    { read: "src/app/invoices/[id]/page.tsx" },
+    { say: "このページは、ログインしているかを確かめています。本人の請求書かどうかも、どこかで確かめているかを調べます。" },
+    { search: "getInvoice" },
+    { read: "src/db/invoices.ts" },
+    { say: "確かめている処理はありません。ほかのページも、同じ開き方をしているかもしれません。" },
+    {
+      agent: "調査担当",
+      task: "URLの番号でデータを開くページがほかにもあるか調べて。持ち主を確かめているかも見て。",
+      steps: [
+        { search: "params" },
+        { read: "src/app/receipts/[id]/page.tsx" },
+        { read: "src/db/receipts.ts" },
+      ],
+      result: "領収書のページも、持ち主を確かめていません。",
+    },
+    {
+      answer: "2つのページで、他人の情報が見えます。",
+      text: "番号を変えるだけで、他人の請求書や領収書を開けます。アクセスのたびに、持ち主を確かめてください。",
+      warn: true,
+    },
+  ]}
+/>
+
+## こんなときに
+
+- ログイン、入力フォーム、アップロードなど、外部からの入力を受け付けるものを追加するとき
+- コードで個人情報やAPIキーを扱うとき
+- パッケージや、URLの内容を取得するコードを追加するとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    ["入力フォームがブラウザーで行う確認を、そのまま信じる", "すべての入力を、サーバーでもう一度確かめます。"],
+    ["利用者が入力した文字を、HTMLとしてページに入れる", "ふつうの文字として表示し、機能上HTMLが必要な場合は、危険な部分を取り除きます。"],
+    ["利用者が入力したURLを、何でも取得しに行く", "リダイレクト先も含めて、サーバーがアクセスできる宛先を制限します。"],
+    ["秘密のキーを、コードの中やブラウザーから読める場所に置く", "秘密のキーはコードにもブラウザーにも置かず、決めた少数の場所だけで読み込みます。"],
+  ]}
+/>

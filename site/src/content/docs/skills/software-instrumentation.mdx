@@ -1,0 +1,77 @@
+---
+title: Software Instrumentation
+description: Choose logs and metrics that answer real questions.
+skill: software-instrumentation
+area: build
+icon: activity
+sidebar:
+  order: 5
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="Send a sign-up event when the button is pressed."
+  without={[
+    { read: "src/signup/Form.tsx" },
+    { read: "src/lib/analytics.ts" },
+    { write: "src/lib/analytics.ts" },
+    { write: "src/signup/Form.tsx" },
+    { run: "npm test" },
+    {
+      answer: "Done.",
+      text: "The event is sent when the button is pressed.",
+    },
+  ]}
+  with={[
+    { skill: "software-instrumentation" },
+    { read: "software-instrumentation/references/events.md" },
+    { read: "src/signup/Form.tsx" },
+    { read: "src/api/signup.ts" },
+    { read: "src/lib/analytics.ts" },
+    {
+      question: "Should it count button presses, or finished sign-ups?",
+      choices: ["Finished sign-ups", "Button presses"],
+      chosen: "Finished sign-ups",
+    },
+    { say: "Then the press is too early, because the form can still be rejected. I'll send it from the server once the account exists." },
+    { write: "src/lib/analytics.ts" },
+    { write: "src/api/signup.ts" },
+    { write: "src/api/signup.test.ts" },
+    { run: "npm test" },
+    {
+      answer: "It's sent after the account is created.",
+      text: "A rejected form won't count as a sign-up.",
+    },
+  ]}
+/>
+
+## When to use it
+
+- Something fails in production and the logs don't say why
+- You add analytics events or an error tracker
+- An event you expected never arrives
+
+## What changes
+
+<Compare
+  rows={[
+    [
+      "Adds events and metrics that nobody will look at",
+      "Starts from the question each one has to answer.",
+    ],
+    [
+      "Logs an email address or a token to make debugging easier",
+      "Keeps passwords, tokens and personal details out of logs and error reports.",
+    ],
+    [
+      "Starts tracking before the user has agreed",
+      "Waits for consent where your privacy rules require it.",
+    ],
+    [
+      "Lets a failing analytics call break the feature",
+      "Sends events through one shared function, so an analytics error doesn't break the user's task.",
+    ],
+  ]}
+/>

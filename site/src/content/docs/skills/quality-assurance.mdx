@@ -1,0 +1,71 @@
+---
+title: Quality Assurance
+description: Decide whether a check could really catch the failure.
+skill: quality-assurance
+area: review
+icon: badge-check
+sidebar:
+  order: 2
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="Does name.test.ts cover the 20-character name limit?"
+  without={[
+    { read: "src/user/name.test.ts" },
+    { run: "npm test -- name.test.ts" },
+    {
+      answer: "Yes, it does.",
+      text: "It accepts 20 characters, rejects 21, and passes.",
+    },
+  ]}
+  with={[
+    { skill: "quality-assurance" },
+    { read: "quality-assurance/references/proof.md" },
+    { read: "src/user/name.test.ts" },
+    { read: "src/user/name.ts" },
+    { run: "npm test -- name.test.ts" },
+    { say: "The test only uses plain English letters, and for those, bytes and characters give the same count. I'll make the code count bytes for a moment and run it again." },
+    { write: "src/user/name.ts" },
+    { run: "npm test -- name.test.ts" },
+    { say: "It still passes. I'll put the line back." },
+    { write: "src/user/name.ts" },
+    { run: "git diff src/user/name.ts" },
+    {
+      answer: "Only for plain English letters.",
+      text: "The test can't tell characters from bytes. Add a 20-character Japanese name to it.",
+      warn: true,
+    },
+  ]}
+/>
+
+## When to use it
+
+- You want to know what the checks really showed before a merge
+- A change edits CI, lint or build settings
+- You want to know that what you ship will start
+
+## What changes
+
+<Compare
+  rows={[
+    [
+      "Takes a green CI run as proof that everything ran",
+      "Checks which jobs and steps ran, since a skipped one can show green.",
+    ],
+    [
+      "Takes passing tests as proof that the screen looks right",
+      "Counts a check only for what it ran on, and asks for the screen itself to be checked.",
+    ],
+    [
+      "Accepts a looser lint or CI setting because the run is green",
+      "Asks for proof that the check still runs and still fails on a mistake.",
+    ],
+    [
+      "Assumes the app will start because it built",
+      "Checks that what you ship starts, with its real command and settings, under the account it runs as.",
+    ],
+  ]}
+/>

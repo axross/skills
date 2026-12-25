@@ -1,0 +1,63 @@
+---
+title: End-to-End Testing
+description: 実際に動くものを使い、利用者の操作を通しで試します。
+skill: end-to-end-testing
+area: review
+icon: route
+sidebar:
+  order: 4
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="購入のテストは3秒待つ作りで、サーバーが遅いと失敗する。10秒に延ばしてくれる？"
+  without={[
+    { read: "e2e/checkout.spec.ts" },
+    { write: "e2e/checkout.spec.ts" },
+    { run: "npx playwright test checkout" },
+    {
+      answer: "はい、延ばしました。",
+      text: "10秒待つようにして、テストは成功しました。",
+    },
+  ]}
+  with={[
+    { skill: "end-to-end-testing" },
+    { read: "end-to-end-testing/references/conventions.md" },
+    { read: "e2e/checkout.spec.ts" },
+    { say: "決まった秒数だけ待つ作りだと、サーバーが遅いときはそれでも足りないことがあり、速いときは無駄に待ちます。" },
+    {
+      question: "秒数を延ばす代わりに、注文番号が出るのを待つ形にしてもいいですか？",
+      choices: ["はい、注文番号を待つ", "いいえ、10秒に延ばすだけで"],
+      chosen: "はい、注文番号を待つ",
+    },
+    { write: "e2e/checkout.spec.ts" },
+    { run: "npx playwright test checkout" },
+    { run: "npx playwright test" },
+    { search: "waitForTimeout" },
+    { read: "e2e/sign-up.spec.ts" },
+    { read: "e2e/reset-password.spec.ts" },
+    {
+      answer: "直しました。決まった秒数は待ちません。",
+      text: "注文番号が表示され次第、先へ進みます（上限は10秒）。テストはすべて成功しました。ほかにも2件、決まった秒数だけ待つテストがあります。",
+    },
+  ]}
+/>
+
+## こんなときに
+
+- 会員登録などの一連の操作が、動いているアプリで実際にうまくいくことを確かめたいとき
+- E2Eテストが、成功したり失敗したりするとき
+- 大事な操作のうち、まだテストがないものを知りたいとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    ["いちばんテストしやすいものから手を付ける", "失敗したときにいちばん困る操作から始めます。"],
+    ["テストが成功するまで、アプリの一部を偽物に差し替えていく", "利用者が使うブラウザー、端末、クライアントから、動いているアプリを操作します。"],
+    ["画面の要素を、文言や位置で探す", "変えない前提で付けたテストIDを、優先して使います。"],
+    ["外部のサービスに頼り、そのサービスが止まるとテストが失敗する", "外部のサービスは自動で実行するテストに含めず、外部のサービスが必要な操作は手で確かめます。"],
+  ]}
+/>

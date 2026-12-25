@@ -1,0 +1,70 @@
+---
+title: Code Maintainability
+description: 直しやすく、失敗に気づきやすいコードに保ちます。
+skill: code-maintainability
+area: build
+icon: wrench
+sidebar:
+  order: 3
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="バックアップのスクリプトは成功と出るのに、バックアップにデータが入っていない。"
+  without={[
+    { read: "scripts/backup.sh" },
+    { run: "bash scripts/backup.sh" },
+    { run: "psql -l" },
+    { write: "scripts/backup.sh" },
+    { run: "bash scripts/backup.sh" },
+    { run: "ls -l backups" },
+    {
+      answer: "直しました。",
+      text: "読み出すデータベースの指定が違っていました。今はバックアップにデータが入っています。",
+    },
+  ]}
+  with={[
+    { skill: "code-maintainability" },
+    { read: "scripts/backup.sh" },
+    { say: "このスクリプトは、最後の圧縮（gzip）の結果しか返さないので、データベースの読み出しに失敗しても成功になります。まずそこを直します。" },
+    { write: "scripts/backup.sh" },
+    { run: "bash scripts/backup.sh" },
+    { say: "今度は失敗になり、データベースが存在しないと出ました。" },
+    { run: "ls -l backups" },
+    { run: "psql -l" },
+    { write: "scripts/backup.sh" },
+    {
+      question: "失敗した場合でも、空のバックアップファイルは残ります。その場合は削除するようにしますか？",
+      choices: ["はい、削除する", "いいえ、残す"],
+      chosen: "はい、削除する",
+    },
+    { write: "scripts/backup.sh" },
+    { run: "bash scripts/backup.sh" },
+    { run: "gunzip -c \"$(ls -t backups/* | head -n 1)\" | grep -A 3 '^COPY public.orders'" },
+    { run: "DB_NAME=missing bash scripts/backup.sh" },
+    { run: "ls -l backups" },
+    {
+      answer: "直して、失敗が見えるようにもしました。",
+      text: "読み出すデータベースの指定が違っていました。新しいバックアップにはデータが入っています。今は、読み出しに失敗するとスクリプトも失敗で終わり、空のファイルも残りません。最初に試したときの空のファイルは、まだ残っています。読み出しに使うコマンドが見つからない場合と、途中で止めた場合は確かめていません。",
+    },
+  ]}
+/>
+
+## こんなときに
+
+- 読みにくくなったコードを、これからリファクタリングするとき
+- スクリプトやCIのステップが失敗しても、誰も気づかないおそれがあるとき
+- 名前、重複、コードの置き場所を、一貫した考え方で判断したいとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    ["見た目が似ている2つの処理は、何でもまとめる", "両方が同じ理由で変わる場合にだけ、コードを共通にします。"],
+    ["あとで使うかもしれないと、オプションや層を足す", "オプションや層は実際のコードで必要になってから足し、一度きりの処理は使う場所に書きます。"],
+    ["わかりにくい名前を、コメントで説明する", "まず名前や型をもっとよくできないかを試し、コメントは、理由などコードでは表せないことに使います。"],
+    ["共通で使う関数を、最初に使った画面のフォルダーに置いたままにする", "使う側のすべてが依存できる場所に移します。"],
+  ]}
+/>

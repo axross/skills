@@ -1,0 +1,65 @@
+---
+title: Software Instrumentation
+description: 知りたいことに答えられる記録と計測を選びます。
+skill: software-instrumentation
+area: build
+icon: activity
+sidebar:
+  order: 5
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="登録ボタンが押されたら、会員登録のイベントを送って。"
+  without={[
+    { read: "src/signup/Form.tsx" },
+    { read: "src/lib/analytics.ts" },
+    { write: "src/lib/analytics.ts" },
+    { write: "src/signup/Form.tsx" },
+    { run: "npm test" },
+    {
+      answer: "できました。",
+      text: "ボタンが押されたら、イベントを送ります。",
+    },
+  ]}
+  with={[
+    { skill: "software-instrumentation" },
+    { read: "software-instrumentation/references/events.md" },
+    { read: "src/signup/Form.tsx" },
+    { read: "src/api/signup.ts" },
+    { read: "src/lib/analytics.ts" },
+    {
+      question: "数えたいのは、登録が終わった数ですか、ボタンが押された回数ですか？",
+      choices: ["登録が終わった数", "ボタンが押された回数"],
+      chosen: "登録が終わった数",
+    },
+    { say: "それなら、ボタンを押した時点では早すぎます。入力が受け付けられないこともあるので、アカウントが作られた後に、サーバーから送ります。" },
+    { write: "src/lib/analytics.ts" },
+    { write: "src/api/signup.ts" },
+    { write: "src/api/signup.test.ts" },
+    { run: "npm test" },
+    {
+      answer: "アカウントが作られた後に送るようにしました。",
+      text: "受け付けられなかった入力は、登録に数えません。",
+    },
+  ]}
+/>
+
+## こんなときに
+
+- 本番で何かが失敗したのに、ログを見ても原因がわからないとき
+- 分析用のイベントや、エラー監視ツールを追加するとき
+- 届くはずのイベントが、いつまでも届かないとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    ["誰も見ないイベントやメトリクスを追加する", "それぞれがどんな問いに答えるものかを決めるところから始めます。"],
+    ["デバッグしやすいように、メールアドレスやトークンをログに残す", "パスワード、トークン、個人情報は、ログやエラー報告に含めません。"],
+    ["利用者が同意する前に、計測を始める", "プライバシーのルールで同意が必要な場合は、同意を得るまで待ちます。"],
+    ["分析の呼び出しが失敗すると、機能まで壊れる作りにする", "イベントは共通の1つの関数から送り、分析のエラーで利用者の操作が止まらないようにします。"],
+  ]}
+/>

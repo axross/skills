@@ -1,0 +1,62 @@
+---
+title: Unit Testing
+description: 内部の作りではなく、使う側から見える動きをテストします。
+skill: unit-testing
+area: review
+icon: test-tube
+sidebar:
+  order: 3
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="料金計算のコードで関数の名前を変えたら、テストが12件失敗した。直してくれる？"
+  without={[
+    { run: "npm test" },
+    { read: "src/pricing/total.test.ts" },
+    { write: "src/pricing/total.test.ts" },
+    { run: "npm test" },
+    {
+      answer: "直しました。",
+      text: "テストを新しい名前に合わせました。すべて成功しています。",
+    },
+  ]}
+  with={[
+    { skill: "unit-testing" },
+    { read: "unit-testing/references/behavior-and-implementation-details.md" },
+    { run: "npm test" },
+    { read: "src/pricing/total.test.ts" },
+    { read: "src/pricing/total.ts" },
+    { search: "calcDiscount" },
+    { say: "12件とも、名前を変えた関数をテスト用の偽物に差し替えて、呼ばれ方だけを確かめています。どれも金額は確かめていないので、料金の決まりをもとに、返る金額を確かめる形に書き直します。" },
+    { read: "docs/pricing.md" },
+    { write: "src/pricing/total.test.ts" },
+    { run: "npm test" },
+    { run: "npm run format" },
+    { run: "npm run lint" },
+    { run: "npm run typecheck" },
+    {
+      answer: "直して、金額を確かめるテストにしました。",
+      text: "料金計算の内部で名前を変えただけでは、もう失敗しません。",
+    },
+  ]}
+/>
+
+## こんなときに
+
+- 料金や日付などの決まりを追加して、その境目の場合をテストしたいとき
+- テストで実行しているコードなのに、不具合がすり抜けたとき
+- 同じようなテストが増えてきて、安全に減らしたいとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    ["コードの計算式を、そのまま期待値に書き写す", "要件や具体的な計算例をもとに、期待値を求めます。"],
+    ["カバレッジが高ければ、十分にテストできていると考える", "実行された行についても、どのテストでも見つからない間違いがないかを探します。"],
+    ["同じことを確かめるテストケースを、さらに足す", "防ぎたい間違いを見つけられるテストがすでにあれば、それを使います。足すのは、どのテストでも見つけられないときだけです。"],
+    ["裏で動く処理が終わる前に、テストを終わらせる", "処理が終わるのを待ち、そこで起きたエラーも受け取ってから、テストを終えます。"],
+  ]}
+/>

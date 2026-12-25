@@ -1,0 +1,83 @@
+---
+title: Application Security
+description: Write and review code with safe boundaries.
+skill: application-security
+area: build
+icon: shield-check
+sidebar:
+  order: 4
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="I added an invoice page at /invoices/123. Anything wrong?"
+  without={[
+    { read: "src/app/invoices/[id]/page.tsx" },
+    { read: "src/db/invoices.ts" },
+    { run: "npm test" },
+    {
+      answer: "It looks good.",
+      text: "A few suggestions:",
+      list: [
+        "Add a loading screen",
+        "Show amounts with the currency",
+        "Add a test for a missing invoice",
+      ],
+    },
+  ]}
+  with={[
+    { skill: "application-security" },
+    { read: "application-security/references/privacy-and-exposure.md" },
+    { read: "src/app/invoices/[id]/page.tsx" },
+    { say: "The page checks that someone is signed in. I'll see whether anything checks whose invoice it is." },
+    { search: "getInvoice" },
+    { read: "src/db/invoices.ts" },
+    { say: "Nothing does. Other pages may open records the same way." },
+    {
+      agent: "Explorer",
+      task: "Find other pages that open a record by the ID in the address. Say whether each checks the owner.",
+      steps: [
+        { search: "params" },
+        { read: "src/app/receipts/[id]/page.tsx" },
+        { read: "src/db/receipts.ts" },
+      ],
+      result: "The receipt page has the same gap.",
+    },
+    {
+      answer: "Two pages show other people's data.",
+      text: "Changing the number opens someone else's invoice or receipt. Check the owner on every request.",
+      warn: true,
+    },
+  ]}
+/>
+
+## When to use it
+
+- You add sign-in, forms, uploads or anything else that takes outside input
+- The code handles personal data or API keys
+- You add a package, or code that fetches a web address
+
+## What changes
+
+<Compare
+  rows={[
+    [
+      "Trusts the checks that the form runs in the browser",
+      "Checks every input again on the server.",
+    ],
+    [
+      "Puts text from a user into the page as HTML",
+      "Shows it as plain text, and cleans HTML where the feature needs it.",
+    ],
+    [
+      "Fetches whatever web address a user enters",
+      "Limits which addresses the server may reach, including after redirects.",
+    ],
+    [
+      "Puts a secret key in the code or where the browser can read it",
+      "Keeps secret keys out of the code and the browser, and reads them only in a few agreed places.",
+    ],
+  ]}
+/>

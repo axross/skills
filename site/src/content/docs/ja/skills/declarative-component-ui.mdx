@@ -1,0 +1,67 @@
+---
+title: Declarative Component UI
+description: 使っている間も表示が崩れない画面部品を作ります。
+skill: declarative-component-ui
+area: build
+icon: component
+sidebar:
+  order: 2
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="プロジェクトの名前を変えたのに、一覧には古い名前が出る。"
+  without={[
+    { read: "src/projects/Settings.tsx" },
+    { read: "src/projects/List.tsx" },
+    { write: "src/projects/Settings.tsx" },
+    { run: "npm test" },
+    {
+      answer: "直しました。",
+      text: "保存したら、プロジェクトの一覧を読み直すようにしました。",
+    },
+  ]}
+  with={[
+    { skill: "declarative-component-ui" },
+    { read: "declarative-component-ui/references/sync.md" },
+    { read: "src/projects/Settings.tsx" },
+    {
+      agent: "調査担当",
+      task: "プロジェクトの名前を表示する場所と、その読み込み方をすべて調べて。",
+      steps: [
+        { search: "project.name" },
+        { read: "src/projects/List.tsx" },
+        { read: "src/layout/Header.tsx" },
+        { read: "src/layout/RecentProjects.tsx" },
+      ],
+      result: "3か所あり、それぞれが読み込んだ内容を別々に持っています。一覧（絞り込みを含む）、ページのヘッダー、最近使ったプロジェクトのメニューです。",
+    },
+    { say: "保存の処理そのものに問題はなさそうですが、保存しても、この3か所を読み直させる処理がありません。" },
+    { write: "src/projects/Settings.tsx" },
+    { write: "src/projects/Settings.test.tsx" },
+    { run: "npm test" },
+    {
+      answer: "直しました。",
+      text: "保存すると、一覧だけでなく3か所すべてを読み直します。",
+    },
+  ]}
+/>
+
+## こんなときに
+
+- Webアプリやスマホアプリの画面を作ったり、直したりするとき
+- 画面部品の見た目が、ダークモードや新しい場所ではおかしくなるとき
+- リンクを開くと違う画面が出るときや、長い一覧がうまくスクロールしないとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    ["色や余白の値を、部品ごとに直接書き込む", "テーマで名前を付けた値を使うので、テーマを変えると、その値を使うすべての場所に反映されます。"],
+    ["裏での読み直しに失敗すると、画面を空にする", "読み込み済みの内容は残し、失敗したことは別に表示します。"],
+    ["部品そのものに、幅や外側の余白を持たせる", "大きさと位置は親に任せ、部品がほかの場所にも収まるようにします。"],
+    ["アプリ内に飛ぶリンクを、アプリを開いた状態でしか試さない", "リンクからアプリが起動する場合も確かめ、リンクで受け取る値を検証します。"],
+  ]}
+/>
