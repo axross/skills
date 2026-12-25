@@ -24,29 +24,29 @@ the review terms in [Development Workflow](./development-workflow.md) define.
 ## Run the Claude reviewer
 
 Post `@claude review` in a dedicated comment on an open same-repository PR
-targeting `main`. The Action checks the requester's write access and
-[skips forks](./review-automation.md#diagnose-a-missing-review).
+targeting `main` whose author is an owner, member, collaborator or Dependabot.
+The workflow
+[refuses any other PR](./review-automation.md#diagnose-a-missing-review), and the
+Action checks the requester's write access.
 The [workflow](../../.github/workflows/claude-review.yaml) matches the phrase
 anywhere in a new PR comment from an owner, member or collaborator.
 A new matching request supersedes a running review of that PR. Unrelated
 comments leave the run alone.
 
-Before requesting a review, wait over a minute after your last push, because
-GitHub can cache the public lookup for 60 seconds. Then compare the PR's
-recorded base commit (`gh pr view <number> --json baseRefOid`) with the base
-branch's tip (`git ls-remote origin refs/heads/<branch>`). If they differ, merge
-the base branch into the PR branch and push first. A stopped request still
-counts against the four-round post-push cap in [Development
-Workflow](./development-workflow.md). "Target check" under [Review workflow
-properties](./review-automation.md#review-workflow-properties) says what stops a
-request.
+A request needs no wait after a push, and the PR may record an older base than
+the tip of `main`. Do not push or retarget the PR until the round ends, because
+that leaves the round incomplete. A stopped
+request still counts against the four-round post-push cap in [Development
+Workflow](./development-workflow.md). "Source guard", "Target check" and
+"Diff preparation" under
+[Review workflow properties](./review-automation.md#review-workflow-properties)
+say what stops a request.
 
 Use the [review runbook](./review-automation.md) to check access and
 [verify the result](./review-automation.md#diagnose-a-missing-review).
-Optional telemetry uses the `CLAUDE_OTEL_EXPORTER_OTLP_ENDPOINT` repository
-variable and `CLAUDE_OTEL_EXPORTER_OTLP_HEADERS` secret. Leave the endpoint
-unset to disable telemetry. Limit the ingestion token to metrics and logs
-writes because the job receives the headers.
+Each round can send [usage records](./review-automation.md#usage-records) with
+its tokens and cost. The [repository settings](./review-automation.md#repository-settings)
+name their destination. Leave the endpoint unset to send none.
 
 ## Run the Codex reviewer
 

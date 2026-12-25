@@ -173,8 +173,8 @@ This repository's post-push review route is an override of the fallback in
 `multiagent-orchestration` ("Fallback Child Assignment"), stated per host:
 
 - **Claude Code:** In Claude Code sessions, use `@claude review` for post-push
-  review on same-repository PRs targeting `main`. For other PRs the route is
-  unavailable.
+  review on same-repository PRs targeting `main` by an owner, member,
+  collaborator or Dependabot. For other PRs the route is unavailable.
 - **Codex:** In Codex sessions, use `@codex review` for post-push review.
 
 Each provider's setup, invocation and failure handling are in

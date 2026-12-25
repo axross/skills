@@ -203,6 +203,9 @@ follows:
 
 - [Deviation — Claude App token and the Actions token trial](#deviation--claude-app-token-and-the-actions-token-trial)
 - [Deviation — Claude CI review scope](#deviation--claude-ci-review-scope)
+- [Deviation — Claude CI reads prepared diffs](#deviation--claude-ci-reads-prepared-diffs)
+- [Deviation — Claude CI takes unlisted files from the checkout](#deviation--claude-ci-takes-unlisted-files-from-the-checkout)
+- [Deviation — Claude CI divides a review among subagents](#deviation--claude-ci-divides-a-review-among-subagents)
 - [Deviation — Claude Code host mechanics restated in CLAUDE.md](#deviation--claude-code-host-mechanics-restated-in-claudemd)
 - [Deviation — relative links from docs/ to repository files](#deviation--relative-links-from-docs-to-repository-files)
 
@@ -274,12 +277,24 @@ follows:
   at 94f93a49 excludes credentials with contents write access.
 - **Exception.** For Claude CI only, the Claude GitHub App can issue a token
   with contents write access even when the Actions job has read-only access
-  to contents. The workflow uses the App for reviewer attribution and
-  publication. The [standing grant](../../AGENTS.md#standing-grant-for-github-delivery)
+  to contents. The workflow asks for read access to contents, but nobody has
+  observed whether the App token is narrowed. The workflow uses the App for
+  reviewer attribution and publication. The
+  [standing grant](../../AGENTS.md#standing-grant-for-github-delivery)
   limits permitted writes to review output on the requested PR.
+- **Exposure since [#1239](https://github.com/axross/skills/issues/1239).** The
+  job token can also read pull requests. A round's subagents read untrusted PR
+  text with the same tools and tokens as the main session, and only their prompt
+  keeps them from posting. The repository variable `CLAUDE_REVIEW_RUNNER` could
+  move the job to a runner without subprocess isolation, and is not set. The
+  token for the usage records reaches only a step that runs after Claude. A
+  process left over from the review could still read it, so it may only write
+  logs.
 - **Adoption and status.** Active only from the maintainer's merge into
   `main` of the PR closing [#1091](https://github.com/axross/skills/issues/1091).
-  Reassess when App access or Action token handling changes. The Actions token
+  The exposure since #1239 is active only from the maintainer's merge into `main`
+  of the PR for that issue. Reassess when App access, Action token handling, the
+  job's permissions, its runner or the tools of its subagents change. The Actions token
   trial confirmed [summary posting](https://github.com/axross/skills/issues/773#issuecomment-7424096216)
   but left inline posting unconfirmed. Track [live evidence](./review-automation.md#qualify-the-posting-token-after-merge)
   separately from this exception.
@@ -296,6 +311,59 @@ follows:
 - **Adoption and status.** Active only from the maintainer's merge into
   `main` of the PR closing [#1091](https://github.com/axross/skills/issues/1091).
   Reassess if the review route or surrounding-context rule changes.
+
+### Deviation — Claude CI reads prepared diffs
+
+- **Rule.** Code Review ›
+  [Running a Reviewer Safely in CI](https://github.com/axross/skills/blob/310f53fe60bbff6e8fc3023721791f629fb263b0/skills/code-review/references/posted-review-policy.md#running-a-reviewer-safely-in-ci)
+  at 310f53f runs the reviewer against the diff read through the platform API.
+- **Counterexample.** The commands the reviewer may run cannot reliably cut a
+  long `gh pr diff` output into parts, and the diff shows three lines of context.
+- **Exception.** For Claude CI only, the job builds
+  [two diff files](./review-automation.md#what-a-ci-round-can-read) with Git from
+  the merge base and the head. The reviewer uses `gh pr diff` only when a file
+  cannot be read. The rule's aim holds: the base is checked out, the head is not,
+  and both files lie outside the workspace and every instruction path. GitHub can
+  refuse an anchor on a change larger than its own diff shows. The reviewer then
+  posts that finding as a PR comment.
+- **Adoption and status.** Active only from the maintainer's merge into `main`
+  of the PR for [#1239](https://github.com/axross/skills/issues/1239). Reassess
+  if that rule or the preparation changes, or a round shows a prepared diff that
+  differs from the PR's change.
+
+### Deviation — Claude CI takes unlisted files from the checkout
+
+- **Rule.** Code Review ›
+  [Reading Surrounding Context](https://github.com/axross/skills/blob/310f53fe60bbff6e8fc3023721791f629fb263b0/skills/code-review/references/scoping.md#reading-surrounding-context)
+  at 310f53f requires reads at the reviewed revision, not from a local tree that
+  holds another revision.
+- **Counterexample.** A check needs a file that the PR does not change. The
+  checkout holds the tip of `main`, and no head file is on disk.
+- **Exception.** For Claude CI only, the checkout copy counts as the reviewed
+  content of a path that the diff with whole files does not list, or lists with a
+  mode change alone. A merge keeps that content. A path through a symbolic link
+  is judged by the file it resolves to at the head. The exception does not cover
+  a file that `main` renamed and the PR edits. There the reviewer reports a gap if
+  a check depends on the file under its new name.
+- **Adoption and status.** Active only from the maintainer's merge into `main`
+  of the PR for [#1239](https://github.com/axross/skills/issues/1239). Reassess
+  if that rule changes, that diff stops listing every changed path, or a round
+  relies on a copy that differs from the merged content.
+
+### Deviation — Claude CI divides a review among subagents
+
+- **Rule.** Code Review ›
+  [The Reviewer Reports, It Does Not Act](https://github.com/axross/skills/blob/310f53fe60bbff6e8fc3023721791f629fb263b0/skills/code-review/references/escalation.md#the-reviewer-reports-it-does-not-act)
+  at 310f53f tells the reviewer not to delegate the review elsewhere.
+- **Counterexample.** The review plugin hands its steps, such as the search for
+  bugs, to subagents. The rule can be read as forbidding that.
+- **Exception.** For Claude CI only, the main session can use
+  [subagents of the same round](./review-automation.md#subagents-and-model). They
+  return their results to it, and it alone is told to post. The review does not
+  leave the round.
+- **Adoption and status.** Active only from the maintainer's merge into `main`
+  of the PR for [#1239](https://github.com/axross/skills/issues/1239). Reassess
+  if that rule, the plugin's steps or the subagents' tools change.
 
 ### Deviation — Claude Action release tag
 

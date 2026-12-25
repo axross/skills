@@ -4,23 +4,23 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/actions-merge-checks.yaml':
-        - 'actions/checkout@v4'
+        - 'actions/checkout@v7'
         - 'github/gh-actions-lock@verify/v0.5.1'
     '.github/workflows/actions-relock.yaml':
-        - 'actions/checkout@v4'
+        - 'actions/checkout@v7'
         - 'actions/download-artifact@v4'
         - 'actions/upload-artifact@v4'
         - 'github/gh-actions-lock@verify/v0.5.1'
     '.github/workflows/claude-review.yaml':
-        - 'actions/checkout@v4'
+        - 'actions/checkout@v7'
         - 'anthropics/claude-code-action@v1'
     '.github/workflows/merge-checks.yaml':
-        - 'actions/checkout@v4'
+        - 'actions/checkout@v7'
         - 'actions/setup-node@v4'
 dependencies:
-    'actions/checkout@v4':
-        ref: 'v4'
-        commit: 'sha1-11d5960a326750d5838078e36cf38b85af677262'
+    'actions/checkout@v7':
+        ref: 'v7'
+        commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
     'actions/download-artifact@v4':
