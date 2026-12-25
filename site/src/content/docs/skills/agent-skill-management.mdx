@@ -1,0 +1,64 @@
+---
+title: Agent Skill Management
+description: Find out which skill an agent really loads.
+skill: agent-skill-management
+area: write
+icon: package-search
+sidebar:
+  order: 3
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="I updated our release-notes skill, but you still write them the old way."
+  without={[
+    { read: "skills/release-notes/SKILL.md" },
+    { read: ".claude/skills/release-notes/SKILL.md" },
+    {
+      answer: "Your change is there.",
+      text: "Both copies have the new rules. Start a new session and it should pick them up.",
+    },
+  ]}
+  with={[
+    { skill: "agent-skill-management" },
+    { read: "skills/release-notes/SKILL.md" },
+    { say: "I loaded release-notes to see what this session really gets. It came from ~/.claude/skills/, your personal folder, with the old rules." },
+    { run: "diff -r skills/release-notes .claude/skills/release-notes" },
+    {
+      answer: "Another copy is in use.",
+      text: "This project's copy has your change, but your personal skill with the same name takes its place. Rename or remove the personal one, then start a new session. I haven't changed it: that is your call.",
+      warn: true,
+    },
+  ]}
+/>
+
+## When to use it
+
+- An agent ignores a change you made to a skill
+- You are deciding whether a rule belongs in a skill, `AGENTS.md` or your docs
+- You add, update or remove skills in a project
+
+## What changes
+
+<Compare
+  rows={[
+    [
+      "Trusts that the file on disk is what the agent reads",
+      "Loads the skill and checks where it came from and what it says.",
+    ],
+    [
+      "Edits the installed copy, which the next install overwrites",
+      "Edits the source, installs it again and checks that the copies match.",
+    ],
+    [
+      "Makes a new skill for every rule worth keeping",
+      "Makes a skill only when the text must come up by itself during matching work.",
+    ],
+    [
+      "Changes your personal skills to get one to load",
+      "Reports the cause and asks before it touches personal or global skills.",
+    ],
+  ]}
+/>

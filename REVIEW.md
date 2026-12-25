@@ -248,7 +248,13 @@ criteria. Read the context needed at the relevant revision, including every
 explicit scope requirement. This exception, "Claude CI review scope" in
 [Agent Skills](docs/operations/agent-skills.md), replaces only `code-review`'s
 blanket requirement to read every changed file in full. Missing required
-material blocks completion.
+material blocks completion. On this route the base commit is the checked-out tip
+of `main`, wherever this file says to read something at the base. The job
+[prepares head content](docs/operations/review-automation.md#what-a-ci-round-can-read)
+as two diff files, one of them with every line of each changed file. The
+checkout copy counts as the reviewed content only where
+[the register](docs/operations/agent-skills.md#deviation--claude-ci-takes-unlisted-files-from-the-checkout)
+allows it.
 
 Every reviewer, on every route, also checks these:
 

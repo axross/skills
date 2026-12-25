@@ -1,5 +1,5 @@
 ---
-import { toLang, ui } from "../i18n";
+import { toLang } from "../i18n";
 import { getSkillsByArea } from "../skills";
 import SkillIcon from "./SkillIcon.astro";
 
@@ -19,7 +19,6 @@ const areas = await getSkillsByArea(lang);
                 <SkillIcon name={skill.icon} />
                 <span>
                   {skill.title}
-                  {skill.onGitHub && <span class="sr-only">{ui[lang].onGitHub}</span>}
                 </span>
               </a>
             </li>

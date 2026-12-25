@@ -54,6 +54,22 @@ Only `technical-writing` is `true` today.
 `README.md` lists every skill under `skills/` and no other. It is the one
 catalog that links to them, so that readers can open the skill they choose.
 
+## Website pages
+
+The website has a page for each skill in English and in Japanese. Change a
+skill's pages in the same pull request when the change:
+
+- adds, renames or removes the skill, or changes its `# ` heading, because the
+  site's build fails without the page change
+- changes the skill's purpose or scope, or makes a statement on its pages untrue
+
+[Website](./docs/operations/website.md#add-a-skills-pages) says how a page is
+made. A change under `skills/` or `site/` starts a Cloudflare build. Read its
+result on the pull request before the merge, because a failed build does not
+block the merge and leaves the old site up. Where no result appears, as may
+happen for a pull request from a fork,
+[build the site](./docs/operations/website.md#run-and-build) on your machine.
+
 ## Departures from the skills
 
 Each departure below is an exception to a rule of one of the two skills, within
