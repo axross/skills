@@ -55,11 +55,11 @@ frontmatter, so no code changes.
 | `icon`          | A [Lucide](https://lucide.dev/icons/) icon name                        |
 | `sidebar.order` | The position within the area                                           |
 
-A card's `icon`, on a page or in `pending-skills.ts`, MUST NOT be one that marks
-a kind of step in an [example conversation](#write-the-example-conversation):
-`chevron-right`, `eye`, `terminal`, `search`, `pencil`, `message-circle`,
-`question-mark`, `bot`, `reply` or `triangle-exclamation-point`, which is also
-named `triangle-alert` and `alert-triangle`.
+A card's `icon` MUST NOT be one that marks a kind of step in an
+[example conversation](#write-the-example-conversation): `chevron-right`, `eye`,
+`terminal`, `search`, `pencil`, `message-circle`, `question-mark`, `bot`,
+`reply` or `triangle-exclamation-point`, which is also named `triangle-alert`
+and `alert-triangle`.
 
 Write the body like the
 [Code Review page](../../site/src/content/docs/skills/code-review.mdx):
@@ -67,11 +67,6 @@ Write the body like the
 then a "When to use it" list and a "What changes" table in `Compare`. Every
 statement, and everything an agent does with the skill in the conversation, MUST
 agree with the skill's `SKILL.md` and references.
-
-[`pending-skills.ts`](../../site/src/data/pending-skills.ts) is temporary. It
-holds the same facts for the skills that have no page yet, and their entries
-link to `SKILL.md` on GitHub. A page takes precedence over its entry, so adding
-a page needs no edit to the file.
 
 ## Write the example conversation
 
@@ -193,13 +188,14 @@ The home page shows the same kind of conversation, held in
 ## What the build checks
 
 [`check.mjs`](../../site/scripts/check.mjs) reads the built site and the page
-sources.
+sources. It fails the build on each of these, and names the skill or the page:
 
-- **Fails the build:** an internal link or fragment with no target, in a page or
-  in `llms.txt`. The message names the page and the link.
-- **Prints a warning:** a skill folder without a page in both languages, a link
-  to a `SKILL.md` that is not in `skills/`, and a page title that differs from
-  the `# ` heading of its `SKILL.md`.
+- an internal link or fragment with no target, in a page or in `llms.txt`
+- a skill folder with a `SKILL.md` and no page in one of the languages
+- a page for a skill that does not exist, as after a skill is removed or renamed
+- a page title that differs from the `# ` heading of its `SKILL.md`
+- a link to a `SKILL.md` that is not in `skills/`, one in a page's own text
+  included
 
 It reads the sources for the page pairs because Starlight fills in a missing
 Japanese page with the English one.
@@ -209,8 +205,8 @@ has a step of an unknown kind, a missing or unknown field, a value of the wrong
 type, a `chosen` that is not one of its `choices`, or a list that does not end in
 an answer. It also fails when a `skill` step, a subagent's included, names an ID
 that is not exactly the name of a folder under `skills/` with a `SKILL.md`, letter
-case included, or that the site's list of skills, made from the skill pages and
-`pending-skills.ts`, does not hold. The message names the page and the step.
+case included, or that the site's list of skills, made from the skill pages,
+does not hold. The message names the page and the step.
 [`terminal.ts`](../../site/src/terminal.ts) holds these checks, because the build
 does not check types.
 
@@ -218,6 +214,10 @@ A change under `skills/` alone usually starts no build (see
 [Cloudflare](#cloudflare)). Renaming or removing a skill that a conversation
 names therefore fails the next build of the site, not the push that did it, and
 the old site stays up until the conversation is fixed.
+
+A row of a "What changes" table that does not have exactly one text, not blank,
+on each side fails the build too. The message names the page and the row.
+[`Compare.astro`](../../site/src/components/Compare.astro) holds this check.
 
 ## Cloudflare
 

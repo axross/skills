@@ -1,6 +1,5 @@
 import { getCollection } from "astro:content";
 import { areas, type AreaId } from "./data/areas";
-import { pendingSkills } from "./data/pending-skills";
 import type { Lang } from "./i18n";
 
 export interface Skill {
@@ -11,8 +10,6 @@ export interface Skill {
   icon: string;
   order: number;
   href: string;
-  /** No page yet, so `href` leads to the `SKILL.md` on GitHub. */
-  onGitHub: boolean;
 }
 
 export const skillMdUrl = (id: string) =>
@@ -21,22 +18,9 @@ export const skillMdUrl = (id: string) =>
 export const installCommand = (id: string) =>
   `npx skills add axross/skills --skill ${id}`;
 
-/**
- * Every skill in one language. A page's frontmatter wins over the entry in
- * `pending-skills.ts`, and a Japanese page wins over its English one.
- */
+/** Every skill in one language. A Japanese page wins over its English one. */
 export async function getSkills(lang: Lang): Promise<Skill[]> {
-  const skills = new Map<string, Skill>(
-    pendingSkills.map(({ en, ja, ...facts }) => [
-      facts.id,
-      {
-        ...facts,
-        description: lang === "ja" ? ja : en,
-        href: skillMdUrl(facts.id),
-        onGitHub: true,
-      },
-    ]),
-  );
+  const skills = new Map<string, Skill>();
 
   const pages = await getCollection(
     "docs",
@@ -63,7 +47,6 @@ export async function getSkills(lang: Lang): Promise<Skill[]> {
       order:
         sidebar.order ?? skills.get(skill)?.order ?? Number.MAX_SAFE_INTEGER,
       href: lang === "ja" ? `/ja/${path}/` : `/${path}/`,
-      onGitHub: false,
     });
   }
 
