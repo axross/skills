@@ -12,26 +12,76 @@ import Compare from "../../../components/Compare.astro";
 import SkillIntro from "../../../components/SkillIntro.astro";
 
 <SkillIntro
-  request="All tests pass. Are we done?"
+  request="Large exports stop halfway. Please fix it."
   without={[
+    { read: "src/export.ts" },
+    { write: "src/export.ts" },
     { run: "npm test" },
     {
-      answer: "Yes, done.",
-      text: "All 48 tests pass.",
+      answer: "Fixed.",
+      text: "All tests pass.",
     },
   ]}
   with={[
     { skill: "goal-driven-development" },
-    { say: "Passing tests alone don't show it's done. First I'll check what this change was meant to fix." },
-    { run: "gh issue view 31" },
-    { search: "export" },
-    { read: "tests/export.test.ts" },
+    { run: "gh issue list --search export && gh pr list --search export" },
+    { run: "gh issue view 31 --comments" },
+    { read: "AGENTS.md" },
+    { read: "src/export.ts" },
+    { say: "This is issue #31, with no pull request or plan yet. From the code, only the first page of rows is read, so a large export is cut short. Your project keeps plans in the issue. I'll plan the fix first." },
+    { write: "plan.md" },
+    {
+      agent: "Plan reviewer",
+      task: "Large exports stop halfway. Check the cause and that this plan solves it.",
+      steps: [
+        { read: "plan.md" },
+        { read: "src/export.ts" },
+      ],
+      result: "I found no gap.",
+    },
+    { run: "gh issue comment 31 --body-file plan.md" },
+    {
+      question: "The plan is in issue #31: read every page of rows. It's solved when a test exporting 50,000 rows gets every row. May I build it, and also push a branch and open a draft pull request? I recommend both, so it can be reviewed. Merging stays with you.",
+      choices: [
+        "Yes, both (recommended)",
+        "Build it, but don't push",
+        "Change the plan first",
+      ],
+      chosen: "Yes, both (recommended)",
+    },
+    { run: "git switch -c fix-large-exports" },
     { write: "tests/export.test.ts" },
     { run: "npm test" },
+    { write: "src/export.ts" },
+    { run: "npm test" },
+    { run: "git diff main" },
     {
-      answer: "Not yet.",
-      text: "Customers reported that large exports stop halfway. I added a test with a large export, and it fails. The export needs a fix next. Say go and I'll make it.",
-      warn: true,
+      agent: "Code reviewer",
+      task: "Large exports stop halfway. Check the change against that and the approved plan. My reasoning is left out.",
+      steps: [
+        { read: "plan.md" },
+        { run: "git diff main" },
+      ],
+      result: "I found no problem.",
+    },
+    { run: 'git commit -am "Fix large exports" && git push -u origin fix-large-exports' },
+    { write: "pr.md" },
+    { run: 'gh pr create --draft --title "Fix large exports" --body-file pr.md' },
+    {
+      agent: "PR reviewer",
+      task: "Large exports stop halfway. Check the whole pull request against that and the approved plan, and post your review.",
+      steps: [
+        { run: "gh pr view 48" },
+        { run: "gh pr diff 48" },
+        { run: 'gh pr review 48 --comment --body "No findings."' },
+      ],
+      result: "Posted. No findings.",
+    },
+    { run: "gh pr view 48 --json reviews,mergeable,statusCheckRollup" },
+    { run: "gh pr ready 48" },
+    {
+      answer: "Pull request #48 is ready to merge.",
+      text: "The new test failed before the fix and passes now, and the checks and reviews found nothing. I haven't tried real customer data. Merging is yours.",
     },
   ]}
 />
@@ -53,8 +103,8 @@ import SkillIntro from "../../../components/SkillIntro.astro";
     ["Changes the plan quietly along the way", "Asks for approval again when the plan changes."],
     ["Counts any passing check as proof", "Picks checks that can tell success from failure."],
     [
-      "Keeps going round in review, or merges by itself",
-      "Asks you if review has not settled after a set number of rounds, and leaves the merge to you.",
+      "Reviews only its own work, or merges by itself",
+      "Has a separate reviewer check the plan, the change and the pull request, and leaves the merge to you.",
     ],
   ]}
 />

@@ -12,26 +12,72 @@ import Compare from "../../../../components/Compare.astro";
 import SkillIntro from "../../../../components/SkillIntro.astro";
 
 <SkillIntro
-  request="テストは全部通ったよ。これで完了？"
+  request="件数が多いと書き出しが途中で止まるので、直して"
   without={[
+    { read: "src/export.ts" },
+    { write: "src/export.ts" },
     { run: "npm test" },
     {
-      answer: "はい、完了です。",
-      text: "48件のテストがすべて通っています。",
+      answer: "直しました。",
+      text: "テストはすべて通っています。",
     },
   ]}
   with={[
     { skill: "goal-driven-development" },
-    { say: "テストが通っただけでは、完了とは言えません。まず、何を直す変更だったのかを確かめます。" },
-    { run: "gh issue view 31" },
-    { search: "export" },
-    { read: "tests/export.test.ts" },
+    { run: "gh issue list --search export && gh pr list --search export" },
+    { run: "gh issue view 31 --comments" },
+    { read: "AGENTS.md" },
+    { read: "src/export.ts" },
+    { say: "この件はIssue #31にあります。プルリクエストも計画もまだありません。コードを見る限り、最初の1ページ分の行しか読まないため、件数が多いと途中で切れます。このプロジェクトでは、計画をIssueに残します。まず計画を立てます。" },
+    { write: "plan.md" },
+    {
+      agent: "計画のレビュー担当",
+      task: "件数が多いと書き出しが途中で止まります。原因の見立てと、この計画で解決できるかを確かめてください。",
+      steps: [
+        { read: "plan.md" },
+        { read: "src/export.ts" },
+      ],
+      result: "抜けは見つかりませんでした。",
+    },
+    { run: "gh issue comment 31 --body-file plan.md" },
+    {
+      question: "計画はIssue #31に書きました。すべてのページの行を読むように直し、5万件を書き出すテストで全件がそろえば解決とします。この計画で作って、ブランチをpushし、下書きのプルリクエストも作ってよいですか？レビューできるようになるので、両方おすすめします。マージはお任せします。",
+      choices: ["両方よい（おすすめ）", "作るだけで、pushはしない", "先に計画を直す"],
+      chosen: "両方よい（おすすめ）",
+    },
+    { run: "git switch -c fix-large-exports" },
     { write: "tests/export.test.ts" },
     { run: "npm test" },
+    { write: "src/export.ts" },
+    { run: "npm test" },
+    { run: "git diff main" },
     {
-      answer: "まだです。",
-      text: "お客さまから「件数が多いと書き出しが途中で止まる」と報告がありました。件数の多い書き出しを試すテストを追加したところ、失敗します。次は書き出しの修正です。進めてよければ直します。",
-      warn: true,
+      agent: "コードのレビュー担当",
+      task: "件数が多いと書き出しが途中で止まります。この依頼と承認された計画に照らして、変更を確かめてください。私の考えは渡しません。",
+      steps: [
+        { read: "plan.md" },
+        { run: "git diff main" },
+      ],
+      result: "問題は見つかりませんでした。",
+    },
+    { run: 'git commit -am "Fix large exports" && git push -u origin fix-large-exports' },
+    { write: "pr.md" },
+    { run: 'gh pr create --draft --title "Fix large exports" --body-file pr.md' },
+    {
+      agent: "プルリクエストのレビュー担当",
+      task: "件数が多いと書き出しが途中で止まります。この依頼と承認された計画に照らして、プルリクエスト全体を確かめ、結果を投稿してください。",
+      steps: [
+        { run: "gh pr view 48" },
+        { run: "gh pr diff 48" },
+        { run: 'gh pr review 48 --comment --body "No findings."' },
+      ],
+      result: "投稿しました。指摘はありません。",
+    },
+    { run: "gh pr view 48 --json reviews,mergeable,statusCheckRollup" },
+    { run: "gh pr ready 48" },
+    {
+      answer: "プルリクエスト #48 は、マージできる状態になりました。",
+      text: "追加したテストは、直す前は失敗し、直したあとは通ります。チェックとレビューで問題は出ていません。お客さまの実データでは試していません。マージはお任せします。",
     },
   ]}
 />
@@ -53,8 +99,8 @@ import SkillIntro from "../../../../components/SkillIntro.astro";
     ["途中で、黙って計画を変える", "計画が変わるときは、もう一度承認を求めます。"],
     ["どんなチェックでも、通れば証拠とみなす", "成功と失敗を見分けられる確かめ方を選びます。"],
     [
-      "レビューをいつまでも繰り返すか、自分でマージしてしまう",
-      "決めた回数のレビューで収まらなければあなたに相談し、マージはあなたに任せます。",
+      "自分の作業を自分だけで確かめて終わるか、自分でマージしてしまう",
+      "計画、変更、プルリクエストを別の担当に確かめてもらい、マージはあなたに任せます。",
     ],
   ]}
 />
