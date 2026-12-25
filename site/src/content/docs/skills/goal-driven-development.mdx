@@ -41,13 +41,13 @@ import SkillIntro from "../../../components/SkillIntro.astro";
     },
     { run: "gh issue comment 31 --body-file plan.md" },
     {
-      question: "The plan is in issue #31: read every page of rows. It's solved when a test exporting 50,000 rows gets every row. May I build it, and also push a branch and open a draft pull request? I recommend both, so it can be reviewed. Merging stays with you.",
+      question: "The plan is in issue #31: read every page of rows. It's solved when a test exporting 50,000 rows gets every row. May I build it, push a branch, open a draft pull request, watch its checks, and mark it ready once they and the reviews pass? I recommend all of it, so only the merge is left to you.",
       choices: [
-        "Yes, both (recommended)",
+        "Yes, all of it (recommended)",
         "Build it, but don't push",
         "Change the plan first",
       ],
-      chosen: "Yes, both (recommended)",
+      chosen: "Yes, all of it (recommended)",
     },
     { run: "git switch -c fix-large-exports" },
     { write: "tests/export.test.ts" },
@@ -77,6 +77,7 @@ import SkillIntro from "../../../components/SkillIntro.astro";
       ],
       result: "Posted. No findings.",
     },
+    { say: "The check results have arrived. I'll read them and the review." },
     { run: "gh pr view 48 --json reviews,mergeable,statusCheckRollup" },
     { run: "gh pr ready 48" },
     {

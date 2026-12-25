@@ -41,9 +41,9 @@ import SkillIntro from "../../../../components/SkillIntro.astro";
     },
     { run: "gh issue comment 31 --body-file plan.md" },
     {
-      question: "計画はIssue #31に書きました。すべてのページの行を読むように直し、5万件を書き出すテストで全件がそろえば解決とします。この計画で作って、ブランチをpushし、下書きのプルリクエストも作ってよいですか？レビューできるようになるので、両方おすすめします。マージはお任せします。",
-      choices: ["両方よい（おすすめ）", "作るだけで、pushはしない", "先に計画を直す"],
-      chosen: "両方よい（おすすめ）",
+      question: "計画はIssue #31に書きました。すべてのページの行を読むように直し、5万件を書き出すテストで全件がそろえば解決とします。この計画で作って、ブランチをpushし、下書きのプルリクエストを作ってよいですか？そのあとチェックの結果を待ち、レビューとチェックが通ればReadyにします。あなたに残るのはマージだけになるので、すべておすすめします。",
+      choices: ["すべてよい（おすすめ）", "作るだけで、pushはしない", "先に計画を直す"],
+      chosen: "すべてよい（おすすめ）",
     },
     { run: "git switch -c fix-large-exports" },
     { write: "tests/export.test.ts" },
@@ -73,6 +73,7 @@ import SkillIntro from "../../../../components/SkillIntro.astro";
       ],
       result: "投稿しました。指摘はありません。",
     },
+    { say: "チェックの結果の通知が届きました。結果とレビューを確かめます。" },
     { run: "gh pr view 48 --json reviews,mergeable,statusCheckRollup" },
     { run: "gh pr ready 48" },
     {
