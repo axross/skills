@@ -182,10 +182,10 @@ Keep the comparison fair:
 
 On a Japanese page, write the conversation in Japanese. Keep commands and file
 names in English, as an agent prints them. Write paths and commands as plain
-text: the page breaks a long path after a slash, and moves a command flag such as
-`--body-file` to the next line whole. Keep paths out of `answer` and `agent`,
-and command flags out of `answer`, `agent` and a finding's `severity`, which are
-not broken that way.
+text: the page breaks a long path after a slash, and keeps a command flag such as
+`--body-file` whole unless it is longer than a line. Keep paths out of `answer`
+and `agent`, and command flags out of `answer`, `agent` and a finding's
+`severity`, which are not broken that way.
 
 The home page shows the same kind of conversation, held in
 [`Home.astro`](../../site/src/components/Home.astro).
