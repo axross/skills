@@ -44,9 +44,23 @@ interface Props {
    * then never gets taller than the screen, and the conversation scrolls in it.
    */
   outcomes?: { without: string; with: string };
+  /** a class for the whole terminal, for the caller's layout. */
+  class?: string;
+  /**
+   * a class for the radio button of the side without the skill, so that the
+   * caller's styles can ask whether that side is chosen.
+   */
+  withoutTabClass?: string;
 }
 
-const { request, without, inPage, outcomes } = Astro.props;
+const {
+  request,
+  without,
+  inPage,
+  outcomes,
+  class: className,
+  withoutTabClass,
+} = Astro.props;
 const withSteps = Astro.props.with;
 
 const lang = toLang(Astro.locals.starlightRoute.locale);
@@ -100,7 +114,9 @@ const call = (step: ToolStep) => {
 };
 ---
 
-<div class:list={["terminal", { "in-page": inPage, short: outcomes }]}>
+<div
+  class:list={["terminal", { "in-page": inPage, short: outcomes }, className]}
+>
   <figure class="windows" aria-label={t.terminal.example}>
     <fieldset class="tabs" data-pagefind-ignore>
       <legend class="sr-only">{t.terminal.tabs}</legend>
@@ -108,6 +124,7 @@ const call = (step: ToolStep) => {
         sides.map(({ side, name, outcome }) => (
           <label>
             <input
+              class={side === "without" ? withoutTabClass : undefined}
               type="radio"
               name={group}
               value={side}
@@ -149,16 +166,7 @@ const call = (step: ToolStep) => {
             <div class="body" data-name={name}>
               <div class="steps" role="list" aria-label={name}>
                 <div class="work" role="presentation">
-                  <div class="step request" role="listitem">
-                    <i aria-hidden="true">
-                      <ChevronRight />
-                    </i>
-                    <div>
-                      <span class="sr-only">{t.terminal.request}</span>
-                      <PathText text={request} />
-                    </div>
-                  </div>
-                  {steps.slice(0, -1).map((step) =>
+                  {[{ reply: request }, ...steps.slice(0, -1)].map((step) =>
                     "reply" in step ? (
                       <div class="step request" role="listitem">
                         <i aria-hidden="true">
@@ -1068,7 +1076,7 @@ const call = (step: ToolStep) => {
       .short .body {
         position: relative;
         display: block;
-        grid-row: auto;
+        grid-area: -2 / 1 / -1 / -1;
         overflow-y: auto;
       }
       .short .steps {
@@ -1077,7 +1085,15 @@ const call = (step: ToolStep) => {
       .short .prompt {
         display: none;
       }
+      /* drawn by the window, as the fade would hide a part of the body's own. */
       .short .body:focus-visible {
+        outline: none;
+      }
+      .short .window:has(.body:focus-visible)::after {
+        content: "";
+        grid-area: -2 / 1 / -1 / -1;
+        z-index: 1;
+        pointer-events: none;
         outline: 2px solid var(--ac);
         outline-offset: -3px;
         border-radius: 0 0 14px 14px;
@@ -1164,3 +1180,31 @@ const call = (step: ToolStep) => {
     }
   }
 </style>
+
+<script>
+  // a short example that does not fit fades out at the bottom until its end,
+  // and the keyboard can reach it to scroll.
+  const bodies = document.querySelectorAll<HTMLElement>(
+    ".terminal.short .body",
+  );
+  for (const body of bodies) {
+    const update = () => {
+      const hidden = body.scrollHeight - body.clientHeight;
+      body.toggleAttribute("data-more", hidden - body.scrollTop > 1);
+      if (hidden > 1) {
+        body.tabIndex = 0;
+        body.role = "group";
+        body.ariaLabel = body.dataset.name!;
+      } else {
+        for (const name of ["tabindex", "role", "aria-label"]) {
+          body.removeAttribute(name);
+        }
+      }
+    };
+    body.addEventListener("scroll", update, { passive: true });
+    // its content too, which grows without it when a font arrives.
+    const sizes = new ResizeObserver(update);
+    sizes.observe(body);
+    sizes.observe(body.firstElementChild!);
+  }
+</script>

@@ -3,9 +3,9 @@
 // lie in one grid cell, so the height is the tallest one's and changing the
 // example moves nothing below. on a phone, the side without the skill takes its
 // own height. radio buttons and CSS do the choosing, so it works without
-// JavaScript. the script moves on to the next example every 30 seconds, and
-// marks a conversation that scrolls. a browser without `:has()`, and a printed
-// page, get all examples one below another.
+// JavaScript. the script moves on to the next example every 30 seconds. a
+// browser without `:has()`, and a printed page, get all examples one below
+// another.
 import Pause from "@lucide/astro/icons/pause";
 import Play from "@lucide/astro/icons/play";
 import type { Example } from "../data/home-examples";
@@ -101,7 +101,11 @@ const t = {
           <p class="skill" data-pagefind-ignore>
             {title}
           </p>
-          <Terminal {...conversation} />
+          <Terminal
+            {...conversation}
+            class="example"
+            withoutTabClass="without-tab"
+          />
         </div>
       ))
     }
@@ -250,7 +254,7 @@ const t = {
     margin: 28px 0 0;
     font-weight: 600;
   }
-  .panels :global(.terminal:not(.in-page)) {
+  .showcase .panels :global(.example) {
     margin-top: 18px;
   }
   @supports selector(:has(a)) {
@@ -276,7 +280,7 @@ const t = {
       .showcase:has(input[value="2"]:checked) [data-panel="2"] {
         visibility: visible;
       }
-      .panel :global(.terminal) {
+      .showcase .panel :global(.example) {
         display: grid;
         grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
         width: 100%;
@@ -285,15 +289,15 @@ const t = {
          other examples give theirs up. */
       @container panels (width < 48rem) {
         .panels:has(
-            [data-panel="0"] :global(input[value="without"]:checked)
+            [data-panel="0"] :global(.without-tab:checked)
           ):is(.showcase:has(input[value="0"]:checked) *)
           [data-panel]:not([data-panel="0"]),
         .panels:has(
-            [data-panel="1"] :global(input[value="without"]:checked)
+            [data-panel="1"] :global(.without-tab:checked)
           ):is(.showcase:has(input[value="1"]:checked) *)
           [data-panel]:not([data-panel="1"]),
         .panels:has(
-            [data-panel="2"] :global(input[value="without"]:checked)
+            [data-panel="2"] :global(.without-tab:checked)
           ):is(.showcase:has(input[value="2"]:checked) *)
           [data-panel]:not([data-panel="2"]) {
           display: none;
@@ -363,30 +367,6 @@ const t = {
   const TICKS = 150;
 
   const showcase = document.querySelector<HTMLElement>(".showcase");
-
-  // a conversation that does not fit fades out at the bottom until its end, and
-  // the keyboard can reach it to scroll.
-  const bodies = showcase?.querySelectorAll<HTMLElement>(".body") ?? [];
-  for (const body of bodies) {
-    const update = () => {
-      const hidden = body.scrollHeight - body.clientHeight;
-      body.toggleAttribute("data-more", hidden - body.scrollTop > 1);
-      if (hidden > 1) {
-        body.tabIndex = 0;
-        body.role = "group";
-        body.ariaLabel = body.dataset.name!;
-      } else {
-        for (const name of ["tabindex", "role", "aria-label"]) {
-          body.removeAttribute(name);
-        }
-      }
-    };
-    body.addEventListener("scroll", update, { passive: true });
-    // its content too, which grows without it when a font arrives.
-    const sizes = new ResizeObserver(update);
-    sizes.observe(body);
-    sizes.observe(body.firstElementChild!);
-  }
 
   if (showcase && CSS.supports("selector(:has(a))")) {
     const picker = showcase.querySelector("fieldset")!;
