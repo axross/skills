@@ -1,0 +1,75 @@
+---
+title: Agent Skill Authoring
+description: Write skills that work beyond one project.
+skill: agent-skill-authoring
+area: write
+icon: puzzle
+sidebar:
+  order: 2
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="Turn our notes on database migrations into a skill our other projects can use too."
+  without={[
+    { read: "docs/migrations.md" },
+    { write: "skills/migration-guidelines/SKILL.md" },
+    {
+      answer: "I made the skill.",
+      text: "It has:",
+      list: [
+        "Name: migration-guidelines",
+        "Description: “Guidelines for database migrations”",
+        "Every step in the notes, with the table names replaced by placeholders",
+      ],
+    },
+  ]}
+  with={[
+    { skill: "agent-skill-authoring" },
+    { read: "docs/migrations.md" },
+    { search: "migration" },
+    { say: "No other skill covers this. The table names and release commands would be wrong in another project, so they stay in docs/. The rules and their reasons go into the skill; docs/ keeps them until the skill is installed here. Steps an agent can work out are left out." },
+    { write: "skills/database-migration/SKILL.md" },
+    { run: "./node_modules/.bin/agent-skill-markdownlint --skill skills/database-migration --config .markdownlint.json" },
+    {
+      answer: "I made the skill, and it passes the checks.",
+      text: "They check its form, not whether agents follow it.",
+      list: [
+        "Name: database-migration",
+        "The description starts with when to use it: changing a database's structure",
+        "A rule with its reason: drop a column only in a later release, because the old version is still running",
+      ],
+    },
+  ]}
+/>
+
+## When to use it
+
+- You want to turn your team's way of working into a skill
+- A skill's description brings it up for the wrong work, or misses the right work
+- A skill has grown long, or overlaps another one
+
+## What changes
+
+<Compare
+  rows={[
+    [
+      "Names and describes it like a document",
+      "Names what the agent can do, and starts the description with when to use it.",
+    ],
+    [
+      "Writes out every step, even ones a model could work out",
+      "Keeps your principles, facts and reasons, and drops steps a model can work out.",
+    ],
+    [
+      "Puts everything in one file that every use loads",
+      "Keeps the main file short and moves what only some tasks need into references.",
+    ],
+    [
+      "Takes a skill that loads as proof that it works",
+      "Treats being loaded and being followed as two things to check.",
+    ],
+  ]}
+/>

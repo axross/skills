@@ -1,0 +1,72 @@
+---
+title: Agent Skill Authoring
+description: ほかのプロジェクトでも役立つスキルを書きます。
+skill: agent-skill-authoring
+area: write
+icon: puzzle
+sidebar:
+  order: 2
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="データベース移行のメモを、ほかのプロジェクトでも使えるスキルにして"
+  without={[
+    { read: "docs/migrations.md" },
+    { write: "skills/migration-guidelines/SKILL.md" },
+    {
+      answer: "スキルを作りました。",
+      text: "中身はこうです：",
+      list: [
+        "名前：migration-guidelines",
+        "説明文：「データベース移行のガイドライン」",
+        "メモの手順すべて（テーブル名は仮の名前に置き換え）",
+      ],
+    },
+  ]}
+  with={[
+    { skill: "agent-skill-authoring" },
+    { read: "docs/migrations.md" },
+    { search: "migration" },
+    { say: "同じ内容を扱うスキルは、ほかにありません。テーブル名やリリースのコマンドは、ほかのプロジェクトでは通用しないので docs/ に残します。決まりとその理由はスキルに書き、このプロジェクトにインストールするまでは docs/ にも残します。エージェントが自分で考えられる手順は、書きません。" },
+    { write: "skills/database-migration/SKILL.md" },
+    { run: "./node_modules/.bin/agent-skill-markdownlint --skill skills/database-migration --config .markdownlint.json" },
+    {
+      answer: "スキルを作り、チェックも通りました。",
+      text: "確かめたのは形式で、エージェントが従うかは確かめていません。",
+      list: [
+        "名前：database-migration",
+        "説明文は「データベースの構造を変えるとき」という使う場面から始まる",
+        "決まりには理由を付けた：列の削除は、後のリリースで行う。古いバージョンがまだ動いているため",
+      ],
+    },
+  ]}
+/>
+
+## こんなときに
+
+- チームの進め方を、スキルにしたいとき
+- 説明文が合わず、必要な作業で読まれない、または関係ない作業で読まれるとき
+- スキルが長くなった、または別のスキルと内容が重なっているとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    ["資料のような名前と説明を付ける", "できることを名前にし、説明文は「いつ使うか」から書き始めます。"],
+    [
+      "モデルが自分で考えられる手順まで、すべて書く",
+      "方針や事実とその理由を残し、モデルが自分で考えられる手順は書きません。",
+    ],
+    [
+      "すべてを1つのファイルに書き、毎回全部読ませる",
+      "本体は短くし、一部の作業でだけ必要な内容は参考資料に分けます。",
+    ],
+    [
+      "スキルが読まれれば、効いているとみなす",
+      "「読まれること」と「そのとおりに動くこと」を、別々に確かめます。",
+    ],
+  ]}
+/>

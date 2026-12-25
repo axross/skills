@@ -55,11 +55,11 @@ frontmatter, so no code changes.
 | `icon`          | A [Lucide](https://lucide.dev/icons/) icon name                        |
 | `sidebar.order` | The position within the area                                           |
 
-A card's `icon`, on a page or in `pending-skills.ts`, MUST NOT be one that marks
-a kind of step in an [example conversation](#write-the-example-conversation):
-`chevron-right`, `eye`, `terminal`, `search`, `pencil`, `message-circle`,
-`question-mark`, `bot`, `reply` or `triangle-exclamation-point`, which is also
-named `triangle-alert` and `alert-triangle`.
+A card's `icon` MUST NOT be one that marks a kind of step in an
+[example conversation](#write-the-example-conversation): `chevron-right`, `eye`,
+`terminal`, `search`, `pencil`, `message-circle`, `question-mark`, `bot`,
+`reply` or `triangle-exclamation-point`, which is also named `triangle-alert`
+and `alert-triangle`.
 
 Write the body like the
 [Code Review page](../../site/src/content/docs/skills/code-review.mdx):
@@ -67,11 +67,6 @@ Write the body like the
 then a "When to use it" list and a "What changes" table in `Compare`. Every
 statement, and everything an agent does with the skill in the conversation, MUST
 agree with the skill's `SKILL.md` and references.
-
-[`pending-skills.ts`](../../site/src/data/pending-skills.ts) is temporary. It
-holds the same facts for the skills that have no page yet, and their entries
-link to `SKILL.md` on GitHub. A page takes precedence over its entry, so adding
-a page needs no edit to the file.
 
 ## Write the example conversation
 
@@ -193,35 +188,42 @@ The home page shows the same kind of conversation, held in
 ## What the build checks
 
 [`check.mjs`](../../site/scripts/check.mjs) reads the built site and the page
-sources.
+sources. It fails the build on each of these, and names the skill or the page:
 
-- **Fails the build:** an internal link or fragment with no target, in a page or
-  in `llms.txt`. The message names the page and the link.
-- **Prints a warning:** a skill folder without a page in both languages, a link
-  to a `SKILL.md` that is not in `skills/`, and a page title that differs from
-  the `# ` heading of its `SKILL.md`.
+- an internal link or fragment with no target, in a page or in `llms.txt`
+- a skill folder with a `SKILL.md` and no page in one of the languages
+- a page for a skill that does not exist, as after a skill is removed or renamed
+- a page title that differs from the `# ` heading of its `SKILL.md`
+- a link to a `SKILL.md` that is not in `skills/`, one in a page's own text
+  included
 
 It reads the sources for the page pairs because Starlight fills in a missing
 Japanese page with the English one.
+
+A row of a "What changes" table that does not have exactly one text, not blank,
+on each side fails the build too. The message names the page and the row.
+[`Compare.astro`](../../site/src/components/Compare.astro) holds this check.
 
 The build also fails when an [example conversation](#write-the-example-conversation)
 has a step of an unknown kind, a missing or unknown field, a value of the wrong
 type, a `chosen` that is not one of its `choices`, or a list that does not end in
 an answer. It also fails when a `skill` step, a subagent's included, names an ID
 that is not exactly the name of a folder under `skills/` with a `SKILL.md`, letter
-case included, or that the site's list of skills, made from the skill pages and
-`pending-skills.ts`, does not hold. The message names the page and the step.
+case included, or that the site's list of skills, made from the skill pages,
+does not hold. The message names the page and the step.
 [`terminal.ts`](../../site/src/terminal.ts) holds these checks, because the build
 does not check types.
 
-A change under `skills/` alone usually starts no build (see
-[Cloudflare](#cloudflare)). Renaming or removing a skill that a conversation
-names therefore fails the next build of the site, not the push that did it, and
-the old site stays up until the conversation is fixed.
+A change under `skills/` starts a build, as one under `site/` does (see
+[Cloudflare](#cloudflare)). A pull request that adds, renames or removes a
+skill, or changes its `# ` heading, therefore fails its own build until its
+pages match. A rename or removal also needs every conversation that names the
+skill to change. A failed build does not block the merge, and the old site then
+stays up.
 
 ## Cloudflare
 
-Cloudflare Workers Builds builds each push that changes `site/`, and Cloudflare
+Cloudflare Workers Builds builds each push that changes `site/` or `skills/`, and Cloudflare
 Workers serves the result. A push to a branch other than the production branch
 updates that branch's preview address, which Cloudflare also posts on the pull
 request. The address is on `workers.dev`, where Cloudflare
@@ -254,7 +256,7 @@ The dashboard holds the rest. Changing it needs the maintainer's account.
 | Deploy command    | `npx wrangler deploy`                 |
 | Preview command   | `npx wrangler preview`                |
 | Preview builds    | On                                    |
-| Build watch path  | `site/*`                              |
+| Build watch path  | `site/*`, `skills/*`                  |
 | Build token       | The one Cloudflare creates by default |
 | Build variable    | `NODE_VERSION` set to `26`            |
 
@@ -284,4 +286,5 @@ so review a dependency change with that in mind.
 Cloudflare [ignores the watch path](https://developers.cloudflare.com/workers/ci-cd/builds/build-watch-paths/)
 for a push with no file changes, with 20 or
 more commits, or with 3,000 or more files. Such a push to a branch without
-`site/` gets a failed Cloudflare check, which does not block a merge.
+`site/` gets a failed Cloudflare check, which does not block a merge. So does any
+push that changes `skills/` from such a branch.

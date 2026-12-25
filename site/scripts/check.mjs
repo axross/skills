@@ -1,5 +1,5 @@
-// Run after `astro build`. Fails on an internal link with no target, and warns
-// where the pages and `skills/` disagree.
+// run after `astro build`. fails on an internal link with no target, and where
+// the pages and `skills/` disagree.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,6 +8,10 @@ const site = fileURLToPath(new URL("..", import.meta.url));
 const dist = join(site, "dist");
 const pages = join(site, "src/content/docs");
 const skills = join(site, "../skills");
+// listed, not looked up, as some file systems ignore case.
+const skillIds = readdirSync(skills).filter((skill) =>
+  existsSync(join(skills, skill, "SKILL.md")),
+);
 
 const files = (root) =>
   readdirSync(root, { recursive: true, withFileTypes: true })
@@ -61,7 +65,7 @@ function target(pathname) {
 }
 
 const broken = [];
-const warnings = [];
+const mismatched = [];
 const repositoryFile = "https://github.com/axross/skills/blob/main/";
 
 for (const file of built) {
@@ -88,10 +92,9 @@ for (const file of built) {
         path.length === 3 &&
         path[0] === "skills" &&
         path[2] === "SKILL.md" &&
-        readdirSync(skills).includes(path[1]) &&
-        existsSync(join(skills, path[1], "SKILL.md"));
+        skillIds.includes(path[1]);
       if (!found)
-        warnings.push(`${name}: no such file in the repository: ${link}`);
+        mismatched.push(`${name}: no such file in the repository: ${link}`);
       continue;
     }
     const url = new URL(link, base);
@@ -130,26 +133,29 @@ const sources = files(pages)
   })
   .filter((page) => page.skill);
 
-for (const skill of readdirSync(skills)) {
+for (const page of sources.filter((page) => !skillIds.includes(page.skill))) {
+  mismatched.push(`${page.name}: no skill "${page.skill}" in skills/`);
+}
+
+for (const skill of skillIds) {
   const source = join(skills, skill, "SKILL.md");
-  if (!existsSync(source)) continue;
   const own = sources.filter((page) => page.skill === skill);
   const missing = ["en", "ja"].filter(
     (lang) => !own.some((page) => page.lang === lang),
   );
   if (missing.length)
-    warnings.push(`skills/${skill}: no page in: ${missing.join(", ")}`);
+    mismatched.push(`skills/${skill}: no page in: ${missing.join(", ")}`);
   const heading = readFileSync(source, "utf8").match(/^# +(.*?)\s*$/m)?.[1];
   for (const page of own.filter((page) => page.title !== heading)) {
-    warnings.push(
+    mismatched.push(
       `${page.name}: title "${page.title}" differs from "# ${heading}" in skills/${skill}/SKILL.md`,
     );
   }
 }
 
-for (const warning of warnings) console.warn(`warning: ${warning}`);
-for (const error of broken) console.error(`error: ${error}`);
+const errors = [...broken, ...mismatched];
+for (const error of errors) console.error(`error: ${error}`);
 console.log(
-  `check: ${broken.length} broken links, ${warnings.length} warnings`,
+  `check: ${broken.length} broken links, ${mismatched.length} skill mismatches`,
 );
-process.exitCode = broken.length ? 1 : 0;
+process.exitCode = errors.length ? 1 : 0;
