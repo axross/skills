@@ -1,9 +1,11 @@
 ---
-// Example conversations of a few skills, and the buttons that choose one. All
-// lie in one grid cell, so the height is the tallest one's and nothing below
-// moves. Radio buttons and CSS do the choosing, so it works without JavaScript.
-// The script only moves on to the next example every 30 seconds. A browser
-// without `:has()`, and a printed page, get all examples one below another.
+// example conversations of a few skills, and the buttons that choose one. all
+// lie in one grid cell, so the height is the tallest one's and changing the
+// example moves nothing below. on a phone, the side without the skill takes its
+// own height. radio buttons and CSS do the choosing, so it works without
+// JavaScript. the script moves on to the next example every 30 seconds, and
+// marks a conversation that scrolls. a browser without `:has()`, and a printed
+// page, get all examples one below another.
 import Pause from "@lucide/astro/icons/pause";
 import Play from "@lucide/astro/icons/play";
 import type { Example } from "../data/home-examples";
@@ -13,7 +15,7 @@ import SkillIcon from "./SkillIcon.astro";
 import Terminal from "./Terminal.astro";
 
 interface Props {
-  /** Three examples. The styles below count on that number. */
+  /** three examples. the styles below count on that number. */
   examples: Example[];
 }
 
@@ -89,7 +91,7 @@ const t = {
   </fieldset>
   <div class="panels">
     {
-      /* Search reads the first example only, as the others are hidden. */
+      /* search reads the first example only, as the others are hidden. */
       items.map(({ title, conversation }, i) => (
         <div
           class="panel"
@@ -171,7 +173,7 @@ const t = {
     min-width: 0;
     justify-items: center;
   }
-  /* As wide as the bold name, so choosing moves nothing. */
+  /* as wide as the bold name, so choosing moves nothing. */
   .choice .name::before {
     content: attr(data-label);
     content: attr(data-label) / "";
@@ -241,6 +243,9 @@ const t = {
     visibility: visible;
   }
 
+  .panels {
+    container: panels / inline-size;
+  }
   .skill {
     margin: 28px 0 0;
     font-weight: 600;
@@ -276,6 +281,24 @@ const t = {
         grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
         width: 100%;
       }
+      /* one window: the short conversation is shown at its own height, so the
+         other examples give theirs up. */
+      @container panels (width < 48rem) {
+        .panels:has(
+            [data-panel="0"] :global(input[value="without"]:checked)
+          ):is(.showcase:has(input[value="0"]:checked) *)
+          [data-panel]:not([data-panel="0"]),
+        .panels:has(
+            [data-panel="1"] :global(input[value="without"]:checked)
+          ):is(.showcase:has(input[value="1"]:checked) *)
+          [data-panel]:not([data-panel="1"]),
+        .panels:has(
+            [data-panel="2"] :global(input[value="without"]:checked)
+          ):is(.showcase:has(input[value="2"]:checked) *)
+          [data-panel]:not([data-panel="2"]) {
+          display: none;
+        }
+      }
     }
   }
 
@@ -296,15 +319,12 @@ const t = {
     }
   }
   @media (max-width: 22.5rem) {
-    .choices {
-      grid-template-columns: minmax(0, 1fr);
-    }
     .choice {
-      min-height: 46px;
+      font-size: 12px;
     }
   }
 
-  /* The bar fills while the next change comes nearer. */
+  /* the bar fills while the next change comes nearer. */
   .showcase[data-state="on"] input:checked + .choice::after {
     content: "";
     position: absolute;
@@ -315,7 +335,7 @@ const t = {
     transform-origin: left;
   }
 
-  /* Forced colors drop the green, so the chosen button takes the colors of a
+  /* forced colors drop the green, so the chosen button takes the colors of a
      selection. */
   @media (forced-colors: active) {
     input:checked + .choice {
@@ -343,6 +363,31 @@ const t = {
   const TICKS = 150;
 
   const showcase = document.querySelector<HTMLElement>(".showcase");
+
+  // a conversation that does not fit fades out at the bottom until its end, and
+  // the keyboard can reach it to scroll.
+  const bodies = showcase?.querySelectorAll<HTMLElement>(".body") ?? [];
+  for (const body of bodies) {
+    const update = () => {
+      const hidden = body.scrollHeight - body.clientHeight;
+      body.toggleAttribute("data-more", hidden - body.scrollTop > 1);
+      if (hidden > 1) {
+        body.tabIndex = 0;
+        body.role = "group";
+        body.ariaLabel = body.dataset.name!;
+      } else {
+        for (const name of ["tabindex", "role", "aria-label"]) {
+          body.removeAttribute(name);
+        }
+      }
+    };
+    body.addEventListener("scroll", update, { passive: true });
+    // its content too, which grows without it when a font arrives.
+    const sizes = new ResizeObserver(update);
+    sizes.observe(body);
+    sizes.observe(body.firstElementChild!);
+  }
+
   if (showcase && CSS.supports("selector(:has(a))")) {
     const picker = showcase.querySelector("fieldset")!;
     const toggle = showcase.querySelector<HTMLButtonElement>(".toggle")!;
@@ -361,7 +406,7 @@ const t = {
       showcase.dataset.state = on ? "on" : "off";
       toggle.ariaLabel = (on ? toggle.dataset.pause : toggle.dataset.play)!;
     };
-    // With reduced motion there is no change and no button to start it.
+    // with reduced motion there is no change and no button to start it.
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     const obey = () => {
       turn(false);
@@ -373,14 +418,14 @@ const t = {
 
     toggle.addEventListener("click", () => turn(!on));
 
-    // Using the examples in any other way stops the change for good.
-    for (const type of ["click", "keydown", "focusin", "change"]) {
+    // using the examples in any other way stops the change for good.
+    for (const type of ["pointerdown", "click", "keydown", "focusin", "change"]) {
       showcase.addEventListener(type, ({ target }) => {
         if (on && !toggle.contains(target as Node)) turn(false);
       });
     }
 
-    // These only hold the time.
+    // these only hold the time.
     panels.addEventListener("pointerenter", ({ pointerType }) => {
       hovered = pointerType === "mouse";
     });

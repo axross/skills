@@ -96,6 +96,7 @@ the answer. A page does not choose the icons.
 | Write    | `{ write: "src/orders/History.tsx" }`                                              | A pencil, `Wrote` and the file                                                                          |
 | Skill    | `{ skill: "code-review" }`                                                         | The icon on the skill's card, "Loaded skill" (「スキルを読み込み：」 in Japanese) and the skill's title |
 | Message  | `{ say: "I'll check the server." }`                                                | A speech bubble and what the agent says while it works                                                  |
+| Reply    | `{ reply: "Some are still charged twice." }`                                       | A later message of the user, which looks like the request                                               |
 | Question | `{ question: "Which one?", choices: ["A", "B"], chosen: "A" }`                     | A question mark, a gray surface labeled "QUESTION" in both languages, `chosen` shaded and checked       |
 | Subagent | `{ agent: "Writer", task: "…", steps: [{ run: "npm test" }], result: "…" }`        | A robot and the role, then its task, tool calls and result                                              |
 | Answer   | `{ answer: "No, not yet.", text: "One problem to fix.", warn: true, list: ["…"] }` | A reply arrow, or a warning triangle with `warn`, `answer` in bold, then `text` on the same line        |
@@ -187,12 +188,30 @@ with the skill", in Japanese 「スキルなし」 and 「スキルで改善」.
 the "What changes" table have the same names. Both read them from
 [`i18n.ts`](../../site/src/i18n.ts).
 
+On a phone, up to 700px wide, the side without the skill gets its own height while
+its tab is open, so a short conversation leaves no empty space.
+
+### The home page's examples
+
 The home page shows three conversations of the same kind, held in
 [`home-examples.ts`](../../site/src/data/home-examples.ts). A visitor picks one
 with a button that names its skill. The next one also appears every 30 seconds,
 until the visitor presses the pause button or uses the examples in another way.
 [`Showcase.astro`](../../site/src/components/Showcase.astro) holds the rules for
 that.
+
+They must show the difference at a glance:
+
+- Keep only the steps that show the difference. The note under the terminal says
+  that some are left out.
+- `outcomes` says how each side ends. It stands above the conversation, and on a
+  phone in the tab, at half its width. Keep it to a few words, let both sides
+  answer the same concern, and claim nothing that the conversation does not show.
+- The side without the skill can use `reply` for what the user finds afterwards.
+  The rules for a fair comparison above still hold.
+- The terminal fits a screen of at least 515px in height. A conversation that does not fit
+  scrolls inside its window. At 1280px by 800px each one SHOULD fit without
+  scrolling.
 
 ## What the build checks
 

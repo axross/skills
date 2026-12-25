@@ -20,6 +20,7 @@ export interface AnswerStep {
 export type Step =
   | ToolStep
   | { say: string }
+  | { reply: string }
   | { question: string; choices: string[]; chosen: string }
   | { agent: string; task: string; steps: ToolStep[]; result: string }
   | AnswerStep;
@@ -68,6 +69,7 @@ const tools: Record<string, Shape> = {
 const kinds: Record<string, Shape> = {
   ...tools,
   say: { say: text },
+  reply: { reply: text },
   question: {
     question: text,
     choices: {
