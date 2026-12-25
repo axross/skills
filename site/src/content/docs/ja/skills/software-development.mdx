@@ -1,0 +1,63 @@
+---
+title: Software Development
+description: 変更を小さく保ち、壊していないことを確かめます。
+skill: software-development
+area: deliver
+icon: code
+sidebar:
+  order: 4
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="この関数で、通貨を選べるようにして"
+  without={[
+    { read: "src/lib/price.ts" },
+    { write: "src/lib/price.ts" },
+    { run: "npm test" },
+    {
+      answer: "できました。",
+      text: "formatPrice の2つ目の引数で、通貨を指定できるようにしました。テストは通っています。",
+    },
+  ]}
+  with={[
+    { skill: "software-development" },
+    { read: "src/lib/price.ts" },
+    { say: "変える前に、どこから使われているかと、今の表示を確かめます。" },
+    { search: "formatPrice" },
+    { read: "README.md" },
+    { run: "node scripts/print-prices.js" },
+    { write: "src/lib/price.ts" },
+    { write: "tests/price.test.ts" },
+    { run: "node scripts/print-prices.js" },
+    { run: "npm run format" },
+    { run: "npm run lint" },
+    { run: "npm test" },
+    {
+      answer: "この関数は、すでに3か所で使われています。",
+      text: "通貨の指定は省略できるようにしたので、3か所の表示は前と同じです。別の通貨を指定した場合は、追加したテストで確かめています。",
+    },
+  ]}
+/>
+
+## こんなときに
+
+- ほかからも使われているコードを変えるとき
+- 同じ不具合が、複数の場所で起きるとき
+- インストールされているバージョンで、ライブラリがどう動くかを知る必要があるとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    ["関数を変えて、ほかの呼び出し元を壊す", "今の呼び出し元が頼っている動きは、そのまま保ちます。"],
+    [
+      "テストやビルドのコマンドを、当て推量で決める",
+      "ドキュメントに書かれたコマンドを探し、なければ質問します。",
+    ],
+    ["記憶にある最新版の知識で答える", "インストールされているバージョンのドキュメントを確かめます。"],
+    ["ついでに、関係のないコードまで整える", "その作業に必要なところだけを変えます。"],
+  ]}
+/>

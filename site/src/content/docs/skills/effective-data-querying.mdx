@@ -1,0 +1,53 @@
+---
+title: Effective Data Querying
+description: Pull only the facts a task needs from files and command output.
+skill: effective-data-querying
+area: investigate
+icon: list-filter
+sidebar:
+  order: 3
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="How many errors are in this log?"
+  without={[
+    { run: "grep ERROR logs/app.log | head" },
+    {
+      answer: "10 errors.",
+      text: "Most are database timeouts.",
+    },
+  ]}
+  with={[
+    { skill: "effective-data-querying" },
+    { run: "rg --version" },
+    { run: "wc -l logs/app.log" },
+    { run: "rg -c ERROR logs/app.log" },
+    {
+      answer: "12.",
+      text: "A search tool counted them, so I didn't have to read all 80,000 lines.",
+    },
+  ]}
+/>
+
+## When to use it
+
+- A log or a data file is too long to read
+- A command prints far more than you need
+- Long sessions fill up with output
+
+## What changes
+
+<Compare
+  rows={[
+    ["Prints a whole file to find one value", "Asks a tool for the value, the count or the section."],
+    ["Finds out how long the output is after printing it", "Checks the size first, and sets a limit."],
+    [
+      "Takes a cut-off list as complete",
+      "Treats it as partial, and widens it when the task needs everything.",
+    ],
+    ["Reads only the start of a long instruction file", "Reads in full the rules it must follow."],
+  ]}
+/>

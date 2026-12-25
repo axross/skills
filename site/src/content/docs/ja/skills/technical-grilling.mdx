@@ -1,0 +1,85 @@
+---
+title: Technical Grilling
+description: 思い込みを根拠で確かめ、決めるべきことを洗い出します。
+skill: technical-grilling
+area: investigate
+icon: flame
+sidebar:
+  order: 1
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="一部のお客さまに二重請求が起きているので、ボタンを1回しか押せないようにして"
+  without={[
+    { read: "src/checkout/PayButton.tsx" },
+    { write: "src/checkout/PayButton.tsx" },
+    { run: "npm test" },
+    {
+      answer: "できました。",
+      text: "ボタンは1回しか押せないようになりました。",
+    },
+  ]}
+  with={[
+    { skill: "technical-grilling" },
+    { read: "src/checkout/PayButton.tsx" },
+    { say: "ボタンを直す前に、二重請求がどう起きたのかを確かめます。" },
+    { run: "grep charge logs/payments.log" },
+    { read: "src/api/charge.ts" },
+    {
+      agent: "レビュー担当",
+      task: "一部のお客さまに二重請求が起きていて、依頼は支払いボタンを1回しか押せないようにすることです。「二重請求3件のうち2件は、2度押しではなくアプリの送り直しが原因」という調査結果に、誤りや抜けがないか調べてください。",
+      steps: [
+        { run: "grep charge logs/payments.log" },
+        { read: "src/api/charge.ts" },
+      ],
+      result: "誤りは見つかりませんでした。サーバー側も、同じリクエストを2回受け付けています。",
+    },
+    {
+      question: "それだけでは防ぎきれません。ログにある二重請求3件のうち2件は、ボタンを押したのは1回だけで、タイムアウトのあとにアプリがリクエストを送り直していました。残りの1件は2度押しです。何を直しますか？",
+      choices: [
+        "サーバーで送り直しを処理しないようにしてから、ボタンも直す（おすすめ）",
+        "依頼どおりボタンだけ直す：送り直しの二重請求は残る",
+      ],
+      chosen: "サーバーで送り直しを処理しないようにしてから、ボタンも直す（おすすめ）",
+    },
+    {
+      question: "直す前に確認させてください。ログでは、二重請求3件のうち2件はアプリの送り直しが原因です。サーバーで送り直しを処理しないようにしてから、ボタンを1回しか押せないようにします。ほかは変えません。",
+      choices: ["この内容で進める", "直したいところがある"],
+      chosen: "この内容で進める",
+    },
+    { write: "src/api/charge.ts" },
+    { write: "src/checkout/PayButton.tsx" },
+    { write: "tests/charge.test.ts" },
+    { run: "npm test" },
+    {
+      answer: "送り直しの分も直しました。",
+      text: "同じリクエストを2回送るテストを追加し、支払いが1回だけになることを確かめました。テストはすべて通っています。",
+    },
+  ]}
+/>
+
+## こんなときに
+
+- 修正を頼みたいけれど、原因がはっきりしないとき
+- 依頼の中に、まだ決まっていないことがあるとき
+- 調べた結果をもとに、ほかの人が動くとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    ["依頼の前提を、そのまま信じて作り始める", "まず前提を確かめ、違っていれば早めに伝えます。"],
+    [
+      "何でも質問してくるか、勝手に決めてしまう",
+      "プロジェクトや最新の資料でわかることは自分で調べ、あなたが決めるべきことだけを質問します。",
+    ],
+    [
+      "最初につじつまが合った説明で、納得してしまう",
+      "2つの説明のどちらが正しいかを見分けられる確かめ方を探します。",
+    ],
+    ["推測を、事実のように言う", "確かめたこと、推測したこと、わからないことを分けて伝えます。"],
+  ]}
+/>

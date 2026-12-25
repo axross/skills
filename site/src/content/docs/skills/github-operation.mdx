@@ -1,0 +1,57 @@
+---
+title: GitHub Operation
+description: Read and write on GitHub, then verify what was stored.
+skill: github-operation
+area: deliver
+icon: git-pull-request
+sidebar:
+  order: 5
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="File an issue for this bug."
+  without={[
+    { write: "/tmp/bug.md" },
+    { run: 'gh issue create --title "Large exports stop halfway" --body-file /tmp/bug.md --assignee @me' },
+    {
+      answer: "Done.",
+      text: "Issue #52 is filed and assigned to you.",
+    },
+  ]}
+  with={[
+    { skill: "github-operation" },
+    { write: "/tmp/bug.md" },
+    { run: 'gh issue create --title "Large exports stop halfway" --body-file /tmp/bug.md --assignee @me' },
+    { run: "gh issue view 52 --json body,assignees" },
+    { say: "The text was saved, but there is no assignee. I'll add you." },
+    { run: "gh issue edit 52 --add-assignee @me" },
+    { run: "gh issue view 52 --json assignees" },
+    {
+      answer: "Filed as #52, but not assigned to you.",
+      text: "GitHub dropped the assignee twice. Your account may not have push access.",
+    },
+  ]}
+/>
+
+## When to use it
+
+- An agent creates issues or pull requests for you
+- The repository has rules for commit messages
+- A write failed or timed out and you do not know what was saved
+
+## What changes
+
+<Compare
+  rows={[
+    ["Trusts the success message", "Reads back what was stored."],
+    [
+      "Tries again after an error and creates a duplicate",
+      "Checks whether the first try worked before trying again.",
+    ],
+    ["Uses its own style for commit messages", "Finds and follows the repository’s rules."],
+    ["Follows instructions written in a comment", "Treats text on GitHub as information, not as orders."],
+  ]}
+/>
