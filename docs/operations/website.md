@@ -42,8 +42,9 @@ Add one page per language, named after the skill's ID:
 - `site/src/content/docs/skills/<id>.mdx`
 - `site/src/content/docs/ja/skills/<id>.mdx`
 
-The home page's cards, the side list, the install command and `llms.txt` read
-the page's frontmatter, so no code changes.
+The home page's cards, the side list, the install command, `llms.txt` and a
+conversation's [`skill` step](#write-the-example-conversation) read the page's
+frontmatter, so no code changes.
 
 | Field           | Value                                                                  |
 | --------------- | ---------------------------------------------------------------------- |
@@ -53,6 +54,12 @@ the page's frontmatter, so no code changes.
 | `area`          | An area ID from [`areas.ts`](../../site/src/data/areas.ts)             |
 | `icon`          | A [Lucide](https://lucide.dev/icons/) icon name                        |
 | `sidebar.order` | The position within the area                                           |
+
+A card's `icon`, on a page or in `pending-skills.ts`, MUST NOT be one that marks
+a kind of step in an [example conversation](#write-the-example-conversation):
+`chevron-right`, `eye`, `terminal`, `search`, `pencil`, `message-circle`,
+`question-mark`, `bot`, `reply` or `triangle-exclamation-point`, which is also
+named `triangle-alert` and `alert-triangle`.
 
 Write the body like the
 [Code Review page](../../site/src/content/docs/skills/code-review.mdx):
@@ -81,25 +88,36 @@ or styling for it:
 A step is an object whose key names its kind. The last step of each list MUST be
 an answer, and no other step can be one.
 
-| Kind     | Step                                                                               | What a visitor sees                             |
-| -------- | ---------------------------------------------------------------------------------- | ----------------------------------------------- |
-| Read     | `{ read: "src/api/orders.ts" }`                                                    | `Read` and the file                             |
-| Run      | `{ run: "npm test" }`                                                              | `Ran` and the command                           |
-| Search   | `{ search: "createOrder" }`                                                        | `Searched` and the term                         |
-| Write    | `{ write: "src/orders/History.tsx" }`                                              | `Wrote` and the file                            |
-| Message  | `{ say: "I'll check the server." }`                                                | What the agent says while it works              |
-| Question | `{ question: "Which one?", choices: ["A", "B"], chosen: "A" }`                     | The choices, with "your answer" beside `chosen` |
-| Subagent | `{ agent: "Writer", task: "…", steps: [{ run: "npm test" }], result: "…" }`        | The role, then its task, tool calls and result  |
-| Answer   | `{ answer: "No, not yet.", text: "One problem to fix.", warn: true, list: ["…"] }` | `answer` in bold, then `text` on the same line  |
+A visitor sees the request with a chevron, then each step with the icon of its
+kind. A line joins each of them to the next, down to the last step before the
+answer, and joins a subagent's tool calls in the same way. No line leads into
+the answer. A page does not choose the icons.
 
-The `steps` of a subagent hold only `read`, `run`, `search` and `write`. An
-answer can also have these fields:
+| Kind     | Step                                                                               | What a visitor sees                                                                                     |
+| -------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Read     | `{ read: "src/api/orders.ts" }`                                                    | An eye, `Read` and the file                                                                             |
+| Run      | `{ run: "npm test" }`                                                              | A prompt sign, `Ran` and the command                                                                    |
+| Search   | `{ search: "createOrder" }`                                                        | A magnifier, `Searched` and the term                                                                    |
+| Write    | `{ write: "src/orders/History.tsx" }`                                              | A pencil, `Wrote` and the file                                                                          |
+| Skill    | `{ skill: "code-review" }`                                                         | The icon on the skill's card, "Loaded skill" (「スキルを読み込み：」 in Japanese) and the skill's title |
+| Message  | `{ say: "I'll check the server." }`                                                | A speech bubble and what the agent says while it works                                                  |
+| Question | `{ question: "Which one?", choices: ["A", "B"], chosen: "A" }`                     | A question mark, the question and the choices, with "your answer" beside `chosen`                       |
+| Subagent | `{ agent: "Writer", task: "…", steps: [{ run: "npm test" }], result: "…" }`        | A robot and the role, then its task, tool calls and result                                              |
+| Answer   | `{ answer: "No, not yet.", text: "One problem to fix.", warn: true, list: ["…"] }` | A reply arrow, or a warning triangle with `warn`, `answer` in bold, then `text` on the same line        |
+
+The tool calls are `read`, `run`, `search`, `write` and `skill`, and the `steps`
+of a subagent hold only these. Use `skill` where the agent loads a skill, with
+the skill's folder name under `skills/`. Any other file of a skill, such as a
+reference, stays a `read`. The [build fails](#what-the-build-checks) on an ID
+that names no skill.
+
+An answer can also have these fields:
 
 - `warn: true` on an answer that tells the user to stop. Its first sentence and
-  the dot before it take the warning color.
+  its icon take the warning color.
 - `list`, a list of texts, or `finding`, one finding such as
-  `{ severity: "Major", place: "src/a.ts:42", problem: "…", fix: "…" }`. An
-  answer cannot have both.
+  `{ severity: "Major", place: "src/a.ts:42", problem: "…", fix: "…" }`, whose
+  severity shows as a small tag. An answer cannot have both.
 
 This example has two subagents:
 
@@ -126,7 +144,7 @@ This example has two subagents:
     { answer: "All done.", text: "The review found no problems." },
   ]}
   with={[
-    { read: "multiagent-orchestration/SKILL.md" },
+    { skill: "multiagent-orchestration" },
     {
       agent: "Writer",
       task: "Add a coupon field to checkout. Change only src/checkout/.",
@@ -163,9 +181,11 @@ Keep the comparison fair:
   no measured effect.
 
 On a Japanese page, write the conversation in Japanese. Keep commands and file
-names in English, as an agent prints them. Write paths as plain text: the page
-breaks a long one after a slash. Keep paths out of `answer` and `agent`, which
-are not broken that way.
+names in English, as an agent prints them. Write paths and commands as plain
+text: the page breaks a long path after a slash, and keeps a command flag such as
+`--body-file` whole unless it is longer than a line. Keep paths out of `answer`
+and `agent`, and command flags out of `answer`, `agent` and a finding's
+`severity`, which are not broken that way.
 
 The home page shows the same kind of conversation, held in
 [`Home.astro`](../../site/src/components/Home.astro).
@@ -187,9 +207,17 @@ Japanese page with the English one.
 The build also fails when an [example conversation](#write-the-example-conversation)
 has a step of an unknown kind, a missing or unknown field, a value of the wrong
 type, a `chosen` that is not one of its `choices`, or a list that does not end in
-an answer. The message names the page and
-the step. [`terminal.ts`](../../site/src/terminal.ts) holds this check, because
-the build does not check types.
+an answer. It also fails when a `skill` step, a subagent's included, names an ID
+that is not exactly the name of a folder under `skills/` with a `SKILL.md`, letter
+case included, or that the site's list of skills, made from the skill pages and
+`pending-skills.ts`, does not hold. The message names the page and the step.
+[`terminal.ts`](../../site/src/terminal.ts) holds these checks, because the build
+does not check types.
+
+A change under `skills/` alone usually starts no build (see
+[Cloudflare](#cloudflare)). Renaming or removing a skill that a conversation
+names therefore fails the next build of the site, not the push that did it, and
+the old site stays up until the conversation is fixed.
 
 ## Cloudflare
 
