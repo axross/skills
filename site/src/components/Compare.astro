@@ -8,6 +8,22 @@ interface Props {
 }
 
 const t = ui[toLang(Astro.locals.starlightRoute.locale)];
+
+// the build does not check types. `filter` skips a hole, so a removed cell
+// counts as missing.
+Astro.props.rows.forEach((row, index) => {
+  const filled = (cell: unknown) =>
+    typeof cell === "string" && cell.trim() !== "";
+  if (
+    !Array.isArray(row) ||
+    row.length !== 2 ||
+    row.filter(filled).length !== 2
+  ) {
+    throw new Error(
+      `"What changes" table on ${Astro.url.pathname}: row ${index + 1}: must have one text that is not empty on each side. See docs/operations/website.md.`,
+    );
+  }
+});
 ---
 
 {/* The roles keep the table's meaning when narrow screens stack it. */}

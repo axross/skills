@@ -37,7 +37,7 @@ reference. These are the only accepted references:
 
 | Reference                              | Where it runs             |
 | -------------------------------------- | ------------------------- |
-| `actions/checkout@v4`                  | any workflow or composite |
+| `actions/checkout@v7`                  | any workflow or composite |
 | `actions/setup-node@v4`                | any workflow or composite |
 | `actions/upload-artifact@v4`           | any workflow or composite |
 | `actions/download-artifact@v4`         | any workflow or composite |
@@ -55,8 +55,9 @@ holds a secret or a token that can write.
 - **`actions/*`.** Published by GitHub. Which credentials each job gives them
   is [bounded below](#what-the-lockfile-does-not-establish).
 - **`anthropics/claude-code-action`.** Published by Anthropic and used only by
-  the Claude review job, which holds the `CLAUDE_CODE_OAUTH_TOKEN` secret and
-  `id-token: write`, from which the Claude GitHub App issues its own token.
+  the Claude review job, which holds the `CLAUDE_CODE_OAUTH_TOKEN` secret, the
+  token for the usage records and `id-token: write`, from which the Claude GitHub
+  App issues its own token.
   It runs
   `oven-sh/setup-bun`, which the lockfile records as a transitive entry.
   [Claude CI Reviewer Controls](./review-automation.md#requirements) cover the
@@ -87,7 +88,9 @@ one-line bump this procedure relies on.
 - **Bump a reference.** Preserve the selected major unless the approved change
   calls for an upgrade. Review the release changes against this repository's
   inputs and the exposure of the jobs that run the action. Change the reference
-  in the table and every use together, then regenerate.
+  in the table and every use together, then regenerate. `claude-review.yaml` is a
+  [copy](./review-automation.md): change a reference that it names in
+  axross/dotfiles first, and copy the file here.
 - **Re-lock without a bump.** A tag can move upstream, and the plain command
   leaves an already-locked entry on its old commit. Run
   `gh actions-lock --relock --no-onboard --no-narrow`, which re-resolves every
@@ -161,7 +164,9 @@ secret or a token that can write. That is `anthropics/claude-code-action` and
 the `oven-sh/setup-bun` entry under its `uses:`, and any `actions/*` entry that
 a job in `claude-review.yaml` or the `propose` and `report` jobs of
 `actions-relock.yaml` uses, since those jobs hold
-`CLAUDE_CODE_OAUTH_TOKEN`, the optional relock token or write permissions.
+`CLAUDE_CODE_OAUTH_TOKEN`, the token for the usage records, the optional relock
+token or write permissions. For the Claude Action, check also what the
+[review workflow depends on](./review-automation.md#residual-risks).
 
 ## Verify the lockfile
 

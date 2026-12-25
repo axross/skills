@@ -1,0 +1,64 @@
+---
+title: Agent Skill Management
+description: エージェントがどのスキルを読んでいるかを突き止めます。
+skill: agent-skill-management
+area: write
+icon: package-search
+sidebar:
+  order: 3
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="release-notes スキルを直したのに、まだ古いやり方で書いてるよ"
+  without={[
+    { read: "skills/release-notes/SKILL.md" },
+    { read: ".claude/skills/release-notes/SKILL.md" },
+    {
+      answer: "直した内容は入っています。",
+      text: "どちらのコピーも新しい内容です。新しいセッションを始めれば、反映されるはずです。",
+    },
+  ]}
+  with={[
+    { skill: "agent-skill-management" },
+    { read: "skills/release-notes/SKILL.md" },
+    { say: "このセッションが実際に何を読むのか、release-notes を読み込んで確かめました。出てきたのは個人用フォルダ ~/.claude/skills/ のもので、内容は古いままです。" },
+    { run: "diff -r skills/release-notes .claude/skills/release-notes" },
+    {
+      answer: "使われているのは、別のコピーです。",
+      text: "このプロジェクトのコピーには変更が入っていますが、同じ名前の個人用スキルが代わりに読まれています。個人用のほうの名前を変えるか削除してから、新しいセッションを始めてください。個人用のスキルは、こちらでは変えていません。どうするかはお任せします。",
+      warn: true,
+    },
+  ]}
+/>
+
+## こんなときに
+
+- スキルを直したのに、エージェントの動きが変わらないとき
+- 決まりを、スキル、`AGENTS.md`、ドキュメントのどこに書くか迷うとき
+- プロジェクトのスキルを追加、更新、削除するとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    [
+      "ディスク上のファイルが、そのまま読まれていると考える",
+      "実際に読み込んで、どこのコピーが読まれ、何が書かれているかを確かめます。",
+    ],
+    [
+      "インストール先のコピーを直し、次のインストールで消える",
+      "元のファイルを直して入れ直し、コピーが一致するかを確かめます。",
+    ],
+    [
+      "残したい決まりは、何でもスキルにする",
+      "関係する作業で、指示しなくても読み込まれる必要があるものだけを、スキルにします。",
+    ],
+    [
+      "読ませるために、個人用のスキルを変える",
+      "原因を伝え、個人用や、すべてのプロジェクトで使うスキルは、許可を得てから変えます。",
+    ],
+  ]}
+/>

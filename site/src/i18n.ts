@@ -11,7 +11,6 @@ const en = {
   skills: "Skills",
   allSkills: (count: number) => `All ${count} skills`,
   theme: "Switch between light and dark",
-  onGitHub: " (SKILL.md on GitHub)",
   invented:
     "An invented conversation that explains the difference. It is not a measured result.",
   copy: "Copy the command",
@@ -42,7 +41,6 @@ const ja: typeof en = {
   skills: "スキル",
   allSkills: (count) => `${count}個のスキル`,
   theme: "明るい表示と暗い表示を切り替える",
-  onGitHub: "（GitHubのSKILL.md）",
   invented:
     "違いを説明するために作った会話です。実際に測った結果ではありません。",
   copy: "コマンドをコピー",

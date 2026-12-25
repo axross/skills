@@ -631,8 +631,13 @@ const call = (step: ToolStep) => {
     padding: 4px 6px;
     border: 1px solid transparent;
     border-radius: 6px;
-    /* Dimmer than other secondary text, and still above 4.5:1. */
-    color: light-dark(#61645f, #a3a39f);
+    /* Dim on purpose, below 4.5:1: the chosen item is the one to read. */
+    color: light-dark(#83867f, #82827e);
+  }
+  @media (prefers-contrast: more) {
+    .question li {
+      color: var(--d);
+    }
   }
   .question li > i {
     display: flex;
