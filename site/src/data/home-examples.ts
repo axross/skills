@@ -128,20 +128,20 @@ export const homeExamples: Record<Lang, Example[]> = {
         { run: checkWireframe },
         {
           question:
-            "Layout first, colors later. The page I made shows three grayscale sketches, plus the loading, error and no-orders screens. Which one should I build?",
+            "Layout first, colors later. The page I made shows three grayscale sketches, plus the loading, error and no-orders screens. Please ask a few people to find a delivery date in each. Which sketch was easiest?",
           choices: [
-            "A list, with the delivery date first (recommended)",
-            "Cards, with large product photos",
-            "A table, showing more orders at once",
+            "The list, with the delivery date first",
+            "The cards, with large product photos",
+            "The table, showing more orders at once",
           ],
-          chosen: "A list, with the delivery date first (recommended)",
+          chosen: "The list, with the delivery date first",
         },
         { read: "src/theme/tokens.css" },
         { write: "src/orders/History.tsx" },
         { write: "src/orders/history.css" },
         {
           answer: "Done.",
-          text: "The delivery date comes first. The colors are your app's own, in light and dark. The loading, error and no-orders screens are built too.",
+          text: "I built the list and added the product photos from the cards. The colors are your app's own, in light and dark. The loading, error and no-orders screens are built too.",
         },
       ],
     },
@@ -263,20 +263,20 @@ export const homeExamples: Record<Lang, Example[]> = {
         { run: checkWireframe },
         {
           question:
-            "色より先に、配置を決めましょう。白黒の下書き3案と、読み込み中、エラー、注文がないときの画面を、1つのページに並べました。どれで作りますか？",
+            "色より先に、配置を決めましょう。白黒の下書き3案と、読み込み中、エラー、注文がないときの画面を、1つのページに並べました。何人かに、届く日を探してもらってください。いちばん迷わなかったのはどれですか？",
           choices: [
-            "一覧：届く日がいちばん上に出る（おすすめ）",
+            "一覧：届く日がいちばん上に出る",
             "カード：商品の写真が大きい",
             "表：一度にたくさんの注文が見える",
           ],
-          chosen: "一覧：届く日がいちばん上に出る（おすすめ）",
+          chosen: "一覧：届く日がいちばん上に出る",
         },
         { read: "src/theme/tokens.css" },
         { write: "src/orders/History.tsx" },
         { write: "src/orders/history.css" },
         {
           answer: "できました。",
-          text: "届く日がいちばん上に出ます。色はアプリで決めてあるものを使い、ライトモードとダークモードの両方に対応しました。読み込み中、エラー、注文がないときの画面も実装しました。",
+          text: "一覧の案で作り、カードの案から商品の写真も取り入れました。色はアプリで決めてあるものを使い、ライトモードとダークモードの両方に対応しました。読み込み中、エラー、注文がないときの画面も実装しました。",
         },
       ],
     },
