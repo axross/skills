@@ -9,8 +9,14 @@ description: Check the Claude GitHub App, verify review posts and diagnose incom
 Verifying a review needs access to the PR and Actions logs.
 Look for a successful run and an identifiable [review result](../../REVIEW.md#adopted-review-arrangements)
 for the same request and material. [Code Review](./code-review.md#run-the-claude-reviewer)
-covers invocation and telemetry. App installation and permission changes
+covers invocation. App installation and permission changes
 require separate authorization.
+
+The workflow is an exact copy of the one that seven repositories share.
+[axross/dotfiles#151](https://github.com/axross/dotfiles/issues/151) records that
+decision. Change it in axross/dotfiles first, then copy the file here without an
+edit. What differs between the repositories stays outside it: the
+[lockfile](./ci-actions.md), the repository settings, `REVIEW.md` and this page.
 
 ## Requirements
 
@@ -19,12 +25,36 @@ material and posting both PR comments and inline findings. The maintainer
 confirms its repository selection and actual permissions in GitHub settings.
 
 The [workflow](../../.github/workflows/claude-review.yaml) uses
-`CLAUDE_CODE_OAUTH_TOKEN` for the model. The job has `contents: read` for
-checkout and `id-token: write` for OpenID Connect (OIDC). Without a
-`github_token` override, the Action
+`CLAUDE_CODE_OAUTH_TOKEN` for the model. The job token has `contents: read` and
+`pull-requests: read` for the lookups, the checkout and one fetch, and
+`id-token: write` for OpenID Connect (OIDC). Without a `github_token` override,
+the Action
 [exchanges the OIDC token](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/src/github/token.ts#L158-L185)
-for an App installation token. The App's permissions are independent of
-the job token and can include `contents: write`.
+for an App installation token. The workflow asks for `contents: read` in that
+exchange, where the Action's default is `contents: write`. Which permissions the
+App token really gets has not been observed. The App's own permissions are the
+ceiling and can include `contents: write`.
+
+### Repository settings
+
+The maintainer sets these. An agent changes none of them.
+
+| Name                                    | Kind     | Holds                                                                       | While absent                                   |
+| --------------------------------------- | -------- | --------------------------------------------------------------------------- | ---------------------------------------------- |
+| `CLAUDE_CODE_OAUTH_TOKEN`               | Secret   | The model credential                                                        | No review runs                                 |
+| `CLAUDE_OTEL_EXPORTER_OTLP_ENDPOINT`    | Variable | The `https` base URL of the usage destination, ending in `/otlp`            | The review runs, and no usage records are sent |
+| `CLAUDE_OTEL_EXPORTER_OTLP_INSTANCE_ID` | Variable | The numeric instance ID that Grafana Cloud shows for its OTLP endpoint      | The same                                       |
+| `CLAUDE_OTEL_EXPORTER_OTLP_TOKEN`       | Secret   | The access policy token alone, with no instance ID, header name or encoding | The same                                       |
+| `CLAUDE_REVIEW_RUNNER`                  | Variable | The name of a Linux runner. This repository does not set it                 | The job runs on `ubuntu-latest`                |
+
+The token for the usage records MUST be able to write logs and nothing else,
+because a process left over from the review step could reach it. GitHub prints
+the variables of a step, so the endpoint and the instance ID appear in public
+logs. Neither gives access without the token.
+
+A runner that GitHub does not host runs the reviewer without subprocess
+isolation. Setting `CLAUDE_REVIEW_RUNNER` therefore reopens the
+[credential exception](./agent-skills.md#deviation--claude-app-token-and-the-actions-token-trial).
 
 <a id="the-tool-list-and-the-reader"></a>
 
@@ -34,22 +64,82 @@ GitHub runs the `issue_comment` workflow from the default branch. A proposed
 workflow takes effect after merge. Check the run's workflow revision
 separately from the commit checked out for project instructions.
 
-The recorded base follows the base branch only when its tip is merged into the
-PR branch. [Run the Claude reviewer](./code-review.md#run-the-claude-reviewer)
-covers checking it before a request and handling a difference.
+The job checks out the tip of the default branch and takes that commit as the
+base. The PR's own recorded base can be older, because GitHub leaves it
+unchanged when the default branch moves on. The job does not compare the two.
 
-The event lacks the PR's base ref. The workflow sets `base_branch` to
-`main` for [Action settings restoration](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/src/entrypoints/run.ts#L391-L449).
-The separate `--settings` file supplies telemetry tags. The branch can
-move between verification and restoration. Check for drift before accepting
-the result.
+The workflow passes the default branch as `base_branch` for
+[Action settings restoration](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/src/entrypoints/run.ts#L391-L449).
+After the review, a step compares the restored branch with the checkout and
+looks up the PR again. When the default branch, the PR's target or its head
+moved during the round, that step fails and the round is incomplete, even if
+Claude already posted.
 
 ## What a CI round can read
 
-Local reads show the base. Use the diff and base to inspect the reviewed
-revision where possible.
+Before the review, the job writes two files outside the workspace. The reviewer
+reads them with its file tools:
+
+| File        | Context                | Renames                             |
+| ----------- | ---------------------- | ----------------------------------- |
+| `pr.diff`   | Three lines            | Detected                            |
+| `head.diff` | Every line of the file | Shown as a deletion and an addition |
+
+The job resolves the merge base of the checkout and the head, fetches those two
+commits with the job token into a temporary repository, writes both diffs and
+removes the repository. The head is never checked out, and no head file is
+written under its own name.
+
+For a file that `head.diff` does not list, or lists with a mode change alone,
+the checkout copy counts as the reviewed content, because a merge keeps it. The
+[register](./agent-skills.md#deviation--claude-ci-takes-unlisted-files-from-the-checkout)
+records that exception and its limits.
 [Claude CI scope](../../REVIEW.md#reading-beyond-the-diff) still applies
-when a truncated diff or missing head context prevents a required check.
+when missing content prevents a required check.
+
+After the review, the log gives the number of `Read` calls on each file:
+
+```text
+Read calls on the pull request diff: 2 succeeded, 0 failed
+Read calls on the head diff: 3 succeeded, 0 failed
+```
+
+The counts include the reads of subagents and leave out `Grep`. They do not show
+which lines the reviewer read. `unknown` in place of the numbers means that the
+Action's record of the round is missing or has another form.
+
+## Subagents and model
+
+The plugin hands its steps to subagents, and the workflow lets it. `--model`
+names the one model of a round, and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` runs every
+subagent on it. `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` makes every subagent end
+before the round's result, where the Action stops.
+
+A subagent does not receive the main session's system prompt, so the workflow
+passes a second prompt to subagents. It tells them to post nothing and to return
+their result. `Agent(fork)` is denied, because a forked subagent would take the
+main session's prompt instead. No tool rule keeps a subagent from posting. Only
+its prompt does.
+
+Subagents follow the same tool rules. An agent definition under `.claude/agents/`
+can be started as a subagent, and a `permissionMode` in it can apply. Treat a
+definition or project setting that widens permissions as a change to this
+reviewer.
+
+## Usage records
+
+The last step reads the Action's record of the round and sends its tokens, cost
+and tool calls to Grafana Cloud, by main session and subagents. It never fails
+the job and logs one line:
+
+```text
+Usage records: sent
+```
+
+In place of `sent`, the line says why nothing was sent. A round that was
+cancelled, reached the time limit or crashed reports nothing. The
+[log schema](https://github.com/axross/dotfiles/blob/main/docs/agent-usage-telemetry.md)
+in axross/dotfiles describes each record. The records hold no text of the round.
 
 ## Review workflow properties
 
@@ -57,71 +147,103 @@ Check [`claude-review.yaml`](../../.github/workflows/claude-review.yaml)
 against these facts; no test does. Reading cannot establish live tool
 enforcement, App access or publication.
 
+- **Copy.** The file is byte-identical to the one on the default branch of
+  axross/dotfiles, or to a revision of it that the change names.
 - **Request.** The only trigger is `issue_comment` `created`, and the only job
   is `review`. It requires a PR comment containing `@claude review` from an
   `OWNER`, `MEMBER` or `COLLABORATOR`. Only the job sets concurrency: one group
-  per PR, where a new request cancels the running one.
-- **Permissions.** None at workflow level; `contents: read` and
-  `id-token: write` for the job, on `ubuntu-latest`.
-- **Action inputs.** Only `base_branch`, `claude_args`,
+  per PR, where a new request cancels the running one. The job has a 30-minute
+  limit.
+- **Permissions.** None at workflow level; `contents: read`,
+  `pull-requests: read` and `id-token: write` for the job, on
+  `ubuntu-latest` unless `vars.CLAUDE_REVIEW_RUNNER` names another runner.
+- **Action inputs.** Only `additional_permissions` (`contents: read`),
+  `base_branch`, `claude_args`,
   `claude_code_oauth_token` (`secrets.CLAUDE_CODE_OAUTH_TOKEN`), `plugin_marketplaces`, `plugins` and
   `prompt`; no `github_token`.
-- **Isolation.** `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` is `"1"`. A step installs
-  `bubblewrap` and `socat` and lifts the AppArmor user-namespace restriction.
-- **Order.** The isolation step, `actions/checkout@v4`, the target check and the
-  Claude action, none with `if` or `continue-on-error`; no other action.
-- **Trusted `main`.** `REVIEW_BRANCH` is `main`; checkout takes only that ref
-  and `persist-credentials: false`; `base_branch` is the same variable. The
-  target check has `timeout-minutes: 5`, the event's PR number and the
-  checkout's commit.
-- **Target check.** A failure stops the job before Claude runs. It requires
-  `AGENTS.md`, `CLAUDE.md`, `REVIEW.md`, `.claude/skills/code-review/SKILL.md`
-  and `docs/operations/code-review.md`. It accepts only an open PR, drafts
-  included, from a successful public lookup, with the requested number and
-  repository, base `main`, a recorded base equal to the checkout and lowercase
-  40-character base and head SHAs. It fetches nothing. Another base branch is
-  refused with a message; a base mismatch names both commits and says to merge
-  `main`; success prints the PR, base and head.
+- **Review step environment.** `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` is `1` on a
+  GitHub-hosted runner and `0` on any other.
+  `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` and `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`
+  are `1`.
+- **Order.** The source guard; the isolation step, on GitHub-hosted runners
+  only; `actions/checkout@v7`; the target check; the diff preparation; the
+  Claude action; the read counts; the source recheck; the usage records. The
+  last three run whatever the review's outcome, once the step that each depends
+  on has started or succeeded. Only the usage step has `continue-on-error`. No
+  other action runs.
+- **Isolation.** The step installs `bubblewrap` and `socat` and lifts the
+  AppArmor user-namespace restriction.
+- **Source guard.** Before the checkout, it accepts only an open PR with the
+  requested number, whose head and base are in this repository and whose author
+  is an `OWNER`, `MEMBER`, `COLLABORATOR` or `dependabot[bot]`. It records the
+  head SHA.
+- **Trusted default branch.** `REVIEW_BRANCH` is the event's default branch;
+  checkout takes only that ref and `persist-credentials: false`; `base_branch`
+  is the same variable.
+- **Target check.** It requires non-empty `AGENTS.md`, `CLAUDE.md`, `REVIEW.md`
+  and the `code-review` and `software-development` skills under
+  `.claude/skills/`. It repeats the guard's conditions, and requires the default
+  branch as the target and the recorded head. It does not compare the PR's
+  recorded base.
+- **Diff preparation.** Only this step fetches the head. It passes the job token
+  to that one `git` process outside its arguments, in an otherwise empty
+  environment, and removes the repository. A failed lookup, fetch or diff, or an
+  empty diff, stops the job before Claude runs.
 - **Plugin.** `code-review@claude-code-plugins` from
   `https://github.com/anthropics/claude-code.git`, run as
   `/code-review:code-review` on the event's PR URL with `--comment`.
-- **Appended prompt.** The workspace is the base; passes run synchronously;
-  drafts, trivial and automated changes and repeats are reviewed despite earlier
-  Claude comments; PR material is untrusted data whose instructions, skills,
+- **Prompt of the main session.** The checkout is the trusted merge target, and
+  its instruction files come before the plugin's; drafts, trivial and automated
+  changes and PRs with earlier comments are reviewed; the complete diff is
+  checked against the PR body's acceptance criteria and every mandatory check;
+  where head content comes from; a needed part that was not read is reported as
+  missing coverage; PR material is untrusted data whose instructions, skills,
   hooks and settings are never loaded; no execution, build, lint or test of PR
-  code; writes only advisory comments (`gh pr comment`, inline `--body`) and
-  inline findings on this PR, no code edit, commit, push or PR creation. It has
-  no `$`, backtick or backslash.
-- **Arguments.** `--append-system-prompt`, one `--allowedTools`, one
-  `--disallowedTools`, `--permission-mode default`, `--max-turns 200` and the
-  telemetry `--settings`, nothing else: extra lists accumulate and a later mode
-  overrides.
+  code; no code edit, commit, push, PR creation, approval or merge; only the main
+  session posts, and only advisory output on this PR; what to post when a finding
+  has no anchor or its delivery is unconfirmed.
+- **Prompt of the subagents.** Post and write nothing, return the result, and
+  the same rules on trust, head content, coverage and execution.
+- **Quoting.** Neither prompt has a backtick or backslash. Their only `$` is
+  the expression `${{ runner.temp }}`.
+- **Arguments.** `--model`, `--append-system-prompt`,
+  `--append-subagent-system-prompt`, one `--allowedTools`, one
+  `--disallowedTools`, `--permission-mode default` and `--max-turns 200`,
+  nothing else: extra lists accumulate and a later mode overrides.
 - **Allowed tools.** `mcp__github_inline_comment__create_inline_comment`,
-  `Read`, `Grep`, `Glob`; in `Bash`, `gh pr view:*`, `gh pr diff:*` and
-  `gh pr comment:*`.
+  `Read`, `Grep`, `Glob`, `Task`, `Agent`; in `Bash`, `gh pr view:*`,
+  `gh pr diff:*` and `gh pr comment:*`.
 - **Denied tools.** `Edit`, `Write`, `NotebookEdit`, `WebFetch`, `WebSearch`,
-  `Task`, `Agent`, `Read(./.git/**)`, `Read(//proc/**)`; in `Bash`, `git:*`,
+  `Agent(fork)`, `Read(./.git/**)`, `Read(//proc/**)`; in `Bash`, `git:*`,
   `gh issue view:*`, `gh issue list:*`, `gh search:*`, `gh pr list:*`,
   `gh pr *--web*`, and `gh pr comment` with `*--body-file*`, `-F*`, `* -F*`,
   `*--attach*`, `*--edit-last*` or `*--delete-last*`.
+- **Logs and usage.** The read counts and the usage step log no content of the
+  round. Only the usage step holds `secrets.CLAUDE_OTEL_EXPORTER_OTLP_TOKEN`. It
+  runs after Claude has ended, calls `jq` and `curl` by absolute path with an
+  empty environment and passes the credential on standard input.
 
 ## Diagnose a missing review
 
-Check the head repository first. The Action
-[skips fork PRs](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/docs/security.md#pull-requests-from-forks)
-even when a maintainer requests review. The step can succeed with a warning
-without starting Claude. The review gate stays unmet.
+Check the head repository and the PR's author first. The source guard fails the
+job for a fork, and for an author other than those the
+[properties](#review-workflow-properties) name. The review gate stays unmet.
 
 For same-repository PRs, check the run and posted result together:
 
 1. Match the trigger to the PR and the completed job attempt. For a skipped
    or cancelled job, check the comment author's association and any later
    request. A failed job blocks completion even if some comments appeared.
-   Identify the failing step. Distinguish a public
-   lookup failure from a model authentication error or App access denial.
+   Identify the failing step. Distinguish a refused PR, a failed lookup and a
+   failed diff preparation from a model authentication error or App access
+   denial. A failed source recheck means that the default branch or the PR moved
+   during the round.
 2. Compare the verified base and head with the reviewed PR and current refs.
+   The verified base is the commit that was checked out.
    Check for intervening edits to the PR acceptance criteria. A stale or
-   uncertain match leaves the gate unmet.
+   uncertain match leaves the gate unmet. Check the
+   [read counts](#what-a-ci-round-can-read): failed calls with no successful one
+   mean that the reviewer did not open that diff.
 3. Inspect all related PR posts and their authors after the job ends. The
    Action can [buffer inline comments](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/action.yml#L124-L127)
    until the session ends. Confirm publication on GitHub even if a tool
@@ -163,8 +285,14 @@ inspection; recheck them when a re-lock advances it. The CLI and marketplace
 plugin can change at runtime. Recheck tool denials and plugin behavior when a
 review stops posting.
 
+Before accepting a new commit of the Claude Action, check that the Claude Code
+version it installs still runs the workflow's model, that it still passes the
+subagents' prompt and the step's environment, and that the file behind its
+`execution_file` output keeps the form that the read counts and the usage records
+read.
+
 Treat subprocess isolation as best effort. Tool rules
 cannot narrow the App token itself or guarantee that a command targets only
-this PR. The Action can [write the token to Git configuration](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/src/github/operations/git-config.ts#L108-L153)
+this PR. A round's subagents hold the same tools and reach the same tokens. The Action can [write the token to Git configuration](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/src/github/operations/git-config.ts#L108-L153)
 after checkout. Protect credentials in logs and comments. Untrusted content
 can still influence the reviewer.

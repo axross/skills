@@ -37,7 +37,7 @@ reference. These are the only accepted references:
 
 | Reference                              | Where it runs             |
 | -------------------------------------- | ------------------------- |
-| `actions/checkout@v4`                  | any workflow or composite |
+| `actions/checkout@v7`                  | any workflow or composite |
 | `actions/setup-node@v4`                | any workflow or composite |
 | `actions/upload-artifact@v4`           | any workflow or composite |
 | `actions/download-artifact@v4`         | any workflow or composite |
@@ -161,7 +161,8 @@ secret or a token that can write. That is `anthropics/claude-code-action` and
 the `oven-sh/setup-bun` entry under its `uses:`, and any `actions/*` entry that
 a job in `claude-review.yaml` or the `propose` and `report` jobs of
 `actions-relock.yaml` uses, since those jobs hold
-`CLAUDE_CODE_OAUTH_TOKEN`, the optional relock token or write permissions.
+`CLAUDE_CODE_OAUTH_TOKEN`, the token for the usage records, the optional relock
+token or write permissions.
 
 ## Verify the lockfile
 
