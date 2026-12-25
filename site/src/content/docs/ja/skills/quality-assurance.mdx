@@ -1,0 +1,59 @@
+---
+title: Quality Assurance
+description: その確認で本当に失敗を見つけられるかを判断します。
+skill: quality-assurance
+area: review
+icon: badge-check
+sidebar:
+  order: 2
+---
+
+import Compare from "../../../../components/Compare.astro";
+import SkillIntro from "../../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="name.test.ts で、名前の20文字制限は確かめられてる？"
+  without={[
+    { read: "src/user/name.test.ts" },
+    { run: "npm test -- name.test.ts" },
+    {
+      answer: "はい、確かめられています。",
+      text: "20文字は通り、21文字は弾くことを試していて、テストは成功しました。",
+    },
+  ]}
+  with={[
+    { skill: "quality-assurance" },
+    { read: "quality-assurance/references/proof.md" },
+    { read: "src/user/name.test.ts" },
+    { read: "src/user/name.ts" },
+    { run: "npm test -- name.test.ts" },
+    { say: "テストで使っているのは半角の英字だけで、これだと文字数とバイト数が同じになります。コードをいったんバイト数で数えるように変えて、もう一度動かします。" },
+    { write: "src/user/name.ts" },
+    { run: "npm test -- name.test.ts" },
+    { say: "それでも成功しました。変えた行を元に戻します。" },
+    { write: "src/user/name.ts" },
+    { run: "git diff src/user/name.ts" },
+    {
+      answer: "確かめられるのは、半角の英字の場合だけです。",
+      text: "このテストでは、文字数とバイト数のどちらで数えているかを区別できません。日本語20文字の名前も足してください。",
+      warn: true,
+    },
+  ]}
+/>
+
+## こんなときに
+
+- マージする前に、確認で実際に何がわかったのかを知りたいとき
+- CI、lint、ビルドの設定を書き換える変更があるとき
+- リリースするものが起動するかどうかを知りたいとき
+
+## 使うとどう変わるか
+
+<Compare
+  rows={[
+    ["CIが成功していれば、すべて実行されたと考える", "スキップされたものも成功と表示されることがあるので、どのジョブとステップが実行されたかを確かめます。"],
+    ["テストが成功すれば、画面の見た目も正しいと考える", "確認の結果は、実際に対象にしたものについてだけ根拠にし、画面そのものを確かめるよう求めます。"],
+    ["実行が成功したので、緩くしたlintやCIの設定を受け入れる", "その確認が今も実行されていて、間違いがあれば今も失敗するという根拠を求めます。"],
+    ["ビルドできたので、アプリは起動するはずだと考える", "リリースするものが、実際の起動コマンド・設定・実行ユーザーで起動することを確かめます。"],
+  ]}
+/>

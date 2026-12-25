@@ -1,0 +1,79 @@
+---
+title: Declarative Component UI
+description: Build components and screens that stay correct in use.
+skill: declarative-component-ui
+area: build
+icon: component
+sidebar:
+  order: 2
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="I renamed a project, but the list still shows the old name."
+  without={[
+    { read: "src/projects/Settings.tsx" },
+    { read: "src/projects/List.tsx" },
+    { write: "src/projects/Settings.tsx" },
+    { run: "npm test" },
+    {
+      answer: "Fixed.",
+      text: "Saving now reloads the project list.",
+    },
+  ]}
+  with={[
+    { skill: "declarative-component-ui" },
+    { read: "declarative-component-ui/references/sync.md" },
+    { read: "src/projects/Settings.tsx" },
+    {
+      agent: "Explorer",
+      task: "Find every place that shows a project's name, and how each one loads it.",
+      steps: [
+        { search: "project.name" },
+        { read: "src/projects/List.tsx" },
+        { read: "src/layout/Header.tsx" },
+        { read: "src/layout/RecentProjects.tsx" },
+      ],
+      result: "Three places, each with its own loaded copy: the list with its filters, the page header and the recent projects menu.",
+    },
+    { say: "The save itself looks right, but nothing tells these three to reload." },
+    { write: "src/projects/Settings.tsx" },
+    { write: "src/projects/Settings.test.tsx" },
+    { run: "npm test" },
+    {
+      answer: "Fixed.",
+      text: "After a save, all three reload, not only the list.",
+    },
+  ]}
+/>
+
+## When to use it
+
+- You build or change screens in a web or mobile app
+- A component looks wrong in dark mode or in a new place
+- A link opens the wrong screen, or a long list scrolls badly
+
+## What changes
+
+<Compare
+  rows={[
+    [
+      "Writes colors and spacing straight into each component",
+      "Uses named theme values, so a change to the theme reaches every use.",
+    ],
+    [
+      "Blanks the screen when a background refresh fails",
+      "Keeps the loaded data and shows the failure separately.",
+    ],
+    [
+      "Gives a component its own width and margin",
+      "Leaves size and position to the parent, so the part fits in other places.",
+    ],
+    [
+      "Tries a link into the app only while the app is already open",
+      "Checks a link that starts the app too, and validates what it carries.",
+    ],
+  ]}
+/>

@@ -1,0 +1,82 @@
+---
+title: Code Maintainability
+description: Keep code easy to change and failures easy to see.
+skill: code-maintainability
+area: build
+icon: wrench
+sidebar:
+  order: 3
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="The backup script says it succeeded, but the backup has no data in it."
+  without={[
+    { read: "scripts/backup.sh" },
+    { run: "bash scripts/backup.sh" },
+    { run: "psql -l" },
+    { write: "scripts/backup.sh" },
+    { run: "bash scripts/backup.sh" },
+    { run: "ls -l backups" },
+    {
+      answer: "Fixed.",
+      text: "The script had the wrong database name. The backup now has the data.",
+    },
+  ]}
+  with={[
+    { skill: "code-maintainability" },
+    { read: "scripts/backup.sh" },
+    { say: "The script reports only its last command, gzip, so a failed database read still ends in success. I'll fix that first." },
+    { write: "scripts/backup.sh" },
+    { run: "bash scripts/backup.sh" },
+    { say: "Now it fails, and says the database doesn't exist." },
+    { run: "ls -l backups" },
+    { run: "psql -l" },
+    { write: "scripts/backup.sh" },
+    {
+      question: "A failed run still leaves an empty backup file. Delete it when that happens?",
+      choices: ["Yes, delete it", "No, keep it"],
+      chosen: "Yes, delete it",
+    },
+    { write: "scripts/backup.sh" },
+    { run: "bash scripts/backup.sh" },
+    { run: "gunzip -c \"$(ls -t backups/* | head -n 1)\" | grep -A 3 '^COPY public.orders'" },
+    { run: "DB_NAME=missing bash scripts/backup.sh" },
+    { run: "ls -l backups" },
+    {
+      answer: "Fixed, and failures now show.",
+      text: "The script had the wrong database name, and the new backup has the data. A failed database read now ends in failure and leaves no empty file. The one from my first test is still there. I didn't try a missing dump tool or stopping a run halfway.",
+    },
+  ]}
+/>
+
+## When to use it
+
+- You are about to refactor code that has grown hard to follow
+- A script or a CI step can fail without anyone noticing
+- You want consistent judgments about names, duplication and where code belongs
+
+## What changes
+
+<Compare
+  rows={[
+    [
+      "Merges any two blocks that look alike",
+      "Shares code only when both change for the same reason.",
+    ],
+    [
+      "Adds options and layers for later",
+      "Adds them only when real code needs them, and writes one-off logic where it is used.",
+    ],
+    [
+      "Explains an unclear name with a comment",
+      "Tries a better name or type first, and keeps comments for what the code cannot say, such as a reason.",
+    ],
+    [
+      "Leaves a shared helper in the folder of the first screen that used it",
+      "Moves it to a place that all its users can depend on.",
+    ],
+  ]}
+/>
