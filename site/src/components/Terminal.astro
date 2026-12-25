@@ -639,6 +639,11 @@ const call = (step: ToolStep) => {
     /* Dim on purpose, below 4.5:1: the chosen item is the one to read. */
     color: light-dark(#83867f, #82827e);
   }
+  @media (prefers-contrast: more) {
+    .question li {
+      color: var(--d);
+    }
+  }
   .question li > i {
     display: flex;
     align-items: center;
