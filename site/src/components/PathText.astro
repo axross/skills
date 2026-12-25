@@ -1,21 +1,22 @@
 ---
-// Text in which a path breaks only after a slash, and only when it does not fit,
+// text in which a path breaks only after a slash, and only when it does not fit,
 // and a command flag such as `--body-file` only when it is longer than a line.
-// A short path and a flag move to the next line whole. A long path starts where
+// a short path and a flag move to the next line whole. a long path starts where
 // it is.
 
 interface Props {
   text: string;
 }
 
-// A path is a run of ASCII characters that has a slash. A flag is a run that
+// a path is a run of ASCII characters that has a slash. a flag is a run that
 // begins, after any opening brackets, quotes or backticks, with a hyphen that an
-// ASCII character follows. Japanese brackets and punctuation around either stay
-// with it, so that no line starts with a comma or ends with an opening bracket.
-// A line can break beside a kept run where it could not in plain text, so a flag
-// takes more of these marks than a path does, and a `’s` after it.
+// ASCII character follows. a hyphen inside a word, accented ones included, starts
+// no flag. Japanese brackets and punctuation around a path or a flag stay with
+// it, so that no line starts with a comma or ends with an opening bracket. a line
+// can break beside a kept run where it could not in plain text, so a flag takes
+// more of these marks than a path does, and a `’s` after it.
 const parts = Astro.props.text.split(
-  /([「『（【]*[!-~]*\/[!-~]*[、。，．）」』】！？：]*|[「『（【〔〈《［｛〝〘〖｟“‘]*(?<![!-~])["'`(\[{]*-[!-~]+(?:[、。，．）」』】〕〉》］｝〟〙〗｠”！？：；・…‥〜]|’[A-Za-z]*)*)/,
+  /([「『（【]*[!-~]*\/[!-~]*[、。，．）」』】！？：]*|[「『（【〔〈《［｛〝〘〖｟“‘]*(?<![!-~\u00C0-\u024F’”])["'`(\[{]*-[!-~]+(?:[、。，．）」』】〕〉》］｝〟〙〗｠”！？：；・…‥〜]|’[A-Za-z]*)*)/,
 );
 // About the length that still fits on one line at the narrowest width, 320px.
 const LONG = 26;

@@ -26,7 +26,7 @@ export type Step =
 
 // The build does not check types, so `checkConversation` checks the data.
 
-// The names of the folders under `skills/` that hold a `SKILL.md`. They are
+// the names of the folders under `skills/` that hold a `SKILL.md`. they are
 // listed, not looked up, as a file system that ignores case would find a
 // mistyped one. `?raw` keeps the Markdown unparsed.
 const skillFolders = new Set(
@@ -102,7 +102,7 @@ export function checkConversation(
   page: string,
   request: unknown,
   sides: { without: unknown; with: unknown },
-  /** The site's list of skills, by ID. */
+  /** the site's list of skills, by ID. */
   skills: ReadonlyMap<string, unknown>,
 ) {
   const fail = (where: string, problem: string): never => {

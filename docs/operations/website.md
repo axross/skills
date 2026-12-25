@@ -214,9 +214,10 @@ case included, or that the site's list of skills, made from the skill pages and
 [`terminal.ts`](../../site/src/terminal.ts) holds these checks, because the build
 does not check types.
 
-Cloudflare builds only a push that changes `site/`. Renaming or removing a skill
-that a conversation names therefore fails the next build of the site, not the
-push that did it, and the old site stays up until the conversation is fixed.
+A change under `skills/` alone usually starts no build (see
+[Cloudflare](#cloudflare)). Renaming or removing a skill that a conversation
+names therefore fails the next build of the site, not the push that did it, and
+the old site stays up until the conversation is fixed.
 
 ## Cloudflare
 
