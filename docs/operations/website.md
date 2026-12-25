@@ -250,8 +250,9 @@ is on the tracking issue.
 
 The runs did not use a skill during a task or try Codex's `/skills` and `$`,
 which rest on its docs. No run showed a flagged security assessment, so that
-sentence rests on the CLI's code. No run saw Claude Code drop a description, or
-tested when it reads `AGENTS.md`. Both rest on its docs.
+sentence rests on the CLI's code. No run saw Claude Code drop a description,
+tried `/doctor`, or tested when it reads `AGENTS.md`. All three rest on its
+docs.
 
 The pages also depend on this repository, and the build does not check it:
 

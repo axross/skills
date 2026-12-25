@@ -30,7 +30,7 @@ const label = line ? t.copyLine + line : t.copy + command;
       line ? (
         <code>{line.split(/(\w+(?:-\w+)+)/).map((part, i) => (i % 2 ? <span class="keep-name">{part}</span> : part))}</code>
       ) : (
-        <code><span class="program">{program}</span>{args.map((arg) => <Fragment>{" "}<span class={arg.startsWith("--") ? "option" : "argument"}>{arg}</span></Fragment>)}</code>
+        <code><span class="program">{program}</span>{args.map((arg) => <Fragment>{" "}<span class="argument">{arg}</span></Fragment>)}</code>
       )
     }
     <button type="button" aria-label={label} hidden>
@@ -99,7 +99,6 @@ const label = line ? t.copyLine + line : t.copy + command;
     color: var(--ac);
   }
   /* a flag or a name moves to the next line whole, unless it is longer than a line. */
-  .option,
   .argument {
     display: inline-block;
     max-width: 100%;
