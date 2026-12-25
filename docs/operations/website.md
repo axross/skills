@@ -200,6 +200,10 @@ sources. It fails the build on each of these, and names the skill or the page:
 It reads the sources for the page pairs because Starlight fills in a missing
 Japanese page with the English one.
 
+A row of a "What changes" table that does not have exactly one text, not blank,
+on each side fails the build too. The message names the page and the row.
+[`Compare.astro`](../../site/src/components/Compare.astro) holds this check.
+
 The build also fails when an [example conversation](#write-the-example-conversation)
 has a step of an unknown kind, a missing or unknown field, a value of the wrong
 type, a `chosen` that is not one of its `choices`, or a list that does not end in
@@ -210,18 +214,15 @@ does not hold. The message names the page and the step.
 [`terminal.ts`](../../site/src/terminal.ts) holds these checks, because the build
 does not check types.
 
-A change under `skills/` alone usually starts no build (see
-[Cloudflare](#cloudflare)). Renaming or removing a skill that a conversation
-names therefore fails the next build of the site, not the push that did it, and
-the old site stays up until the conversation is fixed.
-
-A row of a "What changes" table that does not have exactly one text, not blank,
-on each side fails the build too. The message names the page and the row.
-[`Compare.astro`](../../site/src/components/Compare.astro) holds this check.
+A change under `skills/` starts a build, as one under `site/` does (see
+[Cloudflare](#cloudflare)). A pull request that adds, renames or removes a
+skill, or changes its `# ` heading, therefore fails its own build until the pages
+match, as does one that renames or removes a skill that a conversation names. A
+failed build does not block the merge, and the old site then stays up.
 
 ## Cloudflare
 
-Cloudflare Workers Builds builds each push that changes `site/`, and Cloudflare
+Cloudflare Workers Builds builds each push that changes `site/` or `skills/`, and Cloudflare
 Workers serves the result. A push to a branch other than the production branch
 updates that branch's preview address, which Cloudflare also posts on the pull
 request. The address is on `workers.dev`, where Cloudflare
@@ -254,7 +255,7 @@ The dashboard holds the rest. Changing it needs the maintainer's account.
 | Deploy command    | `npx wrangler deploy`                 |
 | Preview command   | `npx wrangler preview`                |
 | Preview builds    | On                                    |
-| Build watch path  | `site/*`                              |
+| Build watch path  | `site/*`, `skills/*`                  |
 | Build token       | The one Cloudflare creates by default |
 | Build variable    | `NODE_VERSION` set to `26`            |
 
