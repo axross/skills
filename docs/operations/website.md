@@ -286,4 +286,5 @@ so review a dependency change with that in mind.
 Cloudflare [ignores the watch path](https://developers.cloudflare.com/workers/ci-cd/builds/build-watch-paths/)
 for a push with no file changes, with 20 or
 more commits, or with 3,000 or more files. Such a push to a branch without
-`site/` gets a failed Cloudflare check, which does not block a merge.
+`site/` gets a failed Cloudflare check, which does not block a merge. So does any
+push that changes `skills/` from such a branch.
