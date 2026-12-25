@@ -5,11 +5,13 @@ import CheckIcon from "@lucide/astro/icons/check";
 import Copy from "@lucide/astro/icons/copy";
 import { toLang, ui } from "../i18n";
 
-interface Props {
-  command?: string;
-  /** a sentence to copy, shown without command coloring. */
-  line?: string;
-}
+type Props =
+  | { command: string; line?: never }
+  | {
+      command?: never;
+      /** a sentence to copy, shown without command coloring. */
+      line: string;
+    };
 
 const t = ui[toLang(Astro.locals.starlightRoute.locale)];
 const { command, line } = Astro.props;
