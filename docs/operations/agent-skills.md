@@ -205,6 +205,7 @@ follows:
 - [Deviation — Claude CI review scope](#deviation--claude-ci-review-scope)
 - [Deviation — Claude CI reads prepared diffs](#deviation--claude-ci-reads-prepared-diffs)
 - [Deviation — Claude CI takes unlisted files from the checkout](#deviation--claude-ci-takes-unlisted-files-from-the-checkout)
+- [Deviation — Claude CI divides a review among subagents](#deviation--claude-ci-divides-a-review-among-subagents)
 - [Deviation — Claude Code host mechanics restated in CLAUDE.md](#deviation--claude-code-host-mechanics-restated-in-claudemd)
 - [Deviation — relative links from docs/ to repository files](#deviation--relative-links-from-docs-to-repository-files)
 
@@ -348,6 +349,21 @@ follows:
   of the PR for [#1239](https://github.com/axross/skills/issues/1239). Reassess
   if that rule changes, that diff stops listing every changed path, or a round
   relies on a copy that differs from the merged content.
+
+### Deviation — Claude CI divides a review among subagents
+
+- **Rule.** Code Review ›
+  [The Reviewer Reports, It Does Not Act](https://github.com/axross/skills/blob/310f53fe60bbff6e8fc3023721791f629fb263b0/skills/code-review/references/escalation.md#the-reviewer-reports-it-does-not-act)
+  at 310f53f tells the reviewer not to delegate the review elsewhere.
+- **Counterexample.** The review plugin hands its steps, such as the search for
+  bugs, to subagents. The rule can be read as forbidding that.
+- **Exception.** For Claude CI only, the main session can use
+  [subagents of the same round](./review-automation.md#subagents-and-model). They
+  return their results to it, and it alone is told to post. The review does not
+  leave the round.
+- **Adoption and status.** Active only from the maintainer's merge into `main`
+  of the PR for [#1239](https://github.com/axross/skills/issues/1239). Reassess
+  if that rule, the plugin's steps or the subagents' tools change.
 
 ### Deviation — Claude Action release tag
 

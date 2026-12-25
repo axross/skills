@@ -87,7 +87,9 @@ one-line bump this procedure relies on.
 - **Bump a reference.** Preserve the selected major unless the approved change
   calls for an upgrade. Review the release changes against this repository's
   inputs and the exposure of the jobs that run the action. Change the reference
-  in the table and every use together, then regenerate.
+  in the table and every use together, then regenerate. `claude-review.yaml` is a
+  [copy](./review-automation.md): change a reference that it names in
+  axross/dotfiles first, and copy the file here.
 - **Re-lock without a bump.** A tag can move upstream, and the plain command
   leaves an already-locked entry on its old commit. Run
   `gh actions-lock --relock --no-onboard --no-narrow`, which re-resolves every

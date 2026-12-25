@@ -88,8 +88,8 @@ reads them with its file tools:
 | `pr.diff`   | Three lines            | Detected                            |
 | `head.diff` | Every line of the file | Shown as a deletion and an addition |
 
-The job resolves the merge base of the checkout and the head, fetches those two
-commits with the job token into a temporary repository, writes both diffs and
+The job resolves the merge base of the checkout and the head, fetches the merge
+base and the head with the job token into a temporary repository, writes both diffs and
 removes the repository. The head is never checked out, and no head file is
 written under its own name.
 
@@ -151,8 +151,8 @@ against these facts; no test does. Reading cannot establish live tool
 enforcement, App access or publication.
 
 - **Copy.** The file is byte-identical to the one on the default branch of
-  axross/dotfiles, or to a revision of it. A change to the file names that commit
-  and the Git blob in its acceptance criteria, and its driver compares them. The
+  axross/dotfiles, or at an earlier commit there. A change to the file names the
+  dotfiles commit and the Git blob in its acceptance criteria, and its driver compares them. The
   reviewer checks that they are named.
 - **Request.** The only trigger is `issue_comment` `created`, and the only job
   is `review`. It requires a PR comment containing `@claude review` from an
@@ -174,26 +174,29 @@ enforcement, App access or publication.
   only; `actions/checkout@v7`; the target check; the diff preparation; the
   Claude action; the read counts; the source recheck; the usage records. The
   last three run whatever the review's outcome, once the step that each depends
-  on has started or succeeded. No other step has an `if`, so a failure of the
+  on has started or succeeded. Apart from these three and the isolation
+  step, no step has an `if`, so a failure of the
   guard, the target check or the preparation stops the job before Claude runs.
   Only the usage step has `continue-on-error`. No other action runs.
 - **Isolation.** The step installs `bubblewrap` and `socat` and lifts the
   AppArmor user-namespace restriction.
-- **Source guard.** Before the checkout, it accepts only an open PR with the
-  requested number, whose head and base are in this repository and whose author
+- **Source guard.** Before the checkout, it accepts only an open PR, drafts
+  included, with the requested number, whose head and base are in this repository and whose author
   is an `OWNER`, `MEMBER`, `COLLABORATOR` or `dependabot[bot]`. It records the
-  head SHA.
+  head SHA, which must be 40 lowercase hexadecimal characters.
 - **Trusted default branch.** `REVIEW_BRANCH` is the event's default branch;
   checkout takes only that ref and `persist-credentials: false`; `base_branch`
   is the same variable.
 - **Target check.** It requires non-empty `AGENTS.md`, `CLAUDE.md`, `REVIEW.md`
   and the `code-review` and `software-development` skills under
   `.claude/skills/`. It repeats the guard's conditions, and requires the default
-  branch as the target and the recorded head. The base it logs is the checkout's
-  commit. It does not compare the PR's recorded base.
+  branch as the target and the recorded head. It logs the PR, the target, the base
+  and the head, where the base is the checkout's commit. It does not compare the PR's recorded base.
 - **Diff preparation.** Both diffs run from the merge base of the checkout's
-  commit and the recorded head to that head. Only this step fetches the head. It
-  passes the job token
+  commit and the recorded head to that head. Only this step fetches the head,
+  into a temporary bare repository. It writes both diffs under `runner.temp`,
+  outside the workspace, never checks out the head and writes no head file under
+  its own name. It passes the job token
   to that one `git` process outside its arguments, in an otherwise empty
   environment, and removes the repository. A failed lookup, fetch or diff, or an
   empty diff, stops the job before Claude runs.
@@ -254,8 +257,8 @@ For same-repository PRs, check the run and posted result together:
    The verified base is the commit that was checked out.
    Check for intervening edits to the PR acceptance criteria. A stale or
    uncertain match leaves the gate unmet. Check the
-   [read counts](#what-a-ci-round-can-read): failed calls with no successful one
-   mean that the reviewer did not open that diff.
+   [read counts](#what-a-ci-round-can-read): no successful call, `0 succeeded, 0 failed`
+   included, means that `Read` did not open that diff.
 3. Inspect all related PR posts and their authors after the job ends. The
    Action can [buffer inline comments](https://github.com/anthropics/claude-code-action/blob/bbf0250c9672175517039bce8e01e0ec1dfc7b23/action.yml#L124-L127)
    until the session ends. Confirm publication on GitHub even if a tool
