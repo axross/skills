@@ -53,7 +53,8 @@ the variables of a step, so the endpoint and the instance ID appear in public
 logs. Neither gives access without the token.
 
 A runner that GitHub does not host runs the reviewer without subprocess
-isolation. Setting `CLAUDE_REVIEW_RUNNER` therefore reopens the
+isolation. Setting `CLAUDE_REVIEW_RUNNER` to such a runner therefore
+reopens the
 [credential exception](./agent-skills.md#deviation--claude-app-token-and-the-actions-token-trial).
 
 <a id="the-tool-list-and-the-reader"></a>
@@ -108,8 +109,9 @@ Read calls on the head diff: 3 succeeded, 0 failed
 ```
 
 The counts include the reads of subagents and leave out `Grep`. They do not show
-which lines the reviewer read. `unknown` in place of the numbers means that the
-Action's record of the round is missing or has another form.
+which lines the reviewer read. `unknown` in place of the numbers means that
+the Action's record of the round is missing or has another form, or that a call
+has no result in it.
 
 ## Subagents and model
 
@@ -190,8 +192,9 @@ enforcement, App access or publication.
 - **Target check.** It requires non-empty `AGENTS.md`, `CLAUDE.md`, `REVIEW.md`
   and the `code-review` and `software-development` skills under
   `.claude/skills/`. It repeats the guard's conditions, and requires the default
-  branch as the target and the recorded head. It logs the PR, the target, the base
-  and the head, where the base is the checkout's commit. It does not compare the PR's recorded base.
+  branch as the target and the recorded head. It logs the PR, the
+  target, the base and the head, where the base is the checkout's commit. Base
+  and head are 40 lowercase hexadecimal characters. It fetches nothing. It does not compare the PR's recorded base.
 - **Diff preparation.** Both diffs run from the merge base of the checkout's
   commit and the recorded head to that head. Only this step fetches the head,
   into a temporary bare repository. It writes both diffs under `runner.temp`,
@@ -215,8 +218,8 @@ enforcement, App access or publication.
   hooks and settings are never loaded; no execution, build, lint or test of PR
   code; no code edit, commit, push, PR creation, approval or merge; only the main
   session posts, and only advisory output on this PR; a PR comment has a literal
-  body and no file or attachment; what to post when a finding
-  has no anchor or its delivery is unconfirmed.
+  body and no file or attachment; what to post when there is no
+  finding, a finding has no anchor or its delivery is unconfirmed.
 - **Prompt of the subagents.** Post and write nothing, return the result, and
   the same rules on trust, head content, coverage and execution.
 - **Quoting.** Neither prompt has a backtick or backslash. Their only `$` is
@@ -234,7 +237,9 @@ enforcement, App access or publication.
   `gh pr *--web*`, and `gh pr comment` with `*--body-file*`, `-F*`, `* -F*`,
   `*--attach*`, `*--edit-last*` or `*--delete-last*`.
 - **Logs and usage.** The read counts and the usage step log no content of the
-  round. Only the usage step holds `secrets.CLAUDE_OTEL_EXPORTER_OTLP_TOKEN`. It
+  round. The usage records hold only the fields that the step lists, no text of
+  the round and no credential. They go over `https`, or plain `http` to
+  `127.0.0.1`. Only the usage step holds `secrets.CLAUDE_OTEL_EXPORTER_OTLP_TOKEN`. It
   runs after Claude has ended, calls `jq` and `curl` by absolute path with an
   empty environment and passes the credential on standard input.
 
@@ -251,8 +256,9 @@ For same-repository PRs, check the run and posted result together:
    request. A failed job blocks completion even if some comments appeared.
    Identify the failing step. Distinguish a refused PR, a failed lookup and a
    failed diff preparation from a model authentication error or App access
-   denial. A failed source recheck means that the default branch or the PR moved
-   during the round.
+   denial. A failed source recheck usually means that the default branch or the
+   PR changed during the round. An error of the lookup itself in the log means
+   neither.
 2. Compare the verified base and head with the reviewed PR and current refs.
    The verified base is the commit that was checked out.
    Check for intervening edits to the PR acceptance criteria. A stale or
@@ -296,15 +302,18 @@ in force while the token can write contents.
 The workflow selects `anthropics/claude-code-action@v1`, and the
 [workflow lockfile](./ci-actions.md) fixes it to a commit.
 The Action source links here show `bbf0250c`, which `v1` resolved to at
-inspection; recheck them when a re-lock advances it. The CLI and marketplace
-plugin can change at runtime. Recheck tool denials and plugin behavior when a
+inspection; recheck them when a re-lock advances it. The marketplace plugin
+can change at runtime. The Claude Code version changes with the Action's commit. Recheck tool denials and plugin behavior when a
 review stops posting.
 
 Before accepting a new commit of the Claude Action, check that the Claude Code
 version it installs still runs the workflow's model, that it still passes the
-subagents' prompt and the step's environment, and that the file behind its
-`execution_file` output keeps the form that the read counts and the usage records
-read.
+subagents' prompt and the step's environment, and that the
+file behind its `execution_file` output keeps the form that the read counts and
+the usage records read. Check also that it still asks for the permissions that
+`additional_permissions` names, and that it still updates
+`refs/remotes/origin/<default branch>` when it restores configuration. Without
+that update, the source recheck would always pass.
 
 Treat subprocess isolation as best effort. Tool rules
 cannot narrow the App token itself or guarantee that a command targets only

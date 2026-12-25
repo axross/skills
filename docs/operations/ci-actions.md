@@ -55,8 +55,9 @@ holds a secret or a token that can write.
 - **`actions/*`.** Published by GitHub. Which credentials each job gives them
   is [bounded below](#what-the-lockfile-does-not-establish).
 - **`anthropics/claude-code-action`.** Published by Anthropic and used only by
-  the Claude review job, which holds the `CLAUDE_CODE_OAUTH_TOKEN` secret and
-  `id-token: write`, from which the Claude GitHub App issues its own token.
+  the Claude review job, which holds the `CLAUDE_CODE_OAUTH_TOKEN` secret, the
+  token for the usage records and `id-token: write`, from which the Claude GitHub
+  App issues its own token.
   It runs
   `oven-sh/setup-bun`, which the lockfile records as a transitive entry.
   [Claude CI Reviewer Controls](./review-automation.md#requirements) cover the
