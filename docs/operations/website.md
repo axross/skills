@@ -182,13 +182,17 @@ text: the page breaks a long path after a slash, and keeps a command flag such a
 and `agent`, and command flags out of `answer`, `agent` and a finding's
 `severity`, which are not broken that way.
 
-Inline code in a page's own text never breaks across lines. Keep it under about
-28 characters, or a narrow screen scrolls sideways, and put a longer command in
-[`CommandBox`](../../site/src/components/CommandBox.astro). The build does not
-check this.
-
 The home page shows the same kind of conversation, held in
 [`Home.astro`](../../site/src/components/Home.astro).
+
+## Keep names and code whole
+
+Inline code in a page's own text never breaks across lines. Keep it under about
+28 characters, or a narrow screen scrolls sideways, and put a longer command in
+[`CommandBox`](../../site/src/components/CommandBox.astro). A hyphenated skill
+name outside code breaks at its hyphen unless it is wrapped as
+`<span class="whole">unit-testing</span>`, which `CommandBox` does for its line.
+The build checks neither.
 
 ## What the build checks
 

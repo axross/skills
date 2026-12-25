@@ -26,7 +26,7 @@ const label = line ? t.copyLine + line : t.copy + command;
   <div class="command">
     {
       line ? (
-        <code>{line}</code>
+        <code>{line.split(/(\w+(?:-\w+)+)/).map((part, i) => (i % 2 ? <span class="whole">{part}</span> : part))}</code>
       ) : (
         <code><span class="program">{program}</span>{args.map((arg) => <Fragment>{" "}<span class={arg.startsWith("--") ? "option" : "argument"}>{arg}</span></Fragment>)}</code>
       )

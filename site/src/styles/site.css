@@ -182,3 +182,8 @@ starlight-toc a[aria-current="true"] {
 .sl-markdown-content code:not(pre code, .not-content code) {
   white-space: nowrap;
 }
+
+/* a skill's name in running text, not split at its hyphen. */
+.whole {
+  white-space: nowrap;
+}

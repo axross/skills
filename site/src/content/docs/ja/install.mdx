@@ -50,17 +50,17 @@ Code Reviewを入れると（全部入れる場合も同じです）、Claude Co
 
 1. プロジェクトで新しいセッションを始めます。
 2. エージェントがスキルを認識しているか確かめます。Claude Codeでは`What skills are available?`と聞きます。Codexでは`/skills`を実行するか、`$`を入力して一覧にあるか見ます。
-3. そのスキルが役立つ仕事を頼みます。Unit Testingなら、テストの追加です。エージェントがスキルを読み込むか、`SKILL.md`を読めば使われています。使われないときは、名前を指定します。Codexでは`$unit-testing`と入力し、Claude Codeでは「unit-testingスキルを使って」と頼みます。
+3. そのスキルが役立つ仕事を頼みます。Unit Testingなら、テストの追加です。エージェントがスキルを読み込むか、`SKILL.md`を読めば使われています。使われないときは、名前を指定します。Codexでは`$unit-testing`と入力し、Claude Codeでは「<span class="whole">unit-testing</span>スキルを使って」と頼みます。
 
 Claude Codeでは、このライブラリのほとんどのスキルは`/`のコマンドとして呼び出せません。Claudeが自分で読み込みます。
 
 ## 必ず使わせたいとき
 
-エージェントは仕事に合いそうなスキルを自分で選びますが、見落とすこともあります。スキルを多く入れると、Claude Codeが一部の説明を省くこともあります（`/doctor`で一覧が使う量の目安を確かめられます）。必ず使わせたいスキルは、エージェントが読む指示ファイルに名前を書きます。Claude Codeなら`CLAUDE.md`、Codexなら`AGENTS.md`です。エージェントは指示として受け取りますが、必ず守るとは限りません。
+エージェントは仕事に合いそうなスキルを自分で選びますが、見落とすこともあります。スキルを多く入れると、Claude Codeが一部の説明を省くこともあります（`/doctor`でスキルの一覧が使う量の目安を確かめられます）。必ず使わせたいスキルは、エージェントが読む指示ファイルに名前を書きます。Claude Codeなら`CLAUDE.md`、Codexなら`AGENTS.md`です。エージェントは指示として受け取りますが、必ず守るとは限りません。
 
 <CommandBox line="テストを書いたり直したりする前に、unit-testingスキルを読み込むこと。" />
 
-プロジェクトに`AGENTS.md`があり、そのフォルダーにも上の階層にも`CLAUDE.md`、<wbr />`.claude/CLAUDE.md`、`CLAUDE.local.md`がなければ、`AGENTS.md`に書きます（自分用の`~/.claude/CLAUDE.md`は数えません）。最近のClaude Codeは`AGENTS.md`も読みますが、この3つのどれかを作ると読まれなくなります。
+プロジェクトに`AGENTS.md`があり、そのフォルダーにも上の階層にも`CLAUDE.md`、&#8203;`.claude/CLAUDE.md`、`CLAUDE.local.md`がなければ、`AGENTS.md`に書きます（自分用の`~/.claude/CLAUDE.md`は数えません）。最近のClaude Codeは`AGENTS.md`も読みますが、この3つのどれかを作ると読まれなくなります。
 
 Codex CLI 0.176.0以降では、指示ファイルに書いておくことが特に大切です。既定では、最初にモデルへ渡す一覧に、スキルの名前と場所はあっても説明がないためです。
 
