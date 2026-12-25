@@ -184,6 +184,6 @@ starlight-toc a[aria-current="true"] {
 }
 
 /* a skill's name in running text, not split at its hyphen. */
-.whole {
+.keep-name {
   white-space: nowrap;
 }

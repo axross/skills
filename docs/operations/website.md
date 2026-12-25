@@ -191,7 +191,7 @@ Inline code in a page's own text never breaks across lines. Keep it under about
 28 characters, or a narrow screen scrolls sideways, and put a longer command in
 [`CommandBox`](../../site/src/components/CommandBox.astro). A hyphenated skill
 name outside code breaks at its hyphen unless it is wrapped as
-`<span class="whole">unit-testing</span>`, which `CommandBox` does for its line.
+`<span class="keep-name">unit-testing</span>`, which `CommandBox` does for its line.
 The build checks neither.
 
 ## What the build checks
