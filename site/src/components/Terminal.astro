@@ -5,6 +5,7 @@
 // cannot do that, and a printed page, get one window under the other.
 import "@fontsource-variable/m-plus-1-code";
 import Bot from "@lucide/astro/icons/bot";
+import Check from "@lucide/astro/icons/check";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Eye from "@lucide/astro/icons/eye";
 import MessageCircle from "@lucide/astro/icons/message-circle";
@@ -150,26 +151,30 @@ const call = (step: ToolStep) => {
                         <i aria-hidden="true">
                           <QuestionMark />
                         </i>
-                        <div>
-                          <p>
-                            <span class="sr-only">{t.terminal.question}</span>
+                        <div class="frame">
+                          <p class="head">{t.terminal.question}</p>
+                          <p class="ask">
                             <PathText text={step.question} />
                           </p>
-                          <ul>
-                            {step.choices.map((choice) => (
-                              <li class:list={{ chosen: choice === step.chosen }}>
-                                <i aria-hidden="true" />
-                                <span>
-                                  <PathText text={choice} />{" "}
-                                  {choice === step.chosen && (
-                                    <em>
-                                      <span aria-hidden="true">← </span>
-                                      {t.terminal.chosen}
-                                    </em>
-                                  )}
-                                </span>
-                              </li>
-                            ))}
+                          <ul role="list">
+                            {step.choices.map((choice) => {
+                              const chosen = choice === step.chosen;
+                              return (
+                                <li class:list={{ chosen }}>
+                                  <i aria-hidden="true">
+                                    {chosen ? <Check /> : "-"}
+                                  </i>
+                                  <span>
+                                    {chosen && (
+                                      <span class="sr-only">
+                                        {t.terminal.chosen}
+                                      </span>
+                                    )}
+                                    <PathText text={choice} />
+                                  </span>
+                                </li>
+                              );
+                            })}
                           </ul>
                         </div>
                       </div>
@@ -317,7 +322,6 @@ const call = (step: ToolStep) => {
     --s: light-dark(#0c0d0c, #fff);
     --d: light-dark(#50534f, #c6c6c2);
     --r: light-dark(#0000001c, #ffffff24);
-    --g: light-dark(#066039, #5fe3a7);
     --q: light-dark(#0000000a, #ffffff0d);
     --w: light-dark(#844400, #ffc48a);
     --line: light-dark(#0000003d, #ffffff40);
@@ -503,9 +507,14 @@ const call = (step: ToolStep) => {
     --request-pad-block: 8px;
     --request-pad-inline: 10px;
     --request-gap: 3px;
+    --head-pad: 5px;
+    --question-drop: calc(1px + var(--line-width) + var(--head-pad));
     padding: 16px 22px 18px;
   }
+  /* How far the icon stands below its usual place, in this step and the next. */
   .step {
+    --drop: 0px;
+    --next-drop: 0px;
     display: grid;
     grid-template-columns: var(--icons) minmax(0, 1fr);
     column-gap: var(--beside);
@@ -541,8 +550,12 @@ const call = (step: ToolStep) => {
     content: "";
     position: absolute;
     left: calc(var(--icons) / 2 - var(--line-width) / 2);
-    top: calc(var(--step-pad) + var(--middle) + var(--clearance));
-    bottom: calc(var(--clearance) - var(--step-pad) - var(--middle));
+    top: calc(
+      var(--step-pad) + var(--drop) + var(--middle) + var(--clearance)
+    );
+    bottom: calc(
+      var(--clearance) - var(--step-pad) - var(--next-drop) - var(--middle)
+    );
     width: var(--line-width);
     background: var(--line);
   }
@@ -558,7 +571,8 @@ const call = (step: ToolStep) => {
     );
     top: calc(var(--request-pad-block) + var(--middle) + var(--clearance));
     bottom: calc(
-      var(--clearance) - var(--request-gap) - var(--step-pad) - var(--middle)
+      var(--clearance) - var(--request-gap) - var(--step-pad) -
+        var(--next-drop) - var(--middle)
     );
   }
   .tool {
@@ -585,29 +599,59 @@ const call = (step: ToolStep) => {
     display: grid;
     grid-template-columns: 2ch minmax(0, 1fr);
   }
+  /* The icon stands beside the heading, inside the frame's edge. */
+  .question {
+    --drop: var(--question-drop);
+  }
+  .work > .step:has(+ .question) {
+    --next-drop: var(--question-drop);
+  }
   .question > i {
+    margin-top: var(--drop);
     color: var(--w);
   }
+  .frame {
+    margin-block: 1px 3px;
+    border: var(--line-width) solid var(--line);
+    border-radius: 8px;
+    background: var(--q);
+    overflow: hidden;
+  }
+  .head {
+    padding: var(--head-pad) 12px;
+    border-bottom: var(--line-width) solid var(--line);
+    color: var(--w);
+    font-weight: 600;
+  }
+  .ask {
+    padding: 8px 12px 6px;
+  }
+  .question ul {
+    padding: 0 6px 6px;
+  }
   .question li {
+    grid-template-columns: 2.4ch minmax(0, 1fr);
+    padding: 4px 6px;
+    border: 1px solid transparent;
+    border-radius: 6px;
     color: var(--d);
   }
   .question li > i {
-    width: 9px;
-    height: 9px;
-    margin-top: 0.46em;
-    border: 1.5px solid var(--d);
-    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    height: calc(2 * var(--middle));
+  }
+  .question li > i :global(svg) {
+    width: 14px;
+    height: 14px;
+    stroke-width: 3;
   }
   .question li.chosen {
+    background: color-mix(in srgb, var(--ac) 11%, transparent);
     color: var(--t);
   }
   .question li.chosen > i {
-    border-color: var(--g);
-    background: var(--g);
-  }
-  .question em {
-    display: inline-block;
-    color: var(--d);
+    color: var(--ac);
   }
   .agent > i {
     color: var(--t);
@@ -926,10 +970,11 @@ const call = (step: ToolStep) => {
     input:focus-visible + span {
       outline-color: HighlightText;
     }
-    .question li.chosen > i {
-      forced-color-adjust: none;
-      border-color: CanvasText;
-      background: CanvasText;
+    .question li {
+      border-color: Canvas;
+    }
+    .question li.chosen {
+      border: 2px solid Highlight;
     }
   }
 
@@ -943,9 +988,6 @@ const call = (step: ToolStep) => {
       border-color: var(--line);
       box-shadow: none;
       backdrop-filter: none;
-    }
-    .question li.chosen > i {
-      print-color-adjust: exact;
     }
   }
 </style>

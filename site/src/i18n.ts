@@ -27,14 +27,14 @@ const en = {
     tabs: "Show the conversation",
     request: "Request: ",
     message: "Message: ",
-    question: "Question: ",
+    question: "Question for you",
     answer: "Answer: ",
     agent: "Started a subagent: ",
     loadedSkill: "Loaded skill ",
     task: "Task",
     result: "Result",
     fix: "Fix",
-    chosen: "your answer",
+    chosen: "Your answer: ",
   },
 };
 
@@ -58,14 +58,14 @@ const ja: typeof en = {
     tabs: "会話の表示",
     request: "依頼：",
     message: "途中の報告：",
-    question: "質問：",
+    question: "あなたへの質問",
     answer: "回答：",
     agent: "サブエージェントを起動：",
     loadedSkill: "スキルを読み込み：",
     task: "指示",
     result: "結果",
     fix: "直し方",
-    chosen: "あなたの回答",
+    chosen: "あなたの回答：",
   },
 };
 
