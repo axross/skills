@@ -280,11 +280,6 @@ const t = {
       .showcase:has(input[value="2"]:checked) [data-panel="2"] {
         visibility: visible;
       }
-      .showcase .panel :global(.example) {
-        display: grid;
-        grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
-        width: 100%;
-      }
       /* one window: the short conversation is shown at its own height, so the
          other examples give theirs up. */
       @container panels (width < 48rem) {
