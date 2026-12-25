@@ -22,7 +22,7 @@ import SkillIntro from "../../../../components/SkillIntro.astro";
     },
   ]}
   with={[
-    { read: "github-operation/SKILL.md" },
+    { skill: "github-operation" },
     { write: "/tmp/bug.md" },
     { run: 'gh issue create --title "Large exports stop halfway" --body-file /tmp/bug.md --assignee @me' },
     { run: "gh issue view 52 --json body,assignees" },
