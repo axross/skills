@@ -182,6 +182,11 @@ text: the page breaks a long path after a slash, and keeps a command flag such a
 and `agent`, and command flags out of `answer`, `agent` and a finding's
 `severity`, which are not broken that way.
 
+Inline code in a page's own text never breaks across lines. Keep it under about
+28 characters, or a narrow screen scrolls sideways, and put a longer command in
+[`CommandBox`](../../site/src/components/CommandBox.astro). The build does not
+check this.
+
 The home page shows the same kind of conversation, held in
 [`Home.astro`](../../site/src/components/Home.astro).
 
@@ -241,7 +246,8 @@ is on the tracking issue.
 
 The runs did not use a skill during a task or try Codex's `/skills` and `$`,
 which rest on its docs. No run showed a flagged security assessment, so that
-sentence rests on the CLI's code.
+sentence rests on the CLI's code. No run saw Claude Code drop a description, or
+tested when it reads `AGENTS.md`. Both rest on its docs.
 
 The pages also depend on this repository, and the build does not check it:
 

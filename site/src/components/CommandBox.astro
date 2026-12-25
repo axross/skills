@@ -13,6 +13,7 @@ interface Props {
 
 const t = ui[toLang(Astro.locals.starlightRoute.locale)];
 const { command, line } = Astro.props;
+if (!command === !line) throw new Error("CommandBox takes a command or a line.");
 const [program, ...args] = command?.split(" ") ?? [];
 const label = line ? t.copyLine + line : t.copy + command;
 ---
