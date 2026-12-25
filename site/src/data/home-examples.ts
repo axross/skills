@@ -59,7 +59,7 @@ export const homeExamples: Record<Lang, Example[]> = {
         "Large exports stop halfway. Fix it.",
       outcomes: {
         without: "More time, and it stopped again",
-        with: "Reviewed and ready to merge",
+        with: "Exports 100,000 orders, ready to merge",
       },
       without: [
         { read: "src/api/export.ts" },
@@ -77,12 +77,12 @@ export const homeExamples: Record<Lang, Example[]> = {
         { read: "src/api/export.ts" },
         {
           question:
-            "I'll write the file piece by piece. It counts as fixed when an export of 100,000 orders finishes. Go ahead, and open a pull request?",
+            "I'll write the file piece by piece. It counts as fixed when an export of 100,000 orders finishes. Approve this plan?",
           choices: [
-            "Go ahead (recommended)",
-            "Change the plan",
+            "Approve: I start the fix (recommended)",
+            "Change it: nothing is edited yet",
           ],
-          chosen: "Go ahead (recommended)",
+          chosen: "Approve: I start the fix (recommended)",
         },
         { write: "src/api/export.ts" },
         { write: "tests/export.test.ts" },
@@ -149,7 +149,7 @@ export const homeExamples: Record<Lang, Example[]> = {
         { run: "grep charge logs/payments.log" },
         {
           answer: "原因はほかにもありました。",
-          text: "アプリの送り直しです。直しますか？",
+          text: "アプリが一部の支払いを送り直していました。そちらも直しましょうか？",
         },
       ],
       with: [
@@ -178,7 +178,7 @@ export const homeExamples: Record<Lang, Example[]> = {
         "件数が多いと書き出しが途中で止まるので、直して",
       outcomes: {
         without: "時間を延ばしただけで、また止まった",
-        with: "レビュー済みで、あとはマージだけ",
+        with: "10万件でも止まらず、あとはマージだけ",
       },
       without: [
         { read: "src/api/export.ts" },
@@ -188,7 +188,7 @@ export const homeExamples: Record<Lang, Example[]> = {
         { read: "src/api/export.ts" },
         {
           answer: "時間を延ばすだけでは足りませんでした。",
-          text: "少しずつ書き出す形に直しますか？",
+          text: "少しずつ書き出す形に直しましょうか？",
         },
       ],
       with: [
@@ -196,12 +196,12 @@ export const homeExamples: Record<Lang, Example[]> = {
         { read: "src/api/export.ts" },
         {
           question:
-            "少しずつ書き出す形に直し、10万件を最後まで書き出せたら完了とします。これで直して、プルリクエストを作ってよいですか？",
+            "少しずつ書き出す形に直し、10万件を最後まで書き出せたら完了とします。この計画でよいですか？",
           choices: [
-            "それで進める（おすすめ）",
-            "計画を変える",
+            "承認する：直し始める（おすすめ）",
+            "計画を変える：まだ何も変更しない",
           ],
-          chosen: "それで進める（おすすめ）",
+          chosen: "承認する：直し始める（おすすめ）",
         },
         { write: "src/api/export.ts" },
         { write: "tests/export.test.ts" },
@@ -222,7 +222,7 @@ export const homeExamples: Record<Lang, Example[]> = {
       without: [
         { read: "src/api/orders.ts" },
         { write: "src/orders/History.tsx" },
-        { say: "できました。注文と届く日を、新しい順にカードで並べました。" },
+        { say: "できました。注文は新しい順のカードで、届く日も出します。" },
         { reply: "届く日が見つけにくいので、直して" },
         { write: "src/orders/History.tsx" },
         {
@@ -235,7 +235,7 @@ export const homeExamples: Record<Lang, Example[]> = {
         { write: "/tmp/order-history.html" },
         {
           question:
-            "白黒の下書きを3案作りました。お客さま5人に、届く日を探してもらってください。いちばん迷わなかったのはどれですか？",
+            "白黒の下書きを3案作りました。お客さま5人に、それぞれの案で届く日を探してもらってください。いちばん迷わなかったのはどれですか？",
           choices: [
             "一覧：届く日がいちばん上に出る",
             "カード：商品の写真が大きい",

@@ -95,7 +95,7 @@ the answer. A page does not choose the icons.
 | Search   | `{ search: "createOrder" }`                                                        | A magnifier, `Searched` and the term                                                                    |
 | Write    | `{ write: "src/orders/History.tsx" }`                                              | A pencil, `Wrote` and the file                                                                          |
 | Skill    | `{ skill: "code-review" }`                                                         | The icon on the skill's card, "Loaded skill" (「スキルを読み込み：」 in Japanese) and the skill's title |
-| Message  | `{ say: "I'll check the server." }`                                                | A speech bubble and what the agent says while it works                                                  |
+| Message  | `{ say: "I'll check the server." }`                                                | A speech bubble and what the agent says before its answer                                               |
 | Reply    | `{ reply: "Some are still charged twice." }`                                       | A later message of the user, which looks like the request                                               |
 | Question | `{ question: "Which one?", choices: ["A", "B"], chosen: "A" }`                     | A question mark, a gray surface labeled "QUESTION" in both languages, `chosen` shaded and checked       |
 | Subagent | `{ agent: "Writer", task: "…", steps: [{ run: "npm test" }], result: "…" }`        | A robot and the role, then its task, tool calls and result                                              |
@@ -189,7 +189,8 @@ the "What changes" table have the same names. Both read them from
 [`i18n.ts`](../../site/src/i18n.ts).
 
 On a phone, up to 700px wide, the side without the skill gets its own height while
-its tab is open, so a short conversation leaves no empty space.
+its tab is open, so a short conversation leaves no empty space. On the home page
+it does so wherever only one window fits.
 
 ### The home page's examples
 
@@ -204,9 +205,10 @@ They must show the difference at a glance:
 
 - Keep only the steps that show the difference. The note under the terminal says
   that some are left out.
-- `outcomes` says how each side ends. It stands above the conversation, and on a
-  phone in the tab, at half its width. Keep it to a few words, let both sides
-  answer the same concern, and claim nothing that the conversation does not show.
+- `outcomes` says how each side ends. It stands above the conversation, or,
+  where only one window fits, in the tab at half the width. Keep it to a few
+  words, let both sides answer the same concern, and claim nothing that the
+  conversation does not show.
 - The side without the skill can use `reply` for what the user finds afterwards.
   The rules for a fair comparison above still hold.
 - The terminal fits a screen of at least 515px in height. A conversation that does not fit
