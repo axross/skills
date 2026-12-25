@@ -161,12 +161,12 @@ const call = (step: ToolStep) => {
                               const chosen = choice === step.chosen;
                               return (
                                 <li class:list={{ chosen }}>
-                                  <i aria-hidden="true">
+                                  <i aria-hidden="true" data-pagefind-ignore>
                                     {chosen ? <Check /> : "-"}
                                   </i>
                                   <span>
                                     {chosen && (
-                                      <span class="sr-only">
+                                      <span class="sr-only" data-pagefind-ignore>
                                         {t.terminal.chosen}
                                       </span>
                                     )}
@@ -976,6 +976,7 @@ const call = (step: ToolStep) => {
       border-color: Canvas;
     }
     .question li.chosen {
+      padding: 3px 5px;
       border: 2px solid Highlight;
     }
   }
