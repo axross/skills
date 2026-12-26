@@ -1,7 +1,7 @@
 ---
 type: Procedure
 title: Website
-description: How to run and build the site in site/, what a skill page declares, what the build check enforces, and how Cloudflare is set up to show previews.
+description: How to run and build the site in site/, what a skill page declares, what the build check enforces, what the install page rests on, and how Cloudflare is set up to show previews.
 ---
 
 # Website
@@ -185,6 +185,15 @@ and `agent`, and command flags out of `answer`, `agent` and a finding's
 The home page shows the same kind of conversation, held in
 [`Home.astro`](../../site/src/components/Home.astro).
 
+## Keep names and code whole
+
+Inline code in a page's own text never breaks across lines. Keep it under about
+28 characters, or a narrow screen scrolls sideways, and put a longer command in
+[`CommandBox`](../../site/src/components/CommandBox.astro). A hyphenated skill
+name outside code breaks at its hyphen unless it is wrapped as
+`<span class="keep-name">unit-testing</span>`, which `CommandBox` does for its line.
+The build checks neither.
+
 ## What the build checks
 
 [`check.mjs`](../../site/scripts/check.mjs) reads the built site and the page
@@ -220,6 +229,39 @@ skill, or changes its `# ` heading, therefore fails its own build until its
 pages match. A rename or removal also needs every conversation that names the
 skill to change. A failed build does not block the merge, and the old site then
 stays up.
+
+## What the install page rests on
+
+The [install page](../../site/src/content/docs/install.mdx) and its
+[Japanese page](../../site/src/content/docs/ja/install.mdx) describe tools that
+this repository does not control, and no check notices when one of them changes.
+Check a statement against its source again when you change it, and when a new
+release may affect it. The versions below are the ones last checked, on
+2026-12-25. The
+[evidence for each statement](https://github.com/axross/skills/issues/1244#issuecomment-8059289151)
+is on the tracking issue. The following table gives the source for each group
+of statements:
+
+| Statements about                                          | Source                                                                                                                                                                                               |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| What the CLI needs, asks and does, and where files go     | The [`skills` CLI](https://github.com/vercel-labs/skills)'s README and code, version 1.12.2, and runs in throwaway home directories                                                                  |
+| What Claude Code reads, lists and replaces                | The Claude Code docs on [skills](https://code.claude.com/docs/en/skills) and [memory](https://code.claude.com/docs/en/memory), and a run with Claude Code 2.1.358                                    |
+| What Codex reads and gives its model, and how to check it | The Codex docs on [skills](https://learn.chatgpt.com/docs/build-skills) and [`AGENTS.md`](https://learn.chatgpt.com/docs/agent-configuration/agents-md), and `codex debug prompt-input` with 0.180.0 |
+| Links on Windows                                          | Git's [`core.symlinks`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-coresymlinks). Not tested on Windows                                                                        |
+
+The runs did not use a skill during a task or try Codex's `/skills` and `$`,
+which rest on its docs. No run showed a flagged security assessment, so that
+sentence rests on the CLI's code. No run saw Claude Code drop a description,
+tried `/doctor`, or tested when it reads `AGENTS.md`. All three rest on its
+docs.
+
+The pages also depend on this repository, and the build does not check it:
+
+- The commands name `unit-testing` and `end-to-end-testing`, and the warning
+  about Claude Code's `/code-review` command names `code-review`. Change both
+  pages when one of these skills is renamed or removed.
+- "Most of these skills are not `/` commands" rests on the `user-invocable`
+  field of the `SKILL.md` files.
 
 ## Cloudflare
 

@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { installPath } from "../i18n";
 import { getSkills, installCommand } from "../skills";
 
 export const GET: APIRoute = async () => {
@@ -12,6 +13,10 @@ export const GET: APIRoute = async () => {
       "# axross/skills",
       "",
       "> Open source Agent Skills that show a coding agent how to weigh a decision.",
+      "",
+      "## Install",
+      "",
+      `- [Install](${installPath("en")}): Add one skill or all of them to Claude Code, Codex or another agent, then update or remove them.`,
       "",
       "## Skills",
       "",
