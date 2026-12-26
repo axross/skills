@@ -9,6 +9,7 @@ import Check from "@lucide/astro/icons/check";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Eye from "@lucide/astro/icons/eye";
 import MessageCircle from "@lucide/astro/icons/message-circle";
+import Minus from "@lucide/astro/icons/minus";
 import Pencil from "@lucide/astro/icons/pencil";
 import Prompt from "@lucide/astro/icons/terminal";
 import QuestionMark from "@lucide/astro/icons/question-mark";
@@ -20,6 +21,7 @@ import { getSkills } from "../skills";
 import {
   checkConversation,
   type AnswerStep,
+  type Outcomes,
   type Step,
   type ToolStep,
 } from "../terminal";
@@ -33,18 +35,33 @@ interface Props {
   /** The steps with it. */
   with: Step[];
   /**
-   * The name of the side with the skill, instead of "With the skill". On a
-   * phone there is room for about 16 letters.
-   */
-  withName?: string;
-  /**
    * On a skill page: narrower than 48rem, so always one window, and with its
    * own soft light, because nothing is behind it.
    */
   inPage?: boolean;
+  /**
+   * how each side ends, in a few words, for the home page's short examples. the
+   * line stands above the conversation, and on a phone in the tab. the window
+   * then never gets taller than the screen, and the conversation scrolls in it.
+   */
+  outcomes?: Outcomes;
+  /** a class for the whole terminal, for the caller's layout. */
+  class?: string;
+  /**
+   * a class for the radio button of the side without the skill, so that the
+   * caller's styles can ask whether that side is chosen.
+   */
+  withoutTabClass?: string;
 }
 
-const { request, without, withName, inPage } = Astro.props;
+const {
+  request,
+  without,
+  inPage,
+  outcomes,
+  class: className,
+  withoutTabClass,
+} = Astro.props;
 const withSteps = Astro.props.with;
 
 const lang = toLang(Astro.locals.starlightRoute.locale);
@@ -59,8 +76,20 @@ checkConversation(
   skills,
 );
 const sides = [
-  { side: "without", name: t.withoutSkill, steps: without },
-  { side: "with", name: withName ?? t.withSkill, steps: withSteps },
+  {
+    side: "without",
+    name: t.withoutSkill,
+    steps: without,
+    outcome: outcomes?.without,
+    OutcomeIcon: Minus,
+  },
+  {
+    side: "with",
+    name: t.withSkill,
+    steps: withSteps,
+    outcome: outcomes?.with,
+    OutcomeIcon: Check,
+  },
 ];
 const group = `conversation-${crypto.randomUUID()}`;
 
@@ -86,27 +115,33 @@ const call = (step: ToolStep) => {
 };
 ---
 
-<div class:list={["terminal", { "in-page": inPage }]}>
+<div
+  class:list={["terminal", { "in-page": inPage, short: outcomes }, className]}
+>
   <figure class="windows" aria-label={t.terminal.example}>
     <fieldset class="tabs" data-pagefind-ignore>
       <legend class="sr-only">{t.terminal.tabs}</legend>
       {
-        sides.map(({ side, name }) => (
+        sides.map(({ side, name, outcome }) => (
           <label>
             <input
+              class={side === "without" ? withoutTabClass : undefined}
               type="radio"
               name={group}
               value={side}
               checked={side === "with"}
               autocomplete="off"
             />
-            <span data-label={name}>{name}</span>
+            <span data-label={name}>
+              {name}
+              {outcome && <small>{outcome}</small>}
+            </span>
           </label>
         ))
       }
     </fieldset>
     {
-      sides.map(({ side, name, steps }) => {
+      sides.map(({ side, name, steps, outcome, OutcomeIcon }) => {
         const answer = steps.at(-1) as AnswerStep;
         return (
           <div
@@ -123,20 +158,27 @@ const call = (step: ToolStep) => {
               <span class="name">{name}</span>
               <span class="title">~/shop</span>
             </div>
-            <div class="body">
+            {outcome && (
+              <p class="outcome">
+                <OutcomeIcon aria-hidden="true" />
+                <span>{outcome}</span>
+              </p>
+            )}
+            <div class="body" data-name={name}>
               <div class="steps" role="list" aria-label={name}>
                 <div class="work" role="presentation">
-                  <div class="step request" role="listitem">
-                    <i aria-hidden="true">
-                      <ChevronRight />
-                    </i>
-                    <div>
-                      <span class="sr-only">{t.terminal.request}</span>
-                      <PathText text={request} />
-                    </div>
-                  </div>
-                  {steps.slice(0, -1).map((step) =>
-                    "say" in step ? (
+                  {[{ reply: request }, ...steps.slice(0, -1)].map((step) =>
+                    "reply" in step ? (
+                      <div class="step request" role="listitem">
+                        <i aria-hidden="true">
+                          <ChevronRight />
+                        </i>
+                        <div>
+                          <span class="sr-only">{t.terminal.request}</span>
+                          <PathText text={step.reply} />
+                        </div>
+                      </div>
+                    ) : "say" in step ? (
                       <div class="step say" role="listitem">
                         <i aria-hidden="true">
                           <MessageCircle />
@@ -161,14 +203,14 @@ const call = (step: ToolStep) => {
                           </p>
                           <ul role="list">
                             {step.choices.map((choice) => {
-                              const chosen = choice === step.chosen;
+                              const isChosen = choice === step.chosen;
                               return (
-                                <li class:list={{ chosen }}>
+                                <li class:list={{ chosen: isChosen }}>
                                   <i aria-hidden="true" data-pagefind-ignore>
-                                    {chosen ? <Check /> : "-"}
+                                    {isChosen ? <Check /> : "-"}
                                   </i>
                                   <span>
-                                    {chosen && (
+                                    {isChosen && (
                                       <span class="sr-only" data-pagefind-ignore>
                                         {t.terminal.chosen}
                                       </span>
@@ -292,7 +334,7 @@ const call = (step: ToolStep) => {
       })
     }
   </figure>
-  <p class="invented">{t.invented}</p>
+  <p class="invented">{outcomes ? t.inventedShort : t.invented}</p>
 </div>
 
 <style>
@@ -764,6 +806,36 @@ const call = (step: ToolStep) => {
     opacity: 0.7;
   }
 
+  /* short examples: how each side ends, above the conversation. */
+  .outcome {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    column-gap: 9px;
+    align-items: center;
+    padding: 10px 22px;
+    border-bottom: 1px solid var(--r);
+    background: var(--q);
+    font: 600 15px/1.5 var(--sl-font);
+  }
+  .outcome > :global(svg) {
+    justify-self: center;
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.6;
+  }
+  [data-side="with"] .outcome {
+    background: color-mix(in srgb, var(--ac) 9%, transparent);
+    color: var(--ac);
+  }
+  small {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+
   .invented {
     margin-top: 22px;
     color: var(--mu);
@@ -880,7 +952,7 @@ const call = (step: ToolStep) => {
           visibility: hidden;
         }
         .windows:has(input[value="without"]:checked) [data-side="without"] {
-          visibility: visible;
+          visibility: inherit;
         }
         .name {
           visibility: hidden;
@@ -911,7 +983,7 @@ const call = (step: ToolStep) => {
         }
       }
       /* Smaller dots and names, up to where the longest names fit beside them. */
-      @media (width < 24rem) {
+      @media (width < 27.5rem) {
         @container (width < 48rem) {
           .dots {
             gap: 4px;
@@ -935,10 +1007,14 @@ const call = (step: ToolStep) => {
           }
         }
       }
-      @media (width < 22.5rem) {
+      /* no dots on the narrowest phones: the names need their room. */
+      @media (width < 23rem) {
         @container (width < 48rem) {
+          .dots {
+            visibility: hidden;
+          }
           .tabs {
-            font-size: 12px;
+            padding-left: 0;
           }
         }
       }
@@ -975,6 +1051,103 @@ const call = (step: ToolStep) => {
         }
         .prompt {
           display: grid;
+        }
+      }
+
+      /* on a phone, the shorter conversation gets its own height while shown. */
+      @media (width < 43.75rem) {
+        .windows:has(input[value="without"]:checked) [data-side="with"] {
+          display: none;
+        }
+      }
+
+      /* a short example fills the height that its caller gives it, and the note
+         stays below the windows. */
+      .terminal.short {
+        display: grid;
+        grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+      }
+      /* short examples: windows as tall as the room under the site's header and
+         the buttons, at most. what does not fit scrolls. */
+      .short .windows {
+        max-height: max(300px, calc(100svh - 215px));
+      }
+      .short .window {
+        display: grid;
+        grid-row: 1 / -1;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: subgrid;
+      }
+      /* it holds the words that only a screen reader reads, so that scrolling
+         to them moves the conversation, not the window. */
+      .short .body {
+        position: relative;
+        display: block;
+        grid-area: -2 / 1 / -1 / -1;
+        overflow-y: auto;
+      }
+      .short .steps {
+        display: block;
+      }
+      .short .prompt {
+        display: none;
+      }
+      /* drawn by the window, as the fade would hide a part of the body's own. */
+      .short .body:focus-visible {
+        outline: none;
+      }
+      .short .window:has(.body:focus-visible)::after {
+        content: "";
+        grid-area: -2 / 1 / -1 / -1;
+        z-index: 1;
+        pointer-events: none;
+        outline: 2px solid var(--ac);
+        outline-offset: -3px;
+        border-radius: 0 0 14px 14px;
+      }
+      .short .body[data-more] {
+        mask-image: linear-gradient(#000 calc(100% - 44px), transparent);
+      }
+      @container (width >= 48rem) {
+        .short .windows {
+          grid-template-rows: auto auto minmax(0, 1fr);
+        }
+      }
+      @container (width < 48rem) {
+        .short .windows {
+          grid-template-rows: auto minmax(0, 1fr);
+        }
+        .short .windows:has(input[value="without"]:checked) [data-side="with"] {
+          display: none;
+        }
+        .short .outcome,
+        .short .dots,
+        .short .name,
+        .short .title {
+          display: none;
+        }
+        /* the tabs set the height of the title bar under them. */
+        .short .tabs {
+          align-self: stretch;
+          height: auto;
+          padding-left: 0;
+        }
+        .short .bar {
+          height: auto;
+        }
+        .short label {
+          display: grid;
+          flex: 1 1 50%;
+          min-height: 84px;
+        }
+        .short input + span {
+          gap: 3px;
+          height: auto;
+          padding: 8px;
+          font-size: 13.5px;
+        }
+        .short input + span::before {
+          display: none;
         }
       }
     }
@@ -1014,3 +1187,31 @@ const call = (step: ToolStep) => {
     }
   }
 </style>
+
+<script>
+  // a short example that does not fit fades out at the bottom until its end,
+  // and the keyboard can reach it to scroll.
+  const bodies = document.querySelectorAll<HTMLElement>(
+    ".terminal.short .body",
+  );
+  for (const body of bodies) {
+    const update = () => {
+      const hidden = body.scrollHeight - body.clientHeight;
+      body.toggleAttribute("data-more", hidden - body.scrollTop > 1);
+      if (hidden > 1) {
+        body.tabIndex = 0;
+        body.role = "group";
+        body.ariaLabel = body.dataset.name!;
+      } else {
+        for (const name of ["tabindex", "role", "aria-label"]) {
+          body.removeAttribute(name);
+        }
+      }
+    };
+    body.addEventListener("scroll", update, { passive: true });
+    // its content too, which grows without it when a font arrives.
+    const sizes = new ResizeObserver(update);
+    sizes.observe(body);
+    sizes.observe(body.firstElementChild!);
+  }
+</script>

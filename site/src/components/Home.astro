@@ -1,9 +1,10 @@
 ---
 import ArrowRight from "@lucide/astro/icons/arrow-right";
+import { homeExamples } from "../data/home-examples";
 import { prefix, toLang, ui } from "../i18n";
 import { getSkillsByArea } from "../skills";
+import Showcase from "./Showcase.astro";
 import SkillIcon from "./SkillIcon.astro";
-import Terminal from "./Terminal.astro";
 
 const lang = toLang(Astro.locals.starlightRoute.locale);
 const areas = await getSkillsByArea(lang);
@@ -19,40 +20,6 @@ const copy = {
     ],
     browse: "Browse the skills",
     github: "View on GitHub",
-    example: {
-      request: "Can I merge this change?",
-      withName: "With Code Review",
-      without: [
-        { run: "git diff main...HEAD" },
-        {
-          answer: "Yes, it looks good to merge.",
-          text: "A few suggestions:",
-          list: [
-            "Rename d to something clearer",
-            "Add a comment to submit()",
-            "Consider more error handling",
-          ],
-        },
-      ],
-      with: [
-        { skill: "code-review" },
-        { run: "git diff main...HEAD" },
-        { read: "src/checkout/submit.ts" },
-        { read: "src/api/orders.ts" },
-        {
-          answer: "No, not yet.",
-          text: "One problem to fix.",
-          warn: true,
-          finding: {
-            severity: "Major",
-            place: "src/checkout/submit.ts:42",
-            problem:
-              "On a slow connection, pressing Submit twice creates two orders.",
-            fix: "Give each checkout an ID, and have the server create only one order per ID.",
-          },
-        },
-      ],
-    },
     reasons: [
       ["Judgment, not recipes", "A skill explains what to weigh and why."],
       [
@@ -85,39 +52,6 @@ const copy = {
     ],
     browse: "スキルを見る",
     github: "GitHubで見る",
-    example: {
-      request: "この変更、マージしていい？",
-      withName: "Code Review あり",
-      without: [
-        { run: "git diff main...HEAD" },
-        {
-          answer: "はい、マージして大丈夫そうです。",
-          text: "いくつか提案があります：",
-          list: [
-            "変数 d の名前をわかりやすくする",
-            "submit() にコメントを付ける",
-            "エラー処理の追加を検討する",
-          ],
-        },
-      ],
-      with: [
-        { skill: "code-review" },
-        { run: "git diff main...HEAD" },
-        { read: "src/checkout/submit.ts" },
-        { read: "src/api/orders.ts" },
-        {
-          answer: "いいえ、まだです。",
-          text: "直す点が1つあります。",
-          warn: true,
-          finding: {
-            severity: "Major",
-            place: "src/checkout/submit.ts:42",
-            problem: "通信が遅いときに送信ボタンを2回押すと、注文が2件できます。",
-            fix: "注文手続きごとに番号を付け、サーバーでは同じ番号の注文を1件だけ作るようにします。",
-          },
-        },
-      ],
-    },
     reasons: [
       ["手順書ではなく、考え方", "何をどう比べて決めるのかを、理由と一緒に伝えます。"],
       [
@@ -170,7 +104,7 @@ const copy = {
         </a>{" "}
         <a class="button" href="https://github.com/axross/skills">{copy.github}</a>
       </div>
-      <Terminal {...copy.example} />
+      <Showcase examples={homeExamples[lang]} />
     </div>
   </div>
 

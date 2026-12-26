@@ -20,11 +20,13 @@ const en = {
   theme: "Switch between light and dark",
   invented:
     "An invented conversation that explains the difference. It is not a measured result.",
+  inventedShort:
+    "An invented conversation that explains the difference, with some steps left out. It is not a measured result.",
   copy: "Copy the command: ",
   copied: "Copied the command.",
   copyFailed: "Could not copy. The command is selected, so copy it yourself.",
   withoutSkill: "Without the skill",
-  withSkill: "With the skill",
+  withSkill: "Better with the skill",
   commonExamples:
     "The left column shows common examples. It does not always happen.",
   /** The example conversation. Screen readers hear the names and the kinds. */
@@ -56,12 +58,14 @@ const ja: typeof en = {
   theme: "明るい表示と暗い表示を切り替える",
   invented:
     "違いを説明するために作った会話です。実際に測った結果ではありません。",
+  inventedShort:
+    "違いを説明するために作った会話で、途中の手順は省いています。実際に測った結果ではありません。",
   copy: "コマンドをコピー：",
   copied: "コマンドをコピーしました。",
   copyFailed:
     "コピーできませんでした。コマンドを選択した状態にしたので、手でコピーしてください。",
   withoutSkill: "スキルなし",
-  withSkill: "スキルあり",
+  withSkill: "スキルで改善",
   commonExamples:
     "左の列は、起こりがちな例です。必ずそうなるわけではありません。",
   terminal: {

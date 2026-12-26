@@ -6,6 +6,12 @@ export type ToolStep =
   | { write: string }
   | { skill: string };
 
+/** how each side of a short example ends, in a few words. */
+export interface Outcomes {
+  without: string;
+  with: string;
+}
+
 export interface AnswerStep {
   /** The first sentence, shown in bold. */
   answer: string;
@@ -20,6 +26,7 @@ export interface AnswerStep {
 export type Step =
   | ToolStep
   | { say: string }
+  | { reply: string }
   | { question: string; choices: string[]; chosen: string }
   | { agent: string; task: string; steps: ToolStep[]; result: string }
   | AnswerStep;
@@ -68,6 +75,7 @@ const tools: Record<string, Shape> = {
 const kinds: Record<string, Shape> = {
   ...tools,
   say: { say: text },
+  reply: { reply: text },
   question: {
     question: text,
     choices: {
