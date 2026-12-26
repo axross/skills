@@ -7,15 +7,22 @@ export const toLang = (locale: string | undefined): Lang =>
 /** Root-relative URL prefix of a language. */
 export const prefix = (lang: Lang) => (lang === "ja" ? "/ja" : "");
 
+export const installPath = (lang: Lang) => `${prefix(lang)}/install/`;
+
 const en = {
   skills: "Skills",
+  install: "Install",
+  copyLine: "Copy this line: ",
+  copiedLine: "Copied the line.",
+  copyLineFailed: "Could not copy. The line is selected, so copy it yourself.",
+  howToInstall: "How to install",
   allSkills: (count: number) => `All ${count} skills`,
   theme: "Switch between light and dark",
   invented:
     "An invented conversation that explains the difference. It is not a measured result.",
   inventedShort:
     "An invented conversation that explains the difference, with some steps left out. It is not a measured result.",
-  copy: "Copy the command",
+  copy: "Copy the command: ",
   copied: "Copied the command.",
   copyFailed: "Could not copy. The command is selected, so copy it yourself.",
   withoutSkill: "Without the skill",
@@ -41,13 +48,19 @@ const en = {
 
 const ja: typeof en = {
   skills: "スキル",
+  install: "インストール",
+  copyLine: "この行をコピー：",
+  copiedLine: "この行をコピーしました。",
+  copyLineFailed:
+    "コピーできませんでした。行を選択した状態にしたので、手でコピーしてください。",
+  howToInstall: "インストール方法",
   allSkills: (count) => `${count}個のスキル`,
   theme: "明るい表示と暗い表示を切り替える",
   invented:
     "違いを説明するために作った会話です。実際に測った結果ではありません。",
   inventedShort:
     "違いを説明するために作った会話で、途中の手順は省いています。実際に測った結果ではありません。",
-  copy: "コマンドをコピー",
+  copy: "コマンドをコピー：",
   copied: "コマンドをコピーしました。",
   copyFailed:
     "コピーできませんでした。コマンドを選択した状態にしたので、手でコピーしてください。",

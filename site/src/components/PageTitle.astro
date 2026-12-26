@@ -2,14 +2,18 @@
 const { id, entry } = Astro.locals.starlightRoute;
 // The home page draws its own headline.
 const home = id === "" || id === "ja";
-const { title, description, skill } = entry.data;
+const { title, description, skill, template } = entry.data;
+// the missing page is centered. the others start at the left.
+const plain = template === "splash";
+// a skill page's example conversation brings its own space above it.
+const spaced = !plain && !skill;
 ---
 
 {
   !home && (
-    <div class:list={["not-content", { plain: !skill }]}>
+    <div class:list={["not-content", { plain, spaced }]}>
       <h1 id="_top">{title}</h1>
-      {skill && <p>{description}</p>}
+      {!plain && <p>{description}</p>}
     </div>
   )
 }
@@ -28,6 +32,9 @@ const { title, description, skill } = entry.data;
     margin: 10px 0 0;
     color: var(--mu);
     font-size: 18px;
+  }
+  .spaced {
+    margin-bottom: 28px;
   }
   .plain {
     padding: 56px 24px 0;

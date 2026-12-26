@@ -1,0 +1,92 @@
+---
+title: インストール
+description: Claude CodeやCodexなどに、スキルを1つから全部まで追加できます。
+---
+
+import CommandBox from "../../../components/CommandBox.astro";
+
+スキルは、仕事の内容に合うときにコーディングエージェントが読み込む指示をまとめたフォルダーです。インストールには[skills CLI](https://github.com/vercel-labs/skills)を使います。Node.js 22.20以降とGitが必要です。
+
+## スキルを入れる
+
+プロジェクトのフォルダーで、次のコマンドを実行します。Unit Testingを入れる例です。ほかのスキルのコマンドは、[それぞれのスキルのページ](/ja/#skills)にあります。
+
+<CommandBox command="npx skills add axross/skills --skill unit-testing" />
+
+初回は、`npx`が`skills`をダウンロードしてよいかを聞くので、`y`と答えます。続いて、使っている環境に応じて、次のうちのいくつかを聞かれます。
+
+- **どこに入れるか。** `Project`を選ぶとこのフォルダーに入り、コミットすればチームでも使えます。`Global`を選ぶと、自分のすべてのプロジェクトで使えます。
+- **どのエージェントに入れるか。** 見つかったエージェントが1つなら聞かれません。使うものにチェックが付いていることを確かめます。文字を打つと絞り込めて、Spaceで付け外し、Enterで決定します。CLIがエージェントを検出できた場合、Codexなど`.agents/skills/`を読むものは最初から含まれています。
+- **ファイルの置き方。** `Symlink`を選びます。ファイルは1か所にまとまります。チームにWindowsの人がいる場合は`Copy to all agents`を選びます。WindowsのGitでは、リンクが復元されないことがあるためです。
+- **実行してよいか。** 表示されるインストール内容（Installation Summary）と、セキュリティ評価が出ればその内容も確かめて、`Yes`を選びます。指摘があると、初めから`No`が選ばれています。先に内容を読んでください。
+
+初回のインストールのあとに、CLIの開発元のスキル`find-skills`もホームフォルダーに入れるかを聞かれることがあります。初めから`Yes`が選ばれているので、選んだスキルだけでよければ`No`にします。
+
+## いくつか、または全部を入れる
+
+`--skill`を省くと一覧から選べます。名前を並べて指定することもできます。
+
+<CommandBox command="npx skills add axross/skills --skill unit-testing end-to-end-testing" />
+
+全部入れるには、`"*"`を指定します。
+
+<CommandBox command='npx skills add axross/skills --skill "*"' />
+
+Code Reviewを入れると（全部入れる場合も同じです）、Claude Code組み込みの`/code-review`コマンドは使えなくなります。
+
+入れられるスキルの一覧は、次のコマンドで見られます。
+
+<CommandBox command="npx skills add axross/skills --list" />
+
+## エージェントを指定する
+
+`--agent`を付けると、どのエージェントに入れるかは聞かれません。Claude Codeは`claude-code`、Codexは`codex`です。`--agent "*"`はすべてのエージェントを指します。プロジェクトでは、`.agents/skills/`を読むエージェント、Claude Code、そのほかプロジェクトにフォルダーがあるエージェントに入ります。`Global`と組み合わせると、CLIが知っているすべてのエージェントのフォルダーがホームに作られるので、避けてください。
+
+<CommandBox command="npx skills add axross/skills --skill unit-testing --agent claude-code codex" />
+
+対応しているのはClaude CodeとCodexです。Agent Skillsを読めるほかのエージェントでも使えます。指定に使うIDは[エージェントIDの一覧](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)にあります。
+
+## 使われているか確かめる
+
+1. プロジェクトで新しいセッションを始めます。
+2. エージェントがスキルを認識しているか確かめます。Claude Codeでは`What skills are available?`と聞きます。Codexでは`/skills`を実行するか、`$`を入力して一覧にあるか見ます。
+3. そのスキルが役立つ仕事を頼みます。Unit Testingなら、テストの追加です。エージェントがスキルを読み込むか、`SKILL.md`を読めば使われています。使われないときは、名前を指定します。Codexでは`$unit-testing`と入力し、Claude Codeでは「<span class="keep-name">unit-testing</span>スキルを使って」と頼みます。
+
+Claude Codeでは、このライブラリのほとんどのスキルは`/`のコマンドとして呼び出せません。Claudeが自分で読み込みます。
+
+## 必ず使わせたいとき
+
+エージェントは仕事に合いそうなスキルを自分で選びますが、見落とすこともあります。スキルを多く入れると、Claude Codeが一部の説明を省くこともあります（`/doctor`でスキルの一覧が使う量の目安を確かめられます）。必ず使わせたいスキルは、エージェントが読む指示ファイルに名前を書きます。Claude Codeなら`CLAUDE.md`、Codexなら`AGENTS.md`です。エージェントは指示として受け取りますが、必ず守るとは限りません。
+
+<CommandBox line="テストを書いたり直したりする前に、unit-testingスキルを読み込むこと。" />
+
+プロジェクトに`AGENTS.md`があり、そのフォルダーにも上の階層にも`CLAUDE.md`、&#8203;`.claude/CLAUDE.md`、`CLAUDE.local.md`がなければ、`AGENTS.md`に書きます（自分用の`~/.claude/CLAUDE.md`は数えません）。最近のClaude Codeは`AGENTS.md`も読みますが、この3つのどれかを作ると読まれなくなります。
+
+Codex CLI 0.176.0以降では、指示ファイルに書いておくことが特に大切です。既定では、最初にモデルへ渡す一覧に、スキルの名前と場所はあっても説明がないためです。
+
+## 更新と削除
+
+入っているスキルを見ます。
+
+<CommandBox command="npx skills list" />
+
+更新します。このプロジェクト、全プロジェクト向け、両方のどれを更新するかを聞かれます。
+
+<CommandBox command="npx skills update" />
+
+1つだけ更新するには、スキル名を指定します。
+
+<CommandBox command="npx skills update unit-testing" />
+
+スキルを削除します。
+
+<CommandBox command="npx skills remove unit-testing" />
+
+すべてのプロジェクト向けに入れたスキルを扱うときは、`list`と`remove`に`-g`を付けます。
+
+## ファイルの置き場所
+
+- **Claude Code**が読むのは、プロジェクトの`.claude/skills/`と、すべてのプロジェクト向けの`~/.claude/skills/`です。
+- **Codex**が読むのは、プロジェクトの`.agents/skills/`と、すべてのプロジェクト向けの`~/.agents/skills/`です。
+
+インストール時に`Symlink`を選んだ場合は、Claude Codeだけを使っていても、ファイルは`.agents/skills/`に置かれ、`.claude/skills/`はそこへのリンクになります。プロジェクトに入れると`skills-lock.json`もできます。コマンドが作ったスキルのフォルダーは全部、これと一緒にコミットします。どれかが欠けると、リンク先がなくなります。
