@@ -96,7 +96,7 @@ the answer. A page does not choose the icons.
 | Write    | `{ write: "src/orders/History.tsx" }`                                              | A pencil, `Wrote` and the file                                                                          |
 | Skill    | `{ skill: "code-review" }`                                                         | The icon on the skill's card, "Loaded skill" (「スキルを読み込み：」 in Japanese) and the skill's title |
 | Message  | `{ say: "I'll check the server." }`                                                | A speech bubble and what the agent says while it works                                                  |
-| Question | `{ question: "Which one?", choices: ["A", "B"], chosen: "A" }`                     | A question mark, the question and the choices, with "your answer" beside `chosen`                       |
+| Question | `{ question: "Which one?", choices: ["A", "B"], chosen: "A" }`                     | A question mark, a gray surface labeled "QUESTION" in both languages, `chosen` shaded and checked       |
 | Subagent | `{ agent: "Writer", task: "…", steps: [{ run: "npm test" }], result: "…" }`        | A robot and the role, then its task, tool calls and result                                              |
 | Answer   | `{ answer: "No, not yet.", text: "One problem to fix.", warn: true, list: ["…"] }` | A reply arrow, or a warning triangle with `warn`, `answer` in bold, then `text` on the same line        |
 

@@ -33,7 +33,7 @@ const en = {
     task: "Task",
     result: "Result",
     fix: "Fix",
-    chosen: "your answer",
+    chosen: "Your answer: ",
   },
 };
 
@@ -63,7 +63,7 @@ const ja: typeof en = {
     task: "指示",
     result: "結果",
     fix: "直し方",
-    chosen: "あなたの回答",
+    chosen: "あなたの回答：",
   },
 };
 
