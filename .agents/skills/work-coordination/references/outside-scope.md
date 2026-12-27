@@ -27,3 +27,4 @@ The recipient works for the user on something else, and this conversation can ho
 
 - MUST propose only the target and a short summary, and have the user confirm the recipient and the entire text.
 - MUST send it only by a supported and verified route that keeps the recipient's unsent input, never by typing into its session. Otherwise give the user the text to forward.
+- MUST give the user the text to enter when the recipient is an owner you launched. MUST NOT put an approval in any handoff.
