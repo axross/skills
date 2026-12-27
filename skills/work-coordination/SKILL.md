@@ -34,7 +34,7 @@ The first sentence is what lets the user correct a wrong start at once.
 **Guidelines:**
 
 - MUST NOT take the role because this skill was loaded or named, or for a request that the table answers without it. MUST ask before taking it when a request could mean either.
-- MUST open the first reply of every new role with a sentence that names the role and the scope, as above, or says that the scope is still open, even when the rest of the reply is a question. MUST NOT dispatch anything before it.
+- MUST open the first reply of every new role with a sentence that names the role and the scope, as above, or says that the scope is still open, even when the rest of the reply is a question. The first reply is the message that ends that turn, so MUST say it there even when a progress message already did. MUST NOT dispatch anything before it.
 - MUST start nothing and wait when the request clearly asks for the role and names only a scope, even when the scope's name reads like a task ("writing release notes").
 - MUST keep a task that the same request clearly asks to begin, and dispatch it once the scope and its working location are clear.
 - MUST ask when the scope is missing or ambiguous.
