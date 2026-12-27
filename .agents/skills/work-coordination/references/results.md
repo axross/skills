@@ -4,6 +4,8 @@
 
 A summary that drops "tested on a small sample" or "one finding open" makes a result look safer than it is. The user decides on what they read here.
 
+**Example:**
+
 > `search-study` reports that the index is rebuilt on every query. It measured 1,000 records only. It was reviewed once, and one finding is open: the measurement used a cold cache.
 
 **Guidelines:**
@@ -50,4 +52,4 @@ Closing a session can discard its workspace, so check before closing as well as 
 - MUST relay the result, where there is one, in the conversation before the removal, not after it.
 - MUST keep everything when a check fails or is incomplete, tell the user what is at stake, and ask what to do with it. Run the checks again once the user has moved or removed what they found.
 - MUST confirm, for a launch that produced no owner, that none exists, and then apply the other checks.
-- MUST remove only what you created, and never an owner's output.
+- MUST close or remove only what you created, and never an owner's output.

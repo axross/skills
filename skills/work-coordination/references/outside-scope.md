@@ -21,6 +21,8 @@ Starting it here would widen the scope without the user's decision, and could du
 
 The recipient works for the user on something else, and this conversation can hold details that do not belong there.
 
+**Example:**
+
 > To `docs-session`, about example/docs: please fix the broken link in the README. Send this?
 
 **Guidelines:**

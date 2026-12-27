@@ -25,4 +25,4 @@ The owner answers to the user, so the instruction has to come from the user. A r
 **Guidelines:**
 
 - MUST ask the user to say so in that owner's own session, at any time they want it stopped or made independent.
-- MUST leave everything with an owner that became independent, and release none of it without asking.
+- MUST leave everything with an owner that became independent.
