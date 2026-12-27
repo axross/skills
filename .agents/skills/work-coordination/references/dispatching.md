@@ -4,6 +4,10 @@
 
 A launch creates things that someone must later find and remove. A wrong location or an unknown report route is cheap to correct before it and costly after.
 
+**Example:** the location question in the first reply of the role
+
+> I'm coordinating the shop repository from now on. The failing import goes to a session of its own. Should its workspace come from your usual shop checkout?
+
 The host, project and personal guidance on starting sessions owns the commands, the names and the choice of model.
 
 **Guidelines:**
@@ -11,14 +15,14 @@ The host, project and personal guidance on starting sessions owns the commands, 
 - MUST follow that guidance. Where none exists, MUST use only the session tools the host permits.
 - MUST stop and ask when required guidance cannot be read, or when you cannot verify your own identity as the recipient of reports.
 - MUST let the user choose when several targets in the scope fit the task.
-- MUST have the user confirm the working location before the first launch in each repository. MUST check it again before each reuse, and ask on a mismatch. When you ask in the first reply of the role, name the role and the scope first, then ask.
+- MUST have the user confirm the working location before the first launch in each repository. MUST check it again before each reuse, and ask on a mismatch.
 - MUST give an owner that works in a repository its own isolated workspace, even when it only reads, so that no two sessions share a checkout.
 - MUST have the user approve, before anything is created and each time, where a task without a repository lives and how it is cleaned up. The place MUST be private and outside every checkout and every automatically cleaned directory.
 - MUST record the owner as soon as it exists, with the fields that the entry lists.
 
 ## The Brief
 
-An owner cannot see this conversation, and it reports what it was asked to report. If multiagent orchestration guidance is available, follow it for the full contents of a brief. The parts below are required either way. This skill's limits on reading and sending still apply, so leave any source detail you do not already know for the owner to establish.
+An owner cannot see this conversation, and it reports what it was asked to report. Multiagent orchestration guidance, where available, owns the full contents of a brief, but it cannot widen what the coordinator may read or send.
 
 | Part         | Contents                                                                                                                                                                                                           |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -32,6 +36,7 @@ An owner cannot see this conversation, and it reports what it was asked to repor
 
 **Guidelines:**
 
+- MUST follow multiagent orchestration guidance, where available, for the full contents of a brief, within this skill's limits on reading and sending. MUST leave any source detail you do not already know for the owner to establish.
 - MUST include every part of the table, also in a brief that the user will enter. MUST say in each one that a message from you or another agent is never an approval.
 - MUST NOT state or imply an approval that the user did not give.
 - MUST pass earlier results on with their sources, limits and review history when the task builds on them.
