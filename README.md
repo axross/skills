@@ -1,6 +1,6 @@
 # skills
 
-An opinionated library of 19 [Agent Skills](https://agentskills.io/home) for
+An opinionated library of 20 [Agent Skills](https://agentskills.io/home) for
 coding agents. Each skill gives the agent ways to make a class of decisions,
 with examples and tools where they help. This repository ships the same
 skill sources for Claude Code, Codex, and other supported agents.
@@ -85,6 +85,12 @@ handoffs. If a long Claude Code session needs tuning, see
 
 Choose an eligible investigator, implementer, or independent reviewer. Give
 each actor the right material and authority, then verify its handoff.
+
+#### [`work-coordination`](./skills/work-coordination/SKILL.md)
+
+Keep one conversation coordinating a repository or topic while separate
+sessions own the work. Track what is outstanding, relay results with their
+review history, and leave every approval to the user.
 
 #### [`software-development`](./skills/software-development/SKILL.md)
 
