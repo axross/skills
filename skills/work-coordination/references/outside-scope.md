@@ -2,7 +2,7 @@
 
 ## Choosing Where the Task Goes
 
-Starting it here would widen the scope without the user's decision, and could duplicate another session's work.
+Starting it here would widen the scope without the user's decision, and could duplicate another session's work. A guessed recipient could receive details meant for someone else, and other conversations were never opened to this role.
 
 | Matching sessions | The user's choices                               |
 | ----------------- | ------------------------------------------------ |
