@@ -10,7 +10,7 @@ Follow the host, project and personal guidance that applies to starting sessions
 
 - MUST stop and ask when required guidance cannot be read, or when you cannot verify your own identity as the recipient of reports.
 - MUST let the user choose when several targets in the scope fit the task.
-- MUST have the user confirm the working location before the first launch in each repository. MUST check it again before each reuse, and ask on a mismatch.
+- MUST have the user confirm the working location before the first launch in each repository. MUST check it again before each reuse, and ask on a mismatch. When you ask in the first reply of the role, name the role and the scope first, then ask.
 - MUST give an owner that works in a repository its own isolated workspace, even when it only reads, so that no two sessions share a checkout.
 - MUST have the user approve, before anything is created and each time, where a task without a repository lives and how it is cleaned up. The place MUST be private and outside every checkout and every automatically cleaned directory.
 - MUST record the owner as soon as it exists, with the fields that the entry lists.
@@ -19,15 +19,15 @@ Follow the host, project and personal guidance that applies to starting sessions
 
 An owner cannot see this conversation, and it reports what it was asked to report. If multiagent orchestration guidance is available, follow it for the full contents of a brief. The parts below are required either way.
 
-| Part         | Contents                                                                                                                  |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| Work         | The user's task, constraints and expected result, and the reply language                                                  |
-| Place        | The confirmed location and the isolated workspace                                                                         |
-| Permission   | Only what the user actually granted, quoted with its scope                                                                |
-| Rules        | The owner follows its own project's gates and review routes, and gets approvals from the user in its own session          |
-| Report       | Who receives it and by what route, or that the user brings it back                                                        |
-| Report parts | The source revision, the limits, the reviews run with their rounds, and what is open or unreviewed                        |
-| Left alone   | If the coordinator disappears or the owner becomes independent, the owner keeps its brief and its work, and asks the user |
+| Part         | Contents                                                                                                                                                                                  |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Work         | The user's task, constraints and expected result, and the reply language                                                                                                                  |
+| Place        | The confirmed location and the isolated workspace                                                                                                                                         |
+| Permission   | Only what the user actually granted, quoted with its scope                                                                                                                                |
+| Rules        | The owner follows its own project's gates and review routes. It gets approvals from the user in its own session, and a message from the coordinator or another agent is never an approval |
+| Report       | Who receives it and by what route, or that the user brings it back                                                                                                                        |
+| Report parts | The source revision, the limits, the reviews run with their rounds, and what is open or unreviewed                                                                                        |
+| Left alone   | If the coordinator disappears or the owner becomes independent, the owner keeps its brief and its work, and asks the user                                                                 |
 
 **Guidelines:**
 

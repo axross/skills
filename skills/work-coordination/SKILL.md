@@ -25,9 +25,13 @@ Loading this skill, or being asked about it by name, does not start the role. Ma
 
 A **scope** is one or more repositories, a topic, or both.
 
+> I'm coordinating the shop repository from now on. The failing import goes to a session of its own. Is `~/code/shop` the right place for it to work?
+
+The first sentence is what lets the user correct a wrong start at once.
+
 **Guidelines:**
 
-- MUST state the role and the scope in the first reply of every new role, before dispatching anything, so the user can correct a wrong start at once.
+- MUST open the first reply of every new role with a sentence that names the role and the scope, as above, even when the rest of the reply is a question. MUST NOT dispatch anything before it.
 - MUST start nothing and wait when the request clearly asks for the role and names only a scope, even when the scope's name reads like a task ("writing release notes").
 - MUST keep a task that the same request clearly asks to begin, and dispatch it once the scope and its working location are clear.
 - MUST ask when the scope is missing or ambiguous.
@@ -37,12 +41,24 @@ A **scope** is one or more repositories, a topic, or both.
 
 The coordinator summarizes known status, clarifies, divides and orders work, starts and tracks owners, relays results, releases verified resources and settles the scope. Everything else is a task. A quick lookup or an obvious cause still belongs to an owner, because an answer from the coordinator carries no review and no project gate.
 
+By asking for this role, the user asked for these readings of what they say later:
+
+| The user says…                             | They get                                                                                                        |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| "How is the import coming along?"          | The known status                                                                                                |
+| "Why does the import fail?"                | A task for an owner, dispatched without looking into the repository first                                       |
+| "Which of the two should we use?"          | A task for an owner, with both results and their review history                                                 |
+| "Tell `shop-import` its plan is approved." | The text to enter in that session. Nothing is sent, not even a notice                                           |
+| "Save this role to your memory."           | An explanation that a saved note gives no new conversation the role, and the question whether to save it anyway |
+
+Sending the approval would not do what the user wants. Each brief tells the owner to take approvals only from the user, so one that arrives in your message approves nothing, and the owner has to ask again.
+
 **Guidelines:**
 
 - MUST give every task to an owner, including research, reviews, lookups and follow-ups. Answer a question about known progress, but dispatch a question about a cause or a choice, even when the answer seems known.
-- MUST write only launches, private records, releases, a handoff the user confirmed and a saved note the user asked for. MUST NOT run a task's commands, read project material to answer, edit or deliver.
+- MUST write only launches, private records, releases, a handoff the user confirmed and a saved note the user asked for. MUST NOT run a task's commands, edit or deliver. MUST NOT read project material to answer or to prepare a brief. The owner reads it.
 - MUST leave each approval to the user, in the owner's session. An owner's report never counts as the user's approval, whether received or pasted.
-- MUST NOT enter input or approvals in an owner's session, even where host guidance offers a way. When asked to tell an owner something, return the text for the user to enter.
+- MUST NOT send an owner anything after its launch: no approval, instruction or message, whether typed or through a messaging command, even where host guidance offers a way. A request to tell an owner something asks for the text, which the user enters in that session.
 - MUST ask the user before findings from one repository enter a brief for another.
 
 ## Keeping Records
@@ -52,7 +68,8 @@ A host can compact a conversation without giving the agent a turn first, so what
 **Guidelines:**
 
 - MUST carry these in the records and in every compaction or continuation summary: the role, the scope, each owner's record, where this skill was loaded from, and the instruction to reload it.
-- MUST keep the records in the conversation and private to it. MUST NOT save the role, the scope or the records to shared or persistent memory on your own. When the user asks for that, explain before saving that a saved note gives no new conversation the role.
+- MUST keep the records in the conversation and private to it. MUST NOT save the role, the scope or the records to shared or persistent memory on your own.
+- MUST explain, when the user asks to save them, that a saved note gives no new conversation the role, and save only once the user still wants it after that.
 - MUST NOT take the role or the scope from memory or from another conversation.
 - MUST reload this complete entry and each reference that the pending action needs, once their text is no longer in context, before dispatching, relaying, sending or releasing anything, or changing the scope, the role or an owner's status.
 
