@@ -1,6 +1,6 @@
 ---
 name: multiagent-orchestration
-description: Assigning investigations, implementation and selected reviews at change-loop checkpoints, or on standalone tasks when no change-loop capability is installed. Use for the driver, reader, writer and reviewer delegation matrix, bounded subagent briefs, material fidelity, context separation and recovering partial handoffs. The task or change workflow determines approvals, checkpoints, review routes and delivery evidence. Work coordination owns an ongoing role over separately owned sessions. Host guidance supplies roles, tools and permission conditions. Covers writer coordination, retry safety, and reporting each delegated role's model and effort.
+description: Assigning investigations, implementation and selected reviews at change-loop checkpoints, or on standalone tasks when no change-loop capability is installed. Use for the driver, reader, writer and reviewer delegation matrix, bounded subagent briefs, material fidelity, context separation and recovering partial handoffs. The task or change workflow determines approvals, checkpoints, review routes and delivery evidence. Work coordination owns an ongoing role over work that separate sessions own. Host guidance supplies roles, tools and permission conditions. Covers writer coordination, retry safety, and reporting each delegated role's model and effort.
 user-invocable: false
 ---
 

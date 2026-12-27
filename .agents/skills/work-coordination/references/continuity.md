@@ -2,7 +2,7 @@
 
 ## Resuming
 
-The role lasts until the user ends it, across compaction and resumption of the same conversation. A new conversation has none. While the conversation was idle, owners may have finished, moved or closed.
+While the conversation was idle, owners may have finished, moved or closed.
 
 **Guidelines:**
 
@@ -17,7 +17,6 @@ Dropping a repository from the scope does not finish the work under way in it.
 
 - MUST keep active obligations when the scope changes or the role ends.
 - MUST ask the user, for each affected owner, whether it continues or stops. The user tells that owner in its own session.
-- MUST NOT close a session as a way to stop its owner.
 
 ## Stopping One Owner or Making It Independent
 

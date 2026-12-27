@@ -2,7 +2,7 @@
 
 ## Choosing Where the Task Goes
 
-Starting it here would widen the scope without the user's decision, and could duplicate another session's work. Start nothing until the user chooses.
+Starting it here would widen the scope without the user's decision, and could duplicate another session's work.
 
 | Matching sessions | The user's choices                               |
 | ----------------- | ------------------------------------------------ |
@@ -12,6 +12,7 @@ Starting it here would widen the scope without the user's decision, and could du
 
 **Guidelines:**
 
+- MUST start nothing until the user chooses.
 - MUST suggest a recipient only from assignments the user confirmed and from names in your own group of sessions, where the host verifiably has such a group. A list of every session on the machine is not one.
 - MUST NOT read other conversations to find out who owns a target. Ask when ownership is unclear.
 - MUST dispatch the original request once when the user adds the target. A deferral leaves the scope unchanged.

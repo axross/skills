@@ -29,22 +29,22 @@ A closed or silent session proves neither success nor failure.
 **Guidelines:**
 
 - MUST keep the assignment tracked and its resources unreleased when an owner ends without a report or its report fails to arrive, and ask the user.
-- MUST NOT take the task over.
 
 ## Releasing Resources
 
 Removing a workspace is the one step here that can destroy work. Unpushed commits do not show in a list of files, and a session may still be using the directory.
 
-Before closing or releasing anything, follow the host, project and personal guidance that applies to it. If required guidance cannot be read, keep everything and ask. Release only after the result is relayed, or the user has given the work up, and when every check passes:
+Closing a session can discard its workspace, so check before closing as well as before removing:
 
-1. The owner's identity matches its record.
-2. Its task has ended, and its session is confirmed closed.
+1. The result is relayed, or the user has given the work up.
+2. The owner's identity matches its record, and its task has ended.
 3. No commit or file would be lost that is not kept elsewhere.
 4. You looked through the whole workspace and found nothing that the delivered work does not account for. For a task without a repository, anything besides your own brief and empty directories holds the release.
 
 **Guidelines:**
 
-- MUST relay the result in the conversation before the removal, not after it.
+- MUST follow the host, project and personal guidance on closing and releasing. MUST keep everything and ask when required guidance cannot be read.
+- MUST pass every check before closing the session, and confirm that it is closed before removing anything. A session that is already closed needs the same checks before the removal.
+- MUST relay the result, where there is one, in the conversation before the removal, not after it.
 - MUST keep everything when a check fails or is incomplete, tell the user what is at stake, and ask what to do with it.
 - MUST remove only what you created, and never an owner's output.
-- MUST NOT close a session as a way to stop its owner.
