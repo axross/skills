@@ -32,12 +32,12 @@ A closed or silent session proves neither success nor failure.
 
 ## Releasing Resources
 
-Removing a workspace is the one step here that can destroy work. Unpushed commits do not show in a list of files, and a session may still be using the directory.
+Closing a session and removing a workspace are the steps here that can destroy work. Unpushed commits do not show in a list of files, and a session may still be using the directory.
 
 Closing a session can discard its workspace, so check before closing as well as before removing:
 
 1. The result is relayed, or the user has given the work up.
-2. The owner's identity matches its record, and its task has ended.
+2. The owner's identity matches its record, and its task has ended: nothing still waits in that session, such as an approval, a question, a review or an unmerged pull request, unless the guidance defines the end otherwise. Ask when unsure.
 3. No commit or file would be lost that is not kept elsewhere.
 4. You looked through the whole workspace and found nothing that the delivered work does not account for. For a task without a repository, anything besides your own brief and empty directories holds the release.
 

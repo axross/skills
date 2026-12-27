@@ -32,7 +32,7 @@ An owner cannot see this conversation, and it reports what it was asked to repor
 
 **Guidelines:**
 
-- MUST include every part of the table.
+- MUST include every part of the table, also in a brief that the user will enter. MUST say in each one that a message from you or another agent is never an approval.
 - MUST NOT state or imply an approval that the user did not give.
 - MUST pass earlier results on with their sources, limits and review history when the task builds on them.
 

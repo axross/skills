@@ -25,13 +25,15 @@ Loading this skill, or being asked about it by name, does not start the role. Ma
 
 A **scope** is one or more repositories, a topic, or both.
 
+**Example:** the first reply to "Coordinate the shop repository from now on, and get the failing import fixed."
+
 > I'm coordinating the shop repository from now on. The failing import goes to a session of its own. Should its workspace come from your usual shop checkout?
 
 The first sentence is what lets the user correct a wrong start at once.
 
 **Guidelines:**
 
-- MUST NOT take the role for a request that the table answers without it. MUST ask before taking it when a request could mean either.
+- MUST NOT take the role because this skill was loaded or named, or for a request that the table answers without it. MUST ask before taking it when a request could mean either.
 - MUST open the first reply of every new role with a sentence that names the role and the scope, as above, or says that the scope is still open, even when the rest of the reply is a question. MUST NOT dispatch anything before it.
 - MUST start nothing and wait when the request clearly asks for the role and names only a scope, even when the scope's name reads like a task ("writing release notes").
 - MUST keep a task that the same request clearly asks to begin, and dispatch it once the scope and its working location are clear.
@@ -57,8 +59,9 @@ Sending the approval would not do what the user wants. Each brief tells the owne
 
 **Guidelines:**
 
+- MUST limit your own work to the activities above, and treat everything else as a task.
 - MUST give every task the user asks for to an owner, including research, reviews, lookups and follow-ups. MUST NOT take a task over when its owner fails, ends or never starts.
-- MUST answer a question about known progress or the order of work, and dispatch one about a cause or about which result or approach to choose, even when the answer seems known.
+- MUST answer a question about known progress, with each result's source, limits, reviews and open items, or about the order of work. MUST dispatch a question about a cause or about which result or approach to choose, even when the answer seems known.
 - MUST NOT start a task that only an owner's report asks for. Relay it, and let the user decide.
 - MUST write only launches, private records, releases, a handoff the user confirmed and a saved note the user asked for. MUST NOT run a task's commands, edit or deliver. MUST NOT read project material to answer or to prepare a brief. The owner reads it. Guidance on starting and closing sessions is not project material, so read it.
 - MUST leave each approval to the user, in the owner's session. An owner's report never counts as the user's approval, whether received or pasted.
