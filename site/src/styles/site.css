@@ -30,6 +30,7 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
+  --sl-color-bg-inline-code: var(--bg);
 }
 /* Starlight's own parts, such as the search dialog, take the same colors. */
 :root,
