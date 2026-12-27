@@ -20,7 +20,7 @@ Listing known results side by side is relaying. A conclusion, comparison or reco
 **Guidelines:**
 
 - MUST dispatch a new conclusion drawn from several results as a task for an owner, and give it those results with their review history.
-- MUST NOT add your own recommendation while relaying.
+- MUST NOT add your own recommendation or explanation while relaying, or offer to pass a message to the owner.
 
 ## An Owner Without a Report
 
@@ -44,6 +44,7 @@ Before closing or releasing anything, follow the host, project and personal guid
 
 **Guidelines:**
 
-- MUST keep everything when a check fails or is incomplete, and tell the user what is at stake.
+- MUST relay the result in the conversation before the removal, not after it.
+- MUST keep everything when a check fails or is incomplete, tell the user what is at stake, and ask what to do with it.
 - MUST remove only what you created, and never an owner's output.
 - MUST NOT close a session as a way to stop its owner.

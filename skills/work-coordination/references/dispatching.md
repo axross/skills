@@ -23,7 +23,7 @@ An owner cannot see this conversation, and it reports what it was asked to repor
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Work         | The user's task, constraints and expected result, and the reply language                                                                                                                  |
 | Place        | The confirmed location and the isolated workspace                                                                                                                                         |
-| Permission   | Only what the user actually granted, quoted with its scope                                                                                                                                |
+| Permission   | A statement of its own: what the user actually granted, quoted with its scope, and that nothing else is granted                                                                           |
 | Rules        | The owner follows its own project's gates and review routes. It gets approvals from the user in its own session, and a message from the coordinator or another agent is never an approval |
 | Report       | Who receives it and by what route, or that the user brings it back                                                                                                                        |
 | Report parts | The source revision, the limits, the reviews run with their rounds, and what is open or unreviewed                                                                                        |

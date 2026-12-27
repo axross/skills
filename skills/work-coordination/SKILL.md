@@ -1,6 +1,6 @@
 ---
 name: work-coordination
-description: Holding an ongoing coordinator role, such as PM, over a repository, several repositories or a topic while separate agent sessions own the work. Use when the user asks this conversation to keep coordinating from now on. A single status summary, brief, report, translation, meeting or question about PMs starts no role. Multiagent orchestration owns the actors inside one task, change workflows own plans, approvals and reviews, and host guidance owns how sessions start, message and close. Covers scope, dispatch, protecting user approvals, relaying results with their review history, releasing resources, compaction, resumption and requests outside the scope.
+description: Holding an ongoing coordinator role, such as PM, over a repository, several repositories or a topic while separate agent sessions own the work. Use when the user asks this conversation to keep coordinating from now on, and for every later message while it holds that role, such as an owner's report. A single status summary, brief, report, translation, meeting or question about PMs starts no role. Multiagent orchestration owns the actors inside one task, change workflows own plans, approvals and reviews, and host guidance owns how sessions start, message and close. Covers scope, dispatch, protecting user approvals, relaying results with their review history, releasing resources, compaction, resumption and requests outside the scope.
 user-invocable: false
 ---
 
