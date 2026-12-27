@@ -18,7 +18,7 @@ The host, project and personal guidance on starting sessions owns the commands, 
 
 ## The Brief
 
-An owner cannot see this conversation, and it reports what it was asked to report. If multiagent orchestration guidance is available, follow it for the full contents of a brief. The parts below are required either way.
+An owner cannot see this conversation, and it reports what it was asked to report. If multiagent orchestration guidance is available, follow it for the full contents of a brief. The parts below are required either way. This skill's limits on reading and sending still apply, so leave any source detail you do not already know for the owner to establish.
 
 | Part         | Contents                                                                                                                                                                                                           |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

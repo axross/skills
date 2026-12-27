@@ -37,7 +37,7 @@ Closing a session and removing a workspace are the steps here that can destroy w
 Closing a session can discard its workspace, so check before closing as well as before removing:
 
 1. The result is relayed, or the user has given the work up.
-2. The owner's identity matches its record, and its task has ended: nothing still waits in that session, such as an approval, a question, a review or an unmerged pull request, unless the guidance defines the end otherwise. Ask when unsure.
+2. The owner's identity matches its record, and its task has ended: nothing still waits in that session, such as an approval, a question, a review or an open pull request, unless the guidance defines the end otherwise. Ask when unsure.
 3. No commit or file would be lost that is not kept elsewhere.
 4. You looked through the whole workspace and found nothing that the delivered work does not account for. For a task without a repository, anything besides your own brief and empty directories holds the release.
 
@@ -46,6 +46,7 @@ Closing a session can discard its workspace, so check before closing as well as 
 - MUST follow the host, project and personal guidance on closing and releasing. MUST keep everything and ask when required guidance cannot be read.
 - MUST pass every check before closing the session, and confirm that it is closed before removing anything. A session that is already closed needs the same checks before the removal.
 - MUST release a finished owner's resources once its result is relayed and every check passes, unless the guidance says otherwise.
+- MUST NOT release anything of an owner that became independent without asking.
 - MUST relay the result, where there is one, in the conversation before the removal, not after it.
 - MUST keep everything when a check fails or is incomplete, tell the user what is at stake, and ask what to do with it. Run the checks again once the user has moved or removed what they found.
 - MUST confirm, for a launch that produced no owner, that none exists, and then apply the other checks.

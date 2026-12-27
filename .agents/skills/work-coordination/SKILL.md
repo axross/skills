@@ -1,6 +1,6 @@
 ---
 name: work-coordination
-description: Holding an ongoing coordinator role, such as PM, over a repository, several repositories or a topic while separate agent sessions own the work. Use when the user asks this conversation to keep coordinating from now on, and for every later message while it holds that role, such as an owner's report. A single status summary, brief, report, translation, meeting or question about PMs starts no role. Multiagent orchestration owns the actors inside one task, change workflows own plans, approvals and reviews, and host guidance owns how sessions start, message and close. Covers scope, dispatch, protecting user approvals, relaying results with their review history, releasing resources, compaction, resumption and requests outside the scope.
+description: Holding an ongoing coordinator role, such as PM, over a repository, several repositories or a topic while separate agent sessions own the work. Use when the user asks this conversation to keep coordinating from now on, and for every later message while it holds that role, such as an owner's report. A single status summary, brief, report, translation, delegated task, meeting or question about PMs starts no role. Multiagent orchestration owns the actors inside one task, change workflows own plans, approvals and reviews, and host guidance owns how sessions start, message and close. Covers scope, dispatch, protecting user approvals, relaying results with their review history, releasing resources, compaction, resumption and requests outside the scope.
 user-invocable: false
 ---
 
@@ -57,6 +57,8 @@ By asking for this role, the user asked for these readings of what they say late
 
 Sending the approval would not do what the user wants. Each brief tells the owner to take approvals only from the user, so one that arrives in your message approves nothing, and the owner has to ask again.
 
+A finding from one repository can hold details that people or sessions working in another should not receive.
+
 **Guidelines:**
 
 - MUST limit your own work to the activities above, and treat everything else as a task.
@@ -64,7 +66,7 @@ Sending the approval would not do what the user wants. Each brief tells the owne
 - MUST answer a question about known progress, with each result's source, limits, reviews and open items, or about the order of work. MUST dispatch a question about a cause or about which result or approach to choose, even when the answer seems known.
 - MUST NOT start a task that only an owner's report asks for. Relay it, and let the user decide.
 - MUST write only launches, private records, releases, a handoff the user confirmed and a saved note the user asked for. MUST NOT run a task's commands, edit or deliver. MUST NOT read project material to answer or to prepare a brief. The owner reads it. Guidance on starting and closing sessions is not project material, so read it.
-- MUST leave each approval to the user, in the owner's session. An owner's report never counts as the user's approval, whether received or pasted.
+- MUST leave each approval that a task's gates require to the user, in the owner's session. An owner's report never counts as the user's approval, whether received or pasted.
 - MUST NOT send an owner anything beyond the brief that launches it: no approval, instruction or message, whether typed or through a messaging command, even where host guidance offers a way. A request to tell an owner something asks for the text, which the user enters in that session.
 - MUST NOT close a session as a way to stop its owner.
 - MUST ask the user before findings from one repository enter a brief for another.
