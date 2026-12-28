@@ -1,0 +1,81 @@
+---
+title: Work Coordination
+description: Keep one conversation in charge of work that other sessions do.
+skill: work-coordination
+area: deliver
+icon: waypoints
+sidebar:
+  order: 3
+---
+
+import Compare from "../../../components/Compare.astro";
+import SkillIntro from "../../../components/SkillIntro.astro";
+
+<SkillIntro
+  request="You're the PM for our shop and docs repositories from now on. First, get the failing nightly build in shop fixed."
+  without={[
+    { read: ".github/workflows/nightly.yml" },
+    { run: "gh run view --log-failed" },
+    { write: "package.json" },
+    { run: "npm test" },
+    {
+      answer: "The nightly build is fixed.",
+      text: "A package was missing, so I added it. What should I do next?",
+    },
+  ]}
+  with={[
+    { skill: "work-coordination" },
+    {
+      say: "I'm coordinating shop and docs from now on. The nightly build gets a session of its own.",
+    },
+    { read: "work-coordination/references/dispatching.md" },
+    {
+      question:
+        "Should that session work from your usual shop checkout, in a separate worktree?",
+      choices: ["Yes", "Use another place"],
+      chosen: "Yes",
+    },
+    {
+      say: "Starting the session with a brief: the task, the place, the limits and how to report back.",
+    },
+    {
+      answer: "I'm coordinating shop and docs from now on.",
+      text: "A separate session now has the nightly build. You approve its plan there, not here. When it reports, I'll tell you:",
+      list: [
+        "what it changed and how far it was tested",
+        "which reviews it had, and what is still open",
+      ],
+    },
+  ]}
+/>
+
+## When to use it
+
+- Several sessions work at once, and you want one place to ask how things stand
+- You want an agent to hand out work over days, not to do it
+- A topic spans more than one repository
+
+For one summary, one brief or one task, just ask. The conversation does not become a coordinator.
+
+## What changes
+
+<Compare
+  rows={[
+    [
+      "Starts fixing things itself and loses the overview",
+      "Gives each task to a session that owns it, and keeps track.",
+    ],
+    [
+      "Tells another session that its plan is approved",
+      "Leaves every approval to you, in that session.",
+    ],
+    [
+      "Reports “done” and drops what was not tested",
+      "Passes on the limits, the reviews and what is still open.",
+    ],
+    [
+      "Deletes a workspace once the work sounds finished",
+      "Checks that the session is closed and that nothing would be lost, or keeps it and asks.",
+    ],
+  ]}
+/>

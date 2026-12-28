@@ -252,6 +252,14 @@ it contains. Explain gaps, risks and reasons for stopping. Support
 disagreement with evidence. `technical-writing` owns document craft and
 maintenance.
 
+`work-coordination` owns an ongoing role over work that separate sessions own:
+its scope, dispatch, tracking, relay and release. `multiagent-orchestration`
+owns the actors that contribute to one task and return to its driver, and the
+full contents of a brief. `work-coordination` keeps the parts of a brief that
+its role depends on, so that it works alone. Neither one approves a plan or
+judges readiness, which `goal-driven-development` and the project own. How a
+host starts, names, messages and closes sessions stays in host guidance.
+
 ## Rebuild records
 
 This section applies only to work on the
