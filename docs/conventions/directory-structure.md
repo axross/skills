@@ -20,6 +20,7 @@ and workflow helpers live outside both tiers.
 ├── .agents/skills/<name>/       # generated copy
 ├── .claude/skills/<name>        # symlink into .agents/skills/<name>/
 ├── .claude/agents/              # Claude Code agent definitions
+├── .codex/agents/               # Codex agent definitions
 ├── site/                        # the website, a separate project
 ├── docs/                        # conventions and procedures
 └── .github/workflows/           # repository workflows
@@ -94,11 +95,19 @@ checking whether a target is reachable. Cite vendor documentation for
 supported options so an option list in a script does not become a separate
 source to maintain.
 
-## `.claude/agents/` Is the Only Home for an Agent Definition
+<a id="claudeagents-is-the-only-home-for-an-agent-definition"></a>
 
-Claude Code roles live in `.claude/agents/implementer.md`,
-`.claude/agents/reviewer.md`, and `.claude/agents/investigator.md`.
-They stay in the repository. The skill installer handles the skills only,
-so these role definitions have no installed copy or skill lockfile entry.
-[#218](https://github.com/axross/skills/issues/218) tracks the corresponding
-Codex work.
+## Project agent definitions
+
+The checkout holds separate definitions for each host. The skill installer
+handles only skills. It leaves the roles in place and omits them from
+`skills-lock.json`.
+
+| Role         | Claude Code                                                              | Codex                                                                      |
+| ------------ | ------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Investigator | [`.claude/agents/investigator.md`](../../.claude/agents/investigator.md) | [`.codex/agents/investigator.toml`](../../.codex/agents/investigator.toml) |
+| Implementer  | [`.claude/agents/implementer.md`](../../.claude/agents/implementer.md)   | [`.codex/agents/implementer.toml`](../../.codex/agents/implementer.toml)   |
+| Reviewer     | [`.claude/agents/reviewer.md`](../../.claude/agents/reviewer.md)         | [`.codex/agents/reviewer.toml`](../../.codex/agents/reviewer.toml)         |
+
+[Configured actors](../operations/development-workflow.md#configured-actors)
+explains when each role qualifies and which permissions the parent controls.

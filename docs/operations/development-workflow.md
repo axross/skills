@@ -749,6 +749,35 @@ driver and every other actor too.
 
 ### Configured Actors
 
+The driver checks each [project role](../conventions/directory-structure.md#project-agent-definitions)
+against the current session's capabilities and permissions. If delegation is
+unavailable or disallowed, the driver can make permitted direct reads and
+implement under the [delegation rules](#delegation).
+
+Missing independent plan review blocks approval. If no eligible pre-push
+reviewer is available, only a [separately authorized draft with the gap disclosed](#when-no-reviewer-qualifies)
+can proceed.
+
+#### Codex
+
+Codex discovers project roles in `.codex/agents/`. All three declare
+`gpt-6.2-sol` with `high` effort for the investigator and implementer
+and `xhigh` for the reviewer. Only runtime evidence can verify what ran.
+
+The investigator answers a bounded question. The reviewer returns private
+plan or pre-push findings to the driver. Both request `sandbox_mode = "read-only"`
+and forbid writes, delegation and publication. The implementer's delivery
+ends at a local commit. Post-push review uses the
+[host's designated route](#select-the-post-push-review-route).
+
+[Codex subagents](https://developers.openai.com/codex/subagents/) inherit the
+parent's sandbox and approval settings. A parent can grant write access even
+when the role declares read-only access. The investigator and reviewer must
+honor their instructions even when tools allow writes. A read-only parent
+can prevent the implementer from editing files or committing.
+
+#### Claude Code
+
 The Claude Code definitions are under `.claude/agents/`:
 
 - `implementer.md` supplies the implementer. Its local results return to the
