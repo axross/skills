@@ -765,9 +765,11 @@ Codex discovers project roles in `.codex/agents/`. All three declare
 and `xhigh` for the reviewer. Only runtime evidence can verify what ran.
 
 The investigator answers a bounded question. The reviewer returns private
-plan or pre-push findings to the driver. Both request `sandbox_mode = "read-only"`
-and forbid writes, delegation and publication. The implementer's delivery
-ends at a local commit. Post-push review uses the
+plan or pre-push findings to the driver. Both request `sandbox_mode = "read-only"`.
+Their instructions forbid file writes and delegation. Both roles return their
+findings privately and must never publish them.
+
+The implementer's delivery ends at a local commit. Post-push review uses the
 [host's designated route](#select-the-post-push-review-route).
 
 [Codex subagents](https://developers.openai.com/codex/subagents/) inherit the
