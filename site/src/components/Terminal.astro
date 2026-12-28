@@ -1055,7 +1055,7 @@ const call = (step: ToolStep) => {
       }
 
       /* on a phone, the shorter conversation gets its own height while shown. */
-      @media (width < 43.75rem) {
+      @media (width <= 43.75rem) {
         .windows:has(input[value="without"]:checked) [data-side="with"] {
           display: none;
         }
