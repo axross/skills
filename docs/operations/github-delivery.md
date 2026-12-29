@@ -79,7 +79,7 @@ these fields, and include conditional evidence only when relevant:
 | Execution        | Assignment scope and revision, execution mode/status, attempt count, self-review status and permitted evidence locator, latest result locator                                                               |
 | Actual material  | Commit/revision, uncommitted files or retrievable diff, evidence locators                                                                                                                                   |
 | Verification     | Commands and outcomes, skipped checks and residual risk, CI/check locators                                                                                                                                  |
-| Review           | Round, route, trigger/run/result identities and permitted durable findings                                                                                                                                  |
+| Review           | Round, route, applicable trigger/run/result identities and permitted durable findings                                                                                                                       |
 | Waiting          | Waiting state, unresolved question or authorization, next action                                                                                                                                            |
 | Recovery         | Partial effects and object IDs, unknown effects, remaining processes and retrievable materials, and durable created resources by checkable identity (never an absolute path) with their series dependencies |
 
@@ -102,13 +102,15 @@ operation requires authorization only for the difference. Do not add an
 exact-head field: evidence of the reviewed snapshot and of material currency
 stays separate from the authorization scope.
 
-For a post-push review request, the record MUST name:
+For a direct review or trial, use [Direct review records](#direct-review-records)
+for the assignment and publication scope. For a hosted post-push review
+request, the record MUST name:
 
 - the exact trigger
 - the direct publication effects on the PR
 - its limit
 
-The standing grant covers requests only within the first
+The standing grant covers hosted requests only within the first
 [four rounds](./development-workflow.md#post-push-round-cap). Record any
 extension with its separate authorization for usage and publication.
 
@@ -143,10 +145,13 @@ The `Review` entry records only safe correlation metadata:
 
 - the round, with the consumed and authorized round counts
 - the route
-- the trigger comment ID and actor
+- the trigger comment ID and actor for hosted reviews
 - the workflow run ID and attempt, where applicable
 - the reviewed snapshot and a sanitized result locator
 - the closure status and the last observed stage
+
+For direct reviews and trials, use [Direct review records](#direct-review-records)
+to correlate the assignment with the submitted review.
 
 Put the pending question or the decision locator under `Waiting` or `Recovery`,
 and partial or unknown effects under `Recovery`. No entry carries:

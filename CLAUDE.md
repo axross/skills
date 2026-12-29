@@ -130,13 +130,11 @@ end of each review child’s round. On this host:
 ## Direct PR review preparation
 
 [AGENTS.md](./AGENTS.md#direct-pr-review-preparation) keeps the proposed route
-inactive. A private plan or pre-push assignment permits no post. A trial
-requires fresh maintainer permission for the repository, PR, head and round
-even on a delivery PR. The standing grant and existing fallback mechanics
-cannot authorize a trial.
+inactive. For an authorized trial or a future adopted round, check
+[driver eligibility](./docs/operations/code-review.md#dispatch-a-direct-review)
+and [trial permission](./docs/operations/github-delivery.md#direct-review-records)
+before spawning the reviewer. Apply Claude Code's subagent conditions.
 
-For a trial or an adopted direct round, only the designated session implementing
-the change or opening the PR can dispatch its own host's fresh reviewer.
 Follow [Code Review](./docs/operations/code-review.md#prepare-direct-pr-review)
 for reference parity, qualification, dispatch and rollout. Use
 [Claude Code Execution](./docs/operations/claude-code-execution.md#isolate-a-direct-review)

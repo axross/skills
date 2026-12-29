@@ -101,8 +101,11 @@ With both installed, each checkpoint works as follows:
   holds the gate, the last-round exception and the draft exception.
 - **Post-push review.** [Post-push review](./development-workflow.md#post-push-review)
   and [Review completion evidence](./development-workflow.md#review-completion-evidence)
-  hold the gate and the proof that the reviewer posted its own result. When the
-  route creates a child, `multiagent-orchestration` governs the brief, the tool
+  hold the gate and the proof that the reviewer posted its own result.
+  For direct reviews and trials, use
+  [Direct review completion and recovery](./development-workflow.md#direct-review-completion-and-recovery)
+  for positive coverage evidence and the four-round stop. When the route
+  creates a child, `multiagent-orchestration` governs the brief, the tool
   restrictions and the cleanup.
 - **Recovery and reporting.** `goal-driven-development` recovers the pending
   checkpoint, revision, grants, consumed rounds and effects, an uncertain write
@@ -115,10 +118,10 @@ With both installed, each checkpoint works as follows:
   That skill also reports how certain the model and effort of each delegated role
   are.
 
-At a review limit without convergence, a human decides.
-[Decision at a limit](./development-workflow.md#decision-at-a-limit) says who and
-what the choices are. Deferring publication leaves eligible local work in scope,
-private review included.
+At a review limit without convergence,
+[Decision at a limit](./development-workflow.md#decision-at-a-limit) identifies
+the stop condition and any choices for the human. Deferring publication leaves
+eligible local work in scope, private review included.
 
 The [project entry](../../AGENTS.md) owns this repository's standing request to
 delegate, the GitHub delivery grant and the review route for each host.

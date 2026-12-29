@@ -113,6 +113,7 @@ Read each section before the step it covers:
 | Finish the initial implementation, before the first push           | [Pre-push review](#pre-push-review)                                                                 |
 | Write an issue or pull request record                              | [GitHub Delivery](./github-delivery.md)                                                             |
 | Request, verify or answer post-push review                         | [Post-push review](#post-push-review) and [Review completion evidence](#review-completion-evidence) |
+| Request, verify or recover a direct round or trial                 | [Direct review completion and recovery](#direct-review-completion-and-recovery)                     |
 | Wait for a check, a review or a delegated result                   | [Waiting](#waiting)                                                                                 |
 | Bring in a moved base branch                                       | [Keep the Topic Branch Mergeable](#keep-the-topic-branch-mergeable)                                 |
 | Mark the pull request Ready                                        | [Ready gate](#ready-gate)                                                                           |
@@ -481,17 +482,24 @@ works. A satisfied review never satisfies another review's gate.
 
 Post-push review starts with **four** rounds. A pending check alone does not
 call for another round. The standing grant covers requests only within these
-four. A longer review also needs the authorization that
+four. A longer hosted review also needs the authorization that
 [Operation-grant records](./github-delivery.md#operation-grant-records)
-describes.
+describes. For direct reviews and trials, use the
+[hard stop](#count-requests-before-dispatch).
 
 ### Decision at a limit
 
-At a limit without convergence, stop reviewing and ask the human.
+At a limit without convergence, stop reviewing.
 `goal-driven-development` ("What can advance at a review limit?") says what to
 present.
 
-**Guidelines:**
+For direct reviews and trials, report the blocker and stop at the
+[four-round limit](#count-requests-before-dispatch). Do not offer an extension.
+Risk acceptance cannot supply a missing review, required coverage or authority
+to continue.
+
+For plan, pre-push and hosted post-push reviews, ask the human under these
+guidelines.
 
 - MUST offer the human **up to two** more rounds at a time, or acceptance of the
   listed risks for one named step. MUST ask again at the new limit.
@@ -590,7 +598,12 @@ unavailable route leaves the gate unmet.
 
 ## Review completion evidence
 
-A posted result completes post-push review. None of these does:
+For a direct review or trial, use
+[Direct review completion and recovery](#direct-review-completion-and-recovery)
+for positive coverage evidence and recovery. Both routes use the
+[gap classification](#classify-coverage-gaps) below.
+
+Post-push review requires a posted result. None of these completes it:
 
 - a service's "Completed" label
 - a reaction
@@ -606,16 +619,20 @@ A posted result completes post-push review. None of these does:
   - the acceptance criteria in the pull request
 - MUST require the post to meet the arrangement that
   [REVIEW.md](../../REVIEW.md) adopts for the route.
-- MUST accept the items that a completed review does not mention as satisfied
-  for this gate. MUST NOT request a round only to get a statement on each check.
-  This rule accepts the risk of an omission the reviewer did not report. It does
-  not prove that a check ran.
+- For hosted reviews only, MUST accept items a completed review does not
+  mention as satisfied for this gate. MUST NOT request a round only to get
+  a statement on each check. This rule accepts the risk of an omission the
+  reviewer did not report. It does not prove that a check ran.
 - MUST keep the gate unresolved in any of these cases:
   - no identifiable post exists
   - the post says that required material or scope was not checked
   - a known requirement of the adopted arrangement is unmet
 
-Classify each item that the reviewer reports as not checked:
+### Classify coverage gaps
+
+Classify each item that the reviewer reports as not checked on either route.
+For direct reviews and trials, apply the
+[direct recovery steps](#resolve-gaps-before-another-round) before any repeat.
 
 - **Outside the required scope.** Examples are a result that only running code, a
   device or a measurement could settle, and material that the policy and the
@@ -624,8 +641,9 @@ Classify each item that the reviewer reports as not checked:
 - **Required, and the route could reach it or whether it could is unknown.**
   MUST request review once more for that item, within the round cap and the
   grant. If the same item is reported again, stop and report a blocker. MUST NOT
-  spend the other rounds on it or change the route. Naming the missed files in a
-  trigger comment does not assign them to a reviewer with a fixed prompt.
+  spend the other rounds on it or change the route. For hosted reviews, naming
+  the missed files in a trigger comment does not assign them to a reviewer
+  with a fixed prompt.
 - **Required, and no reviewer on the route can read it.** MUST hold the gate,
   unless a route exclusion covers it.
 
@@ -688,9 +706,8 @@ trigger. Preserve valid results and apply the existing
 
 ### Resolve gaps before another round
 
-Classify and record every gap under
-[review completion evidence](#review-completion-evidence). Apply its
-default-branch exclusion test and preserve the reason and locator.
+Use the [shared gap classification](#classify-coverage-gaps) and record each
+gap. Apply its default-branch exclusion test and preserve the reason and locator.
 
 - Keep checks outside review scope under their own gates.
 - For reachable or uncertain required coverage, repair access or the assignment.
@@ -711,7 +728,7 @@ A change is ready only when all of these hold:
 - All required checks are green.
 - Post-push review has converged. A valid, completed review exists, and every
   finding is fixed or dismissed by an authorized human. Later fixes have a fresh
-  review or the human's explicit acceptance at the limit.
+  review or, for hosted reviews, the human's explicit acceptance at the limit.
 - No gap in pre-push review is open. Only the maintainer may decide otherwise,
   as [When no reviewer qualifies](#when-no-reviewer-qualifies) says.
 - The implemented plan revision is still approved, and no approved criterion is
