@@ -15,7 +15,7 @@ const [areas, articles] = await Promise.all([
 // Starlight can serve the English page at a missing Japanese address.
 const ids = new Set(articles.map(({ id }) => id));
 for (const { id } of articles) {
-  const other = id.startsWith("ja/") ? id.slice(3) : `ja/${id}`;
+  const other = id.startsWith("ja/") ? id.replace(/^ja\//, "") : `ja/${id}`;
   if (!ids.has(other)) throw new Error(`Missing article: ${other}`);
 }
 const localArticles = articles
@@ -99,9 +99,15 @@ const localArticles = articles
     overflow-wrap: anywhere;
     text-decoration: none;
   }
-  a:is(:hover, :focus-visible) {
+  a:focus-visible {
     background: var(--hv);
     color: var(--ink);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      background: var(--hv);
+      color: var(--ink);
+    }
   }
   a[aria-current="page"] {
     background: color-mix(in srgb, var(--ac) 9%, transparent);

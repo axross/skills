@@ -171,11 +171,23 @@ starlight-toc a {
   line-height: 1.5;
   text-decoration: none;
 }
-starlight-toc a:is(:hover, :focus-visible) {
+starlight-toc a:focus-visible {
   color: var(--ink);
+}
+/* Override Starlight's hover color on touch screens. */
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--sl-color-text-accent);
 }
 .sl-markdown-content a:focus-visible:not(:where(.not-content *)) {
   color: var(--sl-color-white);
+}
+@media (hover: hover) and (pointer: fine) {
+  starlight-toc a:hover {
+    color: var(--ink);
+  }
+  .sl-markdown-content a:hover:not(:where(.not-content *)) {
+    color: var(--sl-color-white);
+  }
 }
 starlight-toc a[aria-current="true"] {
   border-color: var(--ac);

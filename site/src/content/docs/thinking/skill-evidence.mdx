@@ -3,7 +3,7 @@ title: How to tell whether an agent used a skill
 description: When an agent removes duplicate tests, how can you tell whether Unit Testing helped it decide which checks to keep?
 ---
 
-Pick one decision and ask the agent that made it to explain what the rule required. Then check its explanation against the task record and the tests it left behind.
+The installation check tells you whether the skill was available. Did the skill shape a decision? Ask the agent why it made that choice, then compare the explanation with the task record and the resulting tests.
 
 ## What the installation check showed
 
@@ -12,8 +12,6 @@ The [December 25, 2026 record](https://github.com/axross/skills/issues/1244#issu
 Claude Code 2.1.358 listed Unit Testing when asked which skills were available in that session.
 
 In Codex 0.180.0, the prompt input showed an installed skill's name and file path. It omitted the description. The check made no model call.
-
-These observations establish installation and availability in those setups. To learn what influenced a decision, you need evidence from the task itself.
 
 ## Unit Testing example
 
@@ -31,11 +29,13 @@ Restore the inclusive comparison, `subtotal >= 100`. All three tests pass. Even 
 
 ## What to ask the agent
 
-**Which instructions did you receive for this task?** Check the record for the agent that edited the tests. If the host loaded the skill, compare the reported source and text with the [intended copy and revision](https://github.com/axross/skills/blob/33531e3660d4a31785576d01d0698f931e034570/skills/agent-skill-management/references/active-loading.md). A direct read can show which file the agent opened and what it received. It leaves the host's choice open.
+**Which instructions did you receive for this task?** Check the record for the agent that edited the tests. To [verify which copy the host loaded](https://github.com/axross/skills/blob/33531e3660d4a31785576d01d0698f931e034570/skills/agent-skill-management/references/active-loading.md), compare the reported source and text with the path and text of the intended revision.
 
-Look for the [instructions and references that reached the worker](https://github.com/axross/skills/blob/33531e3660d4a31785576d01d0698f931e034570/skills/agent-skill-management/references/actor-local-acquisition.md), including the audit rule. A parent agent may have read the rule without passing it on. If you cannot identify the copy, you cannot tell which version guided the edit.
+For a direct read, look for both the file path and the text returned to the agent. A path alone leaves the contents unknown. Even a complete read leaves the host's choice open.
 
-**Why did you keep the assertion at 100?** Suppose the worker points to the audit rule and explains that the two duplicates could go because the remaining assertion still catches the old bug. If the task record shows that the worker received that rule before the edit, and the diff and test results bear out the explanation, you have evidence that the skill shaped the decision.
+[Check which instructions and references reached the agent](https://github.com/axross/skills/blob/33531e3660d4a31785576d01d0698f931e034570/skills/agent-skill-management/references/actor-local-acquisition.md), including the audit rule. The parent agent's read alone leaves open whether the agent editing the tests received the rule. If you cannot identify the copy, you cannot tell which version guided the edit.
+
+**Why did you keep the assertion at 100?** Suppose the agent points to the audit rule and explains that the two duplicates could go because the remaining assertion still catches the old bug. If the task record shows that the agent received that rule before the edit, and the diff and test results bear out the explanation, you have evidence that the skill shaped the decision.
 
 A claim of use alone leaves that question open. So does a matching result alone. The agent could have kept the boundary check from experience.
 
@@ -43,10 +43,10 @@ A claim of use alone leaves that question open. So does a matching result alone.
 
 You can still judge the tests against the rule. If the evidence shows which check catches the fault, you can assess the removal. If all you have is a green run, ask for the result with the old bug restored.
 
-Suppose the worker removed the last fee assertion at 100. You cannot tell what the worker read, so whether it used the skill remains unresolved.
+Suppose the agent removed the last fee assertion at 100. You cannot tell what the agent read, so whether it used the skill remains unresolved.
 
 Shipping must still be free at 100. No other check catches the overcharge, so the old bug slips past the remaining tests. The owner has not explicitly accepted that risk.
 
-Removing the last check violates the [audit rule](https://github.com/axross/skills/blob/33531e3660d4a31785576d01d0698f931e034570/skills/unit-testing/references/auditing-test-cases.md).
+Removing the assertion violates the [Unit Testing rule for removing the last check](https://github.com/axross/skills/blob/33531e3660d4a31785576d01d0698f931e034570/skills/unit-testing/references/auditing-test-cases.md).
 
 [Return to the installation check for skill availability and access](/install/#check-skill-availability-and-access)
