@@ -10,7 +10,7 @@ const lang = toLang(Astro.locals.starlightRoute.locale);
 const install = installPath(lang);
 const [areas, articles] = await Promise.all([
   getSkillsByArea(lang),
-  getCollection("docs", ({ id }) => /^(ja\/)?thinking\//.test(id)),
+  getCollection("docs", ({ id, data }) => !data.draft && /^(ja\/)?thinking\//.test(id)),
 ]);
 // Starlight can serve the English page at a missing Japanese address.
 const ids = new Set(articles.map(({ id }) => id));
@@ -31,11 +31,11 @@ const localArticles = articles
     <Download aria-hidden="true" />
     <span>{ui[lang].install}</span>
   </a>
-  <div>
-    <p id="side-thinking">{ui[lang].thinking}</p>
-    <ul aria-labelledby="side-thinking">
-      {
-        localArticles.map(({ id, data }) => (
+  {localArticles.length > 0 && (
+    <div>
+      <p id="side-thinking">{ui[lang].thinking}</p>
+      <ul aria-labelledby="side-thinking">
+        {localArticles.map(({ id, data }) => (
           <li>
             <a
               href={`/${id}/`}
@@ -45,10 +45,10 @@ const localArticles = articles
               <span>{data.title}</span>
             </a>
           </li>
-        ))
-      }
-    </ul>
-  </div>
+        ))}
+      </ul>
+    </div>
+  )}
   {
     areas.map((area) => (
       <div>

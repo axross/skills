@@ -74,10 +74,12 @@ use the skills too. See the
 2. Check that the agent sees the skill. In Claude Code, ask
    `What skills are available?` In Codex, run `/skills`, or type `$` and look
    for it.
-3. Ask the agent to add a test. Check whether it loads Unit Testing or reads its
-   `SKILL.md`. If you see neither, type `$unit-testing` in Codex or ask Claude
-   to use the <span class="keep-name">unit-testing</span> skill. Check which
-   copy the agent opened.
+3. Give the agent a task suited to the skill. For Unit Testing, ask it to add
+   a test. Check whether the agent loads the skill or reads its `SKILL.md`
+   directly. If you see neither, name the skill explicitly. For Unit Testing,
+   type `$unit-testing` in Codex or ask Claude to use the
+   <span class="keep-name">unit-testing</span> skill. Check which copy the
+   agent opened.
 
 To find out how the instructions shaped a decision, see
 [How to tell whether an agent used a skill](/thinking/skill-evidence/).

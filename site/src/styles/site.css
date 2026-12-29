@@ -174,7 +174,7 @@ starlight-toc a {
 starlight-toc a:is(:hover, :focus-visible) {
   color: var(--ink);
 }
-.sl-markdown-content a:focus-visible {
+.sl-markdown-content a:focus-visible:not(:where(.not-content *)) {
   color: var(--sl-color-white);
 }
 starlight-toc a[aria-current="true"] {
