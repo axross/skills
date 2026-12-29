@@ -181,8 +181,7 @@ Check the actual restrictions and remaining write paths because a role's tool
 list alone cannot establish enforcement.
 
 After every attempt, including failure, use `multiagent-orchestration`
-("Review Session and Thread Cleanup"). Inspect the PR and private return
-before retry or cleanup. Verify instance identity and observed end state.
+("Review Session and Thread Cleanup") for reconciliation, identity and closure.
 Leave ambiguous instances untouched. Never resume or reuse a reviewer.
 For Claude Code follow [Reviewer Instances](../../CLAUDE.md#reviewer-instances)
 and the [worktree release rules](#choose-the-working-location-before-touching-files).

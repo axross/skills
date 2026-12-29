@@ -222,9 +222,9 @@ for the other terms. A trial needs fresh maintainer permission for that target
 and round. A general delivery grant cannot supply it.
 
 In `Review`, record the request before dispatch, including its route, round
-token and the consumed and authorized counts. Preserve earlier counts and
-pending results across route changes. Trial permission alone gives no delivery
-credit or extra rounds. Record the reviewed snapshot separately from the grant.
+token and the consumed and authorized counts. Apply the
+[counting rules](./development-workflow.md#count-requests-before-dispatch)
+across route changes. Record the reviewed snapshot separately from the grant.
 Use the review locator for correlation. A direct round has no trigger comment
 or CI run to cite. Track partial or uncertain effects in `Recovery` under
 [direct review completion and recovery](./development-workflow.md#direct-review-completion-and-recovery).

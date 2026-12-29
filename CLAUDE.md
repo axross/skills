@@ -127,6 +127,11 @@ end of each review child’s round. On this host:
   instance unclosed with its agent id, and a failed close does not invalidate
   the verified review.
 
+For direct reviews and trials, keep instance IDs only in the restricted
+private record. Use a permitted private channel for any cleanup handoff
+that needs an ID. Report only status and other authorized metadata publicly
+under [Direct review records](./docs/operations/github-delivery.md#direct-review-records).
+
 ## Direct PR review preparation
 
 The proposed route stays inactive. Follow all five guides linked from

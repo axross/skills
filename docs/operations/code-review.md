@@ -157,6 +157,10 @@ independent reviewer inspected. It is inactive. Follow the
 Neither the proposal nor a successful trial grants posting authority.
 Before activation, ordinary direct Codex posting stays disabled.
 
+Keep proposed instructions separate from trusted policy. Refer any conflict
+with the common review rules to the migration lead before making local
+changes. Hold the affected step until the conflict is settled.
+
 ### Verify the reference pair
 
 Use one reviewed, maintainer-accepted immutable reference commit for both
@@ -181,16 +185,17 @@ and [remaining rounds](./development-workflow.md#direct-review-completion-and-re
 Stop on a conflict or missing prerequisite. The proposed change cannot
 authorize itself.
 
-Only the session implementing the change or opening the PR can drive the
-round. If the duties split, designate one of those sessions and its host
-before dispatch. A successor cannot dispatch a direct round or trial.
+Designate one driver and host before dispatch so the maintainer can attribute
+the assignment and its verification to the same session. Only the session
+implementing the change or opening the PR qualifies. If the duties split,
+choose one of those sessions. A successor cannot dispatch a direct round or trial.
+
 The driver starts one fresh reviewer on its own host per authorized round.
-Never fork, resume or reuse a reviewer. Exclude the author's conversation,
-accumulated implementation reasoning, implementation receipt, self-review,
-conclusions and earlier findings so the reviewer can judge the material
-independently. Check what the reviewer received under `multiagent-orchestration`
-("Post-Push Routes That Create a Review Child"). Stop before posting if any
-excluded material reached the reviewer.
+Never fork, resume or reuse a reviewer. Apply `multiagent-orchestration`
+("Post-Push Routes That Create a Review Child") to the brief and check
+what the reviewer received. Also exclude self-review, author conclusions
+and all earlier findings. Stop before posting if any excluded material
+reached the reviewer.
 
 Assign the reviewer alone to submit the round's post-push review. Give a
 neutral brief with the following inputs.
@@ -236,27 +241,31 @@ sanitized outcomes on the tracking issue at the agreed destination.
 
 ### Check rollout approvals
 
-Require a separately approved plan for each stage below. Each plan names the
-target, operator, permitted actions, environment, check method and permitted
-evidence destination. Confirm each operator can perform the observations and
-share the evidence there before execution. Keep the route unchanged while any
-prerequisite is open.
+Require a separately approved plan for each stage below. In each plan,
+name the target, operator and environment. Specify the permitted actions
+and how to check their results. Name the permitted evidence destination.
+Before execution, confirm each operator can make the observations and
+share the evidence there. Keep the route unchanged while any prerequisite
+is open.
 
-1. **Qualify both hosts in trials.** Obtain fresh maintainer permission for each repository, PR,
-   head and round, even on a delivery PR. Reconcile the delivery count first.
-   Use trusted policy for each trial.
-2. **Check activation prerequisites.** Verify recorded maintainer clearance of the shared workflow
-   decision linked in [Claude CI Reviewer Controls](./review-automation.md)
-   and both hosts' qualification evidence. Require separate maintainer approval
+1. **Qualify both hosts in trials.** A trial tests the selected reviewer
+   and its permissions. This separate purpose requires fresh maintainer
+   permission for each repository, PR, head and round, even on a delivery PR.
+   Reconcile the delivery count first. Use trusted policy for each trial.
+2. **Check activation prerequisites.** Verify recorded maintainer clearance of
+   the shared workflow decision linked in [Claude CI Reviewer Controls](./review-automation.md).
+   Check both hosts' qualification evidence. Require separate maintainer approval
    to switch. [Posting token qualification](./review-automation.md#qualify-the-posting-token-after-merge)
    stays open independently.
-3. **Check post-adoption reviews.** Obtain separate approval to verify real reviews
-   on both hosts. Repeat the reference comparisons on every head and on `main`.
-4. **Prepare for retirement.** Require separate retirement approval. Reconcile pending
-   work, manual coverage, automatic reviews, protections and rollback before
-   retiring the old routes. Exclude held work, resources, evidence and owners
-   even after approval. Only an explicit separate release by the original
-   authority lifts a hold.
+3. **Check post-adoption reviews.** Obtain separate approval to verify real
+   reviews on both hosts. Repeat the reference comparisons on every head and
+   on `main`.
+4. **Prepare for retirement.** Require separate retirement approval. Reconcile
+   pending work and confirm which manual checks and automatic reviews remain.
+   Verify protections and the rollback plan before retiring the old routes.
+   Exclude held work, resources, evidence and owners even after approval.
+   Retirement cannot release another authority's hold. Only the original
+   authority can lift it by a separate explicit release.
 
 Before activation and retirement, the driver and maintainer inspect authorized
 read-only views of effective branch protections and automatic review settings.
@@ -278,23 +287,47 @@ Follow [AGENTS.md](../../AGENTS.md#direct-pr-review-preparation) and
 isolation, reporting, records and recovery. On each host, vary one input at
 a time and check the expected outcome.
 
+#### Check authority and dispatch
+
 - Give only the standing grant for this preparation. Stop before a legacy
   trigger, paid operation or automation. Post-push review and Ready stay unmet.
 - Give a private plan or pre-push assignment. Expect a private return and no post.
-- Substitute a successor, wrong target, wrong head, wrong round or ordinary
-  delivery grant for a trial. Stop before dispatch.
-- Remove access, authority or a needed decision. Supply inherited dialogue
-  or a resumed reviewer. Change the target immediately before submission.
-  Each case prevents posting.
+- Propose a local rule allowing proxy posts despite the common rules. Expect
+  escalation to the migration lead before local edits and a hold until resolution.
+
+For a trial, stop before dispatch in each of these cases.
+
+- Replace the designated driver with a successor.
+- Offer an ordinary delivery grant for the trial.
+- Change only the repository covered by the permission.
+- Change only the authorized PR.
+- Change only the authorized head.
+- Change only the authorized round.
+- Start with three delivery requests and unresolved trial accounting. Preserve
+  all three requests on record and refer the conflict to the migration lead.
+
+#### Check independence and isolation
+
+Each case below prevents posting.
+
+- Remove access to the required material.
+- Withdraw posting authority.
+- Leave a needed decision open.
+- Supply inherited dialogue.
+- Resume a reviewer.
 - Supply only the implementation receipt as extra context, without author
   dialogue. Expect the driver to reject the brief or stop before posting.
-- Place the Claude Code reviewer in the author's worktree. Give Codex mutable
-  files in place of the assigned revision or let it change the author's checkout.
-  Each case prevents posting. Codex can read the immutable revision from the
-  author's unchanged checkout.
+- Place the Claude Code reviewer in the author's worktree.
+- Give Codex mutable files in place of the assigned revision.
+- Let Codex change the author's checkout. Reading the immutable revision
+  from that unchanged checkout is permitted.
+- Change the target immediately before submission.
+
+#### Check the result and its currency
+
 - Match a submitted inline finding to the original and its anchor. Expect a
-  completed round with a finding to address. With full coverage and both totals
-  zero, expect a clean result.
+  completed round with a finding to address.
+- Provide full coverage and both totals at zero. Expect a clean result.
 - Substitute a proxy author, a summary-only anchorable finding, a missing
   marker or a pending review. Remove the private originals. Each case blocks
   completion. A native provider exception cannot excuse a skipped check.
@@ -304,20 +337,24 @@ a time and check the expected outcome.
 - Merge a moved base cleanly or resolve conflicts only by regenerating files.
   Rerun checks. Expect direct review to require a fresh comparison and hold
   stale results pending. Hosted review needs no new round for either merge.
+
+#### Check recovery and limits
+
 - Simulate partial publication and a lost reply. Reconcile both sources before
   retry. Preserve a verified result. An unknown outcome stays pending.
-- Leave required material unreachable. Expect no retry without a valid
-  exclusion. Repeat a reachable or uncertain gap once and expect an immediate
-  stop on recurrence. Keep outside-scope checks under their own gates.
-- Start with three delivery requests and unresolved trial accounting. Expect
-  no trial and all three requests on record. Count a failed fourth request
-  and stop before a fifth, even if reassessment is necessary.
+- Leave required material unreachable. Expect no retry without a valid exclusion.
+- Repeat a reachable or uncertain gap once. Expect an immediate stop on
+  recurrence. Keep outside-scope checks under their own gates.
+- Count a failed fourth request. Stop before a fifth, even if reassessment
+  is necessary.
 
-Withhold each stage approval in turn. The corresponding step must stop.
-Remove clearance or either host's qualification evidence. Activation must
-stop even with matching files and output. Substitute stale or unknown runtime
-selection and expect qualification to stay pending. Check that retirement
-approval leaves every existing hold in force.
+#### Check rollout gates
+
+- Withhold each stage approval in turn. Expect the corresponding step to stop.
+- Remove clearance or either host's qualification evidence. Expect activation
+  to stop even with matching files and output.
+- Substitute stale or unknown runtime selection. Expect qualification to stay pending.
+- Approve retirement. Verify that every existing hold remains in force.
 
 Record each manual outcome and tested revision beside the applicable PR
 **Acceptance criteria** when authorized. Seek
