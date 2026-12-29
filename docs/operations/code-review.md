@@ -186,8 +186,11 @@ round. If the duties split, designate one of those sessions and its host
 before dispatch. A successor cannot dispatch a direct round or trial.
 The driver starts one fresh reviewer on its own host per authorized round.
 Never fork, resume or reuse a reviewer. Exclude the author's conversation,
+accumulated implementation reasoning, implementation receipt, self-review,
 conclusions and earlier findings so the reviewer can judge the material
-independently.
+independently. Check what the reviewer received under `multiagent-orchestration`
+("Post-Push Routes That Create a Review Child"). Stop before posting if any
+excluded material reached the reviewer.
 
 Assign the reviewer alone to submit the round's post-push review. Give a
 neutral brief with the following inputs.
@@ -239,17 +242,17 @@ evidence destination. Confirm each operator can perform the observations and
 share the evidence there before execution. Keep the route unchanged while any
 prerequisite is open.
 
-1. **Trials.** Obtain fresh maintainer permission for each repository, PR,
+1. **Qualify both hosts in trials.** Obtain fresh maintainer permission for each repository, PR,
    head and round, even on a delivery PR. Reconcile the delivery count first.
-   Qualify both hosts under trusted policy.
-2. **Activation.** Verify recorded maintainer clearance of the shared workflow
+   Use trusted policy for each trial.
+2. **Check activation prerequisites.** Verify recorded maintainer clearance of the shared workflow
    decision linked in [Claude CI Reviewer Controls](./review-automation.md)
    and both hosts' qualification evidence. Require separate maintainer approval
    to switch. [Posting token qualification](./review-automation.md#qualify-the-posting-token-after-merge)
    stays open independently.
-3. **Post-adoption checks.** Obtain separate approval to verify real reviews
+3. **Check post-adoption reviews.** Obtain separate approval to verify real reviews
    on both hosts. Repeat the reference comparisons on every head and on `main`.
-4. **Retirement.** Require separate retirement approval. Reconcile pending
+4. **Prepare for retirement.** Require separate retirement approval. Reconcile pending
    work, manual coverage, automatic reviews, protections and rollback before
    retiring the old routes. Exclude held work, resources, evidence and owners
    even after approval. Only an explicit separate release by the original
@@ -283,6 +286,8 @@ a time and check the expected outcome.
 - Remove access, authority or a needed decision. Supply inherited dialogue
   or a resumed reviewer. Change the target immediately before submission.
   Each case prevents posting.
+- Supply only the implementation receipt as extra context, without author
+  dialogue. Expect the driver to reject the brief or stop before posting.
 - Place the Claude Code reviewer in the author's worktree. Give Codex mutable
   files in place of the assigned revision or let it change the author's checkout.
   Each case prevents posting. Codex can read the immutable revision from the
@@ -296,6 +301,9 @@ a time and check the expected outcome.
 - Keep the head fixed after posting. Change only the base, only the diff,
   only the PR criteria or only the inline position in four separate cases.
   Each leaves completion pending without reposting.
+- Merge a moved base cleanly or resolve conflicts only by regenerating files.
+  Rerun checks. Expect direct review to require a fresh comparison and hold
+  stale results pending. Hosted review needs no new round for either merge.
 - Simulate partial publication and a lost reply. Reconcile both sources before
   retry. Preserve a verified result. An unknown outcome stays pending.
 - Leave required material unreachable. Expect no retry without a valid

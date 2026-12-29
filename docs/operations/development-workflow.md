@@ -678,7 +678,8 @@ or the next permitted round is unclear, stop before dispatch and refer the
 conflict to the migration lead. For example, after three delivery rounds,
 keep all three on record while the effect of a trial remains unsettled.
 
-Count each request once before dispatch, including failures. For direct review
+Count each request once before dispatch, including failures. This bounds
+attempts even when no result arrives or the route changes. For direct review
 and trials, stop at four. The [extension procedure](#decision-at-a-limit)
 cannot authorize a fifth request. Reconcile pending effects even at the cap.
 
@@ -793,9 +794,15 @@ when a new push or equivalent revision starts fresh checks.
 
 When the base branch moves and a topic branch conflicts, merge the current base
 into the topic branch and record any resolution in a new commit. Do not rebase,
-amend, reset away or force-push published history as conflict recovery. A clean
-base merge, or one whose conflicts are resolved only by regenerating files,
-needs the checks again but no post-push round.
+amend, reset away or force-push published history as conflict recovery. Rerun
+the checks after a clean base merge or one whose conflicts are resolved only
+by regenerating files. For hosted review, neither case requires another round.
+
+For direct reviews and trials, [match the submitted review](#match-the-submitted-review)
+against the current PR after any base change, including either merge above.
+Keep stale results pending and follow
+[direct recovery](#direct-review-completion-and-recovery) before requesting
+another round.
 
 `goal-driven-development` ("When the base moves") covers what a moved base calls
 for. [Code Review](./code-review.md) owns which snapshot the selected provider

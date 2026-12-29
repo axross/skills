@@ -129,21 +129,12 @@ end of each review child’s round. On this host:
 
 ## Direct PR review preparation
 
-[AGENTS.md](./AGENTS.md#direct-pr-review-preparation) keeps the proposed route
-inactive. For an authorized trial or a future adopted round, check
-[driver eligibility](./docs/operations/code-review.md#dispatch-a-direct-review)
-and [trial permission](./docs/operations/github-delivery.md#direct-review-records)
-before spawning the reviewer. Apply Claude Code's subagent conditions.
-
-Follow [Code Review](./docs/operations/code-review.md#prepare-direct-pr-review)
-for reference parity, qualification, dispatch and rollout. Use
-[Claude Code Execution](./docs/operations/claude-code-execution.md#isolate-a-direct-review)
-for separate worktree isolation and cleanup. Apply
-[REVIEW.md](./REVIEW.md#proposed-direct-review-report) for checks and reporting,
-[Development Workflow](./docs/operations/development-workflow.md#direct-review-completion-and-recovery)
-for completion and recovery within four rounds without extensions, and
-[GitHub Delivery](./docs/operations/github-delivery.md#direct-review-records)
-for authority, attribution and evidence.
+The proposed route stays inactive. Follow all five guides linked from
+[Direct PR review preparation](./AGENTS.md#direct-pr-review-preparation)
+in AGENTS.md for any authorized trial or future adopted round. Check driver
+eligibility and posting authority before spawning. Apply Claude Code's
+subagent conditions and use a [separate worktree](./docs/operations/claude-code-execution.md#isolate-a-direct-review).
+Follow [Reviewer Instances](#reviewer-instances) for cleanup.
 
 ## Waiting on a Pull Request
 
