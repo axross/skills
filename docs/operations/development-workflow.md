@@ -643,6 +643,67 @@ gate stays unmet.
 MUST record each such item's class with the review result, and the exclusion's
 default-branch locator if one applies.
 
+## Direct review completion and recovery
+
+This procedure applies only to authorized direct trials and direct rounds
+after adoption. The [existing host routes](../../AGENTS.md#code-review-rules)
+keep their own recovery rules. Direct review requires positive evidence of
+coverage because silence alone cannot identify what the reviewer inspected.
+
+### Count requests before dispatch
+
+The driver reconciles consumed rounds, pending results and remaining authority
+with the [direct review records](./github-delivery.md#direct-review-records).
+Carry counts across route changes. Trial permission alone gives no credit
+for the selected delivery review or extra rounds. If mixed use, counting
+or the next permitted round is unclear, stop before dispatch and refer the
+conflict to the migration lead. For example, after three delivery rounds,
+keep all three on record while the effect of a trial remains unsettled.
+
+Count each request once before dispatch, including failures. For direct review
+and trials, stop at four. The [extension procedure](#decision-at-a-limit)
+cannot authorize a fifth request. Reconcile pending effects even at the cap.
+
+### Match the submitted review
+
+The driver opens the actual PR review and compares it with the assignment and
+[private return](./github-delivery.md#direct-review-records). Only a submitted
+`COMMENTED` review can complete the round. Check each condition independently.
+
+- Match the author to the adopted operator and the review to the assigned
+  reviewer, request and round. A shared login alone cannot prove authorship.
+- Compare the markers and exact summary and inline texts with the originals.
+  Verify each inline position and its association with that review.
+- Compare the reviewed base, head, diff and PR acceptance criteria with the
+  assignment and current PR material. A stable head alone cannot establish
+  currency.
+- Check the actual scope and gaps against the required coverage and
+  [report contract](../../REVIEW.md#proposed-direct-review-report).
+
+Keep completion pending for any mismatch, missing evidence or partial post.
+Reconcile the PR and private return before considering another request. A
+lost response can hide success. Never repost, use a proxy or switch to a
+trigger. Preserve valid results and apply the existing
+[finding dispositions](./github-delivery.md#finding-dispositions).
+
+### Resolve gaps before another round
+
+Classify and record every gap under
+[review completion evidence](#review-completion-evidence). Apply its
+default-branch exclusion test and preserve the reason and locator.
+
+- Keep checks outside review scope under their own gates.
+- For reachable or uncertain required coverage, repair access or the assignment.
+  Once publication is reconciled, request one fresh authorized repeat within
+  the cap. Stop immediately if the same gap recurs, even after resuming.
+- For unreachable required material, stop without retry unless a verified
+  human adoption on the default branch excludes this route and scope with a
+  reason. No exclusion covers changed delivered material.
+
+After a confirmed failure requiring reassessment or a batch of fixes, use a
+fresh reviewer in the next authorized numbered round, subject to these gap
+rules and the cap. An uncertain outcome alone permits no retry.
+
 ## Ready gate
 
 A change is ready only when all of these hold:

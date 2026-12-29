@@ -201,6 +201,45 @@ line break or a colon. It also works in
 - MUST read the full stored body when the command returns nothing, or returns a truncated block. Some old, closed records put a comment or other text before the block, and the route can degrade. An empty result does not show that no run exists.
 - MUST read the whole stored body before writing it back, unless the run itself wrote all of the new body. A write replaces the whole body, and the extracted block cannot restore the rest. Follow `github-operation` ("Body Integrity") for every replacement.
 
+## Direct review records
+
+These records apply only to a separately authorized trial or an adopted direct
+round. The driver owns the round record. A shared login alone cannot tell a
+maintainer whether the reviewer or the driver posted.
+
+Before dispatch, verify explicit adoption of the shared operator and
+[agent marker](#use-the-repositorys-comment-marker). Confirm the actual
+operator and a grant for the reviewer to submit one advisory review on the
+named repository, PR, head and round. Record the adoption and grant evidence
+locators in `Authorization`. Include the exact head and round in the grant
+scope in prose. Use the [operation-grant records](#operation-grant-records)
+for the other terms. A trial needs fresh maintainer permission for that target
+and round. A general delivery grant cannot supply it.
+
+In `Review`, record the request before dispatch, including its route, round
+token and the consumed and authorized counts. Preserve earlier counts and
+pending results across route changes. Trial permission alone gives no delivery
+credit or extra rounds. Record the reviewed snapshot separately from the grant.
+Use the review locator for correlation. A direct round has no trigger comment
+or CI run to cite. Track partial or uncertain effects in `Recovery` under
+[direct review completion and recovery](./development-workflow.md#direct-review-completion-and-recovery).
+
+The reviewer returns the following to the driver privately for comparison
+with the actual PR.
+
+- The assignment and the repository, PR, base, head, diff and PR acceptance
+  criteria actually reviewed.
+- The original summary, inline texts and anchors retained before submission,
+  with the URL of the submitted review.
+- The scope checked and each gap, including reachability.
+- The posting identity, effective restrictions and remaining write paths.
+
+Keep private reviews, originals, raw handoffs, workspace details and runtime
+identifiers in the agreed restricted location. Publish only authorized,
+sanitized outcomes and safe correlation metadata at the agreed destination.
+Keep the submitted review on its PR. Do not copy private evidence into the
+delivery record.
+
 ## Publish deferred pre-push handoffs
 
 At the pre-push limit the human can decline to fix a finding. That decision

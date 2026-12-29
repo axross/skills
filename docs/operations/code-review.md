@@ -149,6 +149,168 @@ Static heading/link checks, including a missing-target case that must fail,
 establish only source routing. They MUST NOT be reported as provider traversal
 or live report-conformance checks.
 
+## Prepare direct PR review
+
+Direct review would let maintainers compare the posted review with what an
+independent reviewer inspected. It is inactive. Follow the
+[host routes](../../AGENTS.md#code-review-rules) for ordinary delivery.
+Neither the proposal nor a successful trial grants posting authority.
+Before activation, ordinary direct Codex posting stays disabled.
+
+### Verify the reference pair
+
+Use one reviewed, maintainer-accepted immutable reference commit for both
+[`.claude/agents/reviewer.md`](../../.claude/agents/reviewer.md) and
+[`.codex/agents/reviewer.toml`](../../.codex/agents/reviewer.toml). The
+definitions carry the model and tool restrictions. Copy both verbatim only
+after local approval so both hosts test the same rules.
+
+Before delivery, at each proposed PR head and on `main` after merge, compare
+each file's Git blob ID and checkout SHA-256 with the same reference commit.
+Both comparisons must match for both paths. Record the revision, paths,
+method and sanitized results in the PR **Acceptance criteria** when authorized.
+Stop on drift or a missing reference. Send corrections to the reference owner
+and repeat the comparisons everywhere.
+
+### Dispatch a direct review
+
+Use this procedure only for an authorized trial or an adopted direct route.
+Plan and pre-push assignments stay private. Before dispatch, verify the
+trusted policy in force, the [direct review records](./github-delivery.md#direct-review-records)
+and [remaining rounds](./development-workflow.md#direct-review-completion-and-recovery).
+Stop on a conflict or missing prerequisite. The proposed change cannot
+authorize itself.
+
+Only the session implementing the change or opening the PR can drive the
+round. If the duties split, designate one of those sessions and its host
+before dispatch. A successor cannot dispatch a direct round or trial.
+The driver starts one fresh reviewer on its own host per authorized round.
+Never fork, resume or reuse a reviewer. Exclude the author's conversation,
+conclusions and earlier findings so the reviewer can judge the material
+independently.
+
+Give the reviewer a neutral assignment with the following inputs.
+
+- The repository, PR, base, head commit and exact diff.
+- The PR acceptance criteria, round and tracking issue number if tracked.
+- The author's checkout, trusted policy revision and required material.
+- The adopted shared operator and marker, and posting authority for this
+  repository, PR, head and round.
+
+Verify [host isolation](./claude-code-execution.md#isolate-a-direct-review)
+and access to the required material and review channel. The reviewer must
+stop before posting on missing authority, access, isolation or a decision.
+Immediately before submission, the reviewer rechecks the target against the
+assignment and stops on any change. Only the reviewer may submit the
+[direct report](../../REVIEW.md#proposed-direct-review-report). A proxy or
+trigger fallback risks duplicating a committed review after a lost response.
+
+### Qualify each host
+
+For each trial and post-adoption check, the designated driver compares
+runtime evidence with the trusted revisions. Files on disk and a plausible
+report cannot reveal a stale or shadowing definition. Verify the following
+on Claude Code and Codex independently.
+
+- Identify the selected reviewer definition and the trusted policy revision
+  actually loaded. Compare both with the approved inputs.
+- Observe effective permissions and remaining write paths. Record which
+  restrictions the host enforces and which rely on instructions.
+- Demonstrate a real inline finding and a clean round. Open each actual PR
+  review and compare it with the private originals under
+  [direct review completion and recovery](./development-workflow.md#direct-review-completion-and-recovery).
+- Verify isolation, failure recovery and cleanup under
+  [Claude Code Execution](./claude-code-execution.md#isolate-a-direct-review).
+
+Keep qualification pending if selection, access, permissions or evidence are
+missing or ambiguous. Keep private evidence restricted. Publish only authorized
+sanitized outcomes on the tracking issue at the agreed destination.
+
+### Check rollout approvals
+
+Require a separately approved plan for each stage below. Each plan names the
+target, operator, permitted actions, environment, check method and permitted
+evidence destination. Confirm each operator can perform the observations and
+share the evidence there before execution. Keep the route unchanged while any
+prerequisite is open.
+
+1. **Trials.** Obtain fresh maintainer permission for each repository, PR,
+   head and round, even on a delivery PR. Reconcile the delivery count first.
+   Qualify both hosts under trusted policy.
+2. **Activation.** Verify recorded maintainer clearance of the shared workflow
+   decision linked in [Claude CI Reviewer Controls](./review-automation.md)
+   and both hosts' qualification evidence. Require separate maintainer approval
+   to switch. [Posting token qualification](./review-automation.md#qualify-the-posting-token-after-merge)
+   stays open independently.
+3. **Post-adoption checks.** Obtain separate approval to verify real reviews
+   on both hosts. Repeat the reference comparisons on every head and on `main`.
+4. **Retirement.** Require separate retirement approval. Reconcile pending
+   work, manual coverage, automatic reviews, protections and rollback before
+   retiring the old routes. Exclude held work, resources, evidence and owners
+   even after approval. Only an explicit separate release by the original
+   authority lifts a hold.
+
+Before activation and retirement, the driver and maintainer inspect authorized
+read-only views of effective branch protections and automatic review settings.
+Missing evidence blocks the transition. A route change must preserve protections
+and manual coverage.
+
+### Check the preparation offline
+
+The driver traces both hosts through the proposed rules with hypothetical
+inputs. These checks require no dispatch, posting, paid usage or automation.
+They establish what the instructions require. Live qualification needs its
+own approvals and evidence.
+
+Compare the checkout with the trusted base. Verify both discovery paths and
+[reference parity](#verify-the-reference-pair). Confirm current route selection,
+recovery, protections, unrelated CI and manual coverage still match the base.
+Follow [AGENTS.md](../../AGENTS.md#direct-pr-review-preparation) and
+[CLAUDE.md](../../CLAUDE.md#direct-pr-review-preparation) through dispatch,
+isolation, reporting, records and recovery. On each host, vary one input at
+a time and check the expected outcome.
+
+- Give only the standing grant for this preparation. Stop before a legacy
+  trigger, paid operation or automation. Post-push review and Ready stay unmet.
+- Give a private plan or pre-push assignment. Expect a private return and no post.
+- Substitute a successor, wrong target, wrong head, wrong round or ordinary
+  delivery grant for a trial. Stop before dispatch.
+- Remove access, authority or a needed decision. Supply inherited dialogue
+  or a resumed reviewer. Change the target immediately before submission.
+  Each case prevents posting.
+- Place the Claude Code reviewer in the author's worktree. Give Codex mutable
+  files in place of the assigned revision or let it change the author's checkout.
+  Each case prevents posting. Codex can read the immutable revision from the
+  author's unchanged checkout.
+- Match a submitted inline finding to the original and its anchor. Expect a
+  completed round with a finding to address. With full coverage and both totals
+  zero, expect a clean result.
+- Substitute a proxy author, a summary-only anchorable finding, a missing
+  marker or a pending review. Remove the private originals. Each case blocks
+  completion. A native provider exception cannot excuse a skipped check.
+- Keep the head fixed after posting. Change only the base, only the diff,
+  only the PR criteria or only the inline position in four separate cases.
+  Each leaves completion pending without reposting.
+- Simulate partial publication and a lost reply. Reconcile both sources before
+  retry. Preserve a verified result. An unknown outcome stays pending.
+- Leave required material unreachable. Expect no retry without a valid
+  exclusion. Repeat a reachable or uncertain gap once and expect an immediate
+  stop on recurrence. Keep outside-scope checks under their own gates.
+- Start with three delivery requests and unresolved trial accounting. Expect
+  no trial and all three requests on record. Count a failed fourth request
+  and stop before a fifth, even if reassessment is necessary.
+
+Withhold each stage approval in turn. The corresponding step must stop.
+Remove clearance or either host's qualification evidence. Activation must
+stop even with matching files and output. Substitute stale or unknown runtime
+selection and expect qualification to stay pending. Check that retirement
+approval leaves every existing hold in force.
+
+Record each manual outcome and tested revision beside the applicable PR
+**Acceptance criteria** when authorized. Seek
+[human review of review infrastructure](./development-workflow.md#human-review-for-high-risk-changes)
+alongside the required independent reviews.
+
 ## Review a change to the review arrangement through the session's own route
 
 A change to this document, to [Claude CI Reviewer Controls](./review-automation.md),

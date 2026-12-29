@@ -127,6 +127,26 @@ end of each review child’s round. On this host:
   instance unclosed with its agent id, and a failed close does not invalidate
   the verified review.
 
+## Direct PR review preparation
+
+[AGENTS.md](./AGENTS.md#direct-pr-review-preparation) keeps the proposed route
+inactive. A private plan or pre-push assignment permits no post. A trial
+requires fresh maintainer permission for the repository, PR, head and round
+even on a delivery PR. The standing grant and existing fallback mechanics
+cannot authorize a trial.
+
+For a trial or an adopted direct round, only the designated session implementing
+the change or opening the PR can dispatch its own host's fresh reviewer.
+Follow [Code Review](./docs/operations/code-review.md#prepare-direct-pr-review)
+for reference parity, qualification, dispatch and rollout. Use
+[Claude Code Execution](./docs/operations/claude-code-execution.md#isolate-a-direct-review)
+for separate worktree isolation and cleanup. Apply
+[REVIEW.md](./REVIEW.md#proposed-direct-review-report) for checks and reporting,
+[Development Workflow](./docs/operations/development-workflow.md#direct-review-completion-and-recovery)
+for completion and recovery within four rounds without extensions, and
+[GitHub Delivery](./docs/operations/github-delivery.md#direct-review-records)
+for authority, attribution and evidence.
+
 ## Waiting on a Pull Request
 
 [Waiting](./docs/operations/development-workflow.md#waiting) and

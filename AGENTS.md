@@ -180,6 +180,28 @@ This repository's post-push review route is an override of the fallback in
 Each provider's setup, invocation and failure handling are in
 [Code Review operations](./docs/operations/code-review.md).
 
+## Direct PR review preparation
+
+The [host routes above](#code-review-rules) govern delivery. Direct review is
+inactive. Neither this proposal nor a reviewer definition grants authority.
+Ordinary direct Codex posting stays disabled. A trial requires fresh maintainer
+permission for this repository, PR, head and round.
+
+For the preparation change itself, stop before legacy triggers, paid operations
+or automation even under the standing grant. Without an authorized route,
+post-push review and Ready stay unmet.
+
+For a separately authorized trial or future adoption, follow
+[Code Review](./docs/operations/code-review.md#prepare-direct-pr-review)
+for reference parity, qualification, dispatch and rollout. Use
+[Claude Code Execution](./docs/operations/claude-code-execution.md#isolate-a-direct-review)
+for isolation and cleanup. Apply
+[REVIEW.md](./REVIEW.md#proposed-direct-review-report) for checks and reporting,
+[Development Workflow](./docs/operations/development-workflow.md#direct-review-completion-and-recovery)
+for completion and recovery within four rounds without extensions, and
+[GitHub Delivery](./docs/operations/github-delivery.md#direct-review-records)
+for authority, attribution and evidence.
+
 ## Skill maintenance
 
 For skill changes, loading diagnostics or skill-acquisition safeguards, load
