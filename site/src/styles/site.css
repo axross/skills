@@ -9,6 +9,7 @@
   --ink: light-dark(#141413, #f1f1ef);
   --mu: light-dark(#5c5c58, #a6a6a1);
   --hv: light-dark(#eaeae7, #262626);
+  --pressed: color-mix(in srgb, var(--ink) 10%, var(--bg));
   --sh: light-dark(#0000001a, #000000a0);
   --ac: light-dark(#076b43, #4ade9b);
   /* The soft light behind or inside a terminal window. */
@@ -174,7 +175,7 @@ starlight-toc a {
 starlight-toc a:focus-visible {
   color: var(--ink);
 }
-/* Override Starlight's hover color on touch screens. */
+/* override Starlight's hover color on touch screens. */
 .sl-markdown-content a:not(:where(.not-content *)) {
   color: var(--sl-color-text-accent);
 }
@@ -188,6 +189,9 @@ starlight-toc a:focus-visible {
   .sl-markdown-content a:hover:not(:where(.not-content *)) {
     color: var(--sl-color-white);
   }
+}
+.sl-markdown-content a:is(:active, .pressed):not(:where(.not-content *)) {
+  background: var(--pressed);
 }
 starlight-toc a[aria-current="true"] {
   border-color: var(--ac);

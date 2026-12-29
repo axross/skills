@@ -70,6 +70,23 @@ const localArticles = articles
   }
 </div>
 
+<script>
+  // touch browsers can delay :active until the finger lifts.
+  const links = document.querySelectorAll<HTMLAnchorElement>(
+    ".side a, .sl-markdown-content a:not(.not-content *)",
+  );
+  for (const link of links) {
+    link.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch") {
+        link.classList.add("pressed");
+      }
+    });
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+      link.addEventListener(type, () => link.classList.remove("pressed"));
+    }
+  }
+</script>
+
 <style>
   ul {
     display: grid;
@@ -113,6 +130,9 @@ const localArticles = articles
     background: color-mix(in srgb, var(--ac) 9%, transparent);
     color: var(--ac);
     font-weight: 550;
+  }
+  a:is(:active, .pressed) {
+    background: var(--pressed);
   }
   a :global(svg) {
     width: 17px;
