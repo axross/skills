@@ -230,9 +230,10 @@ with the actual PR.
 - The assignment and the repository, PR, base, head, diff and PR acceptance
   criteria actually reviewed.
 - The original summary, inline texts and anchors retained before submission,
-  with the URL of the submitted review.
+  with the outcome and the review URL if known.
 - The scope checked and each gap, including reachability.
-- The posting identity, effective restrictions and remaining write paths.
+- The posting identity, working directory, enforced and instruction-only
+  restrictions and remaining write paths.
 
 Keep private reviews, originals, raw handoffs, workspace details and runtime
 identifiers in the agreed restricted location. Publish only authorized,

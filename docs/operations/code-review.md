@@ -189,21 +189,26 @@ Never fork, resume or reuse a reviewer. Exclude the author's conversation,
 conclusions and earlier findings so the reviewer can judge the material
 independently.
 
-Give the reviewer a neutral assignment with the following inputs.
+Assign the reviewer alone to submit the round's post-push review. Give a
+neutral brief with the following inputs.
 
+- The purpose of the round, including whether it is a trial.
 - The repository, PR, base, head commit and exact diff.
-- The PR acceptance criteria, round and tracking issue number if tracked.
-- The author's checkout, trusted policy revision and required material.
+- The current PR acceptance criteria or their confirmed absence.
+- The round number and [round token](../../REVIEW.md#proposed-direct-review-report).
+- The author's checkout, trusted default-branch policy references and revision.
 - The adopted shared operator and marker, and posting authority for this
   repository, PR, head and round.
 
 Verify [host isolation](./claude-code-execution.md#isolate-a-direct-review)
-and access to the required material and review channel. The reviewer must
-stop before posting on missing authority, access, isolation or a decision.
-Immediately before submission, the reviewer rechecks the target against the
-assignment and stops on any change. Only the reviewer may submit the
-[direct report](../../REVIEW.md#proposed-direct-review-report). A proxy or
-trigger fallback risks duplicating a committed review after a lost response.
+and access to the required material and review channel. The reviewer checks
+the loaded role, effective restrictions and permitted review mechanism.
+Missing authority, access, isolation or a decision requires a private return.
+Immediately before submission, the reviewer rechecks authority, operator
+and target against the assignment. Stop on any change or pending outcome.
+Only the reviewer may submit the [direct report](../../REVIEW.md#proposed-direct-review-report).
+A proxy or trigger fallback risks duplicating a committed review after a lost
+response.
 
 ### Qualify each host
 

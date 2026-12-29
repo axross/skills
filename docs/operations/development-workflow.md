@@ -827,8 +827,10 @@ and `xhigh` for the reviewer. Only runtime evidence can verify what ran.
 
 The investigator answers a bounded question. The reviewer returns private
 plan or pre-push findings to the driver. Both request `sandbox_mode = "read-only"`.
-Their instructions forbid file writes and delegation. Both roles return their
-findings privately and must never publish them.
+Their instructions forbid file writes and delegation. The investigator never
+publishes. The reviewer may post only for an explicitly authorized assignment
+under [direct review](./code-review.md#dispatch-a-direct-review). Ordinary
+direct Codex posting stays disabled before activation.
 
 The implementer's delivery ends at a local commit. Post-push review uses the
 [host's designated route](#select-the-post-push-review-route).
@@ -845,10 +847,12 @@ The Claude Code definitions are under `.claude/agents/`:
 
 - `implementer.md` supplies the implementer. Its local results return to the
   driver. Choosing it does not delegate publication.
-- `reviewer.md` supplies the plan reviewer and the pre-push reviewer. It would
-  supply a post-push reviewer only on a fallback route, which the per-host routes
-  in [AGENTS.md](../../AGENTS.md#code-review-rules) leave unused. Its tool denial
-  covers editing tools and nested spawning, not every possible shell write.
+- `reviewer.md` supplies the plan reviewer and the pre-push reviewer. Its
+  publication exception requires an explicitly authorized assignment under
+  [direct review](./code-review.md#dispatch-a-direct-review). The
+  [host routes](../../AGENTS.md#code-review-rules) select the hosted reviewer
+  for ordinary delivery. The local role's tool denial covers editing tools
+  and nested spawning, not every possible shell write.
 - `investigator.md` supplies a reader for a bounded investigation question. An
   exact local lookup does not need it, and a host can prohibit that purpose.
 
@@ -870,7 +874,8 @@ or verified them, including whether `xhigh` takes effect for the Sonnet alias.
 
 The definitions were aligned once with axross/claude-loop-template at `df39a8b`.
 Nothing syncs them, so a later template change arrives only through a deliberate
-change here.
+change here. The [reviewer pair](./code-review.md#verify-the-reference-pair)
+now follows its own shared reference.
 
 They are configured candidates, not a ranking or a permission. A Claude Code
 session uses the matching actor when the assignment qualifies under the
