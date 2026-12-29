@@ -171,8 +171,11 @@ starlight-toc a {
   line-height: 1.5;
   text-decoration: none;
 }
-starlight-toc a:hover {
+starlight-toc a:is(:hover, :focus-visible) {
   color: var(--ink);
+}
+.sl-markdown-content a:focus-visible {
+  color: var(--sl-color-white);
 }
 starlight-toc a[aria-current="true"] {
   border-color: var(--ac);

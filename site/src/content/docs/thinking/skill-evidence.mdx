@@ -1,0 +1,47 @@
+---
+title: How to tell whether an agent used a skill
+description: When an agent removes duplicate tests, how can you tell whether Unit Testing helped it decide which checks to keep?
+---
+
+Pick one decision and ask the agent that made it to explain what the rule required. Then check its explanation against the task record and the tests it left behind.
+
+## What the installation check showed
+
+The [December 25, 2026 record](https://github.com/axross/skills/issues/1244#issuecomment-8059289151) describes temporary installations of this library at revision `33531e3` with skills 1.12.2. The files on disk showed what the installer put there.
+
+- Claude Code 2.1.358 listed Unit Testing when asked which skills were available in that session.
+- In Codex 0.180.0, the prompt input listed the skill by name and file, without its description. The check made no model call.
+
+These observations establish installation and availability in those setups. To learn what influenced a decision, you need evidence from the task itself.
+
+## Unit Testing example
+
+Suppose you ask an agent to remove duplicate shipping tests. Delivery costs five credits below a subtotal of 100 credits and is free from 100 onward. An old bug charged customers five credits at exactly 100. Checking that boundary protects customers from an overcharge.
+
+The [Unit Testing audit](https://github.com/axross/skills/blob/33531e3660d4a31785576d01d0698f931e034570/skills/unit-testing/references/auditing-test-cases.md) asks you to check each assertion in the final suite. Once the duplicates are gone, **which surviving assertion detects the old bug?**
+
+Keep the assertion that the fee at 100 is zero. To check it, temporarily restore the old rule that shipping is free only above 100. Run the remaining tests.
+
+- At 99, the fee is five credits as expected. The test passes.
+- At 100, the fee is five credits instead of zero. The retained assertion fails.
+- At 101, the fee is zero as expected. The test passes.
+
+Restore the inclusive comparison, `subtotal >= 100`. All three tests pass. Even if you dropped the assertion at 100, the suite would still pass on the correct code. Running it with the old bug shows which check catches the overcharge.
+
+## What to ask the agent
+
+**Which instructions did you receive for this task?** Check the record for the agent that edited the tests. If the host loaded the skill, compare the reported source and text with the [intended copy and revision](https://github.com/axross/skills/blob/33531e3660d4a31785576d01d0698f931e034570/skills/agent-skill-management/references/active-loading.md). A direct read can show which file the agent opened and what it received. It leaves the host's choice open.
+
+Look for the [instructions and references that reached the worker](https://github.com/axross/skills/blob/33531e3660d4a31785576d01d0698f931e034570/skills/agent-skill-management/references/actor-local-acquisition.md), including the audit rule. A parent agent may have read the rule without passing it on. If you cannot identify the copy, you cannot tell which version guided the edit.
+
+**Why did you keep the assertion at 100?** Suppose the worker points to the audit rule and explains that the two duplicates could go because the remaining assertion still catches the old bug. If the task record shows that the worker received that rule before the edit, and the diff and test results bear out the explanation, you have evidence that the skill shaped the decision.
+
+A claim of use alone leaves that question open. So does a matching result alone. The agent could have kept the boundary check from experience.
+
+## What if the record is incomplete?
+
+You can still judge the tests against the rule. If the evidence shows which check catches the fault, you can assess the removal. If all you have is a green run, ask for the result with the old bug restored.
+
+Suppose you cannot tell what the worker read, and it removed the last fee assertion at 100. The old bug now slips past the remaining tests. The free shipping requirement still stands, no other check catches the overcharge and the owner has not explicitly accepted the risk. Removing that last check violates the [audit rule](https://github.com/axross/skills/blob/33531e3660d4a31785576d01d0698f931e034570/skills/unit-testing/references/auditing-test-cases.md). Whether the worker used the skill remains unresolved.
+
+[Return to the installation check for skill availability and access](/install/#check-skill-availability-and-access)

@@ -1,12 +1,26 @@
 ---
 import Download from "@lucide/astro/icons/download";
+import BookOpen from "@lucide/astro/icons/book-open";
+import { getCollection } from "astro:content";
 import { installPath, toLang, ui } from "../i18n";
 import { getSkillsByArea } from "../skills";
 import SkillIcon from "./SkillIcon.astro";
 
 const lang = toLang(Astro.locals.starlightRoute.locale);
-const areas = await getSkillsByArea(lang);
 const install = installPath(lang);
+const [areas, articles] = await Promise.all([
+  getSkillsByArea(lang),
+  getCollection("docs", ({ id }) => /^(ja\/)?thinking\//.test(id)),
+]);
+// Starlight can serve the English page at a missing Japanese address.
+const ids = new Set(articles.map(({ id }) => id));
+for (const { id } of articles) {
+  const other = id.startsWith("ja/") ? id.slice(3) : `ja/${id}`;
+  if (!ids.has(other)) throw new Error(`Missing article: ${other}`);
+}
+const localArticles = articles
+  .filter(({ id }) => id.startsWith(lang === "ja" ? "ja/" : "thinking/"))
+  .sort((a, b) => a.id.localeCompare(b.id));
 ---
 
 <div class="side">
@@ -17,6 +31,24 @@ const install = installPath(lang);
     <Download aria-hidden="true" />
     <span>{ui[lang].install}</span>
   </a>
+  <div>
+    <p id="side-thinking">{ui[lang].thinking}</p>
+    <ul aria-labelledby="side-thinking">
+      {
+        localArticles.map(({ id, data }) => (
+          <li>
+            <a
+              href={`/${id}/`}
+              aria-current={`/${id}/` === Astro.url.pathname ? "page" : undefined}
+            >
+              <BookOpen aria-hidden="true" />
+              <span>{data.title}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
   {
     areas.map((area) => (
       <div>
@@ -67,7 +99,7 @@ const install = installPath(lang);
     overflow-wrap: anywhere;
     text-decoration: none;
   }
-  a:hover {
+  a:is(:hover, :focus-visible) {
     background: var(--hv);
     color: var(--ink);
   }
