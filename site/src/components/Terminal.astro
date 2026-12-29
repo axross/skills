@@ -479,6 +479,9 @@ const call = (step: ToolStep) => {
     border: 0;
     font: 14px/1.4 var(--sl-font);
   }
+  .tabs:lang(en) {
+    font-family: "Geist Variable", Arial, sans-serif;
+  }
   label {
     position: relative;
     min-width: 0;
@@ -967,12 +970,32 @@ const call = (step: ToolStep) => {
           align-self: start;
           z-index: 1;
         }
+        /* A wrapping English label needs room above the conversation. */
+        .in-page:lang(en) .windows {
+          grid-template-rows: auto auto;
+        }
+        .in-page:lang(en) .window {
+          display: grid;
+          grid-row: 1 / -1;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: subgrid;
+        }
+        .in-page:lang(en) .bar {
+          height: auto;
+        }
+        .in-page:lang(en) .tabs {
+          height: auto;
+          min-height: 44px;
+        }
       }
       @media (width < 43.75rem) {
         @container (width < 48rem) {
           .tabs {
             height: 48px;
             padding-left: 70px;
+          }
+          .in-page:lang(en) .tabs {
+            min-height: 48px;
           }
           label {
             flex: 1 1 auto;
@@ -1055,8 +1078,8 @@ const call = (step: ToolStep) => {
       }
 
       /* on a phone, the shorter conversation gets its own height while shown. */
-      @media (width <= 43.75rem) {
-        .windows:has(input[value="without"]:checked) [data-side="with"] {
+      @media (width <= 700px) {
+        .in-page .windows:has(input[value="without"]:checked) [data-side="with"] {
           display: none;
         }
       }
