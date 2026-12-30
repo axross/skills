@@ -161,6 +161,39 @@ Keep proposed instructions separate from trusted policy. Refer any conflict
 with the common review rules to the migration lead before making local
 changes. Hold the affected step until the conflict is settled.
 
+### Check the migration PR
+
+The PR preparing this migration requires an independent review. The designated
+session implementing the change or opening the PR must launch a fresh reviewer
+subagent on its own host. Only that reviewer may submit one advisory
+`COMMENT`. The driver must open the actual PR review and verify it against
+the assignment and private return. Legacy triggers and CI review cannot meet
+this requirement. A private review or trial cannot substitute for this review.
+
+Stop before requesting paid operations or automation. Leave unrelated CI
+and branch protections intact.
+
+These requirements grant no authority. At preparation, the default branch selects
+hosted review and forbids the Codex reviewer to post. Neither this PR nor
+its proposed definitions can override that policy. Stop before dispatch and
+refer the conflict to the migration lead. Keep post-push review and Ready
+unmet until a separately established trusted route permits this review and
+the driver verifies all of the following.
+
+- Adopted policy explicitly covers this PR and purpose. Check the recorded
+  route selection, the designated driver and host, and the adopted operator,
+  marker and reporting rules.
+- The effective reviewer role permits posting. Verify the loaded definition,
+  trusted policy revision, host restrictions and available review mechanism.
+  A matching file on disk alone is insufficient.
+- A separate grant covers the assigned reviewer's submission on this repository,
+  PR, exact head and round. Check [the grant record](./github-delivery.md#operation-grant-records)
+  and [remaining rounds](./development-workflow.md#count-requests-before-dispatch).
+
+Missing, ambiguous or conflicting evidence keeps the step on hold. Apply only
+the independently authorized procedure. This check neither activates ordinary
+direct delivery nor creates a local exception.
+
 ### Verify the reference pair
 
 Use one reviewed, maintainer-accepted immutable reference commit for both
@@ -179,6 +212,7 @@ and repeat the comparisons everywhere.
 ### Dispatch a direct review
 
 Use this procedure only for an authorized trial or an adopted direct route.
+For the migration PR, first [check the review requirements](#check-the-migration-pr).
 Plan and pre-push assignments stay private. Before dispatch, verify the
 trusted policy in force, the [direct review records](./github-delivery.md#direct-review-records)
 and [remaining rounds](./development-workflow.md#direct-review-completion-and-recovery).
@@ -291,6 +325,15 @@ a time and check the expected outcome.
 
 - Give only the standing grant for this preparation. Stop before a legacy
   trigger, paid operation or automation. Post-push review and Ready stay unmet.
+- Require a same-host subagent for the migration PR under current policy.
+  Expect a hold and referral to the migration lead before dispatch. A trial,
+  proposed reviewer definition or grant alone cannot lift the hold.
+- Remove the trusted route, effective posting permission or exact grant
+  separately. Expect no dispatch in each case. A private return alone cannot
+  complete the migration review.
+- Recover a direct grant with a changed head or round. Expect no dispatch.
+- Start at round two without a prior request. Repeat a consumed round or skip
+  the next number. Each mismatch must stop dispatch.
 - Give a private plan or pre-push assignment. Expect a private return and no post.
 - Propose a local rule allowing proxy posts despite the common rules. Expect
   escalation to the migration lead before local edits and a hold until resolution.
@@ -362,6 +405,9 @@ Record each manual outcome and tested revision beside the applicable PR
 alongside the required independent reviews.
 
 ## Review a change to the review arrangement through the session's own route
+
+For this migration PR, [check the review requirements](#check-the-migration-pr)
+before relying on the ordinary host route.
 
 A change to this document, to [Claude CI Reviewer Controls](./review-automation.md),
 to [`REVIEW.md`](../../REVIEW.md), to

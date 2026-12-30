@@ -187,9 +187,11 @@ inactive. Neither this proposal nor a reviewer definition grants authority.
 Ordinary direct Codex posting stays disabled. A trial requires fresh maintainer
 permission for this repository, PR, head and round.
 
-For the preparation change itself, stop before legacy triggers, paid operations
-or automation even under the standing grant. Without an authorized route,
-post-push review and Ready stay unmet.
+For the preparation change itself, check
+[the migration PR requirements](./docs/operations/code-review.md#check-the-migration-pr)
+before any post-push request. Stop before legacy triggers, CI review, paid
+operations or automation even under the standing grant. Without an
+authorized route, post-push review and Ready stay unmet.
 
 For a separately authorized trial or future adoption, follow
 [Code Review](./docs/operations/code-review.md#prepare-direct-pr-review)

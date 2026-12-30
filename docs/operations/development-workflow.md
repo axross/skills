@@ -595,6 +595,7 @@ Before the first request, check the change against
 [AGENTS.md](../../AGENTS.md#code-review-rules) states the route for each host.
 [Code Review](./code-review.md) owns each provider's setup and invocation. An
 unavailable route leaves the gate unmet.
+For the migration PR, first [check the review requirements](./code-review.md#check-the-migration-pr).
 
 ## Review completion evidence
 
@@ -678,9 +679,13 @@ or the next permitted round is unclear, stop before dispatch and refer the
 conflict to the migration lead. For example, after three delivery rounds,
 keep all three on record while the effect of a trial remains unsettled.
 
-Count each request once before dispatch, including failures. This bounds
-attempts even when no result arrives or the route changes. For direct review
-and trials, stop at four. The [extension procedure](#decision-at-a-limit)
+Number rounds consecutively from one. Before dispatch, verify that the round
+equals the prior consumed count plus one. Stop on a mismatch. Count each
+request once before dispatch, including failures. Never reset the count on
+a route change or a missing result.
+
+For direct reviews and trials, stop at four requests to bound attempts even
+when no result arrives. The [extension procedure](#decision-at-a-limit)
 cannot authorize a fifth request. Reconcile pending effects even at the cap.
 
 ### Match the submitted review

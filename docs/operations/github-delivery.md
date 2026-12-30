@@ -98,13 +98,16 @@ at the plan gate is such a grant. Name all of these fields:
 
 Compare all of those fields before using a recovered grant. A session or phase
 change does not expire a matching grant. A changed PR, route, lifetime, limit or
-operation requires authorization only for the difference. Do not add an
-exact-head field: evidence of the reviewed snapshot and of material currency
-stays separate from the authorization scope.
+operation requires authorization only for the difference. Keep evidence of
+the reviewed snapshot and material currency separate from authorization.
+Outside direct review and trials, do not add an exact-head field.
 
 For a direct review or trial, use [Direct review records](#direct-review-records)
-for the assignment and publication scope. For a hosted post-push review
-request, the record MUST name:
+for the assignment and publication scope. On recovery, verify that the exact
+head and round in the grant match the current assignment. A mismatch or
+missing value leaves the request unauthorized.
+
+For a hosted post-push review request, the record MUST name:
 
 - the exact trigger
 - the direct publication effects on the PR

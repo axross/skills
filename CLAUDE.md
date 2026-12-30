@@ -134,7 +134,9 @@ under [Direct review records](./docs/operations/github-delivery.md#direct-review
 
 ## Direct PR review preparation
 
-The proposed route stays inactive. Follow all five guides linked from
+The proposed route stays inactive. For the migration PR, check
+[the review requirements](./docs/operations/code-review.md#check-the-migration-pr)
+before requesting post-push review. Follow all five guides linked from
 [Direct PR review preparation](./AGENTS.md#direct-pr-review-preparation)
 in AGENTS.md for any authorized trial or future adopted round. Check driver
 eligibility and posting authority before spawning. Apply Claude Code's
