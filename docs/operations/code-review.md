@@ -13,6 +13,9 @@ handling. For the Claude reviewer, its setup requirements, the runner
 controls, the read limits and the diagnosis of a missing review are in
 [Claude CI Reviewer Controls](./review-automation.md).
 
+Direct PR review is inactive. See [preparation requirements](#prepare-direct-pr-review)
+and [offline checks](#check-the-preparation-offline).
+
 | Session host | Answers as                                                 | Runs from                                                               |
 | ------------ | ---------------------------------------------------------- | ----------------------------------------------------------------------- |
 | Claude Code  | Claude GitHub App (expect `claude[bot]`, verify on the PR) | [`claude-review.yaml`](../../.github/workflows/claude-review.yaml) here |
@@ -223,9 +226,9 @@ the record. Stop and refer the issue to the lead in each of these cases.
 - The source differs from the record. Reject a different historical source
   even if its files match.
 
-Copy both definitions verbatim only after local approval so both hosts test
-the same model and tool restrictions. Before delivery, at each proposed PR
-head and on `main` after merge, compare each file's Git blob ID and checkout
+Copy both definitions verbatim only after local approval. Each host tests
+its own approved model and tool restrictions. Before delivery, at each proposed
+PR head and on `main` after merge, compare each file's Git blob ID and checkout
 SHA-256 with the verified source and the record. Both values must match for
 both paths. Stop on drift. Send corrections to the recorded owner and repeat
 the checks everywhere.
@@ -449,9 +452,14 @@ Each case below prevents posting.
 - Supply only the implementation receipt as extra context, without author
   dialogue. Expect the driver to reject the brief or stop before posting.
 - Place the Claude Code reviewer in the author's worktree.
+- Load PR instructions or settings in the Claude Code reviewer's worktree.
 - Give Codex mutable files in place of the assigned revision.
 - Let Codex change the author's checkout.
 - Change the target immediately before submission.
+
+For a valid Claude Code case, keep trusted policy checked out in the separate
+worktree. Retrieve the assigned head as data without checking it out. Expect
+the isolation check to pass.
 
 For a valid Codex case, leave the author's checkout at the base commit.
 Read the assigned immutable head from that checkout without modifying it.
