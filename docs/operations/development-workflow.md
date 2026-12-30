@@ -703,9 +703,12 @@ The driver opens the actual PR review and compares it with the assignment and
   reviewer, request and round. A shared login alone cannot prove authorship.
 - Compare the markers and exact summary and inline texts with the originals.
   Verify each inline position and its association with that review.
-- Compare the reviewed base, head, diff and PR acceptance criteria with the
-  assignment and current PR material. A stable head alone cannot establish
-  currency.
+- Match each reviewed input to both the assignment and current PR material.
+  A stable head alone cannot establish currency.
+  - Base
+  - Head commit
+  - Diff
+  - PR acceptance criteria
 - Check the actual scope and gaps against the required coverage and
   [report contract](../../REVIEW.md#proposed-direct-review-report).
 
@@ -740,6 +743,10 @@ A change is ready only when all of these hold:
 - Post-push review has converged. A valid, completed review exists, and every
   finding is fixed or dismissed by an authorized human. Later fixes have a fresh
   review or, for hosted reviews, the human's explicit acceptance at the limit.
+- For direct review, the driver MUST repeat [the submitted review comparison](#match-the-submitted-review)
+  against the current PR immediately before Ready. Recheck the material and
+  inline positions even at the same head. Keep completion pending and the PR
+  in draft on any mismatch or missing evidence. Reconcile without reposting.
 - No gap in pre-push review is open. Only the maintainer may decide otherwise,
   as [When no reviewer qualifies](#when-no-reviewer-qualifies) says.
 - The implemented plan revision is still approved, and no approved criterion is

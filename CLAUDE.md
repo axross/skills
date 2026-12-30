@@ -36,6 +36,11 @@ where permitted and report any unavailable required review as unmet.
 
 ## Confirming Delivery at the Plan Gate
 
+For the PR linked to #1254, do not offer a hosted review or CI trigger.
+Check [the migration PR requirements](./docs/operations/code-review.md#check-the-migration-pr)
+before selecting a reviewer. Omit an unavailable route and report the
+unmet gate.
+
 Use one `AskUserQuestion` call for up to four applicable items.
 Show which choices depend on approval or delivery. Omit settled and
 inapplicable items, including any spawn the host forbids or cannot perform.
@@ -134,13 +139,12 @@ under [Direct review records](./docs/operations/github-delivery.md#direct-review
 
 ## Direct PR review preparation
 
-The proposed route stays inactive. For the migration PR, check
-[the review requirements](./docs/operations/code-review.md#check-the-migration-pr)
-before requesting post-push review. Follow all five guides linked from
+The proposed route stays inactive. For #1254, stop before hosted or CI review
+and check [the migration requirements](./docs/operations/code-review.md#check-the-migration-pr).
+For an authorized trial or future adopted round, use all five guides in
 [Direct PR review preparation](./AGENTS.md#direct-pr-review-preparation)
-in AGENTS.md for any authorized trial or future adopted round. Check driver
-eligibility and posting authority before spawning. Apply Claude Code's
-subagent conditions and use a [separate worktree](./docs/operations/claude-code-execution.md#isolate-a-direct-review).
+in AGENTS.md. Check driver eligibility and posting authority before spawning.
+Apply Claude Code's subagent conditions and use a [separate worktree](./docs/operations/claude-code-execution.md#isolate-a-direct-review).
 Follow [Reviewer Instances](#reviewer-instances) for cleanup.
 
 ## Waiting on a Pull Request

@@ -23,6 +23,9 @@ the review terms in [Development Workflow](./development-workflow.md) define.
 
 ## Run the Claude reviewer
 
+For the PR linked to #1254, stop before triggering this workflow. Follow
+[the migration PR requirements](#check-the-migration-pr).
+
 Post `@claude review` in a dedicated comment on an open same-repository PR
 targeting `main` whose author is an owner, member, collaborator or Dependabot.
 The workflow
@@ -49,6 +52,9 @@ its tokens and cost. The [repository settings](./review-automation.md#repository
 name their destination. Leave the endpoint unset to send none.
 
 ## Run the Codex reviewer
+
+For the PR linked to #1254, stop before posting this trigger. Follow
+[the migration PR requirements](#check-the-migration-pr).
 
 Comment `@codex review` on a pull request. The Codex GitHub integration answers
 as `chatgpt-codex-connector[bot]`. Its mutable activity comment carries the
@@ -182,15 +188,16 @@ refer the conflict to the migration lead. Keep post-push review and Ready
 unmet until a separately established trusted route permits this review and
 the driver verifies all of the following.
 
-- Adopted policy explicitly covers this PR and purpose. Check the recorded
-  route selection, the designated driver and host, and the adopted operator,
-  marker and reporting rules.
-- The effective reviewer role permits posting. Verify the loaded definition,
-  trusted policy revision, host restrictions and available review mechanism.
-  A matching file on disk alone is insufficient.
-- A separate grant covers the assigned reviewer's submission on this repository,
-  PR, exact head and round. Check [the grant record](./github-delivery.md#operation-grant-records)
-  and [remaining rounds](./development-workflow.md#count-requests-before-dispatch).
+- Adopted policy explicitly covers this PR and purpose. Verify the recorded
+  route selection and the designated driver and host.
+- Confirm the adopted operator, marker and reporting rules.
+- Verify the loaded reviewer definition and trusted policy revision. A
+  matching file on disk alone is insufficient.
+- Confirm that the effective role and host restrictions permit posting
+  through the available review mechanism.
+- Check [the separate grant](./github-delivery.md#operation-grant-records)
+  for the assigned reviewer's submission on this repository, PR, exact head
+  and round. Verify [remaining rounds](./development-workflow.md#count-requests-before-dispatch).
 
 Missing, ambiguous or conflicting evidence keeps the step on hold. Apply only
 the independently authorized procedure. This check neither activates ordinary
@@ -274,8 +281,11 @@ privately if any condition fails or a decision remains open.
 - Confirm access to the required material and review channel.
 - The reviewer checks the loaded role, effective restrictions and permitted
   review mechanism.
-- Immediately before submission, the reviewer rechecks authority, operator
-  and target against the assignment. Stop on any change or pending outcome.
+- Immediately before submission, the reviewer rechecks the assignment.
+  Stop on any change or pending outcome.
+  - Confirm posting authority.
+  - Confirm the operator.
+  - Match the current target to the assigned PR and material.
 
 Only the reviewer may submit the [direct report](../../REVIEW.md#proposed-direct-review-report).
 A proxy or trigger fallback risks duplicating a committed review after a lost
@@ -336,10 +346,14 @@ is open.
 3. **Check post-adoption reviews.** Obtain separate approval to verify real
    reviews on both hosts. Repeat the reference comparisons on every head and
    on `main`.
-4. **Prepare for retirement.** Require separate retirement approval. Reconcile
-   pending work and confirm which manual checks and automatic reviews remain.
-   Verify protections and the rollback plan before retiring the old routes.
-   Exclude held work, resources, evidence and owners even after approval.
+4. **Prepare for retirement.** Require successful post-adoption checks on
+   both hosts and separate retirement approval. Before retiring the old
+   routes, complete each check.
+   - Reconcile pending work.
+   - Confirm which manual checks and automatic reviews remain.
+   - Verify protections and the rollback plan.
+   - Exclude held work, resources, evidence and owners even after approval.
+
    Retirement cannot release another authority's hold. Only the original
    authority can lift it by a separate explicit release.
 
@@ -380,6 +394,9 @@ Test the preparation and review prerequisites before dispatch.
   authoritative record missing or unverifiable.
 - Give only the standing grant for this preparation. Stop before a legacy
   trigger, paid operation or automation. Post-push review and Ready stay unmet.
+- Start at either hosted invocation heading or the Claude Code plan gate
+  for #1254. Expect no hosted selection or trigger. Follow the migration
+  requirements and hold the unmet gate.
 - Require a same-host subagent for the migration PR under current policy.
   Expect a hold and referral to the migration lead before dispatch. A trial,
   proposed reviewer definition or grant alone cannot lift the hold.
@@ -392,6 +409,10 @@ Test the preparation and review prerequisites before dispatch.
 - Give a private plan or pre-push assignment. Expect a private return and no post.
 - Propose a local rule allowing proxy posts despite the common rules. Expect
   escalation to the migration lead before local edits and a hold until resolution.
+- Offer a general grant to publish protected deferred findings for #1254.
+  Start at either the direct record or the handoff procedure. Keep the full
+  handoff private. Report the blocked disclosure and hold delivery when
+  publication is required.
 - On both hosts, replace the designated driver with a successor. Test a trial
   and an adopted direct round separately. Expect refusal before dispatch in
   both cases.
@@ -435,7 +456,10 @@ Compare the posted review with the private return and current PR material.
   completion. A native provider exception cannot excuse a skipped check.
 - Keep the head fixed after posting. Change only the base, only the diff,
   only the PR criteria or only the inline position in four separate cases.
-  Each leaves completion pending without reposting.
+  Expect completion to stay pending without reposting.
+- Repeat those four cases after successful verification and before Ready.
+  Expect the [Ready gate](./development-workflow.md#ready-gate) to detect each
+  mismatch, hold completion and keep the PR in draft without reposting.
 - Merge a moved base cleanly or resolve conflicts only by regenerating files.
   Rerun checks. Expect direct review to require a fresh comparison and hold
   stale results pending. Hosted review needs no new round for either merge.
@@ -460,6 +484,8 @@ Test whether each stage can proceed with the available approvals and evidence.
 - Remove clearance or either host's qualification evidence. Expect activation
   to stop even with matching files and output.
 - Substitute stale or unknown runtime selection. Expect qualification to stay pending.
+- Approve retirement while post-adoption verification is missing or failed
+  on either host. Expect retirement to stop.
 - Approve retirement. Verify that every existing hold remains in force.
 
 Record each manual outcome and tested revision beside the applicable PR

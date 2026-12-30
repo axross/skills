@@ -239,13 +239,15 @@ or CI run to cite. Track partial or uncertain effects in `Recovery` under
 The reviewer returns the following to the driver privately for comparison
 with the actual PR.
 
-- The assignment and the repository, PR, base, head, diff and PR acceptance
-  criteria actually reviewed.
-- The original summary, inline texts and anchors retained before submission,
-  with the outcome and the review URL if known.
+- The assignment.
+- The actual repository and PR.
+- The reviewed base, head, diff and PR acceptance criteria.
+- The original summary, inline texts and anchors retained before submission.
+- The outcome and the review URL if known.
 - The scope checked and each gap, including reachability.
-- The posting identity, working directory, enforced and instruction-only
-  restrictions and remaining write paths.
+- The posting identity and working directory.
+- The restrictions the host enforced and those followed by instruction alone.
+- Remaining write paths.
 
 For direct reviews and trials, keep private evidence in the agreed restricted
 location and out of the delivery record. Protect all of the following.
@@ -255,11 +257,18 @@ location and out of the delivery record. Protect all of the following.
 - Workspace details and runtime identifiers
 
 Publish only authorized, sanitized outcomes and safe correlation metadata
-at the agreed destination. Keep the submitted review on its PR. Follow
-[the separate handoff procedure](#publish-deferred-pre-push-handoffs)
-for deferred pre-push findings.
+at the agreed destination. Keep the submitted review on its PR. For #1254,
+a general grant cannot release protected findings. Before any disclosure,
+check the [deferred handoff restrictions](#publish-deferred-pre-push-handoffs).
 
 ## Publish deferred pre-push handoffs
+
+For #1254, keep protected pre-push findings private even under the standing
+grant. Preserve the complete handoff in the permitted restricted record.
+Report the blocked publication to the human privately. If delivery requires
+forbidden disclosure, hold delivery. Do not publish the findings or their
+private evidence in a comment or state block. Stop before the publication
+steps below for any protected handoff.
 
 At the pre-push limit the human can decline to fix a finding. That decision
 ends pre-push review with risks still open, so the record of the decision must reach
@@ -309,6 +318,10 @@ PR-side state. Use `github-operation` ("Recover Partial or Unknown Outcomes")
 to settle an uncertain write before continuing this handover.
 
 ## Route evidence and review activity
+
+For #1254, apply the [deferred handoff restrictions](#publish-deferred-pre-push-handoffs)
+and [migration review stop](./code-review.md#check-the-migration-pr)
+before using the destinations below.
 
 Use the following destinations after resolving the target under `github-operation`:
 
