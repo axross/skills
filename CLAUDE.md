@@ -141,8 +141,7 @@ Report only status and other authorized metadata publicly.
 
 ## Direct PR review preparation
 
-The proposed route stays inactive. For #1254, stop before hosted or CI review
-and check [the migration requirements](./docs/operations/code-review.md#check-the-migration-pr).
+The proposed route stays inactive.
 For an authorized trial or future adopted round, use all five guides in
 [Direct PR review preparation](./AGENTS.md#direct-pr-review-preparation)
 in AGENTS.md. Check driver eligibility and posting authority before spawning.

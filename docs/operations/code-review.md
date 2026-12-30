@@ -495,14 +495,18 @@ Check each failure independently. Each blocks completion.
 - Give a different review's URL in the private return.
 - Skip a required check under a native provider exception.
 
-Check currency after publication.
+Check currency after publication. Keep the head fixed and vary one input
+per case. Expect completion to stay pending without reposting.
 
-- Keep the head fixed after posting. Change only the base, only the diff,
-  only the PR criteria or only the inline position in four separate cases.
-  Expect completion to stay pending without reposting.
-- Repeat those four cases after successful verification and before Ready.
-  Expect the [Ready gate](./development-workflow.md#ready-gate) to detect each
-  mismatch, hold completion and keep the PR in draft without reposting.
+- Change only the base.
+- Change only the diff.
+- Change only the PR acceptance criteria.
+- Change only the inline position.
+
+Repeat all four cases after successful verification and before Ready.
+Expect the [Ready gate](./development-workflow.md#ready-gate) to detect each
+mismatch, hold completion and keep the PR in draft without reposting.
+
 - Merge a moved base cleanly or resolve conflicts only by regenerating files.
   Rerun checks. Expect direct review to require a fresh comparison and hold
   stale results pending. Hosted review needs no new round for either merge.
