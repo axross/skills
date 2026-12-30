@@ -107,7 +107,7 @@ for the assignment and publication scope. On recovery, verify that the exact
 head and round in the grant match the current assignment. A mismatch or
 missing value leaves the request unauthorized.
 
-For a hosted post-push review request, the record MUST name:
+For a hosted post-push review request, the record MUST include these fields.
 
 - the exact trigger
 - the direct publication effects on the PR
@@ -215,17 +215,21 @@ These records apply only to a separately authorized trial or an adopted direct
 round. The driver owns the round record. A shared login alone cannot tell a
 maintainer whether the reviewer or the driver posted.
 
-Before dispatch, verify explicit adoption of the shared operator and
-[agent marker](#use-the-repositorys-comment-marker). Confirm the actual
-operator and a grant for the reviewer to submit one advisory review on the
-named repository, PR, head and round. Record the adoption and grant evidence
-locators in `Authorization`. Include the exact head and round in the grant
-scope in prose. Use the [operation-grant records](#operation-grant-records)
-for the other terms. A trial needs fresh maintainer permission for that target
-and round. A general delivery grant cannot supply it.
+Before dispatch, check each prerequisite and record the evidence locators
+in `Authorization`.
 
-In `Review`, record the request before dispatch, including its route, round
-token and the consumed and authorized counts. Apply the
+- Verify explicit adoption of the shared operator and
+  [agent marker](#use-the-repositorys-comment-marker).
+- Confirm the actual posting operator.
+- Verify the reviewer's grant to submit one advisory review on the named
+  repository and PR. Include the exact head and round in the grant scope
+  in prose. Use the [operation-grant records](#operation-grant-records)
+  for the other terms.
+- For a trial, verify fresh maintainer permission for that target and round.
+  A general delivery grant cannot supply it.
+
+Record the request in `Review` before dispatch. Include the
+[review-state fields](#review-state-fields) and the round token. Apply the
 [counting rules](./development-workflow.md#count-requests-before-dispatch)
 across route changes. Record the reviewed snapshot separately from the grant.
 Use the review locator for correlation. A direct round has no trigger comment
@@ -243,11 +247,15 @@ with the actual PR.
 - The posting identity, working directory, enforced and instruction-only
   restrictions and remaining write paths.
 
-For direct reviews and trials, keep private reviews, originals, raw handoffs,
-workspace details and runtime identifiers in the agreed restricted location.
+For direct reviews and trials, keep private evidence in the agreed restricted
+location and out of the delivery record. Protect all of the following.
+
+- Private reviews and the original texts and anchors
+- Raw handoffs
+- Workspace details and runtime identifiers
+
 Publish only authorized, sanitized outcomes and safe correlation metadata
-at the agreed destination. Keep the submitted review on its PR. Do not copy
-private evidence into the delivery record. Follow
+at the agreed destination. Keep the submitted review on its PR. Follow
 [the separate handoff procedure](#publish-deferred-pre-push-handoffs)
 for deferred pre-push findings.
 

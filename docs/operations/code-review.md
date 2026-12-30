@@ -199,13 +199,14 @@ direct delivery nor creates a local exception.
 ### Verify the reference pair
 
 Use the migration lead's restricted record as the authority for both
-reviewer definitions. It must name the exact source repository, the one
-immutable revision reviewed and accepted by the maintainer, and the
-reference owner. Check that the record lists both paths with the Git blob
-ID and checkout SHA-256 for each.
+reviewer definitions. Check that it names all required inputs.
 
-- [`.claude/agents/reviewer.md`](../../.claude/agents/reviewer.md)
-- [`.codex/agents/reviewer.toml`](../../.codex/agents/reviewer.toml)
+- The exact source repository
+- One immutable revision reviewed and accepted by the maintainer
+- The reference owner
+- The Git blob ID and checkout SHA-256 for each of these paths
+  - [`.claude/agents/reviewer.md`](../../.claude/agents/reviewer.md)
+  - [`.codex/agents/reviewer.toml`](../../.codex/agents/reviewer.toml)
 
 Verify the source repository and revision against that record before
 comparing files. Stop and refer any missing, mismatched or unverifiable
@@ -220,18 +221,25 @@ both paths. Stop on drift. Send corrections to the recorded owner and repeat
 the checks everywhere.
 
 Keep the source identity and reference record private. When authorized,
-record the tested local revision, paths, method and sanitized results in
-the PR **Acceptance criteria**.
+report the comparison in the PR **Acceptance criteria**. Include the
+following evidence.
+
+- The tested local revision
+- Both local paths
+- The comparison method
+- Sanitized results
 
 ### Dispatch a direct review
 
 Use this procedure only for an authorized trial or an adopted direct route.
 For the migration PR, first [check the review requirements](#check-the-migration-pr).
-Plan and pre-push assignments stay private. Before dispatch, verify the
-trusted policy in force, the [direct review records](./github-delivery.md#direct-review-records)
-and [remaining rounds](./development-workflow.md#direct-review-completion-and-recovery).
-Stop on a conflict or missing prerequisite. The proposed change cannot
-authorize itself.
+Plan and pre-push assignments stay private. The proposed change cannot
+authorize itself. Before dispatch, verify each prerequisite. Stop on a
+conflict or missing evidence.
+
+- The trusted policy in force
+- The [direct review records](./github-delivery.md#direct-review-records)
+- The [remaining rounds](./development-workflow.md#count-requests-before-dispatch)
 
 Designate one driver and host before dispatch so the maintainer can attribute
 the assignment and its verification to the same session. Only the session
@@ -249,19 +257,26 @@ Assign the reviewer alone to submit the round's post-push review. Give a
 neutral brief with the following inputs.
 
 - The purpose of the round, including whether it is a trial.
-- The repository, PR, base, head commit and exact diff.
+- The repository and PR.
+- The base, head commit and exact diff.
 - The current PR acceptance criteria or their confirmed absence.
 - The round number and [round token](../../REVIEW.md#proposed-direct-review-report).
-- The author's checkout, trusted default-branch policy references and revision.
-- The adopted shared operator and marker, and posting authority for this
-  repository, PR, head and round.
+- The author's checkout.
+- The trusted default-branch policy references and revision.
+- The adopted shared operator and marker.
+- [Posting authority](./github-delivery.md#direct-review-records) for the
+  assigned repository, PR, head and round.
 
-Verify [host isolation](./claude-code-execution.md#isolate-a-direct-review)
-and access to the required material and review channel. The reviewer checks
-the loaded role, effective restrictions and permitted review mechanism.
-Missing authority, access, isolation or a decision requires a private return.
-Immediately before submission, the reviewer rechecks authority, operator
-and target against the assignment. Stop on any change or pending outcome.
+Before posting, confirm each condition. The reviewer must stop and return
+privately if any condition fails or a decision remains open.
+
+- Verify [host isolation](./claude-code-execution.md#isolate-a-direct-review).
+- Confirm access to the required material and review channel.
+- The reviewer checks the loaded role, effective restrictions and permitted
+  review mechanism.
+- Immediately before submission, the reviewer rechecks authority, operator
+  and target against the assignment. Stop on any change or pending outcome.
+
 Only the reviewer may submit the [direct report](../../REVIEW.md#proposed-direct-review-report).
 A proxy or trigger fallback risks duplicating a committed review after a lost
 response.
@@ -283,15 +298,28 @@ Claude Code and Codex independently.
 - Verify isolation, failure recovery and cleanup under
   [Claude Code Execution](./claude-code-execution.md#isolate-a-direct-review).
 
-Keep qualification pending if selection, access, permissions or evidence are
-missing or ambiguous. Keep private evidence restricted. Publish only authorized
-sanitized outcomes on the tracking issue at the agreed destination.
+Keep qualification pending if any check fails or any of these is missing
+or ambiguous.
+
+- Runtime selection
+- Access
+- Effective permissions
+- Required evidence
+
+Keep private evidence restricted. Publish only authorized sanitized outcomes
+on the tracking issue at the agreed destination.
 
 ### Check rollout approvals
 
-Require a separately approved plan for each stage below. In each plan,
-name the target, operator and environment. Specify the permitted actions
-and how to check their results. Name the permitted evidence destination.
+Require a separately approved plan for each stage below. Include these
+details in each plan.
+
+- The target and operator
+- The environment
+- The permitted actions
+- The method for checking results
+- The permitted evidence destination
+
 Before execution, confirm each operator can make the observations and
 share the evidence there. Keep the route unchanged while any prerequisite
 is open.
@@ -315,10 +343,14 @@ is open.
    Retirement cannot release another authority's hold. Only the original
    authority can lift it by a separate explicit release.
 
-Before activation and retirement, inspect authorized read-only views of
-effective branch protections and automatic review settings with the maintainer.
-Missing evidence blocks the transition. A route change must preserve protections
-and manual coverage.
+Before activation and retirement, inspect both settings with the maintainer
+through authorized read-only views.
+
+- Effective branch protections
+- Automatic review settings
+
+Missing evidence blocks the transition. A route change must preserve
+protections and manual coverage.
 
 ### Check the preparation offline
 
@@ -326,13 +358,18 @@ As the driver, trace both hosts through the proposed rules with hypothetical
 inputs. Check the instructions without dispatch, posting, paid usage or
 automation. Live qualification needs its own approvals and evidence.
 
-Compare the checkout with the trusted base. Verify both discovery paths and
-[reference parity](#verify-the-reference-pair). Confirm current route selection,
-recovery, protections, unrelated CI and manual coverage still match the base.
-Follow [AGENTS.md](../../AGENTS.md#direct-pr-review-preparation) and
-[CLAUDE.md](../../CLAUDE.md#direct-pr-review-preparation) through dispatch,
-isolation, reporting, records and recovery. On each host, vary one input at
-a time and check the expected outcome.
+Verify both discovery paths and [reference parity](#verify-the-reference-pair).
+Compare the checkout with the trusted base. Confirm each of these still matches.
+
+- Current route selection and recovery
+- Branch protections
+- Unrelated CI
+- Manual coverage
+
+Start from [AGENTS.md](../../AGENTS.md#direct-pr-review-preparation) and
+[CLAUDE.md](../../CLAUDE.md#direct-pr-review-preparation). Follow the five
+guides they reference. On each host, vary one input at a time and check
+the expected outcome.
 
 #### Check authority and dispatch
 
@@ -355,10 +392,12 @@ Test the preparation and review prerequisites before dispatch.
 - Give a private plan or pre-push assignment. Expect a private return and no post.
 - Propose a local rule allowing proxy posts despite the common rules. Expect
   escalation to the migration lead before local edits and a hold until resolution.
+- On both hosts, replace the designated driver with a successor. Test a trial
+  and an adopted direct round separately. Expect refusal before dispatch in
+  both cases.
 
 For a trial, stop before dispatch in each of these cases.
 
-- Replace the designated driver with a successor.
 - Offer an ordinary delivery grant for the trial.
 - Change only the repository covered by the permission.
 - Change only the authorized PR.

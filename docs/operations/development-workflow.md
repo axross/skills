@@ -604,7 +604,7 @@ For a direct review or trial, use
 for positive coverage evidence and recovery. Both routes use the
 [gap classification](#classify-coverage-gaps) below.
 
-Post-push review requires a posted result. None of these completes it:
+Post-push review requires a posted result. None of these completes it.
 
 - a service's "Completed" label
 - a reaction
@@ -671,13 +671,18 @@ coverage because silence alone cannot identify what the reviewer inspected.
 
 ### Count requests before dispatch
 
-The driver reconciles consumed rounds, pending results and remaining authority
-with the [direct review records](./github-delivery.md#direct-review-records).
-Carry counts across route changes. Trial permission alone gives no credit
-for the selected delivery review or extra rounds. If mixed use, counting
-or the next permitted round is unclear, stop before dispatch and refer the
-conflict to the migration lead. For example, after three delivery rounds,
-keep all three on record while the effect of a trial remains unsettled.
+As the driver, reconcile the [direct review records](./github-delivery.md#direct-review-records)
+before dispatch.
+
+- Carry consumed rounds across route changes.
+- Reconcile pending results.
+- Check remaining authority. Trial permission alone gives no credit for the
+  selected delivery review or extra rounds.
+
+Stop before dispatch and refer the conflict to the migration lead if mixed
+use, counting or the next permitted round is unclear. For example, after
+three delivery rounds, keep all three on record while the effect of a trial
+remains unsettled.
 
 Number rounds consecutively from one. Before dispatch, verify that the round
 equals the prior consumed count plus one. Stop on a mismatch. Count each

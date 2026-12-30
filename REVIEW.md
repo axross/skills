@@ -134,9 +134,15 @@ and [severity rules](#severity-vocabulary-for-posted-reviews) for full coverage.
 Only the assigned reviewer submits one advisory `COMMENT` review on the PR.
 Start the summary and each inline comment with `<!-- ai-agent -->` on its own
 line. Put every anchorable finding inline at its diff position. Explain each
-unanchored finding and why it lacks an anchor in the summary. For each coverage
-gap, identify the missing material or check, why it went unchecked and whether
-it was reachable. Only full coverage with zero findings is clean.
+unanchored finding and why it lacks an anchor in the summary.
+
+For every coverage gap, answer these questions in the summary.
+
+- Which material or check did you miss?
+- Why did it go unchecked?
+- Was it reachable?
+
+Only full coverage with zero findings is clean.
 
 Connect the result to the request in every summary.
 
