@@ -34,7 +34,7 @@
     "declarative-component-ui": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "582578fca43867dda88ba48300e064de533d2583d5b360f9ad5d594adcb3ecb7"
+      "computedHash": "dfbef4adbd216cf09a1e8e4b9addfe77ec2808c7216a6d946e97ec7bcc5f31d4"
     },
     "effective-data-querying": {
       "source": "./skills",

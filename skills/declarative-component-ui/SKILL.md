@@ -1,6 +1,6 @@
 ---
 name: declarative-component-ui
-description: Implementing, refactoring or reviewing declarative web and native UI, including components, styles, screen navigation and displayed data. Use for a list that scrolls poorly, broken dark mode, a deep link that opens the wrong screen or a stale view after saving. Interface design sets flow and visual intent. Projects own framework conventions, builds, deployment, server operations, transport, persistence and general remote state. Covers props, events, state, memoization, testability, tokens, adaptive layouts, nested navigators, providers, rendering boundaries, loading, empty and error states, local edits and component output reuse.
+description: Implementing, refactoring or reviewing declarative web and native UI. Interface design sets flow and visual intent. Projects own framework conventions, builds, deployment, server operations, transport, persistence and general remote state. Use for components, styles, screen navigation and displayed data. Diagnose a list that scrolls poorly, broken dark mode, a deep link that opens the wrong screen or a stale view after saving. Covers props, events, state, memoization, testability, tokens, adaptive layouts, nested navigators, providers, rendering boundaries, loading, empty and error states, local edits and component output reuse.
 user-invocable: false
 ---
 
