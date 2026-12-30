@@ -157,18 +157,20 @@ independent reviewer inspected. It is inactive. Follow the
 Neither the proposal nor a successful trial grants posting authority.
 Before activation, ordinary direct Codex posting stays disabled.
 
-Keep proposed instructions separate from trusted policy. Refer any conflict
-with the common review rules to the migration lead before making local
-changes. Hold the affected step until the conflict is settled.
+The migration lead owns the shared review design. Keep proposed instructions
+separate from trusted policy. Refer any conflict with the common review rules
+to the lead before making local changes. Hold the affected step until the
+conflict is settled.
 
 ### Check the migration PR
 
-The PR preparing this migration requires an independent review. The designated
-session implementing the change or opening the PR must launch a fresh reviewer
-subagent on its own host. Only that reviewer may submit one advisory
-`COMMENT`. The driver must open the actual PR review and verify it against
-the assignment and private return. Legacy triggers and CI review cannot meet
-this requirement. A private review or trial cannot substitute for this review.
+The PR for [issue #1254](https://github.com/axross/skills/issues/1254)
+requires an independent review. The designated session implementing the change
+or opening the PR must launch a fresh reviewer subagent on its own host.
+Only that reviewer may submit one advisory `COMMENT`. The driver must open
+the actual PR review and verify it against the assignment and private return.
+Legacy triggers and CI review cannot meet this requirement. A private review
+or trial cannot substitute for this review.
 
 Stop before requesting paid operations or automation. Leave unrelated CI
 and branch protections intact.
@@ -196,18 +198,30 @@ direct delivery nor creates a local exception.
 
 ### Verify the reference pair
 
-Use one reviewed, maintainer-accepted immutable reference commit for both
-[`.claude/agents/reviewer.md`](../../.claude/agents/reviewer.md) and
-[`.codex/agents/reviewer.toml`](../../.codex/agents/reviewer.toml). The
-definitions carry the model and tool restrictions. Copy both verbatim only
-after local approval so both hosts test the same rules.
+Use the migration lead's restricted record as the authority for both
+reviewer definitions. It must name the exact source repository, the one
+immutable revision reviewed and accepted by the maintainer, and the
+reference owner. Check that the record lists both paths with the Git blob
+ID and checkout SHA-256 for each.
 
-Before delivery, at each proposed PR head and on `main` after merge, compare
-each file's Git blob ID and checkout SHA-256 with the same reference commit.
-Both comparisons must match for both paths. Record the revision, paths,
-method and sanitized results in the PR **Acceptance criteria** when authorized.
-Stop on drift or a missing reference. Send corrections to the reference owner
-and repeat the comparisons everywhere.
+- [`.claude/agents/reviewer.md`](../../.claude/agents/reviewer.md)
+- [`.codex/agents/reviewer.toml`](../../.codex/agents/reviewer.toml)
+
+Verify the source repository and revision against that record before
+comparing files. Stop and refer any missing, mismatched or unverifiable
+record or source to the lead. Reject a different historical source even
+if its files match.
+
+Copy both definitions verbatim only after local approval so both hosts test
+the same model and tool restrictions. Before delivery, at each proposed PR
+head and on `main` after merge, compare each file's Git blob ID and checkout
+SHA-256 with the verified source and the record. Both values must match for
+both paths. Stop on drift. Send corrections to the recorded owner and repeat
+the checks everywhere.
+
+Keep the source identity and reference record private. When authorized,
+record the tested local revision, paths, method and sanitized results in
+the PR **Acceptance criteria**.
 
 ### Dispatch a direct review
 
@@ -254,10 +268,10 @@ response.
 
 ### Qualify each host
 
-For each trial and post-adoption check, the designated driver compares
-runtime evidence with the trusted revisions. Files on disk and a plausible
-report cannot reveal a stale or shadowing definition. Verify the following
-on Claude Code and Codex independently.
+As the designated driver, compare runtime evidence with the trusted revisions
+for each trial and post-adoption check. Files on disk and a plausible report
+cannot reveal a stale or shadowing definition. Verify the following on
+Claude Code and Codex independently.
 
 - Identify the selected reviewer definition and the trusted policy revision
   actually loaded. Compare both with the approved inputs.
@@ -301,17 +315,16 @@ is open.
    Retirement cannot release another authority's hold. Only the original
    authority can lift it by a separate explicit release.
 
-Before activation and retirement, the driver and maintainer inspect authorized
-read-only views of effective branch protections and automatic review settings.
+Before activation and retirement, inspect authorized read-only views of
+effective branch protections and automatic review settings with the maintainer.
 Missing evidence blocks the transition. A route change must preserve protections
 and manual coverage.
 
 ### Check the preparation offline
 
-The driver traces both hosts through the proposed rules with hypothetical
-inputs. These checks require no dispatch, posting, paid usage or automation.
-They establish what the instructions require. Live qualification needs its
-own approvals and evidence.
+As the driver, trace both hosts through the proposed rules with hypothetical
+inputs. Check the instructions without dispatch, posting, paid usage or
+automation. Live qualification needs its own approvals and evidence.
 
 Compare the checkout with the trusted base. Verify both discovery paths and
 [reference parity](#verify-the-reference-pair). Confirm current route selection,
@@ -323,6 +336,11 @@ a time and check the expected outcome.
 
 #### Check authority and dispatch
 
+Test the preparation and review prerequisites before dispatch.
+
+- Substitute a historical source with identical files. Expect a stop and
+  referral to the migration lead before comparing files. Repeat with the
+  authoritative record missing or unverifiable.
 - Give only the standing grant for this preparation. Stop before a legacy
   trigger, paid operation or automation. Post-push review and Ready stay unmet.
 - Require a same-host subagent for the migration PR under current policy.
@@ -368,6 +386,8 @@ Each case below prevents posting.
 
 #### Check the result and its currency
 
+Compare the posted review with the private return and current PR material.
+
 - Match a submitted inline finding to the original and its anchor. Expect a
   completed round with a finding to address.
 - Provide full coverage and both totals at zero. Expect a clean result.
@@ -383,6 +403,8 @@ Each case below prevents posting.
 
 #### Check recovery and limits
 
+Trace each interruption or coverage gap through the next permitted action.
+
 - Simulate partial publication and a lost reply. Reconcile both sources before
   retry. Preserve a verified result. An unknown outcome stays pending.
 - Leave required material unreachable. Expect no retry without a valid exclusion.
@@ -392,6 +414,8 @@ Each case below prevents posting.
   is necessary.
 
 #### Check rollout gates
+
+Test whether each stage can proceed with the available approvals and evidence.
 
 - Withhold each stage approval in turn. Expect the corresponding step to stop.
 - Remove clearance or either host's qualification evidence. Expect activation
@@ -406,8 +430,10 @@ alongside the required independent reviews.
 
 ## Review a change to the review arrangement through the session's own route
 
-For this migration PR, [check the review requirements](#check-the-migration-pr)
-before relying on the ordinary host route.
+Before requesting post-push review for the PR linked to
+[issue #1254](https://github.com/axross/skills/issues/1254),
+[check the migration requirements](#check-the-migration-pr). For later PRs,
+use the route in force for the session's host.
 
 A change to this document, to [Claude CI Reviewer Controls](./review-automation.md),
 to [`REVIEW.md`](../../REVIEW.md), to

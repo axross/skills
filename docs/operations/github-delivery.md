@@ -243,11 +243,13 @@ with the actual PR.
 - The posting identity, working directory, enforced and instruction-only
   restrictions and remaining write paths.
 
-Keep private reviews, originals, raw handoffs, workspace details and runtime
-identifiers in the agreed restricted location. Publish only authorized,
-sanitized outcomes and safe correlation metadata at the agreed destination.
-Keep the submitted review on its PR. Do not copy private evidence into the
-delivery record.
+For direct reviews and trials, keep private reviews, originals, raw handoffs,
+workspace details and runtime identifiers in the agreed restricted location.
+Publish only authorized, sanitized outcomes and safe correlation metadata
+at the agreed destination. Keep the submitted review on its PR. Do not copy
+private evidence into the delivery record. Follow
+[the separate handoff procedure](#publish-deferred-pre-push-handoffs)
+for deferred pre-push findings.
 
 ## Publish deferred pre-push handoffs
 
