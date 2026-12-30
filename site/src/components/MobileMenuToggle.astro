@@ -2,17 +2,15 @@
 import Menu from "@lucide/astro/icons/menu";
 import X from "@lucide/astro/icons/x";
 import { toLang, ui } from "../i18n";
-import { getSkills } from "../skills";
 
 const lang = toLang(Astro.locals.starlightRoute.locale);
-const count = (await getSkills(lang)).length;
 ---
 
 {/* A row under the header instead of Starlight's round button. It opens the same pane. */}
 <button type="button" popovertarget="starlight__sidebar" class="pick print:hidden">
   <Menu class="open" aria-hidden="true" />
   <X class="close" aria-hidden="true" />
-  {ui[lang].allSkills(count)}
+  {ui[lang].skillsAndArticles}
 </button>
 
 <style>

@@ -68,16 +68,21 @@ Claude Code and Codex are supported. Other agents that read Agent Skills can
 use the skills too. See the
 [agent IDs](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
 
-## Check that your agent uses it
+## <span id="check-that-your-agent-uses-it" />Check skill availability and access
 
 1. Start a new session in your project.
 2. Check that the agent sees the skill. In Claude Code, ask
    `What skills are available?` In Codex, run `/skills`, or type `$` and look
    for it.
-3. Give it a task the skill is for, such as adding a test for Unit Testing. Look
-   for the agent loading the skill, or reading its `SKILL.md`. If it does not,
-   name it: type `$unit-testing` in Codex, or ask Claude to use the <span class="keep-name">unit-testing</span>
-   skill.
+3. Give the agent a task suited to the skill. For Unit Testing, ask it to add
+   a test. Check whether the agent loads the skill or reads its `SKILL.md`
+   directly. Check which copy the agent opened.
+
+   If you see neither a load nor a direct read, name the skill explicitly.
+   For Unit Testing, type `$unit-testing` in Codex or ask Claude to use the <span class="keep-name">unit-testing</span> skill.
+
+To find out how the instructions shaped a decision, see
+[How to tell whether an agent used a skill](/thinking/skill-evidence/).
 
 In Claude Code, most of these skills are not `/` commands. Claude loads them
 itself.

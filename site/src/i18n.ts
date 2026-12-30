@@ -11,6 +11,8 @@ export const installPath = (lang: Lang) => `${prefix(lang)}/install/`;
 
 const en = {
   skills: "Skills",
+  skillsAndArticles: "Skills and articles",
+  thinking: "Thinking",
   install: "Install",
   copyLine: "Copy this line: ",
   copiedLine: "Copied the line.",
@@ -46,6 +48,8 @@ const en = {
 
 const ja: typeof en = {
   skills: "スキル",
+  skillsAndArticles: "スキルと記事",
+  thinking: "考え方",
   install: "インストール",
   copyLine: "この行をコピー：",
   copiedLine: "この行をコピーしました。",

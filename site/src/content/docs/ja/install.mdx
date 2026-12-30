@@ -46,11 +46,15 @@ Code Reviewを入れると（全部入れる場合も同じです）、Claude Co
 
 対応しているのはClaude CodeとCodexです。Agent Skillsを読めるほかのエージェントでも使えます。指定に使うIDは[エージェントIDの一覧](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)にあります。
 
-## 使われているか確かめる
+## <span id="使われているか確かめる" />スキルが見つかり、読めるか確かめる
 
 1. プロジェクトで新しいセッションを始めます。
 2. エージェントがスキルを認識しているか確かめます。Claude Codeでは`What skills are available?`と聞きます。Codexでは`/skills`を実行するか、`$`を入力して一覧にあるか見ます。
-3. そのスキルが役立つ仕事を頼みます。Unit Testingなら、テストの追加です。エージェントがスキルを読み込むか、`SKILL.md`を読めば使われています。使われないときは、名前を指定します。Codexでは`$unit-testing`と入力し、Claude Codeでは「<span class="keep-name">unit-testing</span>スキルを使って」と頼みます。
+3. 選んだスキルが役立つ作業を頼みます。たとえばUnit Testingなら、テストの追加を頼みます。エージェントがスキルを読み込んだか、`SKILL.md`を直接読んだかを確認します。どのコピーを開いたかも確かめます。
+
+   どちらも確認できなければ、スキル名を指定します。Unit Testingなら、Codexでは`$unit-testing`と入力し、Claude Codeでは「<span class="keep-name">unit-testing</span>スキルを使って」と頼みます。
+
+その指示が作業中の判断にどう影響したかは、[エージェントがスキルを使ったか、どう確かめる？](/ja/thinking/skill-evidence/)で確認できます。
 
 Claude Codeでは、このライブラリのほとんどのスキルは`/`のコマンドとして呼び出せません。Claudeが自分で読み込みます。
 
