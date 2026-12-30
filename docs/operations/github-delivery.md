@@ -236,18 +236,24 @@ Use the review locator for correlation. A direct round has no trigger comment
 or CI run to cite. Track partial or uncertain effects in `Recovery` under
 [direct review completion and recovery](./development-workflow.md#direct-review-completion-and-recovery).
 
-The reviewer returns the following to the driver privately for comparison
-with the actual PR.
+A complete private return from the reviewer to the driver includes the
+following evidence for comparison with the actual PR.
 
 - The assignment.
 - The actual repository and PR.
 - The reviewed base, head, diff and PR acceptance criteria.
 - The original summary, inline texts and anchors retained before submission.
-- The outcome and the review URL if known.
+- The outcome and the submitted review URL.
 - The scope checked and each gap, including reachability.
 - The posting identity and working directory.
 - The restrictions the host enforced and those followed by instruction alone.
 - Remaining write paths.
+
+For failure or uncertainty, report the outcome privately with the available
+evidence. Include the URL if known and state when it is unknown. This report
+cannot complete the round. Follow
+[direct recovery](./development-workflow.md#match-the-submitted-review)
+without reposting or resuming the reviewer.
 
 For direct reviews and trials, keep private evidence in the agreed restricted
 location and out of the delivery record. Protect all of the following.
@@ -260,6 +266,12 @@ Publish only authorized, sanitized outcomes and safe correlation metadata
 at the agreed destination. Keep the submitted review on its PR. For #1254,
 a general grant cannot release protected findings. Before any disclosure,
 check the [deferred handoff restrictions](#publish-deferred-pre-push-handoffs).
+
+## Protect reviewer identities for issue 1254
+
+Keep reviewer instance IDs only in restricted private state for every #1254
+review, including private plan and pre-push reviews. Use a permitted private
+channel for cleanup. Never copy those IDs into public records.
 
 ## Publish deferred pre-push handoffs
 

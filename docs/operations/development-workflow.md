@@ -704,6 +704,7 @@ The driver opens the actual PR review and compares it with the assignment and
 [private return](./github-delivery.md#direct-review-records). Only a submitted
 `COMMENTED` review can complete the round. Check each condition independently.
 
+- Match the submitted review URL in the private return to the actual PR review.
 - Match the author to the adopted operator and the review to the assigned
   reviewer, request and round. A shared login alone cannot prove authorship.
 - Compare the markers and exact summary and inline texts with the originals.
@@ -720,12 +721,13 @@ The driver opens the actual PR review and compares it with the assignment and
 Keep completion pending in each of these cases.
 
 - A mismatch
+- An unknown or missing review URL in the private return
 - Missing evidence
 - A partial post
 
 Reconcile the PR and private return before considering another request. A
-lost response can hide success. Never repost, use a proxy or switch to a
-trigger. Preserve valid results and apply the existing
+lost response can hide success. Never repost, resume the reviewer, use a
+proxy or switch to a trigger. Preserve valid results and apply the existing
 [finding dispositions](./github-delivery.md#finding-dispositions).
 
 ### Resolve gaps before another round

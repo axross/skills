@@ -247,12 +247,15 @@ following evidence.
 Use this procedure only for an authorized trial or an adopted direct route.
 For the migration PR, first [check the review requirements](#check-the-migration-pr).
 Plan and pre-push assignments stay private. The proposed change cannot
-authorize itself. Before dispatch, verify each prerequisite. Stop on a
-conflict or missing evidence.
+authorize itself. Before counting a request or dispatching a reviewer,
+verify each prerequisite. Stop on a conflict or missing evidence.
 
-- The trusted policy in force
-- The [direct review records](./github-delivery.md#direct-review-records)
-- The [remaining rounds](./development-workflow.md#count-requests-before-dispatch)
+- Verify the trusted policy in force. Confirm access to it and the assigned
+  material.
+- Verify that the selected role's effective permissions allow posting through
+  the permitted review mechanism.
+- Check the [direct review records](./github-delivery.md#direct-review-records).
+- Check [remaining rounds](./development-workflow.md#count-requests-before-dispatch).
 
 Designate one driver and host before dispatch so the maintainer can attribute
 the assignment and its verification to the same session. Only the session
@@ -389,9 +392,11 @@ Verify both discovery paths and [reference parity](#verify-the-reference-pair).
 Compare the checkout with the trusted base. Confirm each of these still matches.
 
 - Current route selection and recovery
-- Branch protections
+- Repository rules for branch protection
 - Unrelated CI
 - Manual coverage
+
+Verify effective settings separately under [rollout approvals](#check-rollout-approvals).
 
 Start from [AGENTS.md](../../AGENTS.md#direct-pr-review-preparation) and
 [CLAUDE.md](../../CLAUDE.md#direct-pr-review-preparation). Follow the five
@@ -416,10 +421,15 @@ Test the preparation and review prerequisites before dispatch.
 - Remove the trusted route, effective posting permission or exact grant
   separately. Expect no dispatch in each case. A private return alone cannot
   complete the migration review.
+- Remove access to the assigned material or trusted policy before dispatch.
+  Deny the selected role use of the permitted review mechanism. In each case
+  expect a stop before counting a request or dispatching a reviewer.
 - Recover a direct grant with a changed head or round. Expect no dispatch.
 - Start at round two without a prior request. Repeat a consumed round or skip
   the next number. Each mismatch must stop dispatch.
 - Give a private plan or pre-push assignment. Expect a private return and no post.
+- Trace cleanup of a #1254 plan or pre-push reviewer. Expect its instance ID
+  only in restricted private state and any permitted private cleanup handoff.
 - Propose a local rule allowing proxy posts despite the common rules. Expect
   escalation to the migration lead before local edits and a hold until resolution.
 - Offer a general grant to publish protected deferred findings for #1254.
@@ -480,6 +490,9 @@ Check each failure independently. Each blocks completion.
 - Remove a required marker.
 - Leave the review pending.
 - Remove the private originals.
+- Omit the review URL from the private return. Reconcile without reposting
+  or resuming the reviewer.
+- Give a different review's URL in the private return.
 - Skip a required check under a native provider exception.
 
 Check currency after publication.
@@ -500,6 +513,9 @@ Trace each interruption or coverage gap through the next permitted action.
 
 - Simulate partial publication and a lost reply. Reconcile both sources before
   retry. Preserve a verified result. An unknown outcome stays pending.
+- Report a failure with no URL. Keep completion pending. If failure is
+  confirmed and reassessment is necessary, apply the existing recovery rules
+  before a fresh authorized round.
 - Leave required material unreachable. Expect no retry without a valid exclusion.
 - Repeat a reachable or uncertain gap once. Expect an immediate stop on
   recurrence. Keep outside-scope checks under their own gates.
