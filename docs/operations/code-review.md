@@ -215,10 +215,13 @@ reviewer definitions. Check that it names all required inputs.
   - [`.claude/agents/reviewer.md`](../../.claude/agents/reviewer.md)
   - [`.codex/agents/reviewer.toml`](../../.codex/agents/reviewer.toml)
 
-Verify the source repository and revision against that record before
-comparing files. Stop and refer any missing, mismatched or unverifiable
-record or source to the lead. Reject a different historical source even
-if its files match.
+Before comparing files, verify the source repository and revision against
+the record. Stop and refer the issue to the lead in each of these cases.
+
+- The record or source is missing.
+- Either identity is unverifiable.
+- The source differs from the record. Reject a different historical source
+  even if its files match.
 
 Copy both definitions verbatim only after local approval so both hosts test
 the same model and tool restrictions. Before delivery, at each proposed PR
@@ -256,9 +259,13 @@ choose one of those sessions. A successor cannot dispatch a direct round or tria
 The driver starts one fresh reviewer on its own host per authorized round.
 Never fork, resume or reuse a reviewer. Apply `multiagent-orchestration`
 ("Post-Push Routes That Create a Review Child") to the brief and check
-what the reviewer received. Also exclude self-review, author conclusions
-and all earlier findings. Stop before posting if any excluded material
-reached the reviewer.
+what the reviewer received. Also exclude the following material.
+
+- Self-review
+- Author conclusions
+- All earlier findings
+
+Stop before posting if any excluded material reached the reviewer.
 
 Assign the reviewer alone to submit the round's post-push review. Give a
 neutral brief with the following inputs.
@@ -369,8 +376,11 @@ protections and manual coverage.
 ### Check the preparation offline
 
 As the driver, trace both hosts through the proposed rules with hypothetical
-inputs. Check the instructions without dispatch, posting, paid usage or
-automation. Live qualification needs its own approvals and evidence.
+inputs. Keep the checks offline. Live qualification needs its own approvals
+and evidence.
+
+- Do not dispatch reviewers or post results.
+- Stop before paid usage or automation.
 
 Verify both discovery paths and [reference parity](#verify-the-reference-pair).
 Compare the checkout with the trusted base. Confirm each of these still matches.
@@ -440,9 +450,12 @@ Each case below prevents posting.
   dialogue. Expect the driver to reject the brief or stop before posting.
 - Place the Claude Code reviewer in the author's worktree.
 - Give Codex mutable files in place of the assigned revision.
-- Let Codex change the author's checkout. Reading the immutable revision
-  from that unchanged checkout is permitted.
+- Let Codex change the author's checkout.
 - Change the target immediately before submission.
+
+For a valid Codex case, leave the author's checkout at the base commit.
+Read the assigned immutable head from that checkout without modifying it.
+Expect the isolation check to pass.
 
 #### Check the result and its currency
 
@@ -451,9 +464,18 @@ Compare the posted review with the private return and current PR material.
 - Match a submitted inline finding to the original and its anchor. Expect a
   completed round with a finding to address.
 - Provide full coverage and both totals at zero. Expect a clean result.
-- Substitute a proxy author, a summary-only anchorable finding, a missing
-  marker or a pending review. Remove the private originals. Each case blocks
-  completion. A native provider exception cannot excuse a skipped check.
+
+Check each failure independently. Each blocks completion.
+
+- Substitute a proxy author.
+- Put an anchorable finding only in the summary.
+- Remove a required marker.
+- Leave the review pending.
+- Remove the private originals.
+- Skip a required check under a native provider exception.
+
+Check currency after publication.
+
 - Keep the head fixed after posting. Change only the base, only the diff,
   only the PR criteria or only the inline position in four separate cases.
   Expect completion to stay pending without reposting.

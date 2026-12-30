@@ -679,10 +679,15 @@ before dispatch.
 - Check remaining authority. Trial permission alone gives no credit for the
   selected delivery review or extra rounds.
 
-Stop before dispatch and refer the conflict to the migration lead if mixed
-use, counting or the next permitted round is unclear. For example, after
-three delivery rounds, keep all three on record while the effect of a trial
-remains unsettled.
+Stop before dispatch and refer the conflict to the migration lead if any
+of these questions remains open.
+
+- How do the rules apply when a PR combines a trial and delivery review?
+- Which requests count toward the limit?
+- Which round is permitted next?
+
+For example, after three delivery rounds, keep all three on record while
+the effect of a trial remains unsettled.
 
 Number rounds consecutively from one. Before dispatch, verify that the round
 equals the prior consumed count plus one. Stop on a mismatch. Count each
@@ -712,7 +717,12 @@ The driver opens the actual PR review and compares it with the assignment and
 - Check the actual scope and gaps against the required coverage and
   [report contract](../../REVIEW.md#proposed-direct-review-report).
 
-Keep completion pending for any mismatch, missing evidence or partial post.
+Keep completion pending in each of these cases.
+
+- A mismatch
+- Missing evidence
+- A partial post
+
 Reconcile the PR and private return before considering another request. A
 lost response can hide success. Never repost, use a proxy or switch to a
 trigger. Preserve valid results and apply the existing
