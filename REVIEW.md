@@ -138,7 +138,7 @@ where possible. Explain each unanchored finding and why it lacks an anchor
 in the summary.
 
 Identify the reviewed commit and any coverage gaps in the summary.
-For each gap, answer these questions.
+For each gap, answer the following questions:
 
 - Which material or check did you miss?
 - Why did it go unchecked?

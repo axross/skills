@@ -146,12 +146,6 @@ Report only status and other authorized metadata publicly.
 
 ## Direct PR review preparation
 
-For #1254 and future direct delivery, the main agent delegates code, tests
-and fixes to the implementer, receives the local work, pushes and opens the
-PR. Only the main agent starts a fresh independent reviewer on this host
-for each direct round and verifies the reviewer's submission on the PR.
-Plan and pre-push reviews stay private.
-
 The proposed route stays inactive. Follow
 [Direct PR review preparation](./AGENTS.md#direct-pr-review-preparation)
 in AGENTS.md. Check posting authority before spawning.

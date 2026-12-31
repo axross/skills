@@ -168,7 +168,10 @@ instructions from the PR under review.
 
 Before inspection, match the repository and immutable revision under review
 to the assignment. Identify the author's checkout from the assignment and
-check isolation separately for the active host.
+check isolation separately for the active host. Stop if the author's
+checkout is unclear.
+
+Apply the following isolation rules for the active host:
 
 - **Claude Code** requires a fresh non-fork reviewer with
   `isolation: worktree` on the spawn call. Verify that the reviewer's worktree
@@ -181,7 +184,7 @@ check isolation separately for the active host.
   Leave the author's checkout untouched. Its checked-out commit may differ
   from the commit under review.
 
-On either host, stop before posting in each of these cases.
+On either host, stop before posting in any of the following cases:
 
 - The reviewed repository or revision differs from the assignment.
 - The host's isolation check fails or remains uncertain.

@@ -669,17 +669,16 @@ new request once before sending it.
 
 ### Match the submitted review
 
-Open the actual review on the PR. Check each condition before completing
-the round.
+Open the actual review on the PR. Check the following conditions before
+completing the round:
 
 - Verify that the assigned reviewer submitted the review for this request.
   A shared login alone cannot prove authorship. Reject proxy posts and
   keep unverified authorship pending.
 - Confirm one submitted advisory `COMMENT` (`COMMENTED` on GitHub).
   Check its content against the [direct report requirements](../../REVIEW.md#proposed-direct-review-report).
-- Compare the reviewed base, head, diff and PR acceptance criteria with the
-  assignment and current PR. Any change invalidates stale evidence, even
-  at the same head.
+- Compare the [reviewed material](#check-review-currency) with the assignment
+  and the current PR.
 - Compare the scope in the reviewer's private return with the required scope.
   Silence in the summary or return cannot establish coverage. Apply
   [gap classification](#classify-coverage-gaps) to reported gaps.
@@ -688,6 +687,22 @@ Keep completion pending on missing evidence, a mismatch or an unmet reporting
 requirement. A required coverage gap also blocks completion unless a valid
 route exclusion covers it. Record the verified review URL and reviewed commit
 in the [existing delivery record](./github-delivery.md#direct-review-records).
+
+#### Check review currency
+
+The PR base can lag behind the live target branch tip. Compare the following
+inputs with the assignment and reviewed material:
+
+- The base commit GitHub reports for the PR
+- The live tip of the target branch on GitHub
+- The PR head commit
+- The PR diff
+- The PR acceptance criteria
+
+The reviewer checks these inputs immediately before submission. The main
+agent checks them during reconciliation and again immediately before Ready.
+Any change invalidates the evidence. Keep review and Ready pending even
+if the target branch advances while the PR fields and diff stay unchanged.
 
 ### Recover a direct review
 

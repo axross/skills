@@ -103,7 +103,7 @@ exact-head field. Evidence of the reviewed snapshot and material currency
 stays separate from the authorization scope. For direct review, use
 [Direct review records](#direct-review-records).
 
-For a hosted post-push review request, the record MUST include these fields.
+For a hosted post-push review request, record the following fields:
 
 - the exact trigger
 - the direct publication effects on the PR
@@ -214,20 +214,30 @@ dispatch. Verify the adopted operator and authority for the assigned reviewer's
 submission on this PR. Reuse valid grants within scope without asking again.
 A standing hosted grant cannot authorize direct posting.
 
-Use the existing [review entry](#review-state-fields) for the request and
-the verified review URL and reviewed commit. GitHub holds the submission.
+Use the existing [review entry](#review-state-fields) for the request.
+Record the PR base and live target branch tip separately. Add the verified
+review URL and reviewed commit after reconciliation. GitHub holds the submission.
 Record partial or unknown effects under `Recovery` and follow
 [direct review completion and recovery](./development-workflow.md#direct-review-completion-and-recovery).
 
-The reviewer returns privately to the main agent. Report the outcome, the
-review URL if known, the material and scope checked and any gaps. Identify
-the posting operator and the restrictions the host enforced, including
-remaining write paths. Report uncertainty for reconciliation on GitHub.
+The reviewer returns the following details privately to the main agent:
 
-Keep private review content, local paths, runtime identifiers and reference
-details out of public records. Publish only authorized, sanitized outcomes
-and safe correlation metadata. For #1254, a general grant cannot release
-protected findings. Check the [deferred handoff restrictions](#publish-deferred-pre-push-handoffs)
+- The outcome and review URL if known
+- The material and scope checked
+- Any gaps or uncertainty to reconcile on GitHub
+- The posting operator
+- The restrictions the host enforced and remaining write paths
+
+Keep the following details out of public records:
+
+- Private review content
+- Local paths
+- Runtime identifiers
+- Reference details
+
+Publish only authorized, sanitized outcomes and safe correlation metadata.
+For #1254, a general grant cannot release protected findings.
+Check the [deferred handoff restrictions](#publish-deferred-pre-push-handoffs)
 before disclosure.
 
 ## Protect reviewer identities for issue 1254
