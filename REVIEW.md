@@ -128,11 +128,14 @@ remain governed by the review completion evidence rules in
 Use this report only for an independently authorized direct review.
 [Code Review](docs/operations/code-review.md#dispatch-a-direct-review) owns
 dispatch. The provider exceptions above apply only to their hosted routes.
-Use the [mandatory checks](#mandatory-checks), [skill rubric](#skill-content-rubric)
-and [severity rules](#severity-vocabulary-for-posted-reviews) for full coverage.
+Apply the following requirements for full coverage:
+
+- [Mandatory checks](#mandatory-checks)
+- [Skill rubric](#skill-content-rubric)
+- [Severity rules](#severity-vocabulary-for-posted-reviews)
 
 Only the assigned reviewer submits one advisory `COMMENT` review on the PR.
-Never approve, merge or post through a proxy. Start the summary and each
+Never approve or merge. Never post through a proxy. Start the summary and each
 inline comment with `<!-- ai-agent -->` on its own line. Put findings inline
 where possible. Explain each unanchored finding and why it lacks an anchor
 in the summary.

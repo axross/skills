@@ -601,7 +601,7 @@ For a direct review, use
 for positive coverage evidence and recovery. Both routes use the
 [gap classification](#classify-coverage-gaps) below.
 
-Post-push review requires a posted result. None of these completes it.
+Post-push review requires a posted result. None of these completes it:
 
 - a service's "Completed" label
 - a reaction
@@ -628,9 +628,10 @@ Post-push review requires a posted result. None of these completes it.
 
 ### Classify coverage gaps
 
-Classify each item that the reviewer reports as not checked on either route.
 For direct reviews, [reconcile the submission](#direct-review-completion-and-recovery)
 before any repeat.
+
+On either route, classify each unchecked item using the following cases:
 
 - **Outside the required scope.** Examples are a result that only running code, a
   device or a measurement could settle, and material that the policy and the
@@ -683,9 +684,9 @@ completing the round:
   Silence in the summary or return cannot establish coverage. Apply
   [gap classification](#classify-coverage-gaps) to reported gaps.
 
-Keep completion pending on missing evidence, a mismatch or an unmet reporting
-requirement. A required coverage gap also blocks completion unless a valid
-route exclusion covers it. Record the verified review URL and reviewed commit
+Keep completion pending unless every check passes. A required coverage gap
+also blocks completion unless a valid route exclusion covers it.
+Record the verified review URL and reviewed commit
 in the [existing delivery record](./github-delivery.md#direct-review-records).
 
 #### Check review currency
@@ -823,11 +824,20 @@ that skill's "Checkpoint Qualification" separately to each of these:
 - pre-push review
 
 An earlier actor's availability, or a direct implementation, neither qualifies
-nor skips another checkpoint. For #1254 and future direct delivery, the
-main agent MUST delegate code, tests and fixes to an implementer. Stop the
-affected work if delegation is unavailable. Otherwise, the driver implements
-when delegation is unavailable or disallowed, and makes an edit whose brief
-would be longer than the diff.
+nor skips another checkpoint. For #1254 and future direct delivery, the main
+agent MUST delegate the following work to an implementer:
+
+- Initial code changes
+- Tests
+- Fixes
+
+Stop the affected work if delegation is unavailable or disallowed. For an
+edit whose brief exceeds the diff, check the [small edit exception](#delegate-small-edits)
+before assignment. Hold the edit if authority is missing or uncertain.
+
+For ordinary delivery outside this scope, the driver implements when
+delegation is unavailable or disallowed. The driver also makes an edit
+whose brief would be longer than the diff.
 
 The shared-writes rule among the
 [rules that bind an implementer](#rules-that-bind-an-implementer) binds the
@@ -837,6 +847,29 @@ driver and every other actor too.
 
 - MUST tell local `main` from `origin/main` in every assignment, because the two
   can differ.
+
+### Delegate small edits
+
+The proposal covers only #1254 and direct delivery on both hosts.
+Check the following conditions before assigning a small edit:
+
+- **Rule.** Under “Delegation Matrix” in `multiagent-orchestration`, the
+  driver makes an edit if its brief would be longer than the diff. The rule
+  was checked at `95b9513a2736ebe25e55d958f693357c4bbcadb4`.
+- **Counterexample.** A one-line correction after a direct review needs a
+  brief that identifies the approved revision and the finding.
+- **Practice.** The main agent assigns even that correction to the implementer.
+  This preserves the maintainer's separation of implementation from delivery.
+- **Current authority.** For #1254, the maintainer explicitly assigned fixes
+  to the implementer. Verify the original instruction and its scope in the
+  permitted private record. The assignment covers this migration only.
+- **Adoption.** Future use remains pending. Verify the maintainer's adoption
+  under the [register rules](./agent-skills.md#register) before relying on
+  the exception. The proposal itself grants no authority.
+- **Reassessment.** Recheck the exception if the matrix or assignment scope
+  changes. Stop relying on it if the conflict ends or its authority lapses.
+
+Honor the active host's restrictions in both cases.
 
 ### Configured Actors
 

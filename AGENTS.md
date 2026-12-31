@@ -192,22 +192,9 @@ the reviewer definitions grant authority. For #1254, stop before paid
 operations or automation, including scheduled check-ins, even under the
 standing grant.
 
-For this migration and future direct delivery, the main agent delegates code,
-tests and fixes to an implementer who returns local work. Only the main agent
-pushes, opens the PR and starts a fresh independent reviewer on the same host.
-The reviewer posts its own review. The main agent verifies it on GitHub.
-Plan and pre-push reviews return privately and cannot satisfy post-push review.
-
-Follow
-[Code Review](./docs/operations/code-review.md#prepare-direct-pr-review)
-for prerequisites, dispatch and rollout. Use
-[Claude Code Execution](./docs/operations/claude-code-execution.md#isolate-a-direct-review)
-for isolation and cleanup. Apply
-[REVIEW.md](./REVIEW.md#proposed-direct-review-report) for checks and reporting,
-[Development Workflow](./docs/operations/development-workflow.md#direct-review-completion-and-recovery)
-for completion and recovery, and
-[GitHub Delivery](./docs/operations/github-delivery.md#direct-review-records)
-for authority, attribution and evidence.
+Before assigning work for this migration or direct delivery, follow
+[direct dispatch](./docs/operations/code-review.md#dispatch-a-direct-review)
+and the [host isolation rules](./docs/operations/claude-code-execution.md#isolate-a-direct-review).
 
 ## Skill maintenance
 
