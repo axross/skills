@@ -178,7 +178,7 @@ To test a changed route on both tasks, see [Check What Each Reader Receives](./c
 
 ## Anti-Patterns
 
-Name each failure mode and its cost, and end in concrete guidelines, not only warnings.
+Symmetry costs reads.
 
 **Anti-Pattern Examples:**
 
@@ -190,6 +190,7 @@ Name each failure mode and its cost, and end in concrete guidelines, not only wa
 
 **Guidelines:**
 
+- SHOULD name each failure and cost and end with concrete rules.
 - MUST NOT split a skill for visual symmetry alone.
 - MUST keep one owner for a rule. Remove repeated requirements from the entry once its selection cue identifies the applicable procedure.
 - MUST NOT create nested reference directories unless the host project has explicitly adopted that structure.

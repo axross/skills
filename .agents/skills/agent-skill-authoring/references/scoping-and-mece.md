@@ -71,12 +71,11 @@ Host entry guidance explains how the active host's instruction hierarchy applies
 
 ## Classify Before Migrating
 
-A filename change does not demonstrate responsibility separation. A migration needs a small mapping from each affected paragraph or reference to its meaning and destination. That mapping also makes a dropped safeguard visible.
-
-For each affected passage, record its current locator, content class, detailed owner, and disposition: retained, split, moved, reduced to a conditional reference, or excluded from this change with a reason. Keep this record with the change's review evidence; no new permanent registry or machine-readable schema is required.
+Renaming a file can hide a lost safeguard. A passage map shows what survived.
 
 **Guidelines:**
 
+- MUST record each affected passage’s current locator, content class, detailed owner and disposition with the review evidence. Mark it retained, split, moved, reduced to a conditional reference or excluded with a reason. No permanent registry or schema is required.
 - MUST classify the affected paragraphs and reference routes before migrating them, including mixed passages that need splitting.
 - MUST preserve each moved safeguard's meaning and any policy values unless a separate approved decision changes them.
 - MUST remove the migrated detailed rule from its old location once its new owner is available, leaving only applicable routing under [cross-referencing.md](./cross-referencing.md).
@@ -99,14 +98,14 @@ The exception covers two shapes. The familiar one is a portable skill restating 
 
 ## Mechanism Beneath a Tool-Agnostic Owner
 
-Give the specific skill the **mechanism** (package, option, signature, command). Keep **judgment** (what is worth doing, when and why) with the tool-agnostic owner. One helpful explanation per section soon becomes a second policy that can drift independently.
+A vendor skill owns **mechanism** (package, option, signature, command). The tool-agnostic skill owns **judgment** (what, when and why). Competing policies drift.
 
 Classify the whole skill because each instance looks reasonable in isolation.
 
 1. List every section the new skill will carry.
 2. Classify each as **mechanism** — true only of this vendor or runner — or **judgment** — true of any tool in the category.
 3. For each judgment section, name the tool-agnostic owner and cut the section down to a deferral pointing at it.
-4. For each mechanism section, swap the vendor out in your head; a rule that still holds is judgment wearing a vendor's name.
+4. A rule that survives a vendor swap is judgment.
 
 **Example:**
 
@@ -114,6 +113,7 @@ Classify the whole skill because each instance looks reasonable in isolation.
 
 **Guidelines:**
 
+- MUST test each mechanism section by substituting another vendor or runner. Treat surviving rules as judgment.
 - MUST enumerate and classify every section as mechanism or judgment when adding a vendor- or runner-specific skill beneath a tool-agnostic one, rather than relying on spotting duplication while writing.
 - MUST name the tool-agnostic owner in each judgment section and reduce that section to a deferral, per the cross-reference rule in [body-content-style.md](./body-content-style.md).
 - MUST hold a judgment section retained under the [Portable Source Exception](#portable-source-exception) to that exception's bounds — shorter than the owner's treatment and naming the owner's topic — rather than treating portability as a licence to restate the rationale.

@@ -1,12 +1,10 @@
 # Checkpoint Placement
 
 A required checkpoint is a prerequisite for an action the actor could otherwise take.
-To place it, name the actor, the decision and the material that actor will already have reached by then.
 
 ## Place the Cue Before the Decision
 
-A writer can hand over a draft without ever selecting a review procedure.
-The existing route to the detailed owner can make the prerequisite visible:
+A handoff can bypass review. A cue exposes the prerequisite.
 
 ```markdown
 ## Reviewing Deliverables
@@ -16,11 +14,11 @@ See [review.md](./references/review.md) for:
 - fresh independent review required before handing over a substantive deliverable or using it for a decision
 ```
 
-Recording a consumed review round only follows selection of the review procedure,
-so its instruction belongs there. In the entry, even a quotation lookup would load it.
+Round logs belong in review. Entry detail costs every lookup.
 
 **Guidelines:**
 
+- MUST, before placement, name the actor, decision and material reached by that decision.
 - MUST use the narrowest existing selection point the actor is guaranteed to reach before acting. It may be a phase reference or the skill entry. If its cue already conveys the trigger and prerequisite, keep it.
 - MUST name the minimum missing prerequisite in that cue and link the detailed owner, or name it if outside the skill, when the actor could bypass the procedure. Paths out of a skill can break. Consolidate overlapping wording.
 - MUST keep obligations inside a selected procedure when the actor must already be there to take the action. Ordinary reference routes can simply describe the applicable situations.

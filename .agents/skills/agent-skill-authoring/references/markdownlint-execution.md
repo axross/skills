@@ -76,9 +76,7 @@ The supported exit contract is:
 standard rules default to enabled. Their options, warning severity and inline
 exceptions work through the public `markdownlint-cli2/markdownlint/promise`
 API. For example, `{"default": false, "MD009": {"br_spaces": 0}}` selects only
-the standard trailing-space check. Supply resolved standard-rule settings
-directly. A top-level `extends` in the CLI configuration or the API's
-`standardConfig` produces exit code 2.
+the standard trailing-space check. Top-level `extends` in CLI config or API `standardConfig` yields exit 2.
 
 The public runner and CLI reject null, arrays, booleans, numbers and strings
 as standard configuration with exit 2 before either rule pass. Omitted/undefined configuration retains
@@ -100,16 +98,15 @@ CLI2 alone is not this guarantee: it converts rule exceptions to diagnostics,
 so a crashed warning rule can exit successfully, even with its diagnostic
 hidden by an inline exception. Standard execution uses
 `handleRuleFailures: false`; custom execution records synchronous throws and
-rejected promises independently of severity. Results must cover every selected
-standard document, and successful custom callbacks witness every
-document/rule pair. A coverage gap or exception overrides green sub-pass
-results with exit 2. Completely disabled standard rules do not execute and
-are not a runtime-failure control.
+rejected promises independently of severity. A coverage gap or exception
+overrides green results with exit 2. Disabled standard rules never run and
+cannot test runtime failure.
 
 **Guidelines:**
 
 - MUST use `runValidation` or the bundled CLI for the protected execution contract; directly loading `createRules` into an arbitrary CLI2 config supplies no preflight, coverage or failure-ledger guarantee.
-- MUST pass standard configuration explicitly instead of relying on ambient CLI2 configuration discovery.
+- MUST supply a resolved non-null JSON standard-rule object explicitly. Ambient CLI2 settings do not apply.
+- MUST verify standard results for each selected document and a successful callback for each selected custom rule on each document, even when the rule skips that document.
 - MUST keep genuine advisories separate from infrastructure failures, even when both originate in warning rules.
 
 ## Consume the shared source context
@@ -408,16 +405,16 @@ The [audit checklist](./audit-checklist.md) covers local paths, targets and
 parent links. [Progressive disclosure](./progressive-disclosure.md) explains
 the flat reference layout and leading-dot link convention.
 
-**AS011 checks file paths.** In skill and reference bodies, write a local file
-link with an explicit `./` or `../` prefix. Both the resolved path and its
-symlink target must lie inside the owning skill directory. This applies to both
-hyperlinks and embedded Markdown image sources. For a linked image, the checker
-examines the outer link and the image source separately. For a non-Markdown
-destination only the boundary is checked, so a passing link
-does not establish that the payload exists. URI and protocol-relative links
-are skipped. The checker uses links parsed from Markdown, including used
-reference definitions for links and images. Code, comments, HTML attributes,
-unused definitions, image alt text and link titles do not supply file paths.
+**AS011 checks file paths.** Linked images have two checks, one per destination.
+For non-Markdown files only the boundary is checked. Existence remains unknown.
+URI and protocol-relative links are skipped. Parsed links include used reference
+definitions for links and images. Code, comments, HTML attributes, unused
+definitions, image alt text and link titles do not supply file paths.
+
+**Guidelines:**
+
+- MUST prefix every nonempty local file path in skill and reference bodies with `./` or `../`. The path ends before `?` or `#`.
+- MUST keep local links and image sources inside the owning skill before and after resolving symlinks.
 
 **AS012 checks Markdown targets and fragments.** A `.md` link or image source requires
 a readable UTF-8 file with the exact directory and filename spelling. In a

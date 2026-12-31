@@ -4,18 +4,18 @@ Apply this reference when auditing a skill tree for structure, discoverability, 
 
 ## Audit Order
 
-A useful audit moves from inventory to mechanics to judgment. Mechanical checks catch broken structure; content review catches overlap, stale assumptions, and missing project-specific guidance.
-
-1. Inventory skills and reference files.
-2. Verify skill discovery metadata (`description`) and parent `SKILL.md` links.
-3. Check frontmatter against the [frontmatter-and-naming](./frontmatter-and-naming.md) policy.
-4. Check parent routing-section format, section anatomy, and RFC-2119 guideline bullets.
-5. Check relative links outside code fences resolve, and that cross-skill references are topic-based rather than path links into another skill.
-6. Review content ownership and project fit.
-7. Report prioritized improvement items.
+A broken parent link can hide a rule. A working one can still point to the wrong owner.
 
 **Guidelines:**
 
+- SHOULD follow this order so a broken route surfaces before content review.
+  1. Inventory skills and references.
+  2. Verify discovery (`description`) and parent links.
+  3. Check [frontmatter](./frontmatter-and-naming.md).
+  4. Check parent routes, anatomy and RFC 2119 bullets.
+  5. Verify relative links outside fences and topic-based cross-skill references.
+  6. Review ownership and project fit.
+  7. Report priorities.
 - MUST inventory every `SKILL.md` and reference file under the skill root.
 - MUST verify each skill directory has exactly one parent `SKILL.md`.
 - SHOULD audit mechanical structure before judging writing quality.
@@ -23,9 +23,7 @@ A useful audit moves from inventory to mechanics to judgment. Mechanical checks 
 
 ## Runnable Structure Validator
 
-Install the [bundled CLI2 package](./markdownlint-setup.md) and declare the
-collections the project ships or reads. With the sample standard
-rules installed, check both a source collection and an installed collection:
+A passing source run can miss stale installed text.
 
 **Example:**
 
@@ -34,11 +32,7 @@ rules installed, check both a source collection and an installed collection:
   --config .markdownlint.json --corpus
 ```
 
-Every immediate skill needs a readable parent. The runner inventories those
-parents and every Markdown file below their `references/` directories.
-It reports each declared path, including both copies when the bytes match.
-Compare the checked paths and parent lists with the intended inputs. Compare
-files separately to confirm that installed copies match their sources.
+The runner needs one readable parent per skill. It inventories parents and all Markdown under `references/`, reporting paths even for identical copies.
 
 The [rule profiles](./markdownlint-execution.md) define AS001–AS013 for YAML,
 document anatomy, routes, examples, fences, local links and reference layout.
@@ -50,6 +44,9 @@ identify writing and budget questions for review.
 
 **Guidelines:**
 
+- MUST install the [bundled CLI2 package](./markdownlint-setup.md) and declare the collections the project ships or reads.
+- MUST check both source and installed collections when the sample standard rules are installed.
+- MUST match checked paths and parent lists to intended inputs. Compare all source files and installed copies byte for byte.
 - MUST treat exit 1 as a completed run with standard or mandatory errors. Fix the reported violations.
 - MUST investigate exit 2 before claiming coverage. An invalid input, configuration or tool failure, or an incomplete requested corpus measurement can produce this exit even when rule findings are also present.
 - MUST identify the declared roots when reporting a full run and label file- or rule-focused results as partial.
@@ -84,7 +81,7 @@ It exits 0 when no link was confirmed dead, 1 when one was, and 2 on a bad invoc
 
 ## Structural Checks
 
-Interpret YAML, anatomy, route, target and anchor findings via [profiles](./markdownlint-execution.md). Apply this checklist manually too. Judge host extensions against policy, handoff topics, unlabelled or nested rules and example quality. In Node, import `countObligations(text)` from `scripts/guidelines.mjs`. It counts top-level Guidelines dash items matching `RFC2119_RE`, excluding SHALL and SHALL NOT. A count gives no verdict.
+The [profiles](./markdownlint-execution.md) flag structure. A count gives no verdict. Node’s `countObligations(text)` in `scripts/guidelines.mjs` counts top-level Guidelines dash items matching `RFC2119_RE` except SHALL and SHALL NOT.
 
 **Example:**
 
@@ -94,6 +91,7 @@ find .claude/skills -name '*.md' -print | sort  # or .agents/skills
 
 **Guidelines:**
 
+- MUST audit manually too. Use the profiles for YAML, anatomy, routes, targets and anchors. Judge host extensions against policy, handoff topics, unlabelled or nested rules and example quality.
 - MUST check that every skill's frontmatter parses as YAML.
 - MUST assess any invocation-control fields under [frontmatter-and-naming.md](./frontmatter-and-naming.md#invocation-control-and-discovery-fields); missing host extensions are not portable-format failures.
 - MUST check parent reference routes against the [routing format](./progressive-disclosure.md#wiring-reference-files-from-the-index): a topic heading; the permitted direct form, or a `See ... for:` or `See ... when` link with descriptive bullets; no RFC-2119-style keywords in bullets; and no routing Guidelines block.
@@ -105,7 +103,7 @@ find .claude/skills -name '*.md' -print | sort  # or .agents/skills
 
 ## Content Review
 
-Content review asks whether each skill owns one coherent responsibility and supplies principles, facts or reasoned opinions beyond ordinary model behavior. A portable capability does not need project-specific commands to earn its place.
+Content review asks whether a skill owns one responsibility and adds principles, facts or reasoned opinions beyond ordinary model behavior. Portable skills can earn their place without local commands.
 
 **Review Questions:**
 
@@ -115,10 +113,11 @@ Content review asks whether each skill owns one coherent responsibility and supp
 
 > Does the skill explain a local command, fragile behavior, or convention that affects real work?
 
-For a changed route, apply [Check What Each Reader Receives](./checkpoint-placement.md#check-what-each-reader-receives). Record the site, role, phase and revision you observed. Label unobserved reads and outcomes unknown.
+A late read can miss the decision.
 
 **Guidelines:**
 
+- MUST apply [Check What Each Reader Receives](./checkpoint-placement.md#check-what-each-reader-receives) to changed routes. Log observed site, role, phase and revision. Mark unseen reads and outcomes unknown separately.
 - MUST identify duplicated source-of-truth rules across sibling skills.
 - SHOULD treat a self-contained `skills/`-sourced skill's restatement of a rule another skill owns — repo-native or portable — as the sanctioned Portable Source Exception (see [scoping-and-mece.md](./scoping-and-mece.md)) rather than a defect, provided it defers to the owner where present and reads as a summary rather than a second source of truth.
 - SHOULD flag a skill that presents as a document rather than as a capability — a document-style name, `description` opening, or H1 paragraph — per [capability-framing.md](./capability-framing.md).
@@ -129,7 +128,7 @@ For a changed route, apply [Check What Each Reader Receives](./checkpoint-placem
 
 ## Ownership and Portability Checklist
 
-Apply this checklist to the changed capability and the routes it changes, not as a mandate to migrate every neighboring skill. Record the inspected passages and dispositions with the review evidence; a checklist result is a static assessment, not proof that a host loaded or executed a skill.
+A static review of a changed capability and its routes leaves actual host loading and execution unknown.
 
 Each question is governed by its linked owner:
 
@@ -141,7 +140,7 @@ Each question is governed by its linked owner:
 
 **Guidelines:**
 
-- MUST apply this checklist when reviewing a change to skill ownership, cross-owner routing, or metadata portability.
+- MUST apply this checklist to the changed capability and changed routes when reviewing skill ownership, cross-owner routing or metadata portability changes. Record inspected passages and dispositions in the review evidence. This does not require migrating neighbors.
 - MUST report identified conflicts with their source passages and dispositions, distinguishing an in-scope correction from a sibling migration left unresolved.
 - MUST distinguish this static review from actual host loading and execution evidence; neither a checklist nor a structural pass establishes whole-host compatibility.
 

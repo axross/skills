@@ -59,7 +59,7 @@ For a component/framework responsibility study, the following illustrative categ
 
 ## Opportunities and incomplete populations
 
-An opportunity is a predeclared occasion on which one axis can be observed. Its population is not the set of records that happened to survive. Define applicability through the project's adopted domain contracts; the table below identifies evaluation populations, not a competing set of domain verdict rules:
+An opportunity is a predeclared chance to observe one axis. A lone pass can hide missing cells. Adopted domain contracts define applicability and verdicts.
 
 | Axis        | Predeclared population                                                                 | Distinction the report retains                                                                                 |
 | ----------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -68,10 +68,12 @@ An opportunity is a predeclared occasion on which one axis can be observed. Its 
 | Conformity  | Applicable output obligations, with common and added/removed obligations separated     | Acquisition coverage alone supplies no output verdict                                                          |
 | Guards      | Call/stage opportunities                                                               | Observed refusal differs from actual prevention                                                                |
 
-For three planned cells with one completed pass, one started partial result, and one unstarted cell, the population stays planned 3, started 2, completed 1. The surviving pass cannot become the primary success rate or a numeric treatment effect.
+One pass, one started partial and one unstarted cell give planned 3, started 2, completed 1. No primary rate or effect.
 
 **Guidelines:**
 
+- MUST retain the table’s distinctions. Keep late reads and parent-only evidence. Mark worker delivery unknown without worker evidence. Judge output separately.
+- MUST count only proven blocks as prevention. Fail guards that deny valid edits or whose refusals go ignored.
 - MUST declare each axis's opportunities before execution and report planned, observed-started, and observed-completed cells separately against that declaration.
 - MUST retain failure, unknown, partial, approval-wait, unsupported, and not-reached observations, as well as unstarted cells; none disappears because it lacks a successful verdict.
 - MUST name every rate's denominator and label any complete-case descriptive rate separately; an incomplete primary comparison, including an omitted factor in a recorded probe, has no numeric effect.
