@@ -93,16 +93,21 @@ With both installed, each checkpoint works as follows:
     [rules that bind an implementer](./development-workflow.md#rules-that-bind-an-implementer)
 
   Verify its local commits and self-review, and rerun the final check on the
-  integrated diff. The driver implements when delegation is unavailable or
-  disallowed, or when the brief would be longer than the diff.
+  integrated diff. Follow [Delegation](./development-workflow.md#delegation)
+  for implementation and fixes. For #1254 and future direct delivery, the
+  main agent receives local work from the implementer, then pushes and opens
+  the PR under the applicable gates.
 
 - **Pre-push review.** Qualify a fresh reviewer for each round. Private findings
   go to the driver. [Pre-push review](./development-workflow.md#pre-push-review)
   holds the gate, the last-round exception and the draft exception.
 - **Post-push review.** [Post-push review](./development-workflow.md#post-push-review)
   and [Review completion evidence](./development-workflow.md#review-completion-evidence)
-  hold the gate and the proof that the reviewer posted its own result. When the
-  route creates a child, `multiagent-orchestration` governs the brief, the tool
+  hold the gate and the proof that the reviewer posted its own result.
+  For direct reviews, use
+  [Direct review completion and recovery](./development-workflow.md#direct-review-completion-and-recovery)
+  for positive coverage evidence and the project budget. When the route
+  creates a child, `multiagent-orchestration` governs the brief, the tool
   restrictions and the cleanup.
 - **Recovery and reporting.** `goal-driven-development` recovers the pending
   checkpoint, revision, grants, consumed rounds and effects, an uncertain write

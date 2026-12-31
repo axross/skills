@@ -123,6 +123,34 @@ fresh-review requirements, contributor evidence and all other readiness gates
 remain governed by the review completion evidence rules in
 [Development Workflow](docs/operations/development-workflow.md).
 
+## Proposed direct review report
+
+Use this report only for an independently authorized direct review.
+[Code Review](docs/operations/code-review.md#dispatch-a-direct-review) owns
+dispatch. The provider exceptions above apply only to their hosted routes.
+Apply the following requirements for full coverage:
+
+- [Mandatory checks](#mandatory-checks)
+- [Skill rubric](#skill-content-rubric)
+- [Severity rules](#severity-vocabulary-for-posted-reviews)
+
+Only the assigned reviewer submits one advisory `COMMENT` review on the PR.
+Never approve or merge. Never post through a proxy. Start the summary and each
+inline comment with `<!-- ai-agent -->` on its own line. Put findings inline
+where possible. Explain each unanchored finding and why it lacks an anchor
+in the summary.
+
+Identify the reviewed commit and any coverage gaps in the summary.
+For each gap, answer the following questions:
+
+- Which material or check did you miss?
+- Why did it go unchecked?
+- Was it reachable?
+
+Only full required coverage with zero findings is clean.
+Follow [GitHub Delivery](docs/operations/github-delivery.md#direct-review-records)
+for the private return and public evidence boundaries.
+
 ## Severity Vocabulary for Posted Reviews
 
 The default posted vocabulary — Important and Nit — comes from `code-review`'s

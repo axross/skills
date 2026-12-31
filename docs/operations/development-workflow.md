@@ -113,6 +113,7 @@ Read each section before the step it covers:
 | Finish the initial implementation, before the first push           | [Pre-push review](#pre-push-review)                                                                 |
 | Write an issue or pull request record                              | [GitHub Delivery](./github-delivery.md)                                                             |
 | Request, verify or answer post-push review                         | [Post-push review](#post-push-review) and [Review completion evidence](#review-completion-evidence) |
+| Request, verify or recover a direct round                          | [Direct review completion and recovery](#direct-review-completion-and-recovery)                     |
 | Wait for a check, a review or a delegated result                   | [Waiting](#waiting)                                                                                 |
 | Bring in a moved base branch                                       | [Keep the Topic Branch Mergeable](#keep-the-topic-branch-mergeable)                                 |
 | Mark the pull request Ready                                        | [Ready gate](#ready-gate)                                                                           |
@@ -439,12 +440,14 @@ These three terms cover every review of a change:
 
 - **Plan review** is review of every deliverable before plan approval. The
   deliverables are investigation conclusions, plans and design options.
+  The reviewer returns privately to the driver.
 - **Pre-push review** is review of the initial implementation, after it is
   verified and before the first `git push`, and only then. Its findings return
   privately to the driver.
 - **Post-push review** is review of the pull request after it is opened. The
-  reviewer or the review service posts its own result, and that post is the
-  completion evidence. This review gates Ready.
+  reviewer or the review service posts its own result. This review gates Ready.
+
+Plan and pre-push reviews need no PR. Neither can satisfy post-push review.
 
 Each review runs once per requested round. Each round uses a fresh reviewer that
 is not:
@@ -587,10 +590,18 @@ Before the first request, check the change against
 [AGENTS.md](../../AGENTS.md#code-review-rules) states the route for each host.
 [Code Review](./code-review.md) owns each provider's setup and invocation. An
 unavailable route leaves the gate unmet.
+For the migration PR, first [check the review requirements](./code-review.md#check-the-migration-pr).
+For any direct review, follow [direct dispatch](./code-review.md#dispatch-a-direct-review)
+and never substitute a trigger or CI review.
 
 ## Review completion evidence
 
-A posted result completes post-push review. None of these does:
+For a direct review, use
+[Direct review completion and recovery](#direct-review-completion-and-recovery)
+for positive coverage evidence and recovery. Both routes use the
+[gap classification](#classify-coverage-gaps) below.
+
+Post-push review requires a posted result. None of these completes it:
 
 - a service's "Completed" label
 - a reaction
@@ -606,16 +617,21 @@ A posted result completes post-push review. None of these does:
   - the acceptance criteria in the pull request
 - MUST require the post to meet the arrangement that
   [REVIEW.md](../../REVIEW.md) adopts for the route.
-- MUST accept the items that a completed review does not mention as satisfied
-  for this gate. MUST NOT request a round only to get a statement on each check.
-  This rule accepts the risk of an omission the reviewer did not report. It does
-  not prove that a check ran.
+- For hosted reviews only, MUST accept items a completed review does not
+  mention as satisfied for this gate. MUST NOT request a round only to get
+  a statement on each check. This rule accepts the risk of an omission the
+  reviewer did not report. It does not prove that a check ran.
 - MUST keep the gate unresolved in any of these cases:
   - no identifiable post exists
   - the post says that required material or scope was not checked
   - a known requirement of the adopted arrangement is unmet
 
-Classify each item that the reviewer reports as not checked:
+### Classify coverage gaps
+
+For direct reviews, [reconcile the submission](#direct-review-completion-and-recovery)
+before any repeat.
+
+On either route, classify each unchecked item using the following cases:
 
 - **Outside the required scope.** Examples are a result that only running code, a
   device or a measurement could settle, and material that the policy and the
@@ -624,8 +640,9 @@ Classify each item that the reviewer reports as not checked:
 - **Required, and the route could reach it or whether it could is unknown.**
   MUST request review once more for that item, within the round cap and the
   grant. If the same item is reported again, stop and report a blocker. MUST NOT
-  spend the other rounds on it or change the route. Naming the missed files in a
-  trigger comment does not assign them to a reviewer with a fixed prompt.
+  spend the other rounds on it or change the route. For hosted reviews, naming
+  the missed files in a trigger comment does not assign them to a reviewer
+  with a fixed prompt.
 - **Required, and no reviewer on the route can read it.** MUST hold the gate,
   unless a route exclusion covers it.
 
@@ -643,6 +660,68 @@ gate stays unmet.
 MUST record each such item's class with the review result, and the exclusion's
 default-branch locator if one applies.
 
+## Direct review completion and recovery
+
+The main agent verifies the assigned review on GitHub. Apply the
+[project budget](#post-push-round-cap) and [extension rules](#decision-at-a-limit).
+Before dispatch, reconcile pending results and carry forward all consumed
+requests, including failures and requests on earlier routes. Record each
+new request once before sending it.
+
+### Match the submitted review
+
+Open the actual review on the PR. Check the following conditions before
+completing the round:
+
+- Verify that the assigned reviewer submitted the review for this request.
+  A shared login alone cannot prove authorship. Reject proxy posts and
+  keep unverified authorship pending.
+- Confirm one submitted advisory `COMMENT` (`COMMENTED` on GitHub).
+  Check its content against the [direct report requirements](../../REVIEW.md#proposed-direct-review-report).
+- Compare the [reviewed material](#check-review-currency) with the assignment
+  and the current PR.
+- Compare the scope in the reviewer's private return with the required scope.
+  Silence in the summary or return cannot establish coverage. Apply
+  [gap classification](#classify-coverage-gaps) to reported gaps.
+
+Keep completion pending unless every check passes. A required coverage gap
+also blocks completion unless a valid route exclusion covers it.
+Record the verified review URL and reviewed commit
+in the [existing delivery record](./github-delivery.md#direct-review-records).
+
+#### Check review currency
+
+The PR base can lag behind the live target branch tip. Compare the following
+inputs with the assignment and reviewed material:
+
+- The base commit GitHub reports for the PR
+- The live tip of the target branch on GitHub
+- The PR head commit
+- The PR diff
+- The PR acceptance criteria
+
+The reviewer checks these inputs immediately before submission. The main
+agent checks them during reconciliation and again immediately before Ready.
+Any change invalidates the evidence. Keep review and Ready pending even
+if the target branch advances while the PR fields and diff stay unchanged.
+
+### Recover a direct review
+
+After a lost response, check GitHub before considering another request.
+Preserve a verified submission. If coverage remains unconfirmed, keep
+completion pending. An unknown outcome permits no retry. Only a confirmed
+failure requiring reassessment permits a new request for the same material
+within the remaining budget and authority. Never repost or resume a reviewer.
+
+For a verified submission with reported gaps, follow the
+[coverage rules](#classify-coverage-gaps) separately. A reachable or
+uncertain required gap permits one authorized repeat. Stop on recurrence.
+Keep out-of-scope checks under their own gates.
+
+The main agent handles [findings](./github-delivery.md#finding-dispositions),
+delegates fixes to the implementer and starts a fresh reviewer when a fix
+requires reassessment.
+
 ## Ready gate
 
 A change is ready only when all of these hold:
@@ -651,6 +730,9 @@ A change is ready only when all of these hold:
 - Post-push review has converged. A valid, completed review exists, and every
   finding is fixed or dismissed by an authorized human. Later fixes have a fresh
   review or the human's explicit acceptance at the limit.
+- For direct review, the main agent MUST recheck [attribution and currency](#match-the-submitted-review)
+  on the PR immediately before Ready. Keep completion pending on any mismatch
+  or missing evidence.
 - No gap in pre-push review is open. Only the maintainer may decide otherwise,
   as [When no reviewer qualifies](#when-no-reviewer-qualifies) says.
 - The implemented plan revision is still approved, and no approved criterion is
@@ -688,6 +770,8 @@ when a new push or equivalent revision starts fresh checks.
 
 **Guidelines:**
 
+- For #1254, stop before starting automation, including subscriptions or
+  scheduled check-ins, even under the standing grant.
 - MUST end the turn and report the result as pending when no independent action
   remains. A delegated worker's notification route ends with its handback.
 - MUST NOT schedule a check-in unless no subscription route exists for the
@@ -715,9 +799,15 @@ when a new push or equivalent revision starts fresh checks.
 
 When the base branch moves and a topic branch conflicts, merge the current base
 into the topic branch and record any resolution in a new commit. Do not rebase,
-amend, reset away or force-push published history as conflict recovery. A clean
-base merge, or one whose conflicts are resolved only by regenerating files,
-needs the checks again but no post-push round.
+amend, reset away or force-push published history as conflict recovery. Rerun
+the checks after a clean base merge or one whose conflicts are resolved only
+by regenerating files. For hosted review, neither case requires another round.
+
+For direct reviews, [match the submitted review](#match-the-submitted-review)
+against the current PR after any base change, including either merge above.
+Keep stale results pending and follow
+[direct recovery](#direct-review-completion-and-recovery) before requesting
+another round.
 
 `goal-driven-development` ("When the base moves") covers what a moved base calls
 for. [Code Review](./code-review.md) owns which snapshot the selected provider
@@ -734,9 +824,20 @@ that skill's "Checkpoint Qualification" separately to each of these:
 - pre-push review
 
 An earlier actor's availability, or a direct implementation, neither qualifies
-nor skips another checkpoint. The driver implements when delegation is
-unavailable or disallowed, and makes an edit whose brief would be longer than
-the diff.
+nor skips another checkpoint. For #1254 and future direct delivery, the main
+agent MUST delegate the following work to an implementer:
+
+- Initial code changes
+- Tests
+- Fixes
+
+Stop the affected work if delegation is unavailable or disallowed. For an
+edit whose brief exceeds the diff, check the [small edit exception](#delegate-small-edits)
+before assignment. Hold the edit if authority is missing or uncertain.
+
+For ordinary delivery outside this scope, the driver implements when
+delegation is unavailable or disallowed. The driver also makes an edit
+whose brief would be longer than the diff.
 
 The shared-writes rule among the
 [rules that bind an implementer](#rules-that-bind-an-implementer) binds the
@@ -746,6 +847,29 @@ driver and every other actor too.
 
 - MUST tell local `main` from `origin/main` in every assignment, because the two
   can differ.
+
+### Delegate small edits
+
+The proposal covers only #1254 and direct delivery on both hosts.
+Check the following conditions before assigning a small edit:
+
+- **Rule.** Under “Delegation Matrix” in `multiagent-orchestration`, the
+  driver makes an edit if its brief would be longer than the diff. The rule
+  was checked at `95b9513a2736ebe25e55d958f693357c4bbcadb4`.
+- **Counterexample.** A one-line correction after a direct review needs a
+  brief that identifies the approved revision and the finding.
+- **Practice.** The main agent assigns even that correction to the implementer.
+  This preserves the maintainer's separation of implementation from delivery.
+- **Current authority.** For #1254, the maintainer explicitly assigned fixes
+  to the implementer. Verify the original instruction and its scope in the
+  permitted private record. The assignment covers this migration only.
+- **Adoption.** Future use remains pending. Verify the maintainer's adoption
+  under the [register rules](./agent-skills.md#register) before relying on
+  the exception. The proposal itself grants no authority.
+- **Reassessment.** Recheck the exception if the matrix or assignment scope
+  changes. Stop relying on it if the conflict ends or its authority lapses.
+
+Honor the active host's restrictions in both cases.
 
 ### Configured Actors
 
@@ -766,8 +890,10 @@ and `xhigh` for the reviewer. Only runtime evidence can verify what ran.
 
 The investigator answers a bounded question. The reviewer returns private
 plan or pre-push findings to the driver. Both request `sandbox_mode = "read-only"`.
-Their instructions forbid file writes and delegation. Both roles return their
-findings privately and must never publish them.
+Their instructions forbid file writes and delegation. The investigator never
+publishes. The reviewer may post only for an independently authorized assignment
+under [direct review](./code-review.md#dispatch-a-direct-review). Ordinary
+direct Codex posting stays disabled before activation.
 
 The implementer's delivery ends at a local commit. Post-push review uses the
 [host's designated route](#select-the-post-push-review-route).
@@ -784,10 +910,12 @@ The Claude Code definitions are under `.claude/agents/`:
 
 - `implementer.md` supplies the implementer. Its local results return to the
   driver. Choosing it does not delegate publication.
-- `reviewer.md` supplies the plan reviewer and the pre-push reviewer. It would
-  supply a post-push reviewer only on a fallback route, which the per-host routes
-  in [AGENTS.md](../../AGENTS.md#code-review-rules) leave unused. Its tool denial
-  covers editing tools and nested spawning, not every possible shell write.
+- `reviewer.md` supplies the plan reviewer and the pre-push reviewer. Its
+  publication exception requires an independently authorized assignment under
+  [direct review](./code-review.md#dispatch-a-direct-review). The
+  [host routes](../../AGENTS.md#code-review-rules) select the hosted reviewer
+  for ordinary delivery. The local role's tool denial covers editing tools
+  and nested spawning, not every possible shell write.
 - `investigator.md` supplies a reader for a bounded investigation question. An
   exact local lookup does not need it, and a host can prohibit that purpose.
 
@@ -809,7 +937,8 @@ or verified them, including whether `xhigh` takes effect for the Sonnet alias.
 
 The definitions were aligned once with axross/claude-loop-template at `df39a8b`.
 Nothing syncs them, so a later template change arrives only through a deliberate
-change here.
+change here. Follow [the reviewer pair rules](./code-review.md#verify-the-reference-pair)
+before changing either reviewer.
 
 They are configured candidates, not a ranking or a permission. A Claude Code
 session uses the matching actor when the assignment qualifies under the

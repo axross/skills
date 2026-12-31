@@ -79,7 +79,7 @@ these fields, and include conditional evidence only when relevant:
 | Execution        | Assignment scope and revision, execution mode/status, attempt count, self-review status and permitted evidence locator, latest result locator                                                               |
 | Actual material  | Commit/revision, uncommitted files or retrievable diff, evidence locators                                                                                                                                   |
 | Verification     | Commands and outcomes, skipped checks and residual risk, CI/check locators                                                                                                                                  |
-| Review           | Round, route, trigger/run/result identities and permitted durable findings                                                                                                                                  |
+| Review           | Round, route, applicable trigger/run/result identities and permitted durable findings                                                                                                                       |
 | Waiting          | Waiting state, unresolved question or authorization, next action                                                                                                                                            |
 | Recovery         | Partial effects and object IDs, unknown effects, remaining processes and retrievable materials, and durable created resources by checkable identity (never an absolute path) with their series dependencies |
 
@@ -99,16 +99,17 @@ at the plan gate is such a grant. Name all of these fields:
 Compare all of those fields before using a recovered grant. A session or phase
 change does not expire a matching grant. A changed PR, route, lifetime, limit or
 operation requires authorization only for the difference. Do not add an
-exact-head field: evidence of the reviewed snapshot and of material currency
-stays separate from the authorization scope.
+exact-head field. Evidence of the reviewed snapshot and material currency
+stays separate from the authorization scope. For direct review, use
+[Direct review records](#direct-review-records).
 
-For a post-push review request, the record MUST name:
+For a hosted post-push review request, record the following fields:
 
 - the exact trigger
 - the direct publication effects on the PR
 - its limit
 
-The standing grant covers requests only within the first
+The standing grant covers hosted requests only within the first
 [four rounds](./development-workflow.md#post-push-round-cap). Record any
 extension with its separate authorization for usage and publication.
 
@@ -124,7 +125,9 @@ names the effect:
 
 No grant covers merge, which stays with the human.
 
-Decide whether to subscribe under [Waiting](./development-workflow.md#waiting)
+For #1254, stop before paid operations or automation, including subscriptions
+and scheduled check-ins. For other changes, decide whether to subscribe under
+[Waiting](./development-workflow.md#waiting)
 and, in Claude Code,
 [the project's watch confirmation](../../CLAUDE.md#confirming-delivery-at-the-plan-gate).
 Record an authorized subscription among the work item's effects, so recovery can
@@ -143,10 +146,13 @@ The `Review` entry records only safe correlation metadata:
 
 - the round, with the consumed and authorized round counts
 - the route
-- the trigger comment ID and actor
+- the trigger comment ID and actor for hosted reviews
 - the workflow run ID and attempt, where applicable
 - the reviewed snapshot and a sanitized result locator
 - the closure status and the last observed stage
+
+For direct reviews, use [Direct review records](#direct-review-records)
+to correlate the assignment with the submitted review.
 
 Put the pending question or the decision locator under `Waiting` or `Recovery`,
 and partial or unknown effects under `Recovery`. No entry carries:
@@ -201,7 +207,53 @@ line break or a colon. It also works in
 - MUST read the full stored body when the command returns nothing, or returns a truncated block. Some old, closed records put a comment or other text before the block, and the route can degrade. An empty result does not show that no run exists.
 - MUST read the whole stored body before writing it back, unless the run itself wrote all of the new body. A write replaces the whole body, and the extracted block cannot restore the rest. Follow `github-operation` ("Body Integrity") for every replacement.
 
+## Direct review records
+
+The main agent checks [operation grants](#operation-grant-records) before
+dispatch. Verify the adopted operator and authority for the assigned reviewer's
+submission on this PR. Reuse valid grants within scope without asking again.
+A standing hosted grant cannot authorize direct posting.
+
+Use the existing [review entry](#review-state-fields) for the request.
+Record the PR base and live target branch tip separately. Add the verified
+review URL and reviewed commit after reconciliation. GitHub holds the submission.
+Record partial or unknown effects under `Recovery` and follow
+[direct review completion and recovery](./development-workflow.md#direct-review-completion-and-recovery).
+
+The reviewer returns the following details privately to the main agent:
+
+- The outcome and review URL if known
+- The material and scope checked
+- Any gaps or uncertainty to reconcile on GitHub
+- The posting operator
+- The restrictions the host enforced and remaining write paths
+
+Keep the following details out of public records:
+
+- Private review content
+- Local paths
+- Runtime identifiers
+- Reference details
+
+Publish only authorized, sanitized outcomes and safe correlation metadata.
+For #1254, a general grant cannot release protected findings.
+Check the [deferred handoff restrictions](#publish-deferred-pre-push-handoffs)
+before disclosure.
+
+## Protect reviewer identities for issue 1254
+
+Keep reviewer instance IDs only in restricted private state for every #1254
+review, including private plan and pre-push reviews. Use a permitted private
+channel for cleanup. Never copy those IDs into public records.
+
 ## Publish deferred pre-push handoffs
+
+For #1254, keep protected pre-push findings private even under the standing
+grant. Preserve the complete handoff in the permitted restricted record.
+Report the blocked publication to the human privately. If delivery requires
+forbidden disclosure, hold delivery. Do not publish the findings or their
+private evidence in a comment or state block. Stop before the publication
+steps below for any protected handoff.
 
 At the pre-push limit the human can decline to fix a finding. That decision
 ends pre-push review with risks still open, so the record of the decision must reach
@@ -252,22 +304,27 @@ to settle an uncertain write before continuing this handover.
 
 ## Route evidence and review activity
 
+For #1254, apply the [deferred handoff restrictions](#publish-deferred-pre-push-handoffs)
+and [migration review stop](./code-review.md#check-the-migration-pr)
+before using the destinations below.
+
 Use the following destinations after resolving the target under `github-operation`:
 
-| Content or operation                      | Destination                                                                       |
-| ----------------------------------------- | --------------------------------------------------------------------------------- |
-| Plan, plan questions, amendments          | Tracking issue                                                                    |
-| Plan-stage evidence                       | Marked tracking-issue comment, outside the canonical plan range                   |
-| Current run state                         | Issue before PR creation; PR afterward                                            |
-| Substantive deferred pre-push handoff     | Marked PR comment; locators in the state block                                    |
-| Acceptance criteria and their status      | PR **Acceptance criteria**, quoted verbatim, naming the plan revision             |
-| Required local results CI does not cover  | PR **Acceptance criteria**, with the check, result and tested revision            |
-| Manual checks and before/after visuals    | PR **Acceptance criteria**, beside the criteria they bear on                      |
-| Skipped required checks and residual risk | PR **Risks and breaking changes**                                                 |
-| Full verification report                  | Session report, with evidence locators in the state block                         |
-| Hosted post-push review request           | Dedicated marked PR comment carrying the selected trigger phrase and nothing else |
-| Fix evidence and finding reply            | The finding's PR review thread                                                    |
-| Draft/ready status and PR metadata        | The PR, never the tracking issue                                                  |
+| Content or operation                      | Destination                                                                        |
+| ----------------------------------------- | ---------------------------------------------------------------------------------- |
+| Plan, plan questions, amendments          | Tracking issue                                                                     |
+| Plan-stage evidence                       | Marked tracking-issue comment, outside the canonical plan range                    |
+| Current run state                         | Issue before PR creation; PR afterward                                             |
+| Substantive deferred pre-push handoff     | Marked PR comment; locators in the state block                                     |
+| Acceptance criteria and their status      | PR **Acceptance criteria**, quoted verbatim, naming the plan revision              |
+| Required local results CI does not cover  | PR **Acceptance criteria**, with the check, result and tested revision             |
+| Manual checks and before/after visuals    | PR **Acceptance criteria**, beside the criteria they bear on                       |
+| Skipped required checks and residual risk | PR **Risks and breaking changes**                                                  |
+| Full verification report                  | Session report, with evidence locators in the state block                          |
+| Hosted post-push review request           | Dedicated marked PR comment carrying the selected trigger phrase and nothing else  |
+| Direct post-push review                   | Reviewer-submitted PR review, with its URL and commit in the existing review entry |
+| Fix evidence and finding reply            | The finding's PR review thread                                                     |
+| Draft/ready status and PR metadata        | The PR, never the tracking issue                                                   |
 
 [Code Review](./code-review.md) owns the selected reviewers' invocation,
 eligibility and setup.

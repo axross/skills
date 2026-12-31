@@ -169,6 +169,11 @@ Where their posted-report instructions differ, REVIEW.md governs. Consult
 provider's invocation and policy-delivery qualification; routing alone does
 not establish provider consumption or compliant output.
 
+For #1254 or any direct review, stop before either hosted trigger or CI review. Check
+[the migration PR requirements](./docs/operations/code-review.md#check-the-migration-pr)
+or [direct dispatch](./docs/operations/code-review.md#dispatch-a-direct-review)
+before selecting a reviewer.
+
 This repository's post-push review route is an override of the fallback in
 `multiagent-orchestration` ("Fallback Child Assignment"), stated per host:
 
@@ -179,6 +184,17 @@ This repository's post-push review route is an override of the fallback in
 
 Each provider's setup, invocation and failure handling are in
 [Code Review operations](./docs/operations/code-review.md).
+
+## Direct PR review preparation
+
+Direct review is inactive for ordinary delivery. Neither this proposal nor
+the reviewer definitions grant authority. For #1254, stop before paid
+operations or automation, including scheduled check-ins, even under the
+standing grant.
+
+Before assigning work for this migration or direct delivery, follow
+[direct dispatch](./docs/operations/code-review.md#dispatch-a-direct-review)
+and the [host isolation rules](./docs/operations/claude-code-execution.md#isolate-a-direct-review).
 
 ## Skill maintenance
 
