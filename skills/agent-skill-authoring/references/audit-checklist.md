@@ -103,7 +103,7 @@ find .claude/skills -name '*.md' -print | sort  # or .agents/skills
 
 ## Content Review
 
-Content review asks whether a skill owns one responsibility and adds principles, facts or reasoned opinions beyond ordinary model behavior. Portable skills can earn their place without local commands.
+Content review asks whether each skill owns one coherent responsibility and supplies principles, facts or reasoned opinions beyond ordinary model behavior. A portable capability does not need project-specific commands to earn its place.
 
 **Review Questions:**
 
@@ -112,8 +112,6 @@ Content review asks whether a skill owns one responsibility and adds principles,
 > Does the guidance describe the project it now lives in, not the project it was imported from?
 
 > Does the skill explain a local command, fragile behavior, or convention that affects real work?
-
-A late read can miss the decision.
 
 **Guidelines:**
 
