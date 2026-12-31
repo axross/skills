@@ -8,10 +8,12 @@ user-invocable: false
 
 When you create, refine, split, consolidate, rename or audit an agent skill, turn a durable convention into a capability an agent can find and apply. When designing an adoption evaluation, compare revisions at the decision each rule serves. Finding a skill and following it are different behaviors.
 
-Use the agentskills.io format. For the active inventory and topic routing, defer to each skill's `description` and the host project's skill-root listing. Keep any written index (such as `AGENTS.md`) in sync too.
+A skill may move to a host without an index.
 
 **Guidelines:**
 
+- MUST use the Agent Skills format. Route by each `description` and the host’s skill-root listing.
+- MUST keep any written index, such as `AGENTS.md`, in sync.
 - MUST validate changes to skill frontmatter, body and reference linkage. Run the bundled CLI2 checks over the affected skill or declared collections. See the [audit checklist](./references/audit-checklist.md).
 - SHOULD propose or implement a skill update when any task reveals a reusable convention, outdated guidance, a recurring review issue or a missing project rule. Future tasks can then discover the lesson.
 - SHOULD skip maintenance when nothing generalizes beyond the fix and state that you skipped it, including in any skill-maintenance report required by project skill management.
@@ -20,7 +22,7 @@ The RFC 2119 keywords in this document are to be interpreted as described in [RF
 
 ## Scoping and MECE
 
-Group decisions that change together. Two owners can silently give different answers.
+Two owners can silently give different answers.
 
 See [scoping-and-mece.md](./references/scoping-and-mece.md) for:
 

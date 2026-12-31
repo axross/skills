@@ -9,7 +9,7 @@
     "agent-skill-authoring": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "a7e72907e51a283d006e5e6cbeec7d8e52c40f7aec46044bc0efd707dbfafe0d"
+      "computedHash": "b164d69bc44e01f95ef242c0719c2a1ed8c4d9391059d8b0c88e628670ebeb3f"
     },
     "agent-skill-management": {
       "source": "./skills",

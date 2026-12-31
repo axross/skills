@@ -55,10 +55,12 @@ Two archetypes describe how a skill is used: a **guideline skill** supplies refe
 
 The [Claude Code skill reference](https://code.claude.com/docs/en/skills#frontmatter-reference) documents optional controls such as `user-invocable`, `disable-model-invocation`, `argument-hint`, `arguments`, and `when_to_use`. These are host extensions, not portable Agent Skills requirements. A guideline skill can remain model-discoverable without declaring a slash-command policy.
 
-When a project selects Claude Code invocation controls, `user-invocable: false` hides a skill from its slash menu and prevents direct slash invocation. `disable-model-invocation: true` prevents automatic loading instead. These controls affect different callers; neither follows merely from calling a skill a guideline or a workflow. Consult the host reference for defaults and argument substitution rather than applying these controls to another host by analogy.
+In Claude Code, `user-invocable: false` hides a skill from the slash menu and blocks direct slash invocation. `disable-model-invocation: true` blocks automatic loading. The controls affect different callers.
 
 **Guidelines:**
 
+- MUST check host documentation for defaults and argument substitution before selecting controls.
+- MUST NOT transfer controls to another host by analogy.
 - MUST state a skill's trigger in `description`, front-loaded, per [description-writing.md](./description-writing.md), rather than relying on a host extension to carry it.
 - MUST treat invocation controls as optional host configuration, required only when an applicable project policy selects them, not by skill archetype alone.
 - SHOULD use `user-invocable: false` when a Claude Code project explicitly wants model-only invocation, and an `argument-hint` when a human-invoked skill accepts arguments.

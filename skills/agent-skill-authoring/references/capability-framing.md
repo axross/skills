@@ -96,34 +96,37 @@ dependencies. It runs in two modes over the same set of rules:
 
 ## Recasting an Existing Skill
 
-Recasting is a mechanical pass in a fixed order — outermost surface first, because each step constrains the next. A recast changes how the skill presents itself and MUST NOT quietly change what it requires; a rule that needs to change is a separate concern from the recast.
+A name that describes an artifact can force a directory change. Validating the old path would miss it.
 
 ```mermaid
 flowchart TD
-  A[Skill reads as a document] --> Tier{Distributable skill?}
-  Tier -->|yes| Source[Select the editable source directory]
-  Tier -->|no| Local[Select the repository-local skill directory]
-  Source --> B{Name states an artifact,<br/>not an activity?}
+  A[Skill reads as a document] --> Tier{Distributable?}
+  Tier -->|yes| Source[Source]
+  Tier -->|no| Local[Local]
+  Source --> B{Artifact rather than activity?}
   Local --> B
-  B -->|yes| C[Rename the selected directory,<br/>update the name field and every reference]
-  B -->|no| D{description opens in<br/>document voice?}
+  B -->|yes| C[Rename directory, update name and references]
+  B -->|no| D{Document opener in description?}
   C --> D
-  D -->|yes| E[Rewrite the opening clause;<br/>keep coverage and length]
-  D -->|no| F{H1 / opening paragraph<br/>describes the file?}
+  D -->|yes| E[Rewrite clause, keep coverage and length]
+  D -->|no| F{H1 or opening describes file?}
   E --> F
-  F -->|yes| G[Rewrite to address the agent]
-  F -->|no| H{Body describes a practice<br/>rather than instructing?}
+  F -->|yes| G[Address agent]
+  F -->|no| H{Body describes practice rather than instructing?}
   G --> H
-  H -->|yes| I[Sweep body voice]
-  H -->|no| J[Run the structure validator on the<br/>selected skill at its resulting path]
+  H -->|yes| I[Rewrite voice]
+  H -->|no| J[Validate final path]
   I --> J
-  J --> K{Which directory was selected?}
-  K -->|distributable source| L[Reinstall from the validated source,<br/>then commit the source and regenerated copies]
-  K -->|repository-local| M[Commit the validated skill in place]
+  J --> K{Tier?}
+  K -->|source| L[Reinstall then commit source and copies]
+  K -->|local| M[Commit in place]
 ```
 
 **Guidelines:**
 
+- MUST recast outside in. Select the distributable source or repository-local directory. If the name describes an artifact, rename the directory and update `name` and all references.
+- MUST then rewrite document voice where present, first in the `description` opener, then H1 and opening paragraph, then body. Address the agent. Preserve description coverage and length.
+- MUST validate the final path with the structure validator. Then reinstall from source and commit source and copies, or commit a local skill in place.
 - MUST preserve every existing requirement through a recast; changing what a guideline demands is a separate change from changing how the skill presents itself.
 - MUST keep `description` within its byte cap after rewriting an opening clause, trimming duplicated synonyms rather than trigger text.
 - MUST update every reference to a renamed skill — cross-references, the host project's skill index if it keeps one, and any workflow that invokes it — in the same change.
