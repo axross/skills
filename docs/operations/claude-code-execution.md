@@ -160,8 +160,8 @@ Code:
 
 ## Isolate a direct review
 
-For a separately authorized trial or an adopted direct round, apply
-[direct dispatch](./code-review.md#dispatch-a-direct-review) on the driver's
+For an independently authorized direct review, apply
+[direct dispatch](./code-review.md#dispatch-a-direct-review) on the main agent's
 host. Private plan and pre-push assignments permit no publication. Isolate
 the review because a shared checkout can expose uncommitted changes or load
 instructions from the PR under review.

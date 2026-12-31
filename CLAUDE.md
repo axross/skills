@@ -36,10 +36,12 @@ where permitted and report any unavailable required review as unmet.
 
 ## Confirming Delivery at the Plan Gate
 
-For the PR linked to #1254, do not offer a hosted review or CI trigger.
+For #1254 or any direct review, do not offer a hosted review or CI trigger.
 Check [the migration PR requirements](./docs/operations/code-review.md#check-the-migration-pr)
+or [direct dispatch](./docs/operations/code-review.md#dispatch-a-direct-review)
 before selecting a reviewer. Omit an unavailable route and report the
-unmet gate.
+unmet gate. For #1254, omit paid operations and automation, including watches
+and check-ins.
 
 Use one `AskUserQuestion` call for up to four applicable items.
 Show which choices depend on approval or delivery. Omit settled and
@@ -79,11 +81,14 @@ to push, review requests and thread replies.
 - **PR deferred.** Keep the branch local and continue
   eligible local work, as `goal-driven-development` ("Who may act?") allows.
   Delivery remains incomplete.
-- **Subagents declined.** Implement and address findings directly where
+- **Subagents declined.** For #1254 or future direct delivery, hold the
+  [delegated work](./docs/operations/development-workflow.md#delegation).
+  Otherwise implement and address findings directly where
   permitted. Report any unavailable review as unmet. For a pre-push gap
   follow the [draft-only exception](./docs/operations/development-workflow.md#when-no-reviewer-qualifies)
-  and disclose it under PR risks. A permitted hosted review can still run,
-  but the PR stays draft. Only the maintainer may mark it Ready with that gap.
+  and disclose it under PR risks. For ordinary hosted delivery, a permitted
+  hosted review can still run, but the PR stays draft. Only the maintainer
+  may mark it Ready with that gap.
 - **Route declined.** The pull request stays draft and the post-push review gate
   is reported unmet.
 - **Watching declined.** Leave the subscription and any replacement check-in
@@ -141,10 +146,15 @@ Report only status and other authorized metadata publicly.
 
 ## Direct PR review preparation
 
-The proposed route stays inactive.
-For an authorized trial or future adopted round, use all five guides in
+For #1254 and future direct delivery, the main agent delegates code, tests
+and fixes to the implementer, receives the local work, pushes and opens the
+PR. Only the main agent starts a fresh independent reviewer on this host
+for each direct round and verifies the reviewer's submission on the PR.
+Plan and pre-push reviews stay private.
+
+The proposed route stays inactive. Follow
 [Direct PR review preparation](./AGENTS.md#direct-pr-review-preparation)
-in AGENTS.md. Check driver eligibility and posting authority before spawning.
+in AGENTS.md. Check posting authority before spawning.
 Apply Claude Code's subagent conditions and use a [separate worktree](./docs/operations/claude-code-execution.md#isolate-a-direct-review).
 Follow [Reviewer Instances](#reviewer-instances) for cleanup.
 

@@ -113,7 +113,7 @@ Read each section before the step it covers:
 | Finish the initial implementation, before the first push           | [Pre-push review](#pre-push-review)                                                                 |
 | Write an issue or pull request record                              | [GitHub Delivery](./github-delivery.md)                                                             |
 | Request, verify or answer post-push review                         | [Post-push review](#post-push-review) and [Review completion evidence](#review-completion-evidence) |
-| Request, verify or recover a direct round or trial                 | [Direct review completion and recovery](#direct-review-completion-and-recovery)                     |
+| Request, verify or recover a direct round                          | [Direct review completion and recovery](#direct-review-completion-and-recovery)                     |
 | Wait for a check, a review or a delegated result                   | [Waiting](#waiting)                                                                                 |
 | Bring in a moved base branch                                       | [Keep the Topic Branch Mergeable](#keep-the-topic-branch-mergeable)                                 |
 | Mark the pull request Ready                                        | [Ready gate](#ready-gate)                                                                           |
@@ -440,12 +440,14 @@ These three terms cover every review of a change:
 
 - **Plan review** is review of every deliverable before plan approval. The
   deliverables are investigation conclusions, plans and design options.
+  The reviewer returns privately to the driver.
 - **Pre-push review** is review of the initial implementation, after it is
   verified and before the first `git push`, and only then. Its findings return
   privately to the driver.
 - **Post-push review** is review of the pull request after it is opened. The
-  reviewer or the review service posts its own result, and that post is the
-  completion evidence. This review gates Ready.
+  reviewer or the review service posts its own result. This review gates Ready.
+
+Plan and pre-push reviews need no PR. Neither can satisfy post-push review.
 
 Each review runs once per requested round. Each round uses a fresh reviewer that
 is not:
@@ -482,24 +484,17 @@ works. A satisfied review never satisfies another review's gate.
 
 Post-push review starts with **four** rounds. A pending check alone does not
 call for another round. The standing grant covers requests only within these
-four. A longer hosted review also needs the authorization that
+four. A longer review also needs the authorization that
 [Operation-grant records](./github-delivery.md#operation-grant-records)
-describes. For direct reviews and trials, use the
-[hard stop](#count-requests-before-dispatch).
+describes.
 
 ### Decision at a limit
 
-At a limit without convergence, stop reviewing.
+At a limit without convergence, stop reviewing and ask the human.
 `goal-driven-development` ("What can advance at a review limit?") says what to
 present.
 
-For direct reviews and trials, report the blocker and stop at the
-[four-round limit](#count-requests-before-dispatch). Do not offer an extension.
-Risk acceptance cannot supply a missing review, required coverage or authority
-to continue.
-
-For plan, pre-push and hosted post-push reviews, ask the human under these
-guidelines.
+**Guidelines:**
 
 - MUST offer the human **up to two** more rounds at a time, or acceptance of the
   listed risks for one named step. MUST ask again at the new limit.
@@ -596,10 +591,12 @@ Before the first request, check the change against
 [Code Review](./code-review.md) owns each provider's setup and invocation. An
 unavailable route leaves the gate unmet.
 For the migration PR, first [check the review requirements](./code-review.md#check-the-migration-pr).
+For any direct review, follow [direct dispatch](./code-review.md#dispatch-a-direct-review)
+and never substitute a trigger or CI review.
 
 ## Review completion evidence
 
-For a direct review or trial, use
+For a direct review, use
 [Direct review completion and recovery](#direct-review-completion-and-recovery)
 for positive coverage evidence and recovery. Both routes use the
 [gap classification](#classify-coverage-gaps) below.
@@ -632,8 +629,8 @@ Post-push review requires a posted result. None of these completes it.
 ### Classify coverage gaps
 
 Classify each item that the reviewer reports as not checked on either route.
-For direct reviews and trials, apply the
-[direct recovery steps](#resolve-gaps-before-another-round) before any repeat.
+For direct reviews, [reconcile the submission](#direct-review-completion-and-recovery)
+before any repeat.
 
 - **Outside the required scope.** Examples are a result that only running code, a
   device or a measurement could settle, and material that the policy and the
@@ -664,88 +661,50 @@ default-branch locator if one applies.
 
 ## Direct review completion and recovery
 
-This procedure applies only to authorized direct trials and direct rounds
-after adoption. The [existing host routes](../../AGENTS.md#code-review-rules)
-keep their own recovery rules. Direct review requires positive evidence of
-coverage because silence alone cannot identify what the reviewer inspected.
-
-### Count requests before dispatch
-
-As the driver, reconcile the [direct review records](./github-delivery.md#direct-review-records)
-before dispatch.
-
-- Carry consumed rounds across route changes.
-- Reconcile pending results.
-- Check remaining authority. Trial permission alone gives no credit for the
-  selected delivery review or extra rounds.
-
-Stop before dispatch and refer the conflict to the migration lead if any
-of these questions remains open.
-
-- How do the rules apply when a PR combines a trial and delivery review?
-- Which requests count toward the limit?
-- Which round is permitted next?
-
-For example, after three delivery rounds, keep all three on record while
-the effect of a trial remains unsettled.
-
-Number rounds consecutively from one. Before dispatch, verify that the round
-equals the prior consumed count plus one. Stop on a mismatch. Count each
-request once before dispatch, including failures. Never reset the count on
-a route change or a missing result.
-
-For direct reviews and trials, stop at four requests to bound attempts even
-when no result arrives. The [extension procedure](#decision-at-a-limit)
-cannot authorize a fifth request. Reconcile pending effects even at the cap.
+The main agent verifies the assigned review on GitHub. Apply the
+[project budget](#post-push-round-cap) and [extension rules](#decision-at-a-limit).
+Before dispatch, reconcile pending results and carry forward all consumed
+requests, including failures and requests on earlier routes. Record each
+new request once before sending it.
 
 ### Match the submitted review
 
-The driver opens the actual PR review and compares it with the assignment and
-[private return](./github-delivery.md#direct-review-records). Only a submitted
-`COMMENTED` review can complete the round. Check each condition independently.
+Open the actual review on the PR. Check each condition before completing
+the round.
 
-- Match the submitted review URL in the private return to the actual PR review.
-- Match the author to the adopted operator and the review to the assigned
-  reviewer, request and round. A shared login alone cannot prove authorship.
-- Compare the markers and exact summary and inline texts with the originals.
-  Verify each inline position and its association with that review.
-- Match each reviewed input to both the assignment and current PR material.
-  A stable head alone cannot establish currency.
-  - Base
-  - Head commit
-  - Diff
-  - PR acceptance criteria
-- Check the actual scope and gaps against the required coverage and
-  [report contract](../../REVIEW.md#proposed-direct-review-report).
+- Verify that the assigned reviewer submitted the review for this request.
+  A shared login alone cannot prove authorship. Reject proxy posts and
+  keep unverified authorship pending.
+- Confirm one submitted advisory `COMMENT` (`COMMENTED` on GitHub).
+  Check its content against the [direct report requirements](../../REVIEW.md#proposed-direct-review-report).
+- Compare the reviewed base, head, diff and PR acceptance criteria with the
+  assignment and current PR. Any change invalidates stale evidence, even
+  at the same head.
+- Compare the scope in the reviewer's private return with the required scope.
+  Silence in the summary or return cannot establish coverage. Apply
+  [gap classification](#classify-coverage-gaps) to reported gaps.
 
-Keep completion pending in each of these cases.
+Keep completion pending on missing evidence, a mismatch or an unmet reporting
+requirement. A required coverage gap also blocks completion unless a valid
+route exclusion covers it. Record the verified review URL and reviewed commit
+in the [existing delivery record](./github-delivery.md#direct-review-records).
 
-- A mismatch
-- An unknown or missing review URL in the private return
-- Missing evidence
-- A partial post
+### Recover a direct review
 
-Reconcile the PR and private return before considering another request. A
-lost response can hide success. Never repost, resume the reviewer, use a
-proxy or switch to a trigger. Preserve valid results and apply the existing
-[finding dispositions](./github-delivery.md#finding-dispositions).
+After a lost response, check GitHub before considering another request.
+Preserve a verified submission. If coverage remains unconfirmed, keep
+completion pending. An unknown outcome permits no retry. Only a confirmed
+failure requiring reassessment permits a new request for the same material
+within the remaining budget and authority. Never repost or resume a reviewer.
 
-### Resolve gaps before another round
+For a verified submission with reported gaps, follow the
+[coverage rules](#classify-coverage-gaps) separately. A reachable or
+uncertain required gap permits one authorized repeat. Stop on recurrence.
+Keep out-of-scope checks under their own gates.
 
-Use the [shared gap classification](#classify-coverage-gaps) and record each
-gap. Apply its default-branch exclusion test and preserve the reason and locator.
-
-- Keep checks outside review scope under their own gates.
-- For reachable or uncertain required coverage, repair access or the assignment.
-  Once publication is reconciled, request one fresh authorized repeat within
-  the cap. Stop immediately if the same gap recurs, even after resuming.
-- For unreachable required material, stop without retry unless a verified
-  human adoption on the default branch excludes this route and scope with a
-  reason. No exclusion covers changed delivered material.
-
-After a confirmed failure requiring reassessment or a batch of fixes, use a
-fresh reviewer in the next authorized numbered round, subject to these gap
-rules and the cap. An uncertain outcome alone permits no retry.
+The main agent handles [findings](./github-delivery.md#finding-dispositions),
+delegates fixes to the implementer and starts a fresh reviewer when a fix
+requires reassessment.
 
 ## Ready gate
 
@@ -754,11 +713,10 @@ A change is ready only when all of these hold:
 - All required checks are green.
 - Post-push review has converged. A valid, completed review exists, and every
   finding is fixed or dismissed by an authorized human. Later fixes have a fresh
-  review or, for hosted reviews, the human's explicit acceptance at the limit.
-- For direct review, the driver MUST repeat [the submitted review comparison](#match-the-submitted-review)
-  against the current PR immediately before Ready. Recheck the material and
-  inline positions even at the same head. Keep completion pending and the PR
-  in draft on any mismatch or missing evidence. Reconcile without reposting.
+  review or the human's explicit acceptance at the limit.
+- For direct review, the main agent MUST recheck [attribution and currency](#match-the-submitted-review)
+  on the PR immediately before Ready. Keep completion pending on any mismatch
+  or missing evidence.
 - No gap in pre-push review is open. Only the maintainer may decide otherwise,
   as [When no reviewer qualifies](#when-no-reviewer-qualifies) says.
 - The implemented plan revision is still approved, and no approved criterion is
@@ -796,6 +754,8 @@ when a new push or equivalent revision starts fresh checks.
 
 **Guidelines:**
 
+- For #1254, stop before starting automation, including subscriptions or
+  scheduled check-ins, even under the standing grant.
 - MUST end the turn and report the result as pending when no independent action
   remains. A delegated worker's notification route ends with its handback.
 - MUST NOT schedule a check-in unless no subscription route exists for the
@@ -827,7 +787,7 @@ amend, reset away or force-push published history as conflict recovery. Rerun
 the checks after a clean base merge or one whose conflicts are resolved only
 by regenerating files. For hosted review, neither case requires another round.
 
-For direct reviews and trials, [match the submitted review](#match-the-submitted-review)
+For direct reviews, [match the submitted review](#match-the-submitted-review)
 against the current PR after any base change, including either merge above.
 Keep stale results pending and follow
 [direct recovery](#direct-review-completion-and-recovery) before requesting
@@ -848,9 +808,11 @@ that skill's "Checkpoint Qualification" separately to each of these:
 - pre-push review
 
 An earlier actor's availability, or a direct implementation, neither qualifies
-nor skips another checkpoint. The driver implements when delegation is
-unavailable or disallowed, and makes an edit whose brief would be longer than
-the diff.
+nor skips another checkpoint. For #1254 and future direct delivery, the
+main agent MUST delegate code, tests and fixes to an implementer. Stop the
+affected work if delegation is unavailable. Otherwise, the driver implements
+when delegation is unavailable or disallowed, and makes an edit whose brief
+would be longer than the diff.
 
 The shared-writes rule among the
 [rules that bind an implementer](#rules-that-bind-an-implementer) binds the
@@ -881,7 +843,7 @@ and `xhigh` for the reviewer. Only runtime evidence can verify what ran.
 The investigator answers a bounded question. The reviewer returns private
 plan or pre-push findings to the driver. Both request `sandbox_mode = "read-only"`.
 Their instructions forbid file writes and delegation. The investigator never
-publishes. The reviewer may post only for an explicitly authorized assignment
+publishes. The reviewer may post only for an independently authorized assignment
 under [direct review](./code-review.md#dispatch-a-direct-review). Ordinary
 direct Codex posting stays disabled before activation.
 
@@ -901,7 +863,7 @@ The Claude Code definitions are under `.claude/agents/`:
 - `implementer.md` supplies the implementer. Its local results return to the
   driver. Choosing it does not delegate publication.
 - `reviewer.md` supplies the plan reviewer and the pre-push reviewer. Its
-  publication exception requires an explicitly authorized assignment under
+  publication exception requires an independently authorized assignment under
   [direct review](./code-review.md#dispatch-a-direct-review). The
   [host routes](../../AGENTS.md#code-review-rules) select the hosted reviewer
   for ordinary delivery. The local role's tool denial covers editing tools
@@ -927,8 +889,8 @@ or verified them, including whether `xhigh` takes effect for the Sonnet alias.
 
 The definitions were aligned once with axross/claude-loop-template at `df39a8b`.
 Nothing syncs them, so a later template change arrives only through a deliberate
-change here. The [reviewer pair](./code-review.md#verify-the-reference-pair)
-now follows its own shared reference.
+change here. Follow [the reviewer pair rules](./code-review.md#verify-the-reference-pair)
+before changing either reviewer.
 
 They are configured candidates, not a ranking or a permission. A Claude Code
 session uses the matching actor when the assignment qualifies under the

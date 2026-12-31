@@ -169,8 +169,9 @@ Where their posted-report instructions differ, REVIEW.md governs. Consult
 provider's invocation and policy-delivery qualification; routing alone does
 not establish provider consumption or compliant output.
 
-For the PR linked to #1254, stop before either hosted trigger. Check
+For #1254 or any direct review, stop before either hosted trigger or CI review. Check
 [the migration PR requirements](./docs/operations/code-review.md#check-the-migration-pr)
+or [direct dispatch](./docs/operations/code-review.md#dispatch-a-direct-review)
 before selecting a reviewer.
 
 This repository's post-push review route is an override of the fallback in
@@ -186,23 +187,25 @@ Each provider's setup, invocation and failure handling are in
 
 ## Direct PR review preparation
 
-Direct review is inactive. The [host routes above](#code-review-rules)
-govern ordinary delivery. Neither this proposal nor a reviewer definition
-grants authority. Ordinary direct Codex posting stays disabled.
+Direct review is inactive for ordinary delivery. Neither this proposal nor
+the reviewer definitions grant authority. For #1254, stop before paid
+operations or automation, including scheduled check-ins, even under the
+standing grant.
 
-For #1254, stop before legacy triggers, CI review, paid operations or
-automation even under the standing grant. Without an authorized route,
-post-push review and Ready stay unmet.
+For this migration and future direct delivery, the main agent delegates code,
+tests and fixes to an implementer who returns local work. Only the main agent
+pushes, opens the PR and starts a fresh independent reviewer on the same host.
+The reviewer posts its own review. The main agent verifies it on GitHub.
+Plan and pre-push reviews return privately and cannot satisfy post-push review.
 
-For a trial, require fresh maintainer permission for the exact target and
-round. For an authorized trial or future adoption, follow
+Follow
 [Code Review](./docs/operations/code-review.md#prepare-direct-pr-review)
-for reference parity, qualification, dispatch and rollout. Use
+for prerequisites, dispatch and rollout. Use
 [Claude Code Execution](./docs/operations/claude-code-execution.md#isolate-a-direct-review)
 for isolation and cleanup. Apply
 [REVIEW.md](./REVIEW.md#proposed-direct-review-report) for checks and reporting,
 [Development Workflow](./docs/operations/development-workflow.md#direct-review-completion-and-recovery)
-for completion, recovery and the four-round limit without extensions, and
+for completion and recovery, and
 [GitHub Delivery](./docs/operations/github-delivery.md#direct-review-records)
 for authority, attribution and evidence.
 

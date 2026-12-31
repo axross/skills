@@ -125,34 +125,26 @@ remain governed by the review completion evidence rules in
 
 ## Proposed direct review report
 
-Only an authorized trial or a direct round after adoption uses this report.
+Use this report only for an independently authorized direct review.
 [Code Review](docs/operations/code-review.md#dispatch-a-direct-review) owns
 dispatch. The provider exceptions above apply only to their hosted routes.
 Use the [mandatory checks](#mandatory-checks), [skill rubric](#skill-content-rubric)
 and [severity rules](#severity-vocabulary-for-posted-reviews) for full coverage.
 
 Only the assigned reviewer submits one advisory `COMMENT` review on the PR.
-Start the summary and each inline comment with `<!-- ai-agent -->` on its own
-line. Put every anchorable finding inline at its diff position. Explain each
-unanchored finding and why it lacks an anchor in the summary.
+Never approve, merge or post through a proxy. Start the summary and each
+inline comment with `<!-- ai-agent -->` on its own line. Put findings inline
+where possible. Explain each unanchored finding and why it lacks an anchor
+in the summary.
 
-For every coverage gap, answer these questions in the summary.
+Identify the reviewed commit and any coverage gaps in the summary.
+For each gap, answer these questions.
 
 - Which material or check did you miss?
 - Why did it go unchecked?
 - Was it reachable?
 
-Only full coverage with zero findings is clean.
-
-Connect the result to the request in every summary.
-
-- Give both Important and Nit totals, including zeros, on one line after the marker.
-- Give the round number and a round token combining the tracking issue number
-  with the round. Use the PR number instead of the issue number when untracked.
-- Name the reviewed commit.
-
-Before posting, retain the exact summary, inline texts and anchors privately
-for [comparison with the submitted review](docs/operations/development-workflow.md#direct-review-completion-and-recovery).
+Only full required coverage with zero findings is clean.
 Follow [GitHub Delivery](docs/operations/github-delivery.md#direct-review-records)
 for the private return and public evidence boundaries.
 
