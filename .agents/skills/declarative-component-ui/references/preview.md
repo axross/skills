@@ -10,7 +10,7 @@ Render pending input alongside fetched rows. Return refresh work on settlement s
 
 ## Shared preview
 
-Before taking a snapshot cancel and await competing refreshes for every affected key. Otherwise late data can overwrite the preview. Snapshot first, then replace immutably to keep the original intact. Verify which argument carries the rollback handle for the installed implementation and use it to restore that snapshot on failure. Invalidate on settlement regardless of outcome so authoritative data follows.
+If a refresh suspends, [check cancellation support](./result.md). Cancel and await competing refreshes per key before snapshots to stop late writes. Snapshot, then replace immutably to keep originals. Verify which argument carries the rollback handle for the installed implementation and use it to restore that snapshot on failure. Invalidate on settlement regardless of outcome so authoritative data follows.
 
 ## Other components
 
