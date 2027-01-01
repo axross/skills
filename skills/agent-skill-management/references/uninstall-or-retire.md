@@ -23,7 +23,7 @@ npx --yes skills@1.7.6 remove example-skill --agent codex
 - MUST identify the consumer project, host and scope (project or global) before removal. Locate the separate source and installed entry. Resolve parent and final symlinks. Identify every reader of the backing directory and every install the lock entry covers.
 - MUST confine removal to that consumer. For a separate host link, detach only that link after verifying its target. For direct sharing, preserve the path and use host-specific discovery if available.
 - MUST retain the lock entry for other installs. If only the target reads the directory and the lock entry also covers an independent copy, remove only the verified target directory.
-- MUST verify both Codex-only conditions and the separate source before running the example command from the consumer project root. Substitute the recorded CLI version if different.
+- MUST verify both Codex-only conditions and the separate source before first running the example command from the consumer project root. Substitute the recorded CLI version if different.
 - MUST inspect directory and lock entry even on success. If either remains, resolve the apparent reader's path and ownership. Preserve anything another consumer uses. Remove only the installed directory once no consumer needs it.
 - MUST retry the scoped uninstall if the entry remains after all represented installs are gone. If still stale, use the project's lockfile reconciliation procedure and verify only that entry changed. Without a procedure report the stale entry as incomplete cleanup and preserve the source.
 - MUST verify the removed link or directory is gone. For discovery changes verify disabled discovery for the target and shared path readability.

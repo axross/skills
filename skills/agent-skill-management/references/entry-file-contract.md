@@ -40,9 +40,9 @@ Every session loads the applicable entry files at launch. Claude Code [expands `
 
 - MUST consult `agent-skill-authoring` ("Progressive Disclosure") on tree-shaking for whole-file judgments. Without it apply these rules and report open cases.
 - MUST keep loaded skill rules with their owners. Route recorded exceptions as [Changes to installed rules](./installed-rule-changes.md#distinguish-addition-exception-and-proposal) specifies.
-- MUST keep the items above, text every session needs and safeguards against harm before the next read, whether new or existing.
+- MUST keep in the entry file the items above, text every session needs and safeguards whose omission could cause harm before readers reach the proposed destination. This applies to new and existing text.
 - MUST also keep new or existing text on a subject about as short in full as its replacement cue unless a document the file already routes to covers that subject.
 - MUST place other added task-specific text (rules, commands or background) in docs, an existing repository-local skill owning the subject or scoped instructions. Leave a cue saying when to read it unless every project host loads it before action.
-- MUST move the rest of any existing section on that subject with it and report the move. Keep required text and anything some readers would miss in the new location.
+- MUST move the rest of any existing section on that subject with it and report the move. Leave required text and anything some readers would miss at the destination in the entry file.
 - MUST apply the same placement rules to other existing task-specific text when asked to trim, with a cue saying when to read it. Otherwise report and leave it since restructuring needs separate agreement.
 - MUST NOT delete text to save a read.

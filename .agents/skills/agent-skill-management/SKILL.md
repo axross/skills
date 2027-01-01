@@ -92,8 +92,8 @@ An install replaces edits to a generated copy. The CLI reads `--skill a,b,c` as 
 
 See [install-and-refresh.md](./references/install-and-refresh.md) for:
 
-- installing or refreshing with the CLI, one name per flag or a wildcard for broad changes
-- copy mode without symlinks, the command directory and summary checks
+- install or refresh with one name per `--skill` or `'*'` for broad changes
+- `--copy` if symlinks fail, run at repository root, `copied` for each expected skill
 - listing installed skills
 
 ## Uninstall or Retire a Distributable Skill
