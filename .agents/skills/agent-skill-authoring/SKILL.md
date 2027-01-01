@@ -6,17 +6,19 @@ user-invocable: false
 
 # Agent Skill Authoring
 
-When you create, refine, split, consolidate, rename or audit an agent skill, turn a durable convention into a capability an agent can find and apply. When designing an adoption evaluation, compare revisions at the decision each rule serves. Finding a skill and following it are different behaviors.
+Create, refine, split, consolidate, rename or audit skills so agents can find and apply durable conventions. In adoption evaluations, compare revisions where each rule guides a decision. Finding and following a skill differ.
 
-A skill may move to a host without an index.
+Hosts can lack an index.
 
 **Guidelines:**
 
-- MUST use the Agent Skills format. Route by each `description` and the host’s skill-root listing.
-- MUST keep any written index, such as `AGENTS.md`, in sync.
-- MUST validate changes to skill frontmatter, body and reference linkage. Run the bundled CLI2 checks over the affected skill or declared collections. See the [audit checklist](./references/audit-checklist.md).
-- SHOULD propose or implement a skill update when any task reveals a reusable convention, outdated guidance, a recurring review issue or a missing project rule. Future tasks can then discover the lesson.
-- SHOULD skip maintenance when nothing generalizes beyond the fix and state that you skipped it, including in any skill-maintenance report required by project skill management.
+- MUST use the Agent Skills format. Route by `description` and the host's skill-root listing.
+- MUST keep written indexes such as `AGENTS.md` in sync.
+- MUST validate frontmatter, body and reference links after changes. Run bundled CLI2 checks on the affected skill or declared collections. See [audit checklist](./references/audit-checklist.md).
+- SHOULD update skills or propose updates for reusable conventions, stale guidance, recurring review issues or missing project rules from any task so later tasks can find them.
+- SHOULD skip maintenance if nothing generalizes and state the skip, including in any required skill-maintenance report.
+
+[Restructure](./references/tree-shaking.md) only on request or if your edit requires a split. Then recheck for hidden prerequisites. If duties conflict, pause only that move and ask the maintainer.
 
 The RFC 2119 keywords in this document are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html).
 
