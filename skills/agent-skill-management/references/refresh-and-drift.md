@@ -23,7 +23,7 @@ Refreshing your own edited local source leaves pins alone. A source pin and the 
 
 ## Installed-Copy Drift Check
 
-The offline Node.js script compares distributable files byte for byte using only built-ins. The checker ignores the lockfile because it misses later edits.
+The offline Node.js script compares distributable files byte for byte using only built-ins. It ignores the lockfile, which misses later edits.
 
 **Example:**
 
@@ -37,7 +37,8 @@ Expect `OK`, `LOCAL` or `DRIFT` and a summary. Drift includes missing, extra or 
 **Guidelines:**
 
 - MUST run this check before an install can overwrite unexpected edits and after every distributable change.
-- MUST investigate exit 1 as a missed reinstall or hand edit. Preserve unexpected edits until resolved.
+- MUST preserve unexpected edits until resolved.
+- MUST investigate exit 1 as a missed reinstall or hand edit.
 - MUST NOT fix drift by editing the installed tree.
 - MUST supply actual source and install roots on every call, gates included. Guessing risks an empty pass.
 - MUST declare all repository-local skills. Repeat `--local <name>` per skill or use the set in the project's script copy. Inferring local status hides deleted sources.

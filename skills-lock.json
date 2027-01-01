@@ -14,7 +14,7 @@
     "agent-skill-management": {
       "source": "./skills",
       "sourceType": "local",
-      "computedHash": "733c77ad74ee0a470f50e6122413236da0e5ad83b7b3f839469e47631d843aa4"
+      "computedHash": "acb4a5930f5f10ffecdef4065c3bfa79468329e473987d8e8b78dc45187d66f7"
     },
     "application-security": {
       "source": "./skills",

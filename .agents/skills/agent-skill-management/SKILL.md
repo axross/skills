@@ -85,16 +85,17 @@ Installs overwrite generated copies. The CLI reads `--skill a,b,c` as one name. 
 
 - MUST author under `skills/<name>/` with `SKILL.md` and `references/` together, never directly in the skill root.
 - MUST NOT hand-edit an installed copy whose source you own. Edit the source and reinstall.
-- MUST [check drift](./references/refresh-and-drift.md#installed-copy-drift-check) before an install can overwrite unexpected edits. Preserve those edits until resolved.
+- MUST [check drift](./references/refresh-and-drift.md#installed-copy-drift-check) before an install can overwrite unexpected edits.
 - MUST reinstall after every source edit so committed copies and `skills-lock.json` agree.
-- MUST track and commit every installed root (`.claude/skills/<name>/`, `.agents/skills/<name>/` or both) and `skills-lock.json` with the source so a checkout reproduces that state.
+- MUST track and commit every installed root (`.claude/skills/<name>/`, `.agents/skills/<name>/` or both) and `skills-lock.json` with the source for reproducibility.
 - MUST treat `No matching skills found` as an empty result. A help-like list of available skills replaces the summary. Nothing was installed and no lockfile was written.
 
 See [install-and-refresh.md](./references/install-and-refresh.md) for:
 
-- one name per `--skill` or `'*'` for broad installs and refreshes
+- installing or refreshing via `npx` after choosing the CLI version
+- one name per `--skill` or `'*'` for broad changes
 - `--copy` for unsupported symlinks
-- recommended working directory (repository root) and `copied` check per skill
+- recommended working directory (repo root) and `copied` check per skill
 
 ## Uninstall or Retire a Distributable Skill
 
@@ -151,7 +152,7 @@ Locks miss later edits on disk.
 
 See [refresh-and-drift.md](./references/refresh-and-drift.md) for:
 
-- choosing a CLI version or retrying an unresolved install command
+- CLI version choice before install and retry on resolution failure
 - interpreting local paths, content hashes or pins in lock changes
 - checking drift before refresh and verifying installed bytes afterward
 
