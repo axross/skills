@@ -1,6 +1,6 @@
 # Tree-Shaking
 
-Bundlers omit unused code. Here readers skip text they don't need. Whether to keep it is a [separate decision](./body-content-style.md#add-what-the-agent-lacks).
+Bundlers omit unused code. Here readers skip text they don't need. See [Add What the Agent Lacks](./body-content-style.md#add-what-the-agent-lacks) to decide what stays.
 
 Judge what gets loaded, not how the files are divided. Hosts differ, but usually:
 
@@ -24,4 +24,4 @@ An entry file can expose a safeguard before any other read.
 - SHOULD report what you find.
 - MUST NOT restructure unless the task requests it or your own edit requires a split. Moving text changes what every reader receives. If another rule requires a move and neither condition holds, retain that duty, pause only that move and ask the maintainer.
 - SHOULD start restructuring by moving the largest part typical tasks can skip. This saves the most reading.
-- MUST recheck for hidden prerequisites after restructuring, regardless of move order. Compare the entry and required reads before and after for a task needing the route and one skipping it. Check for redundant detail, keep independent procedures separable and preserve paths or update consumers. See [Check What Each Reader Receives](./checkpoint-placement.md#check-what-each-reader-receives).
+- MUST recheck for hidden prerequisites after restructuring, regardless of move order. Even within one file, moving a warning below the action it guards can make it arrive too late. See [Check What Each Reader Receives](./checkpoint-placement.md#check-what-each-reader-receives) for the reader checks.
