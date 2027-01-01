@@ -79,7 +79,7 @@ The committed skill root is the only source. Discovery depends on metadata and r
 
 ## Distributable Skills: Install and Refresh
 
-An install replaces edits to a generated copy. The CLI reads `--skill a,b,c` as one name. A failed match can look like help.
+Installs overwrite generated copies. The CLI reads `--skill a,b,c` as one name. `npx skills list` shows installed skills.
 
 **Guidelines:**
 
@@ -88,13 +88,13 @@ An install replaces edits to a generated copy. The CLI reads `--skill a,b,c` as 
 - MUST [check drift](./references/refresh-and-drift.md#installed-copy-drift-check) before an install can overwrite unexpected edits. Preserve those edits until resolved.
 - MUST reinstall after every source edit so committed copies and `skills-lock.json` agree.
 - MUST track and commit every installed root (`.claude/skills/<name>/`, `.agents/skills/<name>/` or both) and `skills-lock.json` with the source so a checkout reproduces that state.
-- MUST treat `No matching skills found` as an empty result. The CLI lists available skills instead of a summary. Nothing was installed and no lockfile was written.
+- MUST treat `No matching skills found` as an empty result. A help-like list of available skills replaces the summary. Nothing was installed and no lockfile was written.
 
 See [install-and-refresh.md](./references/install-and-refresh.md) for:
 
-- install or refresh with one name per `--skill` or `'*'` for broad changes
-- `--copy` if symlinks fail, run at repository root, `copied` for each expected skill
-- listing installed skills
+- one name per `--skill` or `'*'` for broad installs and refreshes
+- `--copy` for unsupported symlinks
+- recommended working directory (repository root) and `copied` check per skill
 
 ## Uninstall or Retire a Distributable Skill
 
