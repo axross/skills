@@ -84,15 +84,15 @@ Renaming a file can hide a lost safeguard. A passage map shows what survived.
 
 ## Portable Source Exception
 
-A self-contained skill authored for installation into other projects (a `skills/`-sourced skill) is a sanctioned exception to strict mutual exclusivity: it MAY restate a rule another skill owns, because it must stand alone where that owner is absent. The exception is bounded — the restating skill still defers to the owner when one is present, and it is not a license to duplicate freely.
+A distributed skill (one sourced from `skills/`) may reach readers who lack the skill that owns a rule. Ask what those readers could no longer do without a summary. A declaration of self-containment is optional and cannot establish that need.
 
-The exception covers two shapes. The familiar one is a portable skill restating a rule a **repo-native** skill owns. The second is one portable skill restating a rule **another portable skill** owns, which applies when the restating skill advertises self-containment and would otherwise ship a hole where the owner is not installed: a change-loop skill's condensed plan-document structure restates what a writing skill's requirements guidance owns in full, and defers to it by topic when that skill is present. What stays forbidden is duplication that buys nothing — the same rule in two skills where neither needs to stand alone.
+For example, a change-loop skill may need a short plan outline so readers can draft a plan without the writing skill. When that skill is available, defer to its requirements guidance. If readers can finish by identifying an unassessed question, there is no need to reproduce the assessment rules.
 
 **Guidelines:**
 
-- MAY let a self-contained, installable source skill restate a rule owned by another skill — repo-native or portable — when portability requires the restating skill to stand alone.
+- MAY summarize a rule owned by a repository-local or distributed skill only when the distributed skill giving the summary needs it to work independently.
 - MUST have the restating skill defer to the owning skill by topic when that owner is present, rather than competing with it.
-- MUST NOT invoke this exception where neither skill needs to stand alone — between two repo-native skills, or between two portable sources whose scopes do not require independent installation.
+- MUST NOT use this exception for a repository-local skill giving a summary, or for a distributed skill that can work without one.
 - MUST keep the restated copy visibly a deferring summary — shorter than the owner's treatment, and naming the owner's topic — rather than a divergent second source of truth.
 - SHOULD verify, when adding a restatement, that the restating skill is still executable with the owner absent; a restatement that leaves a term undefined has not bought the portability it claims.
 
