@@ -24,4 +24,4 @@ An entry file can expose a safeguard before any other read.
 - SHOULD report what you find.
 - MUST NOT restructure unless the task requests it or your own edit requires a split. Moving text changes what every reader receives. If another rule requires a move and neither condition holds, retain that duty, pause only that move and ask the maintainer.
 - SHOULD start restructuring by moving the largest part typical tasks can skip. This saves the most reading.
-- MUST recheck for hidden prerequisites after restructuring, regardless of move order. Even within one file, moving a warning below the action it guards can make it arrive too late. See [Check What Each Reader Receives](./checkpoint-placement.md#check-what-each-reader-receives) for the reader checks.
+- MUST recheck for hidden prerequisites after restructuring, regardless of move order. For example, before and after a reorder, the same links show publishers the approval step before release and let status readers skip release details even in the entry. See [Check What Each Reader Receives](./checkpoint-placement.md#check-what-each-reader-receives) for the reader checks.
