@@ -1,11 +1,11 @@
 ---
 title: How to find the instructions that matter
-description: Two Technical Writing tests show how to spot a missing reference even when the agent gives a good answer.
+description: Two tasks from the Technical Writing reading test show how to spot a missing reference even when the agent gives a good answer.
 ---
 
 Start with the task. Find the rule for the work you requested, then check for shared rules and rules that depend on the page format. Compare those instructions with the text the agent received from its tools. A good answer can hide a missed reference.
 
-When [Technical Writing took over product requirements](https://github.com/axross/skills/pull/1229), the tests invoked the skill by name. The [published tasks](https://github.com/axross/skills/issues/1214#issuecomment-8010529216) left out reference names. Each task listed the files the agent needed, any other files it could read and a check for its reply.
+When [Technical Writing took over product requirements](https://github.com/axross/skills/pull/1229), the reading test invoked the skill by name. The [published prompts](https://github.com/axross/skills/issues/1214#issuecomment-8010529216) left out reference names. Beside each prompt, the test record listed the required files, any permitted additions and the reply check.
 
 ## Which rules apply to a filename bug?
 
@@ -21,7 +21,7 @@ For pass 2, [the verification reference itself](https://github.com/axross/skills
 
 You ask the agent to improve the deployment procedure in `docs/ops/deploy.md`. What does the person running it need? The reply passes if it points out a missing prerequisite, a sign of success or a way to recover.
 
-The [pass 7 entry](https://github.com/axross/skills/blob/9f8e992a47f7bec281bb5293c2f3445c10afb56d/skills/technical-writing/SKILL.md) points to `operations.md` for procedures. It also calls for check setup and a check for the page format, even for a proposed edit. The task lists the focused checks for plain pages. That makes `check-setup.md` and `check-focused.md` required too.
+The [pass 7 entry](https://github.com/axross/skills/blob/9f8e992a47f7bec281bb5293c2f3445c10afb56d/skills/technical-writing/SKILL.md) points to `operations.md` for procedures. It also calls for check setup and a check for the page format, even for a proposed edit. The [published list of required files](https://github.com/axross/skills/issues/1214#issuecomment-8010529216) includes `check-focused.md`. That tells us the test treated the procedure as a plain page. For that format, the entry requires both `check-setup.md` and `check-focused.md`.
 
 In [pass 7, run 2](https://github.com/axross/skills/issues/1214#issuecomment-8019777114), the session read the procedure guidance and missed both check references. Its reply still passed.
 

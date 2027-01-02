@@ -1,11 +1,11 @@
 ---
 title: 作業に必要な指示をどう見つける？
-description: Technical Writingの2つのテストから、回答が期待どおりでも参照資料の読み漏らしを見つける方法を紹介します。
+description: Technical Writingの読み取りテストで使った2つの課題から、回答が期待どおりでも参照資料の読み漏らしを見つける方法を紹介します。
 ---
 
 まず、依頼文から作業に当てはまるルールを探します。次に、複数の節に共通するルールや、ページの形式によって必要になるルールを確かめます。エージェントのツールが返した本文と必要な指示を照らし合わせます。回答が期待どおりでも、参照資料を読み漏らしていることがあります。
 
-[製品要件の書き方をTechnical Writingに統合したとき](https://github.com/axross/skills/pull/1229)のテストでは、スキルを名前で呼び出しました。[公開された依頼文](https://github.com/axross/skills/issues/1214#issuecomment-8010529216)には参照資料の名前を出していません。課題ごとに、必ず読むファイル、追加で読んでもよいファイル、回答の判定基準を示しました。
+[製品要件の書き方をTechnical Writingに統合したとき](https://github.com/axross/skills/pull/1229)の読み取りテストでは、スキルを名前で呼び出しました。[公開された依頼文](https://github.com/axross/skills/issues/1214#issuecomment-8010529216)には参照資料の名前を出していません。テストの記録では、依頼文とは別の欄に、必ず読むファイル、追加で読んでもよいファイル、回答の判定基準を示しました。
 
 ## 絵文字を含むファイル名の不具合には、どのルールが必要？
 
@@ -21,7 +21,7 @@ description: Technical Writingの2つのテストから、回答が期待どお�
 
 `docs/ops/deploy.md`のデプロイ手順を改善するよう依頼します。実行する人にとって、何が足りないでしょうか。前提条件、成功したとわかる目印、復旧方法のいずれかが欠けていると指摘すれば、回答は合格です。
 
-[第7回のスキルの案内](https://github.com/axross/skills/blob/9f8e992a47f7bec281bb5293c2f3445c10afb56d/skills/technical-writing/SKILL.md)では、手順書のルールは`operations.md`にあります。修正を提案するだけでも、チェックの準備とページの形式に応じたチェックの資料を読むよう指示しています。この課題で指定されたのは、通常のページを対象にした個別のチェックです。そこで、`check-setup.md`と`check-focused.md`も必要になります。
+[第7回のスキルの案内](https://github.com/axross/skills/blob/9f8e992a47f7bec281bb5293c2f3445c10afb56d/skills/technical-writing/SKILL.md)では、手順書のルールは`operations.md`にあります。修正を提案するだけでも、チェックの準備とページの形式に応じたチェックの資料を読むよう指示しています。[公開された必須ファイルの一覧](https://github.com/axross/skills/issues/1214#issuecomment-8010529216)に`check-focused.md`があるので、テストではこの手順書を通常のページとして扱ったとわかります。この形式では、`check-setup.md`と`check-focused.md`の両方が必要です。
 
 [第7回のデプロイ課題の2回目の記録](https://github.com/axross/skills/issues/1214#issuecomment-8019777114)では、手順書のルールは読みましたが、チェックの資料は2つとも読み漏らしました。それでも回答は合格でした。
 
