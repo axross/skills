@@ -449,12 +449,15 @@ Collisions take the next unused numeric suffix. Comparison is case-sensitive
 and preserves Unicode normalization. HTML anchor attributes, images and
 headings shown in code examples do not generate slugs.
 
-**AS013 checks reference inventory.** It expects each topic directly under
-`references/` with an inline or reference-style link from its `SKILL.md`.
-Linked images count. Bare images, fences, comments and unused definitions
-do not. A bad prefix or fragment can still establish reachability.
-Nested topics still fail flatness. Report findings even for local exceptions.
-Report gaps and manually check topics outside the inventory and their links.
+**AS013 checks inventory.** Flat `references/` topics need a hyperlink
+from `SKILL.md`, inline or by definition. Its target counts even around an
+image or with a bad prefix or fragment. Image sources, fences, comments
+and unused definitions do not. Nesting fails. Gaps can hide broken links.
+
+**Guidelines:**
+
+- MUST report findings even for local exceptions.
+- MUST report gaps and manually check omitted topics and their links.
 
 `context.declared` maps absolute paths to all declared parent and reference
 snapshots. `context.targets` maps accepted direct Markdown paths to their

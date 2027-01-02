@@ -75,7 +75,7 @@ A pointer that applies every time costs an extra read and saves none. Only the r
 
 ## References Directory Pattern
 
-A predictable layout keeps parent routes portable. Installing a distributed skill locally does not change its tier.
+Flat routes are portable. Local installation preserves the source tier. Layout rules cannot waive other duties.
 
 ```text
 skill-name/
@@ -89,7 +89,7 @@ skill-name/
 
 - MUST use a single `SKILL.md` or a short one routing to Markdown topics directly under `references/`.
 - MUST limit exceptions to project-local skills. Only explicit project rules can change the name or allow nesting, each within its stated scope.
-- MUST pause only the affected placement and ask if tier or policy is unclear or duties conflict. Resume after clarification, reconciliation or a valid scoped deviation.
+- MUST hold only the affected placement and ask if tier or policy is unclear or duties conflict. Resolve conflicts or verify a valid approved deviation before resuming.
 - SHOULD keep parent `SKILL.md` focused on scope, unconditional rules, and descriptive reference routing.
 - MUST keep in `SKILL.md` the reasons and examples a reader needs to judge whether guidance applies to their situation, as short as possible, since every load pays for the entry.
 - MUST keep the procedure and its elaboration in its reference. A route carries only the facts needed for selection.
