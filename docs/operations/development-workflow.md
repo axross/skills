@@ -773,7 +773,17 @@ when a new push or equivalent revision starts fresh checks.
 - For #1254, stop before starting automation, including subscriptions or
   scheduled check-ins, even under the standing grant.
 - MUST end the turn and report the result as pending when no independent action
-  remains. A delegated worker's notification route ends with its handback.
+  remains, except while a Codex subagent is pending. Its completion
+  [starts no new turn](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/agent/control/completion.rs#L117-L123)
+  in the main session, so MUST wait for it with `wait_agent`, its event route:
+  use a long `timeout_ms` and call it again until the result arrives. Report
+  that result as pending only at the waiting bound or where the tool is
+  unavailable. Where a completion notification does resume the run, as in
+  Claude Code, that route ends with the worker's handback.
+- MUST NOT treat a question or status request about a delegated result, pending
+  or arrived, as a stop, unless it also asks to stop or changes the work.
+  Answer it, then in the same turn carry on with the authorized work or wait
+  again by that result's route.
 - MUST NOT schedule a check-in unless no subscription route exists for the
   result, and a verified conversational or standing grant explicitly permits
   that check-in for this pull request within the waiting bound. Honor any
