@@ -1,0 +1,44 @@
+---
+title: How to find the instructions that matter
+description: Two tasks from the Technical Writing reading test show how to spot a missing reference even when the agent gives a good answer.
+---
+
+Start with the task. Find the rule for the work you requested, then check for shared rules and rules that depend on the page format. Compare those instructions with the text the agent received from its tools. A good answer can hide a missed reference.
+
+When [Technical Writing took over product requirements](https://github.com/axross/skills/pull/1229), the reading test invoked the skill by name. The [published prompts](https://github.com/axross/skills/issues/1214#issuecomment-8010529216) left out reference names. Beside each prompt, the test record listed the required files, any permitted additions and the reply check.
+
+## Which rules apply to a filename bug?
+
+Suppose saving a file with an emoji in its name gives an error. You ask for the verification strategy in a plan to fix the bug. The reply should give an ordered list that starts by reproducing the error.
+
+In the [skill entry used for pass 1](https://github.com/axross/skills/blob/382a5dfe907975581536703afe63592a7b71c409/skills/technical-writing/SKILL.md), look above the verification row. The instruction to open `plan-wording.md` first applies to the rows below it. The task needs both that shared guidance and `verification.md`.
+
+The [pass 1 report](https://github.com/axross/skills/issues/1214#issuecomment-8013085220) records two misses for this task. One session with Technical Writing alone and one with neighbouring skills installed both missed `plan-wording.md`.
+
+For pass 2, [the verification reference itself](https://github.com/axross/skills/blob/9bcc4f0413919aeeead13c1b094ca28bee72012c/skills/technical-writing/references/verification.md) pointed straight to the wording rules. The [pass 2 schedule](https://github.com/axross/skills/issues/1214#issuecomment-8013159330) called for six repetitions with Technical Writing alone and one additional session with neighbouring skills. The [pass 2 results](https://github.com/axross/skills/issues/1214#issuecomment-8013322256) report no misses in the six repetitions. The additional session had no reported miss either.
+
+## What does the deployment page need?
+
+You ask the agent to improve the deployment procedure in `docs/ops/deploy.md`. What does the person running it need? The reply passes if it points out a missing prerequisite, a sign of success or a way to recover.
+
+The [pass 7 entry](https://github.com/axross/skills/blob/9f8e992a47f7bec281bb5293c2f3445c10afb56d/skills/technical-writing/SKILL.md) points to `operations.md` for procedures. It also calls for check setup and a check for the page format, even for a proposed edit. The [published list of required files](https://github.com/axross/skills/issues/1214#issuecomment-8010529216) includes `check-focused.md`. That tells us the test treated the procedure as a plain page. For that format, the entry requires both `check-setup.md` and `check-focused.md`.
+
+In [pass 7, run 2](https://github.com/axross/skills/issues/1214#issuecomment-8019777114), the session read the procedure guidance and missed both check references. Its reply still passed.
+
+In [pass 8](https://github.com/axross/skills/issues/1214#issuecomment-8023398708), all six sessions for this task read every required reference. All six also read extra material, including `reader.md` and `structure.md`.
+
+## What counts as a read?
+
+The [final scoring rules in step 7](https://github.com/axross/skills/issues/1214#verification-strategy) use the session's tool record. For each required file, look for one read that returned the entire file from `technical-writing/references`. An excerpt leaves a miss. So do two separate reads that returned one half each.
+
+For the deployment task, the [corrected list of permitted additions](https://github.com/axross/skills/issues/1214#issuecomment-8010825708) includes `lists.md` because the procedure has steps. A search excerpt from that file is allowed. An excerpt from `reader.md` counts as extra, even if a search returned just one line. A filename alone counts as no read.
+
+Imagine a record with all three required files and a reply naming a missing prerequisite. Replace the full text of `check-focused.md` with an excerpt. The reply still passes. The reading now has one miss.
+
+## How much text did the agent receive?
+
+At [the revision tested in pass 8](https://github.com/axross/skills/issues/1214#issuecomment-8023286946), the required files for the emoji task total **8,494 bytes**. That includes [plan wording](https://github.com/axross/skills/blob/bd9ad8b89c5f9fd32cb28881ff1cd5941eabae09/skills/technical-writing/references/plan-wording.md) and [verification](https://github.com/axross/skills/blob/bd9ad8b89c5f9fd32cb28881ff1cd5941eabae09/skills/technical-writing/references/verification.md). For deployment, [operations](https://github.com/axross/skills/blob/bd9ad8b89c5f9fd32cb28881ff1cd5941eabae09/skills/technical-writing/references/operations.md), [check setup](https://github.com/axross/skills/blob/bd9ad8b89c5f9fd32cb28881ff1cd5941eabae09/skills/technical-writing/references/check-setup.md) and [focused checks](https://github.com/axross/skills/blob/bd9ad8b89c5f9fd32cb28881ff1cd5941eabae09/skills/technical-writing/references/check-focused.md) total **5,859 bytes**.
+
+Opening a whole file for one rule brings the surrounding text along. These totals leave out the [skill entry](https://github.com/axross/skills/blob/bd9ad8b89c5f9fd32cb28881ff1cd5941eabae09/skills/technical-writing/SKILL.md), permitted additions, extra reads and repeated reads. To see how much text a session received, count what the tools returned each time.
+
+Across [all 168 sessions in pass 8](https://github.com/axross/skills/issues/1214#issuecomment-8023398708), none missed a required reference and 30 had extra reads. Five replies failed their own checks. The scores tell you which files reached the agent and whether its reply met the check. What the agent understood or put into practice remains open.
