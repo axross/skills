@@ -449,13 +449,12 @@ Collisions take the next unused numeric suffix. Comparison is case-sensitive
 and preserves Unicode normalization. HTML anchor attributes, images and
 headings shown in code examples do not generate slugs.
 
-**AS013 checks reference inventory.** Put each reference directly under
-`references/` and link to it from the owning `SKILL.md`. A parent can use an
-hyperlink in inline or reference style. An embedded image alone cannot establish
-reachability; a hyperlink wrapping an image can. An example in a code fence, an HTML comment
-or an unused definition leaves the file orphaned. A real parent link with a
-bad prefix or fragment still establishes reachability. A link to a nested
-reference still produces a layout finding.
+**AS013 checks reference inventory.** It expects each topic directly under
+`references/` with an inline or reference-style link from its `SKILL.md`.
+Linked images count. Bare images, fences, comments and unused definitions
+do not. A bad prefix or fragment can still establish reachability.
+Nested topics still fail flatness. Report findings even for local exceptions.
+Report gaps and manually check topics outside the inventory and their links.
 
 `context.declared` maps absolute paths to all declared parent and reference
 snapshots. `context.targets` maps accepted direct Markdown paths to their
