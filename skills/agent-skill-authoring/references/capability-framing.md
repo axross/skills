@@ -92,7 +92,7 @@ dependencies. It runs in two modes over the same set of rules:
 - SHOULD open the body by addressing the agent in the second person and stating both what the capability is and when to reach for it.
 - SHOULD NOT open with document voice ("This document collects …", "These are the rules for …") or with a bare noun-phrase definition that never says who acts.
 - SHOULD keep the body in the same voice — an instruction the agent carries out, not a description of a practice that exists somewhere.
-- MAY state a skill's self-containment, host-deference, or precedence notes in the opening paragraph after the capability sentence, as a distributable skill usually must.
+- MAY add self-containment, host-deference or precedence notes after the capability sentence in the opening paragraph. Even distributed skills can omit them.
 
 ## Recasting an Existing Skill
 

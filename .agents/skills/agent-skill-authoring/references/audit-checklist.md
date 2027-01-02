@@ -117,7 +117,7 @@ Content review asks whether each skill owns one coherent responsibility and supp
 
 - MUST apply [Check What Each Reader Receives](./checkpoint-placement.md#check-what-each-reader-receives) to changed routes. Log observed site, role, phase and revision. Mark unseen reads and outcomes unknown separately.
 - MUST identify duplicated source-of-truth rules across sibling skills.
-- SHOULD treat a self-contained `skills/`-sourced skill's restatement of a rule another skill owns — repo-native or portable — as the sanctioned Portable Source Exception (see [scoping-and-mece.md](./scoping-and-mece.md)) rather than a defect, provided it defers to the owner where present and reads as a summary rather than a second source of truth.
+- SHOULD accept a distributed skill’s [portable summary](./scoping-and-mece.md#portable-source-exception) of a local or distributed rule when needed for independent use, shorter than the original and visibly deferring by topic to the owner when present. A declaration is neither required nor sufficient.
 - SHOULD flag a skill that presents as a document rather than as a capability — a document-style name, `description` opening, or H1 paragraph — per [capability-framing.md](./capability-framing.md).
 - MUST identify stale project assumptions, old framework guidance, missing commands, or paths that do not exist.
 - SHOULD flag general advice and derivable text without a principle, fact or reasoned opinion.

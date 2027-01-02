@@ -29,7 +29,7 @@ Duplicated rules rot independently.
 
 - MUST keep each rule's detailed wording in exactly one source skill.
 - MUST NOT copy full rule wording into multiple skills for convenience.
-- MUST name the topic when another skill needs context, and SHOULD add a one-line summary. Where the owner may be absent, MUST give the shortest reasoned statement that preserves the decision.
+- MUST name the topic for cross-skill context and SHOULD add a one-line summary. For decisions needed without the owner, MUST give the shortest safe, permitted rule and reason or stop if none.
 - MUST move duplicated guidance back to one owner when overlap appears.
 
 ## Triggering Conditions on Cross-Skill References
@@ -45,15 +45,15 @@ A cross-skill reference should tell the agent when to consult the neighbor. This
 
 ## Optional Owners and Host Guidance
 
-A portable capability cannot assume that its author's project layout travels with it. "Read the project's applicable host execution guidance before transferring work" describes a conditional need; requiring a particular repository's host-document path makes the skill unusable elsewhere. Loading every host's guide instead does not solve that dependency.
+Project paths break elsewhere. Ask readers to check applicable host guidance before transferring work. Reading every host guide wastes context.
 
-For an optional specialist, the reference names both the triggering task and what happens when that specialist is absent. A bounded standalone summary can serve that case under the [Portable Source Exception](./scoping-and-mece.md#portable-source-exception). Absence of a mandatory capability or required evidence is different: a summary cannot make an unmet gate pass.
+Readers can finish a study design and flag an unassessed evidence claim. Moving an entry rule still requires the author’s own safeguards. Only distributed skills that need a rule to work alone qualify for the [Portable Source Exception](./scoping-and-mece.md#portable-source-exception). A summary cannot supply a missing capability, authorization or required evidence.
 
 **Guidelines:**
 
 - MUST route to project policy or host operations by responsibility, not by a path belonging to the authoring repository or a downstream project.
 - MUST condition host-operation reads on the active host and the operation needed; unrelated hosts remain skippable.
-- MUST state the absent-owner behavior for an optional cross-skill dependency, using a bounded fallback or an explicit limitation rather than an invented owner.
+- MUST state the trigger and outcome for each optional dependency. Without the owner, a limitation naming the unresolved part suffices only if independent work can safely finish. Otherwise MUST give the shortest safe, permitted decision and reason or, if none exists, stop the dependent action and state the blocker. MUST NOT invent an owner.
 - MUST use the current permitted tool contracts and official host documentation when applicable project host guidance is absent; report a blocker if required capability or authorization cannot be established.
 - MUST NOT waive a required gate because an owner, host document, or execution tool is missing.
 - MUST trace changed routes through their destinations to detect mandatory circular loading; a destination must not require reloading the caller merely to resolve the same question.
