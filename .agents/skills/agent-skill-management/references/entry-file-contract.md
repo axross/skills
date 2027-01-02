@@ -1,18 +1,10 @@
 # Agent entry-file contract
 
-When writing or auditing an always-loaded project entry file, separate
-the project's routes, values and people from reusable rules. Copying a
-rule here can leave it in force after its owner changes it. Point to
-the loaded skill instead, by name and any topic, as `agent-skill-authoring`'s
-cross-referencing rules set out. Each project supplies the values for the
-placeholders below so agents know which local decisions apply before
-they act.
+An always-loaded project entry file can preserve an outdated rule after its skill changes. A project entry audit or rewrite separates local values and people from reusable rules.
 
 ## What an entry file carries
 
-An entry file carries six items. Items 2 to 6 have canonical lines below with
-placeholders; item 1 is project-specific, so it has none. Items 3
-to 5 form one passage.
+The six items below separate project routing (1) from canonical lines with placeholders (2–6). The marker is the fixed string identifying agent comments. The delegation matrix divides work between driver and delegates.
 
 **Example:**
 
@@ -28,38 +20,29 @@ to 5 form one passage.
 >
 > 6\. This file is the maintainer's standing request that every change run delegate as `<delegation topic>` in `<actor-orchestration capability>` sets out; the matrix grants no authorization.
 
-The agent-comment marker is the fixed string labeling agent comments. The
-actor-orchestration capability's delegation matrix splits work between driver
-and delegates. The `<conduct capability>` is the project's baseline for
-uncertainty, asking and reporting; the `<development capability>`, for project
-work; a project without one omits that clause.
+Conduct covers uncertainty, questions and reporting. Development covers project work.
 
 **Guidelines:**
 
-- MUST carry every item, except as the absent-owner bullet below provides: 1, routing to the project's capabilities by task; 2, the bootstrap order; 3, the agent-comment marker; 4, the default branch with the push rule as a deferring clause; 5, the merging human; 6, for change runs, the delegation standing request.
-- MAY add project detail to a canonical line, and MUST keep each of its elements.
-- MAY omit the conduct or development clause where that capability is absent. MUST state the default-branch rule plainly when the change-loop capability is absent. MUST omit the delegation standing request when the actor-orchestration capability is absent.
-- MUST NOT otherwise restate in the entry file a rule that a loaded skill owns; route to the capability instead.
-- MUST NOT link to a skill or its files; they can move.
+- MUST route by task (1) and use the canonical lines for bootstrap (2), marker (3), default branch and deferred push rule (4), merging human (5) and standing delegation request for changes (6), subject to the exceptions below.
+- MUST use project values and keep 3–5 together as one passage. MUST retain every element when adding detail.
+- MAY add project detail to a canonical line.
+- MAY omit the conduct or development clause if its capability is absent.
+- MUST state the default-branch rule plainly without a change loop. MUST omit the standing request without actor orchestration.
+- MUST NOT otherwise restate loaded skill rules. Route by skill and topic per `agent-skill-authoring` on cross-referencing.
+- MUST NOT link to a skill or its files. Paths can change.
 
 ## What every session pays for
 
-A host loads the entry files that apply at launch into every session, whatever
-the task. Claude Code also
-[expands their `@` imports then](https://code.claude.com/docs/en/memory), so
-moving text into an import saves nothing. To judge a whole file, consult
-`agent-skill-authoring` ("Progressive Disclosure") on tree-shaking. Without that
-skill, apply the rules below and report a case they leave open.
-
-These rules cover the project's own text. A rule that a loaded skill owns stays
-with that skill, and a recorded exception to it goes where
-[Changes to installed rules](./installed-rule-changes.md#distinguish-addition-exception-and-proposal)
-says.
+Every session loads the applicable entry files at launch. Claude Code [expands `@` imports then](https://code.claude.com/docs/en/memory), so imports save nothing. A reader who finds half a subject may miss the rest.
 
 **Guidelines:**
 
-- MUST keep in the entry file, whether already there or being added, the items listed above, text every session needs and any rule whose neglect could do harm before a reader reaches the text it would move to. Saving a load is no reason to put them elsewhere.
-- MUST also keep text on a subject there, whether already there or being added, when all of it together is about as short as the line that would replace it, unless a document the file already routes to covers that subject.
-- MUST put any other added text that only some tasks need, such as a rule, command or background, into a document, an existing repository-local skill that owns the subject, or a scoped instruction file. MUST leave a line that says when to read it, unless every host the project uses loads it before that work.
-- MUST, when the entry file already holds a section on the subject of the text you put elsewhere, move the rest of that section with it, except what the rules above keep in the entry file and what some of its readers would not receive in the new place, and say so in the report, since a reader who finds half a subject may not look for the rest.
-- MUST place other existing text that only some tasks need by these same rules, with a line that says when to read it, when the task is to trim the file. Saving a load is no reason to delete text. When the task is not to trim, report it and leave it, since a restructuring needs its own agreement.
+- MUST consult `agent-skill-authoring` ("Progressive Disclosure") on tree-shaking for whole-file judgments. Without it apply these rules and report open cases.
+- MUST keep loaded skill rules with their owners. Route recorded exceptions as [Changes to installed rules](./installed-rule-changes.md#distinguish-addition-exception-and-proposal) specifies.
+- MUST keep in the entry file the items above, text every session needs and safeguards whose omission could cause harm before readers reach the proposed destination. This applies to new and existing text.
+- MUST also keep new or existing text on a subject about as short in full as its replacement cue unless a document the file already routes to covers that subject.
+- MUST place other added task-specific text (rules, commands or background) in docs, an existing repository-local skill owning the subject or scoped instructions. Leave a cue saying when to read it unless every project host loads it before action.
+- MUST move the rest of any existing section on that subject with it and report the move. Leave required text and anything some readers would miss at the destination in the entry file.
+- MUST apply the same placement rules to other existing task-specific text when asked to trim, with a cue saying when to read it. Otherwise report and leave it since restructuring needs separate agreement.
+- MUST NOT delete text to save a read.
