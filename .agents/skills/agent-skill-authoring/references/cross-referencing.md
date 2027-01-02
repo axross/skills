@@ -4,7 +4,7 @@ Apply this reference whenever a skill cites another skill, an intra-skill link i
 
 ## Skill-to-Skill References Resolve by Topic
 
-A skill must stay individually portable — liftable to a user-, organization-, or global-level skill root without dragging its siblings along. A relative-path link into another skill (`../other-skill/SKILL.md`, or worse a deep `../other-skill/references/topic.md`) breaks the moment that sibling is not co-located, so it defeats per-skill portability. Instead, a cross-skill reference names the neighbor's **topic** — the rule or practice it owns — and lets the agent resolve it through native skill discovery, where each skill advertises itself with its own `description`. The reader loads the owning skill when the task matches that skill's trigger, so the reference need not hard-code a skill name or a path. Links **inside** the same skill stay relative — a skill carries its own `references/` folder wherever it moves.
+A skill must stay individually portable — liftable to a user-, organization-, or global-level skill root without dragging its siblings along. A relative-path link into another skill (`../other-skill/SKILL.md`, or worse a deep `../other-skill/references/topic.md`) breaks the moment that sibling is not co-located, so it defeats per-skill portability. Instead, a cross-skill reference names the neighbor's **topic** — the rule or practice it owns — and lets the agent resolve it through native skill discovery, where each skill advertises itself with its own `description`. The reader loads the owning skill when the task matches that skill's trigger, so the reference need not hard-code a skill name or a path. Links **inside** the same skill stay relative — its topics move with it.
 
 **Example:**
 
@@ -72,13 +72,14 @@ Native discovery is the routing authority: each skill advertises when it applies
 
 ## Parent SKILL.md Sync
 
-The parent `SKILL.md` is the routing table for Markdown topic files under `references/`. Reference-file changes are incomplete until the parent route is accurate and every `./references/...` link resolves.
+Readers rely on the parent to find each topic.
 
 **Guidelines:**
 
-- MUST update the parent `SKILL.md` when adding, deleting, or renaming a reference file.
-- MUST keep split skill topic files under `references/` and link them as `./references/<topic>.md` from the parent `SKILL.md`.
-- MUST refresh the parent description when new reference content changes the skill's discovery scope.
+- MUST update `SKILL.md` on reference addition, deletion or rename.
+- MUST link each topic as `./references/<topic>.md`. Only project-local skills may vary directory name or depth as explicit project rules allow. Use the actual `./` path and verify every link resolves.
+- MUST pause only disputed placement and ask if tier or policy is unclear or duties conflict.
+- MUST refresh the parent description if new reference content changes discovery scope.
 
 ## Link Resolution Check
 

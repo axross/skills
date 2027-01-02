@@ -70,12 +70,12 @@ A pointer that applies every time costs an extra read and saves none. Only the r
 **Guidelines:**
 
 - MUST keep a rule's own statement in `SKILL.md`, not behind a reference pointer, when the rule applies on every turn within its skill's scope rather than under some narrower condition.
-- MUST still route the rest of that rule's rationale, worked examples and edge cases into `references/`.
+- MUST route remaining reasons, worked examples and edge cases to the skill's topic files.
 - MUST treat the carve-out as the exception rather than a default: an author reaching for it states, in the change that applies it, why the rule's condition is unconditional rather than merely broad.
 
 ## References Directory Pattern
 
-The standard split layout places topic files directly under a `references/` subdirectory. The parent routes the reader to each topic.
+Flat routes are portable. Local installation preserves the source tier. Layout rules cannot waive other duties.
 
 ```text
 skill-name/
@@ -87,9 +87,9 @@ skill-name/
 
 **Guidelines:**
 
-- MUST use either a single `SKILL.md` or a short `SKILL.md` plus one-level-deep topic references under `references/`.
-- MUST use `references/` as the subdirectory name for split Markdown topic files unless the host project explicitly establishes a different convention.
-- MUST keep reference files directly under `references/`; do not create deeper reference nesting such as `references/security/input-validation.md`.
+- MUST use a single `SKILL.md` or a short one routing to Markdown topics directly under `references/`.
+- MUST limit exceptions to project-local skills. Only explicit project rules can change the name or allow nesting, each within its stated scope.
+- MUST hold only the affected placement and ask if tier or policy is unclear or duties conflict. Resolve conflicts or verify a valid approved deviation before resuming.
 - SHOULD keep parent `SKILL.md` focused on scope, unconditional rules, and descriptive reference routing.
 - MUST keep in `SKILL.md` the reasons and examples a reader needs to judge whether guidance applies to their situation, as short as possible, since every load pays for the entry.
 - MUST keep the procedure and its elaboration in its reference. A route carries only the facts needed for selection.
@@ -182,16 +182,17 @@ Symmetry costs reads.
 
 **Anti-Pattern Examples:**
 
-> Symmetry split: five tiny files created only because another skill has five files.
+> Symmetry split: five files just to match another skill's five.
 
-> Detail leakage: the same MUST rule appears in both SKILL.md and a reference file.
+> Detail leakage: `SKILL.md` and a reference repeat the same MUST rule.
 
-> Deep nesting: references/security/input-validation.md under a skill that expects one level.
+> Excess depth: `references/ui/forms.md` in a flat layout.
 
 **Guidelines:**
 
 - SHOULD name each failure and cost and end with concrete rules.
 - MUST NOT split a skill for visual symmetry alone.
-- MUST keep one owner for a rule. Remove repeated requirements from the entry once its selection cue identifies the applicable procedure.
-- MUST NOT create nested reference directories unless the host project has explicitly adopted that structure.
+- MUST keep one owner per rule. Once the entry cue identifies the procedure, cut repeated requirements from the entry.
+- MUST NOT nest references unless project rules explicitly allow it for a project-local skill.
+- MUST hold only the disputed placement and ask on unclear tier, unclear policy or conflict.
 - SHOULD remove or merge over-fragmented references before adding more.

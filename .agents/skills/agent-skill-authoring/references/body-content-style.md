@@ -168,4 +168,4 @@ Long sections hide rules. Beyond a small coherent list, split or move detail to 
 - MUST group multiple Good/Bad examples under bold plural headings and blockquote each example.
 - MAY split an overgrown section with deeper heading levels when the parent topic remains coherent.
 - MUST preserve the description-then-guidelines pattern after splitting a substantive rule section.
-- MUST preserve the parent routing-section pattern after splitting `SKILL.md` content into `references/`.
+- MUST preserve the parent routing-section pattern when splitting topics out of `SKILL.md`.
