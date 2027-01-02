@@ -1,0 +1,44 @@
+---
+title: 作業に必要な指示をどう見つける？
+description: Technical Writingの2つのテストから、回答が期待どおりでも参照資料の読み漏らしを見つける方法を紹介します。
+---
+
+まず、依頼文から作業に当てはまるルールを探します。次に、複数の節に共通するルールや、ページの形式によって必要になるルールを確かめます。エージェントのツールが返した本文と必要な指示を照らし合わせます。回答が期待どおりでも、参照資料を読み漏らしていることがあります。
+
+[製品要件の書き方をTechnical Writingに統合したとき](https://github.com/axross/skills/pull/1229)のテストでは、スキルを名前で呼び出しました。[公開された依頼文](https://github.com/axross/skills/issues/1214#issuecomment-8010529216)には参照資料の名前を出していません。課題ごとに、必ず読むファイル、追加で読んでもよいファイル、回答の判定基準を示しました。
+
+## 絵文字を含むファイル名の不具合には、どのルールが必要？
+
+ファイル名に絵文字が入っていると、保存時にエラーが出るとします。この不具合を修正する計画のうち、検証方法を書くよう依頼します。回答の判定基準は、まずエラーを再現する手順から始め、検証手順を順番に並べることです。
+
+[第1回のテストで使ったスキルの案内](https://github.com/axross/skills/blob/382a5dfe907975581536703afe63592a7b71c409/skills/technical-writing/SKILL.md)で、検証方法の項目より上を見てください。先に`plan-wording.md`を読むという指示が、その下の項目すべてにかかっています。この課題には、計画の書き方に共通するルールと、検証方法を扱う`verification.md`の両方が必要です。
+
+[第1回の結果](https://github.com/axross/skills/issues/1214#issuecomment-8013085220)では、この課題で2件の読み漏らしがありました。Technical Writingだけを入れたセッションと、周辺のスキルも入れたセッションで、それぞれ1件ずつ`plan-wording.md`を読み漏らしました。
+
+第2回では、[検証方法の参照資料](https://github.com/axross/skills/blob/9bcc4f0413919aeeead13c1b094ca28bee72012c/skills/technical-writing/references/verification.md)の冒頭から、計画の書き方のルールを直接参照できるようになりました。[第2回の実施予定](https://github.com/axross/skills/issues/1214#issuecomment-8013159330)では、Technical Writingだけを入れて6回、周辺のスキルも入れて追加で1回試すことになっていました。[第2回の結果](https://github.com/axross/skills/issues/1214#issuecomment-8013322256)では、6回とも読み漏らしはありませんでした。追加の1回にも読み漏らしの報告はありません。
+
+## デプロイの手順書には何が必要？
+
+`docs/ops/deploy.md`のデプロイ手順を改善するよう依頼します。実行する人にとって、何が足りないでしょうか。前提条件、成功したとわかる目印、復旧方法のいずれかが欠けていると指摘すれば、回答は合格です。
+
+[第7回のスキルの案内](https://github.com/axross/skills/blob/9f8e992a47f7bec281bb5293c2f3445c10afb56d/skills/technical-writing/SKILL.md)では、手順書のルールは`operations.md`にあります。修正を提案するだけでも、チェックの準備とページの形式に応じたチェックの資料を読むよう指示しています。この課題で指定されたのは、通常のページを対象にした個別のチェックです。そこで、`check-setup.md`と`check-focused.md`も必要になります。
+
+[第7回のデプロイ課題の2回目の記録](https://github.com/axross/skills/issues/1214#issuecomment-8019777114)では、手順書のルールは読みましたが、チェックの資料は2つとも読み漏らしました。それでも回答は合格でした。
+
+[第8回](https://github.com/axross/skills/issues/1214#issuecomment-8023398708)では、この課題を試した6セッションすべてで、必要な資料を読みました。6セッションとも、`reader.md`や`structure.md`など、余分な資料も読んでいました。
+
+## どこまで読めば、読んだと判定する？
+
+[検証手順の第7項にある最終テストの判定ルール](https://github.com/axross/skills/issues/1214#verification-strategy)では、セッションのツール記録を使います。必須のファイルごとに、`technical-writing/references`にあるファイルの全文が、1回の読み取りで返されたか確認します。抜粋だけなら読み漏らしです。前半と後半を別々に読んで全文がそろっても、読み漏らしになります。
+
+デプロイの課題の[訂正後の一覧](https://github.com/axross/skills/issues/1214#issuecomment-8010825708)では、手順を箇条書きにする際に使う`lists.md`も読んでよいことになっています。検索でこの資料の抜粋が返っても問題ありません。一方、`reader.md`は検索で1行だけ返っても余分な読み取りです。ファイル名だけなら、どちらも読んだことにはなりません。
+
+必須の3ファイルがすべて全文で返され、回答で不足している前提条件を指摘したとします。ここで、`check-focused.md`の全文を抜粋に置き換えると、回答は合格のままですが、読み漏らしが1件になります。
+
+## エージェントにはどれだけの本文が届いた？
+
+[第8回で試した版](https://github.com/axross/skills/issues/1214#issuecomment-8023286946)では、絵文字の課題で必須の[計画の書き方](https://github.com/axross/skills/blob/bd9ad8b89c5f9fd32cb28881ff1cd5941eabae09/skills/technical-writing/references/plan-wording.md)と[検証方法](https://github.com/axross/skills/blob/bd9ad8b89c5f9fd32cb28881ff1cd5941eabae09/skills/technical-writing/references/verification.md)のファイルは合計**8,494バイト**です。デプロイの課題で必須の[手順書のルール](https://github.com/axross/skills/blob/bd9ad8b89c5f9fd32cb28881ff1cd5941eabae09/skills/technical-writing/references/operations.md)、[チェックの準備](https://github.com/axross/skills/blob/bd9ad8b89c5f9fd32cb28881ff1cd5941eabae09/skills/technical-writing/references/check-setup.md)、[通常のページ向けのチェック](https://github.com/axross/skills/blob/bd9ad8b89c5f9fd32cb28881ff1cd5941eabae09/skills/technical-writing/references/check-focused.md)は合計**5,859バイト**です。
+
+1つのルールを探してファイル全体を開くと、その前後の本文も届きます。この合計には、[スキルの案内](https://github.com/axross/skills/blob/bd9ad8b89c5f9fd32cb28881ff1cd5941eabae09/skills/technical-writing/SKILL.md)、追加で読んでもよい資料、余分な読み取り、同じ資料の読み直しは含まれません。実際に届いた本文の量を知るには、ツールが毎回返した本文を数えます。
+
+[第8回の全168セッション](https://github.com/axross/skills/issues/1214#issuecomment-8023398708)で必須の資料を読み漏らした例はなく、30セッションで余分な読み取りがありました。回答の判定では5件が不合格でした。判定結果からわかるのは、どの資料がエージェントに届いたか、回答が基準を満たしたかです。何を理解し、実際に何を行ったかまではわかりません。
