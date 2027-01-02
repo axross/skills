@@ -72,13 +72,13 @@ Native discovery is the routing authority: each skill advertises when it applies
 
 ## Parent SKILL.md Sync
 
-Readers rely on the parent to find each topic, even under a project's own layout.
+Readers rely on the parent to find each topic.
 
 **Guidelines:**
 
 - MUST update `SKILL.md` on reference addition, deletion or rename.
 - MUST link each topic as `./references/<topic>.md`. Only project-local skills may vary directory name or depth as explicit project rules allow. Use the actual `./` path and verify every link resolves.
-- MUST pause only disputed placement and ask about conflicts or unclear scope.
+- MUST pause only disputed placement and ask if tier or policy is unclear or duties conflict.
 - MUST refresh the parent description if new reference content changes discovery scope.
 
 ## Link Resolution Check

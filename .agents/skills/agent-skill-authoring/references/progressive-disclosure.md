@@ -182,16 +182,17 @@ Symmetry costs reads.
 
 **Anti-Pattern Examples:**
 
-> Symmetry split: five tiny files created only because another skill has five files.
+> Symmetry split: five files just to match another skill's five.
 
-> Detail leakage: the same MUST rule appears in both SKILL.md and a reference file.
+> Detail leakage: `SKILL.md` and a reference repeat the same MUST rule.
 
-> Excess depth: `references/security/input-validation.md` in a flat layout.
+> Excess depth: `references/ui/forms.md` in a flat layout.
 
 **Guidelines:**
 
 - SHOULD name each failure and cost and end with concrete rules.
 - MUST NOT split a skill for visual symmetry alone.
-- MUST keep one owner for a rule. Remove repeated requirements from the entry once its selection cue identifies the applicable procedure.
-- MUST NOT nest references except as explicitly permitted for a project-local skill by its project.
+- MUST keep one owner per rule. Once the entry cue identifies the procedure, cut repeated requirements from the entry.
+- MUST NOT nest references unless project rules explicitly allow it for a project-local skill.
+- MUST hold only the disputed placement and ask on unclear tier, unclear policy or conflict.
 - SHOULD remove or merge over-fragmented references before adding more.
